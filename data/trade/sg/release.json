@@ -1,11 +1,11 @@
 {
- "code": "T2026-10h66",
+ "code": "T2026-10h67",
  "label": "2026-10",
  "latest_month": "2026-10-01",
  "source": "trade_sg",
  "table": "SingStat M451001, M451491, M451501, M451511, M450981, M451131, T010001",
- "processed_at": "2026-11-28T08:26:08Z",
- "rows": 50479,
+ "processed_at": "2026-11-29T08:06:16Z",
+ "rows": 50499,
  "warnings": [],
  "fetched": 5,
  "history": [
@@ -72,6 +72,10 @@
   {
    "code": "T2026-10h66",
    "processed_at": "2026-11-28T08:26:08Z"
+  },
+  {
+   "code": "T2026-10h67",
+   "processed_at": "2026-11-29T08:06:16Z"
   }
  ]
 }

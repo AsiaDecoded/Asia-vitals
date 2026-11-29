@@ -1,14 +1,14 @@
 {
- "code": "T2026-09b381",
+ "code": "T2026-09b383",
  "label": "2026-09",
  "latest_month": "2026-09-01",
  "source": "trade_in",
  "backfill_complete": false,
  "table": "Commerce TradeStat MEIDB",
- "processed_at": "2026-11-28T08:18:14Z",
- "rows": 465,
+ "processed_at": "2026-11-29T07:57:56Z",
+ "rows": 467,
  "warnings": [],
- "fetched": 42,
+ "fetched": 30,
  "history": [
   {
    "code": "T2026-08b117",
@@ -97,6 +97,10 @@
   {
    "code": "T2026-09b381",
    "processed_at": "2026-11-28T08:18:14Z"
+  },
+  {
+   "code": "T2026-09b383",
+   "processed_at": "2026-11-29T07:57:56Z"
   }
  ]
 }
