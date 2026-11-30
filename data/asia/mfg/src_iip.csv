@@ -1171,6 +1171,7 @@ KR,M,2026-06-01,19,93.9,-10.4,y,"코크스, 연탄 및 석유정제품"
 KR,M,2026-07-01,19,104.9,-6.67,y,"코크스, 연탄 및 석유정제품"
 KR,M,2026-08-01,19,107.8,-3.06,y,"코크스, 연탄 및 석유정제품"
 KR,M,2026-09-01,19,105.6,-1.4,y,"코크스, 연탄 및 석유정제품"
+KR,M,2026-10-01,19,107.3,0.09,y,"코크스, 연탄 및 석유정제품"
 KR,M,2015-01-01,20,97.561,,,화학물질 및 화학제품; 의약품 제외
 KR,M,2015-02-01,20,86.116,,,화학물질 및 화학제품; 의약품 제외
 KR,M,2015-03-01,20,97.655,,,화학물질 및 화학제품; 의약품 제외
@@ -1312,6 +1313,7 @@ KR,M,2026-06-01,20,90.8,3.42,y,화학물질 및 화학제품; 의약품 제외
 KR,M,2026-07-01,20,91.9,-0.11,y,화학물질 및 화학제품; 의약품 제외
 KR,M,2026-08-01,20,87.3,-0.57,y,화학물질 및 화학제품; 의약품 제외
 KR,M,2026-09-01,20,91.2,-0.98,y,화학물질 및 화학제품; 의약품 제외
+KR,M,2026-10-01,20,92.1,11.37,y,화학물질 및 화학제품; 의약품 제외
 KR,M,2015-01-01,21,63.706,,,의료용 물질 및 의약품
 KR,M,2015-02-01,21,60.305,,,의료용 물질 및 의약품
 KR,M,2015-03-01,21,70.923,,,의료용 물질 및 의약품
@@ -1451,8 +1453,9 @@ KR,M,2026-04-01,21,195.1,12.19,y,의료용 물질 및 의약품
 KR,M,2026-05-01,21,154.0,0.06,y,의료용 물질 및 의약품
 KR,M,2026-06-01,21,175.3,8.34,y,의료용 물질 및 의약품
 KR,M,2026-07-01,21,191.4,13.93,y,의료용 물질 및 의약품
-KR,M,2026-08-01,21,156.2,-2.98,y,의료용 물질 및 의약품
-KR,M,2026-09-01,21,205.6,18.3,y,의료용 물질 및 의약품
+KR,M,2026-08-01,21,156.5,-2.8,y,의료용 물질 및 의약품
+KR,M,2026-09-01,21,204.9,17.89,y,의료용 물질 및 의약품
+KR,M,2026-10-01,21,201.4,20.74,y,의료용 물질 및 의약품
 KR,M,2015-01-01,23,83.625,,,비금속 광물제품
 KR,M,2015-02-01,23,75.489,,,비금속 광물제품
 KR,M,2015-03-01,23,100.824,,,비금속 광물제품
@@ -1592,8 +1595,9 @@ KR,M,2026-04-01,23,83.5,-9.34,y,비금속 광물제품
 KR,M,2026-05-01,23,79.3,-10.09,y,비금속 광물제품
 KR,M,2026-06-01,23,85.6,-3.06,y,비금속 광물제품
 KR,M,2026-07-01,23,75.9,-11.12,y,비금속 광물제품
-KR,M,2026-08-01,23,71.8,-3.23,y,비금속 광물제품
-KR,M,2026-09-01,23,81.3,-2.98,y,비금속 광물제품
+KR,M,2026-08-01,23,72.7,-2.02,y,비금속 광물제품
+KR,M,2026-09-01,23,81.8,-2.39,y,비금속 광물제품
+KR,M,2026-10-01,23,88.7,17.95,y,비금속 광물제품
 KR,M,2015-01-01,24,110.687,,,1차 금속
 KR,M,2015-02-01,24,96.947,,,1차 금속
 KR,M,2015-03-01,24,112.214,,,1차 금속
@@ -1733,8 +1737,9 @@ KR,M,2026-04-01,24,96.3,2.45,y,1차 금속
 KR,M,2026-05-01,24,93.6,-1.89,y,1차 금속
 KR,M,2026-06-01,24,94.2,-0.11,y,1차 금속
 KR,M,2026-07-01,24,99.4,4.52,y,1차 금속
-KR,M,2026-08-01,24,92.5,0.87,y,1차 금속
-KR,M,2026-09-01,24,89.9,-4.46,y,1차 금속
+KR,M,2026-08-01,24,92.8,1.2,y,1차 금속
+KR,M,2026-09-01,24,90.2,-4.14,y,1차 금속
+KR,M,2026-10-01,24,95.1,8.19,y,1차 금속
 KR,M,2015-01-01,26,64.929,,,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
 KR,M,2015-02-01,26,59.039,,,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
 KR,M,2015-03-01,26,64.32,,,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
@@ -1874,8 +1879,9 @@ KR,M,2026-04-01,26,149.8,11.62,y,"전자부품, 컴퓨터, 영상 음향 및 통
 KR,M,2026-05-01,26,147.5,2.22,y,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
 KR,M,2026-06-01,26,159.3,3.17,y,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
 KR,M,2026-07-01,26,153.0,2.68,y,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
-KR,M,2026-08-01,26,159.7,4.11,y,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
-KR,M,2026-09-01,26,188.8,7.09,y,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
+KR,M,2026-08-01,26,158.9,3.59,y,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
+KR,M,2026-09-01,26,188.2,6.75,y,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
+KR,M,2026-10-01,26,175.0,24.2,y,"전자부품, 컴퓨터, 영상 음향 및 통신장비 (KSIC 26)"
 KR,M,2015-01-01,27,84.793,,,전기장비 (KSIC 28)
 KR,M,2015-02-01,27,80.092,,,전기장비 (KSIC 28)
 KR,M,2015-03-01,27,96.59,,,전기장비 (KSIC 28)
@@ -2015,8 +2021,9 @@ KR,M,2026-04-01,27,100.8,-5.44,y,전기장비 (KSIC 28)
 KR,M,2026-05-01,27,97.5,-4.13,y,전기장비 (KSIC 28)
 KR,M,2026-06-01,27,121.0,10.0,y,전기장비 (KSIC 28)
 KR,M,2026-07-01,27,116.8,8.05,y,전기장비 (KSIC 28)
-KR,M,2026-08-01,27,101.8,2.31,y,전기장비 (KSIC 28)
-KR,M,2026-09-01,27,112.9,-0.79,y,전기장비 (KSIC 28)
+KR,M,2026-08-01,27,100.6,1.11,y,전기장비 (KSIC 28)
+KR,M,2026-09-01,27,111.9,-1.67,y,전기장비 (KSIC 28)
+KR,M,2026-10-01,27,117.0,24.2,y,전기장비 (KSIC 28)
 KR,M,2015-01-01,mfg,91.917,,,제조업
 KR,M,2015-02-01,mfg,82.331,,,제조업
 KR,M,2015-03-01,mfg,96.617,,,제조업
@@ -2156,8 +2163,9 @@ KR,M,2026-04-01,mfg,119.1,1.36,y,제조업
 KR,M,2026-05-01,mfg,113.4,-1.22,y,제조업
 KR,M,2026-06-01,mfg,125.3,6.46,y,제조업
 KR,M,2026-07-01,mfg,121.8,4.55,y,제조업
-KR,M,2026-08-01,mfg,110.6,-1.86,y,제조업
-KR,M,2026-09-01,mfg,126.9,1.6,y,제조업
+KR,M,2026-08-01,mfg,110.5,-1.95,y,제조업
+KR,M,2026-09-01,mfg,126.8,1.52,y,제조업
+KR,M,2026-10-01,mfg,125.6,16.84,y,제조업
 KR,M,2015-01-01,nonelec,102.823,,,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
 KR,M,2015-02-01,nonelec,91.408,,,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
 KR,M,2015-03-01,nonelec,109.42,,,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
@@ -2278,27 +2286,28 @@ KR,M,2024-09-01,nonelec,98.186,-1.75,y,"제조업 less KSIC 26 and 28 (ISIC 26, 
 KR,M,2024-10-01,nonelec,106.428,4.33,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
 KR,M,2024-11-01,nonelec,104.822,-2.66,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
 KR,M,2024-12-01,nonelec,110.811,3.08,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-01-01,nonelec,95.308,-8.52,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-02-01,nonelec,99.173,6.73,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-03-01,nonelec,107.552,2.44,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-01-01,nonelec,95.156,-8.66,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-02-01,nonelec,99.212,6.77,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-03-01,nonelec,107.481,2.37,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
 KR,M,2025-04-01,nonelec,111.03,3.36,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-05-01,nonelec,105.45,-2.05,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-06-01,nonelec,105.165,1.43,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-07-01,nonelec,105.769,3.68,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-08-01,nonelec,99.666,-0.59,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-09-01,nonelec,108.653,10.66,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-10-01,nonelec,96.922,-8.93,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-11-01,nonelec,104.512,-0.3,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2025-12-01,nonelec,112.787,1.78,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-01-01,nonelec,103.586,8.69,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-02-01,nonelec,90.274,-8.97,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-03-01,nonelec,110.867,3.08,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-04-01,nonelec,108.697,-2.1,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-05-01,nonelec,102.388,-2.9,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-06-01,nonelec,113.897,8.3,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-07-01,nonelec,111.314,5.24,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-08-01,nonelec,95.942,-3.74,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
-KR,M,2026-09-01,nonelec,108.805,0.14,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-05-01,nonelec,105.333,-2.16,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-06-01,nonelec,105.201,1.46,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-07-01,nonelec,105.78,3.69,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-08-01,nonelec,99.432,-0.82,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-09-01,nonelec,108.592,10.6,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-10-01,nonelec,96.501,-9.33,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-11-01,nonelec,104.444,-0.36,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2025-12-01,nonelec,112.789,1.79,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-01-01,nonelec,103.644,8.92,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-02-01,nonelec,90.673,-8.61,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-03-01,nonelec,110.905,3.19,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-04-01,nonelec,109.082,-1.75,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-05-01,nonelec,102.786,-2.42,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-06-01,nonelec,113.593,7.98,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-07-01,nonelec,111.073,5.0,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-08-01,nonelec,96.017,-3.43,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-09-01,nonelec,109.152,0.52,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
+KR,M,2026-10-01,nonelec,110.447,14.45,y,"제조업 less KSIC 26 and 28 (ISIC 26, 27), implied weights fitted over three years, chain-linked (calculated)"
 MY,M,2015-01-01,19,107.541,,,MSIC 19
 MY,M,2015-02-01,19,100.081,,,MSIC 19
 MY,M,2015-03-01,19,106.727,,,MSIC 19
