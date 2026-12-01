@@ -1,15 +1,15 @@
 {
- "code": "C2026-10",
- "label": "Oct 2026",
- "latest_month": "2026-10-01",
- "brs_id": 170347,
- "static_908_updated": "2026-11-02 14:18:20",
+ "code": "C2026-11",
+ "label": "Nov 2026",
+ "latest_month": "2026-11-01",
+ "brs_id": 170382,
+ "static_908_updated": "2026-12-01 15:01:09",
  "table": "BPS WebAPI: CPI press releases (Tables 1 and 9), static table 908",
- "processed_at": "2026-11-03T01:19:28Z",
- "rows": 1491,
+ "processed_at": "2026-12-01T16:15:55Z",
+ "rows": 1495,
  "warnings": [],
- "fingerprint": "9226d2821764e303",
- "long_rows": 5646,
+ "fingerprint": "5ac48ed8a8ac32dd",
+ "long_rows": 5650,
  "history": [
   {
    "code": "C2026-09",
@@ -18,6 +18,10 @@
   {
    "code": "C2026-10",
    "processed_at": "2026-11-03T01:19:28Z"
+  },
+  {
+   "code": "C2026-11",
+   "processed_at": "2026-12-01T16:15:55Z"
   }
  ]
 }

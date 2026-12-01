@@ -1,11 +1,11 @@
 [
  {
-  "code": "T2026-09",
-  "label": "2026-09",
-  "latest_month": "2026-09-01",
+  "code": "T2026-10",
+  "label": "2026-10",
+  "latest_month": "2026-10-01",
   "source": "trade_hk",
   "backfill_complete": true,
   "table": "C&SD Trade-IDDS API",
-  "processed_at": "2026-11-30T08:45:14Z"
+  "processed_at": "2026-12-01T16:28:13Z"
  }
 ]

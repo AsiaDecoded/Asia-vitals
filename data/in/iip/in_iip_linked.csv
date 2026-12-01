@@ -200,7 +200,8 @@ date,freq,series,index_linked,yoy,base_year,calculated,yoy_mospi
 2026-06-01,M,general,124.8,8.8,2022-23,y,8.8
 2026-07-01,M,general,125.6,7.4,2022-23,y,7.4
 2026-08-01,M,general,123.1,7.8,2022-23,y,7.8
-2026-09-01,M,general,124.3,6.7,2022-23,y,6.7
+2026-09-01,M,general,123.8,6.3,2022-23,y,6.3
+2026-10-01,M,general,126.3,13.2,2022-23,y,13.2
 2012-04-01,M,manufacturing,72.263,,2011-12,y,
 2012-05-01,M,manufacturing,76.642,,2011-12,y,
 2012-06-01,M,manufacturing,75.693,,2011-12,y,
@@ -374,7 +375,8 @@ date,freq,series,index_linked,yoy,base_year,calculated,yoy_mospi
 2026-06-01,M,manufacturing,125.3,9.5,2022-23,y,9.5
 2026-07-01,M,manufacturing,128.4,8.2,2022-23,y,8.2
 2026-08-01,M,manufacturing,126.2,8.6,2022-23,y,8.6
-2026-09-01,M,manufacturing,128.0,7.6,2022-23,y,7.6
+2026-09-01,M,manufacturing,127.4,7.1,2022-23,y,7.1
+2026-10-01,M,manufacturing,128.6,14.3,2022-23,y,14.3
 2012-04-01,Q,general,73.876,,2011-12,y,
 2012-07-01,Q,general,72.382,,2011-12,y,
 2012-10-01,Q,general,74.478,,2011-12,y,
@@ -432,7 +434,7 @@ date,freq,series,index_linked,yoy,base_year,calculated,yoy_mospi
 2025-10-01,Q,general,116.567,4.3,2022-23,y,
 2026-01-01,Q,general,123.533,3.8,2022-23,y,
 2026-04-01,Q,general,121.833,6.2,2022-23,y,
-2026-07-01,Q,general,124.333,7.3,2022-23,y,
+2026-07-01,Q,general,124.167,7.1,2022-23,y,
 2012-04-01,Q,manufacturing,74.866,,2011-12,y,
 2012-07-01,Q,manufacturing,74.818,,2011-12,y,
 2012-10-01,Q,manufacturing,76.423,,2011-12,y,
@@ -490,4 +492,4 @@ date,freq,series,index_linked,yoy,base_year,calculated,yoy_mospi
 2025-10-01,Q,manufacturing,118.467,5.2,2022-23,y,
 2026-01-01,Q,manufacturing,124.867,4.7,2022-23,y,
 2026-04-01,Q,manufacturing,122.067,6.9,2022-23,y,
-2026-07-01,Q,manufacturing,127.533,8.1,2022-23,y,
+2026-07-01,Q,manufacturing,127.333,7.9,2022-23,y,

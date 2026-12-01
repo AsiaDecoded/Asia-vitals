@@ -1,11 +1,11 @@
 {
- "code": "T2026-09h306",
- "label": "2026-09",
- "latest_month": "2026-09-01",
+ "code": "T2026-10h309",
+ "label": "2026-10",
+ "latest_month": "2026-10-01",
  "source": "trade_cn",
  "table": "GACC monthly bulletin tables (2), (4), (14)",
- "processed_at": "2026-11-30T09:06:48Z",
- "rows": 2944,
+ "processed_at": "2026-12-01T16:45:46Z",
+ "rows": 2976,
  "warnings": [],
  "fetched": 6,
  "history": [
@@ -32,6 +32,10 @@
   {
    "code": "T2026-09h306",
    "processed_at": "2026-11-30T09:06:48Z"
+  },
+  {
+   "code": "T2026-10h309",
+   "processed_at": "2026-12-01T16:45:46Z"
   }
  ]
 }
