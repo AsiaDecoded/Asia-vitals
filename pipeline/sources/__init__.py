@@ -81,4 +81,5 @@ SOURCES = [
     "trade_comtrade",
     "oil_eia",
     "oil_crude",
+    "gdp_imf_asia",
 ]
