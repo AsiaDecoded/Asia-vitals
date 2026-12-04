@@ -1,6 +1,6 @@
 [
  {
-  "code": "O2026-10",
+  "code": "O2026-11",
   "label": "Crude oil imports",
   "latest": {
    "CN": "2026-10",
@@ -8,10 +8,10 @@
    "JP": "2026-10",
    "KR": "2026-10",
    "TH": "2026-09",
-   "VN": "2026-10"
+   "VN": "2026-11"
   },
   "source": "oil_crude",
   "table": "national sources (see the source's docstring)",
-  "processed_at": "2026-12-02T22:25:30Z"
+  "processed_at": "2026-12-04T02:02:32Z"
  }
 ]

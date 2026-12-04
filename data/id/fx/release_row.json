@@ -1,9 +1,9 @@
 [
  {
-  "code": "X2026-11-24",
-  "label": "BIS daily to 2026-11-24",
-  "latest_date": "2026-11-24",
+  "code": "X2026-12-01",
+  "label": "BIS daily to 2026-12-01",
+  "latest_date": "2026-12-01",
   "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.ID.IDR.A?format=csv",
-  "processed_at": "2026-11-27T08:40:55Z"
+  "processed_at": "2026-12-04T01:18:40Z"
  }
 ]

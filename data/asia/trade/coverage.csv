@@ -111,7 +111,7 @@ Exports: Asia: Singapore (f88),KR,exports,SG,TOTAL,,KCS 국가별 싱가포르,1
 Exports: Asia: Thailand (f89),KR,exports,TH,TOTAL,,KCS 국가별 태국,1990-01,2026-10,442
 Exports: Asia: Vietnam (f90),KR,exports,VN,TOTAL,,KCS 국가별 베트남,1990-01,2026-10,442
 Exports: USD,IN,exports,WLD,TOTAL,,TradeStat commoditywise HS2 total India's Total Export,2025-06,2026-09,16
-Exports: USD: United States,IN,exports,US,TOTAL,,TradeStat country_wise_all_commodities US,2025-07,2026-09,15
+Exports: USD: United States,IN,exports,US,TOTAL,,TradeStat country_wise_all_commodities US,2025-06,2026-09,16
 Exports: USD: China,IN,exports,CN,TOTAL,,TradeStat country_wise_all_commodities CN,2025-07,2026-09,15
 Exports: USD: Hong Kong SAR (China),IN,exports,HK,TOTAL,,TradeStat country_wise_all_commodities HK,2025-07,2026-09,15
 Exports: USD: Japan,IN,exports,JP,TOTAL,,TradeStat country_wise_all_commodities JP,2025-07,2026-09,15
@@ -235,7 +235,7 @@ Exports: USD: Malaysia,TH,exports,MY,TOTAL,,summarycountries MY MALAYSIA,1991-01
 Exports: USD: Philippines,TH,exports,PH,TOTAL,,summarycountries PH PHILIPPINES,1991-01,2026-10,430
 Exports: USD: Singapore,TH,exports,SG,TOTAL,,summarycountries SG SINGAPORE,1991-01,2026-10,430
 Exports: USD: Vietnam,TH,exports,VN,TOTAL,,summarycountries VN VIETNAM,1991-01,2026-10,430
-Exports,VN,exports,WLD,TOTAL,,NSO report 27.XK tháng TỔNG TRỊ GIÁ,2025-01,2026-10,7
+Exports,VN,exports,WLD,TOTAL,,NSO report 27.XK tháng TỔNG TRỊ GIÁ,2025-01,2026-11,8
 Exports: United States (f209),VN,exports,US,TOTAL,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,,,0
 Exports: China (f210),VN,exports,CN,TOTAL,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,,,0
 Exports: Hong Kong SAR (China) (f211),VN,exports,HK,TOTAL,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,,,0
@@ -482,7 +482,7 @@ Imports: USD: Malaysia,TH,imports,MY,TOTAL,,summarycountries MY MALAYSIA,1991-01
 Imports: USD: Philippines,TH,imports,PH,TOTAL,,summarycountries PH PHILIPPINES,1991-01,2026-10,430
 Imports: USD: Singapore,TH,imports,SG,TOTAL,,summarycountries SG SINGAPORE,1991-01,2026-10,430
 Imports: USD: Vietnam,TH,imports,VN,TOTAL,,summarycountries VN VIETNAM,1991-01,2026-10,430
-Imports,VN,imports,WLD,TOTAL,,NSO report 28.NK tháng TỔNG TRỊ GIÁ,2025-01,2026-10,7
+Imports,VN,imports,WLD,TOTAL,,NSO report 28.NK tháng TỔNG TRỊ GIÁ,2025-01,2026-11,8
 Imports: United States of America (f34),VN,imports,US,TOTAL,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,,,0
 Imports: China (f35),VN,imports,CN,TOTAL,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,,,0
 Imports: Hong Kong SAR (China) (f36),VN,imports,HK,TOTAL,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,Vietnam Customs not reachable from GitHub runners; NSO publishes no monthly partner table,,,0
@@ -589,10 +589,10 @@ Re-Exports: Electronic Products (EP): Total (f35),SG,re_exports,WLD,electronic_p
 "HS2022 Exports: USD: Other Office Machines (For Example, Hectograph or Stencil Duplicating Machines, Addressing Machines, Automatic Banknote Dispensers, Coin-Sorting Machines, Coin-Counting or Wrapping Machines, Pencil-Sharpening Machines, Perforating or Stapling Machines).",TH,exports,WLD,HS8472,,exportharmonizecountries hs_code=8472: sum of all countries,2012-01,2026-10,178
 "HS2022 Exports: USD: Machinery, Plant or Laboratory Equipment, Whether or Not Electrically Heated (Excluding Furnaces, Ovens and Other Equipment of Heading 85.14), for the Treatment of Materials by A Process Involving A Change of Temperature Such As Heating, Cooking, Roasting,",TH,exports,WLD,HS8419,,exportharmonizecountries hs_code=8419: sum of all countries,2012-01,2026-10,178
 "HS2022 Exports: USD: Calculating Machines and Pocket-Size Data Recording, Reproducing and Displaying Machines With Calculating Functions ; Accounting Machines, Postage-Franking Machines, Ticket-Issuing Machines and Similar Machines, Incorporating A Calculating Device ; Cash",TH,exports,WLD,HS8470,,exportharmonizecountries hs_code=8470: sum of all countries,2012-01,2026-10,178
-Exports: Insulated Wires and Cables,VN,exports,WLD,wires_cables,,NSO report 27.XK tháng Dây điện và cáp điện,2025-01,2026-10,7
-"Exports: Still Image, Video Cameras and Parts Thereof",VN,exports,WLD,cameras,,"NSO report 27.XK tháng Máy ảnh, máy quay phim và linh kiện",2025-01,2026-10,7
-Exports: Computer & Electronic Components,VN,exports,WLD,computers_electronics,,"NSO report 27.XK tháng Điện tử, máy tính và linh kiện",2025-01,2026-10,7
-Exports: Telephones & Spare Parts,VN,exports,WLD,phones,,NSO report 27.XK tháng Điện thoại các loại và linh kiện,2025-01,2026-10,7
+Exports: Insulated Wires and Cables,VN,exports,WLD,wires_cables,,NSO report 27.XK tháng Dây điện và cáp điện,2025-01,2026-11,8
+"Exports: Still Image, Video Cameras and Parts Thereof",VN,exports,WLD,cameras,,"NSO report 27.XK tháng Máy ảnh, máy quay phim và linh kiện",2025-01,2026-11,8
+Exports: Computer & Electronic Components,VN,exports,WLD,computers_electronics,,"NSO report 27.XK tháng Điện tử, máy tính và linh kiện",2025-01,2026-11,8
+Exports: Telephones & Spare Parts,VN,exports,WLD,phones,,NSO report 27.XK tháng Điện thoại các loại và linh kiện,2025-01,2026-11,8
 Exports: World: Office Machines; Not Elsewhere Classified (f28),VN,exports,WLD,HS8472,no monthly HS table from Vietnam Customs reachable,no monthly HS table from Vietnam Customs reachable,,,0
 "Exports: World: Electrical Machinery and Equipment and Parts Thereof; Sound Recorders and Reproducers; Television Image and Sound Recorders and Reproducers, Parts and Accessories of Such Articles (f29)",VN,exports,WLD,HS85,no monthly HS table from Vietnam Customs reachable,no monthly HS table from Vietnam Customs reachable,,,0
 "Exports: World: Machinery; Parts and Accessories (Other Than Covers, Carrying Cases and The Like) Suitable For Use Solely or Principally With Machines of Headings 84.70 To 84.72 (f30)",VN,exports,WLD,HS8473,no monthly HS table from Vietnam Customs reachable,no monthly HS table from Vietnam Customs reachable,,,0
@@ -603,14 +603,14 @@ Exports: World: Office Machines; Not Elsewhere Classified (f28),VN,exports,WLD,H
 Import: RI: USD: Mineral Products: Petroleum,TW,imports,WLD,mineral_products,,i9122 5.礦產品,2001-01,2026-10,310
 "Imports: World: Oils; Petroleum Oils and Oils Obtained From Bituminous Minerals, Crude (f4)",JP,imports,WLD,crude_oil,,d61ma 原油及び粗油 (30301),1988-01,2026-10,466
 Energy Imports Value: Crude Petroleum,KR,imports,WLD,crude_oil,KCS energy imports: needs a data.go.kr key,KCS energy imports: needs a data.go.kr key,,,0
-"Import: USD: Petroleum Oils And Oils Obtained From Bituminous Minerals, Crude",IN,imports,WLD,HS2709,,TradeStat commoditywise HS4 2709 PETROLEUM OILS AND OILS OBTAINED FROM BITUMINOUS M,2025-07,2026-09,15
+"Import: USD: Petroleum Oils And Oils Obtained From Bituminous Minerals, Crude",IN,imports,WLD,HS2709,,TradeStat commoditywise HS4 2709 PETROLEUM OILS AND OILS OBTAINED FROM BITUMINOUS M,2025-06,2026-09,16
 Import: cif: OG: Crude Oil,ID,imports,WLD,HS2709,,no national series collected,,,0
 "Imports: Petroleum Oils And Oils Obtained From Bituminous Minerals, Crude (f5) (f6)",MY,imports,WLD,HS2709,,no national series collected,,,0
 "Imports: Petroleum Oils & Oils Obtained from Bituminous Minerals, Crude (f9)",PH,imports,WLD,HS2709,,"OpenSTAT CIF 2026: codes 2709*, all countries (calculated)",2026-01,2026-10,10
-Imports: Petroleum Oils & Oils From Bituminous Minerals Crude (f1) (f2),SG,imports,WLD,HS2709,,T010001 IMPORTS WORLD HS 2709,2021-01,2026-10,70
-Imports: World: Petroleum Oils and Oils Obtained From Bituminous Minerals; Crude (f8),SG,imports,WLD,HS2709,,T010001 IMPORTS WORLD HS 2709,2021-01,2026-10,70
+Imports: Petroleum Oils & Oils From Bituminous Minerals Crude (f1) (f2),SG,imports,WLD,HS2709,,T010001 IMPORTS WORLD HS 2709,2020-11,2026-10,72
+Imports: World: Petroleum Oils and Oils Obtained From Bituminous Minerals; Crude (f8),SG,imports,WLD,HS2709,,T010001 IMPORTS WORLD HS 2709,2020-11,2026-10,72
 "HS2022 Imports: Petroleum Oils and Oils Obtained from Bituminous Minerals, Crude (f3)",TH,imports,WLD,HS2709,,importharmonizecountries hs_code=2709: sum of all countries,2010-01,2026-10,202
-Imports: Crude Oil (f11),VN,imports,WLD,crude_oil,,NSO report 28.NK tháng Dầu thô,2025-01,2026-10,7
+Imports: Crude Oil (f11),VN,imports,WLD,crude_oil,,NSO report 28.NK tháng Dầu thô,2025-01,2026-11,8
 "CN: Import: HS 4: Petroleum Oils and Oils Obtained from Bituminous Minerals, Other Than Crude; Preparations Not Elsewhere Specified or Included, Containing by Weight 70% or More of Petroleum Oils or of Oils Obtained from Bituminous Minerals, These Oils Being the Basic Constituents of the Preparations; Waste Oils.",CN,imports,WLD,petroleum_products,,bulletin (14) Refined petroleum products,2018-01,2026-10,99
 "Imports: World: Petroleum Oils and Oils From Bituminous Minerals, Not Crude; Preparations N.E.C, Containing By Weight 70% or More of Petroleum Oils or Oils From Bituminous Minerals; These Being The Basic Constituents of The Preparations; Waste Oils (f7)",HK,imports,WLD,HS2710,,"IDDS ttype 1 HS4 2710 PETROLEUM OILS AND OILS OBTAINED FROM BITUMINOUS MINERALS, O",2012-01,2026-10,178
 Import: RI: USD: Diesel Fuel,TW,imports,WLD,diesel,,i9162 柴油,2001-01,2026-10,270
@@ -618,11 +618,11 @@ Import: RI: USD: Diesel Fuel,TW,imports,WLD,diesel,,i9162 柴油,2001-01,2026-10
 Import: RI: USD: Liquefied Natural Gas,TW,imports,WLD,lng,,i9162 液化天然氣,2001-01,2026-10,310
 "Imports: World: Petroleum Oils and Oils From Bituminous Minerals, Not Crude; Preparations N.E.C, Containing By Weight 70% or More of Petroleum Oils or Oils From Bituminous Minerals; These Being The Basic Constituents of The Preparations; Waste Oils (f2)",JP,imports,WLD,petroleum_products,,d61ma 石油製品 (30303),1988-01,2026-10,466
 Imports: KCS: Ind Materials and Fuels: Fuels,KR,imports,WLD,kcs_fuels,KCS grouping: needs a data.go.kr key,KCS grouping: needs a data.go.kr key,,,0
-Import: USD: Petroleum Oilsand Oils Obtnd Frm Bitmns Mnrlother Than Crude Prpn Nes:Cntng70% Or Moreby Weight Of These Oils,IN,imports,WLD,HS2710,,TradeStat commoditywise HS4 2710 PETROLEUM OILSAND OILS OBTND FRM BITMNS MNRLOTHER ,2025-07,2026-09,15
+Import: USD: Petroleum Oilsand Oils Obtnd Frm Bitmns Mnrlother Than Crude Prpn Nes:Cntng70% Or Moreby Weight Of These Oils,IN,imports,WLD,HS2710,,TradeStat commoditywise HS4 2710 PETROLEUM OILSAND OILS OBTND FRM BITMNS MNRLOTHER ,2025-06,2026-09,16
 Import: cif: Oil and Gas: Oil Products,ID,imports,WLD,HS2710,,no national series collected,,,0
 "Imports: Petroleum Oils and Oils Obtained From Bituminous Minerals, Other Than Crude: Minerals, These Oils Being The Basic Constituents of The Preparations: Waste Oils (f3)",MY,imports,WLD,HS2710,,no national series collected,,,0
 "Imports: Petroleum Oils & Oils Obtained from Bituminous Minerals, Other than Crude; Preparations Not Elsewhere Specified or Included, Containing by Weight 70 % or More of Petroleum Oils or of Oils Obtained from Bituminous Minerals, these Oils Being the Basic Constituents of the Preparations; Waste Oils",PH,imports,WLD,HS2710,,"OpenSTAT CIF 2026: codes 2710*, all countries (calculated)",2026-01,2026-10,10
-Imports: Petroleum Oils & Oils From Bituminous Minerals Not Crude & Preparations Nes Containing by Weight 70% or More of Petroleum Oils or of Oils From Bituminous Minerals & Waste Oils (f4),SG,imports,WLD,HS2710,,T010001 IMPORTS WORLD HS 2710,2021-01,2026-10,70
-"Imports: World: Petroleum Oils and Oils From Bituminous Minerals, Not Crude; Preparations N.E.C, Containing By Weight 70% or More of Petroleum Oils or Oils From Bituminous Minerals; These Being The Basic Constituents of The Preparations; Waste Oils (f5)",SG,imports,WLD,HS2710,,T010001 IMPORTS WORLD HS 2710,2021-01,2026-10,70
+Imports: Petroleum Oils & Oils From Bituminous Minerals Not Crude & Preparations Nes Containing by Weight 70% or More of Petroleum Oils or of Oils From Bituminous Minerals & Waste Oils (f4),SG,imports,WLD,HS2710,,T010001 IMPORTS WORLD HS 2710,2020-11,2026-10,72
+"Imports: World: Petroleum Oils and Oils From Bituminous Minerals, Not Crude; Preparations N.E.C, Containing By Weight 70% or More of Petroleum Oils or Oils From Bituminous Minerals; These Being The Basic Constituents of The Preparations; Waste Oils (f5)",SG,imports,WLD,HS2710,,T010001 IMPORTS WORLD HS 2710,2020-11,2026-10,72
 "HS2022 Imports: Petroleum Oils and Oils Obtained from Bituminous Minerals, Other Than Crude; Preparations Not Elsewhere Specified or Included, Containing by Weight 70% or More of Petroleum Oils or of Oils Obtained from Bituminous Minerals, These Oils Being the Basic Con (f6)",TH,imports,WLD,HS2710,,importharmonizecountries hs_code=2710: sum of all countries,2010-01,2026-10,202
-Imports: Petroleum Products,VN,imports,WLD,petroleum_products,,NSO report 28.NK tháng Xăng dầu,2025-01,2026-10,7
+Imports: Petroleum Products,VN,imports,WLD,petroleum_products,,NSO report 28.NK tháng Xăng dầu,2025-01,2026-11,8

@@ -1,15 +1,13 @@
 {
- "code": "E2026-11-26-8069f6",
- "label": "CNBC daily closes to 2026-11-26",
- "latest_date": "2026-11-26",
+ "code": "E2026-12-03-99d810",
+ "label": "CNBC daily closes to 2026-12-03",
+ "latest_date": "2026-12-03",
  "economies": "JP KR TW HK CN IN ID TH MY SG PH VN US USN",
- "processed_at": "2026-11-27T08:44:16Z",
+ "processed_at": "2026-12-04T01:21:30Z",
  "rows": 14,
- "warnings": [
-  "latest dates differ: US 2026-11-25, USN 2026-11-25"
- ],
- "fingerprint": "8069f6f819884d78",
- "long_rows": 121008,
+ "warnings": [],
+ "fingerprint": "99d810870b60bc9f",
+ "long_rows": 121080,
  "tickers": {
   "JP": "cnbc:.N225",
   "KR": "cnbc:.KS11",
@@ -82,6 +80,10 @@
   {
    "code": "E2026-11-26-8069f6",
    "processed_at": "2026-11-27T08:44:16Z"
+  },
+  {
+   "code": "E2026-12-03-99d810",
+   "processed_at": "2026-12-04T01:21:30Z"
   }
  ]
 }

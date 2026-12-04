@@ -5,7 +5,7 @@
  "source": "trade_hk",
  "backfill_complete": true,
  "table": "C&SD Trade-IDDS API",
- "processed_at": "2026-12-02T21:57:13Z",
+ "processed_at": "2026-12-04T01:32:56Z",
  "rows": 30120,
  "warnings": [],
  "fetched": 32,
@@ -20,7 +20,7 @@
   },
   {
    "code": "T2026-10",
-   "processed_at": "2026-12-02T21:57:13Z"
+   "processed_at": "2026-12-04T01:32:56Z"
   }
  ]
 }

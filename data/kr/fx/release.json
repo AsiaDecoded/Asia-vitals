@@ -1,16 +1,16 @@
 {
- "code": "X2026-11-24",
- "label": "BIS daily to 2026-11-24",
- "latest_date": "2026-11-24",
+ "code": "X2026-12-01",
+ "label": "BIS daily to 2026-12-01",
+ "latest_date": "2026-12-01",
  "currency": "KRW",
  "unit": "Korean won per US dollar",
  "first_date": "1964-05-04",
  "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.KR.KRW.A?format=csv",
- "processed_at": "2026-11-27T08:41:37Z",
- "rows": 16581,
+ "processed_at": "2026-12-04T01:20:07Z",
+ "rows": 16586,
  "warnings": [],
- "fingerprint": "70b918029b22c1eb",
- "long_rows": 16581,
+ "fingerprint": "40103289f8c7c1fa",
+ "long_rows": 16586,
  "history": [
   {
    "code": "X2026-10-27",
@@ -31,6 +31,10 @@
   {
    "code": "X2026-11-24",
    "processed_at": "2026-11-27T08:41:37Z"
+  },
+  {
+   "code": "X2026-12-01",
+   "processed_at": "2026-12-04T01:20:07Z"
   }
  ]
 }

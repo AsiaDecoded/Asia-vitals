@@ -1,16 +1,16 @@
 {
- "code": "X2026-11-24",
- "label": "BIS daily to 2026-11-24",
- "latest_date": "2026-11-24",
+ "code": "X2026-12-01",
+ "label": "BIS daily to 2026-12-01",
+ "latest_date": "2026-12-01",
  "currency": "CNY",
  "unit": "Chinese renminbi per US dollar",
  "first_date": "1981-01-02",
  "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.CN.CNY.A?format=csv",
- "processed_at": "2026-11-27T08:42:17Z",
- "rows": 11596,
+ "processed_at": "2026-12-04T01:20:32Z",
+ "rows": 11601,
  "warnings": [],
- "fingerprint": "b010a9d770ae324c",
- "long_rows": 11596,
+ "fingerprint": "a2040aa083c45c60",
+ "long_rows": 11601,
  "history": [
   {
    "code": "X2026-10-27",
@@ -31,6 +31,10 @@
   {
    "code": "X2026-11-24",
    "processed_at": "2026-11-27T08:42:17Z"
+  },
+  {
+   "code": "X2026-12-01",
+   "processed_at": "2026-12-04T01:20:32Z"
   }
  ]
 }

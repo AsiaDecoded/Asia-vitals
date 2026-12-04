@@ -9583,6 +9583,27 @@ KR,imports,WLD,TOTAL,2022,731361.419922,,H6,UN Comtrade C/A/HS reporter 410 part
 KR,imports,WLD,TOTAL,2023,642549.800743,,H6,UN Comtrade C/A/HS reporter 410 partner 0 cmd TOTAL flow M
 KR,imports,WLD,TOTAL,2024,631727.134467,,H6,UN Comtrade C/A/HS reporter 410 partner 0 cmd TOTAL flow M
 KR,imports,WLD,TOTAL,2025,631585.806009,,H6,UN Comtrade C/A/HS reporter 410 partner 0 cmd TOTAL flow M
+MY,domestic_exports,CN,TOTAL,2025,36403.709615,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow DX
+MY,domestic_exports,EU,TOTAL,2025,26539.221501,y,,UN Comtrade: sum of the 27 EU members (calculated)
+MY,domestic_exports,HK,TOTAL,2025,13725.700374,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow DX
+MY,domestic_exports,ID,TOTAL,2025,6620.990787,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow DX
+MY,domestic_exports,IN,TOTAL,2025,10596.125629,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow DX
+MY,domestic_exports,JP,TOTAL,2025,15932.184158,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow DX
+MY,domestic_exports,KR,TOTAL,2025,10275.330012,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow DX
+MY,domestic_exports,PH,TOTAL,2025,5140.953122,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow DX
+MY,domestic_exports,SG,TOTAL,2025,35639.765648,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow DX
+MY,domestic_exports,TH,TOTAL,2025,12722.678626,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow DX
+MY,domestic_exports,US,TOTAL,2025,48619.016582,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow DX
+MY,domestic_exports,VN,TOTAL,2025,9689.859135,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow DX
+MY,domestic_exports,WLD,HS2709,2025,4398.558063,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow DX
+MY,domestic_exports,WLD,HS2710,2025,8206.955903,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow DX
+MY,domestic_exports,WLD,HS8419,2025,339.093495,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow DX
+MY,domestic_exports,WLD,HS8470,2025,60.295622,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow DX
+MY,domestic_exports,WLD,HS8471,2025,11586.100859,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow DX
+MY,domestic_exports,WLD,HS8472,2025,11.283319,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow DX
+MY,domestic_exports,WLD,HS8473,2025,3865.25779,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow DX
+MY,domestic_exports,WLD,HS85,2025,103734.998336,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow DX
+MY,domestic_exports,WLD,TOTAL,2025,290480.631302,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow DX
 MY,exports,CN,TOTAL,1989,480.818257,,H0,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow X
 MY,exports,CN,TOTAL,1990,619.462461,,H0,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow X
 MY,exports,CN,TOTAL,1991,640.036183,,H0,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow X
@@ -9619,7 +9640,7 @@ MY,exports,CN,TOTAL,2021,46351.724875,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,exports,CN,TOTAL,2022,47843.004759,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow X
 MY,exports,CN,TOTAL,2023,42145.127267,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow X
 MY,exports,CN,TOTAL,2024,41008.240379,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow X
-MY,exports,CN,TOTAL,2025,52294.36244,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow X
+MY,exports,CN,TOTAL,2025,44349.036607,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow X
 MY,exports,EU,TOTAL,1996,8219.447793,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,exports,EU,TOTAL,1997,8943.947067,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,exports,EU,TOTAL,1998,9522.065575,y,,UN Comtrade: sum of the 27 EU members (calculated)
@@ -9649,7 +9670,7 @@ MY,exports,EU,TOTAL,2021,25159.11785,y,,UN Comtrade: sum of the 27 EU members (c
 MY,exports,EU,TOTAL,2022,29241.483696,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,exports,EU,TOTAL,2023,24881.739036,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,exports,EU,TOTAL,2024,25324.47126,y,,UN Comtrade: sum of the 27 EU members (calculated)
-MY,exports,EU,TOTAL,2025,34203.378322,y,,UN Comtrade: sum of the 27 EU members (calculated)
+MY,exports,EU,TOTAL,2025,30371.300287,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,exports,HK,TOTAL,1989,769.901261,,H0,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow X
 MY,exports,HK,TOTAL,1990,933.617559,,H0,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow X
 MY,exports,HK,TOTAL,1991,1153.011476,,H0,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow X
@@ -9686,7 +9707,7 @@ MY,exports,HK,TOTAL,2021,18494.037029,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,exports,HK,TOTAL,2022,21737.858534,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow X
 MY,exports,HK,TOTAL,2023,19698.224011,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow X
 MY,exports,HK,TOTAL,2024,19411.764754,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow X
-MY,exports,HK,TOTAL,2025,31313.123028,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow X
+MY,exports,HK,TOTAL,2025,22519.412047,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow X
 MY,exports,ID,TOTAL,1989,413.979785,,H0,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow X
 MY,exports,ID,TOTAL,1990,342.235298,,H0,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow X
 MY,exports,ID,TOTAL,1991,503.643228,,H0,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow X
@@ -9723,7 +9744,7 @@ MY,exports,ID,TOTAL,2021,9465.142518,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,exports,ID,TOTAL,2022,12664.226165,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow X
 MY,exports,ID,TOTAL,2023,11162.55598,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow X
 MY,exports,ID,TOTAL,2024,11888.026303,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow X
-MY,exports,ID,TOTAL,2025,17424.947968,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow X
+MY,exports,ID,TOTAL,2025,12022.969556,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow X
 MY,exports,IN,TOTAL,1989,333.392877,,H0,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow X
 MY,exports,IN,TOTAL,1990,477.740928,,H0,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow X
 MY,exports,IN,TOTAL,1991,317.827541,,H0,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow X
@@ -9760,7 +9781,7 @@ MY,exports,IN,TOTAL,2021,10905.264687,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,exports,IN,TOTAL,2022,12442.889567,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow X
 MY,exports,IN,TOTAL,2023,9984.902056,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow X
 MY,exports,IN,TOTAL,2024,11391.187905,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow X
-MY,exports,IN,TOTAL,2025,13912.309104,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow X
+MY,exports,IN,TOTAL,2025,12254.217519,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow X
 MY,exports,JP,TOTAL,1989,4026.999657,,H0,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow X
 MY,exports,JP,TOTAL,1990,4655.906115,,H0,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow X
 MY,exports,JP,TOTAL,1991,5394.306521,,H0,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow X
@@ -9797,7 +9818,7 @@ MY,exports,JP,TOTAL,2021,18166.720215,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,exports,JP,TOTAL,2022,22416.749635,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow X
 MY,exports,JP,TOTAL,2023,18791.083935,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow X
 MY,exports,JP,TOTAL,2024,18052.530591,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow X
-MY,exports,JP,TOTAL,2025,19870.840562,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow X
+MY,exports,JP,TOTAL,2025,17901.512578,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow X
 MY,exports,KR,TOTAL,1989,1258.086198,,H0,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow X
 MY,exports,KR,TOTAL,1990,1359.831837,,H0,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow X
 MY,exports,KR,TOTAL,1991,1515.257065,,H0,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow X
@@ -9834,7 +9855,7 @@ MY,exports,KR,TOTAL,2021,9087.297935,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,exports,KR,TOTAL,2022,12475.676294,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow X
 MY,exports,KR,TOTAL,2023,12251.988522,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow X
 MY,exports,KR,TOTAL,2024,11789.383055,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow X
-MY,exports,KR,TOTAL,2025,14397.19445,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow X
+MY,exports,KR,TOTAL,2025,12336.262394,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow X
 MY,exports,PH,TOTAL,1989,325.395027,,H0,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow X
 MY,exports,PH,TOTAL,1990,393.765858,,H0,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow X
 MY,exports,PH,TOTAL,1991,330.100236,,H0,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow X
@@ -9871,7 +9892,7 @@ MY,exports,PH,TOTAL,2021,5459.821685,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,exports,PH,TOTAL,2022,6415.430808,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow X
 MY,exports,PH,TOTAL,2023,5798.651241,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow X
 MY,exports,PH,TOTAL,2024,6078.958498,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow X
-MY,exports,PH,TOTAL,2025,7014.125992,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow X
+MY,exports,PH,TOTAL,2025,6077.539634,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow X
 MY,exports,SG,TOTAL,1989,4946.637889,,H0,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow X
 MY,exports,SG,TOTAL,1990,6708.534164,,H0,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow X
 MY,exports,SG,TOTAL,1991,8006.582451,,H0,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow X
@@ -9908,7 +9929,7 @@ MY,exports,SG,TOTAL,2021,41847.308487,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,exports,SG,TOTAL,2022,52824.251487,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow X
 MY,exports,SG,TOTAL,2023,48092.32274,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow X
 MY,exports,SG,TOTAL,2024,50446.147532,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow X
-MY,exports,SG,TOTAL,2025,81129.634102,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow X
+MY,exports,SG,TOTAL,2025,58384.700807,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow X
 MY,exports,TH,TOTAL,1989,614.959962,,H0,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow X
 MY,exports,TH,TOTAL,1990,1031.86325,,H0,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow X
 MY,exports,TH,TOTAL,1991,1095.131375,,H0,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow X
@@ -9945,7 +9966,7 @@ MY,exports,TH,TOTAL,2021,12646.128852,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,exports,TH,TOTAL,2022,14943.37997,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow X
 MY,exports,TH,TOTAL,2023,12873.639855,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow X
 MY,exports,TH,TOTAL,2024,12888.705828,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow X
-MY,exports,TH,TOTAL,2025,17148.501688,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow X
+MY,exports,TH,TOTAL,2025,14935.590345,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow X
 MY,exports,US,TOTAL,1989,4682.490131,,H0,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow X
 MY,exports,US,TOTAL,1990,4989.495621,,H0,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow X
 MY,exports,US,TOTAL,1991,5811.488077,,H0,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow X
@@ -9982,7 +10003,7 @@ MY,exports,US,TOTAL,2021,34366.250028,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,exports,US,TOTAL,2022,38025.492595,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow X
 MY,exports,US,TOTAL,2023,35455.220163,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow X
 MY,exports,US,TOTAL,2024,43434.916631,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow X
-MY,exports,US,TOTAL,2025,60804.442046,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow X
+MY,exports,US,TOTAL,2025,54711.729927,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow X
 MY,exports,VN,TOTAL,1989,10.798589,,H0,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow X
 MY,exports,VN,TOTAL,1990,6.368394,,H0,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow X
 MY,exports,VN,TOTAL,1991,23.282404,,H0,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow X
@@ -10019,7 +10040,7 @@ MY,exports,VN,TOTAL,2021,10982.097604,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,exports,VN,TOTAL,2022,12184.086591,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow X
 MY,exports,VN,TOTAL,2023,11404.596587,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow X
 MY,exports,VN,TOTAL,2024,11769.352746,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow X
-MY,exports,VN,TOTAL,2025,16219.327654,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow X
+MY,exports,VN,TOTAL,2025,12954.593573,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow X
 MY,exports,WLD,HS2709,1989,2935.793606,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow X
 MY,exports,WLD,HS2709,1990,3946.944312,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow X
 MY,exports,WLD,HS2709,1991,3716.866908,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow X
@@ -10056,7 +10077,7 @@ MY,exports,WLD,HS2709,2021,5235.448094,,H5,UN Comtrade C/A/HS reporter 458 partn
 MY,exports,WLD,HS2709,2022,8003.751457,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow X
 MY,exports,WLD,HS2709,2023,7004.160187,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow X
 MY,exports,WLD,HS2709,2024,6238.601097,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow X
-MY,exports,WLD,HS2709,2025,6671.562171,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow X
+MY,exports,WLD,HS2709,2025,5535.060186,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow X
 MY,exports,WLD,HS2710,1989,336.362483,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow X
 MY,exports,WLD,HS2710,1990,429.742891,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow X
 MY,exports,WLD,HS2710,1991,372.697738,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow X
@@ -10093,7 +10114,7 @@ MY,exports,WLD,HS2710,2021,20795.085458,,H5,UN Comtrade C/A/HS reporter 458 part
 MY,exports,WLD,HS2710,2022,34045.336868,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow X
 MY,exports,WLD,HS2710,2023,29353.596504,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow X
 MY,exports,WLD,HS2710,2024,25701.023343,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow X
-MY,exports,WLD,HS2710,2025,36417.854181,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow X
+MY,exports,WLD,HS2710,2025,22312.405437,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow X
 MY,exports,WLD,HS8419,1989,6.808162,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow X
 MY,exports,WLD,HS8419,1990,11.460906,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow X
 MY,exports,WLD,HS8419,1991,11.468721,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow X
@@ -10130,7 +10151,7 @@ MY,exports,WLD,HS8419,2021,353.91223,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,exports,WLD,HS8419,2022,479.588391,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow X
 MY,exports,WLD,HS8419,2023,329.531461,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow X
 MY,exports,WLD,HS8419,2024,287.354391,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow X
-MY,exports,WLD,HS8419,2025,398.761247,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow X
+MY,exports,WLD,HS8419,2025,368.927375,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow X
 MY,exports,WLD,HS8470,1989,30.596062,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow X
 MY,exports,WLD,HS8470,1990,66.431851,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow X
 MY,exports,WLD,HS8470,1991,109.324568,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow X
@@ -10167,7 +10188,7 @@ MY,exports,WLD,HS8470,2021,50.48138,,H5,UN Comtrade C/A/HS reporter 458 partner 
 MY,exports,WLD,HS8470,2022,53.211361,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow X
 MY,exports,WLD,HS8470,2023,38.152099,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow X
 MY,exports,WLD,HS8470,2024,29.259477,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow X
-MY,exports,WLD,HS8470,2025,62.438109,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow X
+MY,exports,WLD,HS8470,2025,61.366867,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow X
 MY,exports,WLD,HS8471,1989,25.499072,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow X
 MY,exports,WLD,HS8471,1990,30.752419,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow X
 MY,exports,WLD,HS8471,1991,78.278596,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow X
@@ -10204,7 +10225,7 @@ MY,exports,WLD,HS8471,2021,6295.455762,,H5,UN Comtrade C/A/HS reporter 458 partn
 MY,exports,WLD,HS8471,2022,7433.344885,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow X
 MY,exports,WLD,HS8471,2023,6439.527428,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow X
 MY,exports,WLD,HS8471,2024,10883.848883,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow X
-MY,exports,WLD,HS8471,2025,19211.656989,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow X
+MY,exports,WLD,HS8471,2025,15398.879112,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow X
 MY,exports,WLD,HS8472,1989,0.558811,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow X
 MY,exports,WLD,HS8472,1990,4.430438,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow X
 MY,exports,WLD,HS8472,1991,9.540819,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow X
@@ -10241,7 +10262,7 @@ MY,exports,WLD,HS8472,2021,12.071677,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,exports,WLD,HS8472,2022,12.140143,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow X
 MY,exports,WLD,HS8472,2023,14.298932,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow X
 MY,exports,WLD,HS8472,2024,15.929197,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow X
-MY,exports,WLD,HS8472,2025,12.394399,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow X
+MY,exports,WLD,HS8472,2025,11.838859,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow X
 MY,exports,WLD,HS8473,1989,182.760895,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow X
 MY,exports,WLD,HS8473,1990,573.53329,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow X
 MY,exports,WLD,HS8473,1991,1183.062242,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow X
@@ -10278,7 +10299,7 @@ MY,exports,WLD,HS8473,2021,2457.858003,,H5,UN Comtrade C/A/HS reporter 458 partn
 MY,exports,WLD,HS8473,2022,2584.201274,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow X
 MY,exports,WLD,HS8473,2023,2112.362135,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow X
 MY,exports,WLD,HS8473,2024,2376.139223,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow X
-MY,exports,WLD,HS8473,2025,5297.021138,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow X
+MY,exports,WLD,HS8473,2025,4581.13952,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow X
 MY,exports,WLD,HS85,1989,6812.020863,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow X
 MY,exports,WLD,HS85,1990,8521.303177,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow X
 MY,exports,WLD,HS85,1991,10606.61228,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow X
@@ -10315,7 +10336,7 @@ MY,exports,WLD,HS85,2021,102888.158649,,H5,UN Comtrade C/A/HS reporter 458 partn
 MY,exports,WLD,HS85,2022,128248.555218,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow X
 MY,exports,WLD,HS85,2023,119041.955238,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow X
 MY,exports,WLD,HS85,2024,121185.101721,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow X
-MY,exports,WLD,HS85,2025,199678.189023,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow X
+MY,exports,WLD,HS85,2025,151706.595922,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow X
 MY,exports,WLD,TOTAL,1989,25048.247068,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow X
 MY,exports,WLD,TOTAL,1990,29453.208697,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow X
 MY,exports,WLD,TOTAL,1991,34347.75543,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow X
@@ -10352,7 +10373,7 @@ MY,exports,WLD,TOTAL,2021,299230.434394,,H5,UN Comtrade C/A/HS reporter 458 part
 MY,exports,WLD,TOTAL,2022,352188.166341,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow X
 MY,exports,WLD,TOTAL,2023,312605.385582,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow X
 MY,exports,WLD,TOTAL,2024,329454.027092,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow X
-MY,exports,WLD,TOTAL,2025,462339.259949,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow X
+MY,exports,WLD,TOTAL,2025,376409.950687,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow X
 MY,imports,CN,TOTAL,1989,609.451004,,H0,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow M
 MY,imports,CN,TOTAL,1990,562.412522,,H0,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow M
 MY,imports,CN,TOTAL,1991,804.270805,,H0,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow M
@@ -10389,7 +10410,7 @@ MY,imports,CN,TOTAL,2021,55269.888372,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,CN,TOTAL,2022,62674.085248,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow M
 MY,imports,CN,TOTAL,2023,56708.86876,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow M
 MY,imports,CN,TOTAL,2024,64777.833654,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow M
-MY,imports,CN,TOTAL,2025,82624.501133,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow M
+MY,imports,CN,TOTAL,2025,82624.502872,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow M
 MY,imports,EU,TOTAL,1996,9462.131421,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,imports,EU,TOTAL,1997,9318.503291,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,imports,EU,TOTAL,1998,5767.129177,y,,UN Comtrade: sum of the 27 EU members (calculated)
@@ -10419,7 +10440,7 @@ MY,imports,EU,TOTAL,2021,18497.420414,y,,UN Comtrade: sum of the 27 EU members (
 MY,imports,EU,TOTAL,2022,20490.283149,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,imports,EU,TOTAL,2023,20571.163727,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,imports,EU,TOTAL,2024,22524.541079,y,,UN Comtrade: sum of the 27 EU members (calculated)
-MY,imports,EU,TOTAL,2025,23133.186477,y,,UN Comtrade: sum of the 27 EU members (calculated)
+MY,imports,EU,TOTAL,2025,23133.186971,y,,UN Comtrade: sum of the 27 EU members (calculated)
 MY,imports,HK,TOTAL,1989,462.71652,,H0,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow M
 MY,imports,HK,TOTAL,1990,557.871506,,H0,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow M
 MY,imports,HK,TOTAL,1991,749.053882,,H0,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow M
@@ -10456,7 +10477,7 @@ MY,imports,HK,TOTAL,2021,4254.236611,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,imports,HK,TOTAL,2022,3998.605553,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow M
 MY,imports,HK,TOTAL,2023,3342.762959,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow M
 MY,imports,HK,TOTAL,2024,3639.162381,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow M
-MY,imports,HK,TOTAL,2025,4770.244675,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow M
+MY,imports,HK,TOTAL,2025,4770.244775,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow M
 MY,imports,ID,TOTAL,1989,346.023448,,H0,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow M
 MY,imports,ID,TOTAL,1990,316.004587,,H0,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow M
 MY,imports,ID,TOTAL,1991,505.190109,,H0,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow M
@@ -10493,7 +10514,7 @@ MY,imports,ID,TOTAL,2021,13487.958892,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,ID,TOTAL,2022,16806.851272,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow M
 MY,imports,ID,TOTAL,2023,13222.041072,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow M
 MY,imports,ID,TOTAL,2024,13521.946585,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow M
-MY,imports,ID,TOTAL,2025,14657.047453,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow M
+MY,imports,ID,TOTAL,2025,14657.047772,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow M
 MY,imports,IN,TOTAL,1989,165.081375,,H0,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow M
 MY,imports,IN,TOTAL,1990,214.408453,,H0,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow M
 MY,imports,IN,TOTAL,1991,284.191697,,H0,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow M
@@ -10530,7 +10551,7 @@ MY,imports,IN,TOTAL,2021,5920.421404,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,imports,IN,TOTAL,2022,7143.25675,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow M
 MY,imports,IN,TOTAL,2023,6543.946328,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow M
 MY,imports,IN,TOTAL,2024,6850.146107,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow M
-MY,imports,IN,TOTAL,2025,6292.12882,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow M
+MY,imports,IN,TOTAL,2025,6292.128946,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow M
 MY,imports,JP,TOTAL,1989,5438.183014,,H0,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow M
 MY,imports,JP,TOTAL,1990,7052.689191,,H0,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow M
 MY,imports,JP,TOTAL,1991,9555.306842,,H0,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow M
@@ -10567,7 +10588,7 @@ MY,imports,JP,TOTAL,2021,17790.652584,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,JP,TOTAL,2022,18876.310303,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow M
 MY,imports,JP,TOTAL,2023,15555.69035,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow M
 MY,imports,JP,TOTAL,2024,15326.804589,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow M
-MY,imports,JP,TOTAL,2025,15615.197926,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow M
+MY,imports,JP,TOTAL,2025,15615.198256,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow M
 MY,imports,KR,TOTAL,1989,563.457537,,H0,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow M
 MY,imports,KR,TOTAL,1990,753.513201,,H0,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow M
 MY,imports,KR,TOTAL,1991,997.063223,,H0,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow M
@@ -10604,7 +10625,7 @@ MY,imports,KR,TOTAL,2021,12073.745894,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,KR,TOTAL,2022,13429.188605,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow M
 MY,imports,KR,TOTAL,2023,12095.702026,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow M
 MY,imports,KR,TOTAL,2024,12090.76984,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow M
-MY,imports,KR,TOTAL,2025,15119.882939,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow M
+MY,imports,KR,TOTAL,2025,15119.883262,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow M
 MY,imports,PH,TOTAL,1989,158.851582,,H0,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow M
 MY,imports,PH,TOTAL,1990,158.158191,,H0,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow M
 MY,imports,PH,TOTAL,1991,179.451924,,H0,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow M
@@ -10641,7 +10662,7 @@ MY,imports,PH,TOTAL,2021,2391.227085,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,imports,PH,TOTAL,2022,2961.411589,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow M
 MY,imports,PH,TOTAL,2023,2120.866912,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow M
 MY,imports,PH,TOTAL,2024,2257.39971,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow M
-MY,imports,PH,TOTAL,2025,2159.303936,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow M
+MY,imports,PH,TOTAL,2025,2159.30398,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow M
 MY,imports,SG,TOTAL,1989,3058.523534,,H0,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow M
 MY,imports,SG,TOTAL,1990,4385.955209,,H0,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow M
 MY,imports,SG,TOTAL,1991,5708.147812,,H0,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow M
@@ -10678,7 +10699,7 @@ MY,imports,SG,TOTAL,2021,22618.591359,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,SG,TOTAL,2022,30682.409754,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow M
 MY,imports,SG,TOTAL,2023,31528.337811,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow M
 MY,imports,SG,TOTAL,2024,36130.135966,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow M
-MY,imports,SG,TOTAL,2025,35667.876471,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow M
+MY,imports,SG,TOTAL,2025,35667.877235,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow M
 MY,imports,TH,TOTAL,1989,680.010893,,H0,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow M
 MY,imports,TH,TOTAL,1990,703.289749,,H0,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow M
 MY,imports,TH,TOTAL,1991,891.192242,,H0,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow M
@@ -10715,7 +10736,7 @@ MY,imports,TH,TOTAL,2021,10999.681262,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,TH,TOTAL,2022,12764.359546,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow M
 MY,imports,TH,TOTAL,2023,11940.675899,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow M
 MY,imports,TH,TOTAL,2024,12143.014998,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow M
-MY,imports,TH,TOTAL,2025,12757.486185,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow M
+MY,imports,TH,TOTAL,2025,12757.486467,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow M
 MY,imports,US,TOTAL,1989,3793.126868,,H0,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow M
 MY,imports,US,TOTAL,1990,4914.12862,,H0,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow M
 MY,imports,US,TOTAL,1991,5622.618745,,H0,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow M
@@ -10752,7 +10773,7 @@ MY,imports,US,TOTAL,2021,18079.868273,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,US,TOTAL,2022,22829.665613,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow M
 MY,imports,US,TOTAL,2023,19528.114543,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow M
 MY,imports,US,TOTAL,2024,27596.562915,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow M
-MY,imports,US,TOTAL,2025,30804.865898,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow M
+MY,imports,US,TOTAL,2025,30804.866486,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow M
 MY,imports,VN,TOTAL,1989,40.143414,,H0,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow M
 MY,imports,VN,TOTAL,1990,45.406467,,H0,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow M
 MY,imports,VN,TOTAL,1991,62.477636,,H0,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow M
@@ -10789,7 +10810,7 @@ MY,imports,VN,TOTAL,2021,5735.37676,,H5,UN Comtrade C/A/HS reporter 458 partner 
 MY,imports,VN,TOTAL,2022,7213.426838,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow M
 MY,imports,VN,TOTAL,2023,6010.653661,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow M
 MY,imports,VN,TOTAL,2024,6391.250189,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow M
-MY,imports,VN,TOTAL,2025,8652.915019,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow M
+MY,imports,VN,TOTAL,2025,8652.915211,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow M
 MY,imports,WLD,HS2709,1989,117.15959,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow M
 MY,imports,WLD,HS2709,1990,159.855071,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow M
 MY,imports,WLD,HS2709,1991,128.11027,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow M
@@ -10826,7 +10847,7 @@ MY,imports,WLD,HS2709,2021,3477.508212,,H5,UN Comtrade C/A/HS reporter 458 partn
 MY,imports,WLD,HS2709,2022,12220.432987,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow M
 MY,imports,WLD,HS2709,2023,13525.757767,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow M
 MY,imports,WLD,HS2709,2024,13880.443833,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow M
-MY,imports,WLD,HS2709,2025,12632.195477,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow M
+MY,imports,WLD,HS2709,2025,12632.195772,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow M
 MY,imports,WLD,HS2710,1989,817.930288,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow M
 MY,imports,WLD,HS2710,1990,1149.626607,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow M
 MY,imports,WLD,HS2710,1991,1212.035975,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow M
@@ -10863,7 +10884,7 @@ MY,imports,WLD,HS2710,2021,20032.597117,,H5,UN Comtrade C/A/HS reporter 458 part
 MY,imports,WLD,HS2710,2022,31074.678178,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow M
 MY,imports,WLD,HS2710,2023,28560.387385,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow M
 MY,imports,WLD,HS2710,2024,26542.444885,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow M
-MY,imports,WLD,HS2710,2025,21511.426737,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow M
+MY,imports,WLD,HS2710,2025,21511.427203,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow M
 MY,imports,WLD,HS8419,1989,82.228829,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow M
 MY,imports,WLD,HS8419,1990,85.121079,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow M
 MY,imports,WLD,HS8419,1991,271.821638,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow M
@@ -10900,7 +10921,7 @@ MY,imports,WLD,HS8419,2021,356.901725,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,WLD,HS8419,2022,611.54476,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow M
 MY,imports,WLD,HS8419,2023,720.855362,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow M
 MY,imports,WLD,HS8419,2024,847.464993,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow M
-MY,imports,WLD,HS8419,2025,908.557413,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow M
+MY,imports,WLD,HS8419,2025,908.557432,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow M
 MY,imports,WLD,HS8470,1989,11.225178,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow M
 MY,imports,WLD,HS8470,1990,12.242337,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow M
 MY,imports,WLD,HS8470,1991,16.5687,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow M
@@ -10937,7 +10958,7 @@ MY,imports,WLD,HS8470,2021,30.294363,,H5,UN Comtrade C/A/HS reporter 458 partner
 MY,imports,WLD,HS8470,2022,41.296895,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow M
 MY,imports,WLD,HS8470,2023,60.960871,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow M
 MY,imports,WLD,HS8470,2024,74.688948,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow M
-MY,imports,WLD,HS8470,2025,42.867231,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow M
+MY,imports,WLD,HS8470,2025,42.867232,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow M
 MY,imports,WLD,HS8471,1989,149.627254,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow M
 MY,imports,WLD,HS8471,1990,181.570102,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow M
 MY,imports,WLD,HS8471,1991,230.585388,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow M
@@ -10974,7 +10995,7 @@ MY,imports,WLD,HS8471,2021,3690.605656,,H5,UN Comtrade C/A/HS reporter 458 partn
 MY,imports,WLD,HS8471,2022,3558.259962,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow M
 MY,imports,WLD,HS8471,2023,4042.76331,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow M
 MY,imports,WLD,HS8471,2024,10225.595709,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow M
-MY,imports,WLD,HS8471,2025,18318.334564,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow M
+MY,imports,WLD,HS8471,2025,18318.334863,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow M
 MY,imports,WLD,HS8472,1989,10.427228,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow M
 MY,imports,WLD,HS8472,1990,16.013335,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow M
 MY,imports,WLD,HS8472,1991,12.543566,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow M
@@ -11048,7 +11069,7 @@ MY,imports,WLD,HS8473,2021,1856.794568,,H5,UN Comtrade C/A/HS reporter 458 partn
 MY,imports,WLD,HS8473,2022,2525.183995,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow M
 MY,imports,WLD,HS8473,2023,1994.576222,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow M
 MY,imports,WLD,HS8473,2024,4500.809863,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow M
-MY,imports,WLD,HS8473,2025,7093.681061,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow M
+MY,imports,WLD,HS8473,2025,7093.681213,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow M
 MY,imports,WLD,HS85,1989,5571.296442,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow M
 MY,imports,WLD,HS85,1990,7191.619459,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow M
 MY,imports,WLD,HS85,1991,9798.09805,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow M
@@ -11085,7 +11106,7 @@ MY,imports,WLD,HS85,2021,71444.074687,,H5,UN Comtrade C/A/HS reporter 458 partne
 MY,imports,WLD,HS85,2022,85202.438117,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow M
 MY,imports,WLD,HS85,2023,72803.707902,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow M
 MY,imports,WLD,HS85,2024,85922.65101,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow M
-MY,imports,WLD,HS85,2025,109835.786932,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow M
+MY,imports,WLD,HS85,2025,109835.789255,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow M
 MY,imports,WLD,TOTAL,1989,22480.95331,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow M
 MY,imports,WLD,TOTAL,1990,29245.597056,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow M
 MY,imports,WLD,TOTAL,1991,36581.322168,,H0,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow M
@@ -11122,28 +11143,28 @@ MY,imports,WLD,TOTAL,2021,238249.762707,,H5,UN Comtrade C/A/HS reporter 458 part
 MY,imports,WLD,TOTAL,2022,293941.168751,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow M
 MY,imports,WLD,TOTAL,2023,265637.832626,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow M
 MY,imports,WLD,TOTAL,2024,299513.574447,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow M
-MY,imports,WLD,TOTAL,2025,339574.135944,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow M
-MY,re_exports,CN,TOTAL,2025,7945.326814,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow RX
-MY,re_exports,EU,TOTAL,2025,3832.078709,y,,UN Comtrade: sum of the 27 EU members (calculated)
-MY,re_exports,HK,TOTAL,2025,8793.711467,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow RX
-MY,re_exports,ID,TOTAL,2025,5401.978658,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow RX
-MY,re_exports,IN,TOTAL,2025,1658.091852,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow RX
-MY,re_exports,JP,TOTAL,2025,1969.328373,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow RX
-MY,re_exports,KR,TOTAL,2025,2060.932332,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow RX
-MY,re_exports,PH,TOTAL,2025,936.586491,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow RX
-MY,re_exports,SG,TOTAL,2025,22744.934605,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow RX
-MY,re_exports,TH,TOTAL,2025,2212.911669,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow RX
-MY,re_exports,US,TOTAL,2025,6092.713244,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow RX
-MY,re_exports,VN,TOTAL,2025,3264.734365,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow RX
-MY,re_exports,WLD,HS2709,2025,1136.502096,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow RX
-MY,re_exports,WLD,HS2710,2025,14105.449217,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow RX
-MY,re_exports,WLD,HS8419,2025,29.833879,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow RX
+MY,imports,WLD,TOTAL,2025,339574.143079,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow M
+MY,re_exports,CN,TOTAL,2025,7945.326992,,H6,UN Comtrade C/A/HS reporter 458 partner 156 cmd TOTAL flow RX
+MY,re_exports,EU,TOTAL,2025,3832.078786,y,,UN Comtrade: sum of the 27 EU members (calculated)
+MY,re_exports,HK,TOTAL,2025,8793.711673,,H6,UN Comtrade C/A/HS reporter 458 partner 344 cmd TOTAL flow RX
+MY,re_exports,ID,TOTAL,2025,5401.978768,,H6,UN Comtrade C/A/HS reporter 458 partner 360 cmd TOTAL flow RX
+MY,re_exports,IN,TOTAL,2025,1658.091889,,H6,UN Comtrade C/A/HS reporter 458 partner 699 cmd TOTAL flow RX
+MY,re_exports,JP,TOTAL,2025,1969.32842,,H6,UN Comtrade C/A/HS reporter 458 partner 392 cmd TOTAL flow RX
+MY,re_exports,KR,TOTAL,2025,2060.932382,,H6,UN Comtrade C/A/HS reporter 458 partner 410 cmd TOTAL flow RX
+MY,re_exports,PH,TOTAL,2025,936.586512,,H6,UN Comtrade C/A/HS reporter 458 partner 608 cmd TOTAL flow RX
+MY,re_exports,SG,TOTAL,2025,22744.935159,,H6,UN Comtrade C/A/HS reporter 458 partner 702 cmd TOTAL flow RX
+MY,re_exports,TH,TOTAL,2025,2212.911719,,H6,UN Comtrade C/A/HS reporter 458 partner 764 cmd TOTAL flow RX
+MY,re_exports,US,TOTAL,2025,6092.713345,,H6,UN Comtrade C/A/HS reporter 458 partner 842 cmd TOTAL flow RX
+MY,re_exports,VN,TOTAL,2025,3264.734438,,H6,UN Comtrade C/A/HS reporter 458 partner 704 cmd TOTAL flow RX
+MY,re_exports,WLD,HS2709,2025,1136.502124,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2709 flow RX
+MY,re_exports,WLD,HS2710,2025,14105.449534,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 2710 flow RX
+MY,re_exports,WLD,HS8419,2025,29.83388,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8419 flow RX
 MY,re_exports,WLD,HS8470,2025,1.071244,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8470 flow RX
-MY,re_exports,WLD,HS8471,2025,3812.778196,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow RX
+MY,re_exports,WLD,HS8471,2025,3812.778253,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8471 flow RX
 MY,re_exports,WLD,HS8472,2025,0.55554,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8472 flow RX
-MY,re_exports,WLD,HS8473,2025,715.881715,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow RX
-MY,re_exports,WLD,HS85,2025,47971.596466,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow RX
-MY,re_exports,WLD,TOTAL,2025,85929.317456,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow RX
+MY,re_exports,WLD,HS8473,2025,715.88173,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 8473 flow RX
+MY,re_exports,WLD,HS85,2025,47971.597587,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd 85 flow RX
+MY,re_exports,WLD,TOTAL,2025,85929.319385,,H6,UN Comtrade C/A/HS reporter 458 partner 0 cmd TOTAL flow RX
 PH,exports,CN,TOTAL,1996,327.914464,,H0,UN Comtrade C/A/HS reporter 608 partner 156 cmd TOTAL flow X
 PH,exports,CN,TOTAL,1997,244.399392,,H0,UN Comtrade C/A/HS reporter 608 partner 156 cmd TOTAL flow X
 PH,exports,CN,TOTAL,1998,343.660448,,H0,UN Comtrade C/A/HS reporter 608 partner 156 cmd TOTAL flow X

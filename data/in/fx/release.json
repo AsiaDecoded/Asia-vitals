@@ -1,16 +1,16 @@
 {
- "code": "X2026-11-24",
- "label": "BIS daily to 2026-11-24",
- "latest_date": "2026-11-24",
+ "code": "X2026-12-01",
+ "label": "BIS daily to 2026-12-01",
+ "latest_date": "2026-12-01",
  "currency": "INR",
  "unit": "Indian rupee per US dollar",
  "first_date": "1973-01-02",
  "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.IN.INR.A?format=csv",
- "processed_at": "2026-11-27T08:43:06Z",
- "rows": 13650,
+ "processed_at": "2026-12-04T01:20:37Z",
+ "rows": 13655,
  "warnings": [],
- "fingerprint": "c629c74c11fca5f4",
- "long_rows": 13650,
+ "fingerprint": "918c251a28da32e5",
+ "long_rows": 13655,
  "history": [
   {
    "code": "X2026-10-27",
@@ -31,6 +31,10 @@
   {
    "code": "X2026-11-24",
    "processed_at": "2026-11-27T08:43:06Z"
+  },
+  {
+   "code": "X2026-12-01",
+   "processed_at": "2026-12-04T01:20:37Z"
   }
  ]
 }
