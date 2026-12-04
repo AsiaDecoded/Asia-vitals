@@ -1,9 +1,9 @@
 {
- "code": "Re2c40f1030",
+ "code": "R2512263b58",
  "label": "453 of 627 CEIC series filled",
  "source": "core.asia_trade",
- "processed_at": "2026-12-04T02:02:50Z",
- "rows": 237542,
+ "processed_at": "2026-12-04T14:38:46Z",
+ "rows": 237601,
  "warnings": [],
  "history": [
   {
@@ -149,6 +149,10 @@
   {
    "code": "Re2c40f1030",
    "processed_at": "2026-12-04T02:02:50Z"
+  },
+  {
+   "code": "R2512263b58",
+   "processed_at": "2026-12-04T14:38:46Z"
   }
  ]
 }

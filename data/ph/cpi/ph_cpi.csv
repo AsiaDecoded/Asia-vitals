@@ -12814,12 +12814,50 @@ date,area,series,label,group,order,index,yoy,weight
 2026-10-01,national,electricity,Electricity,drivers,22,138.0,14.5,4.55477744
 2026-10-01,national,lpg,Gas (LPG),drivers,23,201.1,43.4,1.27319683
 2026-10-01,national,fuels_transport,Fuels and lubricants for personal transport,drivers,24,184.8,53.7,2.39038551
-2026-10-01,national,transport_services,Passenger transport services,drivers,25,157.0,11.8,4.53850678
+2026-10-01,national,transport_services,Passenger transport services,drivers,25,157.1,11.9,4.53850678
 2026-10-01,national,energy,Energy (calculated),drivers,26,160.954,28.2,9.1331
-2026-10-01,national,ex_food_energy,CPI less food and non-alcoholic beverages and energy (calculated),headline,27,134.372,5.6,53.1217
+2026-10-01,national,ex_food_energy,CPI less food and non-alcoholic beverages and energy (calculated),headline,27,134.38,5.6,53.1217
 2026-10-01,national,b30_all,Bottom 30%: all items,bottom30,32,141.3,9.5,100.0
 2026-10-01,national,b30_food,Bottom 30%: food,bottom30,33,137.8,9.4,51.38033314
-2026-10-01,ncr,all,NCR: All items,area,28,133.7,5.9,20.29191701
+2026-10-01,ncr,all,NCR: All items,area,28,133.8,6.0,20.29191701
 2026-10-01,ncr,food,NCR: Food,area,29,139.2,4.0,5.43442128
 2026-10-01,ncr,b30_all,Bottom 30%: all items,bottom30,34,137.0,6.1,
 2026-10-01,ncr,b30_food,Bottom 30%: food,bottom30,35,138.5,5.2,
+2026-11-01,aoncr,all,Areas outside NCR: All items,area,30,139.6,8.0,79.70808299
+2026-11-01,aoncr,food,Areas outside NCR: Food,area,31,139.4,6.3,29.34835203
+2026-11-01,aoncr,b30_all,Bottom 30%: all items,bottom30,36,141.2,9.2,
+2026-11-01,aoncr,b30_food,Bottom 30%: food,bottom30,37,137.3,8.8,
+2026-11-01,national,all,All items,headline,0,138.5,7.4,100.0
+2026-11-01,national,core,Core (PSA definition),headline,1,136.7,5.4,70.43470098
+2026-11-01,national,d01,Food and non-alcoholic beverages,division,2,138.7,5.6,37.74513788
+2026-11-01,national,d02,Alcoholic beverages and tobacco,division,3,197.7,6.7,2.16239039
+2026-11-01,national,d03,Clothing and footwear,division,4,125.7,3.5,3.13578446
+2026-11-01,national,d04,"Housing, water, electricity, gas and other fuels",division,5,136.6,10.0,21.37908091
+2026-11-01,national,d05,Furnishings and household equipment,division,6,131.8,5.3,3.21874212
+2026-11-01,national,d06,Health,division,7,135.0,6.0,2.88592085
+2026-11-01,national,d07,Transport,division,8,151.7,16.1,9.03222217
+2026-11-01,national,d08,Information and communication,division,9,105.0,1.1,3.41094884
+2026-11-01,national,d09,"Recreation, sport and culture",division,10,125.8,5.4,0.96143308
+2026-11-01,national,d10,Education services,division,11,125.9,1.8,1.95796832
+2026-11-01,national,d11,Restaurants and accommodation services,division,12,143.2,8.2,9.61733058
+2026-11-01,national,d12,Financial services,division,13,142.4,0.0,0.03386201
+2026-11-01,national,d13,Personal care and miscellaneous goods and services,division,14,129.7,4.5,4.45917839
+2026-11-01,national,food,Food,drivers,15,139.4,5.8,34.78277331
+2026-11-01,national,rice,Rice,drivers,16,116.606216642284,19.8,8.86892629
+2026-11-01,national,meat,Meat,drivers,17,139.2,-1.8,6.42779197
+2026-11-01,national,fish,Fish and other seafood,drivers,18,150.5,3.0,5.65662725
+2026-11-01,national,vegetables,"Vegetables, tubers and pulses",drivers,19,172.4,3.9,2.79828971
+2026-11-01,national,rent,Actual rentals for housing,drivers,20,126.8,4.0,12.81504599
+2026-11-01,national,energy_home,"Electricity, gas and other fuels",drivers,21,154.5,21.7,6.74273614
+2026-11-01,national,electricity,Electricity,drivers,22,141.2,17.9,4.55477744
+2026-11-01,national,lpg,Gas (LPG),drivers,23,200.7,43.7,1.27319683
+2026-11-01,national,fuels_transport,Fuels and lubricants for personal transport,drivers,24,170.3,37.0,2.39038551
+2026-11-01,national,transport_services,Passenger transport services,drivers,25,157.8,11.8,4.53850678
+2026-11-01,national,energy,Energy (calculated),drivers,26,158.635,25.7,9.1331
+2026-11-01,national,ex_food_energy,CPI less food and non-alcoholic beverages and energy (calculated),headline,27,134.827,5.7,53.1217
+2026-11-01,national,b30_all,Bottom 30%: all items,bottom30,32,141.1,9.1,100.0
+2026-11-01,national,b30_food,Bottom 30%: food,bottom30,33,137.3,8.6,51.38033314
+2026-11-01,ncr,all,NCR: All items,area,28,134.1,5.5,20.29191701
+2026-11-01,ncr,food,NCR: Food,area,29,139.1,2.8,5.43442128
+2026-11-01,ncr,b30_all,Bottom 30%: all items,bottom30,34,137.5,5.8,
+2026-11-01,ncr,b30_food,Bottom 30%: food,bottom30,35,138.4,4.0,

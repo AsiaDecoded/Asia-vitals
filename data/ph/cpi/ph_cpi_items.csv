@@ -1,358 +1,4 @@
 date,code,name,order,index,yoy
-2024-10-01,0,ALL ITEMS,0,126.5,2.3
-2024-10-01,01,FOOD AND NON-ALCOHOLIC BEVERAGES,1,130.4,2.9
-2024-10-01,01.1,FOOD,2,131.2,3.0
-2024-10-01,01.1.1,Cereals and cereal products,3,121.6,7.5
-2024-10-01,01.1.1.1,Cereals,4,118.497224405102,9.6
-2024-10-01,01.1.1.2,Flour of cereals,5,127.904934565573,2.7
-2024-10-01,01.1.1.3,Bread and bakery products,6,131.560421501655,1.9
-2024-10-01,01.1.1.4,Breakfast cereals,7,122.854102919125,1.7
-2024-10-01,01.1.1.5,"Macaroni, noodles, couscous and similar pasta products",8,129.412913285733,2.0
-2024-10-01,01.1.1.9,Other cereal and grain mill products,9,136.37934590798,3.6
-2024-10-01,01.1.1.12,Rice,10,116.815365297324,9.6
-2024-10-01,01.1.1.16,Corn,11,149.404804705246,9.7
-2024-10-01,01.1.1.20,"Flour, Bread and Other Bakery Products, Pasta Products,  and Other Cereals",12,131.464466484793,2.2
-2024-10-01,01.1.2,Meat and other parts of slaughtered land animals,13,136.4,3.6
-2024-10-01,01.1.2.2,"Meat, fresh, chilled or frozen",14,139.378348417961,4.0
-2024-10-01,01.1.2.3,"Meat, dried, salted, in brine or smoked",15,130.954789523664,1.0
-2024-10-01,01.1.2.4,"Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked",16,146.727539574122,4.4
-2024-10-01,01.1.2.5,"Meat, offal, blood and other parts of slaughtered animals' preparations",17,125.548280114244,1.9
-2024-10-01,01.1.3,Fish and other seafood,18,133.0,-0.4
-2024-10-01,01.1.3.1,"Fish, live, fresh, chilled or frozen",19,131.600482217082,-0.9
-2024-10-01,01.1.3.2,"Fish, dried, salted, in brine or smoked",20,151.591661932623,1.4
-2024-10-01,01.1.3.3,Fish preparations,21,129.244400498864,0.5
-2024-10-01,01.1.3.4,"Other seafood, live, fresh, chilled or frozen",22,131.823196930819,2.0
-2024-10-01,01.1.3.6,Other seafood preparations,23,144.106708570748,3.0
-2024-10-01,01.1.4,"Milk, other dairy products and eggs",24,129.8,3.6
-2024-10-01,01.1.4.1,Raw and whole milk,25,140.239933895325,1.9
-2024-10-01,01.1.4.3,Other milk and cream,26,115.65061568111,1.2
-2024-10-01,01.1.4.4,Non-animal milk,27,121.351870560377,3.8
-2024-10-01,01.1.4.5,Cheese,28,121.634371455039,-0.1
-2024-10-01,01.1.4.6,Yoghurt and similar products,29,125.723843892216,2.0
-2024-10-01,01.1.4.7,Milk-based dessert and beverages,30,120.822559400559,2.1
-2024-10-01,01.1.4.8,Eggs,31,149.004744445723,6.7
-2024-10-01,01.1.5,Oils and fats,32,130.4,-0.4
-2024-10-01,01.1.5.1,Vegetable oils,33,135.67627067191,-0.3
-2024-10-01,01.1.5.2,Butter and other fats and oils derived from milk,34,125.574502120846,0.3
-2024-10-01,01.1.5.3,Margarine and similar preparations,35,110.781834001907,-1.5
-2024-10-01,01.1.5.9,Other animal oils and fats,36,113.599928691544,1.1
-2024-10-01,01.1.6,Fruits and nuts,37,152.6,11.2
-2024-10-01,01.1.6.1,"Dates, figs and tropical fruits, fresh",38,153.711892565041,11.8
-2024-10-01,01.1.6.2,"Citrus fruits, fresh",39,150.262179016582,9.2
-2024-10-01,01.1.6.3,"Stone fruits and pome fruits, fresh",40,144.267258831313,5.7
-2024-10-01,01.1.6.5,"Other fruits, fresh",41,171.410697673315,14.9
-2024-10-01,01.1.6.7,"Fruit, dried and dehydrated",42,141.357426799211,4.0
-2024-10-01,01.1.6.8,"Nuts, in shell or shelled",43,143.910009168363,8.3
-2024-10-01,01.1.6.9,Fruit and nuts ground and other preparations,44,132.529439277247,2.9
-2024-10-01,01.1.7,"Vegetables, tubers, plantains, cooking bananas and pulses",45,142.5,-9.2
-2024-10-01,01.1.7.1,"Leafy or stem vegetables, fresh or chilled",46,141.359987843672,-7.0
-2024-10-01,01.1.7.2,"Fruit-bearing vegetables, fresh or chilled",47,147.646018191783,-4.7
-2024-10-01,01.1.7.3,"Green leguminous vegetables, fresh or chilled",48,146.894579013652,8.5
-2024-10-01,01.1.7.4,"Other vegetables, fresh or chilled",49,131.974449918096,-14.9
-2024-10-01,01.1.7.5,"Tubers, plantains and cooking bananas",50,152.687117203912,-19.2
-2024-10-01,01.1.7.9,"Vegetables, tubers, plantains, cooking bananas and pulses ground and other preparations",51,142.2532147832,4.3
-2024-10-01,01.1.8,"Sugar, confectionery and desserts",52,142.2,-3.5
-2024-10-01,01.1.8.1,Cane and beet sugar,53,162.444680858588,-8.3
-2024-10-01,01.1.8.3,"Jams, fruit jellies, marmalades, fruit purée and pastes, honey",54,129.71041009783,2.8
-2024-10-01,01.1.8.4,"Nut purée, nut butter and nut pastes",55,138.399596457616,2.6
-2024-10-01,01.1.8.5,"Chocolate, cocoa, and cocoa-based food products",56,128.589187504262,2.4
-2024-10-01,01.1.8.6,"Ice, ice cream and sorbet",57,119.848859025565,1.2
-2024-10-01,01.1.8.9,Other sugar confectionery and desserts n.e.c.,58,130.039613585744,3.9
-2024-10-01,01.1.9,Ready-made food and other food products n.e.c.,59,133.1,4.6
-2024-10-01,01.1.9.2,Baby food,60,121.326278221208,2.3
-2024-10-01,01.1.9.3,"Salt, condiments and sauces",61,135.003152778029,2.4
-2024-10-01,01.1.9.4,"Spices, culinary herbs and seeds",62,149.021552292443,14.1
-2024-10-01,01.1.9.9,Other food products n.e.c.,63,133.138772711247,2.6
-2024-10-01,01.2,NON-ALCOHOLIC BEVERAGES,64,121.1,1.9
-2024-10-01,01.2.1,Fruit and vegetable juices,65,135.4,3.0
-2024-10-01,01.2.1.0,Fruit and vegetable juices,66,135.417724405434,3.1
-2024-10-01,01.2.2,Coffee and coffee substitutes,67,117.3,2.3
-2024-10-01,01.2.2.0,Coffee and coffee substitutes,68,117.327399418117,2.3
-2024-10-01,01.2.3,"Tea, maté and other plant products for infusion",69,125.8,4.8
-2024-10-01,01.2.3.0,"Tea, maté and other plant products for infusion",70,125.759475046226,4.8
-2024-10-01,01.2.4,Cocoa drinks,71,129.2,2.1
-2024-10-01,01.2.4.0,Cocoa drinks,72,129.201899836411,2.0
-2024-10-01,01.2.5,Water,73,111.9,0.7
-2024-10-01,01.2.5.0,Water,74,111.923036157011,0.7
-2024-10-01,01.2.6,Soft drinks,75,127.2,1.8
-2024-10-01,01.2.6.0,Soft drinks,76,127.145397917198,1.7
-2024-10-01,01.2.9,Other non-alcoholic beverages,77,132.6,2.4
-2024-10-01,01.2.9.0,Other non-alcoholic beverages,78,132.525747635035,2.3
-2024-10-01,02,ALCOHOLIC BEVERAGES AND TOBACCO,79,177.8,3.0
-2024-10-01,02.1,ALCOHOLIC BEVERAGES,80,142.5,3.9
-2024-10-01,02.1.1,Spirits and liquors,81,146.0,4.4
-2024-10-01,02.1.1.0,Spirits and liquors,82,145.934952043448,4.3
-2024-10-01,02.1.2,Wine,83,132.0,4.5
-2024-10-01,02.1.2.1,Wine from grapes,84,126.247528982428,1.6
-2024-10-01,02.1.2.2,Wine from other sources,85,133.428329707184,5.2
-2024-10-01,02.1.3,Beer,86,139.6,3.1
-2024-10-01,02.1.3.0,Beer,87,139.668835404489,3.2
-2024-10-01,02.3,TOBACCO,88,202.1,2.5
-2024-10-01,02.3.0,Tobacco,89,202.1,2.5
-2024-10-01,02.3.0.1,Cigarettes,90,202.792720904946,2.4
-2024-10-01,02.3.0.2,Cigars,91,207.818398409877,10.9
-2024-10-01,02.3.0.9,Other tobacco products,92,150.801761924799,4.8
-2024-10-01,02.4,OTHER VEGETABLE-BASED TOBACCO PRODUCTS,93,158.3,2.1
-2024-10-01,02.4.0,Other vegetable-based tobacco products,94,158.3,2.1
-2024-10-01,02.4.0.0,Other vegetable-based tobacco products,95,158.286727541563,2.0
-2024-10-01,02.900,NON-FOOD,96,122.2,1.8
-2024-10-01,03,CLOTHING AND FOOTWEAR,97,119.2,2.7
-2024-10-01,03.1,CLOTHING,98,119.4,3.0
-2024-10-01,03.1.1,Clothing materials,99,114.1,2.0
-2024-10-01,03.1.1.0,Clothing materials,100,114.112192688622,2.0
-2024-10-01,03.1.2,Garments,101,119.1,3.1
-2024-10-01,03.1.2.1,Garments for men or boys,102,118.949437611179,2.8
-2024-10-01,03.1.2.2,Garments for women or girls,103,119.068802892187,3.3
-2024-10-01,03.1.2.3,Garments for infants (0 to under 2 years),104,120.770630988305,3.0
-2024-10-01,03.1.2.4,School uniforms,105,127.162991935037,3.0
-2024-10-01,03.1.3,Other articles of clothing and clothing accessories,106,118.6,3.5
-2024-10-01,03.1.3.1,Other articles of clothing,107,118.197434593218,3.5
-2024-10-01,03.1.3.2,Clothing accessories,108,121.402956213485,2.7
-2024-10-01,03.1.4,"Cleaning, repair, tailoring and hire of clothing",109,133.2,4.2
-2024-10-01,03.1.4.1,Cleaning of clothing,110,130.617900064791,2.9
-2024-10-01,03.1.4.2,"Repair, tailoring and hire of clothing",111,140.147354606925,7.6
-2024-10-01,03.2,FOOTWEAR,112,118.8,2.0
-2024-10-01,03.2.1,Shoes and other footwear,113,118.8,2.0
-2024-10-01,03.2.1.1,Footwear for men,114,118.916270980115,1.8
-2024-10-01,03.2.1.2,Footwear for women,115,118.070972358274,2.1
-2024-10-01,03.2.1.3,Footwear for infants and children,116,119.290670549464,2.0
-2024-10-01,03.2.2,"Cleaning, repair, and hire of footwear",117,124.6,2.9
-2024-10-01,03.2.2.0,"Cleaning, repair, and hire of footwear",118,124.543493059344,2.9
-2024-10-01,04,"HOUSING, WATER, ELECTRICITY, GAS, AND OTHER FUELS",119,120.9,2.4
-2024-10-01,04.1,ACTUAL RENTALS FOR HOUSING,120,118.6,2.1
-2024-10-01,04.1.1,Actual rentals paid by tenants for main residence,121,118.6,2.1
-2024-10-01,04.1.1.0,Actual rentals paid by tenants for main residence,122,118.571292158942,2.1
-2024-10-01,04.3,"MAINTENANCE, REPAIR AND SECURITY OF THE DWELLING",123,121.6,2.3
-2024-10-01,04.3.1,Security equipment and materials for the maintenance and repair of the dwelling,124,119.0,2.0
-2024-10-01,04.3.1.1,Materials for the maintenance and repair of the dwelling,125,118.973049797353,1.9
-2024-10-01,04.3.2,"Services for the maintenance, repair and security of the dwelling",126,130.7,3.3
-2024-10-01,04.3.2.0,"Services for the maintenance, repair and security of the dwelling",127,130.738154689178,3.4
-2024-10-01,04.4,WATER SUPPLY AND MISCELLANEOUS SERVICES RELATING TO THE DWELLING,128,126.3,7.0
-2024-10-01,04.4.1,Water supply,129,126.3,7.0
-2024-10-01,04.4.1.1,Water supply through network systems,130,126.289137319238,7.0
-2024-10-01,04.5,"ELECTRICITY, GAS AND OTHER FUELS",131,124.3,2.2
-2024-10-01,04.5.1,Electricity,132,115.8,0.6
-2024-10-01,04.5.1.0,Electricity,133,115.810056195452,0.6
-2024-10-01,04.5.2,Gas,134,145.1,6.4
-2024-10-01,04.5.2.2,Liquefied hydrocarbons,135,145.131338016122,6.4
-2024-10-01,04.5.3,Liquid fuels,136,145.8,-9.1
-2024-10-01,04.5.3.0,Liquid fuels,137,145.850622323802,-9.1
-2024-10-01,04.5.4,Solid fuels,138,137.2,3.8
-2024-10-01,04.5.4.2,"Wood fuel, including pellets and briquettes",139,136.132561164115,3.4
-2024-10-01,04.5.4.3,Charcoal,140,139.971341145956,4.9
-2024-10-01,05,"FURNISHINGS, HOUSEHOLD EQUIPMENT AND ROUTINE HOUSEHOLD MAINTENANCE",141,122.2,2.4
-2024-10-01,05.1,"FURNITURE, FURNISHINGS, AND LOOSE CARPETS",142,112.6,1.3
-2024-10-01,05.1.1,"Furniture, furnishings and loose carpets",143,112.6,1.3
-2024-10-01,05.1.1.1,Household furniture,144,112.436440722792,1.3
-2024-10-01,05.1.1.3,Lighting equipment,145,114.308584137699,0.0
-2024-10-01,05.1.1.4,"Furnishings, loose carpets and rugs",146,114.744204810314,1.4
-2024-10-01,05.2,HOUSEHOLD TEXTILES,147,112.8,2.3
-2024-10-01,05.2.1,Household textiles,148,112.8,2.3
-2024-10-01,05.2.1.1,Furnishing fabrics and curtains,149,112.3339172096,2.8
-2024-10-01,05.2.1.2,Bed linen and bedding,150,112.782606420045,2.0
-2024-10-01,05.2.1.3,Table linen and bathroom linen,151,116.008829827039,3.0
-2024-10-01,05.2.1.9,Other household textiles,152,113.693415655639,1.5
-2024-10-01,05.3,HOUSEHOLD APPLIANCES,153,113.2,1.7
-2024-10-01,05.3.1,"Major household appliances, whether electric or not",154,111.9,1.4
-2024-10-01,05.3.1.1,Major kitchen appliances,155,113.33652238696,1.0
-2024-10-01,05.3.1.2,Major laundry appliances,156,110.467429283605,2.0
-2024-10-01,05.3.1.3,"Heaters, air conditioners",157,109.917243975784,1.4
-2024-10-01,05.3.2,Small household appliances,158,119.7,3.2
-2024-10-01,05.3.2.1,Small appliances for cooking and processing of food,159,119.702109725848,3.9
-2024-10-01,05.3.2.9,Other small household appliances,160,119.644555990176,2.9
-2024-10-01,05.3.3,"Repair, installation and hire of household appliances",161,112.5,1.4
-2024-10-01,05.3.3.0,"Repair, installation and hire of household appliances",162,112.495158519526,1.4
-2024-10-01,05.4,"GLASSWARE, TABLEWARE AND HOUSEHOLD UTENSILS",163,119.0,2.8
-2024-10-01,05.4.0,"Glassware, tableware and household utensils",164,119.0,2.8
-2024-10-01,05.4.0.1,"Glassware, crystal-ware, ceramic ware and chinaware",165,121.759899423501,3.3
-2024-10-01,05.4.0.2,"Cutlery, flatware and silverware",166,114.023493832879,1.8
-2024-10-01,05.4.0.3,Kitchen utensils and articles,167,116.403319359711,2.3
-2024-10-01,05.5,TOOLS AND EQUIPMENT FOR HOUSE AND GARDEN,168,112.5,2.3
-2024-10-01,05.5.1,Motorized tools and equipment,169,99.5,1.7
-2024-10-01,05.5.1.0,Motorized tools and equipment,170,99.4129928870611,1.6
-2024-10-01,05.5.2,Non-motorized tools and miscellaneous accessories,171,116.4,2.2
-2024-10-01,05.5.2.1,Non-motorized tools,172,117.706283871519,2.2
-2024-10-01,05.5.2.2,Miscellaneous accessories,173,115.554676697153,2.4
-2024-10-01,05.6,GOODS AND SERVICES FOR ROUTINE HOUSEHOLD MAINTENANCE,174,126.4,2.8
-2024-10-01,05.6.1,Non-durable household goods,175,122.5,2.4
-2024-10-01,05.6.1.1,Household cleaning and maintenance products,176,123.555195630731,2.8
-2024-10-01,05.6.1.9,Other non-durable household goods,177,122.253274145595,2.4
-2024-10-01,05.6.2,Domestic services and household services,178,133.4,3.1
-2024-10-01,05.6.2.1,Domestic services by paid staff,179,133.439867973652,3.1
-2024-10-01,06,HEALTH,180,123.7,2.6
-2024-10-01,06.1,MEDICINES AND HEALTH PRODUCTS,181,121.1,2.2
-2024-10-01,06.1.1,Medicines,182,121.5,2.3
-2024-10-01,06.1.1.1,"Medicines, vaccines and other pharmaceutical preparations",183,121.540809441184,2.3
-2024-10-01,06.1.2,Medical products,184,107.7,1.0
-2024-10-01,06.1.2.1,Medical diagnostic products,185,120.657479963594,2.8
-2024-10-01,06.1.2.2,Prevention and protective devices,186,87.0574301784133,-1.1
-2024-10-01,06.1.2.3,Treatment devices for personal use,187,117.217732795983,0.9
-2024-10-01,06.1.3,Assistive products,188,114.4,0.6
-2024-10-01,06.1.3.1,Assistive products for vision,189,114.332892611897,0.5
-2024-10-01,06.2,OUTPATIENT CARE SERVICES,190,133.4,2.7
-2024-10-01,06.2.1,Preventive care services,191,124.1,2.2
-2024-10-01,06.2.1.9,Other preventive services,192,124.085883603903,2.2
-2024-10-01,06.2.2,Outpatient dental services,193,151.2,3.6
-2024-10-01,06.2.2.1,Dental preventive services,194,151.217538469322,3.6
-2024-10-01,06.2.3,Other outpatient care services,195,128.6,0.0
-2024-10-01,06.2.3.1,Outpatient curative and rehabilitative services,196,128.573265332362,0.0
-2024-10-01,06.3,INPATIENT CARE SERVICES,197,123.7,3.3
-2024-10-01,06.3.1,Inpatient curative and rehabilitative services,198,123.7,3.3
-2024-10-01,06.3.1.0,Inpatient curative and rehabilitative services,199,123.709369233819,3.3
-2024-10-01,06.4,OTHER HEALTH SERVICES,200,132.5,3.0
-2024-10-01,06.4.1,Diagnostic imaging services and medical laboratory services,201,132.5,3.0
-2024-10-01,06.4.1.0,Diagnostic imaging services and medical laboratory services,202,132.559504745824,3.1
-2024-10-01,07,TRANSPORT,203,128.0,-2.1
-2024-10-01,07.1,PURCHASE OF VEHICLES,204,114.0,1.0
-2024-10-01,07.1.1,Motor cars,205,103.8,0.6
-2024-10-01,07.1.1.1,New motor cars,206,103.873039410308,0.7
-2024-10-01,07.1.2,Motorcycles,207,113.6,1.3
-2024-10-01,07.1.2.0,Motorcycles,208,113.626424313366,1.3
-2024-10-01,07.1.3,Bicycles,209,132.0,0.7
-2024-10-01,07.1.3.0,Bicycles,210,131.984627909658,0.7
-2024-10-01,07.2,OPERATION OF PERSONAL TRANSPORT EQUIPMENT,211,118.3,-11.2
-2024-10-01,07.2.1,Parts and accessories for personal transport equipment,212,114.6,1.0
-2024-10-01,07.2.1.1,Tires,213,112.445985875533,0.7
-2024-10-01,07.2.1.2,Parts for personal transport equipment,214,116.626049659864,1.2
-2024-10-01,07.2.1.3,Accessories for personal transport equipment,215,98.8313668833775,0.4
-2024-10-01,07.2.2,Fuels and lubricants for personal transport equipment,216,118.9,-13.1
-2024-10-01,07.2.2.1,Diesel,217,127.813909740795,-18.5
-2024-10-01,07.2.2.2,Gasoline,218,115.899512818662,-11.1
-2024-10-01,07.2.2.3,Other fuels for personal transport equipment,219,135.10461640651,4.5
-2024-10-01,07.2.2.4,Lubricants,220,115.944407960867,2.3
-2024-10-01,07.2.3,Maintenance and repair of personal transport equipment,221,114.8,1.9
-2024-10-01,07.2.3.0,Maintenance and repair of personal transport equipment,222,114.813749174564,1.8
-2024-10-01,07.2.4,Other services in respect of personal transport equipment,223,115.0,7.5
-2024-10-01,07.2.4.2,Toll facilities,224,116.440513589502,8.2
-2024-10-01,07.2.4.3,"Driving lessons, tests, licences, and road worthiness tests",225,101.755229822853,-0.2
-2024-10-01,07.3,PASSENGER TRANSPORT SERVICES,226,139.3,2.5
-2024-10-01,07.3.1,Passenger transport by railway,227,100.0,0.0
-2024-10-01,07.3.1.1,Passenger transport by train,228,100.0,0.0
-2024-10-01,07.3.1.2,Passenger transport by rapid transit and tram,229,100.0,0.0
-2024-10-01,07.3.2,Passenger transport by road,230,140.9,2.4
-2024-10-01,07.3.2.1,Passenger transport by bus and coach,231,122.697792379851,1.4
-2024-10-01,07.3.2.2,Passenger transport by taxi and hired car with driver,232,113.182737603547,1.0
-2024-10-01,07.3.2.9,Other passenger transport by road,233,145.520144149061,2.6
-2024-10-01,07.3.3,Passenger transport by air,234,113.2,-1.6
-2024-10-01,07.3.3.1,"Passenger transport by air, domestic",235,113.168301102911,-1.6
-2024-10-01,07.3.4,Passenger transport by sea and inland waterway,236,112.9,10.9
-2024-10-01,07.3.4.0,Passenger transport by sea and inland waterway,237,112.840976142372,10.9
-2024-10-01,07.4,TRANSPORT SERVICES OF GOODS,238,106.1,1.0
-2024-10-01,07.4.1,Postal and courier services,239,106.1,1.0
-2024-10-01,07.4.1.1,Letter handling services,240,105.278981742696,0.0
-2024-10-01,07.4.1.2,Courier and parcel delivery services,241,107.783337197955,3.1
-2024-10-01,08,INFORMATION AND COMMUNICATION,242,103.2,0.2
-2024-10-01,08.1,INFORMATION AND COMMUNICATION EQUIPMENT,243,104.1,0.4
-2024-10-01,08.1.1,Fixed telephone equipment,244,100.0,0.0
-2024-10-01,08.1.1.0,Fixed telephone equipment,245,100.015701397111,0.0
-2024-10-01,08.1.2,Mobile telephone equipment,246,101.9,0.0
-2024-10-01,08.1.2.0,Mobile telephone equipment,247,101.864378602348,0.0
-2024-10-01,08.1.3,Information processing equipment,248,104.6,0.5
-2024-10-01,08.1.3.1,"Computers, laptops and tablets",249,103.691488051275,0.5
-2024-10-01,08.1.3.2,Peripheral equipment and its consumable components,250,109.798882968927,0.4
-2024-10-01,08.1.4,"Equipment for the reception, recording and reproduction of sound and vision",251,105.0,0.6
-2024-10-01,08.1.4.0,"Equipment for the reception, recording and reproduction of sound and vision",252,105.002587668883,0.6
-2024-10-01,08.1.5,Unrecorded recording media,253,104.7,0.4
-2024-10-01,08.1.5.0,Unrecorded recording media,254,104.686502867581,0.4
-2024-10-01,08.3,INFORMATION AND COMMUNICATION SERVICES,255,102.9,0.2
-2024-10-01,08.3.1,Fixed communication services,256,107.1,1.4
-2024-10-01,08.3.1.0,Fixed communication services,257,107.109862971053,1.4
-2024-10-01,08.3.2,Mobile communication services,258,102.1,0.2
-2024-10-01,08.3.2.0,Mobile communication services,259,102.07432829172,0.2
-2024-10-01,08.3.3,Internet access provision services and net storage services,260,107.2,0.1
-2024-10-01,08.3.3.0,Internet access provision services and net storage services,261,107.155874545416,0.1
-2024-10-01,08.3.5,Repair and rental of information and communication equipment,262,117.2,2.7
-2024-10-01,08.3.5.0,Repair and rental of information and communication equipment,263,117.264584109239,2.8
-2024-10-01,09,"RECREATION, SPORT AND CULTURE",264,116.9,2.6
-2024-10-01,09.1,RECREATIONAL DURABLES,265,101.3,0.0
-2024-10-01,09.1.1,Photographic and cinematographic equipment and optical instruments,266,101.3,0.0
-2024-10-01,09.1.1.1,Cameras,267,101.343491797333,0.1
-2024-10-01,09.2,OTHER RECREATIONAL GOODS,268,111.2,1.6
-2024-10-01,09.2.1,"Games, toys and hobbies",269,111.2,1.5
-2024-10-01,09.2.1.2,"Other games, toys and hobbies",270,111.267873305718,1.6
-2024-10-01,09.2.2,"Equipment for sport, camping and open-air recreation",271,109.8,1.3
-2024-10-01,09.2.2.1,Equipment for sport,272,109.871926920157,1.2
-2024-10-01,09.2.2.2,Equipment for camping and open-air recreation,273,95.1559222781075,0.0
-2024-10-01,09.3,GARDEN PRODUCTS AND PETS,274,123.5,2.1
-2024-10-01,09.3.1,"Garden products, plants and flowers",275,124.9,1.7
-2024-10-01,09.3.1.1,Garden products,276,116.180298350212,-0.2
-2024-10-01,09.3.1.2,"Plants, seeds and flowers",277,134.068546045565,3.5
-2024-10-01,09.3.2,Pets and products for pets,278,122.2,2.3
-2024-10-01,09.3.2.2,Products for pets and other household animals,279,122.263616783795,2.4
-2024-10-01,09.4,RECREATIONAL SERVICES,280,95.4,0.0
-2024-10-01,09.4.6,Recreational and sporting services,281,114.6,1.1
-2024-10-01,09.4.6.2,Sporting services - practice,282,114.583447752042,1.1
-2024-10-01,09.4.7,Games of chance,283,95.2,0.0
-2024-10-01,09.4.7.0,Games of chance,284,95.1035460809024,0.0
-2024-10-01,09.5,CULTURAL GOODS,285,108.6,1.0
-2024-10-01,09.5.1,Musical instruments,286,108.6,1.0
-2024-10-01,09.5.1.0,Musical instruments,287,108.572419671528,1.0
-2024-10-01,09.6,CULTURAL SERVICES,288,113.3,1.9
-2024-10-01,09.6.1,"Services provided by cinemas, theatres and concert venues",289,121.6,3.0
-2024-10-01,09.6.1.0,"Services provided by cinemas, theatres and concert venues",290,121.590341990482,2.9
-2024-10-01,09.6.3,Photographic services,291,150.0,0.0
-2024-10-01,09.6.3.0,Photographic services,292,150.0,0.0
-2024-10-01,09.6.9,Other cultural services,293,107.4,1.2
-2024-10-01,09.6.9.0,Other cultural services,294,107.371284381269,1.2
-2024-10-01,09.7,"NEWSPAPERS, BOOKS AND STATIONERY",295,127.4,4.3
-2024-10-01,09.7.1,Books,296,109.7,1.4
-2024-10-01,09.7.1.1,Educational and textbooks in printed or electronic copy,297,109.400964739506,1.0
-2024-10-01,09.7.1.9,Other books (SD) in printed or electronic copy,298,110.24659500947,2.2
-2024-10-01,09.7.2,Newspapers and periodicals,299,105.9,0.9
-2024-10-01,09.7.2.1,Newspapers,300,108.911258570939,1.1
-2024-10-01,09.7.2.2,Magazines and periodicals,301,101.898916492762,0.5
-2024-10-01,09.7.4,Stationery and drawing materials,302,133.9,5.1
-2024-10-01,09.7.4.0,Stationery and drawing materials,303,133.899087964593,5.1
-2024-10-01,09.8,PACKAGE HOLIDAYS,304,103.0,0.4
-2024-10-01,09.8.0,Package holidays,305,103.0,0.4
-2024-10-01,09.8.0.0,Package holidays,306,102.964322907228,0.3
-2024-10-01,10,EDUCATION SERVICES,307,120.1,4.3
-2024-10-01,10.1,EARLY CHILDHOOD AND PRIMARY EDUCATION,308,123.5,5.3
-2024-10-01,10.1.0,Early chilhood and primary education,309,123.5,5.3
-2024-10-01,10.1.0.1,Early childhood education services,310,122.077140772406,3.3
-2024-10-01,10.1.0.2,Primary education,311,124.128397465225,6.1
-2024-10-01,10.2,SECONDARY EDUCATION,312,119.6,4.6
-2024-10-01,10.2.0,Secondary education,313,119.6,4.6
-2024-10-01,10.2.0.1,Lower secondary general education services,314,122.829823498205,5.2
-2024-10-01,10.2.0.2,Lower secondary technical-vocational livelihood programs services,315,111.958464524832,3.0
-2024-10-01,10.4,TERTIARY EDUCATION,316,117.9,3.3
-2024-10-01,10.4.0,Tertiary education,317,117.9,3.3
-2024-10-01,10.4.0.0,Tertiary education,318,117.829784758935,3.2
-2024-10-01,10.5,EDUCATION NOT DEFINED BY LEVEL,319,124.5,11.2
-2024-10-01,10.5.0,Education not defined by level,320,124.5,11.2
-2024-10-01,10.5.0.2,Review classes for professional and licensure examination,321,127.928631262428,12.9
-2024-10-01,10.5.0.9,Other education not defined by level,322,103.789142542716,-0.3
-2024-10-01,11,RESTAURANTS AND ACCOMMODATION SERVICES,323,128.8,3.9
-2024-10-01,11.1,FOOD AND BEVERAGE SERVING SERVICES,324,129.1,3.9
-2024-10-01,11.1.1,"Restaurants, café and the like",325,129.1,3.9
-2024-10-01,11.1.1.1,"Restaurants, café and the like - with full service",326,129.089985124374,3.9
-2024-10-01,11.2,ACCOMMODATION SERVICES,327,108.4,1.4
-2024-10-01,11.2.0,Accommodation services,328,108.4,1.4
-2024-10-01,11.2.0.1,"Hotels, motels, inns and similar accommodation services",329,108.397840323769,1.5
-2024-10-01,12,FINANCIAL SERVICES,330,142.4,-0.6
-2024-10-01,12.2,FINANCIAL SERVICES,331,142.4,-0.6
-2024-10-01,12.2.1,Financial intermediation services indirectly measured,332,146.9,0.0
-2024-10-01,12.2.1.0,Financial intermediation services indirectly measured,333,146.898060013309,0.0
-2024-10-01,12.2.9,Other financial services,334,87.9,-12.1
-2024-10-01,12.2.9.1,Remittances fees,335,87.8743649574498,-12.1
-2024-10-01,13,"PERSONAL CARE, AND MISCELLANEOUS GOODS AND SERVICES",336,120.9,2.8
-2024-10-01,13.1,PERSONAL CARE,337,122.0,3.0
-2024-10-01,13.1.1,Electric appliances for personal care,338,102.7,2.4
-2024-10-01,13.1.1.1,Electric appliances for personal care,339,102.719926380082,2.4
-2024-10-01,13.1.2,"Other appliances, articles and products for personal care",340,118.7,2.6
-2024-10-01,13.1.2.0,"Other appliances, articles and products for personal care",341,118.703669719169,2.6
-2024-10-01,13.1.3,Hairdressing salons and personal grooming establishments,342,142.5,5.1
-2024-10-01,13.1.3.1,Hairdressing,343,138.954233491979,5.5
-2024-10-01,13.1.3.2,Personal grooming treatments,344,146.230089401565,4.7
-2024-10-01,13.2,OTHER PERSONAL EFFECTS,345,113.6,1.6
-2024-10-01,13.2.1,Jewellery and watches,346,109.4,1.3
-2024-10-01,13.2.1.1,Jewellery and watches,347,108.102154378885,1.0
-2024-10-01,13.2.1.2,"Repair and hire of jewellery, clocks and watches",348,112.359423043876,2.0
-2024-10-01,13.2.9,Other personal effects n.e.c.,349,114.8,1.7
-2024-10-01,13.2.9.1,Travel goods and articles for babies and other personal effects n.e.c.,350,114.791037317425,1.7
-2024-10-01,13.9,OTHER SERVICES,351,108.2,1.1
-2024-10-01,13.9.0,Other services,352,108.2,1.1
-2024-10-01,13.9.0.9,Other services n.e.c.,353,108.273811677826,1.2
 2024-11-01,0,ALL ITEMS,0,127.0,2.5
 2024-11-01,01,FOOD AND NON-ALCOHOLIC BEVERAGES,1,131.3,3.4
 2024-11-01,01.1,FOOD,2,132.2,3.5
@@ -8503,20 +8149,20 @@ date,code,name,order,index,yoy
 2026-10-01,01.1.1.2,Flour of cereals,5,130.489499989293,1.2
 2026-10-01,01.1.1.3,Bread and bakery products,6,140.377672258722,5.1
 2026-10-01,01.1.1.4,Breakfast cereals,7,127.126930041551,2.2
-2026-10-01,01.1.1.5,"Macaroni, noodles, couscous and similar pasta products",8,136.392384037075,3.9
+2026-10-01,01.1.1.5,"Macaroni, noodles, couscous and similar pasta products",8,136.39454837292,3.9
 2026-10-01,01.1.1.9,Other cereal and grain mill products,9,146.384117699839,5.2
 2026-10-01,01.1.1.12,Rice,10,117.049658722165,20.7
 2026-10-01,01.1.1.16,Corn,11,163.76486134529,19.3
-2026-10-01,01.1.1.20,"Flour, Bread and Other Bakery Products, Pasta Products,  and Other Cereals",12,139.830696978168,4.7
+2026-10-01,01.1.1.20,"Flour, Bread and Other Bakery Products, Pasta Products,  and Other Cereals",12,139.83114916458,4.7
 2026-10-01,01.1.2,Meat and other parts of slaughtered land animals,13,139.7,-2.6
 2026-10-01,01.1.2.2,"Meat, fresh, chilled or frozen",14,142.081592760709,-4.1
 2026-10-01,01.1.2.3,"Meat, dried, salted, in brine or smoked",15,139.783570177429,5.5
 2026-10-01,01.1.2.4,"Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked",16,148.401726091487,-1.8
-2026-10-01,01.1.2.5,"Meat, offal, blood and other parts of slaughtered animals' preparations",17,131.154054057533,2.6
+2026-10-01,01.1.2.5,"Meat, offal, blood and other parts of slaughtered animals' preparations",17,131.155084000457,2.6
 2026-10-01,01.1.3,Fish and other seafood,18,151.1,5.0
 2026-10-01,01.1.3.1,"Fish, live, fresh, chilled or frozen",19,150.801973804954,4.4
 2026-10-01,01.1.3.2,"Fish, dried, salted, in brine or smoked",20,172.490200509741,7.1
-2026-10-01,01.1.3.3,Fish preparations,21,137.172072433784,5.8
+2026-10-01,01.1.3.3,Fish preparations,21,137.174144263324,5.8
 2026-10-01,01.1.3.4,"Other seafood, live, fresh, chilled or frozen",22,148.585399751422,7.3
 2026-10-01,01.1.3.6,Other seafood preparations,23,160.076809693666,9.4
 2026-10-01,01.1.4,"Milk, other dairy products and eggs",24,131.6,-0.2
@@ -8528,7 +8174,7 @@ date,code,name,order,index,yoy
 2026-10-01,01.1.4.7,Milk-based dessert and beverages,30,119.677929337183,0.2
 2026-10-01,01.1.4.8,Eggs,31,148.84771390136,-2.1
 2026-10-01,01.1.5,Oils and fats,32,151.7,6.4
-2026-10-01,01.1.5.1,Vegetable oils,33,160.353706477514,6.7
+2026-10-01,01.1.5.1,Vegetable oils,33,160.357331171062,6.7
 2026-10-01,01.1.5.2,Butter and other fats and oils derived from milk,34,140.157255753783,6.3
 2026-10-01,01.1.5.3,Margarine and similar preparations,35,120.469602753244,5.2
 2026-10-01,01.1.5.9,Other animal oils and fats,36,129.890959426416,2.0
@@ -8539,7 +8185,7 @@ date,code,name,order,index,yoy
 2026-10-01,01.1.6.5,"Other fruits, fresh",41,161.803405531667,-9.5
 2026-10-01,01.1.6.7,"Fruit, dried and dehydrated",42,154.747151096533,6.2
 2026-10-01,01.1.6.8,"Nuts, in shell or shelled",43,154.017464205253,4.6
-2026-10-01,01.1.6.9,Fruit and nuts ground and other preparations,44,144.580171275027,6.2
+2026-10-01,01.1.6.9,Fruit and nuts ground and other preparations,44,144.581862085185,6.2
 2026-10-01,01.1.7,"Vegetables, tubers, plantains, cooking bananas and pulses",45,175.3,5.7
 2026-10-01,01.1.7.1,"Leafy or stem vegetables, fresh or chilled",46,193.782512406239,23.6
 2026-10-01,01.1.7.2,"Fruit-bearing vegetables, fresh or chilled",47,178.912779056196,0.9
@@ -8556,22 +8202,22 @@ date,code,name,order,index,yoy
 2026-10-01,01.1.8.9,Other sugar confectionery and desserts n.e.c.,58,137.869543815467,3.9
 2026-10-01,01.1.9,Ready-made food and other food products n.e.c.,59,141.3,3.9
 2026-10-01,01.1.9.2,Baby food,60,130.81918590851,3.8
-2026-10-01,01.1.9.3,"Salt, condiments and sauces",61,142.826185510973,3.7
+2026-10-01,01.1.9.3,"Salt, condiments and sauces",61,142.826900385668,3.7
 2026-10-01,01.1.9.4,"Spices, culinary herbs and seeds",62,155.766137679701,4.0
 2026-10-01,01.1.9.9,Other food products n.e.c.,63,142.226710382456,4.4
 2026-10-01,01.2,NON-ALCOHOLIC BEVERAGES,64,131.0,3.7
 2026-10-01,01.2.1,Fruit and vegetable juices,65,142.6,2.8
 2026-10-01,01.2.1.0,Fruit and vegetable juices,66,142.586108515912,2.8
 2026-10-01,01.2.2,Coffee and coffee substitutes,67,135.1,5.9
-2026-10-01,01.2.2.0,Coffee and coffee substitutes,68,135.059180747183,5.8
+2026-10-01,01.2.2.0,Coffee and coffee substitutes,68,135.061136060917,5.8
 2026-10-01,01.2.3,"Tea, maté and other plant products for infusion",69,136.7,3.6
-2026-10-01,01.2.3.0,"Tea, maté and other plant products for infusion",70,136.707253244982,3.7
+2026-10-01,01.2.3.0,"Tea, maté and other plant products for infusion",70,136.714328519402,3.7
 2026-10-01,01.2.4,Cocoa drinks,71,135.0,2.7
-2026-10-01,01.2.4.0,Cocoa drinks,72,135.013808776384,2.7
+2026-10-01,01.2.4.0,Cocoa drinks,72,135.016548235039,2.7
 2026-10-01,01.2.5,Water,73,113.2,0.9
 2026-10-01,01.2.5.0,Water,74,113.220054693227,0.9
 2026-10-01,01.2.6,Soft drinks,75,132.7,3.0
-2026-10-01,01.2.6.0,Soft drinks,76,132.640655612772,2.9
+2026-10-01,01.2.6.0,Soft drinks,76,132.641273849009,2.9
 2026-10-01,01.2.9,Other non-alcoholic beverages,77,138.1,2.2
 2026-10-01,01.2.9.0,Other non-alcoholic beverages,78,138.103538162167,2.3
 2026-10-01,02,ALCOHOLIC BEVERAGES AND TOBACCO,79,197.3,6.6
@@ -8579,13 +8225,13 @@ date,code,name,order,index,yoy
 2026-10-01,02.1.1,Spirits and liquors,81,157.5,4.4
 2026-10-01,02.1.1.0,Spirits and liquors,82,157.463208453876,4.4
 2026-10-01,02.1.2,Wine,83,140.1,3.5
-2026-10-01,02.1.2.1,Wine from grapes,84,132.361347713525,4.1
+2026-10-01,02.1.2.1,Wine from grapes,84,132.363319899887,4.1
 2026-10-01,02.1.2.2,Wine from other sources,85,141.968978275836,3.3
 2026-10-01,02.1.3,Beer,86,151.6,5.1
 2026-10-01,02.1.3.0,Beer,87,151.643318563363,5.1
 2026-10-01,02.3,TOBACCO,88,227.1,7.6
 2026-10-01,02.3.0,Tobacco,89,227.1,7.6
-2026-10-01,02.3.0.1,Cigarettes,90,228.116433982436,7.7
+2026-10-01,02.3.0.1,Cigarettes,90,228.123162520091,7.7
 2026-10-01,02.3.0.2,Cigars,91,214.082841988078,1.7
 2026-10-01,02.3.0.9,Other tobacco products,92,157.942797931826,4.3
 2026-10-01,02.4,OTHER VEGETABLE-BASED TOBACCO PRODUCTS,93,157.1,6.7
@@ -8620,7 +8266,7 @@ date,code,name,order,index,yoy
 2026-10-01,04.1.1.0,Actual rentals paid by tenants for main residence,122,126.737747700957,4.2
 2026-10-01,04.3,"MAINTENANCE, REPAIR AND SECURITY OF THE DWELLING",123,132.6,6.6
 2026-10-01,04.3.1,Security equipment and materials for the maintenance and repair of the dwelling,124,127.9,5.8
-2026-10-01,04.3.1.1,Materials for the maintenance and repair of the dwelling,125,127.881144010191,5.8
+2026-10-01,04.3.1.1,Materials for the maintenance and repair of the dwelling,125,127.880406995439,5.8
 2026-10-01,04.3.2,"Services for the maintenance, repair and security of the dwelling",126,149.0,9.0
 2026-10-01,04.3.2.0,"Services for the maintenance, repair and security of the dwelling",127,148.942548482355,8.9
 2026-10-01,04.4,WATER SUPPLY AND MISCELLANEOUS SERVICES RELATING TO THE DWELLING,128,141.9,6.3
@@ -8628,7 +8274,7 @@ date,code,name,order,index,yoy
 2026-10-01,04.4.1.1,Water supply through network systems,130,141.877021978017,6.3
 2026-10-01,04.5,"ELECTRICITY, GAS AND OTHER FUELS",131,152.5,19.7
 2026-10-01,04.5.1,Electricity,132,138.0,14.5
-2026-10-01,04.5.1.0,Electricity,133,137.982242239864,14.5
+2026-10-01,04.5.1.0,Electricity,133,137.981464474618,14.5
 2026-10-01,04.5.2,Gas,134,201.1,43.4
 2026-10-01,04.5.2.2,Liquefied hydrocarbons,135,201.060751460189,43.4
 2026-10-01,04.5.3,Liquid fuels,136,228.8,50.0
@@ -8667,7 +8313,7 @@ date,code,name,order,index,yoy
 2026-10-01,05.5.1,Motorized tools and equipment,169,103.1,2.8
 2026-10-01,05.5.1.0,Motorized tools and equipment,170,103.154488316968,2.9
 2026-10-01,05.5.2,Non-motorized tools and miscellaneous accessories,171,121.4,3.1
-2026-10-01,05.5.2.1,Non-motorized tools,172,123.720835185838,3.2
+2026-10-01,05.5.2.1,Non-motorized tools,172,123.709118116008,3.2
 2026-10-01,05.5.2.2,Miscellaneous accessories,173,119.62478423439,3.0
 2026-10-01,05.6,GOODS AND SERVICES FOR ROUTINE HOUSEHOLD MAINTENANCE,174,137.9,6.0
 2026-10-01,05.6.1,Non-durable household goods,175,129.0,3.2
@@ -8697,7 +8343,7 @@ date,code,name,order,index,yoy
 2026-10-01,06.3.1.0,Inpatient curative and rehabilitative services,199,132.005811006432,4.2
 2026-10-01,06.4,OTHER HEALTH SERVICES,200,140.9,4.7
 2026-10-01,06.4.1,Diagnostic imaging services and medical laboratory services,201,140.9,4.7
-2026-10-01,06.4.1.0,Diagnostic imaging services and medical laboratory services,202,140.8363810225,4.6
+2026-10-01,06.4.1.0,Diagnostic imaging services and medical laboratory services,202,140.896324347893,4.6
 2026-10-01,07,TRANSPORT,203,155.2,20.1
 2026-10-01,07.1,PURCHASE OF VEHICLES,204,116.4,1.2
 2026-10-01,07.1.1,Motor cars,205,106.2,0.4
@@ -8721,13 +8367,13 @@ date,code,name,order,index,yoy
 2026-10-01,07.2.4,Other services in respect of personal transport equipment,223,130.0,10.9
 2026-10-01,07.2.4.2,Toll facilities,224,132.266623378725,11.4
 2026-10-01,07.2.4.3,"Driving lessons, tests, licences, and road worthiness tests",225,109.167715783845,6.1
-2026-10-01,07.3,PASSENGER TRANSPORT SERVICES,226,157.0,11.8
+2026-10-01,07.3,PASSENGER TRANSPORT SERVICES,226,157.1,11.9
 2026-10-01,07.3.1,Passenger transport by railway,227,74.8,-30.5
 2026-10-01,07.3.1.1,Passenger transport by train,228,100.0,0.0
 2026-10-01,07.3.1.2,Passenger transport by rapid transit and tram,229,49.6138938356834,-57.0
 2026-10-01,07.3.2,Passenger transport by road,230,157.6,11.4
 2026-10-01,07.3.2.1,Passenger transport by bus and coach,231,135.495697563584,10.2
-2026-10-01,07.3.2.2,Passenger transport by taxi and hired car with driver,232,122.897476134881,8.6
+2026-10-01,07.3.2.2,Passenger transport by taxi and hired car with driver,232,124.873692672135,10.3
 2026-10-01,07.3.2.9,Other passenger transport by road,233,163.236601525789,11.6
 2026-10-01,07.3.3,Passenger transport by air,234,125.2,9.7
 2026-10-01,07.3.3.1,"Passenger transport by air, domestic",235,125.18176505239,9.7
@@ -8760,9 +8406,9 @@ date,code,name,order,index,yoy
 2026-10-01,08.3.5,Repair and rental of information and communication equipment,262,131.2,10.1
 2026-10-01,08.3.5.0,Repair and rental of information and communication equipment,263,131.252913523594,10.1
 2026-10-01,09,"RECREATION, SPORT AND CULTURE",264,125.5,5.4
-2026-10-01,09.1,RECREATIONAL DURABLES,265,109.3,7.8
-2026-10-01,09.1.1,Photographic and cinematographic equipment and optical instruments,266,109.3,7.8
-2026-10-01,09.1.1.1,Cameras,267,109.251389235525,7.7
+2026-10-01,09.1,RECREATIONAL DURABLES,265,109.4,7.9
+2026-10-01,09.1.1,Photographic and cinematographic equipment and optical instruments,266,109.4,7.9
+2026-10-01,09.1.1.1,Cameras,267,109.410094694632,7.9
 2026-10-01,09.2,OTHER RECREATIONAL GOODS,268,116.9,3.6
 2026-10-01,09.2.1,"Games, toys and hobbies",269,117.1,3.7
 2026-10-01,09.2.1.2,"Other games, toys and hobbies",270,117.048104093886,3.7
@@ -8849,3 +8495,357 @@ date,code,name,order,index,yoy
 2026-10-01,13.9,OTHER SERVICES,351,112.6,2.3
 2026-10-01,13.9.0,Other services,352,112.6,2.3
 2026-10-01,13.9.0.9,Other services n.e.c.,353,112.575875213751,2.3
+2026-11-01,0,ALL ITEMS,0,138.5,7.4
+2026-11-01,01,FOOD AND NON-ALCOHOLIC BEVERAGES,1,138.7,5.6
+2026-11-01,01.1,FOOD,2,139.4,5.8
+2026-11-01,01.1.1,Cereals and cereal products,3,124.2,15.2
+2026-11-01,01.1.1.1,Cereals,4,119.053703728317,19.6
+2026-11-01,01.1.1.2,Flour of cereals,5,131.074233890192,1.7
+2026-11-01,01.1.1.3,Bread and bakery products,6,140.766740814815,5.3
+2026-11-01,01.1.1.4,Breakfast cereals,7,127.312608771144,1.4
+2026-11-01,01.1.1.5,"Macaroni, noodles, couscous and similar pasta products",8,136.657842244104,4.0
+2026-11-01,01.1.1.9,Other cereal and grain mill products,9,147.096186329548,5.6
+2026-11-01,01.1.1.12,Rice,10,116.606216642284,19.8
+2026-11-01,01.1.1.16,Corn,11,164.031254639285,17.2
+2026-11-01,01.1.1.20,"Flour, Bread and Other Bakery Products, Pasta Products,  and Other Cereals",12,140.233319492979,4.9
+2026-11-01,01.1.2,Meat and other parts of slaughtered land animals,13,139.2,-1.8
+2026-11-01,01.1.2.2,"Meat, fresh, chilled or frozen",14,141.299247398152,-3.1
+2026-11-01,01.1.2.3,"Meat, dried, salted, in brine or smoked",15,139.566062973365,4.8
+2026-11-01,01.1.2.4,"Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked",16,147.664476673747,-1.3
+2026-11-01,01.1.2.5,"Meat, offal, blood and other parts of slaughtered animals' preparations",17,131.480849444789,2.8
+2026-11-01,01.1.3,Fish and other seafood,18,150.5,3.0
+2026-11-01,01.1.3.1,"Fish, live, fresh, chilled or frozen",19,150.075187390056,2.0
+2026-11-01,01.1.3.2,"Fish, dried, salted, in brine or smoked",20,171.853661225422,5.9
+2026-11-01,01.1.3.3,Fish preparations,21,137.212529094771,5.7
+2026-11-01,01.1.3.4,"Other seafood, live, fresh, chilled or frozen",22,147.917477289228,5.6
+2026-11-01,01.1.3.6,Other seafood preparations,23,162.285033674821,10.7
+2026-11-01,01.1.4,"Milk, other dairy products and eggs",24,132.1,0.5
+2026-11-01,01.1.4.1,Raw and whole milk,25,150.552804968571,2.2
+2026-11-01,01.1.4.3,Other milk and cream,26,119.059730227641,1.7
+2026-11-01,01.1.4.4,Non-animal milk,27,129.822089897172,4.5
+2026-11-01,01.1.4.5,Cheese,28,124.08695169914,1.2
+2026-11-01,01.1.4.6,Yoghurt and similar products,29,137.965727314483,7.3
+2026-11-01,01.1.4.7,Milk-based dessert and beverages,30,119.785365582386,0.2
+2026-11-01,01.1.4.8,Eggs,31,149.489312302625,-1.1
+2026-11-01,01.1.5,Oils and fats,32,152.0,5.9
+2026-11-01,01.1.5.1,Vegetable oils,33,160.531751417792,6.2
+2026-11-01,01.1.5.2,Butter and other fats and oils derived from milk,34,140.688751671926,5.7
+2026-11-01,01.1.5.3,Margarine and similar preparations,35,120.74502799114,4.3
+2026-11-01,01.1.5.9,Other animal oils and fats,36,130.432144252002,2.6
+2026-11-01,01.1.6,Fruits and nuts,37,166.3,9.9
+2026-11-01,01.1.6.1,"Dates, figs and tropical fruits, fresh",38,166.836484250765,10.1
+2026-11-01,01.1.6.2,"Citrus fruits, fresh",39,182.169660517716,12.9
+2026-11-01,01.1.6.3,"Stone fruits and pome fruits, fresh",40,159.329520225377,9.9
+2026-11-01,01.1.6.5,"Other fruits, fresh",41,162.590320408957,-6.7
+2026-11-01,01.1.6.7,"Fruit, dried and dehydrated",42,154.936479471645,6.0
+2026-11-01,01.1.6.8,"Nuts, in shell or shelled",43,155.351219096783,5.8
+2026-11-01,01.1.6.9,Fruit and nuts ground and other preparations,44,145.393317974385,6.7
+2026-11-01,01.1.7,"Vegetables, tubers, plantains, cooking bananas and pulses",45,172.4,3.9
+2026-11-01,01.1.7.1,"Leafy or stem vegetables, fresh or chilled",46,187.90479764267,18.6
+2026-11-01,01.1.7.2,"Fruit-bearing vegetables, fresh or chilled",47,171.506973597956,0.0
+2026-11-01,01.1.7.3,"Green leguminous vegetables, fresh or chilled",48,157.343848669356,-4.4
+2026-11-01,01.1.7.4,"Other vegetables, fresh or chilled",49,149.447306154855,-9.4
+2026-11-01,01.1.7.5,"Tubers, plantains and cooking bananas",50,197.749722617009,14.2
+2026-11-01,01.1.7.9,"Vegetables, tubers, plantains, cooking bananas and pulses ground and other preparations",51,151.905447618068,4.5
+2026-11-01,01.1.8,"Sugar, confectionery and desserts",52,142.8,0.6
+2026-11-01,01.1.8.1,Cane and beet sugar,53,157.260066629253,-1.3
+2026-11-01,01.1.8.3,"Jams, fruit jellies, marmalades, fruit purée and pastes, honey",54,137.464439248415,4.2
+2026-11-01,01.1.8.4,"Nut purée, nut butter and nut pastes",55,146.359361140331,2.9
+2026-11-01,01.1.8.5,"Chocolate, cocoa, and cocoa-based food products",56,143.990754329928,8.1
+2026-11-01,01.1.8.6,"Ice, ice cream and sorbet",57,121.945166895505,1.1
+2026-11-01,01.1.8.9,Other sugar confectionery and desserts n.e.c.,58,138.370228910531,4.1
+2026-11-01,01.1.9,Ready-made food and other food products n.e.c.,59,141.8,4.1
+2026-11-01,01.1.9.2,Baby food,60,131.35401894608,4.1
+2026-11-01,01.1.9.3,"Salt, condiments and sauces",61,143.247844156079,3.9
+2026-11-01,01.1.9.4,"Spices, culinary herbs and seeds",62,156.310377973462,4.4
+2026-11-01,01.1.9.9,Other food products n.e.c.,63,142.536965450304,4.5
+2026-11-01,01.2,NON-ALCOHOLIC BEVERAGES,64,131.3,3.7
+2026-11-01,01.2.1,Fruit and vegetable juices,65,142.9,2.8
+2026-11-01,01.2.1.0,Fruit and vegetable juices,66,142.898152000785,2.8
+2026-11-01,01.2.2,Coffee and coffee substitutes,67,135.5,5.7
+2026-11-01,01.2.2.0,Coffee and coffee substitutes,68,135.534256095539,5.7
+2026-11-01,01.2.3,"Tea, maté and other plant products for infusion",69,137.2,3.8
+2026-11-01,01.2.3.0,"Tea, maté and other plant products for infusion",70,137.158866827579,3.7
+2026-11-01,01.2.4,Cocoa drinks,71,135.6,3.0
+2026-11-01,01.2.4.0,Cocoa drinks,72,135.597309296374,3.1
+2026-11-01,01.2.5,Water,73,113.5,1.2
+2026-11-01,01.2.5.0,Water,74,113.468897046825,1.1
+2026-11-01,01.2.6,Soft drinks,75,132.7,2.8
+2026-11-01,01.2.6.0,Soft drinks,76,132.697158963534,2.8
+2026-11-01,01.2.9,Other non-alcoholic beverages,77,138.4,2.4
+2026-11-01,01.2.9.0,Other non-alcoholic beverages,78,138.439644195237,2.4
+2026-11-01,02,ALCOHOLIC BEVERAGES AND TOBACCO,79,197.7,6.7
+2026-11-01,02.1,ALCOHOLIC BEVERAGES,80,154.6,4.8
+2026-11-01,02.1.1,Spirits and liquors,81,158.1,4.6
+2026-11-01,02.1.1.0,Spirits and liquors,82,158.130559320032,4.7
+2026-11-01,02.1.2,Wine,83,141.0,3.8
+2026-11-01,02.1.2.1,Wine from grapes,84,132.739145098033,3.9
+2026-11-01,02.1.2.2,Wine from other sources,85,142.95817537725,3.8
+2026-11-01,02.1.3,Beer,86,151.9,5.1
+2026-11-01,02.1.3.0,Beer,87,151.981346743378,5.2
+2026-11-01,02.3,TOBACCO,88,227.6,7.7
+2026-11-01,02.3.0,Tobacco,89,227.6,7.7
+2026-11-01,02.3.0.1,Cigarettes,90,228.498907051037,7.7
+2026-11-01,02.3.0.2,Cigars,91,214.187291030121,1.7
+2026-11-01,02.3.0.9,Other tobacco products,92,159.212602317661,4.6
+2026-11-01,02.4,OTHER VEGETABLE-BASED TOBACCO PRODUCTS,93,152.4,3.4
+2026-11-01,02.4.0,Other vegetable-based tobacco products,94,152.4,3.4
+2026-11-01,02.4.0.0,Other vegetable-based tobacco products,95,152.409492991931,3.4
+2026-11-01,02.900,NON-FOOD,96,136.2,8.7
+2026-11-01,03,CLOTHING AND FOOTWEAR,97,125.7,3.5
+2026-11-01,03.1,CLOTHING,98,126.0,3.6
+2026-11-01,03.1.1,Clothing materials,99,117.0,1.7
+2026-11-01,03.1.1.0,Clothing materials,100,116.979679903697,1.8
+2026-11-01,03.1.2,Garments,101,125.5,3.5
+2026-11-01,03.1.2.1,Garments for men or boys,102,125.192364060996,3.4
+2026-11-01,03.1.2.2,Garments for women or girls,103,125.725679818079,3.7
+2026-11-01,03.1.2.3,Garments for infants (0 to under 2 years),104,128.623811870057,4.2
+2026-11-01,03.1.2.4,School uniforms,105,140.648419953419,6.4
+2026-11-01,03.1.3,Other articles of clothing and clothing accessories,106,124.8,3.2
+2026-11-01,03.1.3.1,Other articles of clothing,107,124.567116777651,3.5
+2026-11-01,03.1.3.2,Clothing accessories,108,126.003625736382,1.5
+2026-11-01,03.1.4,"Cleaning, repair, tailoring and hire of clothing",109,144.6,4.5
+2026-11-01,03.1.4.1,Cleaning of clothing,110,140.409190888613,4.6
+2026-11-01,03.1.4.2,"Repair, tailoring and hire of clothing",111,155.82976938757,4.3
+2026-11-01,03.2,FOOTWEAR,112,125.0,3.0
+2026-11-01,03.2.1,Shoes and other footwear,113,125.0,3.0
+2026-11-01,03.2.1.1,Footwear for men,114,124.544906317692,2.7
+2026-11-01,03.2.1.2,Footwear for women,115,123.806007681496,3.1
+2026-11-01,03.2.1.3,Footwear for infants and children,116,126.689508158761,3.3
+2026-11-01,03.2.2,"Cleaning, repair, and hire of footwear",117,142.2,8.2
+2026-11-01,03.2.2.0,"Cleaning, repair, and hire of footwear",118,142.133547652302,8.1
+2026-11-01,04,"HOUSING, WATER, ELECTRICITY, GAS, AND OTHER FUELS",119,136.6,10.0
+2026-11-01,04.1,ACTUAL RENTALS FOR HOUSING,120,126.8,4.0
+2026-11-01,04.1.1,Actual rentals paid by tenants for main residence,121,126.8,4.0
+2026-11-01,04.1.1.0,Actual rentals paid by tenants for main residence,122,126.796264742689,4.0
+2026-11-01,04.3,"MAINTENANCE, REPAIR AND SECURITY OF THE DWELLING",123,133.2,6.9
+2026-11-01,04.3.1,Security equipment and materials for the maintenance and repair of the dwelling,124,128.3,6.0
+2026-11-01,04.3.1.1,Materials for the maintenance and repair of the dwelling,125,128.323145821749,6.0
+2026-11-01,04.3.2,"Services for the maintenance, repair and security of the dwelling",126,149.9,9.5
+2026-11-01,04.3.2.0,"Services for the maintenance, repair and security of the dwelling",127,149.878096256062,9.5
+2026-11-01,04.4,WATER SUPPLY AND MISCELLANEOUS SERVICES RELATING TO THE DWELLING,128,141.7,6.2
+2026-11-01,04.4.1,Water supply,129,141.7,6.2
+2026-11-01,04.4.1.1,Water supply through network systems,130,141.781435033228,6.3
+2026-11-01,04.5,"ELECTRICITY, GAS AND OTHER FUELS",131,154.5,21.7
+2026-11-01,04.5.1,Electricity,132,141.2,17.9
+2026-11-01,04.5.1.0,Electricity,133,141.109735082769,17.8
+2026-11-01,04.5.2,Gas,134,200.7,43.7
+2026-11-01,04.5.2.2,Liquefied hydrocarbons,135,200.664996421056,43.7
+2026-11-01,04.5.3,Liquid fuels,136,221.0,40.9
+2026-11-01,04.5.3.0,Liquid fuels,137,221.019213784217,40.8
+2026-11-01,04.5.4,Solid fuels,138,154.1,7.1
+2026-11-01,04.5.4.2,"Wood fuel, including pellets and briquettes",139,148.790109711217,5.1
+2026-11-01,04.5.4.3,Charcoal,140,167.836881678066,11.9
+2026-11-01,05,"FURNISHINGS, HOUSEHOLD EQUIPMENT AND ROUTINE HOUSEHOLD MAINTENANCE",141,131.8,5.3
+2026-11-01,05.1,"FURNITURE, FURNISHINGS, AND LOOSE CARPETS",142,117.1,2.8
+2026-11-01,05.1.1,"Furniture, furnishings and loose carpets",143,117.1,2.8
+2026-11-01,05.1.1.1,Household furniture,144,116.81410475648,2.8
+2026-11-01,05.1.1.3,Lighting equipment,145,123.474246444841,4.0
+2026-11-01,05.1.1.4,"Furnishings, loose carpets and rugs",146,118.668438123146,2.0
+2026-11-01,05.2,HOUSEHOLD TEXTILES,147,116.8,2.5
+2026-11-01,05.2.1,Household textiles,148,116.8,2.5
+2026-11-01,05.2.1.1,Furnishing fabrics and curtains,149,117.034637825912,2.9
+2026-11-01,05.2.1.2,Bed linen and bedding,150,116.394431553285,2.4
+2026-11-01,05.2.1.3,Table linen and bathroom linen,151,119.713909514393,2.1
+2026-11-01,05.2.1.9,Other household textiles,152,118.696324911552,3.4
+2026-11-01,05.3,HOUSEHOLD APPLIANCES,153,117.3,2.5
+2026-11-01,05.3.1,"Major household appliances, whether electric or not",154,115.4,2.1
+2026-11-01,05.3.1.1,Major kitchen appliances,155,117.270161307989,2.1
+2026-11-01,05.3.1.2,Major laundry appliances,156,113.17251071559,2.4
+2026-11-01,05.3.1.3,"Heaters, air conditioners",157,113.352457355985,2.0
+2026-11-01,05.3.2,Small household appliances,158,127.0,4.1
+2026-11-01,05.3.2.1,Small appliances for cooking and processing of food,159,126.277093406816,3.4
+2026-11-01,05.3.2.9,Other small household appliances,160,127.226136568916,4.4
+2026-11-01,05.3.3,"Repair, installation and hire of household appliances",161,118.8,4.7
+2026-11-01,05.3.3.0,"Repair, installation and hire of household appliances",162,118.865485488089,4.8
+2026-11-01,05.4,"GLASSWARE, TABLEWARE AND HOUSEHOLD UTENSILS",163,126.4,3.7
+2026-11-01,05.4.0,"Glassware, tableware and household utensils",164,126.4,3.7
+2026-11-01,05.4.0.1,"Glassware, crystal-ware, ceramic ware and chinaware",165,130.515005405578,4.3
+2026-11-01,05.4.0.2,"Cutlery, flatware and silverware",166,120.210343850244,3.2
+2026-11-01,05.4.0.3,Kitchen utensils and articles,167,121.918294491775,2.8
+2026-11-01,05.5,TOOLS AND EQUIPMENT FOR HOUSE AND GARDEN,168,117.3,3.2
+2026-11-01,05.5.1,Motorized tools and equipment,169,103.3,2.6
+2026-11-01,05.5.1.0,Motorized tools and equipment,170,103.250766429405,2.6
+2026-11-01,05.5.2,Non-motorized tools and miscellaneous accessories,171,121.6,3.3
+2026-11-01,05.5.2.1,Non-motorized tools,172,123.952595507817,3.5
+2026-11-01,05.5.2.2,Miscellaneous accessories,173,119.823081677826,3.1
+2026-11-01,05.6,GOODS AND SERVICES FOR ROUTINE HOUSEHOLD MAINTENANCE,174,138.5,6.5
+2026-11-01,05.6.1,Non-durable household goods,175,129.5,3.6
+2026-11-01,05.6.1.1,Household cleaning and maintenance products,176,133.259735531402,4.7
+2026-11-01,05.6.1.9,Other non-durable household goods,177,128.237482281325,3.3
+2026-11-01,05.6.2,Domestic services and household services,178,155.1,11.0
+2026-11-01,05.6.2.1,Domestic services by paid staff,179,155.095531609001,11.0
+2026-11-01,06,HEALTH,180,135.0,6.0
+2026-11-01,06.1,MEDICINES AND HEALTH PRODUCTS,181,132.7,6.3
+2026-11-01,06.1.1,Medicines,182,133.6,6.6
+2026-11-01,06.1.1.1,"Medicines, vaccines and other pharmaceutical preparations",183,133.572109318691,6.6
+2026-11-01,06.1.2,Medical products,184,112.2,2.1
+2026-11-01,06.1.2.1,Medical diagnostic products,185,125.032937639545,1.6
+2026-11-01,06.1.2.2,Prevention and protective devices,186,87.1362689852439,-0.1
+2026-11-01,06.1.2.3,Treatment devices for personal use,187,126.696092378624,4.1
+2026-11-01,06.1.3,Assistive products,188,117.3,0.5
+2026-11-01,06.1.3.1,Assistive products for vision,189,117.301668688621,0.6
+2026-11-01,06.2,OUTPATIENT CARE SERVICES,190,146.8,6.5
+2026-11-01,06.2.1,Preventive care services,191,133.8,4.9
+2026-11-01,06.2.1.9,Other preventive services,192,133.738119594998,4.8
+2026-11-01,06.2.2,Outpatient dental services,193,171.9,8.9
+2026-11-01,06.2.2.1,Dental preventive services,194,171.938761072653,8.9
+2026-11-01,06.2.3,Other outpatient care services,195,145.7,0.0
+2026-11-01,06.2.3.1,Outpatient curative and rehabilitative services,196,145.716367376677,0.0
+2026-11-01,06.3,INPATIENT CARE SERVICES,197,132.2,4.4
+2026-11-01,06.3.1,Inpatient curative and rehabilitative services,198,132.2,4.4
+2026-11-01,06.3.1.0,Inpatient curative and rehabilitative services,199,132.237812979279,4.5
+2026-11-01,06.4,OTHER HEALTH SERVICES,200,141.0,4.4
+2026-11-01,06.4.1,Diagnostic imaging services and medical laboratory services,201,141.0,4.4
+2026-11-01,06.4.1.0,Diagnostic imaging services and medical laboratory services,202,141.062310187894,4.5
+2026-11-01,07,TRANSPORT,203,151.7,16.1
+2026-11-01,07.1,PURCHASE OF VEHICLES,204,116.4,1.2
+2026-11-01,07.1.1,Motor cars,205,106.2,0.2
+2026-11-01,07.1.1.1,New motor cars,206,106.12105278927,0.2
+2026-11-01,07.1.2,Motorcycles,207,116.7,1.7
+2026-11-01,07.1.2.0,Motorcycles,208,116.691996475289,1.7
+2026-11-01,07.1.3,Bicycles,209,132.6,1.0
+2026-11-01,07.1.3.0,Bicycles,210,132.595848936492,1.0
+2026-11-01,07.2,OPERATION OF PERSONAL TRANSPORT EQUIPMENT,211,163.1,32.2
+2026-11-01,07.2.1,Parts and accessories for personal transport equipment,212,117.8,1.6
+2026-11-01,07.2.1.1,Tires,213,114.871135624076,1.7
+2026-11-01,07.2.1.2,Parts for personal transport equipment,214,120.652749533694,1.6
+2026-11-01,07.2.1.3,Accessories for personal transport equipment,215,100.801027369773,1.6
+2026-11-01,07.2.2,Fuels and lubricants for personal transport equipment,216,170.3,37.0
+2026-11-01,07.2.2.1,Diesel,217,212.154601564623,49.6
+2026-11-01,07.2.2.2,Gasoline,218,156.644546005794,32.1
+2026-11-01,07.2.2.3,Other fuels for personal transport equipment,219,196.645632680173,52.2
+2026-11-01,07.2.2.4,Lubricants,220,125.671327684686,6.4
+2026-11-01,07.2.3,Maintenance and repair of personal transport equipment,221,125.2,4.3
+2026-11-01,07.2.3.0,Maintenance and repair of personal transport equipment,222,125.244061072921,4.4
+2026-11-01,07.2.4,Other services in respect of personal transport equipment,223,130.0,10.9
+2026-11-01,07.2.4.2,Toll facilities,224,132.266623378725,11.4
+2026-11-01,07.2.4.3,"Driving lessons, tests, licences, and road worthiness tests",225,109.280133592517,6.2
+2026-11-01,07.3,PASSENGER TRANSPORT SERVICES,226,157.8,11.8
+2026-11-01,07.3.1,Passenger transport by railway,227,74.8,-30.5
+2026-11-01,07.3.1.1,Passenger transport by train,228,100.0,0.0
+2026-11-01,07.3.1.2,Passenger transport by rapid transit and tram,229,49.6138938356834,-57.0
+2026-11-01,07.3.2,Passenger transport by road,230,158.7,12.2
+2026-11-01,07.3.2.1,Passenger transport by bus and coach,231,137.029530111918,11.4
+2026-11-01,07.3.2.2,Passenger transport by taxi and hired car with driver,232,124.979086058198,10.4
+2026-11-01,07.3.2.9,Other passenger transport by road,233,164.134415561894,12.2
+2026-11-01,07.3.3,Passenger transport by air,234,126.0,6.8
+2026-11-01,07.3.3.1,"Passenger transport by air, domestic",235,126.04597046833,6.8
+2026-11-01,07.3.4,Passenger transport by sea and inland waterway,236,182.8,20.2
+2026-11-01,07.3.4.0,Passenger transport by sea and inland waterway,237,182.760162136665,20.1
+2026-11-01,07.4,TRANSPORT SERVICES OF GOODS,238,106.3,0.3
+2026-11-01,07.4.1,Postal and courier services,239,106.3,0.3
+2026-11-01,07.4.1.1,Letter handling services,240,105.278981742696,0.0
+2026-11-01,07.4.1.2,Courier and parcel delivery services,241,108.482618498927,0.8
+2026-11-01,08,INFORMATION AND COMMUNICATION,242,105.0,1.1
+2026-11-01,08.1,INFORMATION AND COMMUNICATION EQUIPMENT,243,105.6,1.1
+2026-11-01,08.1.1,Fixed telephone equipment,244,100.0,0.0
+2026-11-01,08.1.1.0,Fixed telephone equipment,245,100.015701397111,0.0
+2026-11-01,08.1.2,Mobile telephone equipment,246,102.6,0.6
+2026-11-01,08.1.2.0,Mobile telephone equipment,247,102.578430157671,0.5
+2026-11-01,08.1.3,Information processing equipment,248,106.2,1.6
+2026-11-01,08.1.3.1,"Computers, laptops and tablets",249,104.641489974169,1.2
+2026-11-01,08.1.3.2,Peripheral equipment and its consumable components,250,115.133832412309,4.3
+2026-11-01,08.1.4,"Equipment for the reception, recording and reproduction of sound and vision",251,106.8,0.8
+2026-11-01,08.1.4.0,"Equipment for the reception, recording and reproduction of sound and vision",252,106.779566078474,0.9
+2026-11-01,08.1.5,Unrecorded recording media,253,108.3,1.9
+2026-11-01,08.1.5.0,Unrecorded recording media,254,108.3249574154,1.9
+2026-11-01,08.3,INFORMATION AND COMMUNICATION SERVICES,255,104.7,1.1
+2026-11-01,08.3.1,Fixed communication services,256,109.5,1.8
+2026-11-01,08.3.1.0,Fixed communication services,257,109.522449462084,1.8
+2026-11-01,08.3.2,Mobile communication services,258,103.4,0.8
+2026-11-01,08.3.2.0,Mobile communication services,259,103.405154212089,0.7
+2026-11-01,08.3.3,Internet access provision services and net storage services,260,111.1,2.2
+2026-11-01,08.3.3.0,Internet access provision services and net storage services,261,111.069591587161,2.2
+2026-11-01,08.3.5,Repair and rental of information and communication equipment,262,130.6,9.5
+2026-11-01,08.3.5.0,Repair and rental of information and communication equipment,263,130.588924706733,9.5
+2026-11-01,09,"RECREATION, SPORT AND CULTURE",264,125.8,5.4
+2026-11-01,09.1,RECREATIONAL DURABLES,265,109.4,7.9
+2026-11-01,09.1.1,Photographic and cinematographic equipment and optical instruments,266,109.4,7.9
+2026-11-01,09.1.1.1,Cameras,267,109.402691010483,7.8
+2026-11-01,09.2,OTHER RECREATIONAL GOODS,268,117.4,3.9
+2026-11-01,09.2.1,"Games, toys and hobbies",269,117.5,4.0
+2026-11-01,09.2.1.2,"Other games, toys and hobbies",270,117.471497520501,3.9
+2026-11-01,09.2.2,"Equipment for sport, camping and open-air recreation",271,114.1,2.7
+2026-11-01,09.2.2.1,Equipment for sport,272,114.229542797731,2.8
+2026-11-01,09.2.2.2,Equipment for camping and open-air recreation,273,93.6399637736875,-1.6
+2026-11-01,09.3,GARDEN PRODUCTS AND PETS,274,131.9,5.0
+2026-11-01,09.3.1,"Garden products, plants and flowers",275,137.1,7.7
+2026-11-01,09.3.1.1,Garden products,276,127.750923071186,8.6
+2026-11-01,09.3.1.2,"Plants, seeds and flowers",277,146.950266755275,6.8
+2026-11-01,09.3.2,Pets and products for pets,278,127.4,2.7
+2026-11-01,09.3.2.2,Products for pets and other household animals,279,127.330295122214,2.6
+2026-11-01,09.4,RECREATIONAL SERVICES,280,114.5,19.9
+2026-11-01,09.4.6,Recreational and sporting services,281,122.9,5.3
+2026-11-01,09.4.6.2,Sporting services - practice,282,122.933654156576,5.4
+2026-11-01,09.4.7,Games of chance,283,114.3,20.1
+2026-11-01,09.4.7.0,Games of chance,284,114.278192572927,20.1
+2026-11-01,09.5,CULTURAL GOODS,285,111.1,1.9
+2026-11-01,09.5.1,Musical instruments,286,111.1,1.9
+2026-11-01,09.5.1.0,Musical instruments,287,111.079895544598,1.9
+2026-11-01,09.6,CULTURAL SERVICES,288,116.4,1.7
+2026-11-01,09.6.1,"Services provided by cinemas, theatres and concert venues",289,126.6,2.4
+2026-11-01,09.6.1.0,"Services provided by cinemas, theatres and concert venues",290,126.57114295542,2.4
+2026-11-01,09.6.3,Photographic services,291,164.6,9.7
+2026-11-01,09.6.3.0,Photographic services,292,164.634146341463,9.8
+2026-11-01,09.6.9,Other cultural services,293,109.1,1.0
+2026-11-01,09.6.9.0,Other cultural services,294,109.054017875941,1.0
+2026-11-01,09.7,"NEWSPAPERS, BOOKS AND STATIONERY",295,136.7,4.0
+2026-11-01,09.7.1,Books,296,112.6,2.3
+2026-11-01,09.7.1.1,Educational and textbooks in printed or electronic copy,297,111.526760242586,1.9
+2026-11-01,09.7.1.9,Other books (SD) in printed or electronic copy,298,115.115808176887,3.2
+2026-11-01,09.7.2,Newspapers and periodicals,299,108.7,2.4
+2026-11-01,09.7.2.1,Newspapers,300,114.129646557341,3.3
+2026-11-01,09.7.2.2,Magazines and periodicals,301,101.385949301528,0.9
+2026-11-01,09.7.4,Stationery and drawing materials,302,145.5,4.5
+2026-11-01,09.7.4.0,Stationery and drawing materials,303,145.524908552427,4.4
+2026-11-01,09.8,PACKAGE HOLIDAYS,304,101.3,-1.6
+2026-11-01,09.8.0,Package holidays,305,101.3,-1.6
+2026-11-01,09.8.0.0,Package holidays,306,101.325812705136,-1.5
+2026-11-01,10,EDUCATION SERVICES,307,125.9,1.8
+2026-11-01,10.1,EARLY CHILDHOOD AND PRIMARY EDUCATION,308,130.5,2.0
+2026-11-01,10.1.0,Early chilhood and primary education,309,130.5,2.0
+2026-11-01,10.1.0.1,Early childhood education services,310,130.784559272401,3.3
+2026-11-01,10.1.0.2,Primary education,311,130.298001983325,1.4
+2026-11-01,10.2,SECONDARY EDUCATION,312,124.9,1.2
+2026-11-01,10.2.0,Secondary education,313,124.9,1.2
+2026-11-01,10.2.0.1,Lower secondary general education services,314,128.125412192524,1.2
+2026-11-01,10.2.0.2,Lower secondary technical-vocational livelihood programs services,315,117.415874480103,1.4
+2026-11-01,10.4,TERTIARY EDUCATION,316,123.2,2.3
+2026-11-01,10.4.0,Tertiary education,317,123.2,2.3
+2026-11-01,10.4.0.0,Tertiary education,318,123.172697051918,2.3
+2026-11-01,10.5,EDUCATION NOT DEFINED BY LEVEL,319,137.8,4.2
+2026-11-01,10.5.0,Education not defined by level,320,137.8,4.2
+2026-11-01,10.5.0.2,Review classes for professional and licensure examination,321,143.173016826388,4.8
+2026-11-01,10.5.0.9,Other education not defined by level,322,105.386599859174,0.0
+2026-11-01,11,RESTAURANTS AND ACCOMMODATION SERVICES,323,143.2,8.2
+2026-11-01,11.1,FOOD AND BEVERAGE SERVING SERVICES,324,143.7,8.2
+2026-11-01,11.1.1,"Restaurants, café and the like",325,143.7,8.2
+2026-11-01,11.1.1.1,"Restaurants, café and the like - with full service",326,143.616600116657,8.2
+2026-11-01,11.2,ACCOMMODATION SERVICES,327,115.3,4.0
+2026-11-01,11.2.0,Accommodation services,328,115.3,4.0
+2026-11-01,11.2.0.1,"Hotels, motels, inns and similar accommodation services",329,115.318576409845,3.9
+2026-11-01,12,FINANCIAL SERVICES,330,142.4,0.0
+2026-11-01,12.2,FINANCIAL SERVICES,331,142.4,0.0
+2026-11-01,12.2.1,Financial intermediation services indirectly measured,332,146.9,0.0
+2026-11-01,12.2.1.0,Financial intermediation services indirectly measured,333,146.898060013309,0.0
+2026-11-01,12.2.9,Other financial services,334,87.9,0.0
+2026-11-01,12.2.9.1,Remittances fees,335,87.8743649574498,0.0
+2026-11-01,13,"PERSONAL CARE, AND MISCELLANEOUS GOODS AND SERVICES",336,129.7,4.5
+2026-11-01,13.1,PERSONAL CARE,337,131.4,4.8
+2026-11-01,13.1.1,Electric appliances for personal care,338,95.6,7.1
+2026-11-01,13.1.1.1,Electric appliances for personal care,339,95.6158057507583,7.0
+2026-11-01,13.1.2,"Other appliances, articles and products for personal care",340,124.5,2.8
+2026-11-01,13.1.2.0,"Other appliances, articles and products for personal care",341,124.521844513904,2.9
+2026-11-01,13.1.3,Hairdressing salons and personal grooming establishments,342,174.3,14.3
+2026-11-01,13.1.3.1,Hairdressing,343,165.828929589789,11.9
+2026-11-01,13.1.3.2,Personal grooming treatments,344,183.062762626405,16.7
+2026-11-01,13.2,OTHER PERSONAL EFFECTS,345,118.0,2.7
+2026-11-01,13.2.1,Jewellery and watches,346,114.2,2.7
+2026-11-01,13.2.1.1,Jewellery and watches,347,112.512686355989,2.2
+2026-11-01,13.2.1.2,"Repair and hire of jewellery, clocks and watches",348,117.824008573495,3.8
+2026-11-01,13.2.9,Other personal effects n.e.c.,349,119.0,2.7
+2026-11-01,13.2.9.1,Travel goods and articles for babies and other personal effects n.e.c.,350,119.073888807015,2.7
+2026-11-01,13.9,OTHER SERVICES,351,112.7,2.3
+2026-11-01,13.9.0,Other services,352,112.7,2.3
+2026-11-01,13.9.0.9,Other services n.e.c.,353,112.653144461816,2.3

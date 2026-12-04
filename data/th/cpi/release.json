@@ -1,17 +1,18 @@
 {
- "code": "C2026-10p",
- "label": "Oct 2026",
- "latest_month": "2026-10-01",
- "published_at": "2026-11-06T11:22:17.045463Z",
+ "code": "C2026-11p",
+ "label": "Nov 2026",
+ "latest_month": "2026-11-01",
+ "published_at": "2026-12-04T04:19:40.463Z",
  "table": "TPSO Open API: Cpig (types TG, 10, CC, NN, EE, SS) and Cpil (TL), base 2023 (BE 2566)",
  "partial": true,
- "processed_at": "2026-12-04T01:17:14Z",
- "rows": 19803,
+ "processed_at": "2026-12-04T13:53:33Z",
+ "rows": 19844,
  "warnings": [
-  "PARTIAL: 175 of 194 series published for 2026-10; missing ['11222', '11510', '11511', '12100', '12200', '21110', '21210', '21260', '21420', '22420', '61210', '61230', '62212', '94000', '95100', '95200', '96000', '97000', '98000']"
+  "PARTIAL: low-income CPI not yet published for 2026-11",
+  "PARTIAL: 175 of 175 series published for 2026-11; missing []"
  ],
- "fingerprint": "7c44d7e8b7a32b01",
- "long_rows": 57986,
+ "fingerprint": "b3ce5511550fb2d9",
+ "long_rows": 58109,
  "history": [
   {
    "code": "C2026-09",
@@ -20,6 +21,10 @@
   {
    "code": "C2026-10p",
    "processed_at": "2026-12-04T01:17:14Z"
+  },
+  {
+   "code": "C2026-11p",
+   "processed_at": "2026-12-04T13:53:33Z"
   }
  ]
 }
