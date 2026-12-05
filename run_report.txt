@@ -1,0 +1,94 @@
+run at 2026-12-05T07:50:36Z UTC; sources: in_gdp_mospi in_gdp_intl in_iip_mospi kr_cpi_ecos ph_cpi_psa ph_ppi_psa ph_mfg_psa th_cpi_tpso th_ppi_tpso id_cpi_seki id_cpi_bps id_wpi_bps id_jci_seki id_fiscal_seki id_fiscal_kemenkeu id_fiscal_gdp tw_cpi_dgbas tw_ppi_dgbas vn_cpi_nso vn_ppi_nso vn_gdp_nso vn_gdp_intl mfg_asia trade_jp trade_tw trade_th trade_hk trade_ph trade_id trade_in trade_sg trade_kr trade_cn trade_my trade_vn trade_comtrade oil_crude
+== in_gdp_mospi
+   unchanged: no change (2026-27 Q2 (2022-23 base): real GDP 7.9%, nominal 12.5% y/y)
+== in_gdp_intl
+   unchanged: no change (WDI updated 2026-11-11, to 2025 (2025-26))
+== in_iip_mospi
+   unchanged: no change (2026-10: IIP 13.2%, manufacturing 14.3% y/y (2022-23 base))
+== kr_cpi_ecos
+   unchanged: no change (latest Nov 2026)
+== ph_cpi_psa
+   unchanged: no change (latest Nov 2026)
+== ph_ppi_psa
+   unchanged: no change (latest Sep 2026)
+== ph_mfg_psa
+   unchanged: no change (latest Sep 2026)
+== th_cpi_tpso
+   UPDATED: Nov 2026: 19844 rows, 21 months fetched
+   WARNING: PARTIAL: low-income CPI not yet published for 2026-11
+   WARNING: PARTIAL: 175 of 175 series published for 2026-11; missing []
+== th_ppi_tpso
+   unchanged: no change (latest Nov 2026)
+== id_cpi_seki
+   unchanged: no change (latest Nov 2026)
+== id_cpi_bps
+   unchanged: no change (latest Nov 2026)
+== id_wpi_bps
+   unchanged: no change (latest Nov 2026)
+== id_jci_seki
+   unchanged: no change (latest JCI to Sep 2026 (SEKI III.3))
+== id_fiscal_seki
+   unchanged: no change (latest budget and actual to 2025; SBN to Oct 2026)
+== id_fiscal_kemenkeu
+   unchanged: no change (latest year to date to end-Oct 2026)
+== id_fiscal_gdp
+   unchanged: no change (latest to 2025; 2026 deficit to 2026-09)
+== tw_cpi_dgbas
+   unchanged: no new month (latest 2026-10)
+== tw_ppi_dgbas
+   unchanged: no new month (latest 2026-10)
+== vn_cpi_nso
+   unchanged: no new workbook (latest 2026-11)
+== vn_ppi_nso
+   unchanged: no new quarter (latest 2026-Q3)
+== vn_gdp_nso
+   unchanged: no new quarter (latest 2026-Q3)
+== vn_gdp_intl
+   unchanged: no change (IMF WEO 1980-2031 (update 9/24/2026); WDI 1985-2025 (updated 2026-11-11))
+== mfg_asia
+   unchanged: no change; JP to 2026-09-01; KR to 2026-10-01; MY to 2026-09-01; SG to 2026-10-01; HK to 2026-04-01; CN GVA to 2026-Q3
+   WARNING: not updated: TW: HTTPError: HTTP Error 403: Forbidden
+== trade_jp
+   unchanged: no change (latest 2026-10)
+== trade_tw
+   unchanged: no change (latest 2026-10)
+== trade_th
+   UPDATED: 2026-10: 37592 rows, 45 calls
+== trade_hk
+   UPDATED: 2026-10: 30120 rows, 8 calls
+   WARNING: IDDS usage limit reached after 8 calls; backfill continues next run ({'name': 'Usage limit', 'code': 2, 'description': 'Usage limit is reached', 'apiHelp': 'https://tradeidds.censtatd.gov.hk/PageID/ApiSpec', 'message': ['You have reached the usage limit of API Call, please try again later.']})
+== trade_ph
+   UPDATED: 2026-10: 3934 rows, 3 year tables (backfill continuing)
+== trade_id
+   UPDATED: 2026-09: 7354 rows
+== trade_in
+   UPDATED: 2026-09: 560 rows, 42 queries (backfill continuing)
+== trade_sg
+   UPDATED: 2026-10: 50699 rows, 6 detail months
+== trade_kr
+   UPDATED: 2026-10: 14794 rows, 11 queries
+== trade_cn
+   UPDATED: 2026-10: 2976 rows, 6 pages
+== trade_my
+   UPDATED: 2026-10: 2626 rows
+   WARNING: METS Exports HS2_digit ['85'] 2012-2016: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS2_digit ['85'] 2017-2021: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS2_digit ['85'] 2022-2026: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS4_digit ['8419', '8470'] 2012-2016: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS4_digit ['8419', '8470'] 2017-2021: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+== trade_vn
+   UPDATED: 2026-11: 72 rows
+== trade_comtrade
+   UPDATED: 17108 rows; refreshed []; latest years {'CN': 2025, 'HK': 2025, 'ID': 2025, 'IN': 2025, 'JP': 2025, 'KR': 2025, 'MY': 2025, 'PH': 2025, 'SG': 2025, 'TH': 2025, 'VN': 2023}
+== oil_crude
+   UPDATED: CN to 2026-10; IN to 2026-09; JP to 2026-10; KR to 2026-10; TH to 2026-09; VN to 2026-11
+   WARNING: ID: no monthly crude oil row in BPS var 2173; labels: ['Jumlah', 'Migas', 'Non Migas', 'Tidak ada']
+== combined long file: 1366145 rows
+== Asia table: unchanged: Asia table unchanged
+== Asia FX: unchanged: Asia FX unchanged
+   WARNING: latest dates differ: TW 2026-11-23
+== Asia manufacturing: unchanged: Asia manufacturing unchanged (HK IN JP KR MY PH SG TH TW VN)
+== Asia trade: UPDATED: 237661 rows; 453 of 627 CEIC series filled
+   WARNING: ACTION: release calendar for Asia GDP and manufacturing tab: rebuilt every day so national GDP and production releases are picked up within a day ends 2026-11-27: add the next dates to pipeline/release_calendar.json
+   WARNING: ACTION: release calendar for Asia trade dump (national sources): daily backfill runs ends 2026-12-31: add the next dates to pipeline/release_calendar.json
+result: updated=['th_cpi_tpso', 'trade_th', 'trade_hk', 'trade_ph', 'trade_id', 'trade_in', 'trade_sg', 'trade_kr', 'trade_cn', 'trade_my', 'trade_vn', 'trade_comtrade', 'oil_crude'] failed=-
