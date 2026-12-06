@@ -4,7 +4,7 @@
  "latest_month": "2026-11-01",
  "source": "trade_vn",
  "table": "NSO monthly report tables 26, 27",
- "processed_at": "2026-12-05T08:43:54Z",
+ "processed_at": "2026-12-06T08:31:20Z",
  "rows": 72,
  "warnings": [],
  "fetched": 3,
@@ -31,7 +31,7 @@
   },
   {
    "code": "T2026-11h110",
-   "processed_at": "2026-12-05T08:43:54Z"
+   "processed_at": "2026-12-06T08:31:20Z"
   }
  ]
 }

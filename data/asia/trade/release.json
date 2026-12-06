@@ -1,9 +1,9 @@
 {
- "code": "R99a25049a5",
+ "code": "R47408ab694",
  "label": "453 of 627 CEIC series filled",
  "source": "core.asia_trade",
- "processed_at": "2026-12-05T08:45:21Z",
- "rows": 237661,
+ "processed_at": "2026-12-06T08:32:47Z",
+ "rows": 237676,
  "warnings": [],
  "history": [
   {
@@ -157,6 +157,10 @@
   {
    "code": "R99a25049a5",
    "processed_at": "2026-12-05T08:45:21Z"
+  },
+  {
+   "code": "R47408ab694",
+   "processed_at": "2026-12-06T08:32:47Z"
   }
  ]
 }
