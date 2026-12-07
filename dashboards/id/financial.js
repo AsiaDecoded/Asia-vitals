@@ -1,6 +1,7 @@
 // Financial tab: rupiah per US dollar (BIS, from national sources), daily from 1988 and monthly from 1967; Jakarta
 // Composite Index, daily from April 1990 (Yahoo Finance, not official) and end of month from July 1995 (Bank Indonesia SEKI III.3); the Asian financial crisis (July 1997 to
-// December 1998) shaded. Levels as published; episode indices calculated.
+// December 1998) shaded; foreign portfolio flows, quarterly and annual from 2004 (Bank Indonesia SEKI V.7, balance of
+// payments). Levels and flows as published; episode indices calculated.
 (() => {
   const J = window.JG;
   const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
@@ -215,10 +216,95 @@
     set('x-ytd', pc(r.ytd_pct));
   }
 
+  // Foreign portfolio flows (balance of payments, SEKI V.7): non-residents' net purchases of Indonesian securities,
+  // US$ billion (US$ million / 1,000), stacked by type; line = total portfolio liabilities. As published.
+  const FPARTS = [
+    { k: 'l_private_eq', name: 'Equity', color: '#BD1B21' },
+    { k: 'gov_debt_idr', name: 'Government bonds, rupiah', color: '#0C84FF' },
+    { k: 'gov_debt_fx', name: 'Government bonds, foreign currency', color: '#9DC3E6' },
+    { k: 'l_cb', name: 'Central bank securities (SBI/SRBI)', color: '#FFC000' },
+    { k: 'l_private_debt', name: 'Corporate debt securities', color: '#A6A6A6' },
+  ];
+  J.state.xFlow = J.state.xFlow || 'Q';
+  function flowChart() {
+    const box = document.getElementById('x-flow-chart');
+    const D = dash.data('id_portfolio');
+    if (bad(D)) { J.fail(box); return; }
+    if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
+    const f = J.state.xFlow;
+    const num = (v) => (v === '' || v == null ? null : Number(v) / 1000);
+    let rows = D.data.filter((r) => r.freq === f).map((r) => {
+      const o = { date: r.date, period: r.period, status: r.status, total: num(r.liab) };
+      FPARTS.forEach((p) => { o[p.k] = num(r[p.k]) || 0; });
+      return o;
+    });
+    rows = slice(rows, 'x-flow');
+    if (!rows.length) { box.replaceChildren(); return; }
+    const H = 320, W = box.clientWidth;
+    box.replaceChildren();
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    rows.forEach((r) => {
+      let up = 0, dn = 0;
+      r.segs = FPARTS.map((p) => { const v = r[p.k]; const s = v >= 0 ? [up, up += v] : [dn, dn += v]; return { ...p, v, y0: s[0], y1: s[1] }; });
+      r.hi = up; r.lo = dn;
+    });
+    const y = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => Math.min(r.lo, r.total))), Math.max(0, d3.max(rows, (r) => Math.max(r.hi, r.total)))], [H - 24, 10]).nice();
+    const ticks = y.ticks(6), f1 = d3.format(',.0f');
+    const ml = J.textWidth(svg, ticks.map(f1)) + 10;
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
+      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
+    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(f1)));
+    const x = d3.scaleBand(rows.map((r) => r.period), [ml, W - 8]).padding(0.2);
+    const yrs = rows.map((r) => r.period.slice(0, 4)), nY = new Set(yrs).size;
+    const every = nY > 16 ? 4 : nY > 8 ? 2 : 1;
+    const tv = rows.filter((r, i) => (f === 'A' || r.period.endsWith('Q1')) && Number(r.period.slice(0, 4)) % every === 0).map((r) => r.period);
+    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`)
+      .call(d3.axisBottom(x).tickValues(tv).tickSize(0).tickFormat((p) => p.slice(0, 4))));
+    svg.append('g').selectAll('g').data(rows).join('g').each(function (r) {
+      d3.select(this).selectAll('rect').data(r.segs.filter((s) => s.v)).join('rect')
+        .attr('x', x(r.period)).attr('width', x.bandwidth())
+        .attr('y', (s) => y(Math.max(s.y0, s.y1))).attr('height', (s) => Math.abs(y(s.y0) - y(s.y1)))
+        .attr('fill', (s) => s.color).attr('opacity', r.status ? 0.75 : 1);
+    });
+    svg.append('path').attr('d', d3.line().defined((r) => r.total != null).x((r) => x(r.period) + x.bandwidth() / 2).y((r) => y(r.total))(rows))
+      .attr('fill', 'none').attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.4);
+    svg.append('g').selectAll('circle').data(rows.filter((r) => r.total != null)).join('circle')
+      .attr('cx', (r) => x(r.period) + x.bandwidth() / 2).attr('cy', (r) => y(r.total)).attr('r', f === 'A' ? 3 : 1.8).attr('fill', 'var(--color-fg)');
+    const lg = document.getElementById('x-flow-legend');
+    if (lg) {
+      lg.replaceChildren();
+      [{ name: 'Total portfolio liabilities', color: 'var(--color-fg)' }].concat(FPARTS).forEach((p, i) => {
+        const sp = document.createElement('span'), mk = document.createElement('span');
+        mk.className = i === 0 ? 'ln' : 'sw'; mk.style.background = p.color; sp.append(mk, document.createTextNode(p.name)); lg.appendChild(sp);
+      });
+    }
+    const card = document.getElementById('x-flow'), tip = J.tip(card), f2 = d3.format('+,.2f');
+    svg.append('rect').attr('x', ml).attr('width', W - 8 - ml).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx] = d3.pointer(ev);
+        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((mx - ml) / x.step())));
+        const r = rows[i];
+        const t = (f === 'Q' ? `Q${r.period.slice(-1)} ${r.period.slice(0, 4)}` : r.period) + (r.status ? ` (${r.status})` : '');
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, t, [['var(--color-fg)', 'Total portfolio liabilities', r.total == null ? '—' : f2(r.total)]]
+          .concat(FPARTS.slice().map((p) => [p.color, p.name, f2(r[p.k])])), ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+  }
+  (() => {
+    const el = document.getElementById('x-flow-seg'); if (!el) return;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      J.state.xFlow = b.dataset.f;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      flowChart();
+    });
+  })();
+
   J.redrawFinancial = () => {
     const pg = document.getElementById('financial');
     if (!pg || pg.hidden) return;
-    tiles(); dailyChart(); monthlyChart(); episodeChart(); jciDailyChart(); jciChart(); jciEpiChart();
+    tiles(); dailyChart(); monthlyChart(); episodeChart(); jciDailyChart(); jciChart(); jciEpiChart(); flowChart();
   };
   dash.onData(() => { tiles(); J.redrawFinancial(); });
 })();
