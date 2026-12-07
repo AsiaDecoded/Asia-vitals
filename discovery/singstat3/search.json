@@ -1,0 +1,1538 @@
+{
+ "M015741": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015741",
+  "title": "Contribution To Growth In Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015671": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015671",
+  "title": "Contribution To Growth In Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015021": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015021",
+  "title": "Expenditure On Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M014871": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014871",
+  "title": "Expenditure On Gross Domestic Product At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M014921": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014921",
+  "title": "Expenditure On Gross Domestic Product Deflators (2015 = 100), Annual",
+  "tableType": "time series"
+ },
+ "M015111": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015111",
+  "title": "Expenditure On Gross Domestic Product Deflators (2015 = 100), Quarterly",
+  "tableType": "time series"
+ },
+ "M014911": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014911",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014811": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014811",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M014812": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014812",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M015731": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015731",
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015651": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015651",
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015652": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015652",
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M015751": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015751",
+  "title": "Gross Domestic Product Deflators (2015 = 100), By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015681": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015681",
+  "title": "Gross Domestic Product Deflators (2015 = 100), By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015721": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015721",
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015661": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015661",
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015662": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015662",
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M015792": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015792",
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Seasonally Adjusted, Annualised Growth Rate, Quarter On Quarter",
+  "tableType": "time series"
+ },
+ "M015902": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015902",
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Seasonally Adjusted, Quarter On Quarter Growth",
+  "tableType": "time series"
+ },
+ "M016261": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016261",
+  "title": "Gross Domestic Product Of Specific Industry Groups At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M016262": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016262",
+  "title": "Gross Domestic Product Of Specific Industry Groups At Current Prices, Annual, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016271": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016271",
+  "title": "Gross Domestic Product Of Specific Industry Groups At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M016272": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016272",
+  "title": "Gross Domestic Product Of Specific Industry Groups At Current Prices, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016221": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016221",
+  "title": "Gross Domestic Product Of Specific Industry Groups In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M016222": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016222",
+  "title": "Gross Domestic Product Of Specific Industry Groups In Chained (2015) Dollars, Annual, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016231": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016231",
+  "title": "Gross Domestic Product Of Specific Industry Groups In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M016232": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016232",
+  "title": "Gross Domestic Product Of Specific Industry Groups In Chained (2015) Dollars, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M015631": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015631",
+  "title": "Gross Domestic Product, Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M015101": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross National Income, National Saving and Investment",
+  "id": "M015101",
+  "title": "Gross National Income, National Saving And Investment At Current Prices In USD, Annual",
+  "tableType": "time series"
+ },
+ "M015031": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross National Income, National Saving and Investment",
+  "id": "M015031",
+  "title": "Gross National Income, National Saving And Investment At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M016001": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016001",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M015961": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015961",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M015962": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015962",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M015951": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015951",
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015941": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015941",
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015942": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015942",
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M015932": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015932",
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Seasonally Adjusted, Annualised Growth Rate, Quarter On Quarter",
+  "tableType": "time series"
+ },
+ "M015922": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015922",
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Seasonally Adjusted, Quarter On Quarter",
+  "tableType": "time series"
+ },
+ "M015911": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015911",
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M015121": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015121",
+  "title": "Per Capita Gross National Income And Per Capita Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M015531": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015531",
+  "title": "Share Of Expenditure On Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M016071": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016071",
+  "title": "Share Of Income Components Of Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M891651": {
+  "theme": "Society",
+  "subject": "Environment",
+  "topic": "Air Quality and Climate",
+  "id": "M891651",
+  "title": "Carbon Dioxide Emissions Per Dollar Of Real Gross Domestic Product (GDP) In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M015831": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015831",
+  "title": "Changes In Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015821": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015821",
+  "title": "Changes In Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015771": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015771",
+  "title": "Changes In Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015701": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015701",
+  "title": "Changes In Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M016291": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M016291",
+  "title": "Multifactor Productivity Using Total Actual Hours Worked As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "tableType": "time series"
+ },
+ "M014981": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M014981",
+  "title": "Multifactor Productivity Using Total Employment As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "tableType": "time series"
+ },
+ "M015811": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015811",
+  "title": "Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015801": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015801",
+  "title": "Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015761": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015761",
+  "title": "Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015691": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015691",
+  "title": "Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M016181": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Material Consumption And Footprint",
+  "id": "M016181",
+  "title": "Domestic Material Consumption For All Products, Annual",
+  "tableType": "time series"
+ },
+ "M016211": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Material Consumption And Footprint",
+  "id": "M016211",
+  "title": "Material Footprint For All Products, Annual",
+  "tableType": "time series"
+ },
+ "M015891": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015891",
+  "title": "Per Capita GDP In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M016191": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016191",
+  "title": "Tourism Direct GDP As A Proportion Of Total GDP",
+  "tableType": "time series"
+ },
+ "M130661": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Revenue and Expenditure",
+  "id": "M130661",
+  "title": "Government Overall Fiscal Position (% Of GDP), Annual",
+  "tableType": "time series"
+ },
+ "M130671": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Revenue and Expenditure",
+  "id": "M130671",
+  "title": "Taxes On Fossil Fuels, Quarterly",
+  "tableType": "time series"
+ },
+ "M891601": {
+  "theme": "Industry",
+  "subject": "Energy and Utilities",
+  "topic": "Energy Products and Consumption",
+  "id": "M891601",
+  "title": "Energy Intensity (Tonne Of Oil Equivalent (TOE) Per Million Dollars Of Real GDP), Annual",
+  "tableType": "time series"
+ },
+ "M085891": {
+  "theme": "Industry",
+  "subject": "Research and Development (R&D)",
+  "topic": "R&D Budget and Expenditure",
+  "id": "M085891",
+  "title": "Research And Development Expenditure As A Proportion Of GDP (At Current Market Prices), Annual",
+  "tableType": "time series"
+ },
+ "M850011": {
+  "theme": "Population",
+  "subject": "Education, Language Spoken and Literacy",
+  "topic": "Government Expenditure on Education",
+  "id": "M850011",
+  "title": "Government Expenditure On Education, Annual",
+  "tableType": "time series"
+ },
+ "M870391": {
+  "theme": "Society",
+  "subject": "Health",
+  "topic": "Government Health Expenditure",
+  "id": "M870391",
+  "title": "Government Health Expenditure, Annual",
+  "tableType": "time series"
+ },
+ "M016171": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross National Income, National Saving and Investment",
+  "id": "M016171",
+  "title": "Per Capita Gross National Income, PPP (Current International $), Annual",
+  "tableType": "time series"
+ },
+ "M014941": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Total Demand",
+  "id": "M014941",
+  "title": "Contribution To Growth In Total Demand In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014831": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Total Demand",
+  "id": "M014831",
+  "title": "Contribution To Growth In Total Demand In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M016101": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Value Added (GVA) by Institutional Sector",
+  "id": "M016101",
+  "title": "Production Account At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M015781": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015781",
+  "title": "Share Of Nominal Gross Value Added, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M016201": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Principal Manufacturing Statistics",
+  "id": "M016201",
+  "title": "Manufacturing Share Of Gross Value Added In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014931": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Total Demand",
+  "id": "M014931",
+  "title": "Changes In Total Demand In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014821": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Total Demand",
+  "id": "M014821",
+  "title": "Changes In Total Demand In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M016161": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Capital Formation (GCF)",
+  "id": "M016161",
+  "title": "Gross Capital Formation In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M016151": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Capital Formation (GCF)",
+  "id": "M016151",
+  "title": "Gross Capital Formation In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M015051": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Fixed Capital Formation (GFCF)",
+  "id": "M015051",
+  "title": "Gross Fixed Capital Formation At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M014891": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Fixed Capital Formation (GFCF)",
+  "id": "M014891",
+  "title": "Gross Fixed Capital Formation At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M014961": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Fixed Capital Formation (GFCF)",
+  "id": "M014961",
+  "title": "Gross Fixed Capital Formation In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014841": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Fixed Capital Formation (GFCF)",
+  "id": "M014841",
+  "title": "Gross Fixed Capital Formation In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M014842": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Fixed Capital Formation (GFCF)",
+  "id": "M014842",
+  "title": "Gross Fixed Capital Formation In Chained (2015) Dollars, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016141": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Total Demand",
+  "id": "M016141",
+  "title": "Total Demand In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M016131": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Total Demand",
+  "id": "M016131",
+  "title": "Total Demand In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "C060041": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060041",
+  "title": "Domestic Output Of Industry By Final Demand By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060056": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060056",
+  "title": "Domestic Output Of Industry By Final Demand By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060071": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060071",
+  "title": "Domestic Output Of Industry By Final Demand By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060086": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060086",
+  "title": "Domestic Output Of Industry By Final Demand By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060101": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060101",
+  "title": "Domestic Output Of Industry By Final Demand By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060116": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060116",
+  "title": "Domestic Output Of Industry By Final Demand By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060131": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060131",
+  "title": "Domestic Output Of Industry By Final Demand By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060146": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060146",
+  "title": "Domestic Output Of Industry By Final Demand By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16315": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16315",
+  "title": "Domestic Output Of Industry By Final Demand, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16375": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16375",
+  "title": "Domestic Output Of Industry By Final Demand, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17706": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17706",
+  "title": "Domestic Output Of Industry By Final Demand, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17695": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17695",
+  "title": "Domestic Output Of Industry By Final Demand, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17842": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17842",
+  "title": "Domestic Output Of Industry By Final Demand, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17938": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17938",
+  "title": "Domestic Output Of Industry By Final Demand, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060011": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060011",
+  "title": "Domestic Output Of Industry By Final Demand, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060026": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060026",
+  "title": "Domestic Output Of Industry By Final Demand, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060033": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060033",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060048": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060048",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060063": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060063",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060078": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060078",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060093": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060093",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060108": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060108",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060123": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060123",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060138": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060138",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17680": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17680",
+  "title": "Domestic Use Table At Basic Prices, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17692": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17692",
+  "title": "Domestic Use Table At Basic Prices, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17703": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17703",
+  "title": "Domestic Use Table At Basic Prices, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17697": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17697",
+  "title": "Domestic Use Table At Basic Prices, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17834": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17834",
+  "title": "Domestic Use Table At Basic Prices, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17930": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17930",
+  "title": "Domestic Use Table At Basic Prices, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060003": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060003",
+  "title": "Domestic Use Table At Basic Prices, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060018": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060018",
+  "title": "Domestic Use Table At Basic Prices, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060034": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060034",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060049": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060049",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060064": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060064",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060079": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060079",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060094": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060094",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060109": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060109",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060124": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060124",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060139": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060139",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17681": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17681",
+  "title": "Import Use Table At Basic Prices, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16368": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16368",
+  "title": "Import Use Table At Basic Prices, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17295": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17295",
+  "title": "Import Use Table At Basic Prices, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17278": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17278",
+  "title": "Import Use Table At Basic Prices, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17835": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17835",
+  "title": "Import Use Table At Basic Prices, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17931": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17931",
+  "title": "Import Use Table At Basic Prices, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060004": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060004",
+  "title": "Import Use Table At Basic Prices, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060019": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060019",
+  "title": "Import Use Table At Basic Prices, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060035": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060035",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060050": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060050",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060065": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060065",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060080": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060080",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060095": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060095",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060110": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060110",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060125": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060125",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060140": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060140",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17682": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17682",
+  "title": "Industry By Industry Input-Output Table, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17693": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17693",
+  "title": "Industry By Industry Input-Output Table, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17704": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17704",
+  "title": "Industry By Industry Input-Output Table, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17698": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17698",
+  "title": "Industry By Industry Input-Output Table, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17836": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17836",
+  "title": "Industry By Industry Input-Output Table, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17932": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17932",
+  "title": "Industry By Industry Input-Output Table, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060005": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060005",
+  "title": "Industry By Industry Input-Output Table, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060020": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060020",
+  "title": "Industry By Industry Input-Output Table, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060043": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060043",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060058": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060058",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060073": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060073",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060088": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060088",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060103": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060103",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060118": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060118",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060133": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060133",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060148": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060148",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17678": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17678",
+  "title": "Primary Inputs By Final Demand, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17690": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17690",
+  "title": "Primary Inputs By Final Demand, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17701": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17701",
+  "title": "Primary Inputs By Final Demand, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17287": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17287",
+  "title": "Primary Inputs By Final Demand, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17844": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17844",
+  "title": "Primary Inputs By Final Demand, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17940": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17940",
+  "title": "Primary Inputs By Final Demand, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060013": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060013",
+  "title": "Primary Inputs By Final Demand, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060028": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060028",
+  "title": "Primary Inputs By Final Demand, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060032": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060032",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060047": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060047",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060062": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060062",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060077": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060077",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060092": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060092",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060107": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060107",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060122": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060122",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060137": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060137",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17679": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17679",
+  "title": "Total Use Table At Purchasers' Prices, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17691": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17691",
+  "title": "Total Use Table At Purchasers' Prices, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17702": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17702",
+  "title": "Total Use Table At Purchasers' Prices, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17696": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17696",
+  "title": "Total Use Table At Purchasers' Prices, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17833": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17833",
+  "title": "Total Use Table At Purchasers' Prices, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17929": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17929",
+  "title": "Total Use Table At Purchasers' Prices, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060002": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060002",
+  "title": "Total Use Table At Purchasers' Prices, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060017": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060017",
+  "title": "Total Use Table At Purchasers' Prices, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060042": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060042",
+  "title": "Value Added Of Industry By Final Demand By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060057": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060057",
+  "title": "Value Added Of Industry By Final Demand By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060072": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060072",
+  "title": "Value Added Of Industry By Final Demand By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060087": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060087",
+  "title": "Value Added Of Industry By Final Demand By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060102": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060102",
+  "title": "Value Added Of Industry By Final Demand By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060117": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060117",
+  "title": "Value Added Of Industry By Final Demand By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060132": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060132",
+  "title": "Value Added Of Industry By Final Demand By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060147": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060147",
+  "title": "Value Added Of Industry By Final Demand By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16316": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16316",
+  "title": "Value Added Of Industry By Final Demand, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16376": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16376",
+  "title": "Value Added Of Industry By Final Demand, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17303": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17303",
+  "title": "Value Added Of Industry By Final Demand, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17286": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17286",
+  "title": "Value Added Of Industry By Final Demand, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17843": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17843",
+  "title": "Value Added Of Industry By Final Demand, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17939": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17939",
+  "title": "Value Added Of Industry By Final Demand, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060012": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060012",
+  "title": "Value Added Of Industry By Final Demand, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060027": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060027",
+  "title": "Value Added Of Industry By Final Demand, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ }
+}
