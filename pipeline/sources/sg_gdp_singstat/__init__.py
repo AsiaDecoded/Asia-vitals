@@ -1,0 +1,231 @@
+"""Singapore GDP: SingStat quarterly national accounts, via the Table Builder API (no key).
+
+Two files, both as published, with nothing calculated:
+
+data/sg/gdp/sg_gdp.csv, GDP by industry (SSIC 2020), one row per quarter and industry:
+  real_level / nominal_level            seasonally adjusted, S$ million (M015662 chained 2015 dollars, M015652 current)
+  real_level_orig / nominal_level_orig  not seasonally adjusted, S$ million (M015661, M015651)
+  real_qoq      q/q, seasonally adjusted, % (M015902)
+  real_qoq_ann  q/q seasonally adjusted annualised, % (M015792)
+  real_yoy / nominal_yoy  y/y, % (M015631)
+  contrib_yoy   contribution to real GDP y/y growth, percentage points (M015671)
+  deflator_index  GDP deflator by industry, 2015 = 100 (M015681)
+
+data/sg/gdp/sg_gdp_exp.csv, expenditure on GDP, one row per quarter and component:
+  real_level_orig  chained 2015 dollars, not seasonally adjusted, S$ million (M014811)
+  real_level       chained 2015 dollars, seasonally adjusted, S$ million (M014812; fewer rows)
+  nominal_level_orig  current prices, not seasonally adjusted, S$ million (M014871)
+  deflator_index   expenditure deflators, 2015 = 100 (M015111)
+
+SingStat does not publish nominal q/q, deflator growth rates or q/q contributions; they are left out rather
+than calculated. The release code is the date SingStat last updated the tables (G<yyyy-mm-dd>), so a revision to
+the same quarter (advance estimate, then the full release) gets a new code.
+"""
+import csv
+import gzip
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from core import singstat
+from core.common import DATA, RAW, CheckFailed, read_json, write_long, write_release
+
+NAME = "sg_gdp_singstat"
+DESCRIPTION = "Singapore GDP by industry and expenditure (SingStat quarterly national accounts)"
+OUT = DATA / "sg" / "gdp"
+RAWDIR = RAW / "sg" / "gdp_singstat"
+QM = {"1Q": "01", "2Q": "04", "3Q": "07", "4Q": "10"}
+
+INDUSTRY = {  # field: table
+    "real_level": "M015662", "nominal_level": "M015652",
+    "real_level_orig": "M015661", "nominal_level_orig": "M015651",
+    "real_qoq": "M015902", "real_qoq_ann": "M015792",
+    "contrib_yoy": "M015671", "deflator_index": "M015681",
+}
+YOY = "M015631"  # 1.x nominal, 2.x real
+EXPEND = {"real_level_orig": "M014811", "real_level": "M014812", "nominal_level_orig": "M014871", "deflator_index": "M015111"}
+IND_COLS = ["date", "component", "series_no", "order", "depth", "real_level", "nominal_level", "real_level_orig",
+            "nominal_level_orig", "real_qoq", "real_qoq_ann", "real_yoy", "nominal_yoy", "contrib_yoy", "deflator_index"]
+EXP_COLS = ["date", "component", "series_no", "order", "depth", "real_level_orig", "real_level", "nominal_level_orig",
+            "deflator_index"]
+# Display names; anything not listed keeps SingStat's row text.
+NAMES = {
+    "gdp": "GDP", "goods producing industries": "Goods producing industries",
+    "services producing industries": "Services producing industries", "ownership of dwellings": "Ownership of dwellings",
+    "gross value added at basic prices": "Gross value added at basic prices", "taxes on products": "Taxes on products",
+    "real estate, professional services and administrative and support services":
+        "Real estate, professional services and administrative & support services",
+    "other services - others": "Other services, others", "other goods industries": "Other goods industries",
+    "other services industries": "Other services industries", "total consumption expenditure": "Total consumption",
+    "private consumption expenditure": "Private consumption", "government consumption expenditure": "Government consumption",
+    "gross capital formation": "Gross capital formation", "gross fixed capital formation": "Gross fixed capital formation",
+    "changes in inventories": "Changes in inventories", "net exports of goods and services": "Net exports of goods and services",
+    "exports of goods and services": "Exports of goods and services", "exports of goods": "Exports of goods",
+    "exports of services": "Exports of services", "imports of goods and services": "Imports of goods and services",
+    "imports of goods": "Imports of goods", "imports of services": "Imports of services",
+    "statistical discrepancy": "Statistical discrepancy",
+}
+
+
+def _key(text):
+    t = text.strip().lower().replace("&", "and")
+    t = re.sub(r"^add:\s*", "", t)
+    t = re.sub(r"\s+", " ", t)
+    if t.startswith("gdp"):
+        return "gdp"
+    return t
+
+
+def _name(text):
+    k = _key(text)
+    if k in NAMES:
+        return NAMES[k]
+    t = text.strip()
+    return t[0] + t[1:].lower().replace("&", "&")  # sentence case
+
+
+def _date(key):
+    y, q = key.split()
+    return f"{y}-{QM[q]}-01"
+
+
+def _series(rows):
+    """{row key: {date: float}} plus {row key: (seriesNo, text)}."""
+    out, info = {}, {}
+    for r in rows:
+        k = _key(r["rowText"])
+        s = {}
+        for c in r["columns"]:
+            try:
+                s[_date(c["key"])] = float(c["value"])
+            except (ValueError, KeyError, TypeError):
+                pass
+        out[k] = s
+        info[k] = (r["seriesNo"], r["rowText"])
+    return out, info
+
+
+def _load(tables, from_dir):
+    if from_dir:
+        d = Path(from_dir)
+        return {t: json.load(gzip.open(d / f"{t}.json.gz", "rt")) for t in tables}
+    return {t: singstat.table(t) for t in tables}
+
+
+def _num(v):
+    return "" if v is None else (int(v) if float(v).is_integer() and abs(v) >= 1000 else v)
+
+
+def update(from_dir=None, **_):
+    OUT.mkdir(parents=True, exist_ok=True)
+    state = read_json(OUT / "release.json", {}) or {}
+    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY})
+    if from_dir:
+        raw = _load(tables, from_dir)
+        metas = {t: raw[t]["meta"] for t in tables}
+    else:
+        metas = {t: singstat.metadata(t) for t in tables}
+    stamp = json.dumps({t: [m.get("dataLastUpdated"), m.get("endPeriod")] for t, m in metas.items()}, sort_keys=True)
+    fingerprint = hashlib.sha256(stamp.encode()).hexdigest()[:16]
+    if fingerprint == state.get("fingerprint"):
+        return {"updated": False, "code": state.get("code"), "summary": f"no change (latest {state.get('label')})"}
+    if not from_dir:
+        raw = _load(tables, None)
+
+    errors = []
+    # ---- industry
+    base, info = _series(raw["M015661"]["rows"])
+    order = list(info)
+    ind = {f: _series(raw[t]["rows"])[0] for f, t in INDUSTRY.items()}
+    yoy_nom, yoy_real = {}, {}
+    for r in raw[YOY]["rows"]:
+        s, _i = _series([r])
+        (yoy_nom if r["seriesNo"].split(".")[0] == "1" else yoy_real).update(s)
+    ind["nominal_yoy"], ind["real_yoy"] = yoy_nom, yoy_real
+    for f, s in ind.items():
+        missing = [k for k in order if k not in s and not (f == "contrib_yoy" and k == "gross value added at basic prices")]
+        if missing:
+            errors.append(f"industry {f}: no row for {missing}")
+    gdp = ind["real_yoy"].get("gdp") or {}
+    latest = max(gdp) if gdp else None
+    if not latest:
+        raise CheckFailed(["no real GDP y/y data"])
+    for f in ("real_level", "real_qoq", "real_qoq_ann", "nominal_yoy", "contrib_yoy", "deflator_index"):
+        if latest not in (ind[f].get("gdp") or {}):
+            errors.append(f"GDP {f} has no value for {latest}")
+    if state.get("latest_quarter") and latest < state["latest_quarter"]:
+        errors.append(f"latest quarter {latest} is before the one stored ({state['latest_quarter']})")
+    for f in ("real_qoq", "real_qoq_ann", "real_yoy", "nominal_yoy"):
+        v = (ind[f].get("gdp") or {}).get(latest)
+        if v is not None and not -60 < v < 80:
+            errors.append(f"GDP {f} {latest} = {v} out of range")
+    rows = []
+    dates = sorted(set().union(*[s.keys() for s in base.values()]))
+    for d in dates:
+        for i, k in enumerate(order):
+            vals = {f: (ind[f].get(k) or {}).get(d) for f in ind}
+            if all(v is None for v in vals.values()):
+                continue
+            no, text = info[k]
+            rows.append({"date": d, "component": _name(text), "series_no": no, "order": i, "depth": no.count("."), **vals})
+    # ---- expenditure
+    ebase, einfo = _series(raw["M014811"]["rows"])
+    eorder = list(einfo)
+    exp = {f: _series(raw[t]["rows"])[0] for f, t in EXPEND.items()}
+    for f in ("nominal_level_orig", "deflator_index"):
+        missing = [k for k in eorder if k not in exp[f] and k != "net exports of goods and services" and k != "statistical discrepancy"]
+        if missing:
+            errors.append(f"expenditure {f}: no row for {missing}")
+    if latest not in (exp["real_level_orig"].get("gdp") or {}):
+        errors.append(f"expenditure GDP has no value for {latest}")
+    if errors:
+        raise CheckFailed(errors)
+    erows = []
+    edates = sorted(set().union(*[s.keys() for s in ebase.values()]))
+    for d in edates:
+        for i, k in enumerate(eorder):
+            vals = {f: (exp[f].get(k) or {}).get(d) for f in exp}
+            if all(v is None for v in vals.values()):
+                continue
+            no, text = einfo[k]
+            erows.append({"date": d, "component": _name(text), "series_no": no, "order": i, "depth": no.count("."), **vals})
+
+    for path, cols, rs in ((OUT / "sg_gdp.csv", IND_COLS, rows), (OUT / "sg_gdp_exp.csv", EXP_COLS, erows)):
+        with open(path, "w", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(cols)
+            for r in rs:
+                w.writerow(["" if r.get(c) is None else _num(r[c]) if isinstance(r.get(c), float) else r[c] for c in cols])
+
+    upd = metas["M015631"].get("dataLastUpdated") or ""  # dd/mm/yyyy
+    try:
+        dd, mm, yy = upd.split("/")
+        updated = f"{yy}-{mm}-{dd}"
+    except ValueError:
+        updated = ""
+    code = f"G{updated}" if updated else f"G{latest[:7]}"
+    qn = {"01": 1, "04": 2, "07": 3, "10": 4}[latest[5:7]]
+    qname = {1: "Jan–Mar", 2: "Apr–Jun", 3: "Jul–Sep", 4: "Oct–Dec"}[qn]
+    mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    upd_label = f"{int(updated[8:10])} {mon[int(updated[5:7]) - 1]} {updated[:4]}" if updated else ""
+    label = f"{qname} {latest[:4]}" + (f", SingStat tables updated {upd_label}" if upd_label else "")
+
+    units = {"real_level": "S$ million, chained 2015 dollars, SA", "nominal_level": "S$ million, current prices, SA",
+             "real_level_orig": "S$ million, chained 2015 dollars, NSA", "nominal_level_orig": "S$ million, current prices, NSA",
+             "real_qoq": "%", "real_qoq_ann": "%", "real_yoy": "%", "nominal_yoy": "%", "contrib_yoy": "ppt",
+             "deflator_index": "index, 2015 = 100"}
+
+    def long_rows():
+        for r in rows:
+            for meas, unit in units.items():
+                yield {"country": "SG", "indicator": "gdp", "series": r["series_no"], "label": r["component"], "measure": meas,
+                       "area": "national", "freq": "Q", "date": r["date"], "value": r.get(meas), "unit": unit,
+                       "source": "Singapore Department of Statistics", "release": code}
+    nlong = write_long(long_rows(), OUT / "long.csv")
+    RAWDIR.mkdir(parents=True, exist_ok=True)
+    (RAWDIR / f"{code}_{fingerprint}.json.gz").write_bytes(gzip.compress(json.dumps(raw, ensure_ascii=False).encode()))
+    release = {"code": code, "label": label, "latest_quarter": latest, "data_updated": updated,
+               "table": "SingStat " + ", ".join(tables)}
+    write_release(OUT, release, [], len(rows), {"fingerprint": fingerprint, "long_rows": nlong, "expenditure_rows": len(erows)})
+    return {"updated": True, "code": code, "summary": f"{label}: {len(rows)} industry rows, {len(erows)} expenditure rows"}
