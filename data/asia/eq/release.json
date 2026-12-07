@@ -1,16 +1,19 @@
 {
- "code": "E2026-12-03-cc2e87",
- "label": "CNBC daily closes to 2026-12-03",
- "latest_date": "2026-12-03",
+ "code": "E2026-12-04-632f6a",
+ "label": "CNBC daily closes to 2026-12-04",
+ "latest_date": "2026-12-04",
  "economies": "JP KR TW HK CN IN ID TH MY SG PH VN US USN",
- "processed_at": "2026-12-04T13:56:52Z",
+ "processed_at": "2026-12-07T09:51:06Z",
  "rows": 14,
- "warnings": [],
- "fingerprint": "cc2e8713cb7aa3e9",
- "long_rows": 121078,
+ "warnings": [
+  "KR cnbc:.KS11: HTTPError: HTTP Error 503: Service Unavailable",
+  "KR: CNBC failed, Yahoo Finance fallback used (^KS11)"
+ ],
+ "fingerprint": "632f6a3d4b8d3d26",
+ "long_rows": 119131,
  "tickers": {
   "JP": "cnbc:.N225",
-  "KR": "cnbc:.KS11",
+  "KR": "^KS11",
   "TW": "cnbc:.TWII",
   "HK": "cnbc:.HSI",
   "CN": "cnbc:.SSEC",
@@ -88,6 +91,10 @@
   {
    "code": "E2026-12-03-cc2e87",
    "processed_at": "2026-12-04T13:56:52Z"
+  },
+  {
+   "code": "E2026-12-04-632f6a",
+   "processed_at": "2026-12-07T09:51:06Z"
   }
  ]
 }
