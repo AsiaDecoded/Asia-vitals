@@ -51,6 +51,7 @@ SOURCES = [
     "id_fx_bis",
     "id_jci_seki",
     "id_jci_yahoo",
+    "id_bop_seki",
     "id_fiscal_seki",
     "id_fiscal_kemenkeu",
     "id_fiscal_gdp",
