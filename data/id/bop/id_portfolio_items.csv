@@ -1,0 +1,25 @@
+item,key,label
+1,total,Portfolio Investment
+2,assets,A. Assets
+3,a_public,1. Public Sector
+4,a_public_eq,A. Equity Capital
+5,a_public_debt,B. Debt Securities
+6,a_private,2. Private Sector
+7,a_private_eq,A. Equity Capital
+8,a_private_debt,B. Debt Securities
+9,liab,B. Liabilities
+10,l_public,1. Public Sector
+11,l_public_eq,A. Equity Capital
+12,l_public_debt,B. Debt Securities
+13,l_cb,1) Central Bank
+14,l_gov,2) Government
+15,l_gov_st,A) Short Term
+16,l_gov_lt,B) Long Term
+17,l_private,2. Private Sector
+18,l_private_eq,A. Equity Capital
+19,l_private_debt,B. Debt Securities
+20,l_private_debt_st,1) Short Term
+21,l_private_debt_lt,2) Long Term
+23,gov_debt_memo,"Government's Debt Securities, Liabilities"
+24,gov_debt_idr,1. Denominated In Rupiah
+25,gov_debt_fx,2. Denominated In Foreign Currency
