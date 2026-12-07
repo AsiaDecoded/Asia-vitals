@@ -4,7 +4,7 @@
  "latest_month": "2026-10-01",
  "source": "trade_cn",
  "table": "GACC monthly bulletin tables (2), (4), (14)",
- "processed_at": "2026-12-06T08:21:11Z",
+ "processed_at": "2026-12-07T08:48:51Z",
  "rows": 2976,
  "warnings": [],
  "fetched": 6,
@@ -35,7 +35,7 @@
   },
   {
    "code": "T2026-10h309",
-   "processed_at": "2026-12-06T08:21:11Z"
+   "processed_at": "2026-12-07T08:48:51Z"
   }
  ]
 }
