@@ -49,7 +49,7 @@
     return lines;
   }
 
-  async function render(card) {
+  async function render(card, scale = SCALE) {
     const svg = card.querySelector('.jg-chart svg');
     if (!svg) return null;
     const { img, w, h } = await svgImage(svg);
@@ -58,7 +58,8 @@
     const top = card.querySelector('.ad-top');
     const units = top ? top.querySelector('.ad-units:not(.r)').textContent.trim() : '';
     const unitsR = top ? (top.querySelector('.ad-units.r') || {}).textContent || '' : '';
-    const legend = top ? Array.from(top.querySelectorAll('.jg-legend > span')).map((s) => {
+    const legend = top ? Array.from(top.querySelectorAll('.jg-legend > span, .jg-legend > button.ad-chk[aria-pressed="true"]')).map((s) => {
+      if (s.tagName === 'BUTTON') { const d = s.querySelector('.ad-dot'); return { text: s.textContent.trim(), kind: 'dot', dash: false, color: resolve(d ? d.style.background : INK, s) }; }
       const m = s.querySelector('span');
       const dash = m && m.dataset.dash === '1';
       return { text: s.textContent.trim(), kind: m ? m.className : 'ln', dash, color: m ? resolve(dash ? m.dataset.color : (m.style.background || 'var(--color-fg)'), s) : INK };
@@ -74,8 +75,8 @@
     if (row.length) legRows.push(row);
     const titleH = 34, topH = Math.max(1, legRows.length) * 20 + 6, footH = srcLines.length * 14 + 12;
     const H = pad + titleH + topH + h + footH + pad;
-    const cv = document.createElement('canvas'); cv.width = W * SCALE; cv.height = H * SCALE;
-    const ctx = cv.getContext('2d'); ctx.scale(SCALE, SCALE);
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+    const ctx = cv.getContext('2d'); ctx.scale(scale, scale);
     ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = 'alphabetic';
     let y = pad + 22;
@@ -104,6 +105,7 @@
     srcLines.forEach((l, i) => ctx.fillText(l, pad, y + i * 14));
     ctx.font = `bold 11px ${FONT}`; ctx.fillStyle = '#EE6600'; ctx.textAlign = 'right';
     ctx.fillText('Asia Decoded', W - pad, y + (srcLines.length - 1) * 14);
+    cv.adChrome = H - h;
     return cv;
   }
 
@@ -179,91 +181,170 @@
     return cv;
   }
 
-  function show(card, url) {
-    const box = document.createElement('div'); box.className = 'ad-shot-box';
-    const bar = document.createElement('div'); bar.className = 'ad-shot-bar';
-    const note = document.createElement('span'); note.textContent = 'Right-click the image (or long-press on a phone) and choose Save image or Copy image.';
-    const right = document.createElement('span'); right.style.display = 'flex'; right.style.gap = '8px';
-    const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copy image';
-    copy.addEventListener('click', async () => {
-      try {
-        const bin = atob(url.split(',')[1]); const buf = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-        const blob = new Blob([buf], { type: 'image/png' });
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        copy.textContent = 'Copied';
-      } catch (err) {
-        copy.textContent = 'Copy blocked: use right-click';
+  // ---- PNG pop-up (house style): Shape, For, Copy, Download, close ----
+  const SHAPES = [['shown', 'As shown', 0], ['wide', 'Wide 16:9', 16 / 9], ['43', '4:3', 4 / 3], ['sq', 'Square', 1], ['tall', 'Tall 4:5', 4 / 5]];
+  const FOR = [['substack', 'Substack', 728, 2], ['slides', 'Slides', 960, 2], ['pdf', 'PDF / Word', 640, 3], ['screen', 'As on screen', 0, 2]];
+  const pageRedraw = () => {
+    const pg = Array.from(document.querySelectorAll('.jg-page')).find((n) => !n.hidden);
+    const id = pg ? pg.id : '';
+    const f = { gdp: 'redrawGdp', inflation: 'redrawCpi', fiscal: 'redrawFiscal', financial: 'redrawFinancial', trade: 'redrawTrade' }[id];
+    try { if (f && J[f]) J[f](); } catch (e) { /* best effort */ }
+  };
+  // Redraw the chart at the chosen layout width (and chart height for a shape), capture it, then put the page back.
+  async function renderAt(card, opt) {
+    const box = card.querySelector('.jg-chart'), svg0 = box && box.querySelector('svg');
+    if (!box || !svg0) return null;
+    const pad = 18, screenW = card.getBoundingClientRect().width;
+    const layoutW = opt.width || Math.round(screenW);
+    const shownH = svg0.viewBox.baseVal.height;
+    const keep = { w: box.style.width, h: box.dataset.h, ov: card.style.overflow };
+    try {
+      card.style.overflow = 'hidden';
+      box.style.width = (layoutW - pad * 2) + 'px';
+      box.dataset.h = shownH;
+      pageRedraw();
+      let cv = await render(card, opt.scale);
+      if (opt.aspect && cv) {
+        const totalH = layoutW / opt.aspect, chartH = Math.max(160, Math.round(totalH - cv.adChrome));
+        box.dataset.h = chartH; pageRedraw();
+        cv = await render(card, opt.scale);
       }
-      setTimeout(() => { copy.textContent = 'Copy image'; }, 3000);
+      return cv;
+    } finally {
+      box.style.width = keep.w; if (keep.h == null) delete box.dataset.h; else box.dataset.h = keep.h; card.style.overflow = keep.ov;
+      pageRedraw();
+    }
+  }
+  function popup(card, isTable) {
+    document.querySelectorAll('.ad-pop-bg').forEach((n) => n.remove());
+    const st = { shape: 'shown', for: 'substack' };
+    const bg = document.createElement('div'); bg.className = 'ad-pop-bg';
+    bg.style.height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) + 'px';
+    const pop = document.createElement('div'); pop.className = 'ad-pop'; pop.setAttribute('role', 'dialog');
+    pop.style.top = Math.max(8, card.getBoundingClientRect().top + window.scrollY - 8) + 'px';
+    const title = ((card.querySelector('h2') || {}).textContent || 'chart').trim();
+    const head = document.createElement('div'); head.className = 'ad-pop-head';
+    const hb = document.createElement('b'); hb.textContent = 'PNG: ' + title;
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'ad-x2'; x.textContent = '✕'; x.setAttribute('aria-label', 'Close');
+    head.append(hb, x);
+    const ctl = document.createElement('div'); ctl.className = 'ad-pop-ctl';
+    const group = (label, items, key) => {
+      const g = document.createElement('div'); g.className = 'grp';
+      const l = document.createElement('span'); l.className = 'lab'; l.textContent = label; g.appendChild(l);
+      items.forEach(([id, name]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-pill'; b.textContent = name;
+        b.setAttribute('aria-pressed', String(st[key] === id));
+        b.addEventListener('click', () => { st[key] = id; g.querySelectorAll('.ad-pill').forEach((n) => n.setAttribute('aria-pressed', String(n === b))); draw(); });
+        g.appendChild(b);
+      });
+      return g;
+    };
+    if (!isTable) ctl.append(group('Shape', SHAPES, 'shape'), group('For', FOR, 'for'));
+    const act = document.createElement('div'); act.className = 'grp';
+    const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'ad-pill'; copy.textContent = 'Copy';
+    const dl = document.createElement('button'); dl.type = 'button'; dl.className = 'ad-pill'; dl.textContent = 'Download';
+    const size = document.createElement('span'); size.className = 'ad-dim';
+    act.append(copy, dl, size); ctl.appendChild(act);
+    const img = document.createElement('img'); img.alt = title;
+    pop.append(head, ctl, img); bg.appendChild(pop); document.body.appendChild(bg);
+    let cv = null, busy = false;
+    async function draw() {
+      if (busy) return; busy = true; size.textContent = '…';
+      try {
+        if (isTable) cv = await renderTable(card);
+        else {
+          const sh = SHAPES.find((s) => s[0] === st.shape), fo = FOR.find((f) => f[0] === st.for);
+          cv = await renderAt(card, { width: fo[2], scale: fo[3], aspect: sh[2] });
+        }
+        if (cv) { img.src = cv.toDataURL('image/png'); size.textContent = `${cv.width} × ${cv.height} px`; }
+      } catch (e) { size.textContent = 'PNG failed'; }
+      finally { busy = false; }
+    }
+    const blob = () => new Promise((ok) => cv.toBlob(ok, 'image/png'));
+    copy.addEventListener('click', async () => {
+      if (!cv) return;
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': await blob() })]); copy.textContent = 'Copied'; }
+      catch (e) { copy.textContent = 'Copy blocked: use Download'; }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 2500);
     });
-    const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close';
-    right.append(copy, close); bar.append(note, right);
-    const img = document.createElement('img'); img.src = url; img.alt = (card.querySelector('h2') || {}).textContent || 'Chart';
-    box.append(bar, img);
-    // Shown inside the card itself, so it appears where the chart is, wherever the page is scrolled.
-    card.querySelectorAll(':scope > .ad-shot-box').forEach((n) => n.remove());
-    const done = () => box.remove();
-    close.addEventListener('click', done);
-    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { done(); document.removeEventListener('keydown', esc); } });
-    card.appendChild(box);
-    try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) { /* older browsers */ }
+    dl.addEventListener('click', async () => {
+      if (!cv) return;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await blob());
+      a.download = title.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_').toLowerCase() + '.png';
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+    const close = () => { bg.remove(); document.removeEventListener('keydown', esc); };
+    const esc = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc);
+    x.addEventListener('click', close);
+    bg.addEventListener('click', (e) => { if (e.target === bg) close(); });
+    draw();
   }
 
-  // Expand / collapse arrows: a card sharing a row with another widens to the full row (in place, so the page
-  // scrolls normally in any host); cards already full width don't get an arrow.
-  const ICON_OPEN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>';
-  const ICON_CLOSE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg>';
-  const redraw = () => requestAnimationFrame(() => { try { if (window.JG && window.JG.redrawCpi) window.JG.redrawCpi(); } catch (e) { /* best effort */ } });
+  // ---- Expand arrow (house style): ⤢ / ⤡ after the brand mark; the card takes the full row, 440px tall, at the top of its row ----
   const xcards = [];
   function setIcon(card, open) {
-    const x = card.querySelector(':scope > .ad-x'); if (!x) return;
-    x.innerHTML = open ? ICON_CLOSE : ICON_OPEN; x.title = open ? 'Collapse' : 'Expand'; x.setAttribute('aria-label', x.title);
+    const x = card.querySelector('.ad-x'); if (!x) return;
+    x.textContent = open ? '⤡' : '⤢'; x.title = open ? 'Collapse' : 'Expand'; x.setAttribute('aria-label', x.title);
   }
   function toggle(card) {
     const open = !card.classList.contains('ad-expanded');
     xcards.forEach((c) => { if (c !== card && c.classList.contains('ad-expanded')) { c.classList.remove('ad-expanded'); setIcon(c, false); } });
-    card.classList.toggle('ad-expanded', open); setIcon(card, open); redraw(); markFull();
-    requestAnimationFrame(() => { try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* older browsers */ } });
+    card.classList.toggle('ad-expanded', open); setIcon(card, open);
+    requestAnimationFrame(() => { pageRedraw(); markFull(); try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* older browsers */ } });
   }
   function markFull() {
     xcards.forEach((c) => {
-      // the grid item holding the card: the card itself, or the stack of cards it sits in
       const item = c.parentElement && c.parentElement.classList.contains('ad-stack') ? c.parentElement : c;
       const grid = item.parentElement, sib = grid && grid.classList.contains('jg-grid') ? Array.from(grid.children) : [];
       const top = item.getBoundingClientRect().top;
       const shared = sib.length > 1 && sib.some((n) => n !== item && Math.abs(n.getBoundingClientRect().top - top) < 2);
       c.classList.toggle('ad-full', !shared && !c.classList.contains('ad-expanded'));
+      const x = c.querySelector('.ad-x'); if (x) x.hidden = !shared && !c.classList.contains('ad-expanded');
     });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    xcards.forEach((c) => { if (c.classList.contains('ad-expanded')) { c.classList.remove('ad-expanded'); setIcon(c, false); } });
-    redraw(); markFull();
+    if (e.key !== 'Escape' || document.querySelector('.ad-pop-bg')) return;
+    let any = false;
+    xcards.forEach((c) => { if (c.classList.contains('ad-expanded')) { c.classList.remove('ad-expanded'); setIcon(c, false); any = true; } });
+    if (any) { pageRedraw(); markFull(); }
   });
-  document.querySelectorAll('.jg-card:not(.ad-duo)').forEach((card) => {
-    if (!card.querySelector('.jg-chart') && !card.querySelector('table')) return;
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'ad-x';
-    x.addEventListener('click', () => toggle(card));
-    card.classList.add('ad-hasx'); card.appendChild(x); setIcon(card, false); xcards.push(card);
-  });
-  markFull(); window.addEventListener('resize', markFull);
+
+  // Title row: wrap a bare h2 so the PNG pill can sit at its right end.
+  function titleRow(card) {
+    let head = card.querySelector(':scope > .jg-cardhead');
+    if (!head) {
+      const h2 = card.querySelector(':scope > h2'); if (!h2) return null;
+      head = document.createElement('div'); head.className = 'jg-cardhead ad-titlerow'; h2.replaceWith(head); head.appendChild(h2);
+    }
+    let tr = head.querySelector(':scope > .ad-tr');
+    if (!tr) {
+      tr = document.createElement('div'); tr.className = 'ad-tr';
+      Array.from(head.children).slice(1).forEach((n) => tr.appendChild(n));
+      head.classList.add('ad-titlerow'); head.appendChild(tr);
+    }
+    return tr;
+  }
 
   document.querySelectorAll('.jg-card:not(.ad-duo)').forEach((card) => {
     const isTable = !card.querySelector('.jg-chart') && card.querySelector('table');
     if (!card.querySelector('.jg-chart') && !isTable) return;
+    const tr = titleRow(card);
+    if (tr) {
+      const b = document.createElement('button'); b.className = 'ad-pill ad-png'; b.type = 'button'; b.textContent = 'PNG';
+      b.setAttribute('aria-label', isTable ? 'Save this table as a PNG' : 'Save this chart as a PNG');
+      b.addEventListener('click', () => popup(card, isTable));
+      tr.appendChild(b);
+    }
     const foot = card.querySelector('.ad-foot'), brand = foot && foot.querySelector('.ad-brand');
-    if (!brand) return;
-    const right = document.createElement('span'); right.className = 'ad-right';
-    const b = document.createElement('button'); b.className = 'ad-png'; b.type = 'button'; b.textContent = 'PNG';
-    b.setAttribute('aria-label', isTable ? 'Download this table as a PNG' : 'Download this chart as a PNG');
-    brand.replaceWith(right); right.append(b, brand);
-    b.addEventListener('click', async () => {
-      b.disabled = true;
-      try { const cv = isTable ? await renderTable(card) : await render(card); if (cv) show(card, cv.toDataURL('image/png')); }
-      catch (e) { b.textContent = 'PNG failed'; setTimeout(() => { b.textContent = 'PNG'; }, 2500); }
-      finally { b.disabled = false; }
-    });
+    if (brand) {
+      const right = document.createElement('span'); right.className = 'ad-right';
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'ad-x';
+      x.addEventListener('click', () => toggle(card));
+      brand.replaceWith(right); right.append(brand, x);
+      card.classList.add('ad-hasx'); xcards.push(card); setIcon(card, false);
+    }
   });
+  markFull(); window.addEventListener('resize', markFull);
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[role=tab], .jg-tabs button')) requestAnimationFrame(markFull); });
 })();
-

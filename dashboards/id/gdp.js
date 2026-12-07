@@ -163,7 +163,7 @@ dash.calc('industry_latest', {
     const k = 'real_' + J.state.gGrowth;
     const rows = J.slice(D.data.filter((r) => r[k] != null), 'g-growth');
     if (!rows.length) { box.replaceChildren(); return; }
-    const W = box.clientWidth, H = 280;
+    const W = box.clientWidth, H = J.H(box, 280);
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     const vals = rows.map((r) => r[k]);
@@ -202,7 +202,7 @@ dash.calc('industry_latest', {
     const box = document.getElementById(boxId);
     const rows = J.slice(rowsAll.filter((r) => series.every((s) => r[s.key] != null)), cardId);
     if (!rows.length) { box.replaceChildren(); return; }
-    const W = box.clientWidth, H = 260, mr = 8;
+    const W = box.clientWidth, H = J.H(box, 260), mr = 8;
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     const vals = rows.flatMap((r) => series.map((s) => r[s.key]));
@@ -270,7 +270,7 @@ dash.calc('industry_latest', {
     }).filter((o) => o.GDP != null && o.s100 != null).sort((a, b) => (a.date < b.date ? -1 : 1));
     rows = J.slice(rows, 'g-contrib');
     if (!rows.length) { box.replaceChildren(); return; }
-    const W = box.clientWidth, H = 300;
+    const W = box.clientWidth, H = J.H(box, 300);
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     const keys = PARTS.map((p) => 's' + p.code);
@@ -377,7 +377,7 @@ dash.calc('industry_latest', {
     const ser = COMP.filter((s) => !J.state.gCompOff[s.code]);
     box.replaceChildren();
     if (!rows.length || !ser.length) return;
-    const W = box.clientWidth, H = 280, m = { t: 28, r: 18, b: 26, l: 40 };
+    const W = box.clientWidth, H = J.H(box, 280), m = { t: 28, r: 18, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
     const vals = rows.flatMap((r) => ser.map((s) => r['c' + s.code]).filter((v) => v != null));
     const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [H - m.b, m.t]).nice();

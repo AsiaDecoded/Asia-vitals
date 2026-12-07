@@ -122,7 +122,7 @@ dash.calc('trade_latest', {
     if (D.status !== 'ok') { box.replaceChildren(); return; }
     const rows = J.slice(D.data.filter((r) => r.exports_total != null && r.imports_total != null), 't-balance');
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 280, bn = (v) => v / 1000;
+    const H = J.H(box, 280), bn = (v) => v / 1000;
     const f = frame(box, rows, H, rows.flatMap((r) => [bn(r.exports_total), bn(r.imports_total), bn(r.balance_total || 0)]), d3.format('.0f'), 0.2);
     const cx = (r) => f.x(r.date) + f.x.bandwidth() / 2;
     f.svg.append('g').selectAll('rect').data(rows.filter((r) => r.balance_total != null)).join('rect')
@@ -145,7 +145,7 @@ dash.calc('trade_latest', {
     if (D.status !== 'ok') { box.replaceChildren(); return; }
     const rows = J.slice(D.data.filter((r) => keys.every((k) => r[k] != null) && (!filter || filter(r))), cardId);
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 280;
+    const H = J.H(box, 280);
     const stack = d3.stack().keys(keys).value((d, k) => d[k] / 1000)(rows);
     const f = frame(box, rows, H, [0, d3.max(stack[stack.length - 1], (d) => d[1])], d3.format('.0f'), 0.15);
     f.svg.append('g').selectAll('g').data(stack).join('g').attr('fill', (s, i) => colors[i])
@@ -181,7 +181,7 @@ dash.calc('trade_latest', {
     D.data.forEach((r) => { if (r.yoy !== '') (by[r.date] = by[r.date] || { date: r.date })[r.series] = Number(r.yoy); });
     const rows = Object.values(by).filter((r) => r.export_total != null || r.import_total != null).sort((a, b) => (a.date < b.date ? -1 : 1));
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 260;
+    const H = J.H(box, 260);
     const f = frame(box, rows, H, rows.flatMap((r) => [r.export_total, r.import_total].filter((v) => v != null)), (v) => d3.format('.0f')(v), 0.3);
     const bw = f.x.bandwidth() / 2;
     [['export_total', J.PAL[0], 0], ['import_total', J.PAL[1], 1]].forEach(([k, c, j]) => {

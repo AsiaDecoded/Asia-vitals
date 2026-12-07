@@ -66,7 +66,7 @@
     let rows = D.data.map((r) => ({ date: r.date, v: Number(r.usd_idr) })).filter((r) => r.v > 0);
     rows = slice(rows, 'x-daily');
     rows.forEach((r) => { r.t = dt(r.date); });
-    const H = 300;
+    const H = J.H(box, 300);
     const f = frame(box, 0, d3.max(rows, (r) => r.v), H, rows[0].date, rows[rows.length - 1].date);
     afc(f, H);
     f.svg.append('path').attr('d', d3.line().x((r) => f.x(r.t)).y((r) => f.y(r.v))(rows))
@@ -83,7 +83,7 @@
     let rows = D.data.map((r) => ({ date: r.date, v: Number(r.avg), e: Number(r.eop) })).filter((r) => r.v > 0);
     rows = slice(rows, 'x-monthly');
     rows.forEach((r) => { r.t = dt(r.date); });
-    const H = 300;
+    const H = J.H(box, 300);
     const f = frame(box, 0, d3.max(rows, (r) => Math.max(r.v, r.e || 0)), H, rows[0].date, rows[rows.length - 1].date);
     afc(f, H);
     f.svg.append('path').attr('d', d3.line().x((r) => f.x(r.t)).y((r) => f.y(r.v))(rows))
@@ -111,7 +111,7 @@
         .map((r) => ({ date: r.date, v: r.v, idx: (r.v / b.v) * 100, m: (dt(r.date) - t0) / 864e5 / 30.44 }));
       return { d0, base: b, name, col, pts };
     }).filter(Boolean);
-    const H = 300, W = box.clientWidth;
+    const H = J.H(box, 300), W = box.clientWidth;
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     const hi = d3.max(ser, (s) => d3.max(s.pts, (p) => p.idx)), lo = d3.min(ser, (s) => d3.min(s.pts, (p) => p.idx));
@@ -167,7 +167,7 @@
     let rows = D.data.map((r) => ({ date: r.date, v: Number(r.close) })).filter((r) => r.v > 0);
     rows = slice(rows, 'x-jcid');
     rows.forEach((r) => { r.t = dt(r.date); });
-    const H = 300;
+    const H = J.H(box, 300);
     const f = frame(box, 0, d3.max(rows, (r) => r.v), H, rows[0].date, rows[rows.length - 1].date);
     afc(f, H);
     f.svg.append('path').attr('d', d3.line().x((r) => f.x(r.t)).y((r) => f.y(r.v))(rows))
@@ -183,7 +183,7 @@
     if (!R.rows) { box.replaceChildren(); return; }
     const rows = slice(R.rows, 'x-jci');
     rows.forEach((r, i) => { r.t = dt(r.date); r.brk = i > 0 && mnum(r.date) - mnum(rows[i - 1].date) > 1; });
-    const H = 300;
+    const H = J.H(box, 300);
     const f = frame(box, 0, d3.max(rows, (r) => r.v), H, rows[0].date, rows[rows.length - 1].date);
     afc(f, H);
     // split into runs of consecutive months
@@ -240,7 +240,7 @@
     });
     rows = slice(rows, 'x-flow');
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 320, W = box.clientWidth;
+    const H = J.H(box, 320), W = box.clientWidth;
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     rows.forEach((r) => {

@@ -216,7 +216,7 @@ dash.calc('sbn_latest', {
     let rows = act.concat(ytd).sort((a, b) => a.year - b.year);
     rows = yslice(rows, 'f-balance');
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 280, t = (v) => v / 1000;
+    const H = J.H(box, 280), t = (v) => v / 1000;
     const thru = (r) => (r.basis === 'ytd' && r.through ? `${r.year}, Jan–${MON[Number(r.through.slice(5, 7)) - 1]}` : `${r.year}, actual`);
     const vals = rows.flatMap((r) => [t(r.rev), t(r.exp), t(r.balance || 0)]);
     const f = frame(box, rows.map((r) => String(r.year)), H, d3.min(vals), d3.max(vals), 0.25);
@@ -251,7 +251,7 @@ dash.calc('sbn_latest', {
     if (!rows.length) { box.replaceChildren(); return; }
     const act = rows.filter((r) => r.basis === 'actual');
     const ytd = rows.filter((r) => r.basis === 'ytd');
-    const H = 280;
+    const H = J.H(box, 280);
     const vals = rows.flatMap((r) => [r.rev, r.exp, r.bal].filter((v) => v != null));
     const f = frame(box, rows.map((r) => String(r.year)), H, d3.min(vals), d3.max(vals), 0.25);
     yearAxis(f, H, rows);
@@ -290,7 +290,7 @@ dash.calc('sbn_latest', {
       .sort((a, b) => a.year - b.year);
     rows = yslice(rows, 'f-prim');
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 300;
+    const H = J.H(box, 300);
     const stack = d3.stack().keys(['int', 'prim']).offset(d3.stackOffsetDiverging)(rows);
     const lo = Math.min(-3.5, d3.min(stack, (s) => d3.min(s, (d) => d[0]))), hi = d3.max(stack, (s) => d3.max(s, (d) => d[1]));
     const f = frame(box, rows.map((r) => String(r.year)), H, lo, hi, 0.2);
@@ -324,7 +324,7 @@ dash.calc('sbn_latest', {
       .sort((a, b) => a.year - b.year);
     rows = yslice(rows, 'f-imf');
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 280;
+    const H = J.H(box, 280);
     const f = frame(box, rows.map((r) => String(r.year)), H, d3.min(rows, (r) => r.v), d3.max(rows, (r) => r.v), 0.2);
     yearAxis(f, H, rows);
     const cx = (r) => f.x(String(r.year)) + f.x.bandwidth() / 2;
@@ -371,7 +371,7 @@ dash.calc('sbn_latest', {
     });
     rows = yslice(rows, 'f-budget');
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 280;
+    const H = J.H(box, 280);
     const vals = rows.flatMap((r) => [r.rev, r.exp]).filter((v) => v != null);
     const f = frame(box, rows.map((r) => String(r.year)), H, d3.min(vals), d3.max(vals), 0.2);
     yearAxis(f, H, rows);
@@ -439,7 +439,7 @@ dash.calc('sbn_latest', {
       cv: mode === 'pct' && gdd[y] != null ? gdd[y] : null }));
     rows = yslice(rows, 'f-debt');
     const vals = rows.flatMap((r) => [r.gv, r.cv]).filter((v) => v != null);
-    const H = 280;
+    const H = J.H(box, 280);
     const f = frame(box, rows.map((r) => r.key), H, 0, d3.max(vals), 0.2);
     yearAxis(f, H, rows);
     const cx = (r) => f.x(r.key) + f.x.bandwidth() / 2;
@@ -488,7 +488,7 @@ dash.calc('sbn_latest', {
     let rows = Object.values(by).filter((r) => r.actual != null || r.budget != null).sort((a, b) => a.year - b.year);
     rows = yslice(rows, 'f-bb');
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 280;
+    const H = J.H(box, 280);
     const vals = rows.flatMap((r) => [r.actual, r.budget]).filter((v) => v != null);
     const f = frame(box, rows.map((r) => String(r.year)), H, Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals)), 0.2);
     yearAxis(f, H, rows);
@@ -514,7 +514,7 @@ dash.calc('sbn_latest', {
     let rows = D.data.filter((r) => r.basis === 'actual' && r[total] != null && (total === 'rev' || r.year >= 2005));
     rows = yslice(rows, 'f-mix');
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 300;
+    const H = J.H(box, 300);
     const stack = d3.stack().keys(parts.map((p) => p[0])).value((d, k) => (d[k] || 0) / 1000).offset(d3.stackOffsetDiverging)(rows);
     const lo = d3.min(stack, (s) => d3.min(s, (d) => d[0])), hi = d3.max(stack, (s) => d3.max(s, (d) => d[1]));
     const f = frame(box, rows.map((r) => String(r.year)), H, lo, hi, 0.2);
@@ -536,7 +536,7 @@ dash.calc('sbn_latest', {
     let rows = D.data.filter((r) => r[parts[0][0]] != null && (!filter || filter(r)));
     rows = J.slice(rows, cardId);
     if (!rows.length) { box.replaceChildren(); return; }
-    const H = 280;
+    const H = J.H(box, 280);
     const stack = d3.stack().keys(parts.map((p) => p[0])).value((d, k) => (d[k] || 0) / 1000)(rows);
     const f = frame(box, rows.map((r) => r.date), H, 0, d3.max(stack[stack.length - 1], (d) => d[1]), 0.12);
     J.axisStyle(f.svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(f.x).tickValues(J.yearTicks(rows.map((r) => r.date), f.W - f.ml)).tickSize(0).tickFormat((d) => d.slice(0, 4))));

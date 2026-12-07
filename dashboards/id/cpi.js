@@ -153,6 +153,7 @@ dash.calc('cpi_ctab', {
   // Line chart.
   function lineChart(cardId, ids, series, rowsOf, H = 280) {
     const box = document.getElementById(cardId + '-chart');
+    H = J.H(box, H);
     const ds = ready(box, ids); if (!ds) return;
     const rows = rowsOf(...ds);
     if (!rows.length) { box.replaceChildren(); return; }
@@ -197,6 +198,7 @@ dash.calc('cpi_ctab', {
   // Line (left axis) and bars (right axis, or the same axis) with the zero lines aligned.
   function barLine(cardId, ids, line, bar, rowsOf, H = 280) {
     const box = document.getElementById(cardId + '-chart');
+    H = J.H(box, H);
     const ds = ready(box, ids); if (!ds) return;
     const rows = rowsOf(...ds);
     if (!rows.length) { box.replaceChildren(); return; }
@@ -258,7 +260,7 @@ dash.calc('cpi_ctab', {
       (r) => r.all != null && PARTS.every((p) => r[p.key] != null));
     if (!rows.length) { box.replaceChildren(); return; }
     const keys = PARTS.map((p) => p.key);
-    const W = box.clientWidth, H = 280;
+    const W = box.clientWidth, H = J.H(box, 280);
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     const stack = d3.stack().keys(keys).value((d, k) => d[k] || 0).offset(d3.stackOffsetDiverging)(rows);
