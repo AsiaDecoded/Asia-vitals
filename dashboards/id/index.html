@@ -64,6 +64,10 @@
 .ad-top .ad-units.r { margin-left: auto; }
 .ad-top { position: relative; z-index: 1; height: 1.4rem; flex-wrap: nowrap; align-items: flex-start; }
 .ad-top .jg-legend { background: transparent; }
+/* Asia Decoded house chart style (new charts): one rule for chart text */
+.ad-chart text { font-family: Arial, var(--font-anthropic-sans), sans-serif; font-size: var(--cds-font-size-caption); fill: #495057; }
+.jg-legend button.ad-chk { display: inline-flex; align-items: center; gap: 0.35rem; border: 0; background: none; padding: 0; font: inherit; font-family: Arial, var(--font-anthropic-sans), sans-serif; color: #495057; cursor: pointer; }
+.jg-legend .ad-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .ad-units { font-size: 0.8125rem; color: var(--ad-ink, var(--color-fg-muted)); }
 .ad-units.r { text-align: right; }
 .ad-top .jg-legend { margin-top: 0; justify-content: flex-start; flex: 1 1 0; min-width: 10rem; color: var(--ad-ink, var(--color-fg-muted)); font-size: 0.8125rem; }
@@ -219,6 +223,7 @@
         <div class="sub">prior quarter <span data-source="gdp_latest" data-field="gfcf_yoy_prev" data-row="0">—</span>%</div></div>
     </section>
 
+    <div class="jg-grid">
     <section class="jg-card" id="g-growth" data-start="2015-01-01">
       <div class="jg-cardhead">
         <div><h2>Indonesia GDP growth</h2></div>
@@ -230,6 +235,15 @@
       <div class="jg-chart" id="g-growth-chart" data-source="gdp_series"></div>
       <div class="ad-foot"><span>Source: BPS-Statistics Indonesia</span><span class="ad-brand">Asia Decoded</span></div>
     </section>
+      <section class="jg-card" id="g-comp" data-start="2015-01-01">
+        <div class="jg-cardhead">
+          <div><h2>Indonesia GDP components, real growth</h2></div>
+        </div>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-comp-legend"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="g-comp-chart" data-source="id_gdp"></div>
+        <div class="ad-foot"><span>Source: BPS</span><span class="ad-brand">Asia Decoded</span></div>
+      </section>
+    </div>
 
     <section class="jg-card" id="g-contrib" data-start="2015-01-01">
       <div class="jg-cardhead">
@@ -306,9 +320,10 @@
       <p class="jg-foot">All figures are BPS&rsquo;s, as published: nothing is calculated, linked or seasonally adjusted. GDP is the 2010 series (2010 constant prices), from Q1 2010. BPS publishes no seasonally adjusted GDP, so q/q rates move with the seasons (Q1 is usually negative). The latest three years are preliminary and BPS revises them.</p>
       <ol>
         <li><b>Chart 1, Indonesia GDP growth:</b> real GDP, % y/y (bars) and year to date against the same period a year earlier (c-to-c, line); the q/q tab shows % q/q on the original series.</li>
-        <li><b>Chart 2, Indonesia contributions to real GDP growth:</b> BPS&rsquo;s sources of growth (sumber pertumbuhan) by expenditure, ppt, and real GDP growth (line). BPS publishes imports&rsquo; contribution as a positive number when imports grow; GDP subtracts imports, so the chart draws it with the sign reversed (the tooltip shows BPS&rsquo;s figure). Exports and imports are not netted. BPS publishes no contribution for change in inventories or the statistical discrepancy, so the bars do not add up to GDP growth; the gap is those two items.</li>
-        <li><b>Chart 3, Indonesia GDP level:</b> quarterly GDP, Rp trillion, at 2010 prices (real) or current prices (nominal), not seasonally adjusted.</li>
-        <li><b>Chart 4, Indonesia GDP deflator:</b> BPS&rsquo;s implicit GDP deflator growth (laju implisit), % y/y.</li>
+        <li><b>Chart 2, Indonesia GDP components, real growth:</b> % y/y at 2010 prices, as published by BPS (laju pertumbuhan), for GDP, household consumption, government consumption, gross fixed capital formation (fixed investment), and exports and imports of goods and services. Not seasonally adjusted. Untick a series in the legend to hide it; the axis rescales. Change in inventories and the statistical discrepancy have no published growth rate.</li>
+        <li><b>Chart 3, Indonesia contributions to real GDP growth:</b> BPS&rsquo;s sources of growth (sumber pertumbuhan) by expenditure, ppt, and real GDP growth (line). BPS publishes imports&rsquo; contribution as a positive number when imports grow; GDP subtracts imports, so the chart draws it with the sign reversed (the tooltip shows BPS&rsquo;s figure). Exports and imports are not netted. BPS publishes no contribution for change in inventories or the statistical discrepancy, so the bars do not add up to GDP growth; the gap is those two items.</li>
+        <li><b>Chart 4, Indonesia GDP level:</b> quarterly GDP, Rp trillion, at 2010 prices (real) or current prices (nominal), not seasonally adjusted.</li>
+        <li><b>Chart 5, Indonesia GDP deflator:</b> BPS&rsquo;s implicit GDP deflator growth (laju implisit), % y/y.</li>
         <li><b>Table 1, Indonesia GDP by expenditure:</b> latest quarter: level at 2010 prices, real growth, deflator growth, share of nominal GDP and contribution to GDP y/y, as published. Imports&rsquo; contribution is BPS&rsquo;s figure (subtract it). Components do not add up to GDP at 2010 prices only through the statistical discrepancy.</li>
         <li><b>Table 2, Indonesia GDP by industry:</b> the 17 industry categories (KBLI 2009), taxes less subsidies on products and GDP: real growth, share of nominal GDP and contribution to GDP y/y.</li>
       </ol>
@@ -981,7 +996,7 @@ window.JG = {
   },
   showTip(card, tip, title, lines, px, py) {
     tip.replaceChildren();
-    const h = document.createElement('div'); h.className = 't'; h.textContent = title; tip.appendChild(h);
+    if (title) { const h = document.createElement('div'); h.className = 't'; h.textContent = title; tip.appendChild(h); }
     lines.forEach(([color, name, value]) => {
       const r = document.createElement('div'); r.className = 'r';
       const k = document.createElement('span'); k.className = 'k';
