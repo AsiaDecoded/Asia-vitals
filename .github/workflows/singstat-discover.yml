@@ -17,14 +17,14 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Query the SingStat API
-        run: python -I pipeline/tools/singstat_discover.py discovery/singstat2
+        run: python -I pipeline/tools/singstat_discover.py discovery/singstat3
       - name: Push results to the discovery branch
         run: |
           git config user.name "asia-vitals bot"
@@ -35,7 +35,7 @@ jobs:
           else
             git checkout --orphan discovery && git rm -rf --quiet --cached .
           fi
-          mkdir -p discovery && rm -rf discovery/singstat2 && cp -r /tmp/discovery/singstat2 discovery/
-          git add discovery/singstat2
+          mkdir -p discovery && rm -rf discovery/singstat3 && cp -r /tmp/discovery/singstat3 discovery/
+          git add discovery/singstat3
           git commit -m "SingStat discovery"
           git push origin discovery
