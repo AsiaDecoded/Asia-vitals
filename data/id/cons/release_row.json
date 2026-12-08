@@ -1,7 +1,7 @@
 [
  {
   "code": "C2026-11",
-  "label": "Latest data: August 2026 (air passengers, rail passengers, sea passengers, foreign tourist arrivals, motorcycle sales, retail sales, consumer confidence (ikk), layoffs, motor vehicle wholesales, consumer credit November 2026)",
+  "label": "Latest month: October 2026; September 2026 for retail sales; November 2026 for motorcycle sales, consumer confidence, layoffs",
   "latest": {
    "air": "2026-10",
    "rail": "2026-10",
@@ -15,6 +15,6 @@
    "cars": "2026-10",
    "credit_real": "2026-10"
   },
-  "processed_at": "2026-12-08T05:08:14Z"
+  "processed_at": "2026-12-08T05:12:26Z"
  }
 ]
