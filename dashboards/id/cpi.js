@@ -453,6 +453,82 @@ dash.calc('cpi_ctab', {
   const GROUP_NAME = { food: 'Food, beverages and tobacco', housing: 'Housing, water, electricity and fuels', transport: 'Transport',
     restaurants: 'Food and beverage services', personal: 'Personal care and other services', education: 'Education', health: 'Health' };
 
+  // Chart 10: policy rate (BIS, from Bank Indonesia, daily from Jul 2005; step line, broken at the 19 Aug 2016 switch
+  // from the BI Rate to the 7-day reverse repo rate) and CPI y/y (SEKI, monthly). Asia Decoded house chart style.
+  const POL = [{ key: 'rate', name: 'Policy rate', color: '#1A2564' }, { key: 'cpi', name: 'CPI inflation', color: '#BD1B21' }];
+  J.state.polOff = J.state.polOff || {};
+  function polChart() {
+    const box = document.getElementById('cpi-pol-chart');
+    const ds = ready(box, ['id_policy_rate', 'cpi_series']); if (!ds) return;
+    const [R, C0] = ds;
+    const rate = R.map((r) => ({ date: r.date, v: Number(r.rate), m: r.measure })).filter((r) => isFinite(r.v));
+    const cpi = C0.filter((r) => r.series === 'all' && r.yoy !== '' && r.yoy != null).map((r) => ({ date: r.date, v: Number(r.yoy) }))
+      .filter((r) => isFinite(r.v) && r.date >= '2005-01-01');
+    const rs = J.slice(rate, 'cpi-pol'), cs = J.slice(cpi, 'cpi-pol');
+    const lg = document.getElementById('cpi-pol-legend');
+    if (lg) {
+      lg.replaceChildren();
+      POL.forEach((s) => {
+        const on = !J.state.polOff[s.key];
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
+        b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
+        b.append(document.createTextNode(s.name));
+        b.addEventListener('click', () => { J.state.polOff[s.key] = on; polChart(); });
+        lg.appendChild(b);
+      });
+    }
+    const ser = [];
+    if (!J.state.polOff.rate && rs.length) ser.push({ ...POL[0], rows: rs });
+    if (!J.state.polOff.cpi && cs.length) ser.push({ ...POL[1], rows: cs });
+    box.replaceChildren();
+    if (!ser.length) return;
+    const W = box.clientWidth, H = J.H(box, 280), m = { t: 28, r: 18, b: 26, l: 40 };
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
+    const all = ser.flatMap((s) => s.rows);
+    const t0 = d3.min(all, (r) => J.date(r.date)), t1 = d3.max(all, (r) => new Date(r.date + 'T00:00:00Z'));
+    const vals = all.map((r) => r.v);
+    const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [H - m.b, m.t]).nice();
+    const x = d3.scaleUtc([t0, t1], [m.l, W - m.r]);
+    svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y)
+      .attr('stroke', (v) => (v === 0 ? '#495057' : 'var(--ad-grid)'));
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
+    svg.append('text').attr('x', 0).attr('y', m.t - 10).text('%');
+    const y0 = t0.getUTCFullYear() + (t0.getUTCMonth() === 0 && t0.getUTCDate() === 1 ? 0 : 1), y1 = t1.getUTCFullYear();
+    const pxYear = (W - m.l - m.r) / Math.max(1, (t1 - t0) / 3.156e10), step = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
+    d3.range(y0, y1 + 1).forEach((yr) => {
+      const px = x(Date.UTC(yr, 0, 1)), major = (yr - y0) % step === 0;
+      xa.append('line').attr('x1', px).attr('x2', px).attr('y2', major ? 5 : 2.5).attr('stroke', '#495057');
+      if (major) xa.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(yr);
+    });
+    const dt = (d) => new Date(d + 'T00:00:00Z');
+    ser.slice().reverse().forEach((s) => {
+      const isRate = s.key === 'rate';
+      const line = d3.line().x((r) => x(isRate ? dt(r.date) : J.date(r.date))).y((r) => y(r.v)).curve(isRate ? d3.curveStepAfter : d3.curveLinear);
+      // the policy rate breaks where the instrument changed (19 Aug 2016)
+      const parts = isRate ? [s.rows.filter((r) => r.date <= '2016-08-18'), s.rows.filter((r) => r.date >= '2016-08-19')] : [s.rows];
+      parts.filter((p) => p.length > 1).forEach((p) => svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2));
+    });
+    const card = document.getElementById('cpi-pol'), tip = J.tip(card);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none');
+    const at = (s, t) => {
+      if (s.key === 'rate') { const i = d3.bisector((r) => dt(r.date)).right(s.rows, t) - 1; return i >= 0 ? s.rows[i] : null; }
+      const k = t.toISOString().slice(0, 7); return s.rows.find((r) => r.date.slice(0, 7) === k) || null;
+    };
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx, my] = d3.pointer(ev), t = x.invert(mx);
+        rule.attr('display', null).attr('x1', mx).attr('x2', mx);
+        const hit = ser.map((s) => ({ s, r: at(s, t) })).filter((h) => h.r).sort((a, b) => Math.abs(y(a.r.v) - my) - Math.abs(y(b.r.v) - my))[0];
+        if (!hit) { tip.style.display = 'none'; return; }
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, null, [[hit.s.color, hit.s.name, d3.format('.2f')(hit.r.v)]], ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
+  }
+
   J.redrawCpi = () => {
     if (!visible()) return;
     lineChart('ppi-cpi', ['cpi_series', 'ppi_series'], [{ key: 'wpi', name: 'WPI', color: C[0] }, { key: 'cpi', name: 'CPI', color: C[1] }],
@@ -463,6 +539,7 @@ dash.calc('cpi_ctab', {
     ], (b) => wide(['all', 'core', 'administered', 'volatile'].map((k) => [k, b.filter((r) => r.index != null), k, 'yoy']), 'cpi-measures'));
     lineChart('cpi-long', ['cpi_series'], [{ key: 'cpi', name: 'CPI', color: C[1] }],
       (c) => wide([['cpi', c, 'all', 'yoy']], 'cpi-long'));
+    polChart();
     barLine('cpi-ym', ['cpi_series'], { key: 'yoy', name: 'CPI, y/y (left)', color: C[1] }, { key: 'mom', name: 'CPI, m/m (right)', color: C[0] },
       (c) => wide([['yoy', c, 'all', 'yoy'], ['mom', c, 'all', 'mom']], 'cpi-ym'));
     barLine('cpi-comp', ['bps_series'], { key: 'yoy', name: `${NAMES[S.comp]}, y/y (left)`, color: C[1] }, { key: 'mom', name: `${NAMES[S.comp]}, m/m (right)`, color: C[0] },

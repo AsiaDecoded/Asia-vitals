@@ -203,7 +203,7 @@
 
   <nav class="jg-tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="gdp" aria-selected="true">GDP</button>
-    <button role="tab" data-tab="inflation" aria-selected="false">Inflation</button>
+    <button role="tab" data-tab="inflation" aria-selected="false">Inflation and monetary policy</button>
     <button role="tab" data-tab="fiscal" aria-selected="false">Fiscal</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
     <button role="tab" data-tab="trade" aria-selected="false">Trade</button>
@@ -467,6 +467,12 @@
         <div class="jg-chart" id="cpi-long-chart" data-source="cpi_series"></div>
         <div class="ad-foot"><span>Source: BPS-Statistics Indonesia, Bank Indonesia</span><span class="ad-brand">Asia Decoded</span></div>
       </section>
+      <section class="jg-card" id="cpi-pol" data-start="2005-07-01">
+        <h2>Indonesia policy rate and inflation</h2>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="cpi-pol-legend"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="cpi-pol-chart" data-source="id_policy_rate cpi_series"></div>
+        <div class="ad-foot"><span>Source: BIS, Bank Indonesia, BPS</span><span class="ad-brand">Asia Decoded</span></div>
+      </section>
     </div>
 
     <section class="jg-card ad-notes" id="chart-notes">
@@ -484,6 +490,7 @@
         <li><b>Chart 7, Indonesia CPI by expenditure group:</b> one group per tab: % y/y (line, left axis) and % m/m (bars, right axis). Personal care and other services carries gold jewellery.</li>
         <li><b>Chart 8, Indonesia wholesale prices by section:</b> WPI and its five sections, % y/y, from January 2025.</li>
         <li><b>Chart 9, Indonesia consumer inflation, long run:</b> CPI, % y/y, from 1967, on the base in use at the time, from Bank Indonesia&rsquo;s SEKI. SEKI has no y/y for March 1979&ndash;February 1980 and April 1990&ndash;February 1991.</li>
+        <li><b>Chart 10, Indonesia policy rate and inflation:</b> Bank Indonesia&rsquo;s policy rate, % a year, daily, as compiled by the BIS from Bank Indonesia (central bank policy rates): the BI Rate from 5 July 2005 to 18 August 2016, then the BI 7-day (reverse) repo rate, renamed BI-Rate in 2024. The line breaks at the switch on 19 August 2016, when the new rate started at 5.25% against a BI Rate of 6.50%; the two are not comparable across the break. Inflation: CPI, % y/y, monthly, from Bank Indonesia&rsquo;s SEKI (chart 9). The deposit and lending facility rates around the policy rate are not shown.</li>
       </ol>
     </section>
 
