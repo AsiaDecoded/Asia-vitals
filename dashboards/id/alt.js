@@ -106,13 +106,15 @@
     const card = document.getElementById('a-cons'), tip = J.tip(card);
     qs.forEach((q) => {
       const tr = tb.insertRow();
-      tr.insertCell().textContent = `Q${q.slice(6)} ${q.slice(0, 4)}`;
+      // a quarter whose last month no indicator has reached yet is quarter to date
+      const maxLast = d3.max(Object.values(meta), (m) => m.last);
+      tr.insertCell().textContent = `Q${q.slice(6)} ${q.slice(0, 4)}${qMonths(q)[2] > maxLast ? ' QTD' : ''}`;
       COLS.forEach(([k, name]) => {
         const td = tr.insertCell(); td.className = 'heat';
         const c = cell(k, q);
         const last = (meta[k] || {}).last || '';
         if (!c) { td.textContent = !last || qMonths(q)[0] > last ? '–' : ''; td.classList.add('na'); return; }
-        td.textContent = show(k, c.x) + (c.partial || c.prov ? '*' : '');
+        td.textContent = show(k, c.x) + (c.prov ? '*' : '');
         // compare with the previous quarter that has a reading, and the same quarter a year earlier
         let pq = qShift(q, -1), pc = cell(k, pq);
         for (let i = 0; !pc && i < 3; i += 1) { pq = qShift(pq, -1); pc = cell(k, pq); }
