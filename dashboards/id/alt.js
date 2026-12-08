@@ -10,7 +10,7 @@
   const COLS = [
     ['air', 'Air passengers', 'Domestic'],
     ['rail', 'Rail passengers', ''],
-    ['sea', 'Sea passengers', 'Domestic, 5 ports'],
+    ['sea', 'Sea passengers', 'Domestic'],
     ['tourists', 'Foreign tourists', 'Arrivals'],
     ['motorcycles', 'Motorcycle sales', 'Domestic'],
     ['cars', 'Motor vehicle sales', 'Wholesales'],
