@@ -163,15 +163,15 @@
   const LINES = {
     'a-conf': { unit: 'Index', ref: 100, fmt: f1, series: [
       { key: 'confidence', name: 'Consumer confidence', color: '#1A2564' },
-      { key: 'ike', name: 'Current economic conditions', color: '#EE7008' },
+      { key: 'ike', name: 'Current economic conditions', color: '#BD1B21' },
       { key: 'iek', name: 'Consumer expectations', color: '#0C84FF' }] },
     'a-exp': { unit: 'Index', ref: 100, fmt: f1, series: [
       { key: 'iek', name: 'Consumer expectations', color: '#1A2564' },
-      { key: 'iep', name: 'Income', color: '#EE7008' },
+      { key: 'iep', name: 'Income', color: '#BD1B21' },
       { key: 'ieklk', name: 'Job availability', color: '#0C84FF' },
       { key: 'ieku', name: 'Business activity', color: '#FFC000' }] },
     'a-cind': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'retail', name: 'Real retail sales', color: '#EE7008', field: 'yoy' },
+      { key: 'retail', name: 'Real retail sales', color: '#BD1B21', field: 'yoy' },
       { key: 'credit_real', name: 'Real consumer credit', color: '#0C84FF', field: 'yoy' }] },
   };
   J.state.lineOff = J.state.lineOff || {};
