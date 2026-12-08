@@ -217,7 +217,7 @@
     if (cfg.ref) refLine.attr('stroke-dasharray', '4 3');
     const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
     ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
-    svg.append('text').attr('x', 0).attr('y', m.t - 10).text(cfg.unit);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text(cfg.unit);
     const y0 = t0.getUTCFullYear() + (t0.getUTCMonth() === 0 ? 0 : 1), y1 = t1.getUTCFullYear();
     const pxYear = (W - m.l - m.r) / Math.max(1, (t1 - t0) / 3.156e10), step = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
@@ -289,7 +289,7 @@
     svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
     const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
     ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
-    svg.append('text').attr('x', 0).attr('y', m.t - 10).text('% of labour force');
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text('% of labour force');
     const y0 = t0.getUTCFullYear() + (t0.getUTCMonth() === 0 ? 0 : 1), y1 = t1.getUTCFullYear();
     const pxYear = (W - m.l - m.r) / Math.max(1, (t1 - t0) / 3.156e10), step = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
@@ -351,7 +351,7 @@
     svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
     const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format(chg ? '.0f' : '.1f')));
     ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
-    svg.append('text').attr('x', 0).attr('y', m.t - 10).text(chg ? '% y/y' : 'Million units');
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text(chg ? '% y/y' : 'Million units');
     const step = [1, 2, 5, 10].find((k) => k * x.step() >= 40) || 10;
     const xa = svg.append('g').attr('transform', `translate(0,${y(0)})`);
     const xb = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
