@@ -14,17 +14,32 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - credit_real: consumer loans of commercial and rural banks, rupiah and foreign currency (SEKI I.10), Rp billion,
   y/y deflated by the published CPI y/y (SEKI headline, data/id/cpi/id_cpi.csv): (1 + loans y/y) / (1 + CPI y/y) - 1,
   calculated. The value column is the nominal stock. Bank groups reclassified Jan 2025; the total is not affected.
-Bank Indonesia's retail sales index and consumer survey come from their PDFs (separate step, not yet built).
+- retail: Bank Indonesia Retail Sales Survey, real sales index (IPR, 2010 = 100) and its y/y, as published in the
+  report's appendix tables (BI's projection for the latest month dropped). Report PDFs, see bi_surveys.py.
+- confidence: Bank Indonesia Consumer Survey, consumer confidence index (IKK; above 100 = optimistic), as published.
+  A level: the table compares it with the previous month and a year earlier, not its growth.
+- unemployment: BPS open unemployment rate, %, as published: February and August from 2011 (WebAPI var 1953),
+  quarterly (February, May, August, November) from 2025 (var 2560, wins where both have a quarter). A level; lower is better.
+- layoffs: Ministry of Manpower (Kemnaker) Satu Data, workers who reported a layoff in the job-loss insurance system
+  (JKP), persons, by month of layoff, from Jan 2025 (the JKP series; earlier years were compiled differently and are
+  not joined). Each year from its latest workbook: the full-year file for past years (fixed at a cut-off) and the
+  year-to-date file for the current year, whose months are provisional (*) or very provisional (**): workers have six
+  months to report, so recent months are revised up. Status kept in x_status.
+Report texts are cached in raw/id/bi_surveys/ so a report is downloaded once.
 """
+import gzip
 import csv
 import datetime as dt
 import hashlib
 import json
 import re
 import urllib.request
+import zlib
 
 from core import bps, seki
 from core.common import DATA, RAW, CheckFailed, read_json, write_long, write_release
+
+from . import bi_surveys
 
 NAME = "id_cons_alt"
 DESCRIPTION = "Indonesia consumption indicators for the alternate GDP tab (BPS, AISI, Gaikindo, SEKI)"
@@ -41,7 +56,117 @@ LABELS = {
     "motorcycles": ("Motorcycle sales, domestic", "units", "AISI"),
     "cars": ("Motor vehicle wholesales", "units", "Gaikindo (CEIC export to Oct 2026, then Gaikindo by hand)"),
     "credit_real": ("Consumer credit, real", "Rp billion at CPI prices", "Bank Indonesia SEKI I.10 / CPI (calculated)"),
+    "retail": ("Retail sales, real (IPR)", "index, 2010 = 100", "Bank Indonesia Retail Sales Survey"),
+    "confidence": ("Consumer confidence (IKK)", "index (above 100 = optimistic)", "Bank Indonesia Consumer Survey"),
+    "unemployment": ("Unemployment rate", "% of labour force", "BPS Sakernas"),
+    "layoffs": ("Layoffs", "persons", "Ministry of Manpower (Kemnaker)"),
 }
+# how the table reads each column: growth (y/y) or level, and which direction is better
+MEASURE = {"confidence": ("level", "up"), "unemployment": ("level", "down"), "layoffs": ("level", "down")}
+RAWBI = RAW / "id" / "bi_surveys"
+
+
+def bi_text(kind, y, m, misses, retry):
+    """Cached report text, else download (unless a recent miss); None if BI has no report under that name."""
+    f = RAWBI / f"{kind}-{y}-{m:02d}.txt.gz"
+    if f.exists():
+        return gzip.decompress(f.read_bytes()).decode("utf-8")
+    key = f"{kind}-{y}-{m:02d}"
+    # a missed month is tried again on about one run in ten (the site sometimes answers with its HTML page)
+    if key in misses and not retry and zlib.crc32((key + dt.date.today().isoformat()).encode()) % 10:
+        return None
+    t = bi_surveys.fetch_text(kind, y, m)
+    if t is None:
+        misses.add(key)
+        return None
+    RAWBI.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(gzip.compress(t.encode("utf-8")))
+    misses.discard(key)
+    return t
+
+
+def bi_series(misses, start=2017):
+    """Retail sales (level, y/y) and consumer confidence from the report PDFs, walking back from the latest month:
+    a report is read only for a month that later reports do not already cover; later reports win."""
+    today = dt.date.today()
+    months = [(y, m) for y in range(start, today.year + 1) for m in range(1, 13) if (y, m) <= (today.year, today.month)]
+    recent = set(months[-4:])
+    ipr, ipr_y, ikk = {}, {}, {}
+    for y, m in reversed(months):
+        d = f"{y}-{m:02d}"
+        if (y, m) in recent or d not in ipr_y:
+            t = bi_text("SPE", y, m, misses, (y, m) in recent)
+            if t:
+                lev, gr = bi_surveys.spe(t)
+                for k, v in lev.items():
+                    ipr.setdefault(k, v)
+                for k, v in gr.items():
+                    ipr_y.setdefault(k, v)
+        if (y, m) in recent or d not in ikk:
+            t = bi_text("SK", y, m, misses, (y, m) in recent)
+            if t:
+                for k, v in bi_surveys.sk(t, y, m).items():
+                    ikk.setdefault(k, v)
+    return ipr, ipr_y, ikk
+
+
+KEM = "https://satudata.kemnaker.go.id/api/v1/data/"
+
+
+def layoffs():
+    """({YYYY-MM: persons}, {YYYY-MM: status}) from the latest Kemnaker workbook for each year from 2025."""
+    import io
+    import openpyxl
+    items = []
+    for p in range(1, 4):
+        j = json.loads(urllib.request.urlopen(urllib.request.Request(KEM + f"list_data?page={p}&limit=100&search=PHK", headers=UA), timeout=90).read())
+        items += j["data"]["data"]
+        if len(items) >= j["data"]["total"]:
+            break
+    best = {}
+    for x in items:
+        mm = re.search(r"Ter-PHK,\s*Januari-(\w+) Tahun (\d{4})", x["judul"], re.I)
+        if not mm or int(mm.group(2)) < 2025 or mm.group(1).lower() not in MON_ID:
+            continue
+        y, last = int(mm.group(2)), MON_ID[mm.group(1).lower()]
+        if y not in best or (last, x["created_at"]) > best[y][0]:
+            best[y] = ((last, x["created_at"]), x)
+    val, status = {}, {}
+    for y, (_, x) in sorted(best.items()):
+        b = urllib.request.urlopen(urllib.request.Request(x["file"].replace(" ", "%20"), headers=UA), timeout=90).read()
+        ws = openpyxl.load_workbook(io.BytesIO(b), data_only=True).worksheets[0]
+        hdr = None
+        for r in ws.iter_rows(values_only=True):
+            if r and str(r[0] or "").strip().upper() == "PROVINSI":
+                hdr = [str(c or "").strip() for c in r]
+            elif hdr and r and str(r[0] or "").strip().upper() == "TOTAL":
+                for h, v in zip(hdr[1:], r[1:]):
+                    m = MON_ID.get(h.rstrip("*").lower())
+                    if m and isinstance(v, (int, float)):
+                        k = f"{y}-{m:02d}"
+                        val[k] = float(v)
+                        status[k] = "very provisional" if h.endswith("**") else "provisional" if h.endswith("*") else ""
+                break
+        if not hdr:
+            raise CheckFailed([f"layoffs {y}: no PROVINSI/TOTAL rows in {x['judul']}"])
+    return val, status
+
+
+def unemployment():
+    """{YYYY-MM: rate}: var 1953 (Feb, Aug, 2011-) and var 2560 (quarterly, 2025-; wins). Both as published."""
+    out = {}
+    for vid in (1953, 2560):
+        _, recs = bps.var_data(vid)
+        for r in recs:
+            if r.get("turvar_label") != "Pengangguran" or not str(r.get("vervar_label", "")).startswith("Persentase"):
+                continue
+            m = MON_ID.get((r["turtahun_label"] or "").strip().lower())
+            if m and r.get("value") is not None:
+                k = f"{r['year']}-{m:02d}"
+                if k in out and abs(out[k] - r["value"]) > 0.005:
+                    raise CheckFailed([f"unemployment {k}: var 1953 {out[k]} vs var 2560 {r['value']}"])
+                out[k] = r["value"]
+    return out
 
 
 def bps_monthly(vid, pick, need=1):
@@ -170,6 +295,34 @@ def update(force=False, **_):
         except FileNotFoundError:
             pass
         S["motorcycles"] = old
+    misses = set(state.get("bi_misses", []))
+    try:
+        ipr, ipr_y, ikk = bi_series(misses)
+        S["retail"], S["confidence"] = ipr, ikk
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"BI surveys: {e}")
+        ipr_y = {}
+    try:
+        S["unemployment"] = unemployment()
+    except CheckFailed:
+        raise
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"unemployment: {e}")
+    try:
+        S["layoffs"], lay_st = layoffs()
+    except CheckFailed:
+        raise
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"Kemnaker not read ({e}); layoffs kept from the last file")
+        lay_st = {}
+        try:
+            with open(OUT / "id_cons_monthly.csv", encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    if r["indicator"] == "layoffs" and r["value"]:
+                        S.setdefault("layoffs", {})[r["date"][:7]] = float(r["value"]); lay_st[r["date"][:7]] = r.get("x_status", "")
+        except FileNotFoundError:
+            pass
+        S.setdefault("layoffs", {})
     car = cars()
     S["cars"] = {k: v["total"] for k, v in car.items()}
     loans, cpi = credit_real()
@@ -181,7 +334,7 @@ def update(force=False, **_):
         if p in loans and k in cpi:
             ln[k] = round(((loans[k] / loans[p]) / (1 + cpi[k] / 100) - 1) * 100, 2)
     for k, s in S.items():
-        if len(s) < 24:
+        if len(s) < {"unemployment": 8, "layoffs": 12}.get(k, 24):
             errors.append(f"{k}: only {len(s)} months")
     if errors:
         raise CheckFailed(errors)
@@ -191,6 +344,11 @@ def update(force=False, **_):
             extra = car.get(d, {}) if k == "cars" else {}
             rows.append({"indicator": k, "date": f"{d}-01", "value": S[k][d], "yoy": yoy(S[k], d),
                          **{f"x_{a}": extra.get(a) for a in ("gasoline", "diesel", "hybrid", "phev", "bev", "ice_non_lcgc", "ev", "lcgc") if extra.get(a) is not None}})
+    for k in ["retail", "confidence", "unemployment", "layoffs"]:
+        for d in sorted(S[k]):
+            g = ipr_y.get(d) if k == "retail" else yoy(S[k], d) if k == "layoffs" else None
+            rows.append({"indicator": k, "date": f"{d}-01", "value": S[k][d], "yoy": g,
+                         **({"x_status": lay_st.get(d, "")} if k == "layoffs" else {})})
     for d in sorted(loans):
         rows.append({"indicator": "credit_real", "date": f"{d}-01", "value": round(loans[d], 1), "yoy": ln.get(d)})
     latest = {k: max(S[k]) for k in S}
@@ -198,13 +356,14 @@ def update(force=False, **_):
     fp = hashlib.sha256(json.dumps(rows, sort_keys=True, default=str).encode()).hexdigest()[:16]
     if state.get("fingerprint") == fp and not force:
         return {"updated": False, "code": state.get("code"), "summary": "no change"}
-    cols = ["indicator", "label", "unit", "source", "date", "value", "yoy", "x_gasoline", "x_diesel", "x_hybrid", "x_phev", "x_bev", "x_ice_non_lcgc", "x_ev", "x_lcgc"]
+    cols = ["indicator", "label", "unit", "source", "measure", "better", "date", "value", "yoy", "x_gasoline", "x_diesel", "x_hybrid", "x_phev", "x_bev", "x_ice_non_lcgc", "x_ev", "x_lcgc", "x_status"]
     with open(OUT / "id_cons_monthly.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         for r in rows:
             lab = LABELS[r["indicator"]]
-            w.writerow({**r, "label": lab[0], "unit": lab[1], "source": lab[2]})
+            ms = MEASURE.get(r["indicator"], ("yoy", "up"))
+            w.writerow({**r, "label": lab[0], "unit": lab[1], "source": lab[2], "measure": ms[0], "better": ms[1]})
     code = "C" + max(v for v in latest.values() if v)
     nlong = write_long(({"country": "ID", "indicator": "cons_hf", "series": r["indicator"], "label": LABELS[r["indicator"]][0],
                          "measure": "level", "area": "", "freq": "M", "date": r["date"], "value": r["value"],
@@ -215,5 +374,5 @@ def update(force=False, **_):
     ahead = [LABELS[k][0].split(",")[0].lower() for k, v in latest.items() if v and v > common]
     label = f"Latest data: {ml(common)}" + (f" ({', '.join(ahead)} {ml(max(latest.values()))})" if ahead else "")
     write_release(OUT, {"code": code, "label": label, "latest": latest},
-                  warnings, len(rows), {"fingerprint": fp, "long_rows": nlong})
+                  warnings, len(rows), {"fingerprint": fp, "long_rows": nlong, "bi_misses": sorted(misses)})
     return {"updated": True, "code": code, "summary": "; ".join(f"{k} {min(S[k]) if k in S else min(ln)}..{v}" for k, v in latest.items()), "warnings": warnings}
