@@ -366,10 +366,11 @@
     const xa = svg.append('g').attr('transform', `translate(0,${y(0)})`);
     const xb = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
-    // labels every step years, counted back from the last bar (YTD), so the spacing stays even up to it
-    const nn = rows.length;
+    // labels every step years from the first bar; the YTD bar is always labelled, and a regular label too close to it is dropped
+    const nn = rows.length, ytdAt = rows[nn - 1].ytd ? nn - 1 : -1;
     rows.forEach((r, i) => {
-      const px = x(lab(r)) + x.bandwidth() / 2, show = (nn - 1 - i) % step === 0;
+      const px = x(lab(r)) + x.bandwidth() / 2;
+      const show = i === ytdAt || (i % step === 0 && (ytdAt < 0 || (ytdAt - i) * x.step() >= 45));
       xb.append('line').attr('x1', px).attr('x2', px).attr('y2', show ? 5 : 2.5).attr('stroke', '#495057');
       if (show) xb.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(lab(r));
     });
