@@ -1,6 +1,6 @@
 {
  "code": "C2026-11",
- "label": "latest air 2026-10, rail 2026-10, sea 2026-10, tourists 2026-10, motorcycles 2026-11, cars 2026-10, credit_real 2025-02",
+ "label": "latest air 2026-10, rail 2026-10, sea 2026-10, tourists 2026-10, motorcycles 2026-11, cars 2026-10, credit_real 2026-10",
  "latest": {
   "air": "2026-10",
   "rail": "2026-10",
@@ -8,17 +8,17 @@
   "tourists": "2026-10",
   "motorcycles": "2026-11",
   "cars": "2026-10",
-  "credit_real": "2025-02"
+  "credit_real": "2026-10"
  },
- "processed_at": "2026-12-08T03:47:42Z",
- "rows": 1347,
+ "processed_at": "2026-12-08T03:52:57Z",
+ "rows": 1427,
  "warnings": [],
- "fingerprint": "d368a57e11922f45",
- "long_rows": 1347,
+ "fingerprint": "42f33e4f9297a683",
+ "long_rows": 1427,
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-08T03:47:42Z"
+   "processed_at": "2026-12-08T03:52:57Z"
   }
  ]
 }
