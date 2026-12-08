@@ -1,0 +1,400 @@
+var 1521 years [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] recs 396
+   labels [('A', 'Tidak ada', 'Agustus'), ('A', 'Tidak ada', 'Februari'), ('B', 'Tidak ada', 'Agustus'), ('B', 'Tidak ada', 'Februari'), ('C', 'Tidak ada', 'Agustus'), ('C', 'Tidak ada', 'Februari'), ('D', 'Tidak ada', 'Agustus'), ('D', 'Tidak ada', 'Februari'), ('E', 'Tidak ada', 'Agustus'), ('E', 'Tidak ada', 'Februari'), ('F', 'Tidak ada', 'Agustus'), ('F', 'Tidak ada', 'Februari'), ('G', 'Tidak ada', 'Agustus'), ('G', 'Tidak ada', 'Februari'), ('H', 'Tidak ada', 'Agustus'), ('H', 'Tidak ada', 'Februari'), ('I', 'Tidak ada', 'Agustus'), ('I', 'Tidak ada', 'Februari'), ('J', 'Tidak ada', 'Agustus'), ('J', 'Tidak ada', 'Februari'), ('K', 'Tidak ada', 'Agustus'), ('K', 'Tidak ada', 'Februari'), ('L', 'Tidak ada', 'Agustus'), ('L', 'Tidak ada', 'Februari'), ('M, N', 'Tidak ada', 'Agustus'), ('M, N', 'Tidak ada', 'Februari'), ('O', 'Tidak ada', 'Agustus'), ('O', 'Tidak ada', 'Februari'), ('P', 'Tidak ada', 'Agustus'), ('P', 'Tidak ada', 'Februari'), ('Q', 'Tidak ada', 'Agustus'), ('Q', 'Tidak ada', 'Februari'), ('R, S, T, U', 'Tidak ada', 'Agustus'), ('R, S, T, U', 'Tidak ada', 'Februari'), ('Rata-Rata', 'Tidak ada', 'Agustus'), ('Rata-Rata', 'Tidak ada', 'Februari')]
+   2015 Februari | A | Tidak ada | 1195354.0
+   2015 Agustus | A | Tidak ada | 1336045.0
+   2015 Februari | B | Tidak ada | 3425991.0
+   2015 Agustus | B | Tidak ada | 3795539.0
+   2015 Februari | C | Tidak ada | 1607667.0
+   2015 Agustus | C | Tidak ada | 1853524.0
+   2015 Februari | D | Tidak ada | 2558819.0
+   2015 Agustus | D | Tidak ada | 2862235.0
+   2015 Februari | E | Tidak ada | 1336172.0
+   2015 Agustus | E | Tidak ada | 1739030.0
+   2015 Februari | F | Tidak ada | 2071807.0
+   2015 Agustus | F | Tidak ada | 1912211.0
+   2015 Februari | G | Tidak ada | 1602298.0
+   2015 Agustus | G | Tidak ada | 1646100.0
+   2015 Februari | H | Tidak ada | 2589588.0
+   2015 Agustus | H | Tidak ada | 2197496.0
+   2015 Februari | I | Tidak ada | 1552505.0
+   2015 Agustus | I | Tidak ada | 1677081.0
+   2015 Februari | J | Tidak ada | 4045308.0
+   2015 Agustus | J | Tidak ada | 3292353.0
+   2015 Februari | K | Tidak ada | 3164760.0
+   2015 Agustus | K | Tidak ada | 3231116.0
+   2015 Februari | L | Tidak ada | 2568532.0
+   2015 Agustus | L | Tidak ada | 3148785.0
+   2015 Februari | M, N | Tidak ada | 2547195.0
+   2015 Agustus | M, N | Tidak ada | 2612725.0
+   2015 Februari | O | Tidak ada | 3133679.0
+   2015 Agustus | O | Tidak ada | 3087698.0
+   2015 Februari | P | Tidak ada | 2267414.0
+   2015 Agustus | P | Tidak ada | 2296248.0
+   2015 Februari | Q | Tidak ada | 2358443.0
+   2015 Agustus | Q | Tidak ada | 2960278.0
+   2015 Februari | R, S, T, U | Tidak ada | 982138.0
+   2015 Agustus | R, S, T, U | Tidak ada | 1072082.0
+   2015 Februari | Rata-Rata | Tidak ada | 1981725.0
+   2015 Agustus | Rata-Rata | Tidak ada | 2069306.0
+   2016 Februari | A | Tidak ada | 1429297.0
+   2016 Agustus | A | Tidak ada | 1655385.0
+   2016 Februari | B | Tidak ada | 4241129.0
+   2016 Agustus | B | Tidak ada | 4204286.0
+   2016 Februari | C | Tidak ada | 2016981.0
+   2016 Agustus | C | Tidak ada | 2344965.0
+   2016 Februari | D | Tidak ada | 2810096.0
+   2016 Agustus | D | Tidak ada | 3463659.0
+   2016 Februari | E | Tidak ada | 2197744.0
+   2016 Agustus | E | Tidak ada | 2475199.0
+   2016 Februari | F | Tidak ada | 2171399.0
+   2016 Agustus | F | Tidak ada | 2397089.0
+   2016 Februari | G | Tidak ada | 1743901.0
+   2016 Agustus | G | Tidak ada | 2134806.0
+   2016 Februari | H | Tidak ada | 2545167.0
+   2016 Agustus | H | Tidak ada | 3108156.0
+   2016 Februari | I | Tidak ada | 1803323.0
+   2016 Agustus | I | Tidak ada | 1958630.0
+   2016 Februari | J | Tidak ada | 3214073.0
+   2016 Agustus | J | Tidak ada | 3870612.0
+   2016 Februari | K | Tidak ada | 3219839.0
+   2016 Agustus | K | Tidak ada | 3920272.0
+   2016 Februari | L | Tidak ada | 3502666.0
+   2016 Agustus | L | Tidak ada | 4140006.0
+   2016 Februari | M, N | Tidak ada | 2624399.0
+   2016 Agustus | M, N | Tidak ada | 3143684.0
+   2016 Februari | O | Tidak ada | 3155748.0
+   2016 Agustus | O | Tidak ada | 3515900.0
+   2016 Februari | P | Tidak ada | 2309992.0
+   2016 Agustus | P | Tidak ada | 2684510.0
+   2016 Februari | Q | Tidak ada | 2439348.0
+   2016 Agustus | Q | Tidak ada | 2858516.0
+   2016 Februari | R, S, T, U | Tidak ada | 1320976.0
+   2016 Agustus | R, S, T, U | Tidak ada | 1415528.0
+   2016 Februari | Rata-Rata | Tidak ada | 2180577.0
+   2016 Agustus | Rata-Rata | Tidak ada | 2552962.0
+   2017 Februari | A | Tidak ada | 1751410.0
+   2017 Agustus | A | Tidak ada | 1772196.0
+   2017 Februari | B | Tidak ada | 4314074.0
+   2017 Agustus | B | Tidak ada | 4401929.0
+   2017 Februari | C | Tidak ada | 2467629.0
+   2017 Agustus | C | Tidak ada | 2626907.0
+   2017 Februari | D | Tidak ada | 4193189.0
+   2017 Agustus | D | Tidak ada | 3853281.0
+   2017 Februari | E | Tidak ada | 3552848.0
+   2017 Agustus | E | Tidak ada | 2807655.0
+   2017 Februari | F | Tidak ada | 2485373.0
+   2017 Agustus | F | Tidak ada | 2511610.0
+   2017 Februari | G | Tidak ada | 2173100.0
+   2017 Agustus | G | Tidak ada | 2263549.0
+   2017 Februari | H | Tidak ada | 3133390.0
+   2017 Agustus | H | Tidak ada | 3200302.0
+   2017 Februari | I | Tidak ada | 2101853.0
+   2017 Agustus | I | Tidak ada | 2160203.0
+   2017 Februari | J | Tidak ada | 4388423.0
+   2017 Agustus | J | Tidak ada | 4220582.0
+   2017 Februari | K | Tidak ada | 4085723.0
+   2017 Agustus | K | Tidak ada | 4121511.0
+   2017 Februari | L | Tidak ada | 3244605.0
+   2017 Agustus | L | Tidak ada | 3148210.0
+   2017 Februari | M, N | Tidak ada | 3156834.0
+   2017 Agustus | M, N | Tidak ada | 3632037.0
+   2017 Februari | O | Tidak ada | 3913892.0
+   2017 Agustus | O | Tidak ada | 3951337.0
+   2017 Februari | P | Tidak ada | 2920144.0
+   2017 Agustus | P | Tidak ada | 2738281.0
+   2017 Februari | Q | Tidak ada | 2937889.0
+   2017 Agustus | Q | Tidak ada | 3253498.0
+   2017 Februari | R, S, T, U | Tidak ada | 1566999.0
+   2017 Agustus | R, S, T, U | Tidak ada | 1593912.0
+   2017 Februari | Rata-Rata | Tidak ada | 2702590.0
+   2017 Agustus | Rata-Rata | Tidak ada | 2742621.0
+   2018 Februari | A | Tidak ada | 1761849.0
+   2018 Agustus | A | Tidak ada | 1887627.0
+   2018 Februari | B | Tidak ada | 4127245.0
+   2018 Agustus | B | Tidak ada | 4636552.0
+   2018 Februari | C | Tidak ada | 2478868.0
+   2018 Agustus | C | Tidak ada | 2703981.0
+   2018 Februari | D | Tidak ada | 3416517.0
+   2018 Agustus | D | Tidak ada | 3574215.0
+   2018 Februari | E | Tidak ada | 2892345.0
+   2018 Agustus | E | Tidak ada | 2615847.0
+   2018 Februari | F | Tidak ada | 2628165.0
+   2018 Agustus | F | Tidak ada | 2722451.0
+   2018 Februari | G | Tidak ada | 2160642.0
+   2018 Agustus | G | Tidak ada | 2390738.0
+   2018 Februari | H | Tidak ada | 3172077.0
+   2018 Agustus | H | Tidak ada | 3255329.0
+   2018 Februari | I | Tidak ada | 2098481.0
+   2018 Agustus | I | Tidak ada | 2242968.0
+   2018 Februari | J | Tidak ada | 4059364.0
+   2018 Agustus | J | Tidak ada | 4070246.0
+   2018 Februari | K | Tidak ada | 4134866.0
+   2018 Agustus | K | Tidak ada | 4375560.0
+   2018 Februari | L | Tidak ada | 3073709.0
+   2018 Agustus | L | Tidak ada | 3592501.0
+   2018 Februari | M, N | Tidak ada | 3127060.0
+   2018 Agustus | M, N | Tidak ada | 3521942.0
+   2018 Februari | O | Tidak ada | 3808741.0
+   2018 Agustus | O | Tidak ada | 3868641.0
+   2018 Februari | P | Tidak ada | 2710224.0
+   2018 Agustus | P | Tidak ada | 2821145.0
+   2018 Februari | Q | Tidak ada | 2968612.0
+   2018 Agustus | Q | Tidak ada | 3354555.0
+   2018 Februari | R, S, T, U | Tidak ada | 1435939.0
+   2018 Agustus | R, S, T, U | Tidak ada | 1629011.0
+   2018 Februari | Rata-Rata | Tidak ada | 2654070.0
+   2018 Agustus | Rata-Rata | Tidak ada | 2829130.0
+   2019 Februari | A | Tidak ada | 2051084.0
+   2019 Agustus | A | Tidak ada | 2031206.0
+   2019 Februari | B | Tidak ada | 5029621.0
+   2019 Agustus | B | Tidak ada | 4774880.0
+   2019 Februari | C | Tidak ada | 2653268.0
+   2019 Agustus | C | Tidak ada | 2842842.0
+   2019 Februari | D | Tidak ada | 3759261.0
+   2019 Agustus | D | Tidak ada | 4044806.0
+   2019 Februari | E | Tidak ada | 2511849.0
+   2019 Agustus | E | Tidak ada | 2484169.0
+   2019 Februari | F | Tidak ada | 2845966.0
+   2019 Agustus | F | Tidak ada | 2794480.0
+   2019 Februari | G | Tidak ada | 2321086.0
+   2019 Agustus | G | Tidak ada | 2460909.0
+   2019 Februari | H | Tidak ada | 3416587.0
+   2019 Agustus | H | Tidak ada | 3597021.0
+   2019 Februari | I | Tidak ada | 2279477.0
+   2019 Agustus | I | Tidak ada | 2328961.0
+   2019 Februari | J | Tidak ada | 4047803.0
+   2019 Agustus | J | Tidak ada | 4314337.0
+   2019 Februari | K | Tidak ada | 4107387.0
+   2019 Agustus | K | Tidak ada | 4245264.0
+   2019 Februari | L | Tidak ada | 3383495.0
+   2019 Agustus | L | Tidak ada | 3992217.0
+   2019 Februari | M, N | Tidak ada | 3276406.0
+   2019 Agustus | M, N | Tidak ada | 3448464.0
+   2019 Februari | O | Tidak ada | 3756932.0
+   2019 Agustus | O | Tidak ada | 3986653.0
+   2019 Februari | P | Tidak ada | 2672860.0
+   2019 Agustus | P | Tidak ada | 2733160.0
+   2019 Februari | Q | Tidak ada | 3321344.0
+   2019 Agustus | Q | Tidak ada | 3432193.0
+   2019 Februari | R, S, T, U | Tidak ada | 1678897.0
+   2019 Agustus | R, S, T, U | Tidak ada | 1770103.0
+   2019 Februari | Rata-Rata | Tidak ada | 2791517.0
+   2019 Agustus | Rata-Rata | Tidak ada | 2913897.0
+   2020 Februari | A | Tidak ada | 2071202.0
+   2020 Agustus | A | Tidak ada | 1907188.0
+   2020 Februari | B | Tidak ada | 5099655.0
+   2020 Agustus | B | Tidak ada | 4478006.0
+   2020 Februari | C | Tidak ada | 2817234.0
+   2020 Agustus | C | Tidak ada | 2635446.0
+   2020 Februari | D | Tidak ada | 3988936.0
+   2020 Agustus | D | Tidak ada | 3734427.0
+   2020 Februari | E | Tidak ada | 2698415.0
+   2020 Agustus | E | Tidak ada | 2449753.0
+   2020 Februari | F | Tidak ada | 2979230.0
+   2020 Agustus | F | Tidak ada | 2772404.0
+   2020 Februari | G | Tidak ada | 2434107.0
+   2020 Agustus | G | Tidak ada | 2359811.0
+   2020 Februari | H | Tidak ada | 3598904.0
+   2020 Agustus | H | Tidak ada | 3149968.0
+   2020 Februari | I | Tidak ada | 2287590.0
+   2020 Agustus | I | Tidak ada | 1929990.0
+   2020 Februari | J | Tidak ada | 4075263.0
+   2020 Agustus | J | Tidak ada | 3943383.0
+   2020 Februari | K | Tidak ada | 4151175.0
+   2020 Agustus | K | Tidak ada | 4148675.0
+   2020 Februari | L | Tidak ada | 3470621.0
+   2020 Agustus | L | Tidak ada | 3350489.0
+   2020 Februari | M, N | Tidak ada | 3391160.0
+   2020 Agustus | M, N | Tidak ada | 3348635.0
+   2020 Februari | O | Tidak ada | 3980906.0
+   2020 Agustus | O | Tidak ada | 3791221.0
+   2020 Februari | P | Tidak ada | 2744687.0
+   2020 Agustus | P | Tidak ada | 2670091.0
+   2020 Februari | Q | Tidak ada | 3354439.0
+   2020 Agustus | Q | Tidak ada | 3280541.0
+   2020 Februari | R, S, T, U | Tidak ada | 1707745.0
+   2020 Agustus | R, S, T, U | Tidak ada | 1694250.0
+   2020 Februari | Rata-Rata | Tidak ada | 2917497.0
+   2020 Agustus | Rata-Rata | Tidak ada | 2756345.0
+   2021 Februari | A | Tidak ada | 1931833.0
+   2021 Agustus | A | Tidak ada | 1971660.0
+   2021 Februari | B | Tidak ada | 4293907.0
+   2021 Agustus | B | Tidak ada | 4330802.0
+   2021 Februari | C | Tidak ada | 2876185.0
+   2021 Agustus | C | Tidak ada | 2659274.0
+   2021 Februari | D | Tidak ada | 4158315.0
+   2021 Agustus | D | Tidak ada | 3668150.0
+   2021 Februari | E | Tidak ada | 2716611.0
+   2021 Agustus | E | Tidak ada | 2638298.0
+   2021 Februari | F | Tidak ada | 2816178.0
+   2021 Agustus | F | Tidak ada | 2739263.0
+   2021 Februari | G | Tidak ada | 2433665.0
+   2021 Agustus | G | Tidak ada | 2301471.0
+   2021 Februari | H | Tidak ada | 3320575.0
+   2021 Agustus | H | Tidak ada | 2959761.0
+   2021 Februari | I | Tidak ada | 2059825.0
+   2021 Agustus | I | Tidak ada | 1868856.0
+   2021 Februari | J | Tidak ada | 4047396.0
+   2021 Agustus | J | Tidak ada | 4131229.0
+   2021 Februari | K | Tidak ada | 4144629.0
+   2021 Agustus | K | Tidak ada | 4135417.0
+   2021 Februari | L | Tidak ada | 3390567.0
+   2021 Agustus | L | Tidak ada | 3717246.0
+   2021 Februari | M, N | Tidak ada | 3249741.0
+   2021 Agustus | M, N | Tidak ada | 3152934.0
+   2021 Februari | O | Tidak ada | 4026068.0
+   2021 Agustus | O | Tidak ada | 3786900.0
+   2021 Februari | P | Tidak ada | 2692517.0
+   2021 Agustus | P | Tidak ada | 2586677.0
+   2021 Februari | Q | Tidak ada | 3379436.0
+   2021 Agustus | Q | Tidak ada | 3272315.0
+   2021 Februari | R, S, T, U | Tidak ada | 1671870.0
+   2021 Agustus | R, S, T, U | Tidak ada | 1636824.0
+   2021 Februari | Rata-Rata | Tidak ada | 2860630.0
+   2021 Agustus | Rata-Rata | Tidak ada | 2736463.0
+   2022 Februari | A | Tidak ada | 1937650.0
+   2022 Agustus | A | Tidak ada | 2225530.0
+   2022 Februari | B | Tidak ada | 4334853.0
+   2022 Agustus | B | Tidak ada | 4808936.0
+   2022 Februari | C | Tidak ada | 2849199.0
+   2022 Agustus | C | Tidak ada | 2986940.0
+   2022 Februari | D | Tidak ada | 4606191.0
+   2022 Agustus | D | Tidak ada | 4493532.0
+   2022 Februari | E | Tidak ada | 2720543.0
+   2022 Agustus | E | Tidak ada | 2686954.0
+   2022 Februari | F | Tidak ada | 2986501.0
+   2022 Agustus | F | Tidak ada | 2971057.0
+   2022 Februari | G | Tidak ada | 2516326.0
+   2022 Agustus | G | Tidak ada | 2650429.0
+   2022 Februari | H | Tidak ada | 3411270.0
+   2022 Agustus | H | Tidak ada | 3604572.0
+   2022 Februari | I | Tidak ada | 2121425.0
+   2022 Agustus | I | Tidak ada | 2313615.0
+   2022 Februari | J | Tidak ada | 4861050.0
+   2022 Agustus | J | Tidak ada | 5045211.0
+   2022 Februari | K | Tidak ada | 4680539.0
+   2022 Agustus | K | Tidak ada | 5180248.0
+   2022 Februari | L | Tidak ada | 4202230.0
+   2022 Agustus | L | Tidak ada | 4415609.0
+   2022 Februari | M, N | Tidak ada | 3508000.0
+   2022 Agustus | M, N | Tidak ada | 3930138.0
+   2022 Februari | O | Tidak ada | 3955514.0
+   2022 Agustus | O | Tidak ada | 3846814.0
+   2022 Februari | P | Tidak ada | 2517463.0
+   2022 Agustus | P | Tidak ada | 2687918.0
+   2022 Februari | Q | Tidak ada | 3369762.0
+   2022 Agustus | Q | Tidak ada | 3622683.0
+   2022 Februari | R, S, T, U | Tidak ada | 1725514.0
+   2022 Agustus | R, S, T, U | Tidak ada | 1841081.0
+   2022 Februari | Rata-Rata | Tidak ada | 2892537.0
+   2022 Agustus | Rata-Rata | Tidak ada | 3070756.0
+   2023 Februari | A | Tidak ada | 2062328.0
+   2023 Agustus | A | Tidak ada | 2374788.0
+   2023 Februari | B | Tidak ada | 4591764.0
+   2023 Agustus | B | Tidak ada | 4795266.0
+   2023 Februari | C | Tidak ada | 2963061.0
+   2023 Agustus | C | Tidak ada | 3204880.0
+   2023 Februari | D | Tidak ada | 4261802.0
+   2023 Agustus | D | Tidak ada | 4357011.0
+   2023 Februari | E | Tidak ada | 2605373.0
+   2023 Agustus | E | Tidak ada | 3153575.0
+   2023 Februari | F | Tidak ada | 3050337.0
+   2023 Agustus | F | Tidak ada | 3144676.0
+   2023 Februari | G | Tidak ada | 2496098.0
+   2023 Agustus | G | Tidak ada | 2786349.0
+   2023 Februari | H | Tidak ada | 3583428.0
+   2023 Agustus | H | Tidak ada | 3793465.0
+   2023 Februari | I | Tidak ada | 2145400.0
+   2023 Agustus | I | Tidak ada | 2424909.0
+   2023 Februari | J | Tidak ada | 4365911.0
+   2023 Agustus | J | Tidak ada | 5125818.0
+   2023 Februari | K | Tidak ada | 4811289.0
+   2023 Agustus | K | Tidak ada | 5110190.0
+   2023 Februari | L | Tidak ada | 4824840.0
+   2023 Agustus | L | Tidak ada | 4255738.0
+   2023 Februari | M, N | Tidak ada | 3553175.0
+   2023 Agustus | M, N | Tidak ada | 4040138.0
+   2023 Februari | O | Tidak ada | 3880060.0
+   2023 Agustus | O | Tidak ada | 3967128.0
+   2023 Februari | P | Tidak ada | 2473647.0
+   2023 Agustus | P | Tidak ada | 2704818.0
+   2023 Februari | Q | Tidak ada | 3556947.0
+   2023 Agustus | Q | Tidak ada | 3670913.0
+   2023 Februari | R, S, T, U | Tidak ada | 1790306.0
+   2023 Agustus | R, S, T, U | Tidak ada | 1869207.0
+   2023 Februari | Rata-Rata | Tidak ada | 2944541.0
+   2023 Agustus | Rata-Rata | Tidak ada | 3178227.0
+   2024 Februari | A | Tidak ada | 2236045.0
+   2024 Agustus | A | Tidak ada | 2407712.0
+   2024 Februari | B | Tidak ada | 4944886.0
+   2024 Agustus | B | Tidak ada | 5228542.0
+   2024 Februari | C | Tidak ada | 3026413.0
+   2024 Agustus | C | Tidak ada | 3246220.0
+   2024 Februari | D | Tidak ada | 4853131.0
+   2024 Agustus | D | Tidak ada | 4832177.0
+   2024 Februari | E | Tidak ada | 2692899.0
+   2024 Agustus | E | Tidak ada | 2948558.0
+   2024 Februari | F | Tidak ada | 2945227.0
+   2024 Agustus | F | Tidak ada | 3293968.0
+   2024 Februari | G | Tidak ada | 2544248.0
+   2024 Agustus | G | Tidak ada | 2846680.0
+   2024 Februari | H | Tidak ada | 3631764.0
+   2024 Agustus | H | Tidak ada | 3977339.0
+   2024 Februari | I | Tidak ada | 2240980.0
+   2024 Agustus | I | Tidak ada | 2439455.0
+   2024 Februari | J | Tidak ada | 4736936.0
+   2024 Agustus | J | Tidak ada | 4983257.0
+   2024 Februari | K | Tidak ada | 5154872.0
+   2024 Agustus | K | Tidak ada | 5084220.0
+   2024 Februari | L | Tidak ada | 4313920.0
+   2024 Agustus | L | Tidak ada | 4297520.0
+   2024 Februari | M, N | Tidak ada | 3725742.0
+   2024 Agustus | M, N | Tidak ada | 4143964.0
+   2024 Februari | O | Tidak ada | 3670645.0
+   2024 Agustus | O | Tidak ada | 4155018.0
+   2024 Februari | P | Tidak ada | 2843321.0
+   2024 Agustus | P | Tidak ada | 2858783.0
+   2024 Februari | Q | Tidak ada | 3350737.0
+   2024 Agustus | Q | Tidak ada | 3801776.0
+   2024 Februari | R, S, T, U | Tidak ada | 1744402.0
+   2024 Agustus | R, S, T, U | Tidak ada | 1992910.0
+   2024 Februari | Rata-Rata | Tidak ada | 3040719.0
+   2024 Agustus | Rata-Rata | Tidak ada | 3267618.0
+   2025 Februari | A | Tidak ada | 2247459.0
+   2025 Agustus | A | Tidak ada | 2540158.0
+   2025 Februari | B | Tidak ada | 5086094.0
+   2025 Agustus | B | Tidak ada | 4983713.0
+   2025 Februari | C | Tidak ada | 3090532.0
+   2025 Agustus | C | Tidak ada | 3270191.0
+   2025 Februari | D | Tidak ada | 5040313.0
+   2025 Agustus | D | Tidak ada | 5073204.0
+   2025 Februari | E | Tidak ada | 2906210.0
+   2025 Agustus | E | Tidak ada | 2835286.0
+   2025 Februari | F | Tidak ada | 3209091.0
+   2025 Agustus | F | Tidak ada | 3234953.0
+   2025 Februari | G | Tidak ada | 2667185.0
+   2025 Agustus | G | Tidak ada | 2839730.0
+   2025 Februari | H | Tidak ada | 3720086.0
+   2025 Agustus | H | Tidak ada | 4094527.0
+   2025 Februari | I | Tidak ada | 2424447.0
+   2025 Agustus | I | Tidak ada | 2547160.0
+   2025 Februari | J | Tidak ada | 4131648.0
+   2025 Agustus | J | Tidak ada | 5278706.0
+   2025 Februari | K | Tidak ada | 4878087.0
+   2025 Agustus | K | Tidak ada | 5116552.0
+   2025 Februari | L | Tidak ada | 4042854.0
+   2025 Agustus | L | Tidak ada | 4399016.0
+   2025 Februari | M, N | Tidak ada | 3965419.0
+   2025 Agustus | M, N | Tidak ada | 4261425.0
+   2025 Februari | O | Tidak ada | 3758174.0
+   2025 Agustus | O | Tidak ada | 4427234.0
+   2025 Februari | P | Tidak ada | 2794131.0
+   2025 Agustus | P | Tidak ada | 3050755.0
+   2025 Februari | Q | Tidak ada | 3415963.0
+   2025 Agustus | Q | Tidak ada | 3750376.0
+   2025 Februari | R, S, T, U | Tidak ada | 1808930.0
+   2025 Agustus | R, S, T, U | Tidak ada | 1967707.0
+   2025 Februari | Rata-Rata | Tidak ada | 3094818.0
+   2025 Agustus | Rata-Rata | Tidak ada | 3331012.0
+var 2563 years [2025] recs 54
+   labels [('A', 'Tidak ada', 'Agustus'), ('A', 'Tidak ada', 'Februari'), ('A', 'Tidak ada', 'November'), ('B', 'Tidak ada', 'Agustus'), ('B', 'Tidak ada', 'Februari'), ('B', 'Tidak ada', 'November'), ('C', 'Tidak ada', 'Agustus'), ('C', 'Tidak ada', 'Februari'), ('C', 'Tidak ada', 'November'), ('D', 'Tidak ada', 'Agustus'), ('D', 'Tidak ada', 'Februari'), ('D', 'Tidak ada', 'November'), ('E', 'Tidak ada', 'Agustus'), ('E', 'Tidak ada', 'Februari'), ('E', 'Tidak ada', 'November'), ('F', 'Tidak ada', 'Agustus'), ('F', 'Tidak ada', 'Februari'), ('F', 'Tidak ada', 'November'), ('G', 'Tidak ada', 'Agustus'), ('G', 'Tidak ada', 'Februari'), ('G', 'Tidak ada', 'November'), ('H', 'Tidak ada', 'Agustus'), ('H', 'Tidak ada', 'Februari'), ('H', 'Tidak ada', 'November'), ('I', 'Tidak ada', 'Agustus'), ('I', 'Tidak ada', 'Februari'), ('I', 'Tidak ada', 'November'), ('J', 'Tidak ada', 'Agustus'), ('J', 'Tidak ada', 'Februari'), ('J', 'Tidak ada', 'November'), ('K', 'Tidak ada', 'Agustus'), ('K', 'Tidak ada', 'Februari'), ('K', 'Tidak ada', 'November'), ('L', 'Tidak ada', 'Agustus'), ('L', 'Tidak ada', 'Februari'), ('L', 'Tidak ada', 'November'), ('M, N', 'Tidak ada', 'Agustus'), ('M, N', 'Tidak ada', 'Februari'), ('M, N', 'Tidak ada', 'November'), ('O', 'Tidak ada', 'Agustus')]
