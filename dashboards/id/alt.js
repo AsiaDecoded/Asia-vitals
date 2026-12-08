@@ -33,6 +33,12 @@
   const f1 = (v) => { const s = (+v).toFixed(1); return s === '-0.0' ? '0.0' : s; };
   const fi = (v) => d3.format(',.0f')(v);
   const f2 = (v) => (+v).toFixed(2);
+  // every chart label not given a series colour: house ink and caption size, set inline so no other rule wins
+  const ink = (svg) => svg.selectAll('text').each(function () {
+    const t = d3.select(this);
+    if (!t.attr('data-c')) t.attr('fill', null).style('fill', '#495057');
+    t.style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'Arial, var(--font-anthropic-sans), sans-serif');
+  });
   const SPLIT = [['x_gasoline', 'Gasoline'], ['x_diesel', 'Diesel'], ['x_hybrid', 'Hybrid'], ['x_phev', 'Plug-in hybrid'], ['x_bev', 'Battery electric'],
     ['x_ice_non_lcgc', 'ICE, excl. LCGC'], ['x_lcgc', 'LCGC'], ['x_ev', 'Electrified (Gaikindo)']];
 
@@ -156,9 +162,9 @@
   // and real consumer credit growth (% y/y, right axis). Monthly; IKK and retail y/y as published, credit calculated.
   J.state.confOff = J.state.confOff || {};
   const CONF = [
-    { key: 'confidence', name: 'Consumer confidence index (left)', color: '#1A2564', axis: 'l', field: 'value' },
-    { key: 'retail', name: 'Retail sales, real, y/y (right)', color: '#EE7008', axis: 'r', field: 'yoy' },
-    { key: 'credit_real', name: 'Consumer credit, real, y/y (right)', color: '#0C84FF', axis: 'r', field: 'yoy' },
+    { key: 'confidence', name: 'Consumer confidence (left)', color: '#1A2564', axis: 'l', field: 'value' },
+    { key: 'retail', name: 'Retail sales (right)', color: '#EE7008', axis: 'r', field: 'yoy' },
+    { key: 'credit_real', name: 'Consumer credit (right)', color: '#0C84FF', axis: 'r', field: 'yoy' },
   ];
   function confChart() {
     const box = document.getElementById('a-conf-chart');
@@ -242,6 +248,7 @@
         else svg.append('circle').attr('cx', x(dt(p[0].date))).attr('cy', yOf(c)(p[0].v)).attr('r', 2.5).attr('fill', c.color);
       });
     });
+    ink(svg);
     const card = document.getElementById('a-conf'), tip = J.tip(card);
     const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none');
     svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
@@ -253,7 +260,7 @@
           .sort((a, b) => Math.abs(yOf(a.c)(a.r.v) - my) - Math.abs(yOf(b.c)(b.r.v) - my))[0];
         if (!hit) { tip.style.display = 'none'; return; }
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, null, [[hit.c.color, `${hit.c.name.replace(/ \((left|right)\)$/, '')}: `, f1(hit.r.v) + (hit.c.axis === 'r' ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, null, [[hit.c.color, `${hit.c.name.replace(/ \((left|right)\)$/, '')}${hit.c.axis === 'r' ? ', real, y/y' : ''}: `, f1(hit.r.v) + (hit.c.axis === 'r' ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
@@ -306,6 +313,7 @@
     if ((W - m.l - m.r) / rows.length >= 14) {
       svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(dt(r.date))).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', C.color);
     }
+    ink(svg);
     const card = document.getElementById('a-unemp'), tip = J.tip(card);
     const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none');
     svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
@@ -366,6 +374,7 @@
       if (show) xb.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(lab(r));
     });
     if (chg) xb.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
+    ink(svg);
     const card = document.getElementById('a-car'), tip = J.tip(card);
     svg.append('g').selectAll('rect').data(pts).join('rect')
       .attr('x', (r) => x(lab(r))).attr('width', x.bandwidth())
