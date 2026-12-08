@@ -17,7 +17,9 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - retail: Bank Indonesia Retail Sales Survey, real sales index (IPR, 2010 = 100) and its y/y, as published in the
   report's appendix tables (BI's projection for the latest month dropped). Report PDFs, see bi_surveys.py.
 - confidence: Bank Indonesia Consumer Survey, consumer confidence index (IKK; above 100 = optimistic), as published.
-  A level: the table compares it with the previous month and a year earlier, not its growth.
+  A level: the table compares it with the previous month and a year earlier, not its growth. Months before
+  Aug 2019 (2010 on) from your CEIC export of BI's series (raw/id/cons/ceic_ikk.xlsx, CEIC 277372502); where both
+  exist the report value is used and the two must agree within 0.05 (they matched for all 88 months, 8 Dec 2026).
 - unemployment: BPS open unemployment rate, %, as published: February and August from 2011 (WebAPI var 1953),
   quarterly (February, May, August, November) from 2025 (var 2560, wins where both have a quarter). A level; lower is better.
 - wages_real: BPS Sakernas average net monthly wage of employees (buruh/karyawan/pegawai), Rp, as published:
@@ -208,6 +210,19 @@ def wages():
     return out
 
 
+def ikk_ceic():
+    """{YYYY-MM: IKK} from the CEIC export of Bank Indonesia's series (277372502), hand-supplied."""
+    import datetime as _dt
+    import openpyxl
+    f = RAW / "id" / "cons" / "ceic_ikk.xlsx"
+    out = {}
+    if f.exists():
+        for r in openpyxl.load_workbook(f, data_only=True, read_only=True).worksheets[0].iter_rows(values_only=True):
+            if r and isinstance(r[0], _dt.datetime) and isinstance(r[1], (int, float)):
+                out[r[0].strftime("%Y-%m")] = float(r[1])
+    return out
+
+
 def unemployment():
     """{YYYY-MM: rate}: var 1953 (Feb, Aug, 2011-) and var 2560 (quarterly, 2025-; wins). Both as published."""
     out = {}
@@ -354,6 +369,12 @@ def update(force=False, **_):
     misses = set(state.get("bi_misses", []))
     try:
         ipr, ipr_y, ikk = bi_series(misses)
+        hist = ikk_ceic()
+        bad = [f"{k}: report {ikk[k]} vs CEIC {v}" for k, v in hist.items() if k in ikk and abs(ikk[k] - v) > 0.05]
+        if bad:
+            raise CheckFailed(["consumer confidence, reports vs CEIC export: " + "; ".join(bad[:5])])
+        for k, v in hist.items():
+            ikk.setdefault(k, v)
         S["retail"], S["confidence"] = ipr, ikk
     except Exception as e:  # noqa: BLE001
         errors.append(f"BI surveys: {e}")
