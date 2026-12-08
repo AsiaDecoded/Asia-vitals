@@ -104,7 +104,7 @@ def bi_series(misses, start=2017):
     ipr, ipr_y, ikk = {}, {}, {}
     for y, m in reversed(months):
         d = f"{y}-{m:02d}"
-        if d < "2019-01" and d in ikk:
+        if d < "2016-01":
             continue
         # a report gives its own month only as BI's projection, so an uncovered month is read from the next reports
         cands = [(y, m)] if (y, m) in recent else [] if d in ipr_y else [nxt(y, m, 1), nxt(y, m, 2), (y, m)]
@@ -116,9 +116,9 @@ def bi_series(misses, start=2017):
             t = bi_text("SPE", yy, mm, misses, (yy, mm) in recent)
             if t:
                 lev, gr = bi_surveys.spe(t)
-                # reports before 2019 use older layouts whose years are not read reliably: keep 2019 on only
-                lev = {k: v for k, v in lev.items() if k >= "2019-01"}
-                gr = {k: v for k, v in gr.items() if k >= "2019-01"}
+                # reports before Oct 2017 print their tables as images: the series starts in Jan 2016
+                lev = {k: v for k, v in lev.items() if k >= "2016-01"}
+                gr = {k: v for k, v in gr.items() if k >= "2016-01"}
                 for k, v in lev.items():
                     ipr.setdefault(k, v)
                 for k, v in gr.items():

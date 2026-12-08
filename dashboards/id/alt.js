@@ -168,7 +168,7 @@
     if (D.status !== 'ok') return;
     const dt = (d) => new Date(d + 'T00:00:00Z');
     const series0 = CONF.map((c) => ({ ...c, rows: D.data.filter((r) => r.indicator === c.key && r[c.field] !== '' && r[c.field] != null)
-      .map((r) => ({ date: String(r.date).slice(0, 10), v: +r[c.field] })).filter((r) => isFinite(r.v) && r.date >= '2019-01-01')
+      .map((r) => ({ date: String(r.date).slice(0, 10), v: +r[c.field] })).filter((r) => isFinite(r.v))
       .sort((p, q) => (p.date < q.date ? -1 : 1)) }));
     // one month list for the slider, then each series cut to the chosen range
     const months = Array.from(new Set(series0.flatMap((c) => c.rows.map((r) => r.date)))).sort().map((date) => ({ date }));

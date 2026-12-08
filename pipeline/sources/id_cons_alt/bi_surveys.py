@@ -14,7 +14,7 @@ import urllib.request
 
 MON = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
 ABBR = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "mei": 5, "jun": 6, "juni": 6, "jul": 7, "juli": 7, "agt": 8, "ags": 8,
-        "agu": 8, "agust": 8, "sep": 9, "sept": 9, "okt": 10, "nov": 11, "des": 12}
+        "agu": 8, "agust": 8, "agst": 8, "agus": 8, "sep": 9, "sept": 9, "okt": 10, "nov": 11, "des": 12}
 MON_ID = {m.lower(): i + 1 for i, m in enumerate(MON)}
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 NUM = re.compile(r"\(?-?\d+(?:[.,]\d+)?\)?")
@@ -78,12 +78,21 @@ def month_header(line):
     toks = line.split()
     if len(toks) < 6:
         return None
-    out = []
-    for t in toks:  # a run of month names; trailing change columns ("Sep-Agt", "(Okt-Sep)") end it
-        k = t.rstrip("*").lower()
-        if k not in ABBR:
+    out, i = [], 0
+    while i < len(toks):  # a run of month names; trailing change columns ("Sep-Agt", "(Okt-Sep)") end it
+        t = toks[i]
+        if t == "*" and out:  # older layouts print the projection mark apart ("Nov *")
+            out[-1] = (out[-1][0], True); i += 1
+            continue
+        # some 2018 reports split letters ("F eb", "S ep t", "Ju n i"): join up to three pieces
+        for n in (3, 2, 1):
+            w = "".join(toks[i:i + n])
+            if w.rstrip("*").lower() in ABBR:
+                break
+        else:
             break
-        out.append((ABBR[k], t.endswith("*")))
+        out.append((ABBR[w.rstrip("*").lower()], w.endswith("*")))
+        i += n
     return out if len(out) >= 6 else None
 
 
@@ -133,15 +142,16 @@ def month_tables(text):
 def spe(text):
     """({YYYY-MM: IPR level}, {YYYY-MM: IPR y/y %}) from one SPE report, actual months only."""
     lev, yoy = {}, {}
-    tabs = [t for t in month_tables(text) if "INDEKS TOTAL" in t["rows"]]
+    tot = lambda t: next((v for k, v in t["rows"].items() if re.sub(r"\s", "", k).upper() == "INDEKSTOTAL"), None)
+    tabs = [t for t in month_tables(text) if tot(t)]
     for i, t in enumerate(tabs):
-        v = t["rows"]["INDEKS TOTAL"]
+        v = tot(t)
         if min(v) > 30:  # the level table; the next table is its y/y growth
             for (d, proj), x in zip(t["dates"], v):
                 if not proj:
                     lev[d] = x
             if i + 1 < len(tabs) and tabs[i + 1]["dates"] == t["dates"]:
-                for (d, proj), x in zip(tabs[i + 1]["dates"], tabs[i + 1]["rows"]["INDEKS TOTAL"]):
+                for (d, proj), x in zip(tabs[i + 1]["dates"], tot(tabs[i + 1])):
                     if not proj:
                         yoy[d] = x
             break
