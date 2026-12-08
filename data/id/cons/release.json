@@ -9,17 +9,22 @@
   "motorcycles": "2026-11",
   "retail": "2026-09",
   "confidence": "2026-11",
+  "ike": "2026-11",
+  "iek": "2026-11",
+  "iep": "2026-11",
+  "ieklk": "2026-11",
+  "ieku": "2026-11",
   "unemployment": "2026-08",
   "wages_real": "2026-08",
   "layoffs": "2026-11",
   "cars": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-08T10:25:54Z",
- "rows": 1872,
+ "processed_at": "2026-12-08T11:48:21Z",
+ "rows": 2312,
  "warnings": [],
- "fingerprint": "946aca40f30bb390",
- "long_rows": 1872,
+ "fingerprint": "6087e15a4765acad",
+ "long_rows": 2312,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -36,7 +41,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-08T10:25:54Z"
+   "processed_at": "2026-12-08T11:48:21Z"
   }
  ]
 }
