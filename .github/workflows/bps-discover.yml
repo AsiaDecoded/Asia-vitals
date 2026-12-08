@@ -1,7 +1,7 @@
 name: BPS (Indonesia) discovery
 
 # One-off helper: probes BPS, Bank Indonesia SEKI and Satu Data for Indonesian price data
-# and saves the raw responses to the "discovery" branch, under discovery/bps46 (production and activity; bps45 unemployment history; bps44 Sakernas wages; bps43 Kemnaker layoffs; bps42 BI survey reports by month, Kemnaker API; bps41 BI consumer and retail sales surveys; bps40 SEKI I.10 layout; bps39 consumption indicators round 2; bps38 consumption indicators; bps37 policy rates; bps36 foreign portfolio flows; bps35 Yahoo ^JKSE; bps34 SEKI III stock market; 10-year yield round 2; 10-year yield; USD/IDR; QPSD and early SUSPI; long-run debt; DJPPR web API; DJPPR SUSPI page; SUSPI files; official government debt; government debt; original budget laws; WDI metadata and GDP, IMF fiscal series; bps14 fiscal round 8, APBN KiTa list and PDFs; bps7-13 fiscal, bps6 GDP and trade).
+# and saves the raw responses to the "discovery" branch, under discovery/bps47 (SEKI money and loans; bps46 production and activity; bps45 unemployment history; bps44 Sakernas wages; bps43 Kemnaker layoffs; bps42 BI survey reports by month, Kemnaker API; bps41 BI consumer and retail sales surveys; bps40 SEKI I.10 layout; bps39 consumption indicators round 2; bps38 consumption indicators; bps37 policy rates; bps36 foreign portfolio flows; bps35 Yahoo ^JKSE; bps34 SEKI III stock market; 10-year yield round 2; 10-year yield; USD/IDR; QPSD and early SUSPI; long-run debt; DJPPR web API; DJPPR SUSPI page; SUSPI files; official government debt; government debt; original budget laws; WDI metadata and GDP, IMF fiscal series; bps14 fiscal round 8, APBN KiTa list and PDFs; bps7-13 fiscal, bps6 GDP and trade).
 on:
   workflow_dispatch:
   push:
@@ -22,6 +22,7 @@ on:
       - pipeline/tools/wage_probe.py
       - pipeline/tools/tpt_probe.py
       - pipeline/tools/prod_probe.py
+      - pipeline/tools/prod_probe2.py
       - pipeline/tools/bps_gdp_trade_probe.py
       - pipeline/tools/fiscal_probe.py
       - pipeline/tools/fiscal_probe2.py
@@ -59,7 +60,7 @@ jobs:
       - name: Install tools
         run: sudo apt-get install -y -qq poppler-utils && pip install -q xlrd openpyxl yfinance
       - name: Probe the sources
-        run: timeout 40m python -I -u pipeline/tools/prod_probe.py discovery/bps46 || true
+        run: timeout 40m python -I -u pipeline/tools/prod_probe2.py discovery/bps47 || true
         env:
           BPS_KEY: ${{ secrets.BPS_KEY }}
       - name: Push results to the discovery branch
@@ -73,7 +74,7 @@ jobs:
           else
             git checkout --orphan discovery && git rm -rf --quiet --cached .
           fi
-          mkdir -p discovery && rm -rf discovery/bps46 && cp -r /tmp/discovery/bps46 discovery/
-          git add discovery/bps46
+          mkdir -p discovery && rm -rf discovery/bps47 && cp -r /tmp/discovery/bps47 discovery/
+          git add discovery/bps47
           git commit -m "BPS discovery"
           git push origin discovery
