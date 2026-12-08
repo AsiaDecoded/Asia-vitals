@@ -44,17 +44,19 @@ LABELS = {
 }
 
 
-def bps_monthly(vid, pick):
-    """{YYYY-MM: value} for the rows chosen by pick(vervar_label) (summed if several)."""
+def bps_monthly(vid, pick, need=1):
+    """{YYYY-MM: value} for the rows chosen by pick(vervar_label), summed if several; months with fewer than
+    `need` rows present are dropped (so a sum never mixes different sets of ports)."""
     _, recs = bps.var_data(vid)
-    out = {}
+    out, n = {}, {}
     for r in recs:
         m = MON_ID.get((r["turtahun_label"] or "").strip().lower())
         if not m or not pick(re.sub(r"<[^>]+>", "", r["vervar_label"] or "").strip()):
             continue
         k = f"{r['year']}-{m:02d}"
         out[k] = out.get(k, 0.0) + r["value"]
-    return out
+        n[k] = n.get(k, 0) + 1
+    return {k: v for k, v in out.items() if n[k] >= need}
 
 
 def aisi():
@@ -104,19 +106,33 @@ def credit_real():
     for sh in wb.sheets():
         # year row and month row above the data; the "Rupiah dan Valas" total row
         tot = next((r for r in range(sh.nrows) if any(str(sh.cell_value(r, c)).strip() == "Rupiah dan Valas" for c in range(4))), None)
-        mrow = next((r for r in range(min(15, sh.nrows)) if sum(str(sh.cell_value(r, c)).strip()[:3] in ("Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des") for c in range(sh.ncols)) >= 6), None)
+        mrow = next((r for r in range(min(15, sh.nrows)) if sum(str(sh.cell_value(r, c)).strip()[:3] in ("Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Sep", "Nov") for c in range(sh.ncols)) >= 6), None)
         if tot is None or mrow is None:
             continue
-        y = None
-        mi = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "Mei": 5, "Jun": 6, "Jul": 7, "Agu": 8, "Sep": 9, "Okt": 10, "Nov": 11, "Des": 12}
+        mi = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "Mei": 5, "May": 5, "Jun": 6, "Jul": 7, "Agu": 8, "Aug": 8,
+              "Sep": 9, "Okt": 10, "Oct": 10, "Nov": 11, "Des": 12, "Dec": 12}
+        # month columns split into runs (a new run when the month does not increase); each run takes the year label
+        # found inside it (the label sits at the start of a year in older sheets and at its end in the current one)
+        runs, cur, last = [], [], 0
         for c in range(sh.ncols):
-            yv = sh.cell_value(mrow - 1, c)
-            if isinstance(yv, float) and 1990 < yv < 2100:
-                y = int(yv)
-            m = str(sh.cell_value(mrow, c)).strip().rstrip("*")[:3]
-            v = sh.cell_value(tot, c)
-            if y and m in mi and isinstance(v, float) and v > 0:
-                loans[f"{y}-{mi[m]:02d}"] = v
+            m = mi.get(str(sh.cell_value(mrow, c)).strip().rstrip("*")[:3])
+            if not m:
+                continue
+            if m <= last:
+                runs.append(cur)
+                cur = []
+            cur.append((c, m))
+            last = m
+        runs.append(cur)
+        for run in runs:
+            ys = {int(v) for c, _ in run for v in [sh.cell_value(mrow - 1, c)] if isinstance(v, float) and 1990 < v < 2100}
+            if len(ys) != 1:
+                continue
+            y = ys.pop()
+            for c, m in run:
+                v = sh.cell_value(tot, c)
+                if isinstance(v, float) and v > 0:
+                    loans[f"{y}-{m:02d}"] = v
     cpi = {}   # published CPI y/y (SEKI), so no base splicing is needed
     with open(DATA / "id" / "cpi" / "id_cpi.csv", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
@@ -139,7 +155,7 @@ def update(force=False, **_):
     try:
         S["air"] = bps_monthly(2349, lambda l: l == "TOTAL")
         S["rail"] = bps_monthly(2353, lambda l: l.startswith("Penumpang"))
-        S["sea"] = bps_monthly(69, lambda l: True)
+        S["sea"] = bps_monthly(69, lambda l: True, need=5)
         S["tourists"] = bps_monthly(1150, lambda l: l == "Total")
     except Exception as e:  # noqa: BLE001
         errors.append(f"BPS: {e}")
