@@ -345,7 +345,7 @@
     const chg = J.state.carView === 'g';
     const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
-    const lab = (r) => (r.ytd ? `${r.y} YTD` : String(r.y));
+    const lab = (r) => (r.ytd ? 'YTD' : String(r.y));
     const val = (r) => (chg ? r.g : r.v);
     const pts = rows.filter((r) => val(r) != null);
     const x = d3.scaleBand(rows.map(lab), [m.l, W - m.r]).paddingInner(0.25).paddingOuter(0);
@@ -358,13 +358,12 @@
     const xa = svg.append('g').attr('transform', `translate(0,${y(0)})`);
     const xb = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
-    // labels every step years from the first; the YTD bar is always labelled, and a regular label too close to it is dropped
-    const nn = rows.length, ytdAt = rows[nn - 1].ytd ? nn - 1 : -1;
+    // labels every step years, counted back from the last bar (YTD), so the spacing stays even up to it
+    const nn = rows.length;
     rows.forEach((r, i) => {
-      const px = x(lab(r)) + x.bandwidth() / 2;
-      const show = i === ytdAt || (i % step === 0 && (ytdAt < 0 || (ytdAt - i) * x.step() >= 90));
+      const px = x(lab(r)) + x.bandwidth() / 2, show = (nn - 1 - i) % step === 0;
       xb.append('line').attr('x1', px).attr('x2', px).attr('y2', show ? 5 : 2.5).attr('stroke', '#495057');
-      if (show) xb.append('text').attr('x', px).attr('y', 17).attr('text-anchor', i === ytdAt ? 'end' : 'middle').attr('dx', i === ytdAt ? x.bandwidth() / 2 : 0).text(lab(r));
+      if (show) xb.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(lab(r));
     });
     if (chg) xb.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
     const card = document.getElementById('a-car'), tip = J.tip(card);
