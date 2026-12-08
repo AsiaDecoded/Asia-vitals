@@ -158,6 +158,9 @@
     'a-cind': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'retail', name: 'Real retail sales', color: '#BD1B21', field: 'yoy' },
       { key: 'credit_real', name: 'Real consumer credit', color: '#0C84FF', field: 'yoy' }] },
+    // survey readings (February and August; also May and November from 2025): joined, with a marker on each
+    'a-wage': { unit: '% y/y', ref: 0, fmt: f1, pct: true, join: true, series: [
+      { key: 'wages_real', name: 'Real wage growth', color: '#1A2564', field: 'yoy' }] },
   };
   J.state.lineOff = J.state.lineOff || {};
   function lineChart(id) {
@@ -193,7 +196,8 @@
     if (!ser.length) return;
     const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
-    const t0 = dt(d0), t1 = dt(d1);
+    // sparse readings start in February: open the axis on 1 January so it begins with a year label
+    const t0 = cfg.join ? new Date(Date.UTC(dt(d0).getUTCFullYear(), 0, 1)) : dt(d0), t1 = dt(d1);
     const x = d3.scaleUtc([t0, t1], [m.l, W - m.r]);
     const vals = ser.flatMap((c) => c.rows.map((r) => r.v));
     const y = d3.scaleLinear([Math.min(cfg.ref, d3.min(vals)), Math.max(cfg.ref, d3.max(vals))], [H - m.b, m.t]).nice(6);
@@ -215,13 +219,16 @@
     });
     ser.slice().reverse().forEach((c) => {
       const runs = []; let cur = [];
-      c.rows.forEach((r, i) => { if (i && (dt(r.date) - dt(c.rows[i - 1].date)) / 864e5 > 32) { runs.push(cur); cur = []; } cur.push(r); });
+      c.rows.forEach((r, i) => { if (i && !cfg.join && (dt(r.date) - dt(c.rows[i - 1].date)) / 864e5 > 32) { runs.push(cur); cur = []; } cur.push(r); });
       runs.push(cur);
       const line = d3.line().x((r) => x(dt(r.date))).y((r) => y(r.v));
       runs.forEach((p) => {
         if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', c.color).attr('stroke-width', 2);
         else svg.append('circle').attr('cx', x(dt(p[0].date))).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', c.color);
       });
+      if (cfg.join && (W - m.l - m.r) / c.rows.length >= 14) {
+        svg.append('g').selectAll('circle').data(c.rows).join('circle').attr('cx', (r) => x(dt(r.date))).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', c.color);
+      }
     });
     ink(svg);
     const card = document.getElementById(id), tip = J.tip(card);
@@ -229,7 +236,11 @@
     svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
         const [mx, my] = d3.pointer(ev), t = x.invert(mx);
-        const k = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + (t.getUTCDate() > 15 ? 1 : 0), 1)).toISOString().slice(0, 10);
+        let k = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + (t.getUTCDate() > 15 ? 1 : 0), 1)).toISOString().slice(0, 10);
+        if (cfg.join) {  // sparse readings: the nearest one
+          const all = ser.flatMap((c) => c.rows);
+          if (all.length) k = all.reduce((a, b) => (Math.abs(dt(b.date) - t) < Math.abs(dt(a.date) - t) ? b : a)).date;
+        }
         rule.attr('display', null).attr('x1', x(dt(k))).attr('x2', x(dt(k)));
         const hit = ser.map((c) => ({ c, r: c.rows.find((r) => r.date === k) })).filter((h) => h.r)
           .sort((a, b) => Math.abs(y(a.r.v) - my) - Math.abs(y(b.r.v) - my))[0];
@@ -381,5 +392,6 @@
   J.drawing('a-cind-chart', () => lineChart('a-cind'));
   J.drawing('a-car-chart', carChart);
   J.drawing('a-unemp-chart', unempChart);
+  J.drawing('a-wage-chart', () => lineChart('a-wage'));
   J.redrawAlt = () => J.redrawPage('alt');
 })();
