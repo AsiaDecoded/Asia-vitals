@@ -1,0 +1,24 @@
+{
+ "code": "C2026-11",
+ "label": "latest air 2026-10, rail 2026-10, sea 2026-10, tourists 2026-10, motorcycles 2026-11, cars 2026-10, credit_real 2025-02",
+ "latest": {
+  "air": "2026-10",
+  "rail": "2026-10",
+  "sea": "2026-10",
+  "tourists": "2026-10",
+  "motorcycles": "2026-11",
+  "cars": "2026-10",
+  "credit_real": "2025-02"
+ },
+ "processed_at": "2026-12-08T03:47:42Z",
+ "rows": 1347,
+ "warnings": [],
+ "fingerprint": "d368a57e11922f45",
+ "long_rows": 1347,
+ "history": [
+  {
+   "code": "C2026-11",
+   "processed_at": "2026-12-08T03:47:42Z"
+  }
+ ]
+}
