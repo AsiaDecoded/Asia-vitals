@@ -4,7 +4,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from core import bps  # noqa: E402
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 log = []
-for vid in (1521, 2563):
+for vid in (2563, 2846):
     try:
         yrs = bps.var_years(vid); ys = sorted(yrs)
         meta, recs = bps.var_data(vid)
