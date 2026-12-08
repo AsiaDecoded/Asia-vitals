@@ -209,6 +209,11 @@ def update(force=False, **_):
     nlong = write_long(({"country": "ID", "indicator": "cons_hf", "series": r["indicator"], "label": LABELS[r["indicator"]][0],
                          "measure": "level", "area": "", "freq": "M", "date": r["date"], "value": r["value"],
                          "unit": LABELS[r["indicator"]][1], "source": LABELS[r["indicator"]][2], "release": code} for r in rows), OUT / "long.csv")
-    write_release(OUT, {"code": code, "label": "latest " + ", ".join(f"{k} {v}" for k, v in latest.items()), "latest": latest},
+    NM = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    ml = lambda ym: f"{NM[int(ym[5:7]) - 1]} {ym[:4]}"
+    common = min(v for v in latest.values() if v)
+    ahead = [LABELS[k][0].split(",")[0].lower() for k, v in latest.items() if v and v > common]
+    label = f"Latest data: {ml(common)}" + (f" ({', '.join(ahead)} {ml(max(latest.values()))})" if ahead else "")
+    write_release(OUT, {"code": code, "label": label, "latest": latest},
                   warnings, len(rows), {"fingerprint": fp, "long_rows": nlong})
     return {"updated": True, "code": code, "summary": "; ".join(f"{k} {min(S[k]) if k in S else min(ln)}..{v}" for k, v in latest.items()), "warnings": warnings}

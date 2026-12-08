@@ -140,6 +140,15 @@
 .ad-slider input[type=range]::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--ad-c1); cursor: ew-resize; }
 .ad-slider input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ad-c1); outline-offset: 2px; }
 .ad-slider-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-align: right; margin: 0 8px 4px; font-variant-numeric: tabular-nums; }
+#a-cons-table { font-size: 0.8125rem; border-collapse: separate; border-spacing: 0; }
+#a-cons-table th, #a-cons-table td { padding: 4px 8px; border-bottom: 0; text-align: center; white-space: nowrap; }
+#a-cons-table th:first-child, #a-cons-table td:first-child { text-align: left; }
+#a-cons-table thead tr.a-sub th { font-weight: 400; color: var(--ad-ink, var(--color-fg-muted)); }
+#a-cons-table td.heat { font-variant-numeric: tabular-nums; border: 2px solid var(--color-panel); min-width: 72px; }
+#a-cons-table td.na { color: var(--ad-ink, var(--color-fg-muted)) !important; }
+.a-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.75rem; color: var(--ad-ink, var(--color-fg-muted)); margin-top: 6px; }
+.a-key { display: inline-flex; align-items: center; gap: 6px; }
+.a-key i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
 #cpi-heat-table { font-size: 0.8125rem; }
 #cpi-heat-table th, #cpi-heat-table td { padding: 3px 6px; }
 #cpi-heat-table th:nth-child(n+2), #cpi-heat-table td:nth-child(n+2) { text-align: center; }
@@ -203,6 +212,7 @@
 
   <nav class="jg-tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="gdp" aria-selected="true">GDP</button>
+    <button role="tab" data-tab="alt" aria-selected="false">Alternate GDP</button>
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation and monetary policy</button>
     <button role="tab" data-tab="fiscal" aria-selected="false">Fiscal</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
@@ -344,6 +354,38 @@
     </section>
 
     <p class="jg-foot">Source: BPS-Statistics Indonesia, Quarterly Gross Domestic Product, 2010 series, from the BPS WebAPI (<span data-source="gdp_release" data-field="label" data-row="0">—</span>).</p>
+  </section>
+
+  <section class="jg-page" id="alt" role="tabpanel" hidden>
+    <div class="jg-pagehead">
+      <div class="jg-note" style="margin:0"><span data-source="cons_release" data-field="label" data-row="0" class="dash-skeleton" style="color: var(--color-fg)">—</span></div>
+    </div>
+
+    <div class="jg-grid">
+      <section class="jg-card" id="a-cons">
+        <h2>Indonesia consumption indicators</h2>
+        <div class="a-legend" id="a-cons-legend"></div>
+        <div class="jg-tablewrap" style="margin-top: var(--cds-gap-sm)">
+          <table id="a-cons-table" data-source="id_cons_monthly"></table>
+        </div>
+        <div class="ad-foot"><span>Source: BPS, AISI, Gaikindo, Bank Indonesia</span><span class="ad-brand">Asia Decoded</span></div>
+      </section>
+    </div>
+
+    <section class="jg-card ad-notes" id="a-notes">
+      <h2>Table notes</h2>
+      <ol>
+        <li><b>Table 1, consumption indicators:</b> growth on the same month a year earlier (calculated from published levels), latest 13 months. Volumes rather than values wherever a monthly series exists, so the table tracks real household spending. Colours compare each month&rsquo;s growth with the previous month&rsquo;s and with growth in the same month a year earlier: green, faster than both; light green, faster than the previous month but slower than a year ago; light amber, slower than the previous month but faster than a year ago; light red, slower than both. &ndash; means not yet released. Months are released at different times, so the latest row is incomplete. Not seasonally adjusted: the moving Eid al-Fitr (Lebaran) holiday shifts travel and vehicle sales between March and April (Eid fell on 31 March in 2025 and 20 March in 2026), so read those two months together.</li>
+        <li><b>Air and sea passengers:</b> BPS, domestic passengers departing (persons; air: all airports, sea: the five main ports, Belawan, Tanjung Priok, Tanjung Perak, Balikpapan and Makassar). Passengers only, not cargo. Released about five weeks after the month.</li>
+        <li><b>Rail passengers:</b> BPS, passengers carried on all rail networks (Jabodetabek commuter, Java and Sumatra), thousand persons.</li>
+        <li><b>Foreign tourists:</b> BPS, foreign visitor arrivals through all entry points.</li>
+        <li><b>Motorcycle sales:</b> Indonesian Motorcycle Industry Association (AISI), domestic sales by members, units; published on its website a few days after the month.</li>
+        <li><b>Motor vehicle sales:</b> Gaikindo wholesales (factory to dealer), all vehicles, units; history from CEIC (series 13839901), later months read from Gaikindo&rsquo;s monthly release. Hover shows the split by fuel (gasoline, diesel, hybrid, plug-in hybrid, battery electric; from 2021, CEIC) or Gaikindo&rsquo;s split into conventional cars excluding LCGC, electrified and low-cost green cars (LCGC) where read from its release. Before 2026 the parts do not sum to the total.</li>
+        <li><b>Consumer credit, real:</b> Bank Indonesia, SEKI table I.10, commercial and rural bank loans for consumption, rupiah and foreign currency (Rp billion), deflated by CPI: (1 + nominal loan growth) &divide; (1 + CPI inflation, % y/y as published by BPS) &minus; 1 (calculated). Released about six weeks after the month.</li>
+      </ol>
+    </section>
+
+    <p class="jg-foot">Source: BPS-Statistics Indonesia (passengers, tourists, CPI); AISI (motorcycles); Gaikindo via CEIC and its monthly release (motor vehicles); Bank Indonesia, SEKI table I.10 (credit) (<span data-source="cons_release" data-field="label" data-row="0">—</span>).</p>
   </section>
 
   <section class="jg-page" id="inflation" role="tabpanel" hidden>
@@ -941,7 +983,7 @@ window.JG = {
     document.querySelectorAll('.jg-card').forEach((card) => {
       const chart = card.querySelector(':scope > .jg-chart'); if (!chart || !card.id) return;
       const page = card.closest('.jg-page'); const p = page ? page.id : 'inflation';
-      const redraw = () => { if (p === 'inflation') JG.redrawCpi && JG.redrawCpi(); else if (p === 'gdp') JG.redrawGdp && JG.redrawGdp(); else if (p === 'trade') JG.redrawTrade && JG.redrawTrade(); else if (p === 'fiscal') JG.redrawFiscal && JG.redrawFiscal(); else if (p === 'financial') JG.redrawFinancial && JG.redrawFinancial(); };
+      const redraw = () => { if (p === 'inflation') JG.redrawCpi && JG.redrawCpi(); else if (p === 'gdp') JG.redrawGdp && JG.redrawGdp(); else if (p === 'trade') JG.redrawTrade && JG.redrawTrade(); else if (p === 'fiscal') JG.redrawFiscal && JG.redrawFiscal(); else if (p === 'financial') JG.redrawFinancial && JG.redrawFinancial(); else if (p === 'alt') JG.redrawAlt && JG.redrawAlt(); };
       const wrap = document.createElement('div'); wrap.className = 'ad-slider';
       const track = document.createElement('div'); track.className = 'ad-slider-track';
       const sel = document.createElement('div'); sel.className = 'ad-slider-sel'; track.appendChild(sel);
@@ -1082,17 +1124,19 @@ window.JG = {
     if (id === 'trade' && J.redrawTrade) J.redrawTrade();
     if (id === 'fiscal' && J.redrawFiscal) J.redrawFiscal();
     if (id === 'financial' && J.redrawFinancial) J.redrawFinancial();
+    if (id === 'alt' && J.redrawAlt) J.redrawAlt();
   };
   J.show = show;
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   const linked = location.hash.slice(1);
-  if (['inflation', 'fiscal', 'trade', 'financial', 'methodology'].includes(linked)) show(linked);
+  if (['alt', 'inflation', 'fiscal', 'trade', 'financial', 'methodology'].includes(linked)) show(linked);
 })();
 </script>
 <script src="gdp.js"></script>
 <script src="cpi.js"></script>
 <script src="fiscal.js"></script>
 <script src="financial.js"></script>
+<script src="alt.js"></script>
 <script src="trade.js"></script>
 <script src="export.js"></script>
 
