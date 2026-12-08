@@ -370,9 +370,12 @@ def update(force=False, **_):
                          "unit": LABELS[r["indicator"]][1], "source": LABELS[r["indicator"]][2], "release": code} for r in rows), OUT / "long.csv")
     NM = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     ml = lambda ym: f"{NM[int(ym[5:7]) - 1]} {ym[:4]}"
-    common = min(v for v in latest.values() if v)
-    ahead = [LABELS[k][0].split(",")[0].lower() for k, v in latest.items() if v and v > common]
-    label = f"Latest data: {ml(common)}" + (f" ({', '.join(ahead)} {ml(max(latest.values()))})" if ahead else "")
+    # label: the month most indicators have reached, and which are ahead or behind (unemployment is quarterly: left out)
+    mon = {k: v for k, v in latest.items() if v and k != "unemployment"}
+    common = max(set(mon.values()), key=lambda v: (list(mon.values()).count(v), v))
+    diff = sorted({v for v in mon.values() if v != common})
+    label = f"Latest month: {ml(common)}" + "".join(
+        f"; {ml(v)} for {', '.join(LABELS[k][0].split(',')[0].split(' (')[0].lower() for k, x in mon.items() if x == v)}" for v in diff)
     write_release(OUT, {"code": code, "label": label, "latest": latest},
                   warnings, len(rows), {"fingerprint": fp, "long_rows": nlong, "bi_misses": sorted(misses)})
     return {"updated": True, "code": code, "summary": "; ".join(f"{k} {min(S[k]) if k in S else min(ln)}..{v}" for k, v in latest.items()), "warnings": warnings}

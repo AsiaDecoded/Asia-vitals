@@ -157,10 +157,12 @@ def sk(text, y, m):
             out = {d: x for (d, _), x in zip(t["dates"], v)}
             break
     narr = None
-    flat = re.sub(r"\s+", " ", text[:6000])
-    mm = re.search(r"Indeks Keyakinan Konsumen \(IKK\) (\w+) (\d{4}) (?:yang |tercatat |sebesar |berada )[^.]{0,160}?sebesar (\d+[.,]\d)", flat)
-    if mm and MON_ID.get(mm.group(1).lower()) == m and int(mm.group(2)) == y:
-        narr = float(mm.group(3).replace(",", "."))
+    # the opening paragraph sits in a two-column layout that pdftotext interleaves, so anchor on the level clause
+    # ("berada pada level optimis (indeks >100) sebesar 119,9"), whose first occurrence is the month's IKK
+    flat = re.sub(r"\s+", " ", text[:8000])
+    mm = re.search(r"\(indeks\s*[<>]\s*100\)\s*sebesar\s*(\d+[.,]\d)", flat)
+    if mm and (MON[m - 1] in flat[:mm.end() + 200] or MON[m - 1].upper() in flat[:400]):
+        narr = float(mm.group(1).replace(",", "."))
     k = f"{y}-{m:02d}"
     if narr is not None and k in out and abs(out[k] - narr) > 0.05:
         raise ValueError(f"SK {k}: table {out[k]} vs text {narr}")
