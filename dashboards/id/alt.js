@@ -1,6 +1,8 @@
-// Alternate GDP tab: high-frequency consumption indicators, % y/y, latest 13 months. Each cell is coloured by comparing
-// its growth rate with the previous month's and with the same month a year earlier (four-way rule). Levels as published
-// (BPS, AISI, Gaikindo via CEIC, Bank Indonesia SEKI); y/y and real credit calculated in the pipeline (id_cons_alt).
+// Alternate GDP tab: high-frequency consumption and labour indicators by quarter, latest 12 quarters. Monthly data
+// as published (BPS, AISI, Gaikindo via CEIC, Bank Indonesia, Kemnaker; real credit calculated in the pipeline,
+// id_cons_alt), turned into quarters here (calculated): volumes summed over the quarter, indices averaged, credit at
+// the quarter's last month, unemployment the quarter's survey. Each cell is coloured by comparing it with the
+// previous quarter and with the same quarter a year earlier (four-way rule).
 (() => {
   const J = window.JG;
   const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
@@ -18,21 +20,18 @@
     ['unemployment', 'Unemployment rate', '%'],
     ['layoffs', 'Layoffs', 'Persons'],
   ];
-  // Four-way rule: each reading better or worse than the previous reading and than the same month a year earlier.
-// Growth columns compare % y/y (higher is better); level columns compare the level (confidence: higher is better;
-// unemployment and layoffs: lower is better). Unemployment is quarterly, so its previous reading is the last survey.
+  // Four-way rule: each quarter better or worse than the previous quarter and than the same quarter a year earlier.
+  // Growth columns compare % y/y (higher is better); level columns compare the level (confidence: higher is better;
+  // unemployment and layoffs: lower is better).
   const RULE = [
-    ['bb', '#92D050', 'Better than previous reading and a year ago'],
-    ['bw', '#D9EDC2', 'Better than previous reading, worse than a year ago'],
-    ['wb', '#FCD9A8', 'Worse than previous reading, better than a year ago'],
-    ['ww', '#F1A9A0', 'Worse than previous reading and a year ago'],
+    ['bb', '#92D050', 'Better than previous quarter and a year ago'],
+    ['bw', '#D9EDC2', 'Better than previous quarter, worse than a year ago'],
+    ['wb', '#FCD9A8', 'Worse than previous quarter, better than a year ago'],
+    ['ww', '#F1A9A0', 'Worse than previous quarter and a year ago'],
   ];
-  const N = 13;
   const f1 = (v) => { const s = (+v).toFixed(1); return s === '-0.0' ? '0.0' : s; };
   const fi = (v) => d3.format(',.0f')(v);
   const f2 = (v) => (+v).toFixed(2);
-  const mlab = (d) => `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
-  const shift = (d, m) => { const t = new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1 + m, 1)); return t.toISOString().slice(0, 10); };
   const SPLIT = [['x_gasoline', 'Gasoline'], ['x_diesel', 'Diesel'], ['x_hybrid', 'Hybrid'], ['x_phev', 'Plug-in hybrid'], ['x_bev', 'Battery electric'],
     ['x_ice_non_lcgc', 'ICE, excl. LCGC'], ['x_lcgc', 'LCGC'], ['x_ev', 'Electrified (Gaikindo)']];
 
@@ -46,6 +45,15 @@
     });
   }
 
+  // How each monthly series becomes a quarter: sum (volumes), avg (indices), last (real credit growth, a stock),
+  // one (unemployment: the quarter's survey month).
+  const AGG = { air: 'sum', rail: 'sum', sea: 'sum', tourists: 'sum', motorcycles: 'sum', cars: 'sum', layoffs: 'sum',
+    retail: 'avg', confidence: 'avg', credit_real: 'last', unemployment: 'one' };
+  const NQ = 12;
+  const qOf = (d) => `${d.slice(0, 4)}-Q${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
+  const qShift = (q, n) => { const t = +q.slice(0, 4) * 4 + (+q.slice(6) - 1) + n; return `${Math.floor(t / 4)}-Q${(t % 4) + 1}`; };
+  const qMonths = (q) => { const y = q.slice(0, 4), m0 = (+q.slice(6) - 1) * 3; return [1, 2, 3].map((i) => `${y}-${String(m0 + i).padStart(2, '0')}-01`); };
+
   function consTable() {
     const tbl = document.getElementById('a-cons-table');
     if (!tbl) return;
@@ -53,19 +61,39 @@
     if (bad(D)) { tbl.replaceChildren(); return; }
     if (D.status !== 'ok' || !D.data.length) return;
     legend();
-    const by = new Map();
-    D.data.forEach((r) => by.set(`${r.indicator}|${String(r.date).slice(0, 10)}`, r));
-    const last = D.data.map((r) => String(r.date).slice(0, 10)).sort().pop();
-    const dates = d3.range(N).map((i) => shift(last, i - N + 1));
-    const meta = {};
-    D.data.forEach((r) => { const m = meta[r.indicator] || (meta[r.indicator] = { measure: r.measure || 'yoy', better: r.better || 'up', dates: [] }); m.dates.push(String(r.date).slice(0, 10)); });
-    Object.values(meta).forEach((m) => m.dates.sort());
-    const val = (k, d) => {
-      const r = by.get(`${k}|${d}`); if (!r) return null;
-      const x = (meta[k] || {}).measure === 'level' ? r.value : r.yoy;
-      return x !== '' && x != null && !isNaN(+x) ? +x : null;
+    const by = new Map(), meta = {};
+    D.data.forEach((r) => {
+      const d = String(r.date).slice(0, 10);
+      by.set(`${r.indicator}|${d}`, r);
+      const m = meta[r.indicator] || (meta[r.indicator] = { measure: r.measure || 'yoy', better: r.better || 'up', last: '' });
+      if (d > m.last) m.last = d;
+    });
+    const num = (x) => (x !== '' && x != null && !isNaN(+x) ? +x : null);
+    // Quarter value from the months present: {v, n (months used), months, prov}. For 'sum' and 'avg' the y/y compares
+    // the same months a year earlier, so a quarter still in progress is compared like for like (marked *).
+    const field = (k) => (k === 'credit_real' ? 'yoy' : 'value');
+    const agg = (k, q, months) => {
+      const ms = (months || qMonths(q)).filter((d) => num((by.get(`${k}|${d}`) || {})[field(k)]) != null);
+      if (!ms.length) return null;
+      const xs = ms.map((d) => num(by.get(`${k}|${d}`)[field(k)]));
+      const a = AGG[k];
+      const v = a === 'sum' ? d3.sum(xs) : a === 'avg' ? d3.mean(xs) : xs[xs.length - 1];
+      const prov = ms.some((d) => (by.get(`${k}|${d}`) || {}).x_status === 'very provisional');
+      return { v, n: ms.length, months: ms, prov };
     };
-    const prevDate = (k, d) => { const ds = (meta[k] || { dates: [] }).dates.filter((x) => x < d && val(k, x) != null); return ds.length ? ds[ds.length - 1] : null; };
+    const cell = (k, q) => {
+      const cur = agg(k, q);
+      if (!cur) return null;
+      const lvl = (meta[k] || {}).measure === 'level';
+      const partial = (AGG[k] === 'sum' || AGG[k] === 'avg') && cur.n < 3;
+      if (lvl) return { x: cur.v, partial, prov: cur.prov, raw: cur };
+      if (AGG[k] === 'last') return { x: cur.v, partial: false, prov: false, raw: cur };
+      const ago = agg(k, null, cur.months.map((d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`));
+      if (!ago || ago.n !== cur.n || !ago.v) return null;
+      return { x: (cur.v / ago.v - 1) * 100, partial, prov: cur.prov, raw: cur };
+    };
+    const lastQ = qOf(d3.max(Object.values(meta), (m) => m.last));
+    const qs = d3.range(NQ).map((i) => qShift(lastQ, i - NQ + 1));
     const show = (k, v) => (k === 'layoffs' ? fi(v) : k === 'unemployment' ? f2(v) : f1(v));
     const unitOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : '') : '%');
     tbl.replaceChildren();
@@ -76,30 +104,37 @@
     COLS.forEach(([k, n, s]) => { th(h1, n); th(h2, (meta[k] || {}).measure === 'level' ? s : `${s ? s + ', ' : ''}% y/y`); });
     const tb = tbl.createTBody();
     const card = document.getElementById('a-cons'), tip = J.tip(card);
-    dates.forEach((d) => {
+    qs.forEach((q) => {
       const tr = tb.insertRow();
-      tr.insertCell().textContent = mlab(d);
+      tr.insertCell().textContent = `Q${q.slice(6)} ${q.slice(0, 4)}`;
       COLS.forEach(([k, name]) => {
         const td = tr.insertCell(); td.className = 'heat';
-        const v = val(k, d);
-        const ds = (meta[k] || { dates: [] }).dates;
-        if (v == null) { td.textContent = !ds.length || d > ds[ds.length - 1] ? '–' : ''; td.classList.add('na'); return; }
-        td.textContent = show(k, v);
-        const pd = prevDate(k, d), pm = pd ? val(k, pd) : null, py = val(k, shift(d, -12));
-        if (pm != null && py != null) {
+        const c = cell(k, q);
+        const last = (meta[k] || {}).last || '';
+        if (!c) { td.textContent = !last || qMonths(q)[0] > last ? '–' : ''; td.classList.add('na'); return; }
+        td.textContent = show(k, c.x) + (c.partial || c.prov ? '*' : '');
+        // compare with the previous quarter that has a reading, and the same quarter a year earlier
+        let pq = qShift(q, -1), pc = cell(k, pq);
+        for (let i = 0; !pc && i < 3; i += 1) { pq = qShift(pq, -1); pc = cell(k, pq); }
+        const yc = cell(k, qShift(q, -4));
+        if (pc && yc && !c.prov) {
           const up = (meta[k] || {}).better !== 'down';
           const bt = (a, b) => (up ? a >= b : a <= b);
-          const code = (bt(v, pm) ? 'b' : 'w') + (bt(v, py) ? 'b' : 'w');
+          const code = (bt(c.x, pc.x) ? 'b' : 'w') + (bt(c.x, yc.x) ? 'b' : 'w');
           td.style.background = RULE.find((x) => x[0] === code)[1];
         }
         td.style.color = '#1a1a1a';
-        const r = by.get(`${k}|${d}`);
         td.addEventListener('mousemove', (e) => {
-          const lines = [[null, `${name}: `, `${show(k, v)}${unitOf(k)}`]];
-          if (k === 'retail' && r.value !== '') lines.push([null, 'Index: ', f1(r.value)]);
+          const lines = [[null, `${name}: `, `${show(k, c.x)}${unitOf(k)}`]];
+          if (c.partial) lines.push([null, 'Months: ', c.raw.months.map((d) => MON[+d.slice(5, 7) - 1]).join(', ')]);
+          if (c.prov) lines.push([null, 'Status: ', 'very provisional']);
+          if (AGG[k] === 'sum' && k !== 'layoffs') lines.push([null, 'Total: ', fi(c.raw.v)]);
+          if (k === 'retail') lines.push([null, 'Index, average: ', f1(c.raw.v)]);
           if (k === 'cars') {
-            if (r.value !== '') lines.push([null, 'Units: ', fi(r.value)]);
-            SPLIT.forEach(([f, l]) => { if (r[f] !== '' && r[f] != null && !isNaN(+r[f])) lines.push([null, `${l}: `, fi(r[f])]); });
+            SPLIT.forEach(([f, l]) => {
+              const xs = c.raw.months.map((d) => num((by.get(`cars|${d}`) || {})[f]));
+              if (xs.every((x) => x != null)) lines.push([null, `${l}: `, fi(d3.sum(xs))]);
+            });
           }
           const b = card.getBoundingClientRect();
           J.showTip(card, tip, '', lines, e.clientX - b.left, e.clientY - b.top);
