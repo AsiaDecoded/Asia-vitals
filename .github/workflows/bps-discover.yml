@@ -68,7 +68,7 @@ jobs:
           else
             git checkout --orphan discovery && git rm -rf --quiet --cached .
           fi
-          mkdir -p discovery && rm -rf discovery/bps40 && cp -r /tmp/discovery/bps40 discovery/
-          git add discovery/bps40
+          mkdir -p discovery && rm -rf discovery/bps41 && cp -r /tmp/discovery/bps41 discovery/
+          git add discovery/bps41
           git commit -m "BPS discovery"
           git push origin discovery

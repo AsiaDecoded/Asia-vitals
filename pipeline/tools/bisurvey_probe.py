@@ -32,3 +32,37 @@ for kind, y, m, u in cands:
             (out / (p.name + ".txt")).write_text(t)
             log.append(f"   pages~{t.count(chr(12))} chars {len(t)}")
 (out / "log.txt").write_text("\n".join(log)); print("\n".join(log))
+
+# Round 2 (same run): unemployment (BPS WebAPI) and layoffs (Kemnaker Satu Data).
+import json, re
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from core import bps  # noqa: E402
+log2 = []
+for vid in (2560, 1953, 520, 2562):
+    try:
+        yrs = bps.var_years(vid); ys = sorted(yrs)
+        log2.append(f"var {vid} years {ys}")
+        meta, recs = bps.var_data(vid, ys[-3:] if len(ys) > 3 else ys)
+        (out / f"var_{vid}.json").write_text(json.dumps({"meta": meta, "recs": recs[:800]}, ensure_ascii=False, default=str))
+        labs = sorted({(r.get("vervar_label"), r.get("turtahun_label")) for r in recs}, key=str)[:60]
+        log2.append(f"   {len(recs)} recs; labels {labs}")
+        log2.append(f"   sample {str(recs[:3])[:600]}")
+    except Exception as e:  # noqa: BLE001
+        log2.append(f"var {vid} ERR {e}")
+for u in ["https://satudata.kemnaker.go.id/data/kumpulan-data/3973",
+          "https://satudata.kemnaker.go.id/data/kumpulan-data",
+          "https://satudata.kemnaker.go.id/api/data/kumpulan-data/3973",
+          "https://satudata.kemnaker.go.id/api/kumpulan-data/3973",
+          "https://satudata.kemnaker.go.id/"]:
+    st, b, ct = get(u)
+    log2.append(f"{st} {len(b)} {ct} {u}")
+    if st == 200:
+        nm = re.sub(r"[^A-Za-z0-9]+", "_", u)[-60:]
+        (out / f"kemnaker_{nm}.html").write_bytes(b[:3_000_000])
+        txt = b.decode("utf-8", "replace")
+        for m in sorted(set(re.findall(r"""(?:href|src)=["']([^"']+)["']""", txt)))[:300]:
+            if re.search(r"api|\.js|xlsx|csv|download|unduh|3973", m, re.I):
+                log2.append(f"   link {m}")
+        for m in sorted(set(re.findall(r"https?://[^\s\"'<>]*api[^\s\"'<>]*", txt)))[:50]:
+            log2.append(f"   api {m}")
+(out / "log2.txt").write_text("\n".join(log2)); print("\n".join(log2))
