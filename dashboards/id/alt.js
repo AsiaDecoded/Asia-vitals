@@ -17,6 +17,7 @@
     ['retail', 'Retail sales', 'Real index'],
     ['credit_real', 'Consumer credit', 'Real'],
     ['confidence', 'Consumer confidence', 'Index'],
+    ['wages_real', 'Wages', 'Real'],
     ['unemployment', 'Unemployment rate', '%'],
     ['layoffs', 'Layoffs', 'Persons'],
   ];
@@ -48,7 +49,7 @@
   // How each monthly series becomes a quarter: sum (volumes), avg (indices), last (real credit growth, a stock),
   // one (unemployment: the quarter's survey month).
   const AGG = { air: 'sum', rail: 'sum', sea: 'sum', tourists: 'sum', motorcycles: 'sum', cars: 'sum', layoffs: 'sum',
-    retail: 'avg', confidence: 'avg', credit_real: 'last', unemployment: 'one' };
+    retail: 'avg', confidence: 'avg', credit_real: 'last', unemployment: 'one', wages_real: 'one' };
   const NQ = 12;
   const qOf = (d) => `${d.slice(0, 4)}-Q${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
   const qShift = (q, n) => { const t = +q.slice(0, 4) * 4 + (+q.slice(6) - 1) + n; return `${Math.floor(t / 4)}-Q${(t % 4) + 1}`; };
@@ -71,7 +72,7 @@
     const num = (x) => (x !== '' && x != null && !isNaN(+x) ? +x : null);
     // Quarter value from the months present: {v, n (months used), months, prov}. For 'sum' and 'avg' the y/y compares
     // the same months a year earlier, so a quarter still in progress is compared like for like (marked *).
-    const field = (k) => (k === 'credit_real' ? 'yoy' : 'value');
+    const field = (k) => (k === 'credit_real' || k === 'wages_real' ? 'yoy' : 'value');
     const agg = (k, q, months) => {
       const ms = (months || qMonths(q)).filter((d) => num((by.get(`${k}|${d}`) || {})[field(k)]) != null);
       if (!ms.length) return null;
@@ -87,7 +88,7 @@
       const lvl = (meta[k] || {}).measure === 'level';
       const partial = (AGG[k] === 'sum' || AGG[k] === 'avg') && cur.n < 3;
       if (lvl) return { x: cur.v, partial, prov: cur.prov, raw: cur };
-      if (AGG[k] === 'last') return { x: cur.v, partial: false, prov: false, raw: cur };
+      if (AGG[k] === 'last' || AGG[k] === 'one') return { x: cur.v, partial: false, prov: false, raw: cur };
       const ago = agg(k, null, cur.months.map((d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`));
       if (!ago || ago.n !== cur.n || !ago.v) return null;
       return { x: (cur.v / ago.v - 1) * 100, partial, prov: cur.prov, raw: cur };
@@ -132,6 +133,11 @@
           if (c.prov) lines.push([null, 'Status: ', 'very provisional']);
           if (AGG[k] === 'sum' && k !== 'layoffs') lines.push([null, 'Total: ', fi(c.raw.v)]);
           if (k === 'retail') lines.push([null, 'Index, average: ', f1(c.raw.v)]);
+          if (k === 'wages_real') {
+            const d = c.raw.months[0], r = by.get(`wages_real|${d}`);
+            lines.push([null, 'Survey: ', `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`]);
+            if (r && num(r.value) != null) lines.push([null, 'Nominal, Rp a month: ', fi(r.value)]);
+          }
           if (k === 'cars') {
             SPLIT.forEach(([f, l]) => {
               const xs = c.raw.months.map((d) => num((by.get(`cars|${d}`) || {})[f]));

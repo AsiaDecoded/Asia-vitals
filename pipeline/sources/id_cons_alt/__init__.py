@@ -20,6 +20,10 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
   A level: the table compares it with the previous month and a year earlier, not its growth.
 - unemployment: BPS open unemployment rate, %, as published: February and August from 2011 (WebAPI var 1953),
   quarterly (February, May, August, November) from 2025 (var 2560, wins where both have a quarter). A level; lower is better.
+- wages_real: BPS Sakernas average net monthly wage of employees (buruh/karyawan/pegawai), Rp, as published:
+  February and August 2015-2025 (var 1521), plus November 2025 (var 2563, quarterly), then 2026 on (var 2846,
+  KBLI 2025 industries, row "Jumlah"). The yoy column is real growth (calculated): (1 + wage y/y) / (1 + published
+  CPI y/y for that month) - 1; y/y only where the same month a year earlier was surveyed.
 - layoffs: Ministry of Manpower (Kemnaker) Satu Data, workers who reported a layoff in the job-loss insurance system
   (JKP), persons, by month of layoff, from Jan 2025 (the JKP series; earlier years were compiled differently and are
   not joined). Each year from its latest workbook: the full-year file for past years (fixed at a cut-off) and the
@@ -60,6 +64,7 @@ LABELS = {
     "confidence": ("Consumer confidence (IKK)", "index (above 100 = optimistic)", "Bank Indonesia Consumer Survey"),
     "unemployment": ("Unemployment rate", "% of labour force", "BPS Sakernas"),
     "layoffs": ("Layoffs", "persons", "Ministry of Manpower (Kemnaker)"),
+    "wages_real": ("Wages, real", "Rp a month (nominal); yoy real", "BPS Sakernas / CPI (calculated)"),
 }
 # how the table reads each column: growth (y/y) or level, and which direction is better
 MEASURE = {"confidence": ("level", "up"), "unemployment": ("level", "down"), "layoffs": ("level", "down")}
@@ -166,6 +171,23 @@ def layoffs():
         if not hdr:
             raise CheckFailed([f"layoffs {y}: no PROVINSI/TOTAL rows in {x['judul']}"])
     return val, status
+
+
+def wages():
+    """{YYYY-MM: average net monthly wage, Rp}: var 1521 (Rata-Rata), 2563 (Rata-Rata, wins), 2846 (Jumlah, wins)."""
+    out = {}
+    for vid, row in ((1521, "Rata-Rata"), (2563, "Rata-Rata"), (2846, "Jumlah")):
+        _, recs = bps.var_data(vid)
+        for r in recs:
+            if str(r.get("vervar_label", "")).strip() != row or r.get("value") is None:
+                continue
+            m = MON_ID.get((r["turtahun_label"] or "").strip().lower())
+            if m:
+                k = f"{r['year']}-{m:02d}"
+                if k in out and abs(out[k] - r["value"]) > 1:
+                    raise CheckFailed([f"wages {k}: {out[k]} vs var {vid} {r['value']}"])
+                out[k] = r["value"]
+    return out
 
 
 def unemployment():
@@ -325,6 +347,12 @@ def update(force=False, **_):
     except Exception as e:  # noqa: BLE001
         errors.append(f"unemployment: {e}")
     try:
+        S["wages_real"] = wages()
+    except CheckFailed:
+        raise
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"wages: {e}")
+    try:
         S["layoffs"], lay_st = layoffs()
     except CheckFailed:
         raise
@@ -350,7 +378,7 @@ def update(force=False, **_):
         if p in loans and k in cpi:
             ln[k] = round(((loans[k] / loans[p]) / (1 + cpi[k] / 100) - 1) * 100, 2)
     for k, s in S.items():
-        if len(s) < {"unemployment": 8, "layoffs": 12}.get(k, 24):
+        if len(s) < {"unemployment": 8, "layoffs": 12, "wages_real": 8}.get(k, 24):
             errors.append(f"{k}: only {len(s)} months")
     if errors:
         raise CheckFailed(errors)
@@ -365,6 +393,11 @@ def update(force=False, **_):
             g = ipr_y.get(d) if k == "retail" else yoy(S[k], d) if k == "layoffs" else None
             rows.append({"indicator": k, "date": f"{d}-01", "value": S[k][d], "yoy": g,
                          **({"x_status": lay_st.get(d, "")} if k == "layoffs" else {})})
+    for d in sorted(S["wages_real"]):
+        w = S["wages_real"]
+        p = f"{int(d[:4]) - 1}{d[4:]}"
+        g = round(((w[d] / w[p]) / (1 + cpi[d] / 100) - 1) * 100, 2) if p in w and d in cpi else None
+        rows.append({"indicator": "wages_real", "date": f"{d}-01", "value": w[d], "yoy": g})
     for d in sorted(loans):
         rows.append({"indicator": "credit_real", "date": f"{d}-01", "value": round(loans[d], 1), "yoy": ln.get(d)})
     latest = {k: max(S[k]) for k in S}
@@ -387,7 +420,7 @@ def update(force=False, **_):
     NM = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     ml = lambda ym: f"{NM[int(ym[5:7]) - 1]} {ym[:4]}"
     # label: the month most indicators have reached, and which are ahead or behind (unemployment is quarterly: left out)
-    mon = {k: v for k, v in latest.items() if v and k != "unemployment"}
+    mon = {k: v for k, v in latest.items() if v and k not in ("unemployment", "wages_real")}
     common = max(set(mon.values()), key=lambda v: (list(mon.values()).count(v), v))
     diff = sorted({v for v in mon.values() if v != common})
     label = f"Latest month: {ml(common)}" + "".join(
