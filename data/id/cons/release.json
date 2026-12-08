@@ -14,11 +14,11 @@
   "cars": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-08T05:12:26Z",
- "rows": 1678,
+ "processed_at": "2026-12-08T05:18:27Z",
+ "rows": 1675,
  "warnings": [],
- "fingerprint": "7d67bbccbf3e8e78",
- "long_rows": 1678,
+ "fingerprint": "068daa7e2dfeb512",
+ "long_rows": 1675,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -27,6 +27,7 @@
   "SK-2026-12",
   "SPE-2017-03",
   "SPE-2018-05",
+  "SPE-2021-01",
   "SPE-2026-10",
   "SPE-2026-11",
   "SPE-2026-12"
@@ -34,7 +35,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-08T05:12:26Z"
+   "processed_at": "2026-12-08T05:18:27Z"
   }
  ]
 }
