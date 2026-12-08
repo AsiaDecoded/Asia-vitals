@@ -148,6 +148,13 @@
 #a-conf .ad-top, #a-exp .ad-top, #a-cind .ad-top { height: auto; min-height: 1.4rem; }
 #a-car-chart { margin-top: -10px; }
 .jg-head { position: relative; }
+.ad-sec { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.ad-sechead { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); color: #1A2564; margin: 0; padding-bottom: 6px; border-bottom: 1px solid #ADB5BD; }
+.ad-assess { max-width: 62rem; font-size: var(--cds-font-size-body); line-height: 1.5; color: var(--ad-ink, var(--color-fg)); }
+.ad-assess p { margin: 0 0 var(--cds-gap-xs); }
+.ad-assess ul { margin: 0 0 var(--cds-gap-sm); padding-left: 1.2rem; }
+.ad-assess li { margin: 2px 0; }
+.ad-assess .ad-asof { font-size: 0.8125rem; color: var(--color-fg-muted); }
 #a-cons-table { font-size: 0.8125rem; border-collapse: separate; border-spacing: 0; }
 #a-cons-table th, #a-cons-table td { padding: 3px 4px; border-bottom: 0; text-align: center; white-space: nowrap; }
 #a-cons-table thead th { white-space: normal; max-width: 6.5rem; line-height: 1.25; vertical-align: bottom; }
@@ -369,13 +376,38 @@
       <div class="jg-note" style="margin:0"><span data-source="cons_release" data-field="label" data-row="0" class="dash-skeleton" style="color: var(--color-fg)" data-draw="rel">—</span></div>
     </div>
 
+    <section class="ad-sec" id="a-sec-cons" aria-labelledby="a-sec-cons-h">
+      <h2 class="ad-sechead" id="a-sec-cons-h">Consumption</h2>
+      <div class="ad-assess" id="a-assess-cons">
+        <p class="ad-asof">Assessment, 8 December 2026 (data to October&ndash;November 2026)</p>
+        <p><b>The indicators point to consumption growth well below the official 5%, and slowing through 2026.</b> BPS has household consumption at 5.0% y/y in Q3 2026 (5.5% in Q1), but the broad-based indicators don&rsquo;t support that.</p>
+        <p><b>Weak or weakening</b></p>
+        <ul>
+          <li>Real retail sales: +1.0% y/y in Q3, after &minus;3.5% in Q2 and +5.1% in Q1.</li>
+          <li>Real consumer credit: +1.4% at end-Q3, down every quarter from 8.8% at end-2024.</li>
+          <li>Real wages: &minus;0.6% y/y in August 2026 and &minus;0.4% a year earlier, so no real income growth in two years on the August readings.</li>
+          <li>Confidence: 117.8 in Q3 against 125.0 in Q1. The current-conditions index is 108.3; expectations (127.3) are holding the headline up.</li>
+          <li>Air passengers: &minus;8.1% in Q3 and &minus;11.4% in October.</li>
+          <li>Tourist arrivals: slowed from +12.5% in Q4 2025 to +3.9% in Q3, and &minus;1.6% in October.</li>
+        </ul>
+        <p><b>Strong, but less than it looks</b></p>
+        <ul>
+          <li>Motor vehicles: +31% in Q3, off a collapsed base (&minus;17% in Q3 2025). The gain is all electrified: in October, battery-electric sales were 16,805 against 4,503 a year earlier, while gasoline fell from 39,067 to 37,194. That fits a supply and price story in EVs better than a demand recovery.</li>
+          <li>Motorcycles: +8.9% in Q3 and +10.7% so far in Q4. This is the one clean positive for mass-market demand.</li>
+          <li>Rail and sea passengers: up (+5.9% and +27%) while air is down. That fits trading down to cheaper travel, though fares and capacity are not checked.</li>
+        </ul>
+        <p><b>Labour market:</b> steady, not a drag. Unemployment was 4.75% in August, against 4.85% a year earlier. Layoffs in 2026 so far are below 2025, though recent months will be revised up.</p>
+        <p><b>Caveats:</b> the indicators cover goods and transport. Services such as food service, housing, health and education are about half of consumption and aren&rsquo;t covered. The retail survey covers about 600 retailers in 10 cities. Nothing here is weighted yet, so this gives the direction, not a growth number.</p>
+      </div>
+    </section>
+
     <div class="jg-grid">
       <section class="jg-card ad-hasx" id="a-cons">
         <div class="jg-tiphost" data-draw="sink"></div>
         <div class="jg-cardhead ad-titlerow"><h2>Indonesia consumption and labour indicators</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this table as a PNG">PNG</button></div></div>
         <div class="a-legend" id="a-cons-legend"><span class="a-key"><i style="background: #92D050;"></i>Better than previous quarter and a year ago</span><span class="a-key"><i style="background: #D9EDC2;"></i>Better than previous quarter, worse than a year ago</span><span class="a-key"><i style="background: #FCD9A8;"></i>Worse than previous quarter, better than a year ago</span><span class="a-key"><i style="background: #F1A9A0;"></i>Worse than previous quarter and a year ago</span></div>
         <div class="jg-tablewrap" style="margin-top: var(--cds-gap-sm)">
-          <table id="a-cons-table" data-source="id_cons_monthly"><thead><tr><th></th><th>Air passengers</th><th>Rail passengers</th><th>Sea passengers</th><th>Foreign tourists</th><th>Motorcycle sales</th><th>Motor vehicle sales</th><th>Retail sales</th><th>Consumer credit</th><th>Consumer confidence</th><th>Wages</th><th>Unemployment rate</th><th>Layoffs</th></tr><tr class="a-sub"><th></th><th>Domestic, % y/y</th><th>% y/y</th><th>Domestic, % y/y</th><th>% y/y</th><th>% y/y</th><th>Wholesales, % y/y</th><th>Real, % y/y</th><th>Real, % y/y</th><th>Index</th><th>Real, % y/y</th><th>%</th><th>Persons</th></tr></thead><tbody data-draw="a-cons-table"></tbody></table>
+          <table id="a-cons-table" data-source="id_cons_monthly"><thead><tr><th></th><th>Domestic Air passengers</th><th>Rail passengers</th><th>Domestic Sea passengers</th><th>Foreign tourists</th><th>Motorcycle sales</th><th>Wholesale Motor sales</th><th>Real Retail sales</th><th>Real Consumer credit</th><th>Consumer confidence</th><th>Real Wages</th><th>Unemployment rate</th><th>Layoffs</th></tr><tr class="a-sub"><th></th><th>% y/y</th><th>% y/y</th><th>% y/y</th><th>% y/y</th><th>% y/y</th><th> % y/y</th><th>% y/y</th><th>% y/y</th><th>Index</th><th>% y/y</th><th>%</th><th>Persons</th></tr></thead><tbody data-draw="a-cons-table"></tbody></table>
         </div>
         <div class="ad-foot"><span>Source: BPS, AISI, Gaikindo, Bank Indonesia, Ministry of Manpower</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
       </section>
