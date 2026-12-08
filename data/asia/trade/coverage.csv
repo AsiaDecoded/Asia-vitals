@@ -116,13 +116,13 @@ Exports: USD: China,IN,exports,CN,TOTAL,,TradeStat country_wise_all_commodities 
 Exports: USD: Hong Kong SAR (China),IN,exports,HK,TOTAL,,TradeStat country_wise_all_commodities HK,2025-04,2026-09,18
 Exports: USD: Japan,IN,exports,JP,TOTAL,,TradeStat country_wise_all_commodities JP,2025-04,2026-09,18
 Exports: USD: European Union,IN,exports,EU,TOTAL,,no national series collected,,,0
-Exports: USD: Taiwan,IN,exports,TW,TOTAL,,TradeStat country_wise_all_commodities TW,2025-05,2026-09,17
-Exports: USD: South Korea,IN,exports,KR,TOTAL,,TradeStat country_wise_all_commodities KR,2025-05,2026-09,17
-Exports: USD: Indonesia,IN,exports,ID,TOTAL,,TradeStat country_wise_all_commodities ID,2025-05,2026-09,17
-Exports: USD: Malaysia,IN,exports,MY,TOTAL,,TradeStat country_wise_all_commodities MY,2025-05,2026-09,17
-Exports: USD: Philippines,IN,exports,PH,TOTAL,,TradeStat country_wise_all_commodities PH,2025-05,2026-09,17
-Exports: USD: Singapore,IN,exports,SG,TOTAL,,TradeStat country_wise_all_commodities SG,2025-05,2026-09,17
-Exports: USD: Thailand,IN,exports,TH,TOTAL,,TradeStat country_wise_all_commodities TH,2025-05,2026-09,17
+Exports: USD: Taiwan,IN,exports,TW,TOTAL,,TradeStat country_wise_all_commodities TW,2025-04,2026-09,18
+Exports: USD: South Korea,IN,exports,KR,TOTAL,,TradeStat country_wise_all_commodities KR,2025-04,2026-09,18
+Exports: USD: Indonesia,IN,exports,ID,TOTAL,,TradeStat country_wise_all_commodities ID,2025-04,2026-09,18
+Exports: USD: Malaysia,IN,exports,MY,TOTAL,,TradeStat country_wise_all_commodities MY,2025-04,2026-09,18
+Exports: USD: Philippines,IN,exports,PH,TOTAL,,TradeStat country_wise_all_commodities PH,2025-04,2026-09,18
+Exports: USD: Singapore,IN,exports,SG,TOTAL,,TradeStat country_wise_all_commodities SG,2025-04,2026-09,18
+Exports: USD: Thailand,IN,exports,TH,TOTAL,,TradeStat country_wise_all_commodities TH,2025-04,2026-09,18
 Exports: USD: Vietnam,IN,exports,VN,TOTAL,,TradeStat country_wise_all_commodities VN,2025-05,2026-09,17
 Export: fob,ID,exports,WLD,TOTAL,,"SEKI V.11 Jumlah, fob",2005-01,2026-09,261
 Export: United States,ID,exports,US,TOTAL,,SEKI V.11 Amerika Serikat,2005-01,2026-09,261
@@ -375,14 +375,14 @@ Imports: USD,IN,imports,WLD,TOTAL,,TradeStat commoditywise HS2 total India's Tot
 Imports: USD: United States,IN,imports,US,TOTAL,,TradeStat country_wise_all_commodities US,2025-04,2026-09,18
 Imports: USD: China,IN,imports,CN,TOTAL,,TradeStat country_wise_all_commodities CN,2025-04,2026-09,18
 Imports: USD: Hong Kong SAR (China),IN,imports,HK,TOTAL,,TradeStat country_wise_all_commodities HK,2025-04,2026-09,18
-Imports: USD: Japan,IN,imports,JP,TOTAL,,TradeStat country_wise_all_commodities JP,2025-05,2026-09,17
+Imports: USD: Japan,IN,imports,JP,TOTAL,,TradeStat country_wise_all_commodities JP,2025-04,2026-09,18
 Imports: USD: European Union,IN,imports,EU,TOTAL,,no national series collected,,,0
-Imports: USD: Taiwan,IN,imports,TW,TOTAL,,TradeStat country_wise_all_commodities TW,2025-05,2026-09,17
-Imports: USD: South Korea,IN,imports,KR,TOTAL,,TradeStat country_wise_all_commodities KR,2025-05,2026-09,17
-Imports: USD: Indonesia,IN,imports,ID,TOTAL,,TradeStat country_wise_all_commodities ID,2025-05,2026-09,17
-Imports: USD: Malaysia,IN,imports,MY,TOTAL,,TradeStat country_wise_all_commodities MY,2025-05,2026-09,17
-Imports: USD: Philippines,IN,imports,PH,TOTAL,,TradeStat country_wise_all_commodities PH,2025-05,2026-09,17
-Imports: USD: Singapore,IN,imports,SG,TOTAL,,TradeStat country_wise_all_commodities SG,2025-05,2026-09,17
+Imports: USD: Taiwan,IN,imports,TW,TOTAL,,TradeStat country_wise_all_commodities TW,2025-04,2026-09,18
+Imports: USD: South Korea,IN,imports,KR,TOTAL,,TradeStat country_wise_all_commodities KR,2025-04,2026-09,18
+Imports: USD: Indonesia,IN,imports,ID,TOTAL,,TradeStat country_wise_all_commodities ID,2025-04,2026-09,18
+Imports: USD: Malaysia,IN,imports,MY,TOTAL,,TradeStat country_wise_all_commodities MY,2025-04,2026-09,18
+Imports: USD: Philippines,IN,imports,PH,TOTAL,,TradeStat country_wise_all_commodities PH,2025-04,2026-09,18
+Imports: USD: Singapore,IN,imports,SG,TOTAL,,TradeStat country_wise_all_commodities SG,2025-04,2026-09,18
 Imports: USD: Thailand,IN,imports,TH,TOTAL,,TradeStat country_wise_all_commodities TH,2025-05,2026-09,17
 Imports: USD: Vietnam,IN,imports,VN,TOTAL,,TradeStat country_wise_all_commodities VN,2025-05,2026-09,17
 Import: cif,ID,imports,WLD,TOTAL,,"SEKI V.20 Jumlah, fob",2005-01,2026-09,261
@@ -607,8 +607,8 @@ Energy Imports Value: Crude Petroleum,KR,imports,WLD,crude_oil,KCS energy import
 Import: cif: OG: Crude Oil,ID,imports,WLD,HS2709,,no national series collected,,,0
 "Imports: Petroleum Oils And Oils Obtained From Bituminous Minerals, Crude (f5) (f6)",MY,imports,WLD,HS2709,,no national series collected,,,0
 "Imports: Petroleum Oils & Oils Obtained from Bituminous Minerals, Crude (f9)",PH,imports,WLD,HS2709,,"OpenSTAT CIF 2026: codes 2709*, all countries (calculated)",2026-01,2026-10,10
-Imports: Petroleum Oils & Oils From Bituminous Minerals Crude (f1) (f2),SG,imports,WLD,HS2709,,T010001 IMPORTS WORLD HS 2709,2020-05,2026-10,78
-Imports: World: Petroleum Oils and Oils Obtained From Bituminous Minerals; Crude (f8),SG,imports,WLD,HS2709,,T010001 IMPORTS WORLD HS 2709,2020-05,2026-10,78
+Imports: Petroleum Oils & Oils From Bituminous Minerals Crude (f1) (f2),SG,imports,WLD,HS2709,,T010001 IMPORTS WORLD HS 2709,2020-03,2026-10,80
+Imports: World: Petroleum Oils and Oils Obtained From Bituminous Minerals; Crude (f8),SG,imports,WLD,HS2709,,T010001 IMPORTS WORLD HS 2709,2020-03,2026-10,80
 "HS2022 Imports: Petroleum Oils and Oils Obtained from Bituminous Minerals, Crude (f3)",TH,imports,WLD,HS2709,,importharmonizecountries hs_code=2709: sum of all countries,2010-01,2026-10,202
 Imports: Crude Oil (f11),VN,imports,WLD,crude_oil,,NSO report 28.NK tháng Dầu thô,2025-01,2026-11,8
 "CN: Import: HS 4: Petroleum Oils and Oils Obtained from Bituminous Minerals, Other Than Crude; Preparations Not Elsewhere Specified or Included, Containing by Weight 70% or More of Petroleum Oils or of Oils Obtained from Bituminous Minerals, These Oils Being the Basic Constituents of the Preparations; Waste Oils.",CN,imports,WLD,petroleum_products,,bulletin (14) Refined petroleum products,2018-01,2026-10,99
@@ -622,7 +622,7 @@ Import: USD: Petroleum Oilsand Oils Obtnd Frm Bitmns Mnrlother Than Crude Prpn N
 Import: cif: Oil and Gas: Oil Products,ID,imports,WLD,HS2710,,no national series collected,,,0
 "Imports: Petroleum Oils and Oils Obtained From Bituminous Minerals, Other Than Crude: Minerals, These Oils Being The Basic Constituents of The Preparations: Waste Oils (f3)",MY,imports,WLD,HS2710,,no national series collected,,,0
 "Imports: Petroleum Oils & Oils Obtained from Bituminous Minerals, Other than Crude; Preparations Not Elsewhere Specified or Included, Containing by Weight 70 % or More of Petroleum Oils or of Oils Obtained from Bituminous Minerals, these Oils Being the Basic Constituents of the Preparations; Waste Oils",PH,imports,WLD,HS2710,,"OpenSTAT CIF 2026: codes 2710*, all countries (calculated)",2026-01,2026-10,10
-Imports: Petroleum Oils & Oils From Bituminous Minerals Not Crude & Preparations Nes Containing by Weight 70% or More of Petroleum Oils or of Oils From Bituminous Minerals & Waste Oils (f4),SG,imports,WLD,HS2710,,T010001 IMPORTS WORLD HS 2710,2020-05,2026-10,78
-"Imports: World: Petroleum Oils and Oils From Bituminous Minerals, Not Crude; Preparations N.E.C, Containing By Weight 70% or More of Petroleum Oils or Oils From Bituminous Minerals; These Being The Basic Constituents of The Preparations; Waste Oils (f5)",SG,imports,WLD,HS2710,,T010001 IMPORTS WORLD HS 2710,2020-05,2026-10,78
+Imports: Petroleum Oils & Oils From Bituminous Minerals Not Crude & Preparations Nes Containing by Weight 70% or More of Petroleum Oils or of Oils From Bituminous Minerals & Waste Oils (f4),SG,imports,WLD,HS2710,,T010001 IMPORTS WORLD HS 2710,2020-03,2026-10,80
+"Imports: World: Petroleum Oils and Oils From Bituminous Minerals, Not Crude; Preparations N.E.C, Containing By Weight 70% or More of Petroleum Oils or Oils From Bituminous Minerals; These Being The Basic Constituents of The Preparations; Waste Oils (f5)",SG,imports,WLD,HS2710,,T010001 IMPORTS WORLD HS 2710,2020-03,2026-10,80
 "HS2022 Imports: Petroleum Oils and Oils Obtained from Bituminous Minerals, Other Than Crude; Preparations Not Elsewhere Specified or Included, Containing by Weight 70% or More of Petroleum Oils or of Oils Obtained from Bituminous Minerals, These Oils Being the Basic Con (f6)",TH,imports,WLD,HS2710,,importharmonizecountries hs_code=2710: sum of all countries,2010-01,2026-10,202
 Imports: Petroleum Products,VN,imports,WLD,petroleum_products,,NSO report 28.NK tháng Xăng dầu,2025-01,2026-11,8

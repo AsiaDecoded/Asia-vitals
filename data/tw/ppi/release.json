@@ -1,15 +1,15 @@
 {
- "code": "P2026-10",
- "label": "October 2026",
- "latest_month": "2026-10-01",
- "release_date": "2026-11-05",
+ "code": "P2026-11",
+ "label": "November 2026",
+ "latest_month": "2026-11-01",
+ "release_date": "2026-12-08",
  "table": "DGBAS Macro Database (nstatdb): PPI, domestic sales, import and export price tables",
- "processed_at": "2026-11-06T01:30:11Z",
- "rows": 370256,
+ "processed_at": "2026-12-08T11:06:00Z",
+ "rows": 371462,
  "warnings": [],
- "long_rows": 26079,
+ "long_rows": 26228,
  "rate_checks": {
-  "tested": 242172,
+  "tested": 242970,
   "max": 0.005000000000013327
  },
  "history": [
@@ -20,6 +20,10 @@
   {
    "code": "P2026-10",
    "processed_at": "2026-11-06T01:30:11Z"
+  },
+  {
+   "code": "P2026-11",
+   "processed_at": "2026-12-08T11:06:00Z"
   }
  ]
 }

@@ -3,8 +3,8 @@
  "title": "Japan GDP level, original series",
  "units": "¥ trillion per quarter, not seasonally adjusted; real in chained 2020 yen",
  "freq": "quarterly",
- "source": "Cabinet Office of Japan, ESRI, Quarterly Estimates of GDP, Jul–Sep 2026, first preliminary estimate.",
- "release": "qe263",
+ "source": "Cabinet Office of Japan, ESRI, Quarterly Estimates of GDP, Jul–Sep 2026, second preliminary estimate.",
+ "release": "qe263_2",
  "columns": [
   "real",
   "nominal"
@@ -567,8 +567,8 @@
   },
   {
    "date": "2021-10-01",
-   "real": 148.6,
-   "nominal": 150.9
+   "real": 148.5,
+   "nominal": 150.8
   },
   {
    "date": "2022-01-01",
@@ -588,92 +588,92 @@
   {
    "date": "2022-10-01",
    "real": 149.5,
-   "nominal": 154.5
+   "nominal": 154.4
   },
   {
    "date": "2023-01-01",
-   "real": 149.2,
+   "real": 149.1,
    "nominal": 151.9
   },
   {
    "date": "2023-04-01",
    "real": 143.5,
-   "nominal": 151.9
+   "nominal": 152.0
   },
   {
    "date": "2023-07-01",
    "real": 144.1,
-   "nominal": 150.7
+   "nominal": 150.8
   },
   {
    "date": "2023-10-01",
-   "real": 149.7,
-   "nominal": 162.2
+   "real": 149.9,
+   "nominal": 162.5
   },
   {
    "date": "2024-01-01",
-   "real": 147.9,
-   "nominal": 155.8
+   "real": 148.8,
+   "nominal": 156.9
   },
   {
    "date": "2024-04-01",
-   "real": 142.3,
-   "nominal": 156.0
+   "real": 143.0,
+   "nominal": 157.0
   },
   {
    "date": "2024-07-01",
-   "real": 145.7,
-   "nominal": 156.4
+   "real": 146.5,
+   "nominal": 157.4
   },
   {
    "date": "2024-10-01",
-   "real": 151.0,
-   "nominal": 168.6
+   "real": 151.8,
+   "nominal": 169.7
   },
   {
    "date": "2025-01-01",
-   "real": 150.3,
-   "nominal": 164.1
+   "real": 151.1,
+   "nominal": 165.2
   },
   {
    "date": "2025-04-01",
-   "real": 145.2,
-   "nominal": 164.4
+   "real": 146.1,
+   "nominal": 165.6
   },
   {
    "date": "2025-07-01",
-   "real": 146.6,
-   "nominal": 162.9
+   "real": 147.8,
+   "nominal": 164.5
   },
   {
    "date": "2025-10-01",
-   "real": 151.7,
-   "nominal": 175.1
+   "real": 152.9,
+   "nominal": 176.7
   },
   {
    "date": "2026-01-01",
-   "real": 151.3,
-   "nominal": 170.3
+   "real": 152.9,
+   "nominal": 172.6
   },
   {
    "date": "2026-04-01",
-   "real": 146.5,
-   "nominal": 170.3
+   "real": 147.7,
+   "nominal": 171.8
   },
   {
    "date": "2026-07-01",
-   "real": 148.2,
-   "nominal": 168.7
+   "real": 149.5,
+   "nominal": 170.4
   }
  ],
  "latest": {
   "real": {
    "date": "2026-07-01",
-   "value": 148.2
+   "value": 149.5
   },
   "nominal": {
    "date": "2026-07-01",
-   "value": 168.7
+   "value": 170.4
   }
  }
 }

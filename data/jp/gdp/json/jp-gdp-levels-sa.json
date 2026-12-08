@@ -3,8 +3,8 @@
  "title": "Japan GDP level, seasonally adjusted",
  "units": "¥ trillion, seasonally adjusted annual rate; real in chained 2020 yen",
  "freq": "quarterly",
- "source": "Cabinet Office of Japan, ESRI, Quarterly Estimates of GDP, Jul–Sep 2026, first preliminary estimate.",
- "release": "qe263",
+ "source": "Cabinet Office of Japan, ESRI, Quarterly Estimates of GDP, Jul–Sep 2026, second preliminary estimate.",
+ "release": "qe263_2",
  "columns": [
   "real",
   "nominal"
@@ -23,21 +23,21 @@
   {
    "date": "1994-07-01",
    "real": 466.1,
-   "nominal": 522.9
+   "nominal": 522.8
   },
   {
    "date": "1994-10-01",
-   "real": 464.4,
-   "nominal": 521.9
+   "real": 464.5,
+   "nominal": 522.1
   },
   {
    "date": "1995-01-01",
    "real": 468.9,
-   "nominal": 524.2
+   "nominal": 524.1
   },
   {
    "date": "1995-04-01",
-   "real": 473.2,
+   "real": 473.1,
    "nominal": 527.6
   },
   {
@@ -48,12 +48,12 @@
   {
    "date": "1995-10-01",
    "real": 479.8,
-   "nominal": 535.7
+   "nominal": 535.8
   },
   {
    "date": "1996-01-01",
    "real": 484.3,
-   "nominal": 540.5
+   "nominal": 540.4
   },
   {
    "date": "1996-04-01",
@@ -72,8 +72,8 @@
   },
   {
    "date": "1997-01-01",
-   "real": 498.9,
-   "nominal": 553.3
+   "real": 499.0,
+   "nominal": 553.2
   },
   {
    "date": "1997-04-01",
@@ -83,12 +83,12 @@
   {
    "date": "1997-07-01",
    "real": 496.2,
-   "nominal": 554.5
+   "nominal": 554.6
   },
   {
    "date": "1997-10-01",
-   "real": 496.1,
-   "nominal": 555.0
+   "real": 496.0,
+   "nominal": 555.1
   },
   {
    "date": "1998-01-01",
@@ -97,8 +97,8 @@
   },
   {
    "date": "1998-04-01",
-   "real": 485.6,
-   "nominal": 541.5
+   "real": 485.7,
+   "nominal": 541.6
   },
   {
    "date": "1998-07-01",
@@ -108,7 +108,7 @@
   {
    "date": "1998-10-01",
    "real": 490.4,
-   "nominal": 545.9
+   "nominal": 546.0
   },
   {
    "date": "1999-01-01",
@@ -123,7 +123,7 @@
   {
    "date": "1999-07-01",
    "real": 488.4,
-   "nominal": 534.9
+   "nominal": 534.8
   },
   {
    "date": "1999-10-01",
@@ -132,13 +132,13 @@
   },
   {
    "date": "2000-01-01",
-   "real": 497.3,
+   "real": 497.1,
    "nominal": 542.4
   },
   {
    "date": "2000-04-01",
    "real": 500.3,
-   "nominal": 544.2
+   "nominal": 544.1
   },
   {
    "date": "2000-07-01",
@@ -153,37 +153,37 @@
   {
    "date": "2001-01-01",
    "real": 508.2,
-   "nominal": 550.2
+   "nominal": 550.3
   },
   {
    "date": "2001-04-01",
-   "real": 504.4,
-   "nominal": 542.5
+   "real": 504.3,
+   "nominal": 542.4
   },
   {
    "date": "2001-07-01",
-   "real": 498.4,
+   "real": 498.5,
    "nominal": 534.3
   },
   {
    "date": "2001-10-01",
-   "real": 497.3,
+   "real": 497.4,
    "nominal": 531.8
   },
   {
    "date": "2002-01-01",
-   "real": 498.6,
-   "nominal": 534.0
+   "real": 498.5,
+   "nominal": 534.1
   },
   {
    "date": "2002-04-01",
-   "real": 502.2,
-   "nominal": 532.4
+   "real": 502.1,
+   "nominal": 532.2
   },
   {
    "date": "2002-07-01",
    "real": 503.7,
-   "nominal": 531.8
+   "nominal": 531.9
   },
   {
    "date": "2002-10-01",
@@ -192,13 +192,13 @@
   },
   {
    "date": "2003-01-01",
-   "real": 504.3,
+   "real": 504.4,
    "nominal": 526.8
   },
   {
    "date": "2003-04-01",
-   "real": 508.5,
-   "nominal": 531.4
+   "real": 508.4,
+   "nominal": 531.3
   },
   {
    "date": "2003-07-01",
@@ -207,7 +207,7 @@
   },
   {
    "date": "2003-10-01",
-   "real": 515.1,
+   "real": 515.2,
    "nominal": 532.4
   },
   {
@@ -222,22 +222,22 @@
   },
   {
    "date": "2004-07-01",
-   "real": 522.0,
-   "nominal": 535.9
+   "real": 521.9,
+   "nominal": 536.0
   },
   {
    "date": "2004-10-01",
-   "real": 520.0,
+   "real": 520.1,
    "nominal": 533.9
   },
   {
    "date": "2005-01-01",
-   "real": 523.2,
+   "real": 523.3,
    "nominal": 534.4
   },
   {
    "date": "2005-04-01",
-   "real": 528.3,
+   "real": 528.2,
    "nominal": 536.9
   },
   {
@@ -247,7 +247,7 @@
   },
   {
    "date": "2005-10-01",
-   "real": 534.5,
+   "real": 534.6,
    "nominal": 539.6
   },
   {
@@ -257,32 +257,32 @@
   },
   {
    "date": "2006-04-01",
-   "real": 536.4,
-   "nominal": 539.1
+   "real": 536.3,
+   "nominal": 539.2
   },
   {
    "date": "2006-07-01",
-   "real": 536.3,
+   "real": 536.4,
    "nominal": 538.3
   },
   {
    "date": "2006-10-01",
-   "real": 543.6,
-   "nominal": 546.0
+   "real": 543.5,
+   "nominal": 546.1
   },
   {
    "date": "2007-01-01",
    "real": 547.5,
-   "nominal": 546.8
+   "nominal": 546.7
   },
   {
    "date": "2007-04-01",
-   "real": 548.3,
+   "real": 548.2,
    "nominal": 547.7
   },
   {
    "date": "2007-07-01",
-   "real": 544.7,
+   "real": 544.9,
    "nominal": 541.6
   },
   {
@@ -292,7 +292,7 @@
   },
   {
    "date": "2008-01-01",
-   "real": 548.9,
+   "real": 548.8,
    "nominal": 542.6
   },
   {
@@ -302,8 +302,8 @@
   },
   {
    "date": "2008-07-01",
-   "real": 540.2,
-   "nominal": 528.8
+   "real": 540.3,
+   "nominal": 528.9
   },
   {
    "date": "2008-10-01",
@@ -312,48 +312,48 @@
   },
   {
    "date": "2009-01-01",
-   "real": 504.0,
+   "real": 503.9,
    "nominal": 500.1
   },
   {
    "date": "2009-04-01",
-   "real": 509.7,
-   "nominal": 502.6
+   "real": 509.8,
+   "nominal": 502.5
   },
   {
    "date": "2009-07-01",
-   "real": 506.4,
+   "real": 506.3,
    "nominal": 495.2
   },
   {
    "date": "2009-10-01",
-   "real": 514.5,
+   "real": 514.4,
    "nominal": 500.2
   },
   {
    "date": "2010-01-01",
    "real": 520.8,
-   "nominal": 505.6
+   "nominal": 505.5
   },
   {
    "date": "2010-04-01",
-   "real": 528.1,
+   "real": 528.3,
    "nominal": 510.0
   },
   {
    "date": "2010-07-01",
-   "real": 537.2,
-   "nominal": 515.3
+   "real": 537.0,
+   "nominal": 515.4
   },
   {
    "date": "2010-10-01",
-   "real": 532.5,
-   "nominal": 510.3
+   "real": 532.4,
+   "nominal": 510.4
   },
   {
    "date": "2011-01-01",
-   "real": 524.8,
-   "nominal": 501.6
+   "real": 525.0,
+   "nominal": 501.5
   },
   {
    "date": "2011-04-01",
@@ -362,23 +362,23 @@
   },
   {
    "date": "2011-07-01",
-   "real": 534.1,
-   "nominal": 504.6
+   "real": 534.0,
+   "nominal": 504.5
   },
   {
    "date": "2011-10-01",
-   "real": 534.2,
+   "real": 534.1,
    "nominal": 505.2
   },
   {
    "date": "2012-01-01",
-   "real": 542.2,
-   "nominal": 512.1
+   "real": 542.3,
+   "nominal": 512.0
   },
   {
    "date": "2012-04-01",
    "real": 537.4,
-   "nominal": 504.9
+   "nominal": 505.0
   },
   {
    "date": "2012-07-01",
@@ -387,17 +387,17 @@
   },
   {
    "date": "2012-10-01",
-   "real": 534.9,
-   "nominal": 502.5
+   "real": 535.0,
+   "nominal": 502.4
   },
   {
    "date": "2013-01-01",
    "real": 541.5,
-   "nominal": 508.3
+   "nominal": 508.4
   },
   {
    "date": "2013-04-01",
-   "real": 547.5,
+   "real": 547.4,
    "nominal": 513.2
   },
   {
@@ -407,12 +407,12 @@
   },
   {
    "date": "2013-10-01",
-   "real": 551.7,
+   "real": 551.8,
    "nominal": 518.8
   },
   {
    "date": "2014-01-01",
-   "real": 557.2,
+   "real": 557.1,
    "nominal": 524.1
   },
   {
@@ -427,12 +427,12 @@
   },
   {
    "date": "2014-10-01",
-   "real": 553.7,
-   "nominal": 533.0
+   "real": 553.8,
+   "nominal": 532.9
   },
   {
    "date": "2015-01-01",
-   "real": 562.3,
+   "real": 562.2,
    "nominal": 545.6
   },
   {
@@ -448,21 +448,21 @@
   {
    "date": "2015-10-01",
    "real": 562.7,
-   "nominal": 550.7
+   "nominal": 550.6
   },
   {
    "date": "2016-01-01",
-   "real": 567.4,
+   "real": 567.3,
    "nominal": 557.4
   },
   {
    "date": "2016-04-01",
-   "real": 565.7,
-   "nominal": 554.6
+   "real": 565.9,
+   "nominal": 554.7
   },
   {
    "date": "2016-07-01",
-   "real": 567.0,
+   "real": 566.9,
    "nominal": 555.2
   },
   {
@@ -472,12 +472,12 @@
   },
   {
    "date": "2017-01-01",
-   "real": 571.1,
+   "real": 571.0,
    "nominal": 559.1
   },
   {
    "date": "2017-04-01",
-   "real": 572.9,
+   "real": 573.0,
    "nominal": 561.5
   },
   {
@@ -487,58 +487,58 @@
   },
   {
    "date": "2017-10-01",
-   "real": 580.4,
+   "real": 580.3,
    "nominal": 569.7
   },
   {
    "date": "2018-01-01",
-   "real": 579.5,
+   "real": 579.4,
    "nominal": 569.6
   },
   {
    "date": "2018-04-01",
-   "real": 583.0,
-   "nominal": 571.3
+   "real": 583.1,
+   "nominal": 571.2
   },
   {
    "date": "2018-07-01",
    "real": 580.5,
-   "nominal": 567.9
+   "nominal": 567.8
   },
   {
    "date": "2018-10-01",
-   "real": 580.8,
-   "nominal": 568.1
+   "real": 580.7,
+   "nominal": 568.2
   },
   {
    "date": "2019-01-01",
    "real": 581.3,
-   "nominal": 572.6
+   "nominal": 572.7
   },
   {
    "date": "2019-04-01",
    "real": 583.6,
-   "nominal": 574.8
+   "nominal": 574.7
   },
   {
    "date": "2019-07-01",
-   "real": 584.2,
+   "real": 584.3,
    "nominal": 575.4
   },
   {
    "date": "2019-10-01",
    "real": 567.3,
-   "nominal": 564.6
+   "nominal": 564.7
   },
   {
    "date": "2020-01-01",
-   "real": 569.2,
+   "real": 569.1,
    "nominal": 567.7
   },
   {
    "date": "2020-04-01",
    "real": 528.2,
-   "nominal": 528.8
+   "nominal": 528.6
   },
   {
    "date": "2020-07-01",
@@ -547,18 +547,18 @@
   },
   {
    "date": "2020-10-01",
-   "real": 563.9,
-   "nominal": 564.1
+   "real": 564.0,
+   "nominal": 564.2
   },
   {
    "date": "2021-01-01",
    "real": 570.6,
-   "nominal": 569.6
+   "nominal": 569.9
   },
   {
    "date": "2021-04-01",
    "real": 574.1,
-   "nominal": 573.4
+   "nominal": 573.2
   },
   {
    "date": "2021-07-01",
@@ -567,113 +567,113 @@
   },
   {
    "date": "2021-10-01",
-   "real": 579.7,
+   "real": 579.6,
    "nominal": 579.5
   },
   {
    "date": "2022-01-01",
-   "real": 577.2,
-   "nominal": 579.5
+   "real": 577.3,
+   "nominal": 579.7
   },
   {
    "date": "2022-04-01",
-   "real": 582.7,
-   "nominal": 583.0
+   "real": 582.9,
+   "nominal": 582.6
   },
   {
    "date": "2022-07-01",
-   "real": 581.3,
-   "nominal": 581.7
+   "real": 581.5,
+   "nominal": 581.6
   },
   {
    "date": "2022-10-01",
-   "real": 584.0,
-   "nominal": 594.2
+   "real": 584.1,
+   "nominal": 594.3
   },
   {
    "date": "2023-01-01",
-   "real": 589.1,
-   "nominal": 606.5
+   "real": 588.3,
+   "nominal": 606.6
   },
   {
    "date": "2023-04-01",
    "real": 589.5,
-   "nominal": 617.4
+   "nominal": 617.5
   },
   {
    "date": "2023-07-01",
-   "real": 582.4,
-   "nominal": 618.0
+   "real": 582.9,
+   "nominal": 618.8
   },
   {
    "date": "2023-10-01",
-   "real": 584.7,
-   "nominal": 624.6
+   "real": 585.5,
+   "nominal": 626.3
   },
   {
    "date": "2024-01-01",
-   "real": 584.2,
-   "nominal": 622.2
+   "real": 587.3,
+   "nominal": 626.3
   },
   {
    "date": "2024-04-01",
-   "real": 583.8,
-   "nominal": 633.6
+   "real": 587.3,
+   "nominal": 637.4
   },
   {
    "date": "2024-07-01",
-   "real": 588.9,
-   "nominal": 641.8
+   "real": 592.2,
+   "nominal": 645.6
   },
   {
    "date": "2024-10-01",
-   "real": 590.6,
-   "nominal": 649.6
+   "real": 593.7,
+   "nominal": 654.2
   },
   {
    "date": "2025-01-01",
-   "real": 593.7,
-   "nominal": 655.3
+   "real": 595.8,
+   "nominal": 659.4
   },
   {
    "date": "2025-04-01",
-   "real": 594.8,
-   "nominal": 666.9
+   "real": 599.1,
+   "nominal": 672.3
   },
   {
    "date": "2025-07-01",
-   "real": 592.6,
-   "nominal": 668.1
+   "real": 597.7,
+   "nominal": 674.3
   },
   {
    "date": "2025-10-01",
-   "real": 594.2,
-   "nominal": 675.4
+   "real": 599.3,
+   "nominal": 682.7
   },
   {
    "date": "2026-01-01",
-   "real": 597.0,
-   "nominal": 680.2
+   "real": 602.2,
+   "nominal": 688.3
   },
   {
    "date": "2026-04-01",
-   "real": 599.6,
-   "nominal": 690.0
+   "real": 605.6,
+   "nominal": 697.1
   },
   {
    "date": "2026-07-01",
-   "real": 599.5,
-   "nominal": 692.7
+   "real": 604.4,
+   "nominal": 698.9
   }
  ],
  "latest": {
   "real": {
    "date": "2026-07-01",
-   "value": 599.5
+   "value": 604.4
   },
   "nominal": {
    "date": "2026-07-01",
-   "value": 692.7
+   "value": 698.9
   }
  }
 }

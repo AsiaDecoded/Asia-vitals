@@ -3,8 +3,8 @@
  "title": "Japan GDP growth",
  "units": "Percent",
  "freq": "quarterly",
- "source": "Cabinet Office of Japan, ESRI, Quarterly Estimates of GDP, Jul–Sep 2026, first preliminary estimate.",
- "release": "qe263",
+ "source": "Cabinet Office of Japan, ESRI, Quarterly Estimates of GDP, Jul–Sep 2026, second preliminary estimate.",
+ "release": "qe263_2",
  "columns": [
   "real_qoq",
   "real_qoq_ann",
@@ -26,10 +26,10 @@
   {
    "date": "1994-04-01",
    "real_qoq": -0.8,
-   "real_qoq_ann": -3.0,
+   "real_qoq_ann": -3.1,
    "real_yoy": null,
    "nominal_qoq": -0.4,
-   "nominal_qoq_ann": -1.6,
+   "nominal_qoq_ann": -1.5,
    "nominal_yoy": null
   },
   {
@@ -38,16 +38,16 @@
    "real_qoq_ann": 4.1,
    "real_yoy": null,
    "nominal_qoq": 0.6,
-   "nominal_qoq_ann": 2.4,
+   "nominal_qoq_ann": 2.3,
    "nominal_yoy": null
   },
   {
    "date": "1994-10-01",
    "real_qoq": -0.4,
-   "real_qoq_ann": -1.5,
+   "real_qoq_ann": -1.4,
    "real_yoy": null,
-   "nominal_qoq": -0.2,
-   "nominal_qoq_ann": -0.7,
+   "nominal_qoq": -0.1,
+   "nominal_qoq_ann": -0.6,
    "nominal_yoy": null
   },
   {
@@ -56,25 +56,25 @@
    "real_qoq_ann": 3.9,
    "real_yoy": 0.8,
    "nominal_qoq": 0.4,
-   "nominal_qoq_ann": 1.7,
+   "nominal_qoq_ann": 1.5,
    "nominal_yoy": 0.3
   },
   {
    "date": "1995-04-01",
    "real_qoq": 0.9,
-   "real_qoq_ann": 3.7,
+   "real_qoq_ann": 3.6,
    "real_yoy": 2.6,
    "nominal_qoq": 0.7,
-   "nominal_qoq_ann": 2.6,
+   "nominal_qoq_ann": 2.7,
    "nominal_yoy": 1.7
   },
   {
    "date": "1995-07-01",
-   "real_qoq": 1.1,
+   "real_qoq": 1.2,
    "real_qoq_ann": 4.7,
    "real_yoy": 2.7,
    "nominal_qoq": 1.2,
-   "nominal_qoq_ann": 5.0,
+   "nominal_qoq_ann": 4.9,
    "nominal_yoy": 2.1
   },
   {
@@ -83,7 +83,7 @@
    "real_qoq_ann": 1.0,
    "real_yoy": 3.3,
    "nominal_qoq": 0.3,
-   "nominal_qoq_ann": 1.2,
+   "nominal_qoq_ann": 1.4,
    "nominal_yoy": 2.6
   },
   {
@@ -92,7 +92,7 @@
    "real_qoq_ann": 3.8,
    "real_yoy": 3.5,
    "nominal_qoq": 0.9,
-   "nominal_qoq_ann": 3.7,
+   "nominal_qoq_ann": 3.5,
    "nominal_yoy": 3.4
   },
   {
@@ -101,7 +101,7 @@
    "real_qoq_ann": 4.4,
    "real_yoy": 3.3,
    "nominal_qoq": 1.1,
-   "nominal_qoq_ann": 4.5,
+   "nominal_qoq_ann": 4.6,
    "nominal_yoy": 3.4
   },
   {
@@ -116,19 +116,19 @@
   {
    "date": "1996-10-01",
    "real_qoq": 1.1,
-   "real_qoq_ann": 4.4,
+   "real_qoq_ann": 4.3,
    "real_yoy": 3.0,
    "nominal_qoq": 0.9,
-   "nominal_qoq_ann": 3.6,
+   "nominal_qoq_ann": 3.7,
    "nominal_yoy": 2.7
   },
   {
    "date": "1997-01-01",
    "real_qoq": 0.7,
-   "real_qoq_ann": 2.7,
+   "real_qoq_ann": 2.8,
    "real_yoy": 3.2,
    "nominal_qoq": 0.3,
-   "nominal_qoq_ann": 1.3,
+   "nominal_qoq_ann": 1.1,
    "nominal_yoy": 2.4
   },
   {
@@ -142,17 +142,17 @@
   },
   {
    "date": "1997-07-01",
-   "real_qoq": 0.2,
+   "real_qoq": 0.1,
    "real_qoq_ann": 0.6,
    "real_yoy": 1.2,
-   "nominal_qoq": -0.1,
+   "nominal_qoq": -0.0,
    "nominal_qoq_ann": -0.2,
    "nominal_yoy": 1.5
   },
   {
    "date": "1997-10-01",
    "real_qoq": -0.0,
-   "real_qoq_ann": -0.0,
+   "real_qoq_ann": -0.1,
    "real_yoy": -0.1,
    "nominal_qoq": 0.1,
    "nominal_qoq_ann": 0.4,
@@ -161,28 +161,28 @@
   {
    "date": "1998-01-01",
    "real_qoq": -1.6,
-   "real_qoq_ann": -6.2,
+   "real_qoq_ann": -6.1,
    "real_yoy": -2.2,
    "nominal_qoq": -1.7,
-   "nominal_qoq_ann": -6.6,
+   "nominal_qoq_ann": -6.7,
    "nominal_yoy": -1.4
   },
   {
    "date": "1998-04-01",
-   "real_qoq": -0.6,
+   "real_qoq": -0.5,
    "real_qoq_ann": -2.2,
    "real_yoy": -1.7,
    "nominal_qoq": -0.7,
-   "nominal_qoq_ann": -3.0,
+   "nominal_qoq_ann": -2.9,
    "nominal_yoy": -2.0
   },
   {
    "date": "1998-07-01",
    "real_qoq": 0.1,
-   "real_qoq_ann": 0.5,
+   "real_qoq_ann": 0.4,
    "real_yoy": -2.1,
    "nominal_qoq": -0.2,
-   "nominal_qoq_ann": -0.9,
+   "nominal_qoq_ann": -1.0,
    "nominal_yoy": -2.6
   },
   {
@@ -190,7 +190,7 @@
    "real_qoq": 0.9,
    "real_qoq_ann": 3.5,
    "real_yoy": -1.2,
-   "nominal_qoq": 1.0,
+   "nominal_qoq": 1.1,
    "nominal_qoq_ann": 4.3,
    "nominal_yoy": -1.8
   },
@@ -200,21 +200,21 @@
    "real_qoq_ann": -5.7,
    "real_yoy": -0.8,
    "nominal_qoq": -2.1,
-   "nominal_qoq_ann": -8.0,
+   "nominal_qoq_ann": -8.1,
    "nominal_yoy": -1.8
   },
   {
    "date": "1999-04-01",
    "real_qoq": 0.5,
-   "real_qoq_ann": 2.0,
+   "real_qoq_ann": 2.1,
    "real_yoy": -0.1,
    "nominal_qoq": 0.1,
-   "nominal_qoq_ann": 0.5,
+   "nominal_qoq_ann": 0.6,
    "nominal_yoy": -1.2
   },
   {
    "date": "1999-07-01",
-   "real_qoq": 0.6,
+   "real_qoq": 0.5,
    "real_qoq_ann": 2.2,
    "real_yoy": 0.3,
    "nominal_qoq": -0.1,
@@ -227,22 +227,22 @@
    "real_qoq_ann": -0.2,
    "real_yoy": -0.8,
    "nominal_qoq": -0.2,
-   "nominal_qoq_ann": -0.7,
+   "nominal_qoq_ann": -0.6,
    "nominal_yoy": -2.6
   },
   {
    "date": "2000-01-01",
    "real_qoq": 1.9,
-   "real_qoq_ann": 7.7,
+   "real_qoq_ann": 7.6,
    "real_yoy": 3.4,
    "nominal_qoq": 1.6,
-   "nominal_qoq_ann": 6.4,
+   "nominal_qoq_ann": 6.5,
    "nominal_yoy": 2.1
   },
   {
    "date": "2000-04-01",
    "real_qoq": 0.6,
-   "real_qoq_ann": 2.5,
+   "real_qoq_ann": 2.6,
    "real_yoy": 3.1,
    "nominal_qoq": 0.3,
    "nominal_qoq_ann": 1.3,
@@ -250,7 +250,7 @@
   },
   {
    "date": "2000-07-01",
-   "real_qoq": -0.0,
+   "real_qoq": -0.1,
    "real_qoq_ann": -0.2,
    "real_yoy": 2.5,
    "nominal_qoq": -0.4,
@@ -260,7 +260,7 @@
   {
    "date": "2000-10-01",
    "real_qoq": 1.0,
-   "real_qoq_ann": 4.2,
+   "real_qoq_ann": 4.3,
    "real_yoy": 2.9,
    "nominal_qoq": 0.8,
    "nominal_qoq_ann": 3.1,
@@ -269,10 +269,10 @@
   {
    "date": "2001-01-01",
    "real_qoq": 0.6,
-   "real_qoq_ann": 2.4,
+   "real_qoq_ann": 2.3,
    "real_yoy": 2.7,
    "nominal_qoq": 0.7,
-   "nominal_qoq_ann": 2.9,
+   "nominal_qoq_ann": 3.0,
    "nominal_yoy": 1.8
   },
   {
@@ -281,13 +281,13 @@
    "real_qoq_ann": -3.0,
    "real_yoy": 0.8,
    "nominal_qoq": -1.4,
-   "nominal_qoq_ann": -5.5,
+   "nominal_qoq_ann": -5.6,
    "nominal_yoy": -0.2
   },
   {
    "date": "2001-07-01",
    "real_qoq": -1.2,
-   "real_qoq_ann": -4.6,
+   "real_qoq_ann": -4.5,
    "real_yoy": -0.4,
    "nominal_qoq": -1.5,
    "nominal_qoq_ann": -5.9,
@@ -304,11 +304,11 @@
   },
   {
    "date": "2002-01-01",
-   "real_qoq": 0.3,
-   "real_qoq_ann": 1.0,
+   "real_qoq": 0.2,
+   "real_qoq_ann": 0.9,
    "real_yoy": -1.8,
    "nominal_qoq": 0.4,
-   "nominal_qoq_ann": 1.6,
+   "nominal_qoq_ann": 1.7,
    "nominal_yoy": -3.0
   },
   {
@@ -317,22 +317,22 @@
    "real_qoq_ann": 2.9,
    "real_yoy": -0.3,
    "nominal_qoq": -0.3,
-   "nominal_qoq_ann": -1.2,
+   "nominal_qoq_ann": -1.4,
    "nominal_yoy": -1.7
   },
   {
    "date": "2002-07-01",
    "real_qoq": 0.3,
-   "real_qoq_ann": 1.2,
+   "real_qoq_ann": 1.3,
    "real_yoy": 1.0,
    "nominal_qoq": -0.1,
-   "nominal_qoq_ann": -0.4,
+   "nominal_qoq_ann": -0.3,
    "nominal_yoy": -0.5
   },
   {
    "date": "2002-10-01",
    "real_qoq": 0.2,
-   "real_qoq_ann": 0.9,
+   "real_qoq_ann": 1.0,
    "real_yoy": 1.4,
    "nominal_qoq": -0.0,
    "nominal_qoq_ann": -0.1,
@@ -341,7 +341,7 @@
   {
    "date": "2003-01-01",
    "real_qoq": -0.1,
-   "real_qoq_ann": -0.5,
+   "real_qoq_ann": -0.4,
    "real_yoy": 1.2,
    "nominal_qoq": -0.9,
    "nominal_qoq_ann": -3.6,
@@ -350,10 +350,10 @@
   {
    "date": "2003-04-01",
    "real_qoq": 0.8,
-   "real_qoq_ann": 3.3,
+   "real_qoq_ann": 3.2,
    "real_yoy": 1.3,
    "nominal_qoq": 0.9,
-   "nominal_qoq_ann": 3.6,
+   "nominal_qoq_ann": 3.5,
    "nominal_yoy": -0.0
   },
   {
@@ -362,25 +362,25 @@
    "real_qoq_ann": 1.2,
    "real_yoy": 1.2,
    "nominal_qoq": -0.1,
-   "nominal_qoq_ann": -0.3,
+   "nominal_qoq_ann": -0.2,
    "nominal_yoy": -0.2
   },
   {
    "date": "2003-10-01",
    "real_qoq": 1.0,
-   "real_qoq_ann": 4.1,
+   "real_qoq_ann": 4.2,
    "real_yoy": 1.8,
-   "nominal_qoq": 0.3,
+   "nominal_qoq": 0.2,
    "nominal_qoq_ann": 1.0,
    "nominal_yoy": -0.0
   },
   {
    "date": "2004-01-01",
-   "real_qoq": 0.9,
-   "real_qoq_ann": 3.5,
+   "real_qoq": 0.8,
+   "real_qoq_ann": 3.4,
    "real_yoy": 3.2,
    "nominal_qoq": 0.5,
-   "nominal_qoq_ann": 2.0,
+   "nominal_qoq_ann": 1.9,
    "nominal_yoy": 1.7
   },
   {
@@ -394,17 +394,17 @@
   },
   {
    "date": "2004-07-01",
-   "real_qoq": 0.6,
+   "real_qoq": 0.5,
    "real_qoq_ann": 2.2,
    "real_yoy": 2.3,
    "nominal_qoq": 0.4,
-   "nominal_qoq_ann": 1.7,
+   "nominal_qoq_ann": 1.8,
    "nominal_yoy": 1.0
   },
   {
    "date": "2004-10-01",
    "real_qoq": -0.4,
-   "real_qoq_ann": -1.5,
+   "real_qoq_ann": -1.4,
    "real_yoy": 0.9,
    "nominal_qoq": -0.4,
    "nominal_qoq_ann": -1.5,
@@ -421,8 +421,8 @@
   },
   {
    "date": "2005-04-01",
-   "real_qoq": 1.0,
-   "real_qoq_ann": 3.9,
+   "real_qoq": 0.9,
+   "real_qoq_ann": 3.8,
    "real_yoy": 1.7,
    "nominal_qoq": 0.5,
    "nominal_qoq_ann": 1.9,
@@ -431,7 +431,7 @@
   {
    "date": "2005-07-01",
    "real_qoq": 0.9,
-   "real_qoq_ann": 3.6,
+   "real_qoq_ann": 3.7,
    "real_yoy": 2.0,
    "nominal_qoq": 0.4,
    "nominal_qoq_ann": 1.6,
@@ -440,18 +440,18 @@
   {
    "date": "2005-10-01",
    "real_qoq": 0.3,
-   "real_qoq_ann": 1.1,
+   "real_qoq_ann": 1.2,
    "real_yoy": 2.7,
    "nominal_qoq": 0.1,
-   "nominal_qoq_ann": 0.4,
+   "nominal_qoq_ann": 0.5,
    "nominal_yoy": 1.0
   },
   {
    "date": "2006-01-01",
    "real_qoq": 0.1,
-   "real_qoq_ann": 0.3,
+   "real_qoq_ann": 0.2,
    "real_yoy": 2.6,
-   "nominal_qoq": -0.1,
+   "nominal_qoq": -0.2,
    "nominal_qoq_ann": -0.6,
    "nominal_yoy": 1.1
   },
@@ -466,20 +466,20 @@
   },
   {
    "date": "2006-07-01",
-   "real_qoq": -0.0,
-   "real_qoq_ann": -0.1,
+   "real_qoq": 0.0,
+   "real_qoq_ann": 0.1,
    "real_yoy": 0.5,
    "nominal_qoq": -0.2,
-   "nominal_qoq_ann": -0.6,
+   "nominal_qoq_ann": -0.7,
    "nominal_yoy": -0.2
   },
   {
    "date": "2006-10-01",
    "real_qoq": 1.3,
-   "real_qoq_ann": 5.5,
+   "real_qoq_ann": 5.4,
    "real_yoy": 1.7,
-   "nominal_qoq": 1.4,
-   "nominal_qoq_ann": 5.9,
+   "nominal_qoq": 1.5,
+   "nominal_qoq_ann": 6.0,
    "nominal_yoy": 1.2
   },
   {
@@ -493,8 +493,8 @@
   },
   {
    "date": "2007-04-01",
-   "real_qoq": 0.2,
-   "real_qoq_ann": 0.6,
+   "real_qoq": 0.1,
+   "real_qoq_ann": 0.5,
    "real_yoy": 2.1,
    "nominal_qoq": 0.2,
    "nominal_qoq_ann": 0.7,
@@ -502,8 +502,8 @@
   },
   {
    "date": "2007-07-01",
-   "real_qoq": -0.7,
-   "real_qoq_ann": -2.6,
+   "real_qoq": -0.6,
+   "real_qoq_ann": -2.4,
    "real_yoy": 1.5,
    "nominal_qoq": -1.1,
    "nominal_qoq_ann": -4.4,
@@ -511,8 +511,8 @@
   },
   {
    "date": "2007-10-01",
-   "real_qoq": 0.6,
-   "real_qoq_ann": 2.3,
+   "real_qoq": 0.5,
+   "real_qoq_ann": 2.2,
    "real_yoy": 0.8,
    "nominal_qoq": 0.2,
    "nominal_qoq_ann": 0.7,
@@ -521,7 +521,7 @@
   {
    "date": "2008-01-01",
    "real_qoq": 0.2,
-   "real_qoq_ann": 0.8,
+   "real_qoq_ann": 0.7,
    "real_yoy": 0.3,
    "nominal_qoq": 0.0,
    "nominal_qoq_ann": 0.1,
@@ -529,8 +529,8 @@
   },
   {
    "date": "2008-04-01",
-   "real_qoq": -0.5,
-   "real_qoq_ann": -1.9,
+   "real_qoq": -0.4,
+   "real_qoq_ann": -1.7,
    "real_yoy": -0.4,
    "nominal_qoq": -0.6,
    "nominal_qoq_ann": -2.5,
@@ -542,7 +542,7 @@
    "real_qoq_ann": -4.4,
    "real_yoy": -0.8,
    "nominal_qoq": -1.9,
-   "nominal_qoq_ann": -7.5,
+   "nominal_qoq_ann": -7.4,
    "nominal_yoy": -2.2
   },
   {
@@ -551,7 +551,7 @@
    "real_qoq_ann": -9.2,
    "real_yoy": -3.7,
    "nominal_qoq": -1.1,
-   "nominal_qoq_ann": -4.2,
+   "nominal_qoq_ann": -4.3,
    "nominal_yoy": -3.6
   },
   {
@@ -565,8 +565,8 @@
   },
   {
    "date": "2009-04-01",
-   "real_qoq": 1.1,
-   "real_qoq_ann": 4.6,
+   "real_qoq": 1.2,
+   "real_qoq_ann": 4.8,
    "real_yoy": -6.7,
    "nominal_qoq": 0.5,
    "nominal_qoq_ann": 2.0,
@@ -575,10 +575,10 @@
   {
    "date": "2009-07-01",
    "real_qoq": -0.7,
-   "real_qoq_ann": -2.6,
+   "real_qoq_ann": -2.8,
    "real_yoy": -6.3,
    "nominal_qoq": -1.5,
-   "nominal_qoq_ann": -5.8,
+   "nominal_qoq_ann": -5.7,
    "nominal_yoy": -6.4
   },
   {
@@ -593,27 +593,27 @@
   {
    "date": "2010-01-01",
    "real_qoq": 1.2,
-   "real_qoq_ann": 5.0,
+   "real_qoq_ann": 5.1,
    "real_yoy": 3.5,
    "nominal_qoq": 1.1,
-   "nominal_qoq_ann": 4.4,
+   "nominal_qoq_ann": 4.3,
    "nominal_yoy": 1.2
   },
   {
    "date": "2010-04-01",
    "real_qoq": 1.4,
-   "real_qoq_ann": 5.7,
+   "real_qoq_ann": 5.8,
    "real_yoy": 3.7,
    "nominal_qoq": 0.9,
-   "nominal_qoq_ann": 3.5,
+   "nominal_qoq_ann": 3.6,
    "nominal_yoy": 1.6
   },
   {
    "date": "2010-07-01",
    "real_qoq": 1.7,
-   "real_qoq_ann": 7.1,
+   "real_qoq_ann": 6.8,
    "real_yoy": 6.2,
-   "nominal_qoq": 1.0,
+   "nominal_qoq": 1.1,
    "nominal_qoq_ann": 4.3,
    "nominal_yoy": 4.3
   },
@@ -629,7 +629,7 @@
   {
    "date": "2011-01-01",
    "real_qoq": -1.4,
-   "real_qoq_ann": -5.7,
+   "real_qoq_ann": -5.4,
    "real_yoy": 0.7,
    "nominal_qoq": -1.7,
    "nominal_qoq_ann": -6.7,
@@ -638,10 +638,10 @@
   {
    "date": "2011-04-01",
    "real_qoq": -0.6,
-   "real_qoq_ann": -2.4,
+   "real_qoq_ann": -2.6,
    "real_yoy": -1.1,
    "nominal_qoq": -1.4,
-   "nominal_qoq_ann": -5.7,
+   "nominal_qoq_ann": -5.6,
    "nominal_yoy": -2.9
   },
   {
@@ -665,19 +665,19 @@
   {
    "date": "2012-01-01",
    "real_qoq": 1.5,
-   "real_qoq_ann": 6.1,
+   "real_qoq_ann": 6.3,
    "real_yoy": 3.5,
    "nominal_qoq": 1.4,
-   "nominal_qoq_ann": 5.6,
+   "nominal_qoq_ann": 5.5,
    "nominal_yoy": 2.5
   },
   {
    "date": "2012-04-01",
    "real_qoq": -0.9,
-   "real_qoq_ann": -3.5,
+   "real_qoq_ann": -3.6,
    "real_yoy": 3.1,
    "nominal_qoq": -1.4,
-   "nominal_qoq_ann": -5.5,
+   "nominal_qoq_ann": -5.4,
    "nominal_yoy": 2.1
   },
   {
@@ -686,16 +686,16 @@
    "real_qoq_ann": -1.6,
    "real_yoy": 0.1,
    "nominal_qoq": -0.5,
-   "nominal_qoq_ann": -1.8,
+   "nominal_qoq_ann": -1.9,
    "nominal_yoy": -0.5
   },
   {
    "date": "2012-10-01",
-   "real_qoq": -0.1,
+   "real_qoq": -0.0,
    "real_qoq_ann": -0.2,
    "real_yoy": 0.0,
    "nominal_qoq": -0.0,
-   "nominal_qoq_ann": -0.2,
+   "nominal_qoq_ann": -0.1,
    "nominal_yoy": -0.6
   },
   {
@@ -712,8 +712,8 @@
    "real_qoq": 1.1,
    "real_qoq_ann": 4.5,
    "real_yoy": 1.9,
-   "nominal_qoq": 1.0,
-   "nominal_qoq_ann": 3.9,
+   "nominal_qoq": 0.9,
+   "nominal_qoq_ann": 3.8,
    "nominal_yoy": 1.6
   },
   {
@@ -722,13 +722,13 @@
    "real_qoq_ann": 3.8,
    "real_yoy": 3.1,
    "nominal_qoq": 1.1,
-   "nominal_qoq_ann": 4.6,
+   "nominal_qoq_ann": 4.5,
    "nominal_yoy": 3.1
   },
   {
    "date": "2013-10-01",
    "real_qoq": -0.1,
-   "real_qoq_ann": -0.6,
+   "real_qoq_ann": -0.5,
    "real_yoy": 3.0,
    "nominal_qoq": -0.0,
    "nominal_qoq_ann": -0.1,
@@ -737,16 +737,16 @@
   {
    "date": "2014-01-01",
    "real_qoq": 1.0,
-   "real_qoq_ann": 4.0,
+   "real_qoq_ann": 3.9,
    "real_yoy": 3.3,
    "nominal_qoq": 1.0,
-   "nominal_qoq_ann": 4.1,
+   "nominal_qoq_ann": 4.2,
    "nominal_yoy": 3.6
   },
   {
    "date": "2014-04-01",
    "real_qoq": -1.3,
-   "real_qoq_ann": -5.3,
+   "real_qoq_ann": -5.2,
    "real_yoy": 0.4,
    "nominal_qoq": 0.6,
    "nominal_qoq_ann": 2.4,
@@ -767,22 +767,22 @@
    "real_qoq_ann": 2.3,
    "real_yoy": 0.3,
    "nominal_qoq": 0.9,
-   "nominal_qoq_ann": 3.8,
+   "nominal_qoq_ann": 3.7,
    "nominal_yoy": 2.6
   },
   {
    "date": "2015-01-01",
-   "real_qoq": 1.6,
-   "real_qoq_ann": 6.4,
+   "real_qoq": 1.5,
+   "real_qoq_ann": 6.2,
    "real_yoy": 1.0,
    "nominal_qoq": 2.4,
-   "nominal_qoq_ann": 9.8,
+   "nominal_qoq_ann": 9.9,
    "nominal_yoy": 4.2
   },
   {
    "date": "2015-04-01",
    "real_qoq": 0.2,
-   "real_qoq_ann": 0.6,
+   "real_qoq_ann": 0.7,
    "real_yoy": 2.4,
    "nominal_qoq": 0.6,
    "nominal_qoq_ann": 2.4,
@@ -791,7 +791,7 @@
   {
    "date": "2015-07-01",
    "real_qoq": 0.1,
-   "real_qoq_ann": 0.5,
+   "real_qoq_ann": 0.4,
    "real_yoy": 2.3,
    "nominal_qoq": 0.3,
    "nominal_qoq_ann": 1.3,
@@ -802,14 +802,14 @@
    "real_qoq": -0.2,
    "real_qoq_ann": -0.8,
    "real_yoy": 1.5,
-   "nominal_qoq": 0.0,
-   "nominal_qoq_ann": 0.0,
+   "nominal_qoq": -0.0,
+   "nominal_qoq_ann": -0.0,
    "nominal_yoy": 3.2
   },
   {
    "date": "2016-01-01",
    "real_qoq": 0.8,
-   "real_qoq_ann": 3.4,
+   "real_qoq_ann": 3.3,
    "real_yoy": 1.0,
    "nominal_qoq": 1.2,
    "nominal_qoq_ann": 5.0,
@@ -818,16 +818,16 @@
   {
    "date": "2016-04-01",
    "real_qoq": -0.3,
-   "real_qoq_ann": -1.2,
+   "real_qoq_ann": -1.0,
    "real_yoy": 0.4,
    "nominal_qoq": -0.5,
-   "nominal_qoq_ann": -2.0,
+   "nominal_qoq_ann": -1.9,
    "nominal_yoy": 1.1
   },
   {
    "date": "2016-07-01",
    "real_qoq": 0.2,
-   "real_qoq_ann": 0.9,
+   "real_qoq_ann": 0.8,
    "real_yoy": 0.5,
    "nominal_qoq": 0.1,
    "nominal_qoq_ann": 0.4,
@@ -835,17 +835,17 @@
   },
   {
    "date": "2016-10-01",
-   "real_qoq": -0.0,
-   "real_qoq_ann": -0.0,
+   "real_qoq": 0.0,
+   "real_qoq_ann": 0.1,
    "real_yoy": 0.9,
    "nominal_qoq": 0.1,
-   "nominal_qoq_ann": 0.4,
+   "nominal_qoq_ann": 0.5,
    "nominal_yoy": 1.1
   },
   {
    "date": "2017-01-01",
    "real_qoq": 0.7,
-   "real_qoq_ann": 2.9,
+   "real_qoq_ann": 2.8,
    "real_yoy": 0.7,
    "nominal_qoq": 0.6,
    "nominal_qoq_ann": 2.4,
@@ -853,8 +853,8 @@
   },
   {
    "date": "2017-04-01",
-   "real_qoq": 0.3,
-   "real_qoq_ann": 1.3,
+   "real_qoq": 0.4,
+   "real_qoq_ann": 1.4,
    "real_yoy": 1.2,
    "nominal_qoq": 0.4,
    "nominal_qoq_ann": 1.7,
@@ -862,8 +862,8 @@
   },
   {
    "date": "2017-07-01",
-   "real_qoq": 1.2,
-   "real_qoq_ann": 4.8,
+   "real_qoq": 1.1,
+   "real_qoq_ann": 4.6,
    "real_yoy": 2.2,
    "nominal_qoq": 1.5,
    "nominal_qoq_ann": 6.0,
@@ -881,43 +881,43 @@
   {
    "date": "2018-01-01",
    "real_qoq": -0.2,
-   "real_qoq_ann": -0.7,
+   "real_qoq_ann": -0.6,
    "real_yoy": 1.4,
    "nominal_qoq": -0.0,
-   "nominal_qoq_ann": -0.0,
+   "nominal_qoq_ann": -0.1,
    "nominal_yoy": 1.8
   },
   {
    "date": "2018-04-01",
    "real_qoq": 0.6,
-   "real_qoq_ann": 2.4,
+   "real_qoq_ann": 2.5,
    "real_yoy": 1.7,
    "nominal_qoq": 0.3,
-   "nominal_qoq_ann": 1.2,
+   "nominal_qoq_ann": 1.1,
    "nominal_yoy": 1.6
   },
   {
    "date": "2018-07-01",
    "real_qoq": -0.4,
-   "real_qoq_ann": -1.7,
+   "real_qoq_ann": -1.8,
    "real_yoy": 0.1,
    "nominal_qoq": -0.6,
-   "nominal_qoq_ann": -2.4,
+   "nominal_qoq_ann": -2.3,
    "nominal_yoy": -0.4
   },
   {
    "date": "2018-10-01",
    "real_qoq": 0.0,
-   "real_qoq_ann": 0.2,
+   "real_qoq_ann": 0.1,
    "real_yoy": 0.2,
-   "nominal_qoq": 0.0,
+   "nominal_qoq": 0.1,
    "nominal_qoq_ann": 0.2,
    "nominal_yoy": -0.2
   },
   {
    "date": "2019-01-01",
    "real_qoq": 0.1,
-   "real_qoq_ann": 0.4,
+   "real_qoq_ann": 0.5,
    "real_yoy": 0.4,
    "nominal_qoq": 0.8,
    "nominal_qoq_ann": 3.2,
@@ -929,7 +929,7 @@
    "real_qoq_ann": 1.6,
    "real_yoy": 0.1,
    "nominal_qoq": 0.4,
-   "nominal_qoq_ann": 1.5,
+   "nominal_qoq_ann": 1.4,
    "nominal_yoy": 0.6
   },
   {
@@ -938,16 +938,16 @@
    "real_qoq_ann": 0.5,
    "real_yoy": 0.6,
    "nominal_qoq": 0.1,
-   "nominal_qoq_ann": 0.4,
+   "nominal_qoq_ann": 0.5,
    "nominal_yoy": 1.4
   },
   {
    "date": "2019-10-01",
    "real_qoq": -2.9,
-   "real_qoq_ann": -11.1,
+   "real_qoq_ann": -11.2,
    "real_yoy": -2.3,
    "nominal_qoq": -1.9,
-   "nominal_qoq_ann": -7.3,
+   "nominal_qoq_ann": -7.2,
    "nominal_yoy": -0.6
   },
   {
@@ -955,7 +955,7 @@
    "real_qoq": 0.3,
    "real_qoq_ann": 1.3,
    "real_yoy": -2.1,
-   "nominal_qoq": 0.6,
+   "nominal_qoq": 0.5,
    "nominal_qoq_ann": 2.2,
    "nominal_yoy": -0.9
   },
@@ -965,7 +965,7 @@
    "real_qoq_ann": -25.8,
    "real_yoy": -9.5,
    "nominal_qoq": -6.9,
-   "nominal_qoq_ann": -24.7,
+   "nominal_qoq_ann": -24.9,
    "nominal_yoy": -7.9
   },
   {
@@ -974,12 +974,12 @@
    "real_qoq_ann": 21.7,
    "real_yoy": -5.1,
    "nominal_qoq": 4.9,
-   "nominal_qoq_ann": 21.1,
+   "nominal_qoq_ann": 21.3,
    "nominal_yoy": -3.7
   },
   {
    "date": "2020-10-01",
-   "real_qoq": 1.6,
+   "real_qoq": 1.7,
    "real_qoq_ann": 6.8,
    "real_yoy": -0.6,
    "nominal_qoq": 1.7,
@@ -992,7 +992,7 @@
    "real_qoq_ann": 4.8,
    "real_yoy": 0.2,
    "nominal_qoq": 1.0,
-   "nominal_qoq_ann": 4.0,
+   "nominal_qoq_ann": 4.1,
    "nominal_yoy": 0.4
   },
   {
@@ -1000,8 +1000,8 @@
    "real_qoq": 0.6,
    "real_qoq_ann": 2.4,
    "real_yoy": 8.6,
-   "nominal_qoq": 0.7,
-   "nominal_qoq_ann": 2.7,
+   "nominal_qoq": 0.6,
+   "nominal_qoq_ann": 2.4,
    "nominal_yoy": 8.3
   },
   {
@@ -1010,25 +1010,25 @@
    "real_qoq_ann": -0.7,
    "real_yoy": 3.4,
    "nominal_qoq": -0.1,
-   "nominal_qoq_ann": -0.4,
+   "nominal_qoq_ann": -0.3,
    "nominal_yoy": 3.3
   },
   {
    "date": "2021-10-01",
-   "real_qoq": 1.2,
-   "real_qoq_ann": 4.8,
+   "real_qoq": 1.1,
+   "real_qoq_ann": 4.6,
    "real_yoy": 2.7,
    "nominal_qoq": 1.2,
-   "nominal_qoq_ann": 4.7,
-   "nominal_yoy": 2.6
+   "nominal_qoq_ann": 4.8,
+   "nominal_yoy": 2.5
   },
   {
    "date": "2022-01-01",
    "real_qoq": -0.4,
-   "real_qoq_ann": -1.8,
+   "real_qoq_ann": -1.6,
    "real_yoy": 1.1,
    "nominal_qoq": 0.0,
-   "nominal_qoq_ann": 0.0,
+   "nominal_qoq_ann": 0.1,
    "nominal_yoy": 1.8
   },
   {
@@ -1036,8 +1036,8 @@
    "real_qoq": 1.0,
    "real_qoq_ann": 3.9,
    "real_yoy": 1.8,
-   "nominal_qoq": 0.6,
-   "nominal_qoq_ann": 2.4,
+   "nominal_qoq": 0.5,
+   "nominal_qoq_ann": 2.1,
    "nominal_yoy": 1.8
   },
   {
@@ -1046,162 +1046,162 @@
    "real_qoq_ann": -1.0,
    "real_yoy": 1.5,
    "nominal_qoq": -0.2,
-   "nominal_qoq_ann": -0.9,
+   "nominal_qoq_ann": -0.7,
    "nominal_yoy": 1.5
   },
   {
    "date": "2022-10-01",
-   "real_qoq": 0.5,
-   "real_qoq_ann": 1.9,
-   "real_yoy": 0.6,
-   "nominal_qoq": 2.1,
-   "nominal_qoq_ann": 8.8,
+   "real_qoq": 0.4,
+   "real_qoq_ann": 1.8,
+   "real_yoy": 0.7,
+   "nominal_qoq": 2.2,
+   "nominal_qoq_ann": 9.0,
    "nominal_yoy": 2.4
   },
   {
    "date": "2023-01-01",
-   "real_qoq": 0.9,
-   "real_qoq_ann": 3.5,
-   "real_yoy": 2.1,
+   "real_qoq": 0.7,
+   "real_qoq_ann": 2.9,
+   "real_yoy": 1.9,
    "nominal_qoq": 2.1,
    "nominal_qoq_ann": 8.6,
    "nominal_yoy": 4.9
   },
   {
    "date": "2023-04-01",
-   "real_qoq": 0.1,
-   "real_qoq_ann": 0.3,
+   "real_qoq": 0.2,
+   "real_qoq_ann": 0.9,
    "real_yoy": 1.2,
    "nominal_qoq": 1.8,
    "nominal_qoq_ann": 7.4,
-   "nominal_yoy": 5.8
+   "nominal_yoy": 5.9
   },
   {
    "date": "2023-07-01",
-   "real_qoq": -1.2,
-   "real_qoq_ann": -4.7,
+   "real_qoq": -1.1,
+   "real_qoq_ann": -4.4,
    "real_yoy": 0.2,
-   "nominal_qoq": 0.1,
-   "nominal_qoq_ann": 0.4,
-   "nominal_yoy": 6.4
+   "nominal_qoq": 0.2,
+   "nominal_qoq_ann": 0.8,
+   "nominal_yoy": 6.5
   },
   {
    "date": "2023-10-01",
-   "real_qoq": 0.4,
-   "real_qoq_ann": 1.6,
-   "real_yoy": 0.1,
-   "nominal_qoq": 1.1,
-   "nominal_qoq_ann": 4.3,
-   "nominal_yoy": 5.0
+   "real_qoq": 0.5,
+   "real_qoq_ann": 1.8,
+   "real_yoy": 0.2,
+   "nominal_qoq": 1.2,
+   "nominal_qoq_ann": 5.0,
+   "nominal_yoy": 5.3
   },
   {
    "date": "2024-01-01",
-   "real_qoq": -0.1,
-   "real_qoq_ann": -0.3,
-   "real_yoy": -0.9,
-   "nominal_qoq": -0.4,
-   "nominal_qoq_ann": -1.5,
-   "nominal_yoy": 2.6
+   "real_qoq": 0.3,
+   "real_qoq_ann": 1.2,
+   "real_yoy": -0.2,
+   "nominal_qoq": -0.0,
+   "nominal_qoq_ann": -0.0,
+   "nominal_yoy": 3.3
   },
   {
    "date": "2024-04-01",
-   "real_qoq": -0.1,
-   "real_qoq_ann": -0.3,
-   "real_yoy": -0.9,
+   "real_qoq": 0.0,
+   "real_qoq_ann": 0.0,
+   "real_yoy": -0.3,
    "nominal_qoq": 1.8,
-   "nominal_qoq_ann": 7.5,
-   "nominal_yoy": 2.7
+   "nominal_qoq_ann": 7.3,
+   "nominal_yoy": 3.3
   },
   {
    "date": "2024-07-01",
-   "real_qoq": 0.9,
-   "real_qoq_ann": 3.5,
-   "real_yoy": 1.1,
+   "real_qoq": 0.8,
+   "real_qoq_ann": 3.3,
+   "real_yoy": 1.6,
    "nominal_qoq": 1.3,
    "nominal_qoq_ann": 5.3,
-   "nominal_yoy": 3.8
+   "nominal_yoy": 4.4
   },
   {
    "date": "2024-10-01",
    "real_qoq": 0.3,
-   "real_qoq_ann": 1.2,
-   "real_yoy": 0.9,
-   "nominal_qoq": 1.2,
-   "nominal_qoq_ann": 5.0,
-   "nominal_yoy": 3.9
+   "real_qoq_ann": 1.1,
+   "real_yoy": 1.3,
+   "nominal_qoq": 1.3,
+   "nominal_qoq_ann": 5.4,
+   "nominal_yoy": 4.4
   },
   {
    "date": "2025-01-01",
-   "real_qoq": 0.5,
-   "real_qoq_ann": 2.1,
-   "real_yoy": 1.6,
-   "nominal_qoq": 0.9,
-   "nominal_qoq_ann": 3.6,
+   "real_qoq": 0.4,
+   "real_qoq_ann": 1.4,
+   "real_yoy": 1.5,
+   "nominal_qoq": 0.8,
+   "nominal_qoq_ann": 3.2,
    "nominal_yoy": 5.3
   },
   {
    "date": "2025-04-01",
-   "real_qoq": 0.2,
-   "real_qoq_ann": 0.8,
-   "real_yoy": 2.0,
-   "nominal_qoq": 1.8,
-   "nominal_qoq_ann": 7.2,
-   "nominal_yoy": 5.4
+   "real_qoq": 0.6,
+   "real_qoq_ann": 2.2,
+   "real_yoy": 2.1,
+   "nominal_qoq": 2.0,
+   "nominal_qoq_ann": 8.1,
+   "nominal_yoy": 5.5
   },
   {
    "date": "2025-07-01",
-   "real_qoq": -0.4,
-   "real_qoq_ann": -1.5,
-   "real_yoy": 0.6,
-   "nominal_qoq": 0.2,
-   "nominal_qoq_ann": 0.8,
-   "nominal_yoy": 4.1
+   "real_qoq": -0.2,
+   "real_qoq_ann": -0.9,
+   "real_yoy": 0.9,
+   "nominal_qoq": 0.3,
+   "nominal_qoq_ann": 1.2,
+   "nominal_yoy": 4.5
   },
   {
    "date": "2025-10-01",
    "real_qoq": 0.3,
-   "real_qoq_ann": 1.1,
-   "real_yoy": 0.5,
-   "nominal_qoq": 1.1,
-   "nominal_qoq_ann": 4.4,
-   "nominal_yoy": 3.8
+   "real_qoq_ann": 1.0,
+   "real_yoy": 0.8,
+   "nominal_qoq": 1.2,
+   "nominal_qoq_ann": 5.1,
+   "nominal_yoy": 4.2
   },
   {
    "date": "2026-01-01",
    "real_qoq": 0.5,
-   "real_qoq_ann": 1.9,
-   "real_yoy": 0.7,
-   "nominal_qoq": 0.7,
-   "nominal_qoq_ann": 2.9,
-   "nominal_yoy": 3.8
+   "real_qoq_ann": 2.0,
+   "real_yoy": 1.2,
+   "nominal_qoq": 0.8,
+   "nominal_qoq_ann": 3.4,
+   "nominal_yoy": 4.5
   },
   {
    "date": "2026-04-01",
-   "real_qoq": 0.4,
-   "real_qoq_ann": 1.7,
-   "real_yoy": 0.9,
-   "nominal_qoq": 1.4,
-   "nominal_qoq_ann": 5.9,
-   "nominal_yoy": 3.6
+   "real_qoq": 0.6,
+   "real_qoq_ann": 2.2,
+   "real_yoy": 1.1,
+   "nominal_qoq": 1.3,
+   "nominal_qoq_ann": 5.2,
+   "nominal_yoy": 3.7
   },
   {
    "date": "2026-07-01",
-   "real_qoq": -0.0,
-   "real_qoq_ann": -0.1,
+   "real_qoq": -0.2,
+   "real_qoq_ann": -0.8,
    "real_yoy": 1.1,
-   "nominal_qoq": 0.4,
-   "nominal_qoq_ann": 1.6,
+   "nominal_qoq": 0.3,
+   "nominal_qoq_ann": 1.0,
    "nominal_yoy": 3.6
   }
  ],
  "latest": {
   "real_qoq": {
    "date": "2026-07-01",
-   "value": -0.0
+   "value": -0.2
   },
   "real_qoq_ann": {
    "date": "2026-07-01",
-   "value": -0.1
+   "value": -0.8
   },
   "real_yoy": {
    "date": "2026-07-01",
@@ -1209,11 +1209,11 @@
   },
   "nominal_qoq": {
    "date": "2026-07-01",
-   "value": 0.4
+   "value": 0.3
   },
   "nominal_qoq_ann": {
    "date": "2026-07-01",
-   "value": 1.6
+   "value": 1.0
   },
   "nominal_yoy": {
    "date": "2026-07-01",

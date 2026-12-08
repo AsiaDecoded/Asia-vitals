@@ -1,16 +1,16 @@
 {
- "code": "J2026-09",
- "label": "JCI to Sep 2026 (SEKI III.3)",
- "latest_month": "2026-09",
- "last_modified": "Tue, 03 Nov 2026 10:51:47 GMT",
+ "code": "J2026-10",
+ "label": "JCI to Oct 2026 (SEKI III.3)",
+ "latest_month": "2026-10",
+ "last_modified": "Thu, 03 Dec 2026 02:28:54 GMT",
  "table": "SEKI III.3",
- "processed_at": "2026-11-06T04:06:41Z",
- "rows": 353,
+ "processed_at": "2026-12-08T11:03:50Z",
+ "rows": 354,
  "warnings": [
   "22 months not in SEKI III.3: 2004-01..2005-11"
  ],
- "fingerprint": "f68c938ea9e2c887",
- "long_rows": 353,
+ "fingerprint": "a70ed1f59586b832",
+ "long_rows": 354,
  "history": [
   {
    "code": "J2026-08",
@@ -19,6 +19,10 @@
   {
    "code": "J2026-09",
    "processed_at": "2026-11-06T04:06:41Z"
+  },
+  {
+   "code": "J2026-10",
+   "processed_at": "2026-12-08T11:03:50Z"
   }
  ]
 }
