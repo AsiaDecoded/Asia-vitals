@@ -355,14 +355,15 @@
       if (lo + n * st >= g1) { yr = d3.scaleLinear([lo, lo + n * st], [y(lt[0]), y(lt[n])]); break; }
     }
     svg.append('g').selectAll('line').data(lt).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
-    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(lt).tickSize(0).tickPadding(8).tickFormat(d3.format('.1f')));
-    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
+    // annual change on the left axis, units on the right (at your request)
     const rt = d3.range(n + 1).map((i) => yr.domain()[0] + i * (yr.domain()[1] - yr.domain()[0]) / n);
-    const yb = svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yr).tickValues(rt).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yr).tickValues(rt).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
+    const yb = svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(y).tickValues(lt).tickSize(0).tickPadding(8).tickFormat(d3.format('.1f')));
     yb.attr('font-size', null).attr('font-family', null); yb.select('.domain').attr('stroke', '#495057');
     // no legend: the unit labels carry the series colours
-    svg.append('text').attr('x', 0).attr('y', m.t - 10).attr('fill', '#0C84FF').text('Million units');
-    svg.append('text').attr('x', W).attr('y', m.t - 10).attr('text-anchor', 'end').attr('fill', '#EE7008').text('% y/y');
+    svg.append('text').attr('x', 0).attr('y', m.t - 10).attr('fill', '#EE7008').text('% y/y');
+    svg.append('text').attr('x', W).attr('y', m.t - 10).attr('text-anchor', 'end').attr('fill', '#0C84FF').text('Million units');
     const step = [1, 2, 5, 10].find((k) => k * x.step() >= 40) || 10;
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
