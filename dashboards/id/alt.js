@@ -258,11 +258,73 @@
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
+  // Chart 2: open unemployment rate, BPS Sakernas, as published: February and August each year, also May and
+  // November from 2025. Each survey is a point; the line joins them.
+  J.state.unOff = J.state.unOff || {};
+  function unempChart() {
+    const box = document.getElementById('a-unemp-chart');
+    if (!box) return;
+    const D = dash.data('id_cons_monthly');
+    if (bad(D)) { box.replaceChildren(); return; }
+    if (D.status !== 'ok') return;
+    const dt = (d) => new Date(d + 'T00:00:00Z');
+    const all = D.data.filter((r) => r.indicator === 'unemployment' && r.value !== '' && r.value != null)
+      .map((r) => ({ date: String(r.date).slice(0, 10), v: +r.value })).filter((r) => isFinite(r.v)).sort((p, q) => (p.date < q.date ? -1 : 1));
+    const rows = J.slice(all, 'a-unemp');
+    const C = { key: 'un', name: 'Unemployment rate', color: '#BD1B21' };
+    const lg = document.getElementById('a-unemp-legend');
+    if (lg) {
+      lg.replaceChildren();
+      const on = !J.state.unOff.un;
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ad-chk'; bt.setAttribute('aria-pressed', String(on));
+      bt.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${C.color}"></span>`;
+      bt.append(document.createTextNode(C.name));
+      bt.addEventListener('click', () => { J.state.unOff.un = on; unempChart(); });
+      lg.appendChild(bt);
+    }
+    box.replaceChildren();
+    if (J.state.unOff.un || rows.length < 2) return;
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
+    const t0 = dt(rows[0].date), t1 = dt(rows[rows.length - 1].date);
+    const x = d3.scaleUtc([t0, t1], [m.l, W - m.r]);
+    const y = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.v)), d3.max(rows, (r) => r.v)], [H - m.b, m.t]).nice(6);
+    svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
+    svg.append('text').attr('x', 0).attr('y', m.t - 10).text('% of labour force');
+    const y0 = t0.getUTCFullYear() + (t0.getUTCMonth() === 0 ? 0 : 1), y1 = t1.getUTCFullYear();
+    const pxYear = (W - m.l - m.r) / Math.max(1, (t1 - t0) / 3.156e10), step = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
+    d3.range(y0, y1 + 1).forEach((yy) => {
+      const px = x(Date.UTC(yy, 0, 1)), major = (yy - y0) % step === 0;
+      xa.append('line').attr('x1', px).attr('x2', px).attr('y2', major ? 5 : 2.5).attr('stroke', '#495057');
+      if (major) xa.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(yy);
+    });
+    svg.append('path').attr('d', d3.line().x((r) => x(dt(r.date))).y((r) => y(r.v))(rows)).attr('fill', 'none').attr('stroke', C.color).attr('stroke-width', 2);
+    if ((W - m.l - m.r) / rows.length >= 14) {
+      svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(dt(r.date))).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', C.color);
+    }
+    const card = document.getElementById('a-unemp'), tip = J.tip(card);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none');
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx] = d3.pointer(ev), t = x.invert(mx);
+        const r = rows.reduce((a, c) => (Math.abs(dt(c.date) - t) < Math.abs(dt(a.date) - t) ? c : a));
+        rule.attr('display', null).attr('x1', x(dt(r.date))).attr('x2', x(dt(r.date)));
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, null, [[C.color, `${C.name}: `, `${f2(r.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
+  }
+
   J.redrawAlt = () => {
     const pg = document.getElementById('alt');
     if (!pg || pg.hidden) return;
     consTable();
     confChart();
+    unempChart();
   };
   dash.onData(() => J.redrawAlt());
 })();
