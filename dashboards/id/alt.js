@@ -163,8 +163,8 @@
   J.state.confOff = J.state.confOff || {};
   const CONF = [
     { key: 'confidence', name: 'Consumer confidence (left)', color: '#1A2564', axis: 'l', field: 'value' },
-    { key: 'retail', name: 'Retail sales (right)', color: '#EE7008', axis: 'r', field: 'yoy' },
-    { key: 'credit_real', name: 'Consumer credit (right)', color: '#0C84FF', axis: 'r', field: 'yoy' },
+    { key: 'retail', name: 'Real retail sales (right)', color: '#EE7008', axis: 'r', field: 'yoy' },
+    { key: 'credit_real', name: 'Real consumer credit (right)', color: '#0C84FF', axis: 'r', field: 'yoy' },
   ];
   function confChart() {
     const box = document.getElementById('a-conf-chart');
@@ -260,7 +260,7 @@
           .sort((a, b) => Math.abs(yOf(a.c)(a.r.v) - my) - Math.abs(yOf(b.c)(b.r.v) - my))[0];
         if (!hit) { tip.style.display = 'none'; return; }
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, null, [[hit.c.color, `${hit.c.name.replace(/ \((left|right)\)$/, '')}${hit.c.axis === 'r' ? ', real, y/y' : ''}: `, f1(hit.r.v) + (hit.c.axis === 'r' ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, null, [[hit.c.color, `${hit.c.name.replace(/ \((left|right)\)$/, '')}${hit.c.axis === 'r' ? ', y/y' : ''}: `, f1(hit.r.v) + (hit.c.axis === 'r' ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
