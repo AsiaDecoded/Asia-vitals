@@ -85,6 +85,11 @@ def bi_text(kind, y, m, misses, retry):
     return t
 
 
+def nxt(y, m, n):
+    t = y * 12 + m - 1 + n
+    return t // 12, t % 12 + 1
+
+
 def bi_series(misses, start=2017):
     """Retail sales (level, y/y) and consumer confidence from the report PDFs, walking back from the latest month:
     a report is read only for a month that later reports do not already cover; later reports win."""
@@ -94,10 +99,21 @@ def bi_series(misses, start=2017):
     ipr, ipr_y, ikk = {}, {}, {}
     for y, m in reversed(months):
         d = f"{y}-{m:02d}"
-        if (y, m) in recent or d not in ipr_y:
-            t = bi_text("SPE", y, m, misses, (y, m) in recent)
+        if d < "2019-01" and d in ikk:
+            continue
+        # a report gives its own month only as BI's projection, so an uncovered month is read from the next reports
+        cands = [(y, m)] if (y, m) in recent else [] if d in ipr_y else [nxt(y, m, 1), nxt(y, m, 2), (y, m)]
+        for yy, mm in cands:
+            if d in ipr_y and (y, m) not in recent:
+                break
+            if (yy, mm) > (today.year, today.month):
+                continue
+            t = bi_text("SPE", yy, mm, misses, (yy, mm) in recent)
             if t:
                 lev, gr = bi_surveys.spe(t)
+                # reports before 2019 use older layouts whose years are not read reliably: keep 2019 on only
+                lev = {k: v for k, v in lev.items() if k >= "2019-01"}
+                gr = {k: v for k, v in gr.items() if k >= "2019-01"}
                 for k, v in lev.items():
                     ipr.setdefault(k, v)
                 for k, v in gr.items():
