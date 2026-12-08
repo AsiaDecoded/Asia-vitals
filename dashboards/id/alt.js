@@ -335,7 +335,7 @@
     const years = new Map();
     mon.forEach((v, k) => { const y = +k.slice(0, 4); const o = years.get(y) || { n: 0, v: 0 }; o.n += 1; o.v += v; years.set(y, o); });
     const all = Array.from(years.entries()).filter(([y, o]) => o.n === 12 || (y === ly && lm < 12)).sort((p, q) => p[0] - q[0])
-      .map(([y, o]) => ({ date: `${y}-01-01`, y, v: o.v / 1000, ytd: y === ly && lm < 12 }));
+      .map(([y, o]) => ({ date: `${y}-01-01`, y, v: o.v / 1e6, ytd: y === ly && lm < 12 }));
     const rows = J.slice(all, 'a-car');
     const C = { key: 'cars', name: 'Motor vehicle sales', color: '#0C84FF' };
     const lg = document.getElementById('a-car-legend');
@@ -356,9 +356,9 @@
     const x = d3.scaleBand(rows.map(lab), [m.l, W - m.r]).paddingInner(0.25).paddingOuter(0);
     const y = d3.scaleLinear([0, d3.max(rows, (r) => r.v)], [H - m.b, m.t]).nice(6);
     svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
-    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format(',.0f')));
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.1f')));
     ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
-    svg.append('text').attr('x', 0).attr('y', m.t - 10).text('Thousand units');
+    svg.append('text').attr('x', 0).attr('y', m.t - 10).text('Million units');
     const step = [1, 2, 5, 10].find((k) => k * x.step() >= 40) || 10;
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
@@ -366,7 +366,7 @@
     const n = rows.length, ytdAt = rows[n - 1].ytd ? n - 1 : -1;
     rows.forEach((r, i) => {
       const px = x(lab(r)) + x.bandwidth() / 2;
-      const show = i === ytdAt || (i % step === 0 && (ytdAt < 0 || (ytdAt - i) * x.step() >= 70));
+      const show = i === ytdAt || (i % step === 0 && (ytdAt < 0 || (ytdAt - i) * x.step() >= 90));
       xa.append('line').attr('x1', px).attr('x2', px).attr('y2', show ? 5 : 2.5).attr('stroke', '#495057');
       if (show) xa.append('text').attr('x', i === ytdAt ? Math.min(px, W - m.r - 2) : px).attr('y', 17).attr('text-anchor', i === ytdAt ? 'end' : 'middle').attr('dx', i === ytdAt ? x.bandwidth() / 2 : 0).text(lab(r));
     });
@@ -374,13 +374,13 @@
     svg.append('g').selectAll('rect').data(rows).join('rect')
       .attr('x', (r) => x(lab(r))).attr('width', x.bandwidth()).attr('y', (r) => y(r.v)).attr('height', (r) => y(0) - y(r.v)).attr('fill', C.color)
       .on('mousemove', (ev, r) => {
-        const lines = [[C.color, `${C.name}: `, d3.format(',.1f')(r.v)]];
+        const lines = [[C.color, `${C.name}: `, d3.format(',.0f')(r.v * 1000) + ' thousand']];
         if (r.ytd) {
           const prev = d3.range(1, lm + 1).map((mm) => mon.get(`${r.y - 1}-${String(mm).padStart(2, '0')}`));
           lines.push([null, 'Months: ', `Jan–${MON[lm - 1]}`]);
           if (prev.every((v) => v != null)) {
-            const pv = d3.sum(prev) / 1000;
-            lines.push([null, `Jan–${MON[lm - 1]} ${r.y - 1}: `, d3.format(',.1f')(pv)]);
+            const pv = d3.sum(prev) / 1e6;
+            lines.push([null, `Jan–${MON[lm - 1]} ${r.y - 1}: `, d3.format(',.0f')(pv * 1000) + ' thousand']);
             lines.push([null, 'Change: ', `${f1((r.v / pv - 1) * 100)}%`]);
           }
         }
