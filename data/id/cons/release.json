@@ -15,11 +15,11 @@
   "cars": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-08T05:29:37Z",
- "rows": 1701,
+ "processed_at": "2026-12-08T05:36:30Z",
+ "rows": 1691,
  "warnings": [],
- "fingerprint": "3bf0628ac461226c",
- "long_rows": 1701,
+ "fingerprint": "ddf9d98d0243f3e8",
+ "long_rows": 1691,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -36,7 +36,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-08T05:29:37Z"
+   "processed_at": "2026-12-08T05:36:30Z"
   }
  ]
 }

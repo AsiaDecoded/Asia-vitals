@@ -1317,17 +1317,6 @@ ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-06-01,225.0,"index, 2
 ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-07-01,224.9,"index, 2010 = 100",Bank Indonesia Retail Sales Survey,C2026-11
 ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-08-01,226.5,"index, 2010 = 100",Bank Indonesia Retail Sales Survey,C2026-11
 ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-09-01,219.5,"index, 2010 = 100",Bank Indonesia Retail Sales Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-01-01,120.5,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-02-01,125.9,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-03-01,129.3,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-04-01,129.1,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-05-01,123.3,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-06-01,126.2,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-07-01,128.8,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-08-01,124.6,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-09-01,123.1,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-10-01,127.1,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
-ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2017-11-01,134.1,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2019-08-01,123.1,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2019-09-01,121.8,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2019-10-01,118.4,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
@@ -1380,6 +1369,7 @@ ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2023-08-01,125.2,index 
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2023-09-01,121.7,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2023-10-01,124.3,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2023-11-01,123.6,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
+ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2023-12-01,123.8,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2024-01-01,125.0,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2024-02-01,123.1,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2024-03-01,123.8,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
