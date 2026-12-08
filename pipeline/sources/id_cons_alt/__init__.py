@@ -102,12 +102,21 @@ def bi_series(misses, start=2017):
     months = [(y, m) for y in range(start, today.year + 1) for m in range(1, 13) if (y, m) <= (today.year, today.month)]
     recent = set(months[-4:])
     ipr, ipr_y, ikk = {}, {}, {}
+    # reports already cached are read first, newest first (a report covers up to about 33 earlier months)
+    for f in sorted(RAWBI.glob("SPE-*.txt.gz"), reverse=True):
+        lev, gr = bi_surveys.spe(gzip.decompress(f.read_bytes()).decode("utf-8"))
+        for k, v in lev.items():
+            if k >= "2016-01":
+                ipr.setdefault(k, v)
+        for k, v in gr.items():
+            if k >= "2016-01":
+                ipr_y.setdefault(k, v)
     for y, m in reversed(months):
         d = f"{y}-{m:02d}"
         if d < "2016-01":
             continue
         # a report gives its own month only as BI's projection, so an uncovered month is read from the next reports
-        cands = [(y, m)] if (y, m) in recent else [] if d in ipr_y else [nxt(y, m, 1), nxt(y, m, 2), (y, m)]
+        cands = [(y, m)] if (y, m) in recent and not (RAWBI / f"SPE-{y}-{m:02d}.txt.gz").exists() else [] if d in ipr_y else [nxt(y, m, 1), nxt(y, m, 2), (y, m)]
         for yy, mm in cands:
             if d in ipr_y and (y, m) not in recent:
                 break
