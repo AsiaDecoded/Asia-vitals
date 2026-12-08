@@ -1472,6 +1472,32 @@ ID,cons_hf,layoffs,Layoffs,level,,M,2026-08-01,10322.0,persons,Ministry of Manpo
 ID,cons_hf,layoffs,Layoffs,level,,M,2026-09-01,6331.0,persons,Ministry of Manpower (Kemnaker),C2026-11
 ID,cons_hf,layoffs,Layoffs,level,,M,2026-10-01,4499.0,persons,Ministry of Manpower (Kemnaker),C2026-11
 ID,cons_hf,layoffs,Layoffs,level,,M,2026-11-01,460.0,persons,Ministry of Manpower (Kemnaker),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2015-02-01,1981725.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2015-08-01,2069306.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2016-02-01,2180577.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2016-08-01,2552962.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2017-02-01,2702590.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2017-08-01,2742621.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2018-02-01,2654070.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2018-08-01,2829130.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2019-02-01,2791517.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2019-08-01,2913897.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2020-02-01,2917497.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2020-08-01,2756345.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2021-02-01,2860630.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2021-08-01,2736463.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2022-02-01,2892537.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2022-08-01,3070756.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2023-02-01,2944541.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2023-08-01,3178227.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2024-02-01,3040719.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2024-08-01,3267618.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2025-02-01,3094818.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2025-08-01,3331012.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2025-11-01,3328775.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2026-02-01,3287675.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2026-05-01,3388976.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
+ID,cons_hf,wages_real,"Wages, real",level,,M,2026-08-01,3415988.0,Rp a month (nominal); yoy real,BPS Sakernas / CPI (calculated),C2026-11
 ID,cons_hf,credit_real,"Consumer credit, real",level,,M,2010-01-01,466093.7,Rp billion at CPI prices,Bank Indonesia SEKI I.10 / CPI (calculated),C2026-11
 ID,cons_hf,credit_real,"Consumer credit, real",level,,M,2010-02-01,475171.8,Rp billion at CPI prices,Bank Indonesia SEKI I.10 / CPI (calculated),C2026-11
 ID,cons_hf,credit_real,"Consumer credit, real",level,,M,2010-03-01,476292.8,Rp billion at CPI prices,Bank Indonesia SEKI I.10 / CPI (calculated),C2026-11

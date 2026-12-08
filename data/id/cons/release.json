@@ -10,15 +10,16 @@
   "retail": "2026-09",
   "confidence": "2026-11",
   "unemployment": "2026-08",
+  "wages_real": "2026-08",
   "layoffs": "2026-11",
   "cars": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-08T05:18:27Z",
- "rows": 1675,
+ "processed_at": "2026-12-08T05:29:37Z",
+ "rows": 1701,
  "warnings": [],
- "fingerprint": "068daa7e2dfeb512",
- "long_rows": 1675,
+ "fingerprint": "3bf0628ac461226c",
+ "long_rows": 1701,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -35,7 +36,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-08T05:18:27Z"
+   "processed_at": "2026-12-08T05:29:37Z"
   }
  ]
 }
