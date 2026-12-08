@@ -123,11 +123,20 @@ def bi_series(misses, start=2017):
                     ipr.setdefault(k, v)
                 for k, v in gr.items():
                     ipr_y.setdefault(k, v)
-        if (y, m) in recent or d not in ikk:
-            t = bi_text("SK", y, m, misses, (y, m) in recent)
-            if t:
-                for k, v in bi_surveys.sk(t, y, m).items():
-                    ikk.setdefault(k, v)
+        # consumer survey: kept from Aug 2019 (2018-19 reports are scanned images; the 2017 table layout misreads);
+        # an uncovered month is also looked for in the next two reports' tables
+        if d >= "2019-08":
+            cands = [(y, m)] if (y, m) in recent else [] if d in ikk else [(y, m), nxt(y, m, 1), nxt(y, m, 2)]
+            for yy, mm in cands:
+                if d in ikk and (y, m) not in recent:
+                    break
+                if (yy, mm) > (today.year, today.month):
+                    continue
+                t = bi_text("SK", yy, mm, misses, (yy, mm) in recent)
+                if t:
+                    for k, v in bi_surveys.sk(t, yy, mm).items():
+                        if k >= "2019-08":
+                            ikk.setdefault(k, v)
     return ipr, ipr_y, ikk
 
 

@@ -187,7 +187,7 @@
   const pageRedraw = () => {
     const pg = Array.from(document.querySelectorAll('.jg-page')).find((n) => !n.hidden);
     const id = pg ? pg.id : '';
-    const f = { gdp: 'redrawGdp', inflation: 'redrawCpi', fiscal: 'redrawFiscal', financial: 'redrawFinancial', trade: 'redrawTrade' }[id];
+    const f = { gdp: 'redrawGdp', inflation: 'redrawCpi', fiscal: 'redrawFiscal', financial: 'redrawFinancial', trade: 'redrawTrade', alt: 'redrawAlt' }[id];
     try { if (f && J[f]) J[f](); } catch (e) { /* best effort */ }
   };
   // Redraw the chart at the chosen layout width (and chart height for a shape), capture it, then put the page back.
