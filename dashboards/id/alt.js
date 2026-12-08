@@ -319,8 +319,8 @@
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
-  // Chart 2: motor vehicle wholesales (Gaikindo), annual totals of the monthly figures (bars, left axis) and their
-  // annual change (line, right axis), both calculated. The current year is year to date and its change is against
+  // Chart 2: motor vehicle wholesales (Gaikindo), annual totals of the monthly figures or their annual change
+  // (toggle), both calculated. The current year is year to date and its change is against
   // the same months a year earlier.
   function carChart() {
     const box = document.getElementById('a-car-chart');
@@ -341,64 +341,56 @@
     const rows = J.slice(all, 'a-car');
     box.replaceChildren();
     if (!rows.length) return;
-    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 40, b: 26, l: 40 };
+    // one view at a time (toggle): Level, bars in million units; Annual change, bars in % y/y with a zero line
+    const chg = J.state.carView === 'g';
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
     const lab = (r) => (r.ytd ? `${r.y} YTD` : String(r.y));
+    const val = (r) => (chg ? r.g : r.v);
+    const pts = rows.filter((r) => val(r) != null);
     const x = d3.scaleBand(rows.map(lab), [m.l, W - m.r]).paddingInner(0.25).paddingOuter(0);
-    const y = d3.scaleLinear([0, d3.max(rows, (r) => r.v)], [H - m.b, m.t]).nice(6);
-    const lt = y.ticks(6), n = lt.length - 1;
-    const G = rows.filter((r) => r.g != null).map((r) => r.g);
-    let yr = d3.scaleLinear([Math.min(0, d3.min(G) || 0), Math.max(0, d3.max(G) || 1)], [H - m.b, m.t]).nice(6);
-    const [g0, g1] = yr.domain();
-    for (const st of [5, 10, 20, 25, 50, 100]) {  // right axis on the left grid: same number of intervals, round step
-      const lo = Math.floor(Math.min(0, g0) / st) * st;
-      if (lo + n * st >= g1) { yr = d3.scaleLinear([lo, lo + n * st], [y(lt[0]), y(lt[n])]); break; }
-    }
-    svg.append('g').selectAll('line').data(lt).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
-    // annual change on the left axis, units on the right (at your request)
-    const rt = d3.range(n + 1).map((i) => yr.domain()[0] + i * (yr.domain()[1] - yr.domain()[0]) / n);
-    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yr).tickValues(rt).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+    const y = d3.scaleLinear([Math.min(0, d3.min(pts, val)), Math.max(0, d3.max(pts, val))], [H - m.b, m.t]).nice(6);
+    svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format(chg ? '.0f' : '.1f')));
     ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
-    const yb = svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(y).tickValues(lt).tickSize(0).tickPadding(8).tickFormat(d3.format('.1f')));
-    yb.attr('font-size', null).attr('font-family', null); yb.select('.domain').attr('stroke', '#495057');
-    // no legend: the unit labels carry the series colours
-    svg.append('text').attr('x', 0).attr('y', m.t - 10).attr('fill', '#EE7008').text('% y/y');
-    svg.append('text').attr('x', W).attr('y', m.t - 10).attr('text-anchor', 'end').attr('fill', '#0C84FF').text('Million units');
+    svg.append('text').attr('x', 0).attr('y', m.t - 10).text(chg ? '% y/y' : 'Million units');
     const step = [1, 2, 5, 10].find((k) => k * x.step() >= 40) || 10;
-    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    const xa = svg.append('g').attr('transform', `translate(0,${y(0)})`);
+    const xb = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
     // labels every step years from the first; the YTD bar is always labelled, and a regular label too close to it is dropped
     const nn = rows.length, ytdAt = rows[nn - 1].ytd ? nn - 1 : -1;
     rows.forEach((r, i) => {
       const px = x(lab(r)) + x.bandwidth() / 2;
       const show = i === ytdAt || (i % step === 0 && (ytdAt < 0 || (ytdAt - i) * x.step() >= 90));
-      xa.append('line').attr('x1', px).attr('x2', px).attr('y2', show ? 5 : 2.5).attr('stroke', '#495057');
-      if (show) xa.append('text').attr('x', px).attr('y', 17).attr('text-anchor', i === ytdAt ? 'end' : 'middle').attr('dx', i === ytdAt ? x.bandwidth() / 2 : 0).text(lab(r));
+      xb.append('line').attr('x1', px).attr('x2', px).attr('y2', show ? 5 : 2.5).attr('stroke', '#495057');
+      if (show) xb.append('text').attr('x', px).attr('y', 17).attr('text-anchor', i === ytdAt ? 'end' : 'middle').attr('dx', i === ytdAt ? x.bandwidth() / 2 : 0).text(lab(r));
     });
+    if (chg) xb.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
     const card = document.getElementById('a-car'), tip = J.tip(card);
-    const tipFor = (ev, r, which) => {
-      const lines = which === 'g'
-        ? [['#EE7008', 'Annual change: ', `${f1(r.g)}%`]]
-        : [['#0C84FF', 'Motor vehicle sales: ', `${d3.format(',.0f')(r.v * 1000)} thousand`]];
-      if (r.ytd) {
-        lines.push([null, 'Months: ', `Jan–${MON[lm - 1]}`]);
-        if (r.pv != null) lines.push([null, `Jan–${MON[lm - 1]} ${r.y - 1}: `, `${d3.format(',.0f')(r.pv * 1000)} thousand`]);
-      }
-      const cr = card.getBoundingClientRect();
-      J.showTip(card, tip, null, lines, ev.clientX - cr.left, ev.clientY - cr.top);
-    };
-    svg.append('g').selectAll('rect').data(rows).join('rect')
-      .attr('x', (r) => x(lab(r))).attr('width', x.bandwidth()).attr('y', (r) => y(r.v)).attr('height', (r) => y(0) - y(r.v)).attr('fill', '#0C84FF')
-      .on('mousemove', (ev, r) => tipFor(ev, r, 'v')).on('mouseleave', () => { tip.style.display = 'none'; });
-    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yr(0)).attr('y2', yr(0)).attr('stroke', '#495057');
-    const gr = rows.filter((r) => r.g != null);
-    const cx = (r) => x(lab(r)) + x.bandwidth() / 2;
-    svg.append('path').attr('d', d3.line().x(cx).y((r) => yr(r.g))(gr)).attr('fill', 'none').attr('stroke', '#EE7008').attr('stroke-width', 2);
-    if (x.step() >= 14) {
-      svg.append('g').selectAll('circle').data(gr).join('circle').attr('cx', cx).attr('cy', (r) => yr(r.g)).attr('r', 2.5).attr('fill', '#EE7008')
-        .on('mousemove', (ev, r) => tipFor(ev, r, 'g')).on('mouseleave', () => { tip.style.display = 'none'; });
-    }
+    svg.append('g').selectAll('rect').data(pts).join('rect')
+      .attr('x', (r) => x(lab(r))).attr('width', x.bandwidth())
+      .attr('y', (r) => Math.min(y(0), y(val(r)))).attr('height', (r) => Math.abs(y(0) - y(val(r)))).attr('fill', '#0C84FF')
+      .on('mousemove', (ev, r) => {
+        const lines = chg ? [['#0C84FF', 'Annual change: ', `${f1(r.g)}%`]] : [['#0C84FF', 'Motor vehicle sales: ', `${d3.format(',.0f')(r.v * 1000)} thousand`]];
+        if (r.ytd) {
+          lines.push([null, 'Months: ', `Jan–${MON[lm - 1]}`]);
+          if (r.pv != null) lines.push([null, `Jan–${MON[lm - 1]} ${r.y - 1}: `, `${d3.format(',.0f')(r.pv * 1000)} thousand`]);
+        }
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, null, lines, ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { tip.style.display = 'none'; });
   }
+  (function () {
+    const el = document.getElementById('a-car-seg'); if (!el) return;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      J.state.carView = b.dataset.v;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      carChart();
+    });
+  })();
 
   J.redrawAlt = () => {
     const pg = document.getElementById('alt');
