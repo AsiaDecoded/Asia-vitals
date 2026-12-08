@@ -224,8 +224,17 @@ def ikk_ceic():
 
 
 def unemployment():
-    """{YYYY-MM: rate}: var 1953 (Feb, Aug, 2011-) and var 2560 (quarterly, 2025-; wins). Both as published."""
+    """{YYYY-MM: rate}: var 543 (row INDONESIA: annual 1986-2004, dated August; Feb and Aug from 2005),
+    var 1953 (Feb, Aug, 2011-) and var 2560 (quarterly, 2025-; wins). All as published; overlaps must agree."""
     out = {}
+    _, recs = bps.var_data(543)
+    for r in recs:
+        if str(r.get("vervar_label", "")).strip().upper() != "INDONESIA" or r.get("value") is None:
+            continue
+        lab = (r["turtahun_label"] or "").strip().lower()
+        m = 8 if lab == "tahunan" else MON_ID.get(lab)
+        if m:
+            out[f"{r['year']}-{m:02d}"] = r["value"]
     for vid in (1953, 2560):
         _, recs = bps.var_data(vid)
         for r in recs:
