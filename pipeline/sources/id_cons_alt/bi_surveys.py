@@ -125,11 +125,22 @@ def month_tables(text):
             prev = m
             dates.append((f"{y}-{m:02d}", proj))
         rows = {}
-        for ln2 in lines[i + 1:i + 40]:
+        block = lines[i + 1:i + 40]
+        for k, ln2 in enumerate(block):
             if month_header(ln2):
                 break
             m = re.match(r"\s*(-?\s*[A-Za-z][A-Za-z&/,.()\- ]*?)\s{2,}(\(?-?\d.*)$", ln2)
             if not m:
+                # a long label printed above and below its numbers ("- 133,7 ..." between two label lines)
+                m2 = re.match(r"\s*-\s+(\(?-?\d.*)$", ln2)
+                if not m2:
+                    continue
+                above = block[k - 1].strip() if k else ""
+                below = block[k + 1].strip() if k + 1 < len(block) else ""
+                label = f"{above} {below}".strip()
+                vals = [num(t) for t in NUM.findall(m2.group(1))]
+                if label and len(vals) >= len(dates):
+                    rows[re.sub(r"\s+", " ", label).strip(" -")] = vals[:len(dates)]
                 continue
             vals = [num(t) for t in NUM.findall(m.group(2))]
             if len(vals) >= len(dates):
@@ -178,4 +189,71 @@ def sk(text, y, m):
         raise ValueError(f"SK {k}: table {out[k]} vs text {narr}")
     if narr is not None:
         out[k] = narr
+    return out
+
+
+# Consumer survey sub-indices. IKK = mean(IKE, IEK); IEK = mean(IEP, IEKLK, IEKU) (BI's method), which is used to
+# check every component value read from text.
+SUB = ("ike", "iek", "iep", "ieklk", "ieku")
+# table row names (with or without codes; older reports have no codes and one misspells "Ekespektasi")
+ROWS = [("ike", r"kondisi ekonomi saat ini"), ("iek", r"ek[e]?spektasi (konsumen|kondisi ekonomi)"), ("iep", r"ekspektasi penghasilan"),
+        ("ieklk", r"ekspektasi ketersediaan lapangan kerja"), ("ieku", r"ekspektasi kegiatan usaha")]
+# words or codes that name a component in the report's paragraphs
+ANCH = {"iep": r"\(IEP\)|ekspektasi penghasilan", "ieklk": r"\(IEKLK\)|ekspektasi ketersediaan", "ieku": r"\(IEKU\)|ekspektasi kegiatan usaha"}
+
+
+def sk_sub(text, y, m):
+    """{code: {YYYY-MM: value}} for IKE, IEK, IEP, IEKLK, IEKU: table 1 rows where printed as text, else the
+    report's paragraphs (components kept only where IEK = their mean within 0.15)."""
+    out = {k: {} for k in SUB}
+    for t in month_tables(text):
+        if "Indeks Keyakinan Konsumen (IKK)" not in t["rows"]:
+            continue
+        for lab, v in t["rows"].items():
+            low = lab.lower()
+            for code, pat in ROWS:
+                if re.search(pat, low) and not out[code]:
+                    out[code] = {d: x for (d, _), x in zip(t["dates"], v)}
+        break
+    key = f"{y}-{m:02d}"
+    if all(key in out[c] for c in SUB):
+        return out
+    flat = re.sub(r"\s+", " ", text[:20000])
+    flat = re.sub(r"(\d) ,(\d)", r"\1,\2", flat).replace("masing -masing", "masing-masing").replace("masing- masing", "masing-masing")
+    mm = re.search(r"\(IKE\) dan Indeks Ekspektasi Konsumen \(IEK\) masing-masing tercatat sebesar (\d+,\d) dan (\d+,\d)", flat)
+    if not mm:
+        return out
+    ike, iek = (float(g.replace(",", ".")) for g in mm.groups())
+    out["ike"][key], out["iek"][key] = ike, iek
+    # each component: its first mention after that sentence, and the numbers (with positions) in the 400 characters after it
+    anchors, cands = {}, {}
+    for code, pat in ANCH.items():
+        a = re.search(pat, flat[mm.end():], re.I)
+        if not a:
+            anchors = None
+            break
+        pos = mm.end() + a.start()
+        anchors[code] = pos
+        cands[code] = [(pos + n.start(), float(n.group(1).replace(",", "."))) for n in re.finditer(r"\b(\d{2,3},\d)\b", flat[pos:pos + 400])][:6]
+    best = None
+    order = sorted(anchors, key=anchors.get) if anchors else []
+    for p0, v0 in (cands[order[0]] if order else []):
+        for p1, v1 in cands[order[1]]:
+            for p2, v2 in cands[order[2]]:
+                if not (p0 < p1 < p2) or abs((v0 + v1 + v2) / 3 - iek) > 0.15:
+                    continue
+                score = (p0 - anchors[order[0]]) + (p1 - anchors[order[1]]) + (p2 - anchors[order[2]])
+                if best is None or score < best[0]:
+                    best = (score, {order[0]: v0, order[1]: v1, order[2]: v2})
+    if not best:
+        # all three in one phrase ("... yang masing-masing tercatat sebesar 140,7, 131,7, dan 130,9"), in BI's
+        # standard order (income, jobs, business), accepted only if the mean matches
+        for t3 in re.finditer(r"sebesar (\d+,\d), (\d+,\d),? dan (\d+,\d)", flat[mm.end():]):
+            v = [float(g.replace(",", ".")) for g in t3.groups()]
+            if abs(sum(v) / 3 - iek) <= 0.15:
+                best = (0, dict(zip(("iep", "ieklk", "ieku"), v)))
+                break
+    if best:
+        for code, v in best[1].items():
+            out[code][key] = v
     return out

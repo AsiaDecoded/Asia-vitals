@@ -140,7 +140,7 @@
 .ad-slider input[type=range]::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--ad-c1); cursor: ew-resize; }
 .ad-slider input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ad-c1); outline-offset: 2px; }
 .ad-slider-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-align: right; margin: 0 8px 4px; font-variant-numeric: tabular-nums; }
-#a-conf .ad-top { height: auto; min-height: 1.4rem; }
+#a-conf .ad-top, #a-exp .ad-top, #a-cind .ad-top { height: auto; min-height: 1.4rem; }
 #a-car-chart { margin-top: -10px; }
 #a-cons-table { font-size: 0.8125rem; border-collapse: separate; border-spacing: 0; }
 #a-cons-table th, #a-cons-table td { padding: 4px 8px; border-bottom: 0; text-align: center; white-space: nowrap; }
@@ -375,10 +375,25 @@
     </div>
 
     <div class="jg-grid">
-      <section class="jg-card" id="a-conf" data-start="2016-01-01">
-        <h2>Indonesia consumer indicators</h2>
+      <section class="jg-card" id="a-conf" data-start="2019-08-01">
+        <h2>Indonesia consumer confidence</h2>
         <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="a-conf-legend"></div><span class="ad-units r"></span></div>
         <div class="jg-chart" id="a-conf-chart" data-source="id_cons_monthly"></div>
+        <div class="ad-foot"><span>Source: Bank Indonesia</span><span class="ad-brand">Asia Decoded</span></div>
+      </section>
+      <section class="jg-card" id="a-exp" data-start="2019-08-01">
+        <h2>Indonesia consumer expectations</h2>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="a-exp-legend"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="a-exp-chart" data-source="id_cons_monthly"></div>
+        <div class="ad-foot"><span>Source: Bank Indonesia</span><span class="ad-brand">Asia Decoded</span></div>
+      </section>
+    </div>
+
+    <div class="jg-grid">
+      <section class="jg-card" id="a-cind" data-start="2016-01-01">
+        <h2>Indonesia consumer indicators</h2>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="a-cind-legend"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="a-cind-chart" data-source="id_cons_monthly"></div>
         <div class="ad-foot"><span>Source: Bank Indonesia, BPS</span><span class="ad-brand">Asia Decoded</span></div>
       </section>
       <section class="jg-card" id="a-car" data-start="2005-01-01">
@@ -411,9 +426,11 @@
         <li><b>Foreign tourists:</b> BPS, foreign visitor arrivals through all entry points.</li>
         <li><b>Motorcycle sales:</b> Indonesian Motorcycle Industry Association (AISI), domestic sales by members, units; published on its website a few days after the month.</li>
         <li><b>Motor vehicle sales:</b> Gaikindo wholesales (factory to dealer), all vehicles, units; history from CEIC (series 13839901), later months read from Gaikindo&rsquo;s monthly release. Hover shows the split by fuel (gasoline, diesel, hybrid, plug-in hybrid, battery electric; from 2021, CEIC) or Gaikindo&rsquo;s split into conventional cars excluding LCGC, electrified and low-cost green cars (LCGC) where read from its release. Before 2026 the parts do not sum to the total.</li>
-        <li><b>Chart 1, consumer indicators:</b> left axis: Bank Indonesia Consumer Survey, consumer confidence index (IKK), monthly from January 2010, as published (the average of the current economic conditions index and the consumer expectations index): January 2010 to July 2019 from CEIC (series 277372502, Bank Indonesia), later months read from BI&rsquo;s report PDFs (the two agree for every month where both exist); above 100 (dashed line) means more respondents are optimistic than pessimistic. Right axis, % y/y: real retail sales (Bank Indonesia Retail Sales Survey, IPR growth as published, from January 2016; earlier reports print their tables as images) and real consumer credit (calculated, see the credit note below, from January 2011). The chart opens in 2016; the slider goes back to 2011.</li>
-        <li><b>Chart 2, motor vehicle sales:</b> Level / Annual change toggle. Level: Gaikindo wholesales (factory to dealer), all vehicles, million units: the sum of the monthly figures for each year (calculated), from 1990 (the chart opens in 2005). Annual change: % (calculated); for the latest year, which is year to date (YTD: January to the latest month of 2026), the change is against the same months a year earlier, shown in the hover. See the motor vehicle note below for sources.</li>
-        <li><b>Chart 3, unemployment rate:</b> BPS labour force survey (Sakernas), open unemployment rate, % of the labour force, as published, from 1986: one reading a year to 2004 (plotted at August), February and August from 2005, also May and November from 2025. BPS changed the survey in 1994 (the jump from 2.8% to 4.4%) and widened the definition of unemployment in 2001 (counting discouraged workers and those preparing a business), so levels across those years are not comparable. Not seasonally adjusted: February readings tend to be lower than August ones, so compare like months.</li>
+        <li><b>Chart 1, consumer confidence:</b> Bank Indonesia Consumer Survey, as published: consumer confidence index (IKK), the average of the current economic conditions index (IKE: current income, job availability and timeliness of buying durable goods, against six months earlier) and the consumer expectations index (IEK, below). Above 100 (dashed line) means more respondents are optimistic than pessimistic. IKK monthly from January 2010 (to July 2019 from CEIC, series 277372502, Bank Indonesia; later months from BI&rsquo;s report PDFs); IKE and IEK from August 2019, read from the reports. The chart opens in August 2019.</li>
+        <li><b>Chart 2, consumer expectations:</b> Bank Indonesia Consumer Survey, as published, from August 2019: consumer expectations index (IEK), the average of three indices of expectations six months ahead: income, job availability and business activity. Read from the reports&rsquo; tables, or their text where tables are printed as images; each month&rsquo;s three components must average to the published IEK.</li>
+        <li><b>Chart 3, consumer indicators:</b> % y/y: real retail sales (Bank Indonesia Retail Sales Survey, real sales index growth as published, from January 2016; earlier reports print their tables as images) and real consumer credit (calculated, see the credit note below, from January 2011). The chart opens in 2016; the slider goes back to 2011.</li>
+        <li><b>Chart 4, motor vehicle sales:</b> Level / Annual change toggle. Level: Gaikindo wholesales (factory to dealer), all vehicles, million units: the sum of the monthly figures for each year (calculated), from 1990 (the chart opens in 2005). Annual change: % (calculated); for the latest year, which is year to date (YTD: January to the latest month of 2026), the change is against the same months a year earlier, shown in the hover. See the motor vehicle note below for sources.</li>
+        <li><b>Chart 5, unemployment rate:</b> BPS labour force survey (Sakernas), open unemployment rate, % of the labour force, as published, from 1986: one reading a year to 2004 (plotted at August), February and August from 2005, also May and November from 2025. BPS changed the survey in 1994 (the jump from 2.8% to 4.4%) and widened the definition of unemployment in 2001 (counting discouraged workers and those preparing a business), so levels across those years are not comparable. Not seasonally adjusted: February readings tend to be lower than August ones, so compare like months.</li>
         <li><b>Retail sales, real:</b> Bank Indonesia Retail Sales Survey, real sales index (IPR, 2010 = 100) and its y/y growth, as published in the appendix tables of the monthly report (about 600 retailers in 10 cities). Each report also gives BI&rsquo;s projection for the following month; projections are not shown. Released around the 10th of the second month after the reference month.</li>
         <li><b>Consumer confidence:</b> Bank Indonesia Consumer Survey, consumer confidence index (IKK), as published (to July 2019 via CEIC); above 100 means more respondents are optimistic than pessimistic. Released early in the following month.</li>
         <li><b>Unemployment rate:</b> BPS labour force survey (Sakernas), open unemployment rate, % of the labour force, as published: February and August each year, and also May and November from 2025. Compared with the previous survey and the same month a year earlier; not seasonally adjusted.</li>

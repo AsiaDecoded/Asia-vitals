@@ -20,6 +20,10 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
   A level: the table compares it with the previous month and a year earlier, not its growth. Months before
   Aug 2019 (2010 on) from your CEIC export of BI's series (raw/id/cons/ceic_ikk.xlsx, CEIC 277372502); where both
   exist the report value is used and the two must agree within 0.05 (they matched for all 88 months, 8 Dec 2026).
+- ike, iek, iep, ieklk, ieku: consumer survey sub-indices, as published, Aug 2019 on: current economic conditions
+  (IKE), consumer expectations (IEK) and IEK's components, expected income (IEP), job availability (IEKLK) and
+  business activity (IEKU). From the reports' tables where printed as text, else their paragraphs; IEK must equal
+  the mean of its three components within 0.15 (BI's method), else the month is left out.
 - unemployment: BPS open unemployment rate, %, as published: February and August from 2011 (WebAPI var 1953),
   quarterly (February, May, August, November) from 2025 (var 2560, wins where both have a quarter). A level; lower is better.
 - wages_real: BPS Sakernas average net monthly wage of employees (buruh/karyawan/pegawai), Rp, as published:
@@ -65,11 +69,17 @@ LABELS = {
     "retail": ("Retail sales, real (IPR)", "index, 2010 = 100", "Bank Indonesia Retail Sales Survey"),
     "confidence": ("Consumer confidence (IKK)", "index (above 100 = optimistic)", "Bank Indonesia Consumer Survey"),
     "unemployment": ("Unemployment rate", "% of labour force", "BPS Sakernas"),
+    "ike": ("Current economic conditions index (IKE)", "index", "Bank Indonesia Consumer Survey"),
+    "iek": ("Consumer expectations index (IEK)", "index", "Bank Indonesia Consumer Survey"),
+    "iep": ("Expected income index (IEP)", "index", "Bank Indonesia Consumer Survey"),
+    "ieklk": ("Expected job availability index (IEKLK)", "index", "Bank Indonesia Consumer Survey"),
+    "ieku": ("Expected business activity index (IEKU)", "index", "Bank Indonesia Consumer Survey"),
     "layoffs": ("Layoffs", "persons", "Ministry of Manpower (Kemnaker)"),
     "wages_real": ("Wages, real", "Rp a month (nominal); yoy real", "BPS Sakernas / CPI (calculated)"),
 }
 # how the table reads each column: growth (y/y) or level, and which direction is better
-MEASURE = {"confidence": ("level", "up"), "unemployment": ("level", "down"), "layoffs": ("level", "down")}
+MEASURE = {"ike": ("level", "up"), "iek": ("level", "up"), "iep": ("level", "up"), "ieklk": ("level", "up"),
+           "ieku": ("level", "up"), "confidence": ("level", "up"), "unemployment": ("level", "down"), "layoffs": ("level", "down")}
 RAWBI = RAW / "id" / "bi_surveys"
 
 
@@ -149,6 +159,20 @@ def bi_series(misses, start=2017):
                         if k >= "2019-08":
                             ikk.setdefault(k, v)
     return ipr, ipr_y, ikk
+
+
+def bi_sub():
+    """Consumer survey sub-indices from the cached report texts, Aug 2019 on, newest report first."""
+    sub = {k: {} for k in bi_surveys.SUB}
+    for f in sorted(RAWBI.glob("SK-*.txt.gz"), reverse=True):
+        y, m = int(f.name[3:7]), int(f.name[8:10])
+        if (y, m) < (2019, 8):
+            continue
+        for k, d in bi_surveys.sk_sub(gzip.decompress(f.read_bytes()).decode("utf-8"), y, m).items():
+            for kk, v in d.items():
+                if kk >= "2019-08":
+                    sub[k].setdefault(kk, v)
+    return sub
 
 
 KEM = "https://satudata.kemnaker.go.id/api/v1/data/"
@@ -385,6 +409,15 @@ def update(force=False, **_):
         for k, v in hist.items():
             ikk.setdefault(k, v)
         S["retail"], S["confidence"] = ipr, ikk
+        sub = bi_sub()
+        bad = [d for d in sub["iek"] if all(d in sub[c] for c in ("iep", "ieklk", "ieku"))
+               and abs((sub["iep"][d] + sub["ieklk"][d] + sub["ieku"][d]) / 3 - sub["iek"][d]) > 0.15]
+        for d in bad:
+            for c in ("iep", "ieklk", "ieku"):
+                sub[c].pop(d, None)
+        if bad:
+            warnings.append(f"consumer survey components left out where IEK is not their mean: {bad}")
+        S.update(sub)
     except Exception as e:  # noqa: BLE001
         errors.append(f"BI surveys: {e}")
         ipr_y = {}
@@ -436,8 +469,8 @@ def update(force=False, **_):
             extra = car.get(d, {}) if k == "cars" else {}
             rows.append({"indicator": k, "date": f"{d}-01", "value": S[k][d], "yoy": yoy(S[k], d),
                          **{f"x_{a}": extra.get(a) for a in ("gasoline", "diesel", "hybrid", "phev", "bev", "ice_non_lcgc", "ev", "lcgc") if extra.get(a) is not None}})
-    for k in ["retail", "confidence", "unemployment", "layoffs"]:
-        for d in sorted(S[k]):
+    for k in ["retail", "confidence", "unemployment", "layoffs", "ike", "iek", "iep", "ieklk", "ieku"]:
+        for d in sorted(S.get(k, {})):
             g = ipr_y.get(d) if k == "retail" else yoy(S[k], d) if k == "layoffs" else None
             rows.append({"indicator": k, "date": f"{d}-01", "value": S[k][d], "yoy": g,
                          **({"x_status": lay_st.get(d, "")} if k == "layoffs" else {})})
@@ -468,7 +501,7 @@ def update(force=False, **_):
     NM = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     ml = lambda ym: f"{NM[int(ym[5:7]) - 1]} {ym[:4]}"
     # label: the month most indicators have reached, and which are ahead or behind (unemployment is quarterly: left out)
-    mon = {k: v for k, v in latest.items() if v and k not in ("unemployment", "wages_real")}
+    mon = {k: v for k, v in latest.items() if v and k not in ("unemployment", "wages_real", "ike", "iek", "iep", "ieklk", "ieku")}
     common = max(set(mon.values()), key=lambda v: (list(mon.values()).count(v), v))
     diff = sorted({v for v in mon.values() if v != common})
     label = f"Latest month: {ml(common)}" + "".join(
