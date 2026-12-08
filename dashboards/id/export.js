@@ -49,6 +49,9 @@
     return lines;
   }
 
+  // an element's words as shown: alternatives the page keeps hidden are left out
+  const shown = (el) => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('[hidden]').forEach((n) => n.remove()); return c.textContent; };
+
   async function render(card, scale = SCALE) {
     const svg = card.querySelector('.jg-chart svg');
     if (!svg) return null;
@@ -56,15 +59,15 @@
     const pad = 18, W = w + pad * 2;
     const title = (card.querySelector('h2') || {}).textContent || '';
     const top = card.querySelector('.ad-top');
-    const units = top ? top.querySelector('.ad-units:not(.r)').textContent.trim() : '';
-    const unitsR = top ? (top.querySelector('.ad-units.r') || {}).textContent || '' : '';
+    const units = top ? shown(top.querySelector('.ad-units:not(.r)')).trim() : '';
+    const unitsR = top ? shown(top.querySelector('.ad-units.r')) : '';
     const legend = top ? Array.from(top.querySelectorAll('.jg-legend > span, .jg-legend > button.ad-chk[aria-pressed="true"]')).map((s) => {
       if (s.tagName === 'BUTTON') { const d = s.querySelector('.ad-dot'); return { text: s.textContent.trim(), kind: 'dot', dash: false, color: resolve(d ? d.style.background : INK, s) }; }
       const m = s.querySelector('span');
       const dash = m && m.dataset.dash === '1';
       return { text: s.textContent.trim(), kind: m ? m.className : 'ln', dash, color: m ? resolve(dash ? m.dataset.color : (m.style.background || 'var(--color-fg)'), s) : INK };
     }) : [];
-    const src = (card.querySelector('.ad-foot > span') || {}).textContent || '';
+    const src = shown(card.querySelector('.ad-foot > span'));
     const meas = document.createElement('canvas').getContext('2d');
     meas.font = `11px ${FONT}`;
     const srcLines = wrap(meas, src.trim(), W - pad * 2 - 110);
@@ -134,8 +137,8 @@
     const tableW = colW.reduce((a, b) => a + b, 0);
     const W = Math.max(tableW + pad * 2, 560);
     const title = (card.querySelector('h2') || {}).textContent || '';
-    const units = ((card.querySelector('.ad-top .ad-units') || {}).textContent || '').trim();
-    const src = ((card.querySelector('.ad-foot > span') || {}).textContent || '').trim();
+    const units = shown(card.querySelector('.ad-top .ad-units')).trim();
+    const src = shown(card.querySelector('.ad-foot > span')).trim();
     m.font = `11px ${FONT}`;
     const srcLines = wrap(m, src, W - pad * 2 - 110);
     const gaps = body.filter((r) => r.gap).length * gapH;
@@ -187,8 +190,7 @@
   const pageRedraw = () => {
     const pg = Array.from(document.querySelectorAll('.jg-page')).find((n) => !n.hidden);
     const id = pg ? pg.id : '';
-    const f = { gdp: 'redrawGdp', inflation: 'redrawCpi', fiscal: 'redrawFiscal', financial: 'redrawFinancial', trade: 'redrawTrade', alt: 'redrawAlt' }[id];
-    try { if (f && J[f]) J[f](); } catch (e) { /* best effort */ }
+    try { if (id) J.redrawPage(id); } catch (e) { /* best effort */ }
   };
   // Redraw the chart at the chosen layout width (and chart height for a shape), capture it, then put the page back.
   async function renderAt(card, opt) {
@@ -284,8 +286,9 @@
   // ---- Expand arrow (house style): ⤢ / ⤡ after the brand mark; the card takes the full row, 440px tall, at the top of its row ----
   const xcards = [];
   function setIcon(card, open) {
+    // the arrow's two icons are in the HTML; the card's ad-expanded class picks one
     const x = card.querySelector('.ad-x'); if (!x) return;
-    x.textContent = open ? '⤡' : '⤢'; x.title = open ? 'Collapse' : 'Expand'; x.setAttribute('aria-label', x.title);
+    x.setAttribute('aria-label', open ? 'Collapse' : 'Expand');
   }
   function toggle(card) {
     const open = !card.classList.contains('ad-expanded');
@@ -310,40 +313,13 @@
     if (any) { pageRedraw(); markFull(); }
   });
 
-  // Title row: wrap a bare h2 so the PNG pill can sit at its right end.
-  function titleRow(card) {
-    let head = card.querySelector(':scope > .jg-cardhead');
-    if (!head) {
-      const h2 = card.querySelector(':scope > h2'); if (!h2) return null;
-      head = document.createElement('div'); head.className = 'jg-cardhead ad-titlerow'; h2.replaceWith(head); head.appendChild(h2);
-    }
-    let tr = head.querySelector(':scope > .ad-tr');
-    if (!tr) {
-      tr = document.createElement('div'); tr.className = 'ad-tr';
-      Array.from(head.children).slice(1).forEach((n) => tr.appendChild(n));
-      head.classList.add('ad-titlerow'); head.appendChild(tr);
-    }
-    return tr;
-  }
-
+  // The PNG pill and the expand arrow are in each card's HTML: listen to them.
   document.querySelectorAll('.jg-card:not(.ad-duo)').forEach((card) => {
     const isTable = !card.querySelector('.jg-chart') && card.querySelector('table');
     if (!card.querySelector('.jg-chart') && !isTable) return;
-    const tr = titleRow(card);
-    if (tr) {
-      const b = document.createElement('button'); b.className = 'ad-pill ad-png'; b.type = 'button'; b.textContent = 'PNG';
-      b.setAttribute('aria-label', isTable ? 'Save this table as a PNG' : 'Save this chart as a PNG');
-      b.addEventListener('click', () => popup(card, isTable));
-      tr.appendChild(b);
-    }
-    const foot = card.querySelector('.ad-foot'), brand = foot && foot.querySelector('.ad-brand');
-    if (brand) {
-      const right = document.createElement('span'); right.className = 'ad-right';
-      const x = document.createElement('button'); x.type = 'button'; x.className = 'ad-x';
-      x.addEventListener('click', () => toggle(card));
-      brand.replaceWith(right); right.append(brand, x);
-      card.classList.add('ad-hasx'); xcards.push(card); setIcon(card, false);
-    }
+    card.querySelectorAll('.ad-png').forEach((b) => { if (b.closest('.jg-card') === card) b.addEventListener('click', () => popup(card, isTable)); });
+    const x = card.querySelector('.ad-foot .ad-x');
+    if (x) { x.addEventListener('click', () => toggle(card)); xcards.push(card); }
   });
   markFull(); window.addEventListener('resize', markFull);
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[role=tab], .jg-tabs button')) requestAnimationFrame(markFull); });

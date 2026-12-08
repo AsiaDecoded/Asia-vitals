@@ -53,8 +53,7 @@
   }
 
   function slice(rows, id) {
-    const card = document.getElementById(id);
-    if (card && !card.dataset.start) card.dataset.start = '1900-01-01';
+    if (!J.startAt[id]) J.startAt[id] = '1900-01-01';
     return J.slice(rows, id);
   }
 
@@ -204,17 +203,19 @@
   const jciEpiChart = () => episodeChart('x-jepi', 'id_jci_daily', 'close', JEPIS, (v) => d3.format(',.0f')(v));
 
 
-  function tiles() {
+  // Tile figures and the rate's date, each a drawing of its own
+  const pc = (v) => (v === '' || v == null ? '—' : (Number(v) > 0 ? '+' : '') + Number(v).toFixed(1));
+  const X = {
+    'x-latest': (r) => d3.format(',.0f')(Number(r.usd_idr)),
+    'x-latest-date': (r) => `${Number(r.date.slice(8, 10))} ${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`,
+    'x-yoy': (r) => pc(r.yoy_pct),
+    'x-ytd': (r) => pc(r.ytd_pct),
+  };
+  J.drawing('x-tile', (e) => {
     const L = dash.data('fx_latest');
-    if (L.status !== 'ok' || !L.data.length) return;
-    const r = L.data[0];
-    const set = (id, v) => { const e = document.getElementById(id); if (e) { e.textContent = v; e.classList.remove('dash-skeleton'); } };
-    set('x-latest', d3.format(',.0f')(Number(r.usd_idr)));
-    set('x-latest-date', `${Number(r.date.slice(8, 10))} ${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`);
-    const pc = (v) => (v === '' || v == null ? '—' : (Number(v) > 0 ? '+' : '') + Number(v).toFixed(1));
-    set('x-yoy', pc(r.yoy_pct));
-    set('x-ytd', pc(r.ytd_pct));
-  }
+    if (L.status === 'ok' && L.data.length) { e.textContent = X[e.id](L.data[0]); e.classList.remove('dash-skeleton'); }
+    else e.textContent = '—';
+  });
 
   // Foreign portfolio flows (balance of payments, SEKI V.7): non-residents' net purchases of Indonesian securities,
   // US$ billion (US$ million / 1,000), stacked by type; line = total portfolio liabilities. As published.
@@ -297,14 +298,16 @@
       const b = e.target.closest('button'); if (!b) return;
       J.state.xFlow = b.dataset.f;
       el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      flowChart();
+      dash.draw('x-flow-chart');
     });
   })();
 
-  J.redrawFinancial = () => {
-    const pg = document.getElementById('financial');
-    if (!pg || pg.hidden) return;
-    tiles(); dailyChart(); monthlyChart(); episodeChart(); jciDailyChart(); jciChart(); jciEpiChart(); flowChart();
-  };
-  dash.onData(() => { tiles(); J.redrawFinancial(); });
+  J.drawing('x-daily-chart', dailyChart);
+  J.drawing('x-monthly-chart', monthlyChart);
+  J.drawing('x-epi-chart', () => episodeChart());
+  J.drawing('x-jcid-chart', jciDailyChart);
+  J.drawing('x-jci-chart', jciChart);
+  J.drawing('x-jepi-chart', jciEpiChart);
+  J.drawing('x-flow-chart', flowChart);
+  J.redrawFinancial = () => J.redrawPage('financial');
 })();

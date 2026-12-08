@@ -100,45 +100,34 @@ dash.calc('industry_latest', {
   const qlab = (d) => `Q${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1} ${d.slice(0, 4)}`;
   const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
 
-  function tiles() {
+  // Tile figures and the takeaway's words: each figure is a drawing of its own.
+  J.drawing('g-tile', (s) => {
     const L = dash.data('gdp_latest');
-    document.querySelectorAll('#g-headline [data-source="gdp_latest"]').forEach((s) => {
-      if (L.status === 'ok' && L.data.length) { s.classList.remove('dash-skeleton'); s.textContent = J.f1(L.data[0][s.dataset.field]); }
-      else if (L.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
-    });
-    const R = dash.data('gdp_release');
-    document.querySelectorAll('[data-source="gdp_release"][data-field="label"]').forEach((s) => {
-      if (R.status === 'ok' && R.data.length) { s.classList.remove('dash-skeleton'); s.textContent = R.data[0].label; }
-      else if (R.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = ''; }
-    });
-  }
-
-  function takeaway() {
-    const p = document.getElementById('g-takeaway');
+    if (L.status === 'ok' && L.data.length) { s.classList.remove('dash-skeleton'); s.textContent = J.f1(L.data[0][s.dataset.field]); }
+    else if (L.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
+    else s.textContent = '—';
+  });
+  // Takeaway: the sentence is in the HTML; these draw its quarter, verb and figures.
+  const gLatest = () => { const L = dash.data('gdp_latest'); return L.status === 'ok' && L.data.length ? L.data[0] : null; };
+  const gComp = (code) => { const C = dash.data('components_latest'); return C.status === 'ok' ? C.data.find((r) => r.code === code) : null; };
+  J.drawing('g-tk', (g) => {
+    const p = g.closest('p'); if (!p) return;
     const L = dash.data('gdp_latest'), C = dash.data('components_latest');
-    if (L.status !== 'ok' || C.status !== 'ok' || !L.data.length) { if (bad(L) || bad(C)) p.textContent = ''; return; }
-    const a = L.data[0];
-    const mk = (src, field, where) => {
-      const s = document.createElement('b'); s.dataset.source = src; s.dataset.field = field;
-      if (where) s.dataset.where = 'component=' + encodeURIComponent(where); else s.dataset.row = '0';
-      return s;
-    };
-    p.replaceChildren();
-    const t = (x) => p.append(document.createTextNode(x));
-    const v1 = mk('gdp_latest', 'gdp_yoy'); v1.textContent = J.f1(Math.abs(a.gdp_yoy));
-    const v0 = mk('gdp_latest', 'gdp_yoy_prev'); v0.textContent = J.f1(a.gdp_yoy_prev);
-    t(`In ${qlab(a.date)}, real GDP ${a.gdp_yoy >= 0 ? 'grew' : 'shrank'} `); p.append(v1); t('% y/y (prior quarter '); p.append(v0); t('%). ');
-    const hh = C.data.find((r) => r.code === 100), inv = C.data.find((r) => r.code === 400);
-    if (hh && hh.contrib_yoy != null) {
-      const s = mk('components_latest', 'contrib_yoy', hh.component); s.textContent = J.f1(hh.contrib_yoy);
-      t('Household consumption contributed '); p.append(s); t('ppt');
-      if (inv && inv.contrib_yoy != null) {
-        const s2 = mk('components_latest', 'contrib_yoy', inv.component); s2.textContent = J.f1(inv.contrib_yoy);
-        t(' and fixed investment '); p.append(s2); t('ppt');
-      }
-      t('.');
-    }
-  }
+    const done = L.status !== 'loading' && C.status !== 'loading';
+    p.classList.toggle('dash-skeleton', !done);
+    const off = bad(L) || bad(C) || (done && !gLatest());
+    p.querySelectorAll('.g-tk-s1').forEach((n) => { n.hidden = off; });
+    const hh = gComp(100), inv = gComp(400);
+    p.querySelectorAll('.g-tk-s2').forEach((n) => { n.hidden = off || !(hh && hh.contrib_yoy != null); });
+    p.querySelectorAll('.g-tk-inv').forEach((n) => { n.hidden = !(inv && inv.contrib_yoy != null); });
+  });
+  J.drawing('g-tk-q', (el) => { const a = gLatest(); el.textContent = a ? qlab(a.date) : '—'; });
+  J.drawing('g-tk-verb', (el) => { const a = gLatest(); el.textContent = a && a.gdp_yoy < 0 ? 'shrank' : 'grew'; });
+  J.drawing('g-tk-v', (el) => {
+    const a = gLatest(); if (!a) { el.textContent = '—'; return; }
+    const v = a[el.dataset.field]; el.textContent = v == null ? '—' : J.f1(el.dataset.field === 'gdp_yoy' ? Math.abs(v) : v);
+  });
+  J.drawing('g-tk-c', (el) => { const r = gComp(Number(el.dataset.code)); el.textContent = r && r.contrib_yoy != null ? J.f1(r.contrib_yoy) : '—'; });
 
   function axes(svg, y, ticks, ml, W, H, fmt) {
     svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
@@ -326,16 +315,13 @@ dash.calc('industry_latest', {
     });
   }
 
-  function tables() {
-    const C = dash.data('components_latest');
-    if (C.status === 'ok' && C.data.length) document.getElementById('g-table-q').textContent = qlab(C.data[0].date);
-    table('g-comp-table', 'components_latest', ['component', 'real_level_trn', 'real_qoq', 'real_yoy', 'deflator_yoy', 'share_nominal', 'contrib_yoy'],
-      (r) => (r.code === 800 ? 'gdp' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : ''));
-    const I = dash.data('industry_latest');
-    if (I.status === 'ok' && I.data.length) document.getElementById('g-ind-q').textContent = qlab(I.data[0].date);
-    table('g-ind-table', 'industry_latest', ['component', 'real_qoq', 'real_yoy', 'share_nominal', 'contrib_yoy'],
-      (r) => (r.code === 99003 ? 'gdp' : ''));
-  }
+  // Table titles' quarter and the tables' rows
+  J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date) : 'latest quarter'; });
+  J.drawing('g-ind-q', (el) => { const I = dash.data('industry_latest'); el.textContent = I.status === 'ok' && I.data.length ? qlab(I.data[0].date) : 'latest quarter'; });
+  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'real_level_trn', 'real_qoq', 'real_yoy', 'deflator_yoy', 'share_nominal', 'contrib_yoy'],
+    (r) => (r.code === 800 ? 'gdp' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
+  J.drawing('g-ind-table', () => table('g-ind-table', 'industry_latest', ['component', 'real_qoq', 'real_yoy', 'share_nominal', 'contrib_yoy'],
+    (r) => (r.code === 99003 ? 'gdp' : '')));
 
   // GDP components, real growth y/y as published by BPS (laju pertumbuhan, 2010 prices). Asia Decoded house chart
   // style: 2px lines, unit label above the y-axis, legend with tick boxes (unticked series hidden, axis rescaled),
@@ -370,7 +356,7 @@ dash.calc('industry_latest', {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
         b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
         b.append(document.createTextNode(s.name));
-        b.addEventListener('click', () => { J.state.gCompOff[s.code] = on; compChart(); });
+        b.addEventListener('click', () => { J.state.gCompOff[s.code] = on; dash.draw('g-comp-chart'); });
         lg.appendChild(b);
       });
     }
@@ -420,10 +406,10 @@ dash.calc('industry_latest', {
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
-  J.redrawGdp = () => {
-    const pg = document.getElementById('gdp');
-    if (!pg || pg.hidden) return;
-    growthChart(); compChart(); levelChart(); deflatorChart(); contribChart();
-  };
-  dash.onData(() => { tiles(); takeaway(); tables(); J.redrawGdp(); });
+  J.drawing('g-growth-chart', growthChart);
+  J.drawing('g-comp-chart', compChart);
+  J.drawing('g-level-chart', levelChart);
+  J.drawing('g-deflator-chart', deflatorChart);
+  J.drawing('g-contrib-chart', contribChart);
+  J.redrawGdp = () => J.redrawPage('gdp');
 })();

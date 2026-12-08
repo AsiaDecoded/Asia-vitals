@@ -86,10 +86,8 @@ dash.calc('sbn_latest', {
     const b = e.target.closest('button'); if (!b) return;
     J.state.fBal = b.dataset.m;
     segBal.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const pct = b.dataset.m === 'pct';
-    const u = document.getElementById('f-balance-units'); if (u) u.textContent = pct ? '% of GDP' : 'Rp trillion';
-    const src = document.getElementById('f-balance-src');
-    if (src) src.textContent = pct ? 'Source: Ministry of Finance (SEKI, APBN KiTa), BPS, IMF' : 'Source: Ministry of Finance, Bank Indonesia (SEKI)';
+    // units and source: each wording is in the HTML; show the one for this unit
+    document.querySelectorAll('#f-balance-units [data-m], #f-balance-src [data-m]').forEach((n) => { n.hidden = n.dataset.m !== b.dataset.m; });
     J.redrawFiscal();
   });
   J.state.fBal = 'pct';
@@ -98,7 +96,7 @@ dash.calc('sbn_latest', {
     const b = e.target.closest('button'); if (!b) return;
     J.state.fDebt = b.dataset.m;
     segD.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const u = document.getElementById('f-debt-units'); if (u) u.textContent = { pct: '% of GDP', usd: 'US$ billion', rp: 'Rp trillion' }[b.dataset.m];
+    document.querySelectorAll('#f-debt-units [data-m]').forEach((n) => { n.hidden = n.dataset.m !== b.dataset.m; });
     J.redrawFiscal();
   });
   J.state.fDebt = 'pct';
@@ -123,27 +121,18 @@ dash.calc('sbn_latest', {
     ['h_foreignbank', 'Foreign banks', '#ADB5BD'], ['h_joint', 'Joint-venture banks', '#D9D9D9'], ['h_regional', 'Regional development banks', '#954F72'],
     ['h_nonbank', 'Non-bank holders (nasabah)', '#FFC000'], ['h_other', 'Other institutions', '#A6A6A6']];
 
-  function tiles() {
-    [['fiscal_latest', '#f-headline [data-source="fiscal_latest"]'], ['sbn_latest', '#f-headline [data-source="sbn_latest"]']].forEach(([id, sel]) => {
-      const L = dash.data(id);
-      document.querySelectorAll(sel).forEach((s) => {
-        if (L.status === 'ok' && L.data.length) { s.classList.remove('dash-skeleton'); const v = L.data[0][s.dataset.field]; s.textContent = v == null ? '—' : d3.format(',.1f')(v); }
-        else if (L.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
-      });
-    });
-    const L = dash.data('fiscal_latest');
-    document.querySelectorAll('.f-year').forEach((s) => { if (L.status === 'ok' && L.data.length) s.textContent = String(L.data[0].year); });
+  // Tile figures, the outturn year and the securities month: each a drawing of its own.
+  J.drawing('f-tile', (s) => {
+    const L = dash.data(s.dataset.source);
+    if (L.status === 'ok' && L.data.length) { s.classList.remove('dash-skeleton'); const v = L.data[0][s.dataset.field]; s.textContent = v == null ? '—' : d3.format(',.1f')(v); }
+    else if (L.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
+    else s.textContent = '—';
+  });
+  J.drawing('f-year', (s) => { const L = dash.data('fiscal_latest'); s.textContent = L.status === 'ok' && L.data.length ? String(L.data[0].year) : '—'; });
+  J.drawing('f-sbn-month', (m) => {
     const S = dash.data('sbn_latest');
-    const m = document.getElementById('f-sbn-month');
-    if (m && S.status === 'ok' && S.data.length) m.textContent = MON[Number(S.data[0].date.slice(5, 7)) - 1] + ' ' + S.data[0].date.slice(0, 4);
-    ['fiscal_release', 'fiscal_monthly_release'].forEach((id) => {
-      const R = dash.data(id);
-      document.querySelectorAll(`[data-source="${id}"][data-field="label"]`).forEach((s) => {
-        if (R.status === 'ok' && R.data.length) { s.classList.remove('dash-skeleton'); s.textContent = R.data[0].label; }
-        else if (R.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = ''; }
-      });
-    });
-  }
+    m.textContent = S.status === 'ok' && S.data.length ? MON[Number(S.data[0].date.slice(5, 7)) - 1] + ' ' + S.data[0].date.slice(0, 4) : '—';
+  });
 
   function legend(id, items) {
     const lg = document.getElementById(id); if (!lg) return;
@@ -195,8 +184,8 @@ dash.calc('sbn_latest', {
 
   // range slider for the annual charts: rows keyed by year; the whole range shows until the slider is moved
   function yslice(rows, id) {
+    if (!J.startAt[id]) J.startAt[id] = '1900-01-01';
     const card = document.getElementById(id);
-    if (card && !card.dataset.start) card.dataset.start = '1900-01-01';
     rows.forEach((r) => { r.date = `${r.year}-01-01`; });
     const out = J.slice(rows, id);
     const lbl = card && card.querySelector('.ad-slider-lbl');
@@ -549,13 +538,14 @@ dash.calc('sbn_latest', {
       (r) => parts.slice().reverse().map((p) => [p[2], p[1], trn(r[p[0]])]));
   }
 
-  J.redrawFiscal = () => {
-    const pg = document.getElementById('fiscal');
-    if (!pg || pg.hidden) return;
-    if (J.state.fBal === 'pct') gdpChart(); else balanceChart();
-    debtChart(); imfChart(); primaryChart(); budgetChart(); mixChart(); balBudgetChart();
-    sbnStack('f-sbn-chart', 'f-sbn', 'f-sbn-legend', [['bonds', 'Government bonds (Obligasi Negara)', '#1F4E79'], ['spn', 'Treasury bills (SPN)', '#0C84FF'], ['sbsn', 'Islamic securities (SBSN)', '#92D050']]);
-    sbnStack('f-hold-chart', 'f-hold', 'f-hold-legend', HOLD);
-  };
-  dash.onData(() => { tiles(); J.redrawFiscal(); });
+  J.drawing('f-balance-chart', () => { if (J.state.fBal === 'pct') gdpChart(); else balanceChart(); });
+  J.drawing('f-debt-chart', debtChart);
+  J.drawing('f-imf-chart', imfChart);
+  J.drawing('f-prim-chart', primaryChart);
+  J.drawing('f-budget-chart', budgetChart);
+  J.drawing('f-mix-chart', mixChart);
+  J.drawing('f-bb-chart', balBudgetChart);
+  J.drawing('f-sbn-chart', () => sbnStack('f-sbn-chart', 'f-sbn', 'f-sbn-legend', [['bonds', 'Government bonds (Obligasi Negara)', '#1F4E79'], ['spn', 'Treasury bills (SPN)', '#0C84FF'], ['sbsn', 'Islamic securities (SBSN)', '#92D050']]));
+  J.drawing('f-hold-chart', () => sbnStack('f-hold-chart', 'f-hold', 'f-hold-legend', HOLD));
+  J.redrawFiscal = () => J.redrawPage('fiscal');
 })();

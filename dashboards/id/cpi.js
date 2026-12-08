@@ -298,53 +298,33 @@ dash.calc('cpi_ctab', {
       .on('mouseleave', () => { hl.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
-  function tiles() {
+  // Tile figures and the takeaway's words: each figure is a drawing of its own.
+  J.drawing('cpi-tile', (s) => {
+    const D = dash.data(s.dataset.source), f = s.dataset.field, two = /_mom/.test(f);
+    if (D.status === 'ok' && D.data.length) { s.classList.remove('dash-skeleton'); const v = D.data[0][f]; s.textContent = v == null ? '—' : (two ? d3.format('.2f')(v) : J.f1(v)); }
+    else if (D.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
+    else s.textContent = '—';
+  });
+  J.drawing('cpi-month', (hm) => {
     const L = dash.data('cpi_latest'), P = dash.data('ppi_latest');
-    const fill = (D, sel) => document.querySelectorAll(sel).forEach((s) => {
-      const f = s.dataset.field, two = /_mom/.test(f);
-      if (D.status === 'ok' && D.data.length) { s.classList.remove('dash-skeleton'); const v = D.data[0][f]; s.textContent = v == null ? '—' : (two ? d3.format('.2f')(v) : J.f1(v)); }
-      else if (D.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
-    });
-    fill(L, '#cpi-headline [data-source="cpi_latest"]');
-    fill(P, '#cpi-headline [data-source="ppi_latest"]');
-    const hm = document.getElementById('cpi-month');
-    if (L.status !== 'loading' && P.status !== 'loading') {
-      hm.classList.remove('dash-skeleton');
-      const parts = [];
-      if (L.status === 'ok' && L.data.length) parts.push(`${mLabel(L.data[0].date)} CPI`);
-      if (P.status === 'ok' && P.data.length) parts.push(`${mLabel(P.data[0].date)} WPI`);
-      hm.textContent = parts.join(', ');
-    }
-    [['cpi_release', 'cpi'], ['bps_release', 'bps'], ['ppi_release', 'ppi']].forEach(([id]) => {
-      const R = dash.data(id);
-      document.querySelectorAll(`[data-source="${id}"][data-field="label"]`).forEach((s) => {
-        if (R.status === 'ok' && R.data.length) { s.classList.remove('dash-skeleton'); s.textContent = R.data[0].label; }
-        else if (R.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = ''; }
-      });
-    });
-  }
-
-  function takeaway() {
-    const p = document.getElementById('cpi-takeaway');
-    const L = dash.data('cpi_latest');
-    if (L.status !== 'ok' || !L.data.length) { if (failed(L.status)) p.replaceChildren(); return; }
-    const a = L.data[0];
-    const mk = (src, field, v) => {
-      const b = document.createElement('b'); b.dataset.source = src; b.dataset.field = field; b.dataset.row = '0';
-      b.textContent = J.f1(v); return b;
-    };
-    const t = (x) => p.append(document.createTextNode(x));
-    const pc = () => { const b = document.createElement('b'); b.textContent = '%'; p.append(b); };
-    p.replaceChildren();
-    t(`In ${mLabel(a.date)}, CPI inflation was `); p.append(mk('cpi_latest', 'all_yoy', a.all_yoy)); pc();
-    t(' y/y and core inflation '); p.append(mk('cpi_latest', 'core_yoy', a.core_yoy)); pc();
-    t('. Volatile food prices were up '); p.append(mk('cpi_latest', 'volatile_yoy', a.volatile_yoy)); pc();
-    t(' and administered prices '); p.append(mk('cpi_latest', 'administered_yoy', a.administered_yoy)); pc(); t('.');
-    const P = dash.data('ppi_latest');
-    if (P.status === 'ok' && P.data.length && P.data[0].wpi_yoy != null) {
-      t(` Wholesale prices rose `); p.append(mk('ppi_latest', 'wpi_yoy', P.data[0].wpi_yoy)); pc(); t(` y/y in ${mLabel(P.data[0].date)}.`);
-    }
-  }
+    if (L.status === 'loading' || P.status === 'loading') { hm.textContent = '—'; return; }
+    hm.classList.remove('dash-skeleton');
+    const parts = [];
+    if (L.status === 'ok' && L.data.length) parts.push(`${mLabel(L.data[0].date)} CPI`);
+    if (P.status === 'ok' && P.data.length) parts.push(`${mLabel(P.data[0].date)} WPI`);
+    hm.textContent = parts.join(', ');
+  });
+  // Takeaway: the sentences are in the HTML; these draw the month and figures, and show the WPI sentence when there is one.
+  const latest = (id) => { const D = dash.data(id); return D.status === 'ok' && D.data.length ? D.data[0] : null; };
+  J.drawing('cpi-tk', (g) => {
+    const p = g.closest('p'); const L = dash.data('cpi_latest');
+    if (p) p.classList.toggle('dash-skeleton', L.status === 'loading');
+    const a = latest('cpi_latest'), w = latest('ppi_latest');
+    if (p) p.querySelectorAll('.cpi-tk-s1').forEach((n) => { n.hidden = !a; });
+    if (p) p.querySelectorAll('.cpi-tk-wpi').forEach((n) => { n.hidden = !(w && w.wpi_yoy != null); });
+  });
+  J.drawing('cpi-tk-m', (el) => { const r = latest(el.dataset.source); el.textContent = r ? mLabel(r.date) : '—'; });
+  J.drawing('cpi-tk-v', (el) => { const r = latest(el.dataset.source); const v = r ? r[el.dataset.field] : null; el.textContent = v == null ? '—' : J.f1(v); });
 
   // Heat tables: one value per month, each row coloured on its own range (green low, amber middle, red high).
   function heatTable(tblId, calcId, field, fmt, sk) {
@@ -397,12 +377,12 @@ dash.calc('cpi_ctab', {
     const tbl = document.getElementById(id);
     const wrap = tbl && tbl.closest('.jg-tablewrap');
     if (!wrap) return;
-    let bw = wrap.nextElementSibling;
-    if (!bw || !bw.classList.contains('heat-barwrap')) {
-      bw = document.createElement('div'); bw.className = 'heat-barwrap';
-      const track = document.createElement('div'); track.className = 'heat-track';
-      const thumb = document.createElement('div'); thumb.className = 'heat-thumb';
-      track.appendChild(thumb); bw.appendChild(track); wrap.after(bw);
+    // the scroll bar is in the HTML, under the table's box; its listeners are added once
+    const bw = wrap.nextElementSibling;
+    if (!bw || !bw.classList.contains('heat-barwrap')) return;
+    if (!bw._bound) {
+      bw._bound = true;
+      const track = bw.querySelector('.heat-track'), thumb = bw.querySelector('.heat-thumb');
       const max = () => wrap.scrollWidth - wrap.clientWidth;
       const room = () => track.clientWidth - thumb.offsetWidth;
       let drag = null;
@@ -420,7 +400,7 @@ dash.calc('cpi_ctab', {
       });
       wrap.addEventListener('scroll', () => place());
     }
-    const track = bw.firstChild, thumb = track.firstChild;
+    const track = bw.querySelector('.heat-track'), thumb = bw.querySelector('.heat-thumb');
     function place() {
       const m = wrap.scrollWidth - wrap.clientWidth, r = track.clientWidth - thumb.offsetWidth;
       thumb.style.transform = `translateX(${m > 0 ? (wrap.scrollLeft / m) * r : 0}px)`;
@@ -473,7 +453,7 @@ dash.calc('cpi_ctab', {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
         b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
         b.append(document.createTextNode(s.name));
-        b.addEventListener('click', () => { J.state.polOff[s.key] = on; polChart(); });
+        b.addEventListener('click', () => { J.state.polOff[s.key] = on; dash.draw('cpi-pol-chart'); });
         lg.appendChild(b);
       });
     }
@@ -529,38 +509,31 @@ dash.calc('cpi_ctab', {
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
-  J.redrawCpi = () => {
-    if (!visible()) return;
-    lineChart('ppi-cpi', ['cpi_series', 'ppi_series'], [{ key: 'wpi', name: 'WPI', color: C[0] }, { key: 'cpi', name: 'CPI', color: C[1] }],
-      (cpi, ppi) => wide([['cpi', cpi, 'all', 'yoy'], ['wpi', ppi, 'wpi', 'yoy']], 'ppi-cpi'));
-    lineChart('cpi-measures', ['bps_series'], [
+  const D = (name, fn) => J.drawing(name, () => { if (visible()) fn(); });
+  D('ppi-cpi-chart', () => lineChart('ppi-cpi', ['cpi_series', 'ppi_series'], [{ key: 'wpi', name: 'WPI', color: C[0] }, { key: 'cpi', name: 'CPI', color: C[1] }],
+      (cpi, ppi) => wide([['cpi', cpi, 'all', 'yoy'], ['wpi', ppi, 'wpi', 'yoy']], 'ppi-cpi')));
+  D('cpi-measures-chart', () => lineChart('cpi-measures', ['bps_series'], [
       { key: 'all', name: 'CPI', color: C[1] }, { key: 'core', name: 'Core', color: C[4] },
       { key: 'administered', name: 'Administered prices', color: C[0] }, { key: 'volatile', name: 'Volatile food', color: C[5] },
-    ], (b) => wide(['all', 'core', 'administered', 'volatile'].map((k) => [k, b.filter((r) => r.index != null), k, 'yoy']), 'cpi-measures'));
-    lineChart('cpi-long', ['cpi_series'], [{ key: 'cpi', name: 'CPI', color: C[1] }],
-      (c) => wide([['cpi', c, 'all', 'yoy']], 'cpi-long'));
-    polChart();
-    barLine('cpi-ym', ['cpi_series'], { key: 'yoy', name: 'CPI, y/y (left)', color: C[1] }, { key: 'mom', name: 'CPI, m/m (right)', color: C[0] },
-      (c) => wide([['yoy', c, 'all', 'yoy'], ['mom', c, 'all', 'mom']], 'cpi-ym'));
-    barLine('cpi-comp', ['bps_series'], { key: 'yoy', name: `${NAMES[S.comp]}, y/y (left)`, color: C[1] }, { key: 'mom', name: `${NAMES[S.comp]}, m/m (right)`, color: C[0] },
-      (b) => wide([['yoy', b.filter((r) => r.index != null), S.comp, 'yoy'], ['mom', b, S.comp, 'mom']], 'cpi-comp'));
-    contribChart();
-    lineChart('cpi-fe', ['bps_series'], [{ key: 'food', name: 'Food (bahan makanan)', color: C[5] }, { key: 'energy', name: 'Energy', color: C[0] }],
-      (b) => wide([['food', b, 'food_component', 'yoy'], ['energy', b, 'energy', 'yoy']], 'cpi-fe'));
-    barLine('cpi-grp', ['bps_series'], { key: 'yoy', name: `${GROUP_NAME[S.grp]}, y/y (left)`, color: C[1] }, { key: 'mom', name: 'm/m (right)', color: C[0] },
-      (b) => wide([['yoy', b, S.grp, 'yoy'], ['mom', b, S.grp, 'mom']], 'cpi-grp', (r) => r.yoy != null));
-    lineChart('ppi-sec', ['ppi_series'], [
+    ], (b) => wide(['all', 'core', 'administered', 'volatile'].map((k) => [k, b.filter((r) => r.index != null), k, 'yoy']), 'cpi-measures')));
+  D('cpi-long-chart', () => lineChart('cpi-long', ['cpi_series'], [{ key: 'cpi', name: 'CPI', color: C[1] }],
+    (c) => wide([['cpi', c, 'all', 'yoy']], 'cpi-long')));
+  D('cpi-pol-chart', polChart);
+  D('cpi-ym-chart', () => barLine('cpi-ym', ['cpi_series'], { key: 'yoy', name: 'CPI, y/y (left)', color: C[1] }, { key: 'mom', name: 'CPI, m/m (right)', color: C[0] },
+      (c) => wide([['yoy', c, 'all', 'yoy'], ['mom', c, 'all', 'mom']], 'cpi-ym')));
+  D('cpi-comp-chart', () => barLine('cpi-comp', ['bps_series'], { key: 'yoy', name: `${NAMES[S.comp]}, y/y (left)`, color: C[1] }, { key: 'mom', name: `${NAMES[S.comp]}, m/m (right)`, color: C[0] },
+      (b) => wide([['yoy', b.filter((r) => r.index != null), S.comp, 'yoy'], ['mom', b, S.comp, 'mom']], 'cpi-comp')));
+  D('cpi-contrib-chart', contribChart);
+  D('cpi-fe-chart', () => lineChart('cpi-fe', ['bps_series'], [{ key: 'food', name: 'Food (bahan makanan)', color: C[5] }, { key: 'energy', name: 'Energy', color: C[0] }],
+      (b) => wide([['food', b, 'food_component', 'yoy'], ['energy', b, 'energy', 'yoy']], 'cpi-fe')));
+  D('cpi-grp-chart', () => barLine('cpi-grp', ['bps_series'], { key: 'yoy', name: `${GROUP_NAME[S.grp]}, y/y (left)`, color: C[1] }, { key: 'mom', name: 'm/m (right)', color: C[0] },
+      (b) => wide([['yoy', b, S.grp, 'yoy'], ['mom', b, S.grp, 'mom']], 'cpi-grp', (r) => r.yoy != null)));
+  D('ppi-sec-chart', () => lineChart('ppi-sec', ['ppi_series'], [
       { key: 'wpi', name: 'WPI', color: C[1] }, { key: 'agriculture', name: 'Agriculture, forestry, fishery', color: C[5] },
       { key: 'ores_utilities', name: 'Ores, minerals, utilities', color: C[3] }, { key: 'food_textiles', name: 'Food, textiles, leather', color: C[4] },
       { key: 'other_goods', name: 'Other transportable goods', color: C[0] }, { key: 'metal_machinery', name: 'Metals, machinery', color: C[6] },
-    ], (p) => wide(['wpi', 'agriculture', 'ores_utilities', 'food_textiles', 'other_goods', 'metal_machinery'].map((k) => [k, p, k, 'yoy']), 'ppi-sec'));
-  };
-
-  dash.onData(() => {
-    tiles(); takeaway();
-    heatTable('cpi-heat-table', 'cpi_heat', 'yoy', (v) => J.f1(v), 'heatScrolled');
-    heatTable('cpi-ctab-table', 'cpi_ctab', 'contrib', (v) => d3.format('.2f')(v), 'ctabScrolled');
-    J.redrawCpi();
-  });
-  J.redrawCpi();
+    ], (p) => wide(['wpi', 'agriculture', 'ores_utilities', 'food_textiles', 'other_goods', 'metal_machinery'].map((k) => [k, p, k, 'yoy']), 'ppi-sec')));
+  J.drawing('cpi-heat-table', () => heatTable('cpi-heat-table', 'cpi_heat', 'yoy', (v) => J.f1(v), 'heatScrolled'));
+  J.drawing('cpi-ctab-table', () => heatTable('cpi-ctab-table', 'cpi_ctab', 'contrib', (v) => d3.format('.2f')(v), 'ctabScrolled'));
+  J.redrawCpi = () => J.redrawPage('inflation');
 })();

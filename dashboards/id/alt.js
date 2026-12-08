@@ -42,15 +42,7 @@
   const SPLIT = [['x_gasoline', 'Gasoline'], ['x_diesel', 'Diesel'], ['x_hybrid', 'Hybrid'], ['x_phev', 'Plug-in hybrid'], ['x_bev', 'Battery electric'],
     ['x_ice_non_lcgc', 'ICE, excl. LCGC'], ['x_lcgc', 'LCGC'], ['x_ev', 'Electrified (Gaikindo)']];
 
-  function legend() {
-    const el = document.getElementById('a-cons-legend');
-    if (!el || el.childElementCount) return;
-    RULE.forEach(([, c, t]) => {
-      const s = document.createElement('span'); s.className = 'a-key';
-      const i = document.createElement('i'); i.style.background = c;
-      s.append(i, document.createTextNode(t)); el.appendChild(s);
-    });
-  }
+  // The colour key and the column headings are in the HTML.
 
   // How each monthly series becomes a quarter: sum (volumes), avg (indices), last (real credit growth, a stock),
   // one (unemployment: the quarter's survey month).
@@ -62,12 +54,11 @@
   const qMonths = (q) => { const y = q.slice(0, 4), m0 = (+q.slice(6) - 1) * 3; return [1, 2, 3].map((i) => `${y}-${String(m0 + i).padStart(2, '0')}-01`); };
 
   function consTable() {
-    const tbl = document.getElementById('a-cons-table');
-    if (!tbl) return;
+    const tb = document.querySelector('#a-cons-table tbody');
+    if (!tb) return;
     const D = dash.data('id_cons_monthly');
-    if (bad(D)) { tbl.replaceChildren(); return; }
+    if (bad(D)) { tb.replaceChildren(); return; }
     if (D.status !== 'ok' || !D.data.length) return;
-    legend();
     const by = new Map(), meta = {};
     D.data.forEach((r) => {
       const d = String(r.date).slice(0, 10);
@@ -103,19 +94,13 @@
     const qs = d3.range(NQ).map((i) => qShift(lastQ, i - NQ + 1));
     const show = (k, v) => (k === 'layoffs' ? fi(v) : k === 'unemployment' ? f2(v) : f1(v));
     const unitOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : '') : '%');
-    tbl.replaceChildren();
-    const hd = tbl.createTHead();
-    const h1 = hd.insertRow(), h2 = hd.insertRow(); h2.className = 'a-sub';
-    const th = (row, t) => { const c = document.createElement('th'); c.textContent = t; row.appendChild(c); return c; };
-    th(h1, ''); th(h2, '');
-    COLS.forEach(([k, n, s]) => { th(h1, n); th(h2, (meta[k] || {}).measure === 'level' ? s : `${s ? s + ', ' : ''}% y/y`); });
-    const tb = tbl.createTBody();
+    tb.replaceChildren();
     const card = document.getElementById('a-cons'), tip = J.tip(card);
     qs.forEach((q) => {
       const tr = tb.insertRow();
       // a quarter whose last month no indicator has reached yet is quarter to date
       const maxLast = d3.max(Object.values(meta), (m) => m.last);
-      tr.insertCell().textContent = `Q${q.slice(6)} ${q.slice(0, 4)}${qMonths(q)[2] > maxLast ? ' QTD' : ''}`;
+      tr.insertCell().textContent = qMonths(q)[2] > maxLast ? 'QTD' : `Q${q.slice(6)} ${q.slice(0, 4)}`;
       COLS.forEach(([k, name]) => {
         const td = tr.insertCell(); td.className = 'heat';
         const c = cell(k, q);
@@ -197,7 +182,7 @@
         const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
         b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${c.color}"></span>`;
         b.append(document.createTextNode(c.name));
-        b.addEventListener('click', () => { off[c.key] = on; lineChart(id); });
+        b.addEventListener('click', () => { off[c.key] = on; dash.draw(`${id}-chart`); });
         lg.appendChild(b);
       });
     }
@@ -276,7 +261,7 @@
       const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ad-chk'; bt.setAttribute('aria-pressed', String(on));
       bt.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${C.color}"></span>`;
       bt.append(document.createTextNode(C.name));
-      bt.addEventListener('click', () => { J.state.unOff.un = on; unempChart(); });
+      bt.addEventListener('click', () => { J.state.unOff.un = on; dash.draw('a-unemp-chart'); });
       lg.appendChild(bt);
     }
     box.replaceChildren();
@@ -386,19 +371,15 @@
       const b = e.target.closest('button'); if (!b) return;
       J.state.carView = b.dataset.v;
       el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      carChart();
+      dash.draw('a-car-chart');
     });
   })();
 
-  J.redrawAlt = () => {
-    const pg = document.getElementById('alt');
-    if (!pg || pg.hidden) return;
-    consTable();
-    lineChart('a-conf');
-    lineChart('a-exp');
-    lineChart('a-cind');
-    carChart();
-    unempChart();
-  };
-  dash.onData(() => J.redrawAlt());
+  J.drawing('a-cons-table', consTable);
+  J.drawing('a-conf-chart', () => lineChart('a-conf'));
+  J.drawing('a-exp-chart', () => lineChart('a-exp'));
+  J.drawing('a-cind-chart', () => lineChart('a-cind'));
+  J.drawing('a-car-chart', carChart);
+  J.drawing('a-unemp-chart', unempChart);
+  J.redrawAlt = () => J.redrawPage('alt');
 })();
