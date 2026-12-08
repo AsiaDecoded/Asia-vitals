@@ -152,73 +152,108 @@
     });
   }
 
-  // Chart 1: consumer confidence index (IKK), monthly, as published; 100 divides optimism from pessimism.
+  // Chart 1: consumer confidence index (IKK, left axis; 100 divides optimism from pessimism) with real retail sales
+  // and real consumer credit growth (% y/y, right axis). Monthly; IKK and retail y/y as published, credit calculated.
   J.state.confOff = J.state.confOff || {};
-  const CONF = [{ key: 'ikk', name: 'Consumer confidence index', color: '#1A2564' }];
+  const CONF = [
+    { key: 'confidence', name: 'Consumer confidence index (left)', color: '#1A2564', axis: 'l', field: 'value' },
+    { key: 'retail', name: 'Retail sales, real, y/y (right)', color: '#EE7008', axis: 'r', field: 'yoy' },
+    { key: 'credit_real', name: 'Consumer credit, real, y/y (right)', color: '#0C84FF', axis: 'r', field: 'yoy' },
+  ];
   function confChart() {
     const box = document.getElementById('a-conf-chart');
     if (!box) return;
     const D = dash.data('id_cons_monthly');
     if (bad(D)) { box.replaceChildren(); return; }
     if (D.status !== 'ok') return;
-    const all = D.data.filter((r) => r.indicator === 'confidence' && r.value !== '' && r.value != null)
-      .map((r) => ({ date: String(r.date).slice(0, 10), v: +r.value })).filter((r) => isFinite(r.v)).sort((p, q) => (p.date < q.date ? -1 : 1));
-    const rows = J.slice(all, 'a-conf');
+    const dt = (d) => new Date(d + 'T00:00:00Z');
+    const series0 = CONF.map((c) => ({ ...c, rows: D.data.filter((r) => r.indicator === c.key && r[c.field] !== '' && r[c.field] != null)
+      .map((r) => ({ date: String(r.date).slice(0, 10), v: +r[c.field] })).filter((r) => isFinite(r.v) && r.date >= '2019-01-01')
+      .sort((p, q) => (p.date < q.date ? -1 : 1)) }));
+    // one month list for the slider, then each series cut to the chosen range
+    const months = Array.from(new Set(series0.flatMap((c) => c.rows.map((r) => r.date)))).sort().map((date) => ({ date }));
+    const win = J.slice(months, 'a-conf');
+    if (!win.length) { box.replaceChildren(); return; }
+    const d0 = win[0].date, d1 = win[win.length - 1].date;
     const lg = document.getElementById('a-conf-legend');
     if (lg) {
       lg.replaceChildren();
-      CONF.forEach((s) => {
-        const on = !J.state.confOff[s.key];
+      CONF.forEach((c) => {
+        const on = !J.state.confOff[c.key];
         const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
-        b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
-        b.append(document.createTextNode(s.name));
-        b.addEventListener('click', () => { J.state.confOff[s.key] = on; confChart(); });
+        b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${c.color}"></span>`;
+        b.append(document.createTextNode(c.name));
+        b.addEventListener('click', () => { J.state.confOff[c.key] = on; confChart(); });
         lg.appendChild(b);
       });
     }
+    const ser = series0.filter((c) => !J.state.confOff[c.key]).map((c) => ({ ...c, rows: c.rows.filter((r) => r.date >= d0 && r.date <= d1) })).filter((c) => c.rows.length);
     box.replaceChildren();
-    if (J.state.confOff.ikk || rows.length < 2) return;
-    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
+    if (!ser.length) return;
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 40, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
-    const dt = (d) => new Date(d + 'T00:00:00Z');
-    const t0 = dt(rows[0].date), t1 = dt(rows[rows.length - 1].date);
-    const y = d3.scaleLinear([Math.min(100, d3.min(rows, (r) => r.v)), Math.max(100, d3.max(rows, (r) => r.v))], [H - m.b, m.t]).nice();
+    const t0 = dt(d0), t1 = dt(d1);
     const x = d3.scaleUtc([t0, t1], [m.l, W - m.r]);
-    svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
-    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(100)).attr('y2', y(100)).attr('stroke', '#495057').attr('stroke-dasharray', '4 3');
-    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
-    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
-    svg.append('text').attr('x', 0).attr('y', m.t - 10).text('Index');
+    const L = ser.filter((c) => c.axis === 'l').flatMap((c) => c.rows.map((r) => r.v));
+    const R = ser.filter((c) => c.axis === 'r').flatMap((c) => c.rows.map((r) => r.v));
+    const yl = d3.scaleLinear(L.length ? [Math.min(100, d3.min(L)), Math.max(100, d3.max(L))] : [80, 130], [H - m.b, m.t]).nice(6);
+    let yr = d3.scaleLinear(R.length ? [Math.min(0, d3.min(R)), Math.max(0, d3.max(R))] : [-5, 10], [H - m.b, m.t]).nice(6);
+    // align the right axis to the left grid: same number of intervals, a round step, zero on a gridline
+    if (L.length && R.length) {
+      const lt = yl.ticks(6), n = lt.length - 1, [r0, r1] = [Math.min(0, d3.min(R)), Math.max(0, d3.max(R))];
+      const steps = [1, 2, 2.5, 5, 10, 20, 25, 50];
+      for (const st of steps) {
+        const lo = Math.floor(r0 / st) * st;
+        if (lo + n * st >= r1) { yr = d3.scaleLinear([lo, lo + n * st], [yl(lt[0]), yl(lt[n])]); break; }
+      }
+    }
+    const grid = L.length ? yl : yr;
+    svg.append('g').selectAll('line').data(grid.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', grid).attr('y2', grid).attr('stroke', 'var(--ad-grid)');
+    if (L.length) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(100)).attr('y2', yl(100)).attr('stroke', '#1A2564').attr('stroke-opacity', 0.6).attr('stroke-dasharray', '4 3');
+    if (R.length) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yr(0)).attr('y2', yr(0)).attr('stroke', '#495057');
+    if (L.length) {
+      const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yl).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+      ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
+      svg.append('text').attr('x', 0).attr('y', m.t - 10).text('Index');
+    }
+    if (R.length) {
+      const yb = svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yr).tickValues(L.length ? d3.range(yl.ticks(6).length).map((i) => yr.domain()[0] + i * (yr.domain()[1] - yr.domain()[0]) / (yl.ticks(6).length - 1)) : yr.ticks(6)).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+      yb.attr('font-size', null).attr('font-family', null); yb.select('.domain').attr('stroke', '#495057');
+      svg.append('text').attr('x', W).attr('y', m.t - 10).attr('text-anchor', 'end').text('% y/y');
+    }
     const y0 = t0.getUTCFullYear() + (t0.getUTCMonth() === 0 ? 0 : 1), y1 = t1.getUTCFullYear();
     const pxYear = (W - m.l - m.r) / Math.max(1, (t1 - t0) / 3.156e10), step = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
-    d3.range(y0, y1 + 1).forEach((yr) => {
-      const px = x(Date.UTC(yr, 0, 1)), major = (yr - y0) % step === 0;
+    d3.range(y0, y1 + 1).forEach((yy) => {
+      const px = x(Date.UTC(yy, 0, 1)), major = (yy - y0) % step === 0;
       xa.append('line').attr('x1', px).attr('x2', px).attr('y2', major ? 5 : 2.5).attr('stroke', '#495057');
-      if (major) xa.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(yr);
+      if (major) xa.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(yy);
     });
-    // the line breaks over months BI's reports do not give
-    const runs = []; let cur = [];
-    rows.forEach((r, i) => {
-      if (i && (dt(r.date) - dt(rows[i - 1].date)) / 864e5 > 32) { runs.push(cur); cur = []; }
-      cur.push(r);
-    });
-    runs.push(cur);
-    const line = d3.line().x((r) => x(dt(r.date))).y((r) => y(r.v));
-    runs.forEach((p) => {
-      if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', CONF[0].color).attr('stroke-width', 2);
-      else svg.append('circle').attr('cx', x(dt(p[0].date))).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', CONF[0].color);
+    const yOf = (c) => (c.axis === 'l' ? yl : yr);
+    ser.slice().reverse().forEach((c) => {
+      // lines break over months a source does not give
+      const runs = []; let cur = [];
+      c.rows.forEach((r, i) => { if (i && (dt(r.date) - dt(c.rows[i - 1].date)) / 864e5 > 32) { runs.push(cur); cur = []; } cur.push(r); });
+      runs.push(cur);
+      const line = d3.line().x((r) => x(dt(r.date))).y((r) => yOf(c)(r.v));
+      runs.forEach((p) => {
+        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', c.color).attr('stroke-width', 2);
+        else svg.append('circle').attr('cx', x(dt(p[0].date))).attr('cy', yOf(c)(p[0].v)).attr('r', 2.5).attr('fill', c.color);
+      });
     });
     const card = document.getElementById('a-conf'), tip = J.tip(card);
     const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none');
     svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
-        const [mx] = d3.pointer(ev), t = x.invert(mx);
-        const r = rows.reduce((a, b) => (Math.abs(dt(b.date) - t) < Math.abs(dt(a.date) - t) ? b : a));
-        rule.attr('display', null).attr('x1', x(dt(r.date))).attr('x2', x(dt(r.date)));
+        const [mx, my] = d3.pointer(ev), t = x.invert(mx);
+        const k = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + (t.getUTCDate() > 15 ? 1 : 0), 1)).toISOString().slice(0, 10);
+        rule.attr('display', null).attr('x1', x(dt(k))).attr('x2', x(dt(k)));
+        const hit = ser.map((c) => ({ c, r: c.rows.find((r) => r.date === k) })).filter((h) => h.r)
+          .sort((a, b) => Math.abs(yOf(a.c)(a.r.v) - my) - Math.abs(yOf(b.c)(b.r.v) - my))[0];
+        if (!hit) { tip.style.display = 'none'; return; }
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, null, [[CONF[0].color, `${CONF[0].name}: `, f1(r.v)]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, null, [[hit.c.color, `${hit.c.name.replace(/ \((left|right)\)$/, '')}: `, f1(hit.r.v) + (hit.c.axis === 'r' ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
