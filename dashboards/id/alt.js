@@ -151,7 +151,7 @@
             });
           }
           const b = card.getBoundingClientRect();
-          J.showTip(card, tip, '', lines, e.clientX - b.left, e.clientY - b.top);
+          J.showTip(card, tip, `Q${q.slice(6)} ${q.slice(0, 4)}`, lines, e.clientX - b.left, e.clientY - b.top);
         });
         td.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
       });
@@ -250,7 +250,7 @@
           .sort((a, b) => Math.abs(y(a.r.v) - my) - Math.abs(y(b.r.v) - my))[0];
         if (!hit) { tip.style.display = 'none'; return; }
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, null, [[hit.c.color, `${hit.c.name}: `, cfg.fmt(hit.r.v) + (cfg.pct ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`, [[hit.c.color, `${hit.c.name}: `, cfg.fmt(hit.r.v) + (cfg.pct ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
@@ -312,7 +312,7 @@
         const r = rows.reduce((a, c) => (Math.abs(dt(c.date) - t) < Math.abs(dt(a.date) - t) ? c : a));
         rule.attr('display', null).attr('x1', x(dt(r.date))).attr('x2', x(dt(r.date)));
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, null, [[C.color, `${C.name}: `, `${f2(r.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, r.date < '2005-01-01' ? r.date.slice(0, 4) : `${MON[+r.date.slice(5, 7) - 1]} ${r.date.slice(0, 4)}`, [[C.color, `${C.name}: `, `${f2(r.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
@@ -373,11 +373,10 @@
       .on('mousemove', (ev, r) => {
         const lines = chg ? [['#0C84FF', 'Annual change: ', `${f1(r.g)}%`]] : [['#0C84FF', 'Motor vehicle sales: ', `${d3.format(',.0f')(r.v * 1000)} thousand`]];
         if (r.ytd) {
-          lines.push([null, 'Months: ', `Jan–${MON[lm - 1]}`]);
           if (r.pv != null) lines.push([null, `Jan–${MON[lm - 1]} ${r.y - 1}: `, `${d3.format(',.0f')(r.pv * 1000)} thousand`]);
         }
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, null, lines, ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, r.ytd ? `Jan–${MON[lm - 1]} ${r.y}` : String(r.y), lines, ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { tip.style.display = 'none'; });
   }
