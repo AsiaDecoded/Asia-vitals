@@ -11,6 +11,13 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
   raw/id/cars/ceic_gaikindo_wholesales.xlsx, CEIC id 13839901; later months entered by hand from Gaikindo's
   monthly image in data/id/cons/id_cars_manual.csv, which wins where both have a month). Fuel split (gasoline,
   diesel, hybrid, PHEV, BEV) kept for the hover; the parts do not add to the total before 2026.
+- ip: BPS monthly production index of large and medium manufacturing (var 2077, KBLI 2020, 2010 = 100, row
+  JUMLAH), Jan 2010-; y/y calculated.
+- imports_raw: BPS imports of raw materials and auxiliary goods, US$ million CIF (var 2356, broad economic categories,
+  the TOTAL IMPOR BAHAN BAKU row), Jan 2017-; nominal, y/y calculated.
+- loans_real, m2_real: SEKI I.1 (monetary survey): bank loans to the private sector (the loans line under claims on
+  the private sector), Mar 2001-, and broad money M2, 1989-, Rp billion, all of I.1's monthly sheets; real y/y =
+  (1 + y/y) / (1 + published CPI y/y) - 1 (calculated).
 - credit_real: consumer loans of commercial and rural banks, rupiah and foreign currency (SEKI I.10), Rp billion,
   y/y deflated by the published CPI y/y (SEKI headline, data/id/cpi/id_cpi.csv): (1 + loans y/y) / (1 + CPI y/y) - 1,
   calculated. The value column is the nominal stock. Bank groups reclassified Jan 2025; the total is not affected.
@@ -76,6 +83,11 @@ LABELS = {
     "ieku": ("Expected business activity index (IEKU)", "index", "Bank Indonesia Consumer Survey"),
     "layoffs": ("Layoffs", "persons", "Ministry of Manpower (Kemnaker)"),
     "wages_real": ("Wages, real", "Rp a month (nominal); yoy real", "BPS Sakernas / CPI (calculated)"),
+    # production and activity (the page's first sub-section)
+    "ip": ("Industrial production, large and medium manufacturing", "index, 2010 = 100", "BPS"),
+    "imports_raw": ("Imports of raw materials and auxiliary goods", "US$ million (CIF)", "BPS"),
+    "loans_real": ("Bank loans to the private sector, real", "Rp billion (nominal); yoy real", "Bank Indonesia SEKI I.1 / CPI (calculated)"),
+    "m2_real": ("Broad money (M2), real", "Rp billion (nominal); yoy real", "Bank Indonesia SEKI I.1 / CPI (calculated)"),
 }
 # how the table reads each column: growth (y/y) or level, and which direction is better
 MEASURE = {"ike": ("level", "up"), "iek": ("level", "up"), "iep": ("level", "up"), "ieklk": ("level", "up"),
@@ -370,6 +382,84 @@ def credit_real():
     return loans, cpi
 
 
+SEKI_MON = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "mei": 5, "may": 5, "jun": 6, "jul": 7, "agu": 8, "ags": 8, "aug": 8,
+            "sep": 9, "okt": 10, "oct": 10, "nov": 11, "des": 12, "dec": 12}
+
+
+def _seki_label(sh, r):
+    return re.sub(r"\s+", " ", " ".join(str(sh.cell_value(r, c)).strip() for c in range(min(4, sh.ncols))
+                                        if isinstance(sh.cell_value(r, c), str))).strip()
+
+
+def seki_monthly(b, find):
+    """{YYYY-MM: value} from a SEKI workbook, every sheet with monthly columns (later sheets win). find(labels)
+    gives the data row's index from the row labels (text in the first four columns). Columns are dated from Excel
+    dates in the header rows above the data row (the row with most of them), or from month names whose year is
+    the one labelled within the same run of months (at a year's start in older sheets, at its end in the current one)."""
+    import xlrd  # noqa: PLC0415
+    wb = xlrd.open_workbook(file_contents=b)
+    out = {}
+    for sh in wb.sheets():
+        row = find([_seki_label(sh, r) for r in range(sh.nrows)])
+        if row is None:
+            continue
+        cols = {}
+        sers = [[(c, v) for c in range(3, sh.ncols) for v in [sh.cell_value(hr, c)] if isinstance(v, float) and 30000 < v < 60000]
+                for hr in range(min(12, row))]
+        best = max(sers, key=len) if sers else []
+        if len(best) >= 6:
+            for c, v in best:
+                y, m = xlrd.xldate_as_tuple(v, wb.datemode)[:2]
+                cols[c] = f"{y}-{m:02d}"
+        else:
+            for hr in range(min(12, row)):
+                names = [(c, SEKI_MON[k]) for c in range(3, sh.ncols) for k in [str(sh.cell_value(hr, c)).strip().lower().rstrip("*")[:3]]
+                         if isinstance(sh.cell_value(hr, c), str) and k in SEKI_MON]
+                if len(names) < 6:
+                    continue
+                runs, cur, last = [], [], 0
+                for c, m in names:
+                    if m <= last:
+                        runs.append(cur)
+                        cur = []
+                    cur.append((c, m))
+                    last = m
+                runs.append(cur)
+                for run in runs:
+                    ys = {int(v) for c, _ in run for rr in range(max(0, hr - 2), hr) for v in [sh.cell_value(rr, c)]
+                          if isinstance(v, float) and 1960 < v < 2100}
+                    if len(ys) == 1:
+                        y = ys.pop()
+                        cols.update({c: f"{y}-{m:02d}" for c, m in run})
+                break
+        for c, k in cols.items():
+            v = sh.cell_value(row, c)
+            if isinstance(v, float) and v > 0:
+                out[k] = v
+    return dict(sorted(out.items()))
+
+
+def money_credit():
+    """M2 and bank loans to the private sector (claims on the private sector: loans), SEKI I.1, Rp billion."""
+    b, _ = seki.download("1_1")
+    m2 = seki_monthly(b, lambda labs: next((i for i, l in enumerate(labs) if re.search(r"uang beredar luas ?\(m2\)", l, re.I)), None))
+
+    def loans_row(labs):
+        t = next((i for i, l in enumerate(labs) if re.search(r"tagihan kepada sektor swasta", l, re.I)), None)
+        return None if t is None else next((i for i in range(t + 1, min(t + 4, len(labs))) if labs[i].lower().startswith("pinjaman")), None)
+    return m2, seki_monthly(b, loans_row)
+
+
+def real_yoy(s, cpi):
+    """(1 + nominal y/y) / (1 + published CPI y/y) - 1, % (calculated)."""
+    out = {}
+    for k in s:
+        p = f"{int(k[:4]) - 1}{k[4:]}"
+        if p in s and k in cpi:
+            out[k] = round(((s[k] / s[p]) / (1 + cpi[k] / 100) - 1) * 100, 2)
+    return out
+
+
 def yoy(s, k):
     y, m = int(k[:4]), int(k[5:])
     p = f"{y - 1}-{m:02d}"
@@ -386,6 +476,8 @@ def update(force=False, **_):
         S["rail"] = bps_monthly(2353, lambda l: l.startswith("Penumpang"))
         S["sea"] = bps_monthly(69, lambda l: True, need=5)
         S["tourists"] = bps_monthly(1150, lambda l: l == "Total")
+        S["ip"] = bps_monthly(2077, lambda l: l.upper() == "JUMLAH")
+        S["imports_raw"] = bps_monthly(2356, lambda l: l.lower().startswith("total impor") and "bahan baku" in l.lower())
     except Exception as e:  # noqa: BLE001
         errors.append(f"BPS: {e}")
     try:
@@ -458,13 +550,18 @@ def update(force=False, **_):
         p = f"{y - 1}-{m:02d}"
         if p in loans and k in cpi:
             ln[k] = round(((loans[k] / loans[p]) / (1 + cpi[k] / 100) - 1) * 100, 2)
+    m2, ploans = money_credit()
+    MC = {"loans_real": (ploans, real_yoy(ploans, cpi)), "m2_real": (m2, real_yoy(m2, cpi))}
+    for k, (lv, g) in MC.items():
+        if len(g) < 24:
+            errors.append(f"{k}: only {len(g)} months")
     for k, s in S.items():
         if len(s) < {"unemployment": 8, "layoffs": 12, "wages_real": 8}.get(k, 24):
             errors.append(f"{k}: only {len(s)} months")
     if errors:
         raise CheckFailed(errors)
     rows = []
-    for k in ["air", "rail", "sea", "tourists", "motorcycles", "cars"]:
+    for k in ["air", "rail", "sea", "tourists", "motorcycles", "cars", "ip", "imports_raw"]:
         for d in sorted(S[k]):
             extra = car.get(d, {}) if k == "cars" else {}
             rows.append({"indicator": k, "date": f"{d}-01", "value": S[k][d], "yoy": yoy(S[k], d),
@@ -481,7 +578,11 @@ def update(force=False, **_):
         rows.append({"indicator": "wages_real", "date": f"{d}-01", "value": w[d], "yoy": g})
     for d in sorted(loans):
         rows.append({"indicator": "credit_real", "date": f"{d}-01", "value": round(loans[d], 1), "yoy": ln.get(d)})
+    for k, (lv, g) in MC.items():
+        for d in sorted(lv):
+            rows.append({"indicator": k, "date": f"{d}-01", "value": round(lv[d], 1), "yoy": g.get(d)})
     latest = {k: max(S[k]) for k in S}
+    latest.update({k: max(g) if g else None for k, (lv, g) in MC.items()})
     latest["credit_real"] = max(ln) if ln else None
     fp = hashlib.sha256(json.dumps(rows, sort_keys=True, default=str).encode()).hexdigest()[:16]
     if state.get("fingerprint") == fp and not force:
