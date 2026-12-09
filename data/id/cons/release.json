@@ -1,13 +1,13 @@
 {
  "code": "C2026-11",
- "label": "Latest month: October 2026; December 2025 for imports of raw materials and auxiliary goods; September 2026 for industrial production, retail sales; November 2026 for motorcycle sales, consumer confidence, layoffs",
+ "label": "Latest month: October 2026; September 2026 for industrial production, retail sales; November 2026 for motorcycle sales, consumer confidence, layoffs",
  "latest": {
   "air": "2026-10",
   "rail": "2026-10",
   "sea": "2026-10",
   "tourists": "2026-10",
   "ip": "2026-09",
-  "imports_raw": "2025-12",
+  "imports_raw": "2026-10",
   "motorcycles": "2026-11",
   "retail": "2026-09",
   "confidence": "2026-11",
@@ -24,11 +24,11 @@
   "m2_real": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-09T00:05:53Z",
- "rows": 3334,
+ "processed_at": "2026-12-09T00:21:43Z",
+ "rows": 3344,
  "warnings": [],
- "fingerprint": "63135702ecafa77d",
- "long_rows": 3334,
+ "fingerprint": "979476cdaff78799",
+ "long_rows": 3344,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -45,7 +45,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-09T00:05:53Z"
+   "processed_at": "2026-12-09T00:21:43Z"
   }
  ]
 }
