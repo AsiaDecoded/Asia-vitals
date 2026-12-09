@@ -173,8 +173,12 @@
     // survey readings (February and August; also May and November from 2025): joined, with a marker on each
     // ma: a moving average of another series of this chart, over that many consecutive months (calculated)
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'ip', name: 'Industrial production', color: '#0C84FF', field: 'yoy' },
-      { key: 'ip_ma6', name: '6-month average', color: '#BD1B21', ma: 6, of: 'ip', dash: '5 3' }] },
+      { key: 'ip', name: 'y/y', tip: 'Industrial production', color: '#0C84FF', field: 'yoy' },
+      { key: 'ip_ma6', name: '6-month average', tip: 'Industrial production, 6-month average', color: '#BD1B21', ma: 6, of: 'ip', dash: '5 3' },
+      { key: 'palm', name: 'y/y', tip: 'Palm oil production', color: '#FFC000', field: 'yoy' },
+      { key: 'palm_ma6', name: '6-month average', tip: 'Palm oil production, 6-month average', color: '#1A2564', ma: 6, of: 'palm', dash: '5 3' }],
+      // legend rows: a label, then its series
+      groups: [['Industrial production', ['ip', 'ip_ma6']], ['Palm oil production', ['palm', 'palm_ma6']]] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
@@ -213,13 +217,20 @@
     const lg = document.getElementById(`${id}-legend`);
     if (lg) {
       lg.replaceChildren();
+      const rowOf = {};
+      (cfg.groups || []).forEach(([label, keys]) => {
+        const row = document.createElement('div'); row.className = 'ad-lgrow';
+        const l = document.createElement('span'); l.className = 'ad-lglab'; l.textContent = `${label}:`;
+        row.appendChild(l); lg.appendChild(row);
+        keys.forEach((k) => { rowOf[k] = row; });
+      });
       cfg.series.forEach((c) => {
         const on = !off[c.key];
         const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
         b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${c.color}"></span>`;
         b.append(document.createTextNode(c.name));
         b.addEventListener('click', () => { off[c.key] = on; dash.draw(`${id}-chart`); });
-        lg.appendChild(b);
+        (rowOf[c.key] || lg).appendChild(b);
       });
     }
     box.replaceChildren();
@@ -282,7 +293,7 @@
         if (!hit) { tip.style.display = 'none'; return; }
         const cr = card.getBoundingClientRect();
         const ttl = hit.c.q ? `Q${Math.floor((+k.slice(5, 7) - 1) / 3) + 1} ${k.slice(0, 4)}` : `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`;
-        J.showTip(card, tip, ttl, [[hit.c.color, `${hit.c.name}: `, cfg.fmt(hit.r.v) + (cfg.pct ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, ttl, [[hit.c.color, `${hit.c.tip || hit.c.name}: `, cfg.fmt(hit.r.v) + (cfg.pct ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
