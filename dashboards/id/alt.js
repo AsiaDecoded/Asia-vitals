@@ -178,6 +178,10 @@
       { key: 'palm', name: 'Palm oil y/y', color: '#FFC000', field: 'yoy', hidden: true },  // hidden: feeds the 6mma only
       { key: 'palm_ma6', name: 'Palm oil 6mma', tip: 'Palm oil 6mma', color: '#92D050', ma: 6, of: 'palm', dash: '5 3' }],
     },
+    'a-mfgq': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'ip_q', name: 'Industrial production', color: '#0C84FF', field: 'yoy', q: true },
+      { key: 'mfg_va', name: 'Manufacturing', color: '#1A2564', field: 'yoy', q: true },
+      { key: 'mfg_xfb', name: 'Manufacturing ex-F&B', color: '#BD1B21', field: 'yoy', q: true }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
@@ -240,7 +244,7 @@
     const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
     // sparse readings start in February: open the axis on 1 January so it begins with a year label
-    const t0 = cfg.join ? new Date(Date.UTC(dt(d0).getUTCFullYear(), 0, 1)) : dt(d0), t1 = dt(d1);
+    const t0 = (cfg.join || cfg.series.some((c) => c.q)) ? new Date(Date.UTC(dt(d0).getUTCFullYear(), 0, 1)) : dt(d0), t1 = dt(d1);
     const x = d3.scaleUtc([t0, t1], [m.l, W - m.r]);
     const vals = ser.flatMap((c) => c.rows.map((r) => r.v));
     const y = d3.scaleLinear([Math.min(cfg.ref, d3.min(vals)), Math.max(cfg.ref, d3.max(vals))], [H - m.b, m.t]).nice(6);
@@ -436,6 +440,7 @@
   J.drawing('a-prod-table', prodTable);
   J.drawing('a-prodc-chart', () => lineChart('a-prodc'));
   J.drawing('a-rawc-chart', () => lineChart('a-rawc'));
+  J.drawing('a-mfgq-chart', () => lineChart('a-mfgq'));
   J.drawing('a-credit-chart', () => lineChart('a-credit'));
   J.drawing('a-money-chart', () => lineChart('a-money'));
   J.drawing('a-conf-chart', () => lineChart('a-conf'));
