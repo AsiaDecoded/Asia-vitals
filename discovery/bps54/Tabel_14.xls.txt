@@ -1,0 +1,70 @@
+## sheet 14 (71x86)
+H 0 | TABEL 14. INDIKATOR PASAR MODAL/ |  |  |  |  |  |  |  |  |  ...  |  |  |  |  |  |  | 
+H 1 | TABLE 14. INDICATORS OF CAPITAL MARKET |  |  |  |  |  |  |  |  |  ...  |  |  |  |  |  |  | 
+H 2 |  |  |  |  |  |  |  |  |  |  ...  |  |  |  |  |  |  | 
+H 3 |  |  |  |  |  |  |  |  |  |  ...  |  |  |  |  |  |  | 
+H 4 | KOMPONEN |  | SATUAN/ UNIT | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2021 ...  |  |  |  |  |  | COMPONENTS | 
+H 5 |  |  |  |  |  |  |  |  |  | Jan ... May | Jun | Jul | Aug | Sep | Oct |  | 
+H 6 | 1 | PASAR SAHAM |  |  |  |  |  |  |  |  ...  |  |  |  |  | . | CAPITAL MARKET | 1
+H 7 | 2 | IHSG (akhir periode) | Poin/Point | 5296.71 | 6355.65 | 6194.5 | 6299.54 | 5979.07 | 6581.48 | 5862.35 ... 6127.38 | 5643.19 | 6236.13 | 6525.48 | 6071.14 | 5057.05 | Jakarta Composite Stock Price Index (end | 2
+H 8 | 3 | Jumlah Emiten 1) | Perusahaan/Company | 537 | 566 | 619 | 668 | 713 | 766 | 716 ... 957 | 957 | 962 | 962 | 962 | 962 | Number of Listed Companies 1) | 3
+H 9 | 4 | Pertumbuhan Jumlah Emiten | %, yoy | 3.07102 | 5.40037 | 9.36396 | 7.91599 | 6.73653 | 7.43338 | 6.23145 ... 0.104603 | 0.104603 | 1.05042 | 0.838574 | 0.732984 | 0.944386 | Growth of Number of Emiten | 4
+H10 | 5 | Nilai Penerbitan Saham Perdana (IPO) | Rp Miliar/ Billions of Rp | 12105 | 9556.49 | 15665.3 | 14778.8 | 5578.34 | 10994.8 | 1201.89 ... 0 | 0 | 18589.5 | 0 | 0 | 0 | Value of Initial Public Offerings (IPO) | 5
+H11 | 6 | Nilai Kapitalisasi Pasar Saham | Rp Miliar/ Billions of Rp | 5.75361e+06 | 7.05239e+06 | 7.0235e+06 | 7.26502e+06 | 6.97001e+06 | 8.25562e+06 | 6.82929e+06 ... 1.0729e+07 | 9.8975e+06 | 1.09231e+07 | 1.14237e+07 | 1.06952e+07 | 8.86216e+06 | Value of Market Capitalization | 6
+ 12 | Nilai Kapitalisasi Pasar Saham Terhadap PDB Harga Berlaku | % | n=34 first=[(0, 7.0), (3, 46.394)] last=[(76, 51.03), (79, 39.674), (85, 7.0)]
+ 13 | Pertumbuhan Kapitalisasi Pasar Saham | %, yoy | n=82 first=[(0, 8.0), (3, 18.078)] last=[(82, -29.576), (83, -40.26), (85, 8.0)]
+ 14 | Price Earning Ratio (PER), average 2) | Kali/ Times | n=82 first=[(0, 9.0), (3, 16.05)] last=[(82, 12.42), (83, 10.76), (85, 9.0)]
+ 15 | Pertanian | Kali/ Times | n=11 first=[(0, 10.0), (3, 19.38)] last=[(11, 13.63), (12, 9.64), (85, 10.0)]
+ 16 | Pertambangan | Kali/ Times | n=11 first=[(0, 11.0), (3, 11.35)] last=[(11, 8.64), (12, 8.23), (85, 11.0)]
+ 17 | Industri Dasar dan Kimia | Kali/ Times | n=11 first=[(0, 12.0), (3, 14.32)] last=[(11, 9.79), (12, 11.76), (85, 12.0)]
+ 18 | Aneka Industri | Kali/ Times | n=11 first=[(0, 13.0), (3, 12.86)] last=[(11, 12.1), (12, 8.37), (85, 13.0)]
+ 19 | Industri Barang Konsumsi | Kali/ Times | n=11 first=[(0, 14.0), (3, 18.77)] last=[(11, 18.13), (12, 14.46), (85, 14.0)]
+ 20 | Properti, Real Estate dan Konstruksi Bangunan | Kali/ Times | n=11 first=[(0, 15.0), (3, 23.88)] last=[(11, 8.56), (12, 8.59), (85, 15.0)]
+ 21 | Infrastruktur, Utilitas dan Transportasi | Kali/ Times | n=11 first=[(0, 16.0), (3, 10.04)] last=[(11, 11.68), (12, 13.17), (85, 16.0)]
+ 22 | Keuangan | Kali/ Times | n=11 first=[(0, 17.0), (3, 20.63)] last=[(11, 30.81), (12, 29.67), (85, 17.0)]
+ 23 | Perdagangan, Jasa dan Investasi | Kali/ Times | n=11 first=[(0, 18.0), (3, 18.33)] last=[(11, 0.99), (12, 3.8), (85, 18.0)]
+ 24 | IDX Sektor Energi | Kali/ Times | - | - | - | n=73 first=[(0, 19.0), (8, 10.279)] last=[(82, 11.4), (83, 9.43), (85, 19.0)]
+ 25 | IDX Sektor Barang Baku | Kali/ Times | - | - | - | n=73 first=[(0, 20.0), (8, 19.301)] last=[(82, 11.54), (83, 9.73), (85, 20.0)]
+ 26 | IDX Sektor Perindustrian | Kali/ Times | - | - | - | n=73 first=[(0, 21.0), (8, 13.385)] last=[(82, 12.58), (83, 10.77), (85, 21.0)]
+ 27 | IDX Sektor Barang Konsumen Primer | Kali/ Times | - | - | - | n=73 first=[(0, 22.0), (8, 15.63)] last=[(82, 9.73), (83, 9.17), (85, 22.0)]
+ 28 | IDX Sektor Barang Konsumen Non-Primer | Kali/ Times | - | - | - | n=73 first=[(0, 23.0), (8, 25.8)] last=[(82, 11.13), (83, 10.73), (85, 23.0)]
+ 29 | IDX Sektor Kesehatan | Kali/ Times | - | - | - | n=73 first=[(0, 24.0), (8, 17.548)] last=[(82, 15.86), (83, 14.5), (85, 24.0)]
+ 30 | IDX Sektor Keuangan | Kali/ Times | - | - | - | n=73 first=[(0, 25.0), (8, 24.111)] last=[(82, 12.18), (83, 10.87), (85, 25.0)]
+ 31 | IDX Sektor Properti & Real Estat | Kali/ Times | - | - | - | n=73 first=[(0, 26.0), (8, 32.0)] last=[(82, 15.59), (83, 13.74), (85, 26.0)]
+ 32 | IDX Sektor Teknologi | Kali/ Times | - | - | - | n=73 first=[(0, 27.0), (8, 51.59)] last=[(82, 23.86), (83, 13.19), (85, 27.0)]
+ 33 | IDX Sektor Infrastruktur | Kali/ Times | - | - | - | n=73 first=[(0, 28.0), (8, 22.106)] last=[(82, 15.63), (83, 13.43), (85, 28.0)]
+ 34 | IDX Sektor Transportasi & Logistik | Kali/ Times | - | - | - | n=73 first=[(0, 29.0), (8, 16.795)] last=[(82, 11.44), (83, 9.13), (85, 29.0)]
+ 35 | TRANSAKSI SAHAM | n=2 first=[(0, 30.0), (85, 30.0)] last=[(0, 30.0), (85, 30.0)]
+ 36 | Rata-rata Volume Transaksi Harian | Juta Saham/ Milllion Shares | n=82 first=[(0, 31.0), (3, 7826.91)] last=[(82, 34692.158), (83, 43992.143), (85, 31.0)]
+ 37 | Pertumbuhan Rata-rata Volume Transaksi Harian | %, yoy | n=82 first=[(0, 32.0), (3, 32.033)] last=[(82, 38.328), (83, 17.026), (85, 32.0)]
+ 38 | Rata-rata Nilai Transaksi Harian | Rp Miliar/ Billions of Rp | n=82 first=[(0, 33.0), (3, 7498.0)] last=[(82, 14942.948), (83, 16312.764), (85, 33.0)]
+ 39 | Pertumbuhan Rata-rata Nilai Transaksi Harian | %, yoy | n=82 first=[(0, 34.0), (3, 30.088)] last=[(82, 6.541), (83, -19.39), (85, 34.0)]
+ 40 | Nilai Neto Transaksi Beli Investor Asing | Rp Miliar/ Billions of Rp | n=82 first=[(0, 35.0), (3, 16168.377)] last=[(82, -10243.479), (83, -16882.897), (85, 35.0)]
+ 41 | Nilai Transaksi Beli Investor Asing | Rp Miliar/ Billions of Rp | n=82 first=[(0, 36.0), (3, 688490.781)] last=[(82, 104484.246), (83, 121046.056), (85, 36.0)]
+ 42 | Nilai Transaksi Jual Investor Asing | Rp Miliar/ Billions of Rp | n=82 first=[(0, 37.0), (3, 672322.404)] last=[(82, 114727.725), (83, 137928.953), (85, 37.0)]
+ 43 | Rata-rata Frekuensi Transaksi Harian | kali | n=82 first=[(0, 38.0), (3, 264127.0)] last=[(82, 2018599.0), (83, 1710397.0), (85, 38.0)]
+ 44 | Pertumbuhan Rata-rata Frekuensi Transaksi Harian | %, yoy | n=82 first=[(0, 39.0), (3, 19.2)] last=[(82, 36.118), (83, -18.532), (85, 39.0)]
+ 45 |  | n=2 first=[(0, 40.0), (85, 40.0)] last=[(0, 40.0), (85, 40.0)]
+ 46 | PASAR OBLIGASI | n=2 first=[(0, 41.0), (85, 41.0)] last=[(0, 41.0), (85, 41.0)]
+ 47 | Rata-rata Volume Transaksi Harian | Rp Miliar/ Billions of Rp | n=82 first=[(0, 42.0), (3, 15644.0)] last=[(82, 71467.805), (83, 59063.292), (85, 42.0)]
+ 48 | Korporasi | Rp Miliar/ Billions of Rp | n=82 first=[(0, 43.0), (3, 905.0)] last=[(82, 10362.922), (83, 13124.466), (85, 43.0)]
+ 49 | Rata-rata Nilai Transaksi Harian | Rp Miliar/ Billions of Rp | n=82 first=[(0, 44.0), (3, 16035.0)] last=[(82, 69748.445), (83, 57564.868), (85, 44.0)]
+ 50 | Korporasi | Rp Miliar/ Billions of Rp | n=82 first=[(0, 45.0), (3, 908.0)] last=[(82, 10290.532), (83, 13138.146), (85, 45.0)]
+ 51 | Rata-rata Frekuensi Transaksi Harian | Kali/ Times | n=82 first=[(0, 46.0), (3, 959.0)] last=[(82, 3488.636), (83, 3757.045), (85, 46.0)]
+ 52 | Korporasi | Kali/ Times | n=82 first=[(0, 47.0), (3, 98.0)] last=[(82, 494.136), (83, 575.773), (85, 47.0)]
+ 53 | Posisi Obligasi 3) | Rp Miliar/ Billions of Rp | n=82 first=[(0, 48.0), (3, 2084958.0)] last=[(82, 7511694.796), (83, 7619915.273), (85, 48.0)]
+ 54 | Korporasi | Rp Miliar/ Billions of Rp | n=82 first=[(0, 49.0), (3, 311679.0)] last=[(82, 556622.963), (83, 570311.243), (85, 49.0)]
+ 55 | Pertumbuhan Posisi Obligasi | %, yoy | n=82 first=[(0, 50.0), (3, 24.41)] last=[(82, 11.436), (83, 9.988), (85, 50.0)]
+ 56 | Korporasi | %, yoy | n=82 first=[(0, 51.0), (3, 24.732)] last=[(82, 8.631), (83, 10.358), (85, 51.0)]
+ 57 | REKSA DANA | n=2 first=[(0, 52.0), (85, 52.0)] last=[(0, 52.0), (85, 52.0)]
+ 58 | Jumlah Reksa Dana | Produk/ Product | n=67 first=[(0, 53.0), (3, 1425.0)] last=[(67, 1501.0), (68, 1505.0), (85, 53.0)]
+ 59 | Nilai Aktiva Bersih | Rp Miliar/ Billions of Rp | n=66 first=[(0, 54.0), (3, 338749.81)] last=[(67, 526528.093), (68, 557285.089), (85, 54.0)]
+ 60 | Jumlah Unit Penyertaan (UP) Beredar | Ribu Unit/ Thousand of Unit | n=67 first=[(0, 55.0), (3, 240237854.789)] last=[(67, 400828835.189), (68, 415279756.35), (85, 55.0)]
+ 61 | Subscription | Rp Miliar/ Billions of Rp | n=61 first=[(0, 56.0), (3, 350645.35)] last=[(65, 51301.559), (66, 62619.722), (85, 56.0)]
+ 62 | Redemption | Rp Miliar/ Billions of Rp | n=61 first=[(0, 57.0), (3, 302719.81)] last=[(65, 48893.535), (66, 62168.385), (85, 57.0)]
+ 64 | Keterangan: | n=0 first=[] last=[]
+ 65 | 1) Jumlah emiten mengecualikan jumlah saham preference | n=0 first=[] last=[]
+ 66 | 2) Mulai 30 November 2021, Bursa Efek Indonesia telah memberlakukan perubahan atas metodologi PER dari PER Ann | n=0 first=[] last=[]
+ 67 | 3) Posisi obligasi terdiri dari obligasi pemerintah dan korporasi. Sejak September 2022, terdapat penambahan v | n=0 first=[] last=[]
+ 68 | *Angka Sementara | n=0 first=[] last=[]
+ 70 | Sumber: BEI dan OJK (diolah) | n=0 first=[] last=[]
