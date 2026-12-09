@@ -26,7 +26,7 @@
     ['ip', 'Industrial production', 'Large and medium manufacturing'],
     ['imports_raw', 'Raw material imports', 'US$'],
     ['loans_real', 'Bank loans', 'Real, private sector'],
-    ['m2_real', 'Broad money (M2)', 'Real'],
+    ['m2', 'Broad money (M2)', ''],
   ];
   // Four-way rule: each quarter better or worse than the previous quarter and than the same quarter a year earlier.
   // Growth columns compare % y/y (higher is better); level columns compare the level (confidence: higher is better;
@@ -55,7 +55,7 @@
   // one (unemployment: the quarter's survey month).
   const AGG = { air: 'sum', rail: 'sum', sea: 'sum', tourists: 'sum', motorcycles: 'sum', cars: 'sum', layoffs: 'sum',
     retail: 'avg', confidence: 'avg', credit_real: 'last', unemployment: 'one', wages_real: 'one',
-    ip: 'avg', imports_raw: 'sum', loans_real: 'last', m2_real: 'last' };
+    ip: 'avg', imports_raw: 'sum', loans_real: 'last', m2: 'last' };
   const NQ = 12;
   const qOf = (d) => `${d.slice(0, 4)}-Q${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
   const qShift = (q, n) => { const t = +q.slice(0, 4) * 4 + (+q.slice(6) - 1) + n; return `${Math.floor(t / 4)}-Q${(t % 4) + 1}`; };
@@ -79,7 +79,7 @@
     const num = (x) => (x !== '' && x != null && !isNaN(+x) ? +x : null);
     // Quarter value from the months present: {v, n (months used), months, prov}. For 'sum' and 'avg' the y/y compares
     // the same months a year earlier, so a quarter still in progress is compared like for like (marked *).
-    const field = (k) => (['credit_real', 'wages_real', 'loans_real', 'm2_real'].includes(k) ? 'yoy' : 'value');
+    const field = (k) => (['credit_real', 'wages_real', 'loans_real', 'm2'].includes(k) ? 'yoy' : 'value');
     const agg = (k, q, months) => {
       const ms = (months || qMonths(q)).filter((d) => num((by.get(`${k}|${d}`) || {})[field(k)]) != null);
       if (!ms.length) return null;
@@ -174,9 +174,11 @@
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'ip', name: 'Industrial production', color: '#1A2564', field: 'yoy' },
       { key: 'imports_raw', name: 'Raw material imports', color: '#BD1B21', field: 'yoy' }] },
+    'a-credit': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'loans', name: 'Nominal', color: '#1A2564', field: 'yoy' },
+      { key: 'loans_real', name: 'Real', color: '#BD1B21', field: 'yoy' }] },
     'a-money': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'loans_real', name: 'Real bank loans', color: '#1A2564', field: 'yoy' },
-      { key: 'm2_real', name: 'Real M2', color: '#0C84FF', field: 'yoy' }] },
+      { key: 'm2', name: 'Broad money (M2)', color: '#1A2564', field: 'yoy' }] },
     'a-wage': { unit: '% y/y', ref: 0, fmt: f1, pct: true, join: true, series: [
       { key: 'wages_real', name: 'Real wage growth', color: '#1A2564', field: 'yoy' }] },
   };
@@ -407,6 +409,7 @@
   J.drawing('a-cons-table', consTable);
   J.drawing('a-prod-table', prodTable);
   J.drawing('a-prodc-chart', () => lineChart('a-prodc'));
+  J.drawing('a-credit-chart', () => lineChart('a-credit'));
   J.drawing('a-money-chart', () => lineChart('a-money'));
   J.drawing('a-conf-chart', () => lineChart('a-conf'));
   J.drawing('a-exp-chart', () => lineChart('a-exp'));
