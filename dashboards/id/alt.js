@@ -171,8 +171,10 @@
       { key: 'retail', name: 'Real retail sales', color: '#BD1B21', field: 'yoy' },
       { key: 'credit_real', name: 'Real consumer credit', color: '#0C84FF', field: 'yoy' }] },
     // survey readings (February and August; also May and November from 2025): joined, with a marker on each
+    // ma: a moving average of another series of this chart, over that many consecutive months (calculated)
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'ip', name: 'Industrial production', color: '#1A2564', field: 'yoy' }] },
+      { key: 'ip', name: 'Industrial production', color: '#1A2564', field: 'yoy' },
+      { key: 'ip_ma3', name: '3-month average', color: '#BD1B21', ma: 3, of: 'ip' }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
@@ -198,6 +200,14 @@
     const series0 = cfg.series.map((c) => ({ ...c, rows: D.data.filter((r) => r.indicator === c.key && r[c.field || 'value'] !== '' && r[c.field || 'value'] != null)
       .map((r) => ({ date: String(r.date).slice(0, 10), v: +r[c.field || 'value'] })).filter((r) => isFinite(r.v))
       .sort((p, q) => (p.date < q.date ? -1 : 1)) }));
+    series0.forEach((c) => {
+      if (!c.ma) return;
+      const src = series0.find((s) => s.key === c.of).rows;
+      const mn = (d) => +d.slice(0, 4) * 12 + +d.slice(5, 7);
+      c.rows = src.slice(c.ma - 1).map((r, i) => ({ r, w: src.slice(i, i + c.ma) }))
+        .filter(({ r, w }) => mn(r.date) - mn(w[0].date) === c.ma - 1)
+        .map(({ r, w }) => ({ date: r.date, v: d3.mean(w, (x) => x.v) }));
+    });
     const months = Array.from(new Set(series0.flatMap((c) => c.rows.map((r) => r.date)))).sort().map((date) => ({ date }));
     const win = J.slice(months, id);
     const lg = document.getElementById(`${id}-legend`);
