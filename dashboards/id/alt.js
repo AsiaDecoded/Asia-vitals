@@ -172,8 +172,11 @@
       { key: 'credit_real', name: 'Real consumer credit', color: '#0C84FF', field: 'yoy' }] },
     // survey readings (February and August; also May and November from 2025): joined, with a marker on each
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'ip', name: 'Industrial production', color: '#1A2564', field: 'yoy' },
-      { key: 'imports_raw', name: 'Raw material imports', color: '#BD1B21', field: 'yoy' }] },
+      { key: 'ip', name: 'Industrial production', color: '#1A2564', field: 'yoy' }] },
+    // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
+    'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
+      { key: 'ppi_mfg', name: 'Producer prices, manufacturing', color: '#BD1B21', field: 'yoy', q: true }] },
     'a-credit': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'loans', name: 'Nominal', color: '#1A2564', field: 'yoy' },
       { key: 'loans_real', name: 'Real', color: '#BD1B21', field: 'yoy' }] },
@@ -239,14 +242,14 @@
     });
     ser.slice().reverse().forEach((c) => {
       const runs = []; let cur = [];
-      c.rows.forEach((r, i) => { if (i && !cfg.join && (dt(r.date) - dt(c.rows[i - 1].date)) / 864e5 > 32) { runs.push(cur); cur = []; } cur.push(r); });
+      c.rows.forEach((r, i) => { if (i && !cfg.join && (dt(r.date) - dt(c.rows[i - 1].date)) / 864e5 > (c.q ? 100 : 32)) { runs.push(cur); cur = []; } cur.push(r); });
       runs.push(cur);
       const line = d3.line().x((r) => x(dt(r.date))).y((r) => y(r.v));
       runs.forEach((p) => {
         if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', c.color).attr('stroke-width', 2);
         else svg.append('circle').attr('cx', x(dt(p[0].date))).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', c.color);
       });
-      if (cfg.join && (W - m.l - m.r) / c.rows.length >= 14) {
+      if ((cfg.join || c.q) && (W - m.l - m.r) / c.rows.length >= 14) {
         svg.append('g').selectAll('circle').data(c.rows).join('circle').attr('cx', (r) => x(dt(r.date))).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', c.color);
       }
     });
@@ -262,11 +265,14 @@
           if (all.length) k = all.reduce((a, b) => (Math.abs(dt(b.date) - t) < Math.abs(dt(a.date) - t) ? b : a)).date;
         }
         rule.attr('display', null).attr('x1', x(dt(k))).attr('x2', x(dt(k)));
-        const hit = ser.map((c) => ({ c, r: c.rows.find((r) => r.date === k) })).filter((h) => h.r)
+        // a quarterly series answers for any month of its quarter
+        const qk = (d) => `${d.slice(0, 4)}-${Math.floor((+d.slice(5, 7) - 1) / 3)}`;
+        const hit = ser.map((c) => ({ c, r: c.rows.find((r) => (c.q ? qk(r.date) === qk(k) : r.date === k)) })).filter((h) => h.r)
           .sort((a, b) => Math.abs(y(a.r.v) - my) - Math.abs(y(b.r.v) - my))[0];
         if (!hit) { tip.style.display = 'none'; return; }
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`, [[hit.c.color, `${hit.c.name}: `, cfg.fmt(hit.r.v) + (cfg.pct ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
+        const ttl = hit.c.q ? `Q${Math.floor((+k.slice(5, 7) - 1) / 3) + 1} ${k.slice(0, 4)}` : `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`;
+        J.showTip(card, tip, ttl, [[hit.c.color, `${hit.c.name}: `, cfg.fmt(hit.r.v) + (cfg.pct ? '%' : '')]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
@@ -409,6 +415,7 @@
   J.drawing('a-cons-table', consTable);
   J.drawing('a-prod-table', prodTable);
   J.drawing('a-prodc-chart', () => lineChart('a-prodc'));
+  J.drawing('a-rawc-chart', () => lineChart('a-rawc'));
   J.drawing('a-credit-chart', () => lineChart('a-credit'));
   J.drawing('a-money-chart', () => lineChart('a-money'));
   J.drawing('a-conf-chart', () => lineChart('a-conf'));
