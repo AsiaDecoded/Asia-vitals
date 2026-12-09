@@ -25,11 +25,11 @@
   "m2": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-09T00:34:34Z",
- "rows": 3652,
+ "processed_at": "2026-12-09T01:11:01Z",
+ "rows": 3667,
  "warnings": [],
- "fingerprint": "071ba334eaff6c63",
- "long_rows": 3652,
+ "fingerprint": "e28207bf863b88bb",
+ "long_rows": 3667,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -46,7 +46,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-09T00:34:34Z"
+   "processed_at": "2026-12-09T01:11:01Z"
   }
  ]
 }
