@@ -111,7 +111,7 @@
       }
       const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.m).toFixed(1)},${y(p.x).toFixed(1)}`).join('');
       svg.appendChild(el('path', { d, fill: 'none', stroke: BLUE, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
-      if (last.m >= start) svg.appendChild(el('circle', { cx: x(last.m), cy: y(last.x), r: 3.5, fill: dotC, stroke: dotC, 'stroke-width': 1.5 }));
+      if (last.m >= start) svg.appendChild(el('circle', { cx: x(last.m), cy: y(last.x), r: 2.5, fill: dotC }));
       const hov = el('circle', { r: 2.5, fill: INK, visibility: 'hidden' });
       svg.appendChild(hov);
       if (sp) sp.appendChild(svg);
