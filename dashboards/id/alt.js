@@ -175,7 +175,7 @@
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'ip', name: 'y/y', tip: 'Industrial production', color: '#0C84FF', field: 'yoy' },
       { key: 'ip_ma6', name: 'IP 6mma', tip: 'IP 6mma', color: '#BD1B21', ma: 6, of: 'ip', dash: '5 3' },
-      { key: 'palm', name: 'Palm oil y/y', tip: 'Palm oil y/y', color: '#FFC000', field: 'yoy' },
+      { key: 'palm', name: 'Palm oil y/y', color: '#FFC000', field: 'yoy', hidden: true },  // hidden: feeds the 6mma only
       { key: 'palm_ma6', name: 'Palm oil 6mma', tip: 'Palm oil 6mma', color: '#92D050', ma: 6, of: 'palm', dash: '5 3' }],
       // legend rows: a label, then its series
       groups: [['Industrial production', ['ip', 'ip_ma6']], ['', ['palm', 'palm_ma6']]] },
@@ -224,7 +224,7 @@
         lg.appendChild(row);
         keys.forEach((k) => { rowOf[k] = row; });
       });
-      cfg.series.forEach((c) => {
+      cfg.series.filter((c) => !c.hidden).forEach((c) => {
         const on = !off[c.key];
         const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
         b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${c.color}"></span>`;
@@ -236,7 +236,7 @@
     box.replaceChildren();
     if (!win.length) return;
     const d0 = win[0].date, d1 = win[win.length - 1].date;
-    const ser = series0.filter((c) => !off[c.key]).map((c) => ({ ...c, rows: c.rows.filter((r) => r.date >= d0 && r.date <= d1) })).filter((c) => c.rows.length);
+    const ser = series0.filter((c) => !off[c.key] && !c.hidden).map((c) => ({ ...c, rows: c.rows.filter((r) => r.date >= d0 && r.date <= d1) })).filter((c) => c.rows.length);
     if (!ser.length) return;
     const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
