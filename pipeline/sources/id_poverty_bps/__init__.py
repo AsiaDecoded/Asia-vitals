@@ -125,6 +125,20 @@ def national_lines():
     except Exception as e:  # noqa: BLE001
         if not rel:
             return {}, f"press release list not read: {str(e)[:120]}"
+    # releases before 2020 are not found by keyword: the whole list is walked once, back to 2010, and kept
+    oldp = RAWDIR / "releases_old.json.gz"
+    try:
+        if oldp.exists():
+            older = json.load(gzip.open(oldp, "rt", encoding="utf-8"))
+        else:
+            older = [r for r in bps.rows("list/model/pressrelease/domain/0000/lang/ind", stop=lambda r: (r.get("rl_date") or "9999") < "2010-01-01")
+                     if re.search(r"(?i)persentase penduduk miskin|profil kemiskinan di indonesia", r.get("title") or "")]
+            with gzip.open(oldp, "wt", encoding="utf-8") as fh:
+                json.dump(older, fh, ensure_ascii=False)
+        for r in older:
+            rel.setdefault(r.get("brs_id"), r)
+    except Exception:  # noqa: BLE001
+        pass
     (RAWDIR / "brs").mkdir(parents=True, exist_ok=True)
     out, kept, pdfs = {}, [], 0
     for r in sorted(rel.values(), key=lambda r: r.get("rl_date") or "", reverse=True):
