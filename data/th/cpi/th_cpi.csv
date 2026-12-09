@@ -19807,6 +19807,9 @@ date,area,series,code,label,group,order,index,yoy,mom,weight
 2026-11-01,bangkok,food,10000,Bangkok and vicinity: food and non-alcoholic beverages,area,44,106.69,3.33,-0.82,
 2026-11-01,bangkok,fresh_food,91000,Bangkok and vicinity: fresh food,area,45,103.34,2.71,-3.38,
 2026-11-01,bangkok,energy,92000,Bangkok and vicinity: energy,area,46,102.39,9.95,-3.35,
+2026-11-01,lowincome,all,00000,Low-income households,area,47,103.37,3.01,-0.6,
+2026-11-01,lowincome,core,93000,Low-income households: core CPI,area,48,103.78,1.63,0.09,
+2026-11-01,lowincome,food,10000,Low-income households: food and non-alcoholic beverages,area,49,105.02,3.25,-0.38,
 2026-11-01,national,all,00000,All items,headline,0,103.28,3.13,-0.6,100.0
 2026-11-01,national,core,93000,Core CPI,headline,1,103.26,1.59,0.16,69.68
 2026-11-01,national,ex_food_energy,81000,"Excluding food, beverages and energy",measure,2,100.9,0.56,0.04,

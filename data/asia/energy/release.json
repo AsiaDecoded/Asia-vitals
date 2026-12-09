@@ -1,14 +1,14 @@
 {
- "code": "S2026-11",
- "label": "EIA STEO November 2026",
- "steo": "November 2026",
- "last_historical": "2026-10",
+ "code": "S2026-12",
+ "label": "EIA STEO December 2026",
+ "steo": "December 2026",
+ "last_historical": "2026-11",
  "source": "oil_eia",
  "table": "EIA STEO table 3a (STEO_m.xlsx)",
- "processed_at": "2026-11-24T10:34:09Z",
+ "processed_at": "2026-12-09T12:44:53Z",
  "rows": 2160,
  "warnings": [],
- "fingerprint": "7d28012ff726ebea",
+ "fingerprint": "301dcb145c3eab85",
  "identity_worst_mbd": 0.0,
  "history": [
   {
@@ -18,6 +18,10 @@
   {
    "code": "S2026-11",
    "processed_at": "2026-11-24T10:34:09Z"
+  },
+  {
+   "code": "S2026-12",
+   "processed_at": "2026-12-09T12:44:53Z"
   }
  ]
 }

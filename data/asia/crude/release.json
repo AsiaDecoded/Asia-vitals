@@ -11,7 +11,7 @@
  },
  "source": "oil_crude",
  "table": "national sources (see the source's docstring)",
- "processed_at": "2026-12-08T11:51:45Z",
+ "processed_at": "2026-12-09T12:45:21Z",
  "rows": 1390,
  "warnings": [
   "ID: no monthly crude oil row in BPS var 2173; labels: ['Jumlah', 'Migas', 'Non Migas', 'Tidak ada']"
@@ -23,7 +23,7 @@
   },
   {
    "code": "O2026-11",
-   "processed_at": "2026-12-08T11:51:45Z"
+   "processed_at": "2026-12-09T12:45:21Z"
   }
  ]
 }
