@@ -12,37 +12,35 @@
   const el = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); return n; };
   const quantile = (xs, p) => { const s = xs.slice().sort((a, b) => a - b), i = (s.length - 1) * p, lo = Math.floor(i); return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (i - lo); };
 
+  // Rows, labels and measures are in the HTML (editable by hand): each row is <tr data-k="indicator"> with a label
+  // cell and five empty cells (data-c: spark, val, q, chg, rng), which this fills. Rows can be renamed, moved or deleted.
   function table() {
-    const tb = document.querySelector('#m-spark-table tbody');
-    if (!tb || !J.idq) return;
-    const { GROUPS, AGG, MON, qModel, qOf, qShift, qMonths, f1, fi } = J.idq;
+    const tbl = document.getElementById('m-spark-table');
+    if (!tbl || !J.idq) return;
+    const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]'));
+    const part = (tr, c) => tr.querySelector(`[data-c="${c}"]`);
+    const set = (n, t) => { if (n) n.textContent = t; };
+    const period = tbl.querySelector('thead [data-c="period"]'), fn = document.getElementById('m-spark-prov');
+    const blank = () => { set(period, ''); set(fn, ''); rows.forEach((tr) => ['spark', 'val', 'q', 'chg', 'rng'].forEach((c) => { const n = part(tr, c); if (n) n.replaceChildren(); })); };
+    const { AGG, MON, qModel, qOf, qShift, f1, fi } = J.idq;
     const M = qModel();
-    if (M === 'bad') { tb.replaceChildren(); return; }
+    if (M === 'bad') { blank(); return; }
     if (!M) return;
     const { meta, cell, show, unitOf, measureOf } = M;
-    const cols = GROUPS.flatMap((g) => g[1]).filter(([k]) => meta[k]);
-    if (!cols.length) return;
-    const maxLast = d3.max(cols, ([k]) => meta[k].last);
-    const lastQ = qOf(maxLast);
+    const own = rows.map((tr) => tr.dataset.k).filter((k) => meta[k]);
+    if (!own.length) { blank(); return; }
+    const lastQ = qOf(d3.max(own, (k) => meta[k].last));
     const qs = d3.range(NQ).map((i) => qShift(lastQ, i - NQ + 1));
     const qName = (q) => `Q${q.slice(6)} ${q.slice(0, 4)}`;
     const card = document.getElementById('m-spark'), tip = J.tip(card);
-
-    const th = document.querySelector('#m-spark-table thead');
-    if (th) {
-      th.replaceChildren();
-      const hr = th.insertRow();
-      [['', ''], ['', 'a-unit'], [`${qName(qs[0])} to ${qName(lastQ)}`, 'm-sp'], ['Latest', 'm-num'], ['', ''], ['Change on previous quarter', 'm-num'], ['Typical range', 'm-num']]
-        .forEach(([t, c]) => { const h = document.createElement('th'); h.textContent = t; if (c) h.className = c; hr.appendChild(h); });
-    }
-    tb.replaceChildren();
+    set(period, `${qName(qs[0])} to ${qName(lastQ)}`);
     let anyProv = false;
-    GROUPS.forEach(([label, gcols]) => {
-      const rows = gcols.filter(([k]) => meta[k]);
-      if (!rows.length) return;
-      const gr = tb.insertRow(); gr.className = 'a-grp';
-      const g = gr.insertCell(); g.colSpan = 7; g.textContent = label;
-      rows.forEach(([k, name, sub]) => {
+    rows.forEach((tr) => {
+      const k = tr.dataset.k, lab = tr.querySelector('.a-ind'), name = ((lab && lab.textContent) || k).trim();
+      const sp = part(tr, 'spark'), vc = part(tr, 'val'), qc = part(tr, 'q'), cc = part(tr, 'chg'), rc = part(tr, 'rng');
+      [sp, vc, qc, cc, rc].forEach((n) => { if (n) n.replaceChildren(); });
+      if (!meta[k]) { set(vc, '–'); return; }
+      {
         const up = meta[k].better !== 'down';
         const better = (a, b) => (up ? a > b : a < b);
         // every quarter with a reading, back to the start of the band period
@@ -51,17 +49,7 @@
         const sumLevel = AGG[k] === 'sum' && meta[k].measure === 'level';
         for (let q = start; q <= lastQ; q = qShift(q, 1)) { const c = cell(k, q); if (c && !(sumLevel && c.partial)) all.push({ q, c }); }
         const pts = all.filter((p) => p.q >= qs[0]);
-        const tr = tb.insertRow();
-        const n = tr.insertCell(); n.className = 'a-ind';
-        const sb = ['%', 'Persons', 'Index'].includes(sub) ? '' : sub;
-        n.textContent = sb ? `${name} (${/^(US\$|Rp)$/.test(sb) ? sb : sb.charAt(0).toLowerCase() + sb.slice(1)})` : name;
-        const u = tr.insertCell(); u.className = 'a-unit'; u.textContent = measureOf(k);
-        const sp = tr.insertCell(); sp.className = 'm-sp';
-        const vc = tr.insertCell(); vc.className = 'm-num m-val';
-        const qc = tr.insertCell(); qc.className = 'm-q';
-        const cc = tr.insertCell(); cc.className = 'm-num m-chg';
-        const rc = tr.insertCell(); rc.className = 'm-num m-rng';
-        if (!pts.length) { vc.textContent = '–'; return; }
+        if (!pts.length) { set(vc, '–'); return; }
 
         // typical range: the 10 years (40 quarters) to the indicator's latest reading
         const lastOwn = all.length ? all[all.length - 1].q : lastQ;
@@ -88,7 +76,7 @@
         svg.appendChild(el('circle', { cx: x(last.q), cy: y(last.c.x), r: 3.5, fill: last.c.partial ? 'var(--color-panel, #fff)' : dotC, stroke: dotC, 'stroke-width': 1.5 }));
         const hov = el('circle', { r: 2.5, fill: INK, visibility: 'hidden' });
         svg.appendChild(hov);
-        sp.appendChild(svg);
+        if (sp) sp.appendChild(svg);
         svg.addEventListener('mousemove', (e) => {
           const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) * (W / r.width);
           const p = pts.reduce((a, b) => (Math.abs(x(b.q) - mx) < Math.abs(x(a.q) - mx) ? b : a));
@@ -101,11 +89,11 @@
         });
         svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; hov.setAttribute('visibility', 'hidden'); });
 
-        vc.textContent = show(k, last.c.x) + (last.c.prov ? '*' : '');
+        set(vc, show(k, last.c.x) + (last.c.prov ? '*' : ''));
         if (last.c.prov) anyProv = true;
         const ms = last.c.raw.months;
-        qc.textContent = last.c.partial ? `${MON[+ms[0].slice(5, 7) - 1]}${ms.length > 1 ? `–${MON[+ms[ms.length - 1].slice(5, 7) - 1]}` : ''} ${ms[0].slice(0, 4)}` : qName(last.q);
-        if (prev) {
+        set(qc, last.c.partial ? `${MON[+ms[0].slice(5, 7) - 1]}${ms.length > 1 ? `–${MON[+ms[ms.length - 1].slice(5, 7) - 1]}` : ''} ${ms[0].slice(0, 4)}` : qName(last.q));
+        if (prev && cc) {
           const ch = last.c.x - prev.c.x, txt = k === 'layoffs' ? fi(Math.abs(ch)) : f1(Math.abs(ch));
           const flat = +txt.replace(/,/g, '') === 0;
           const a = document.createElement('span'); a.className = 'm-arr';
@@ -114,11 +102,10 @@
           cc.append(a, document.createTextNode(` ${txt}${measureOf(k) === '% y/y' || k === 'unemployment' ? ' pp' : ''}`));
           cc.title = `vs ${qName(prev.q)}`;
         }
-        rc.textContent = band ? `${show(k, band[0])} to ${show(k, band[1])}` : '–';
-      });
+        set(rc, band ? `${show(k, band[0])} to ${show(k, band[1])}` : '–');
+      }
     });
-    const fn = document.getElementById('m-spark-prov');
-    if (fn) fn.textContent = anyProv ? '* Very provisional.' : '';
+    set(fn, anyProv ? '* Very provisional.' : '');
   }
 
   J.drawing('m-spark-table', table);
