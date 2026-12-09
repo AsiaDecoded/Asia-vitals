@@ -252,9 +252,9 @@
   </header>
 
   <nav class="jg-tabs" role="tablist" aria-label="Sections">
-    <button role="tab" data-tab="gdp" aria-selected="true">GDP</button>
+    <button role="tab" data-tab="momentum" aria-selected="true">State of the economy</button>
+    <button role="tab" data-tab="gdp" aria-selected="false">GDP</button>
     <button role="tab" data-tab="alt" aria-selected="false">Bottom-up indicators</button>
-    <button role="tab" data-tab="momentum" aria-selected="false">Momentum</button>
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation and monetary policy</button>
     <button role="tab" data-tab="fiscal" aria-selected="false">Fiscal</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
@@ -262,7 +262,35 @@
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
   </nav>
 
-  <section class="jg-page" id="gdp" role="tabpanel">
+  <section class="jg-page" id="momentum" role="tabpanel">
+    <div class="jg-pagehead">
+      <div class="jg-note" style="margin:0"><span data-source="cons_release" data-field="label" data-row="0" class="dash-skeleton" style="color: var(--color-fg)" data-draw="rel">—</span></div>
+    </div>
+
+    <div class="jg-grid">
+      <section class="jg-card ad-hasx" id="m-spark">
+        <div class="jg-tiphost" data-draw="sink"></div>
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia bottom-up indicators: momentum</h2></div>
+        <div class="a-legend" id="m-spark-legend"><span class="a-key"><i style="background: rgba(173,181,189,0.35);"></i>Typical range</span><span class="a-key"><i style="background: #92D050; border-radius: 50%;"></i>Latest better than typical range</span><span class="a-key"><i style="background: #1A2564; border-radius: 50%;"></i>Within it</span><span class="a-key"><i style="background: #BD1B21; border-radius: 50%;"></i>Worse than it</span><span class="a-key"><i style="border: 1.5px solid #495057; border-radius: 50%; box-sizing: border-box;"></i>Quarter in progress</span><span class="a-key"><span style="color: #92D050;">▲</span><span style="color: #BD1B21;">▼</span>Change on previous quarter: better, worse</span></div>
+        <div class="jg-tablewrap" style="margin-top: var(--cds-gap-sm)">
+          <table id="m-spark-table" data-source="id_cons_monthly"><thead data-draw="sink"></thead><tbody data-draw="m-spark-table"></tbody></table>
+        </div>
+        <p class="jg-note" id="m-spark-prov" data-draw="sink" style="margin: 4px 0 0"></p>
+        <div class="ad-foot"><span>Source: BPS, Bank Indonesia, AISI, Gaikindo, Kemnaker, ASI, BKPM, Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+      </section>
+    </div>
+
+    <section class="jg-card ad-notes" id="m-notes">
+      <h2>Notes</h2>
+      <ol>
+        <li><b>Indonesia bottom-up indicators: momentum:</b> the indicators on the Bottom-up indicators tab, one row each, with the same quarterly values as its overview table: monthly volumes summed over the quarter and indices averaged, with growth on the same months a year earlier, so a quarter in progress is compared like for like; credit and broad money at the quarter’s last month; unemployment, wages and investment realisation as surveyed or reported for the quarter. The line shows the last 12 quarters, the same as the overview table; it joins the quarters with a reading, with a marker on each where some quarters have none (the labour force survey, source of unemployment and wages, was held in February and August until August 2025 and quarterly from November 2025; wage growth needs the same month a year earlier, so it is still twice a year); every row shares the same quarters, and each has its own vertical scale. The dashed line is zero. Typical range (calculated): the middle half (25th to 75th percentile) of the indicator’s quarterly readings since Q1 2015, leaving out 2020 and 2021 (the pandemic and the rebound from it), and very provisional readings; shown only where there are at least eight such quarters (not layoffs, which start in 2025). Layoffs are a quarterly total, so only complete quarters are shown. Imports start in 2021, so their range covers 2022 onwards. The dot is the latest quarter, coloured by where it sits against the typical range, read in the indicator’s better direction (lower is better for unemployment and layoffs); hollow while the quarter is in progress. Change on previous quarter: the latest reading less the previous quarter’s, in percentage points for growth rates and the unemployment rate, index points for consumer confidence and persons for layoffs. Sources and definitions for each indicator are in the notes on the Bottom-up indicators tab.</li>
+      </ol>
+    </section>
+
+    <p class="jg-foot">Source: as for the Bottom-up indicators tab (<span data-source="cons_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
+  </section>
+
+  <section class="jg-page" id="gdp" role="tabpanel" hidden="">
     <div class="jg-pagehead">
       <div class="jg-note" style="margin:0"><span data-source="gdp_release" data-field="label" data-row="0" class="dash-skeleton" style="color: var(--color-fg)" data-draw="rel">—</span></div>
       <p class="jg-take dash-skeleton" id="g-takeaway"><span data-draw="g-tk"></span><span class="g-tk-s1">In <span data-draw="g-tk-q">—</span>, real GDP <span data-draw="g-tk-verb">—</span> <b data-draw="g-tk-v" data-source="gdp_latest" data-field="gdp_yoy" data-row="0">—</b>% y/y (prior quarter <b data-draw="g-tk-v" data-source="gdp_latest" data-field="gdp_yoy_prev" data-row="0">—</b>%). </span><span class="g-tk-s2">Household consumption contributed <b data-draw="g-tk-c" data-code="100" data-source="components_latest" data-field="contrib_yoy" data-where="component=Household%20consumption">—</b>ppt<span class="g-tk-inv"> and fixed investment <b data-draw="g-tk-c" data-code="400" data-source="components_latest" data-field="contrib_yoy" data-where="component=Gross%20fixed%20capital%20formation">—</b>ppt</span>.</span></p>
@@ -596,34 +624,6 @@
     </section>
 
     <p class="jg-foot">Source: BPS-Statistics Indonesia (passengers, tourists, CPI, and unemployment and wages from Sakernas), AISI (motorcycles), Gaikindo via CEIC and its monthly release (motor vehicles), Bank Indonesia (credit from SEKI table I.10, Retail Sales Survey, Consumer Survey), Ministry of Manpower (layoffs) (<span data-source="cons_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
-  </section>
-
-  <section class="jg-page" id="momentum" role="tabpanel" hidden="">
-    <div class="jg-pagehead">
-      <div class="jg-note" style="margin:0"><span data-source="cons_release" data-field="label" data-row="0" class="dash-skeleton" style="color: var(--color-fg)" data-draw="rel">—</span></div>
-    </div>
-
-    <div class="jg-grid">
-      <section class="jg-card ad-hasx" id="m-spark">
-        <div class="jg-tiphost" data-draw="sink"></div>
-        <div class="jg-cardhead ad-titlerow"><h2>Indonesia bottom-up indicators: momentum</h2></div>
-        <div class="a-legend" id="m-spark-legend"><span class="a-key"><i style="background: rgba(173,181,189,0.35);"></i>Typical range</span><span class="a-key"><i style="background: #92D050; border-radius: 50%;"></i>Latest better than typical range</span><span class="a-key"><i style="background: #1A2564; border-radius: 50%;"></i>Within it</span><span class="a-key"><i style="background: #BD1B21; border-radius: 50%;"></i>Worse than it</span><span class="a-key"><i style="border: 1.5px solid #495057; border-radius: 50%; box-sizing: border-box;"></i>Quarter in progress</span><span class="a-key"><span style="color: #92D050;">▲</span><span style="color: #BD1B21;">▼</span>Change on previous quarter: better, worse</span></div>
-        <div class="jg-tablewrap" style="margin-top: var(--cds-gap-sm)">
-          <table id="m-spark-table" data-source="id_cons_monthly"><thead data-draw="sink"></thead><tbody data-draw="m-spark-table"></tbody></table>
-        </div>
-        <p class="jg-note" id="m-spark-prov" data-draw="sink" style="margin: 4px 0 0"></p>
-        <div class="ad-foot"><span>Source: BPS, Bank Indonesia, AISI, Gaikindo, Kemnaker, ASI, BKPM, Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
-      </section>
-    </div>
-
-    <section class="jg-card ad-notes" id="m-notes">
-      <h2>Notes</h2>
-      <ol>
-        <li><b>Indonesia bottom-up indicators: momentum:</b> the indicators on the Bottom-up indicators tab, one row each, with the same quarterly values as its overview table: monthly volumes summed over the quarter and indices averaged, with growth on the same months a year earlier, so a quarter in progress is compared like for like; credit and broad money at the quarter’s last month; unemployment, wages and investment realisation as surveyed or reported for the quarter. The line shows the last 12 quarters, the same as the overview table; it joins the quarters with a reading, with a marker on each where some quarters have none (the labour force survey, source of unemployment and wages, was held in February and August until August 2025 and quarterly from November 2025; wage growth needs the same month a year earlier, so it is still twice a year); every row shares the same quarters, and each has its own vertical scale. The dashed line is zero. Typical range (calculated): the middle half (25th to 75th percentile) of the indicator’s quarterly readings since Q1 2015, leaving out 2020 and 2021 (the pandemic and the rebound from it), and very provisional readings; shown only where there are at least eight such quarters (not layoffs, which start in 2025). Layoffs are a quarterly total, so only complete quarters are shown. Imports start in 2021, so their range covers 2022 onwards. The dot is the latest quarter, coloured by where it sits against the typical range, read in the indicator’s better direction (lower is better for unemployment and layoffs); hollow while the quarter is in progress. Change on previous quarter: the latest reading less the previous quarter’s, in percentage points for growth rates and the unemployment rate, index points for consumer confidence and persons for layoffs. Sources and definitions for each indicator are in the notes on the Bottom-up indicators tab.</li>
-      </ol>
-    </section>
-
-    <p class="jg-foot">Source: as for the Bottom-up indicators tab (<span data-source="cons_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
 
   <section class="jg-page" id="inflation" role="tabpanel" hidden="">
@@ -1282,7 +1282,7 @@ window.JG = {
   J.show = show;
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   const linked = location.hash.slice(1);
-  if (['alt', 'momentum', 'inflation', 'fiscal', 'trade', 'financial', 'socio', 'methodology'].includes(linked)) show(linked);
+  if (['gdp', 'alt', 'momentum', 'inflation', 'fiscal', 'trade', 'financial', 'socio', 'methodology'].includes(linked)) show(linked);
 })();
 </script>
 <script src="gdp.js"></script>
