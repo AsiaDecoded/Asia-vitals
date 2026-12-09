@@ -3,14 +3,15 @@
 // indicator: its prints over the last 36 months, a band for its 10-year range, the latest print, the change on the
 // print before, and the 10-year range in numbers. Growth rates are the y/y in the dataset (id_cons_monthly: calculated
 // in the pipeline, retail as published); confidence, unemployment and layoffs are levels.
-// 10-year range (calculated): the lowest and highest print in the 10 years ending one print before the latest, so
-// the latest can sit outside it; no years are left out. Shown where there are at least 12 such prints. The
-// dashed line is the middle of that range (halfway between its low and high).
+// 10-year range (calculated): the 15th to 85th percentile of the prints in the 10 years ending one print before the
+// latest (the lowest and highest 15% are left out, so one-off extremes do not set it); the latest can sit outside
+// it. No years are left out. Shown where there are at least 12 such prints. The dashed line is the middle of the
+// band (halfway between its two edges).
 // Rows, labels and measures are in the HTML (editable by hand): each row is <tr data-k="indicator"> with a label
 // cell and five empty cells (data-c: spark, val, q, chg, rng), which this fills. Rows can be renamed, moved or deleted.
 (() => {
   const J = window.JG;
-  const NM = 36, W = 240, H = 30, PAD = 6, YEARS = 10, MIN_BAND = 12;
+  const NM = 36, W = 240, H = 30, PAD = 6, YEARS = 10, MIN_BAND = 12, CUT = [0.15, 0.85];
   const GREEN = '#92D050', RED = '#BD1B21', NAVY = '#1A2564', GREY = '#ADB5BD', INK = '#495057';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const QUARTERLY = ['invest'];            // stored at the quarter's middle month, named by quarter
@@ -76,7 +77,8 @@
 
       // 10-year range: every print in the 10 years before the latest one (the latest itself left out)
       const base = all.filter((p) => p.m < last.m && p.m >= last.m - YEARS * 12);
-      const band = base.length >= MIN_BAND ? d3.extent(base, (p) => p.x) : null;
+      const xs = base.map((p) => p.x).sort(d3.ascending);
+      const band = base.length >= MIN_BAND ? [d3.quantileSorted(xs, CUT[0]), d3.quantileSorted(xs, CUT[1])] : null;
       const pos = !band ? 0 : last.x > band[1] ? 1 : last.x < band[0] ? -1 : 0;
       const dotC = pos === 0 ? NAVY : (pos > 0) === up ? GREEN : RED;
 
