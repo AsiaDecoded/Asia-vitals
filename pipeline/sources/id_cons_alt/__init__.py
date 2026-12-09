@@ -19,6 +19,8 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - loans, loans_real, m2: SEKI I.1 (monetary survey): bank loans to the private sector (the loans line under claims
   on the private sector), Mar 2001-, and broad money M2, 1989-, Rp billion, all of I.1's monthly sheets; y/y
   calculated; loans_real y/y = (1 + y/y) / (1 + published CPI y/y) - 1 (calculated).
+- ppi_mfg: BPS producer price inflation, manufacturing (section C), % y/y as published, quarterly (var 2276,
+  2016 = 100; the WebAPI has 2023-), dated at the quarter's middle month; value = yoy.
 - credit_real: consumer loans of commercial and rural banks, rupiah and foreign currency (SEKI I.10), Rp billion,
   y/y deflated by the published CPI y/y (SEKI headline, data/id/cpi/id_cpi.csv): (1 + loans y/y) / (1 + CPI y/y) - 1,
   calculated. The value column is the nominal stock. Bank groups reclassified Jan 2025; the total is not affected.
@@ -90,6 +92,7 @@ LABELS = {
     "loans_real": ("Bank loans to the private sector, real", "Rp billion (nominal); yoy real", "Bank Indonesia SEKI I.1 / CPI (calculated)"),
     "loans": ("Bank loans to the private sector", "Rp billion", "Bank Indonesia SEKI I.1"),
     "m2": ("Broad money (M2)", "Rp billion", "Bank Indonesia SEKI I.1"),
+    "ppi_mfg": ("Producer prices, manufacturing (quarterly, dated mid-quarter)", "% y/y", "BPS"),
 }
 # how the table reads each column: growth (y/y) or level, and which direction is better
 MEASURE = {"ike": ("level", "up"), "iek": ("level", "up"), "iep": ("level", "up"), "ieklk": ("level", "up"),
@@ -487,6 +490,16 @@ def imports_raw_releases(after, warnings):
     return out
 
 
+def ppi_mfg():
+    """BPS producer price inflation y/y, manufacturing (section C), quarterly, as published (var 2276, 2016 = 100),
+    keyed by the quarter's middle month."""
+    _, recs = bps.var_data(2276)
+    q = {"triwulan i": 2, "triwulan ii": 5, "triwulan iii": 8, "triwulan iv": 11}
+    return {f"{r['year']}-{q[lab]:02d}": r["value"] for r in recs
+            for lab in [(r["turtahun_label"] or "").strip().lower()]
+            if lab in q and re.sub(r"<[^>]+>", "", r["vervar_label"] or "").strip().upper().startswith("C. INDUSTRI PENGOLAHAN")}
+
+
 def money_credit():
     """M2 and bank loans to the private sector (claims on the private sector: loans), SEKI I.1, Rp billion."""
     b, _ = seki.download("1_1")
@@ -604,6 +617,11 @@ def update(force=False, **_):
     nom = lambda s: {k: g for k in s for g in [yoy(s, k)] if g is not None}  # noqa: E731
     # loans: real y/y (the table) and nominal y/y (the credit chart); M2: nominal y/y
     MC = {"loans_real": (ploans, real_yoy(ploans, cpi)), "loans": (ploans, nom(ploans)), "m2": (m2, nom(m2))}
+    try:
+        ppi = ppi_mfg()
+    except Exception as e:  # noqa: BLE001
+        ppi = {}
+        warnings.append(f"producer prices not read ({e})")
     for k, (lv, g) in MC.items():
         if len(g) < 24:
             errors.append(f"{k}: only {len(g)} months")
@@ -633,6 +651,8 @@ def update(force=False, **_):
     for k, (lv, g) in MC.items():
         for d in sorted(lv):
             rows.append({"indicator": k, "date": f"{d}-01", "value": round(lv[d], 1), "yoy": g.get(d)})
+    for d in sorted(ppi):
+        rows.append({"indicator": "ppi_mfg", "date": f"{d}-01", "value": ppi[d], "yoy": ppi[d]})
     latest = {k: max(S[k]) for k in S}
     latest.update({k: max(g) if g else None for k, (lv, g) in MC.items()})
     latest["credit_real"] = max(ln) if ln else None
