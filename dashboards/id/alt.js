@@ -212,7 +212,7 @@
     'a-luse': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'lu_total', name: 'Total', color: '#FFC000', field: 'yoy' },
       { key: 'lu_inv', name: 'Investment', color: '#92D050', field: 'yoy' },
-      { key: 'lu_wc', name: 'Working capital', color: '#0C84FF', field: 'yoy' },
+      { key: 'lu_wc', name: 'Working cap.', tip: 'Working capital', color: '#0C84FF', field: 'yoy' },
       { key: 'lu_cons', name: 'Consumption', color: '#BD1B21', field: 'yoy' }] },
     'a-money': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'm2', name: 'Broad money (M2)', color: '#1A2564', field: 'yoy' }] },
