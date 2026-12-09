@@ -173,12 +173,12 @@
     // survey readings (February and August; also May and November from 2025): joined, with a marker on each
     // ma: a moving average of another series of this chart, over that many consecutive months (calculated)
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'ip', name: 'y/y', tip: 'Industrial production', color: '#0C84FF', field: 'yoy' },
+      { key: 'ip', name: 'IP y/y', tip: 'IP y/y', color: '#0C84FF', field: 'yoy' },
       { key: 'ip_ma6', name: 'IP 6mma', tip: 'IP 6mma', color: '#BD1B21', ma: 6, of: 'ip', dash: '5 3' },
       { key: 'palm', name: 'Palm oil y/y', color: '#FFC000', field: 'yoy', hidden: true },  // hidden: feeds the 6mma only
       { key: 'palm_ma6', name: 'Palm oil 6mma', tip: 'Palm oil 6mma', color: '#92D050', ma: 6, of: 'palm', dash: '5 3' }],
       // legend rows: a label, then its series
-      groups: [['Industrial production', ['ip', 'ip_ma6']], ['', ['palm', 'palm_ma6']]] },
+      groups: [['', ['ip', 'ip_ma6']], ['', ['palm', 'palm_ma6']]] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
