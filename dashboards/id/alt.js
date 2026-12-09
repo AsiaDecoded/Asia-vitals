@@ -209,6 +209,11 @@
     'a-credit': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'loans', name: 'Nominal', color: '#1A2564', field: 'yoy' },
       { key: 'loans_real', name: 'Real', color: '#BD1B21', field: 'yoy' }] },
+    'a-luse': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'lu_total', name: 'Total', color: '#1A2564', field: 'yoy' },
+      { key: 'lu_inv', name: 'Investment', color: '#0C84FF', field: 'yoy' },
+      { key: 'lu_wc', name: 'Working capital', color: '#BD1B21', field: 'yoy' },
+      { key: 'lu_cons', name: 'Consumption', color: '#FFC000', field: 'yoy' }] },
     'a-money': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'm2', name: 'Broad money (M2)', color: '#1A2564', field: 'yoy' }] },
     'a-wage': { unit: '% y/y', ref: 0, fmt: f1, pct: true, join: true, series: [
@@ -467,6 +472,7 @@
   J.drawing('a-mfgq-chart', () => lineChart('a-mfgq'));
   J.drawing('a-credit-chart', () => lineChart('a-credit'));
   J.drawing('a-money-chart', () => lineChart('a-money'));
+  J.drawing('a-luse-chart', () => lineChart('a-luse'));
   J.drawing('a-conf-chart', () => lineChart('a-conf'));
   J.drawing('a-exp-chart', () => lineChart('a-exp'));
   J.drawing('a-cind-chart', () => lineChart('a-cind'));
