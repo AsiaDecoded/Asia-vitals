@@ -173,7 +173,7 @@
     // survey readings (February and August; also May and November from 2025): joined, with a marker on each
     // ma: a moving average of another series of this chart, over that many consecutive months (calculated)
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'ip', name: 'Industrial production', color: '#9DC3E6', field: 'yoy' },
+      { key: 'ip', name: 'Industrial production', color: '#0C84FF', field: 'yoy' },
       { key: 'ip_ma3', name: '3-month average', color: '#BD1B21', ma: 3, of: 'ip', dash: '5 3' }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
