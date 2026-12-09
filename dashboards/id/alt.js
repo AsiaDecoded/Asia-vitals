@@ -174,7 +174,7 @@
     // ma: a moving average of another series of this chart, over that many consecutive months (calculated)
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'ip', name: 'Industrial production', color: '#0C84FF', field: 'yoy' },
-      { key: 'ip_ma3', name: '3-month average', color: '#BD1B21', ma: 3, of: 'ip', dash: '5 3' }] },
+      { key: 'ip_ma6', name: '6-month average', color: '#BD1B21', ma: 6, of: 'ip', dash: '5 3' }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
