@@ -11,8 +11,9 @@ BPS WebAPI (key BPS_KEY):
     (table 195 repeats the rural figure as the urban one for September 2013).
   - Poverty press releases (Profil Kemiskinan di Indonesia): the national (urban + rural) line, which neither table
     carries, read from each release's abstract ("Garis Kemiskinan pada Maret 2026 tercatat sebesar Rp669.235,00",
-    or "naik ... dari Rp... pada September 2025 menjadi Rp... pada Maret 2026"). Kept only where it lies between the
-    rural and urban lines of the same period. Abstracts are kept in raw/id/poverty_bps/releases.json.gz.
+    or "naik ... dari Rp... pada September 2025 menjadi Rp... pada Maret 2026"), or from the release's PDF text where
+    the abstract does not state it. Kept only where it lies between the rural and urban lines of the same period.
+    Abstracts are kept in raw/id/poverty_bps/releases.json.gz, PDF texts in raw/id/poverty_bps/brs/.
 Nothing is calculated.
 """
 import csv
@@ -102,33 +103,52 @@ RP = r"Rp\.?\s?(\d{2,3}(?:[.\s]\d{3})+|\d{5,7})(?:,\d{1,2}|,-)?"
 MONRE = "(" + "|".join(bps.MONTHS_ID) + ")"
 
 
+def _read(low, out):
+    """National line(s) stated in a release's text (lower case, single spaces), added to out."""
+    for m in re.finditer(r"garis kemiskinan pada (?:bulan )?" + MONRE + r" (\d{4})\s*(?:tercatat|adalah)?\s*(?:sebesar )?" + RP.lower(), low):
+        out.setdefault(f"{m.group(2)}-{bps.MONTHS_ID[m.group(1)]:02d}-01", int(re.sub(r"\D", "", m.group(3))))
+    for m in re.finditer(r"dari " + RP.lower() + r"[^.;]{0,60}?pada (?:bulan )?" + MONRE + r" (\d{4}) menjadi " + RP.lower() + r"[^.;]{0,60}?pada (?:bulan )?" + MONRE + r" (\d{4})", low):
+        if "garis kemiskinan" in low[max(0, m.start() - 200): m.start()]:
+            out.setdefault(f"{m.group(3)}-{bps.MONTHS_ID[m.group(2)]:02d}-01", int(re.sub(r"\D", "", m.group(1))))
+            out.setdefault(f"{m.group(6)}-{bps.MONTHS_ID[m.group(5)]:02d}-01", int(re.sub(r"\D", "", m.group(4))))
+
+
 def national_lines():
-    """{date: value} for the national line, from the abstracts of BPS's poverty press releases; and a note."""
+    """{date: value} for the national line, from BPS's poverty press releases: the abstract, or the release's PDF
+    text where the abstract does not state the line for the release's own period; and a note."""
+    rel = {}
     try:
-        rel = bps.rows("list/model/pressrelease/domain/0000/lang/ind/keyword/miskin")
+        for kw in ("miskin", "kemiskinan"):
+            for r in bps.rows(f"list/model/pressrelease/domain/0000/lang/ind/keyword/{kw}"):
+                if re.search(r"(?i)persentase penduduk miskin|profil kemiskinan di indonesia", r.get("title") or ""):
+                    rel[r.get("brs_id")] = r
     except Exception as e:  # noqa: BLE001
-        return {}, f"press release list not read: {str(e)[:120]}"
-    rel = [r for r in rel if re.search(r"(?i)miskin", r.get("title") or "") and not re.search(r"(?i)provinsi|kabupaten|kota ", r.get("title") or "")]
-    out, kept = {}, []
-    for r in rel:
-        ab = r.get("abstract") or ""
-        if not ab and r.get("brs_id"):
-            try:
-                ab = (bps.call(f"view/model/pressrelease/domain/0000/lang/ind/id/{r['brs_id']}").get("data") or {}).get("abstract") or ""
-            except Exception:  # noqa: BLE001
-                ab = ""
-        ab = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(ab)))
+        if not rel:
+            return {}, f"press release list not read: {str(e)[:120]}"
+    (RAWDIR / "brs").mkdir(parents=True, exist_ok=True)
+    out, kept, pdfs = {}, [], 0
+    for r in sorted(rel.values(), key=lambda r: r.get("rl_date") or "", reverse=True):
+        ab = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(r.get("abstract") or "")))
         kept.append({"brs_id": r.get("brs_id"), "rl_date": r.get("rl_date"), "title": r.get("title"), "abstract": ab})
-        low = ab.lower()
-        for m in re.finditer(r"garis kemiskinan pada (?:bulan )?" + MONRE + r" (\d{4}) (?:tercatat|adalah)? ?(?:sebesar )?" + RP.lower(), low):
-            out.setdefault(f"{m.group(2)}-{bps.MONTHS_ID[m.group(1)]:02d}-01", int(re.sub(r"\D", "", m.group(3))))
-        for m in re.finditer(r"dari " + RP.lower() + r"[^.;]{0,60}?pada (?:bulan )?" + MONRE + r" (\d{4}) menjadi " + RP.lower() + r"[^.;]{0,60}?pada (?:bulan )?" + MONRE + r" (\d{4})", low):
-            if "garis kemiskinan" in low[max(0, m.start() - 200): m.start()]:
-                out.setdefault(f"{m.group(3)}-{bps.MONTHS_ID[m.group(2)]:02d}-01", int(re.sub(r"\D", "", m.group(1))))
-                out.setdefault(f"{m.group(6)}-{bps.MONTHS_ID[m.group(5)]:02d}-01", int(re.sub(r"\D", "", m.group(4))))
+        _read(ab.lower(), out)
+        m = re.search(r"(?i)" + MONRE + r"\s+(\d{4})", r.get("title") or "")
+        own = f"{m.group(2)}-{bps.MONTHS_ID[m.group(1).lower()]:02d}-01" if m else None
+        if own and own not in out and r.get("pdf"):
+            path = RAWDIR / "brs" / f"{r.get('brs_id')}.txt.gz"
+            try:
+                if path.exists():
+                    text = gzip.open(path, "rt", encoding="utf-8").read()
+                else:
+                    text = bps.pdf_text(bps.download(r["pdf"]))
+                    with gzip.open(path, "wt", encoding="utf-8") as fh:
+                        fh.write(text)
+                pdfs += 1
+                _read(re.sub(r"\s+", " ", text).lower(), out)
+            except Exception:  # noqa: BLE001
+                pass
     with gzip.open(RAWDIR / "releases.json.gz", "wt", encoding="utf-8") as fh:
-        json.dump({"fields": sorted(rel[0]) if rel else [], "releases": kept}, fh, ensure_ascii=False)
-    return out, f"{len(rel)} poverty releases listed, national line read for {len(out)} periods"
+        json.dump({"releases": kept}, fh, ensure_ascii=False)
+    return out, f"{len(rel)} poverty releases listed ({pdfs} read from the PDF), national line read for {len(out)} periods"
 
 
 def update(force=False, **_):
