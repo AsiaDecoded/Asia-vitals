@@ -180,7 +180,7 @@
     },
     'a-mfgq': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'ip_q', name: 'Industrial production', color: '#0C84FF', field: 'yoy', q: true },
-      { key: 'mfg_va', name: 'Manufacturing', color: '#1A2564', field: 'yoy', q: true },
+      { key: 'mfg_va', name: 'Manufacturing', color: '#FFC000', field: 'yoy', q: true },
       { key: 'mfg_xfb', name: 'Manufacturing ex-F&B', color: '#BD1B21', field: 'yoy', q: true }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
