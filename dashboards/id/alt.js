@@ -179,9 +179,9 @@
       { key: 'palm_ma6', name: 'Palm oil 6mma', tip: 'Palm oil 6mma', color: '#92D050', ma: 6, of: 'palm', dash: '5 3' }],
     },
     'a-mfgq': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'ip_q', name: 'Industrial production', color: '#0C84FF', field: 'yoy', q: true },
-      { key: 'mfg_va', name: 'Manufacturing', color: '#FFC000', field: 'yoy', q: true },
-      { key: 'mfg_xfb', name: 'Manufacturing ex-F&B', color: '#BD1B21', field: 'yoy', q: true }] },
+      { key: 'ip_q', name: 'IP', color: '#0C84FF', field: 'yoy', q: true },
+      { key: 'mfg_va', name: 'Mfg', color: '#FFC000', field: 'yoy', q: true },
+      { key: 'mfg_xfb', name: 'Mfg ex-F&B', color: '#BD1B21', field: 'yoy', q: true }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
