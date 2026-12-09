@@ -14,7 +14,8 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - ip: BPS monthly production index of large and medium manufacturing (var 2077, KBLI 2020, 2010 = 100, row
   JUMLAH), Jan 2010-; y/y calculated.
 - imports_raw: BPS imports of raw materials and auxiliary goods, US$ million CIF (var 2356, broad economic categories,
-  the TOTAL IMPOR BAHAN BAKU row), Jan 2017-; nominal, y/y calculated.
+  the TOTAL IMPOR BAHAN BAKU row; the table runs Jan 2021-Dec 2025), later months from BPS's monthly trade press
+  releases (table 9, imports by use; each also revises the month before); nominal, y/y calculated.
 - loans_real, m2_real: SEKI I.1 (monetary survey): bank loans to the private sector (the loans line under claims on
   the private sector), Mar 2001-, and broad money M2, 1989-, Rp billion, all of I.1's monthly sheets; real y/y =
   (1 + y/y) / (1 + published CPI y/y) - 1 (calculated).
@@ -439,6 +440,52 @@ def seki_monthly(b, find):
     return dict(sorted(out.items()))
 
 
+RAWTR = RAW / "id" / "trade_brs"
+NUM_ID = re.compile(r"-?\d{1,3}(?:\.\d{3})+,\d+|-?\d+,\d+")
+
+
+def imports_raw_releases(after, warnings):
+    """Imports of raw materials and auxiliary goods for months after `after` (the WebAPI table ends earlier), from
+    BPS's monthly trade press releases, table 9 (imports by use), row Bahan Baku/Penolong: year-ago month, previous
+    month, this month, two year-to-date sums, then % changes. This month's value, and the previous month's as revised.
+    Kept only where the published y/y matches the two published values (within 0.05pp). Texts cached."""
+    RAWTR.mkdir(parents=True, exist_ok=True)
+    rel = {}
+    for r in bps.rows("list/model/pressrelease/domain/0000/lang/ind", stop=lambda r: (r.get("rl_date") or "9999") < after + "-15"):
+        t = r.get("title") or ""
+        if not re.match(r"(?i)ekspor", t) or "impor" not in t.lower() or re.search(r"(?i)indeks harga", t) or not r.get("pdf"):
+            continue
+        m = re.search(r"(?i)(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s+(\d{4})", t)
+        if m:
+            ym = f"{m.group(2)}-{MON_ID[m.group(1).lower()]:02d}"
+            if ym > after and ym not in rel:
+                rel[ym] = r["pdf"]
+    out = {}
+    for ym in sorted(rel):
+        f = RAWTR / f"{ym}.txt.gz"
+        if f.exists():
+            text = gzip.decompress(f.read_bytes()).decode("utf-8")
+        else:
+            try:
+                text = bps.pdf_text(bps.download(rel[ym]))
+            except Exception as e:  # noqa: BLE001
+                warnings.append(f"trade release {ym} not read ({e})")
+                continue
+            f.write_bytes(gzip.compress(text.encode("utf-8")))
+        row = next((ln for ln in text.splitlines() if re.match(r"\s*Bahan Baku/Penolong\s", ln) and len(NUM_ID.findall(ln)) >= 9), None)
+        if not row:
+            warnings.append(f"trade release {ym}: imports-by-use row not found")
+            continue
+        n = [float(t.replace(".", "").replace(",", ".")) for t in NUM_ID.findall(row)]
+        if abs((n[2] / n[0] - 1) * 100 - n[5]) > 0.05:
+            warnings.append(f"trade release {ym}: raw-material imports y/y {n[5]} does not match its values; skipped")
+            continue
+        y, m = int(ym[:4]), int(ym[5:])
+        out[f"{y - (m == 1)}-{(m - 2) % 12 + 1:02d}"] = n[1]
+        out[ym] = n[2]
+    return out
+
+
 def money_credit():
     """M2 and bank loans to the private sector (claims on the private sector: loans), SEKI I.1, Rp billion."""
     b, _ = seki.download("1_1")
@@ -478,6 +525,8 @@ def update(force=False, **_):
         S["tourists"] = bps_monthly(1150, lambda l: l == "Total")
         S["ip"] = bps_monthly(2077, lambda l: l.upper() == "JUMLAH")
         S["imports_raw"] = bps_monthly(2356, lambda l: l.lower().startswith("total impor") and "bahan baku" in l.lower())
+        if S["imports_raw"]:
+            S["imports_raw"].update(imports_raw_releases(max(S["imports_raw"]), warnings))
     except Exception as e:  # noqa: BLE001
         errors.append(f"BPS: {e}")
     try:
