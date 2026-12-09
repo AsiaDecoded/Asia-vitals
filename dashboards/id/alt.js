@@ -173,8 +173,8 @@
     // survey readings (February and August; also May and November from 2025): joined, with a marker on each
     // ma: a moving average of another series of this chart, over that many consecutive months (calculated)
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'ip', name: 'Industrial production', color: '#1A2564', field: 'yoy' },
-      { key: 'ip_ma3', name: '3-month average', color: '#BD1B21', ma: 3, of: 'ip' }] },
+      { key: 'ip', name: 'Industrial production', color: '#9DC3E6', field: 'yoy' },
+      { key: 'ip_ma3', name: '3-month average', color: '#BD1B21', ma: 3, of: 'ip', dash: '5 3' }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
@@ -256,7 +256,7 @@
       runs.push(cur);
       const line = d3.line().x((r) => x(dt(r.date))).y((r) => y(r.v));
       runs.forEach((p) => {
-        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', c.color).attr('stroke-width', 2);
+        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', c.color).attr('stroke-width', 2).attr('stroke-dasharray', c.dash || null);
         else svg.append('circle').attr('cx', x(dt(p[0].date))).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', c.color);
       });
       if ((cfg.join || c.q) && (W - m.l - m.r) / c.rows.length >= 14) {
