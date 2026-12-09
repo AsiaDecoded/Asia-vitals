@@ -8,6 +8,7 @@
   "tourists": "2026-10",
   "ip": "2026-09",
   "imports_raw": "2026-10",
+  "imports_cap": "2026-10",
   "motorcycles": "2026-11",
   "retail": "2026-10",
   "confidence": "2026-11",
@@ -25,13 +26,13 @@
   "m2": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-09T05:51:10Z",
- "rows": 3950,
+ "processed_at": "2026-12-09T06:22:41Z",
+ "rows": 4827,
  "warnings": [
   "palm oil: CPO equal to the same month a year earlier in 2024-04, 2026-04, 2026-05, 2026-06 (as published by GAPKI)"
  ],
- "fingerprint": "15b62bb50278db6f",
- "long_rows": 3950,
+ "fingerprint": "1da250af6d95cc03",
+ "long_rows": 4827,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -47,7 +48,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-09T05:51:10Z"
+   "processed_at": "2026-12-09T06:22:41Z"
   }
  ]
 }
