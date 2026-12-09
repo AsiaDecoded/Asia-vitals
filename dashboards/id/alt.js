@@ -234,7 +234,9 @@
     const off = J.state.lineOff[id] || (J.state.lineOff[id] = {});
     const dt = (d) => new Date(d + 'T00:00:00Z');
     const series0 = cfg.series.map((c) => ({ ...c, rows: D.data.filter((r) => r.indicator === c.key && r[c.field || 'value'] !== '' && r[c.field || 'value'] != null)
-      .map((r) => ({ date: String(r.date).slice(0, 10), v: +r[c.field || 'value'] })).filter((r) => isFinite(r.v))
+      // quarterly series are stored at mid-quarter; plot them at the quarter's first month so a line starts on the axis
+      .map((r) => { const d = String(r.date).slice(0, 10); return { date: c.q ? `${d.slice(0, 5)}${String(+d.slice(5, 7) - 1).padStart(2, '0')}-01` : d, v: +r[c.field || 'value'] }; })
+      .filter((r) => isFinite(r.v))
       .sort((p, q) => (p.date < q.date ? -1 : 1)) }));
     series0.forEach((c) => {
       if (!c.ma) return;
