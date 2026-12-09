@@ -1,66 +1,82 @@
-// State of the economy tab: the bottom-up indicators as a sparkline table, each at the frequency it is published
-// (monthly; quarterly for investment realisation; the survey months for unemployment and wages). One row per
-// indicator: its prints over the last 36 months, a band for its 10-year range, the latest print, the change on the
-// print before, and the 10-year range in numbers. Growth rates are the y/y in the dataset (id_cons_monthly: calculated
-// in the pipeline, retail as published); confidence, unemployment and layoffs are levels.
-// 10-year range (calculated): the 15th to 85th percentile of the prints in the 10 years ending one print before the
+// State of the economy tab: two sparkline tables, each row at the frequency its series is published.
+//   m-macro: headline macro series (dataset id_macro: quarterly GDP, monthly prices and reserves, month-end markets,
+//            quarterly balance of payments, annual fiscal).
+//   m-spark: the bottom-up indicators (dataset id_cons_monthly: monthly; quarterly for investment realisation; survey
+//            months for unemployment and wages). Growth rates are the y/y in the dataset; confidence, unemployment and
+//            layoffs are levels. Months Kemnaker still marks very provisional (layoffs) are not shown.
+// One row per indicator: its prints over the last 36 months, a band for its typical range, the latest print, the
+// change on the print before, and the typical range in numbers.
+// Typical range (calculated): the 15th to 85th percentile of the prints in the 10 years ending one print before the
 // latest (the lowest and highest 15% are left out, so one-off extremes do not set it); the latest can sit outside
-// it. No years are left out. Shown where there are at least 12 such prints. The dashed line is the middle of the
+// it. No years are left out. Shown where there are at least 8 such prints. The dashed line is the middle of the
 // band (halfway between its two edges).
-// Rows, labels and measures are in the HTML (editable by hand): each row is <tr data-k="indicator"> with a label
-// cell and five empty cells (data-c: spark, val, q, chg, rng), which this fills. Rows can be renamed, moved or deleted.
+// Rows, labels, measures and footnotes are in the HTML (editable by hand): each row is <tr data-k="indicator"> with a
+// label cell and five empty cells (data-c: spark, val, q, chg, rng), which this fills. Rows can be renamed, moved or
+// deleted. The provisional mark is whatever symbol the card's "Provisional" footnote starts with.
 (() => {
   const J = window.JG;
-  const NM = 36, W = 240, H = 30, PAD = 6, YEARS = 10, MIN_BAND = 12, CUT = [0.15, 0.85];
-  const GREEN = '#92D050', RED = '#BD1B21', NAVY = '#1A2564', GREY = '#ADB5BD', INK = '#495057';
+  const NM = 36, W = 240, H = 30, PAD = 6, YEARS = 10, MIN_BAND = 8, CUT = [0.15, 0.85];
+  const GREEN = '#92D050', RED = '#BD1B21', NAVY = '#1A2564', GREY = '#ADB5BD', INK = '#495057', ORANGE = '#EE7008';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const QUARTERLY = ['invest'];            // stored at the quarter's middle month, named by quarter
   const SVG = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); return n; };
   const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
   const num = (x) => (x !== '' && x != null && !isNaN(+x) ? +x : null);
-  const f1 = (v) => { const s = d3.format(',.1f')(+v).replace('−', '-'); return s === '-0.0' ? '0.0' : s; };
-  const fi = (v) => d3.format(',.0f')(v);
+  const fmt = (v, dec) => { const t = d3.format(`,.${dec}f`)(+v).replace('−', '-'); return /^-0(\.0+)?$/.test(t) ? t.slice(1) : t; };
   const mIdx = (d) => +d.slice(0, 4) * 12 + (+d.slice(5, 7) - 1);          // months since year 0
   const mName = (i) => `${MON[i % 12]} ${Math.floor(i / 12)}`;
 
-  // per indicator: {measure, better, pts: [{m (month index), x, prov}]}, cached per dataset
-  let cache = null;
-  function model() {
-    const D = dash.data('id_cons_monthly');
+  // per indicator: {measure (yoy, pct, level), better (up, down, none), dec, pts: [{m, x, prov, freq, asof}]}, cached per dataset
+  const cache = {};
+  function model(source) {
+    const D = dash.data(source);
     if (bad(D)) return 'bad';
     if (D.status !== 'ok' || !D.data.length) return null;
-    if (cache && cache.data === D.data) return cache.M;
-    const M = {};
+    if (cache[source] && cache[source].data === D.data) return cache[source].M;
+    const M = {}, cons = source === 'id_cons_monthly';
     D.data.forEach((r) => {
-      const s = M[r.indicator] || (M[r.indicator] = { measure: r.measure || 'yoy', better: r.better || 'up', pts: [] });
-      // months still marked very provisional (layoffs: reports keep arriving for six months) are not shown
-      if (r.x_status === 'very provisional') return;
-      const x = num(s.measure === 'level' ? r.value : r.yoy);
-      if (x != null) s.pts.push({ m: mIdx(String(r.date).slice(0, 10)), x, prov: r.x_status === 'provisional' });
+      const k = r.indicator, st = String(r.status || r.x_status || ''), date = String(r.date).slice(0, 10);
+      let s = M[k];
+      if (!s) {
+        const measure = cons ? (r.measure === 'level' ? (k === 'unemployment' ? 'pct' : 'level') : 'yoy') : r.measure;
+        s = M[k] = { measure, better: r.better || 'up', dec: cons ? (k === 'layoffs' ? 0 : k === 'unemployment' ? 2 : 1) : +r.dec || 0, pts: [] };
+      }
+      if (cons && st === 'very provisional') return;
+      const x = num(cons ? (r.measure === 'level' ? r.value : r.yoy) : r.value);
+      if (x == null) return;
+      const asof = /^as of /.test(st) ? st.slice(6) : '';
+      s.pts.push({ m: mIdx(date), x, prov: /provisional/.test(st), freq: cons ? (QUARTERLY.includes(k) ? 'Q' : 'M') : r.freq || 'M', asof });
     });
     Object.values(M).forEach((s) => s.pts.sort((a, b) => a.m - b.m));
-    cache = { data: D.data, M };
+    cache[source] = { data: D.data, M };
     return M;
   }
+  const when = (p) => {
+    if (p.asof) return `${+p.asof.slice(8, 10)} ${MON[+p.asof.slice(5, 7) - 1]} ${p.asof.slice(0, 4)}`;
+    const y = Math.floor(p.m / 12);
+    return p.freq === 'A' ? `${y}` : p.freq === 'Q' ? `Q${Math.floor((p.m % 12) / 3) + 1} ${y}` : mName(p.m);
+  };
 
-  function table() {
-    const tbl = document.getElementById('m-spark-table');
+  function table(id, source) {
+    const tbl = document.getElementById(`${id}-table`);
     if (!tbl) return;
     const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]'));
     const part = (tr, c) => tr.querySelector(`[data-c="${c}"]`);
     const set = (n, t) => { if (n) n.textContent = t; };
-    const period = tbl.querySelector('thead [data-c="period"]'), fn = document.getElementById('m-spark-prov');
-    const blank = () => { set(period, ''); set(fn, ''); rows.forEach((tr) => ['spark', 'val', 'q', 'chg', 'rng'].forEach((c) => { const n = part(tr, c); if (n) n.replaceChildren(); })); };
-    const M = model();
+    const period = tbl.querySelector('thead [data-c="period"]'), fn = document.getElementById(`${id}-prov`);
+    const blank = () => { set(period, ''); rows.forEach((tr) => ['spark', 'val', 'q', 'chg', 'rng'].forEach((c) => { const n = part(tr, c); if (n) n.replaceChildren(); })); };
+    const M = model(source);
     if (M === 'bad') { blank(); return; }
     if (!M) return;
     const own = rows.map((tr) => M[tr.dataset.k]).filter((s) => s && s.pts.length);
     if (!own.length) { blank(); return; }
     const end = d3.max(own, (s) => s.pts[s.pts.length - 1].m), start = end - NM + 1;
-    const card = document.getElementById('m-spark'), tip = J.tip(card);
+    const card = document.getElementById(id), tip = J.tip(card);
     set(period, `${mName(start)} to ${mName(end)}`);
     const x = d3.scaleLinear().domain([start, end]).range([PAD, W - PAD]);
+    // the provisional mark is the symbol the footnote starts with (editable in the HTML); the footnote shows only when used
+    const mark = ((fn && fn.textContent.match(/^\s*([*†‡§#]+)/)) || [0, '*'])[1];
     let anyProv = false;
     rows.forEach((tr) => {
       const k = tr.dataset.k, lab = tr.querySelector('.a-ind'), name = ((lab && lab.textContent) || k).trim();
@@ -68,10 +84,9 @@
       [sp, vc, qc, cc, rc].forEach((n) => { if (n) n.replaceChildren(); });
       const s = M[k];
       if (!s || !s.pts.length) { set(vc, '–'); return; }
-      const level = s.measure === 'level', up = s.better !== 'down';
-      const show = (v) => (k === 'layoffs' ? fi(v) : k === 'unemployment' ? (+v).toFixed(2) : f1(v));
-      const unit = level ? (k === 'unemployment' ? '%' : '') : '%';
-      const when = (m) => (QUARTERLY.includes(k) ? `Q${Math.floor((m % 12) / 3) + 1} ${Math.floor(m / 12)}` : mName(m));
+      const neutral = s.better === 'none', up = s.better !== 'down';
+      const show = (v) => fmt(v, s.dec);
+      const unit = s.measure === 'level' ? '' : '%', pp = s.measure === 'level' ? '' : ' pp';
       const all = s.pts, last = all[all.length - 1], prev = all.length > 1 ? all[all.length - 2] : null;
       const pts = all.filter((p) => p.m >= start);
 
@@ -80,7 +95,7 @@
       const xs = base.map((p) => p.x).sort(d3.ascending);
       const band = base.length >= MIN_BAND ? [d3.quantileSorted(xs, CUT[0]), d3.quantileSorted(xs, CUT[1])] : null;
       const pos = !band ? 0 : last.x > band[1] ? 1 : last.x < band[0] ? -1 : 0;
-      const dotC = pos === 0 ? NAVY : (pos > 0) === up ? GREEN : RED;
+      const dotC = pos === 0 ? NAVY : neutral ? ORANGE : (pos > 0) === up ? GREEN : RED;
 
       // sparkline: every row shares the same 36 months; its own vertical scale, which holds the line and the whole
       // 10-year range, so the dashed line sits at the middle of the band
@@ -109,21 +124,21 @@
         const lines = [[null, `${name}: `, `${show(p.x)}${unit}`]];
         if (p.prov) lines.push([null, 'Status: ', 'provisional']);
         const b = card.getBoundingClientRect();
-        J.showTip(card, tip, when(p.m), lines, e.clientX - b.left, e.clientY - b.top);
+        J.showTip(card, tip, when(p), lines, e.clientX - b.left, e.clientY - b.top);
       });
       svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; hov.setAttribute('visibility', 'hidden'); });
 
-      set(vc, show(last.x) + (last.prov ? '*' : ''));
+      set(vc, show(last.x) + (last.prov ? mark : ''));
       if (last.prov) anyProv = true;
-      set(qc, when(last.m));
+      set(qc, when(last));
       if (prev && cc) {
-        const ch = last.x - prev.x, txt = k === 'layoffs' ? fi(Math.abs(ch)) : f1(Math.abs(ch));
+        const ch = last.x - prev.x, txt = show(Math.abs(ch));
         const flat = +txt.replace(/,/g, '') === 0;
         const a = document.createElement('span'); a.className = 'm-arr';
         a.textContent = flat ? '' : ch > 0 ? '▲' : '▼';
-        if (!flat) a.style.color = (up ? ch > 0 : ch < 0) ? GREEN : RED;
-        cc.append(a, document.createTextNode(` ${txt}${!level || k === 'unemployment' ? ' pp' : ''}`));
-        cc.title = `vs ${when(prev.m)}`;
+        if (!flat) a.style.color = neutral ? INK : (up ? ch > 0 : ch < 0) ? GREEN : RED;
+        cc.append(a, document.createTextNode(` ${txt}${pp}`));
+        cc.title = `vs ${when(prev)}`;
       }
       if (rc) {
         set(rc, band ? `${show(band[0])} to ${show(band[1])}` : '–');
@@ -131,9 +146,10 @@
         if (band && base[0].m > last.m - YEARS * 12 + 12) { const n = document.createElement('span'); n.className = 'm-from'; n.textContent = ` from ${Math.floor(base[0].m / 12)}`; rc.appendChild(n); }
       }
     });
-    set(fn, anyProv ? '* Provisional.' : '');
+    if (fn) fn.hidden = !anyProv;
   }
 
-  J.drawing('m-spark-table', table);
+  J.drawing('m-macro-table', () => table('m-macro', 'id_macro'));
+  J.drawing('m-spark-table', () => table('m-spark', 'id_cons_monthly'));
   J.redrawMomentum = () => J.redrawPage('momentum');
 })();
