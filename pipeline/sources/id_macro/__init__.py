@@ -88,7 +88,7 @@ def seki_quarterly(table, want):
     b, lm = seki.download(table)
     wb = xlrd.open_workbook(file_contents=b)
     out, seen = {k: {} for k in want}, []
-    for i in range(wb.nsheets):
+    for i in range(wb.nsheets - 1, wb.nsheets):   # the current sheet only: older sheets number their items differently
         sh = wb.sheet_by_index(i)
         hr = next((r for r in range(min(15, sh.nrows)) if any(str(sh.cell_value(r, c)).strip().upper() == "KETERANGAN" for c in range(min(6, sh.ncols)))), None)
         if hr is None:
