@@ -21,14 +21,15 @@
   "layoffs": "2026-11",
   "cars": "2026-10",
   "loans_real": "2026-10",
-  "m2_real": "2026-10",
+  "loans": "2026-10",
+  "m2": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-09T00:21:43Z",
- "rows": 3344,
+ "processed_at": "2026-12-09T00:34:34Z",
+ "rows": 3652,
  "warnings": [],
- "fingerprint": "979476cdaff78799",
- "long_rows": 3344,
+ "fingerprint": "071ba334eaff6c63",
+ "long_rows": 3652,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -45,7 +46,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-09T00:21:43Z"
+   "processed_at": "2026-12-09T00:34:34Z"
   }
  ]
 }

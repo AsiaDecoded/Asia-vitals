@@ -2890,456 +2890,764 @@ ID,cons_hf,loans_real,"Bank loans to the private sector, real",level,,M,2026-07-
 ID,cons_hf,loans_real,"Bank loans to the private sector, real",level,,M,2026-08-01,7801134.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
 ID,cons_hf,loans_real,"Bank loans to the private sector, real",level,,M,2026-09-01,7879898.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
 ID,cons_hf,loans_real,"Bank loans to the private sector, real",level,,M,2026-10-01,7960710.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-01-01,41270.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-02-01,42253.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-03-01,44167.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-04-01,44962.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-05-01,45391.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-06-01,47477.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-07-01,48090.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-08-01,49361.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-09-01,51945.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-10-01,52852.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-11-01,55084.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1989-12-01,58705.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-01-01,58676.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-02-01,60056.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-03-01,64367.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-04-01,67521.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-05-01,68084.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-06-01,70125.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-07-01,71321.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-08-01,74064.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-09-01,76907.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-10-01,78413.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-11-01,80775.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1990-12-01,84630.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-01-01,84344.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-02-01,84392.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-03-01,81124.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-04-01,83168.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-05-01,84912.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-06-01,87756.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-07-01,89061.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-08-01,91170.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-09-01,93328.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-10-01,95518.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-11-01,97764.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1991-12-01,99059.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-01-01,98659.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-02-01,98955.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-03-01,100796.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-04-01,102361.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-05-01,104595.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-06-01,106921.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-07-01,107855.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-08-01,110272.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-09-01,113487.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-10-01,116238.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-11-01,118497.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1992-12-01,119053.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-01-01,119150.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-02-01,121123.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-03-01,123161.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-04-01,122890.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-05-01,123448.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-06-01,125030.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-07-01,127552.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-08-01,132843.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-09-01,136716.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-10-01,138684.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1993-12-01,145599.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-01-01,146933.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-02-01,151312.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-03-01,149311.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-04-01,150085.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-05-01,150860.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-06-01,152811.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-07-01,154853.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-08-01,158802.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-09-01,162774.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-10-01,165275.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-11-01,168376.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1994-12-01,174512.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-01-01,176227.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-02-01,179789.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-03-01,181701.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-04-01,182737.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-05-01,185164.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-06-01,192126.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-07-01,196820.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-08-01,202085.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-09-01,206079.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-10-01,211148.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-11-01,215788.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1995-12-01,223300.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-01-01,222865.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-02-01,227948.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-03-01,232493.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-04-01,238004.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-05-01,242153.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-06-01,249443.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-07-01,253392.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-08-01,255284.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-09-01,259926.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-10-01,268320.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-11-01,277356.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1996-12-01,288632.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-01-01,290853.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-02-01,293240.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-03-01,294581.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-04-01,299277.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-05-01,303667.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-06-01,312839.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-07-01,317533.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-08-01,325911.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-09-01,329074.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-10-01,340744.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-11-01,330559.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1997-12-01,355643.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-01-01,450697.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-02-01,430241.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-03-01,449824.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-04-01,453396.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-05-01,493909.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-06-01,565785.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-07-01,556552.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-08-01,540861.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-09-01,550404.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-10-01,531977.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-11-01,550936.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1998-12-01,577381.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-01-01,596541.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-02-01,602666.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-03-01,603325.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-04-01,613140.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-05-01,628260.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-06-01,615411.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-07-01,627207.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-08-01,636529.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-09-01,652289.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-10-01,628896.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-11-01,639347.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,1999-12-01,646205.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-01-01,650597.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-02-01,653334.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-03-01,656451.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-04-01,665651.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-05-01,683477.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-06-01,684335.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-07-01,689935.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-08-01,685602.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-09-01,686453.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-10-01,707447.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-11-01,720261.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2000-12-01,747028.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-01-01,738731.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-02-01,755898.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-03-01,766812.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-04-01,792227.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-05-01,788320.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-06-01,796440.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-07-01,771135.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-08-01,774037.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-09-01,783104.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-10-01,808514.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-11-01,821691.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2001-12-01,844053.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-01-01,838022.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-02-01,837160.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-03-01,831411.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-04-01,828278.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-05-01,833084.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-06-01,838635.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-07-01,852718.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-08-01,856835.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-09-01,859706.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-10-01,863010.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-11-01,870046.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2002-12-01,883908.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-01-01,873683.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-02-01,881215.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-03-01,877776.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-04-01,882808.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-05-01,893029.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-06-01,894213.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-07-01,901389.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-08-01,905498.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-09-01,911224.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-10-01,926325.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-11-01,944647.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2003-12-01,955692.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-01-01,939143.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-02-01,927053.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-03-01,927302.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-04-01,928584.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-05-01,951848.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-06-01,973398.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-07-01,974097.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-08-01,982669.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-09-01,988173.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-10-01,998167.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-11-01,1001586.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2004-12-01,1033877.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-01-01,1017491.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-02-01,1014376.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-03-01,1022703.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-04-01,1046656.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-05-01,1049516.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-06-01,1076526.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-07-01,1092206.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-08-01,1119102.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-09-01,1154053.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-10-01,1168842.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-11-01,1169085.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2005-12-01,1202762.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-01-01,1194939.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-02-01,1197772.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-03-01,1198748.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-04-01,1197122.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-05-01,1241865.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-06-01,1257785.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-07-01,1252816.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-08-01,1274084.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-09-01,1294744.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-10-01,1329425.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-11-01,1341940.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2006-12-01,1382493.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-01-01,1367957.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-02-01,1369243.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-03-01,1379237.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-04-01,1385715.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-05-01,1396067.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-06-01,1454577.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-07-01,1474769.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-08-01,1493050.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-09-01,1516884.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-10-01,1533846.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-11-01,1559570.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2007-12-01,1649662.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-01-01,1596565.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-02-01,1603750.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-03-01,1594390.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-04-01,1611691.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-05-01,1641733.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-06-01,1703381.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-07-01,1686050.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-08-01,1682811.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-09-01,1778139.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-10-01,1812490.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-11-01,1851023.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2008-12-01,1895839.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-01-01,1874145.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-02-01,1900208.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-03-01,1916752.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-04-01,1912623.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-05-01,1927069.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-06-01,1977532.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-07-01,1960950.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-08-01,1995294.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-09-01,2018510.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-10-01,2021517.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-11-01,2062206.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2009-12-01,2141383.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-01-01,2073859.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-02-01,2066481.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-03-01,2112082.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-04-01,2116023.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-05-01,2143234.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-06-01,2231144.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-07-01,2217588.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-08-01,2236459.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-09-01,2274954.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-10-01,2308846.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-11-01,2347806.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2010-12-01,2471205.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-01-01,2436679.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-02-01,2420191.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-03-01,2451356.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-04-01,2434478.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-05-01,2475286.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-06-01,2522783.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-07-01,2564556.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-08-01,2621345.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-09-01,2643331.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-10-01,2677786.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-11-01,2729538.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2011-12-01,2877219.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-01-01,2857126.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-02-01,2852004.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-03-01,2914194.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-04-01,2929610.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-05-01,2994474.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-06-01,3052786.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-07-01,3057335.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-08-01,3091568.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-09-01,3128179.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-10-01,3164443.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-11-01,3207908.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2012-12-01,3307507.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-01-01,3268789.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-02-01,3280420.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-03-01,3322529.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-04-01,3360928.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-05-01,3426304.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-06-01,3413378.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-07-01,3506573.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-08-01,3502419.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-09-01,3584080.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-10-01,3576869.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-11-01,3616049.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2013-12-01,3730409.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-01-01,3652349.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-02-01,3635060.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-03-01,3652530.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-04-01,3721882.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-05-01,3780955.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-06-01,3857961.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-07-01,3887407.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-08-01,3886520.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-09-01,4010146.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-10-01,4024488.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-11-01,4076669.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2014-12-01,4173326.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-01-01,4174825.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-02-01,4218122.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-03-01,4246361.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-04-01,4275711.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-05-01,4288369.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-06-01,4358801.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-07-01,4373208.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-08-01,4404085.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-09-01,4508603.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-10-01,4443078.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-11-01,4452324.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2015-12-01,4548800.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-01-01,4498361.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-02-01,4521951.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-03-01,4561872.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-04-01,4581877.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-05-01,4614061.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-06-01,4737451.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-07-01,4730379.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-08-01,4746026.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-09-01,4737630.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-10-01,4778478.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-11-01,4868651.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2016-12-01,5004976.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-01-01,4936882.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-02-01,4942919.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-03-01,5017643.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-04-01,5033780.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-05-01,5126370.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-06-01,5225165.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-07-01,5178078.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-08-01,5219647.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-09-01,5254138.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-10-01,5284320.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-11-01,5321431.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2017-12-01,5419165.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-01-01,5351684.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-02-01,5351650.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-03-01,5395826.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-04-01,5409088.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-05-01,5435082.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-06-01,5534149.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-07-01,5507791.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-08-01,5529451.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-09-01,5606779.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-10-01,5667512.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-11-01,5670975.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2018-12-01,5760046.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-01-01,5644985.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-02-01,5670777.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-03-01,5747246.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-04-01,5746731.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-05-01,5860508.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-06-01,5908509.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-07-01,5941133.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-08-01,5934561.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-09-01,6004277.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-10-01,6026908.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-11-01,6074377.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2019-12-01,6136776.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-01-01,6047998.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-02-01,6118513.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-03-01,6441495.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-04-01,6236651.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-05-01,6465361.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-06-01,6391611.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-07-01,6566671.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-08-01,6730993.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-09-01,6748814.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-10-01,6782147.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-11-01,6821198.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2020-12-01,6905939.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-01-01,6767407.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-02-01,6817787.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-03-01,6895564.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-04-01,6964386.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-05-01,7004093.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-06-01,7130061.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-07-01,7160560.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-08-01,7211500.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-09-01,7300920.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-10-01,7491704.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-11-01,7573319.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2021-12-01,7870452.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-01-01,7646789.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-02-01,7690134.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-03-01,7810949.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-04-01,7911484.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-05-01,7854186.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-06-01,7890747.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-07-01,7845551.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-08-01,7897628.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-09-01,7962693.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-10-01,8223055.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-11-01,8297349.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2022-12-01,8528022.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-01-01,8271838.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-02-01,8300648.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-03-01,8293283.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-04-01,8352349.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-05-01,8336170.8,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-06-01,8372990.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-07-01,8349492.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-08-01,8364739.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-09-01,8441236.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-10-01,8506544.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-11-01,8574917.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2023-12-01,8826531.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-01-01,8721949.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-02-01,8739574.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-03-01,8891424.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-04-01,8926465.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-05-01,8968821.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-06-01,9015355.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-07-01,8983383.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-08-01,8975511.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-09-01,9047998.7,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-10-01,9082755.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-11-01,9134672.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2024-12-01,9246630.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-01-01,9198352.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-02-01,9281079.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-03-01,9436700.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-04-01,9387895.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-05-01,9404299.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-06-01,9595253.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-07-01,9574893.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-08-01,9654347.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-09-01,9773410.0,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-10-01,9783848.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-11-01,9893337.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2025-12-01,10134654.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-01-01,10116181.9,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-02-01,10088126.6,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-03-01,10355718.2,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-04-01,10255254.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-05-01,10416472.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-06-01,10432019.3,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-07-01,10371597.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-08-01,10447597.4,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-09-01,10605267.5,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
-ID,cons_hf,m2_real,"Broad money (M2), real",level,,M,2026-10-01,10698045.1,Rp billion (nominal); yoy real,Bank Indonesia SEKI I.1 / CPI (calculated),C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-03-01,273652.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-04-01,293659.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-05-01,288953.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-06-01,294150.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-07-01,278439.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-08-01,276397.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-09-01,292609.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-10-01,305069.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-11-01,289680.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2001-12-01,292271.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-01-01,288565.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-02-01,289377.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-03-01,289113.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-04-01,288273.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-05-01,286724.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-06-01,295166.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-07-01,305388.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-08-01,313980.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-09-01,322633.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-10-01,329070.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-11-01,337583.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2002-12-01,346661.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-01-01,341686.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-02-01,348992.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-03-01,358148.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-04-01,363354.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-05-01,364493.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-06-01,370467.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-07-01,377003.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-08-01,383360.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-09-01,392092.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-10-01,402131.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-11-01,413056.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2003-12-01,418510.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-01-01,423019.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-02-01,427745.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-03-01,436869.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-04-01,443983.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-05-01,459767.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-06-01,471662.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-07-01,473855.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-08-01,490606.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-09-01,499385.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-10-01,510694.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-11-01,517226.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2004-12-01,537679.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-01-01,535260.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-02-01,546108.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-03-01,559662.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-04-01,572148.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-05-01,593411.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-06-01,607666.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-07-01,621079.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-08-01,644046.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-09-01,658020.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-10-01,665400.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-11-01,664891.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2005-12-01,674084.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-01-01,661108.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-02-01,664380.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-03-01,669507.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-04-01,672628.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-05-01,685524.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-06-01,694299.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-07-01,695410.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-08-01,707844.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-09-01,723505.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-10-01,732675.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-11-01,743323.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2006-12-01,762863.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-01-01,749361.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-02-01,760721.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-03-01,774425.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-04-01,786028.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-05-01,796302.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-06-01,824927.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-07-01,836633.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-08-01,858490.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-09-01,878308.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-10-01,893775.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-11-01,919125.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2007-12-01,954109.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-01-01,948344.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-02-01,966454.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-03-01,995268.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-04-01,1018293.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-05-01,1048060.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-06-01,1097994.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-07-01,1118040.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-08-01,1156051.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-09-01,1188509.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-10-01,1230909.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-11-01,1259316.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2008-12-01,1243525.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-01-01,1227068.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-02-01,1239764.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-03-01,1240832.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-04-01,1231763.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-05-01,1238836.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-06-01,1260096.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-07-01,1270681.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-08-01,1289505.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-09-01,1289843.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-10-01,1302121.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-11-01,1323451.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2009-12-01,1347316.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-01-01,1284354.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-02-01,1307856.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-03-01,1323987.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-04-01,1345556.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-05-01,1391420.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-06-01,1438798.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-07-01,1452412.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-08-01,1490990.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-09-01,1510335.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-10-01,1529522.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-11-01,1555598.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2010-12-01,1606809.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-01-01,1589282.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-02-01,1614345.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-03-01,1645330.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-04-01,1681874.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-05-01,1726418.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-06-01,1779483.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-07-01,1796701.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-08-01,1849392.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-09-01,1891664.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-10-01,1921441.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-11-01,1956777.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2011-12-01,2009215.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-01-01,1993074.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-02-01,2017157.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-03-01,2073198.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-04-01,2113133.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-05-01,2174662.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-06-01,2249044.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-07-01,2274491.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-08-01,2307419.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-09-01,2356137.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-10-01,2386475.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-11-01,2390819.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2012-12-01,2462988.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-01-01,2436729.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-02-01,2461784.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-03-01,2508298.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-04-01,2545486.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-05-01,2605300.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-06-01,2673817.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-07-01,2734273.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-08-01,2773514.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-09-01,2845892.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-10-01,2854926.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-11-01,2898110.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2013-12-01,2965607.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-01-01,2933734.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-02-01,2938375.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-03-01,2976009.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-04-01,3025371.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-05-01,3048131.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-06-01,3122039.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-07-01,3133368.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-08-01,3144572.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-09-01,3200664.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-10-01,3215929.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-11-01,3246040.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2014-12-01,3318866.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-01-01,3272601.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-02-01,3309118.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-03-01,3345374.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-04-01,3368583.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-05-01,3404078.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-06-01,3462993.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-07-01,3460650.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-08-01,3514952.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-09-01,3576726.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-10-01,3560425.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-11-01,3587617.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2015-12-01,3681300.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-01-01,3615018.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-02-01,3611720.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-03-01,3626635.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-04-01,3640057.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-05-01,3690060.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-06-01,3758150.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-07-01,3721790.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-08-01,3743138.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-09-01,3796198.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-10-01,3791348.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-11-01,3852094.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2016-12-01,3925076.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-01-01,3855795.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-02-01,3854761.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-03-01,3907024.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-04-01,3919734.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-05-01,3966666.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-06-01,4020055.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-07-01,3993724.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-08-01,4010472.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-09-01,4073861.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-10-01,4092433.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-11-01,4134269.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2017-12-01,4237368.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-01-01,4153963.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-02-01,4182272.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-03-01,4242946.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-04-01,4259613.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-05-01,4328941.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-06-01,4388849.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-07-01,4391869.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-08-01,4431504.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-09-01,4486735.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-10-01,4523542.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-11-01,4534555.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2018-12-01,4641543.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-01-01,4557955.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-02-01,4586517.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-03-01,4652217.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-04-01,4672630.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-05-01,4739281.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-06-01,4766612.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-07-01,4765759.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-08-01,4775245.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-09-01,4838556.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-10-01,4844218.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-11-01,4859132.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2019-12-01,4927982.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-01-01,4842156.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-02-01,4865692.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-03-01,4989585.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-04-01,4895639.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-05-01,4863153.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-06-01,4834340.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-07-01,4830445.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-08-01,4817487.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-09-01,4846298.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-10-01,4823251.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-11-01,4809436.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2020-12-01,4840469.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-01-01,4768377.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-02-01,4789716.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-03-01,4842333.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-04-01,4849686.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-05-01,4869905.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-06-01,4921503.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-07-01,4912245.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-08-01,4925518.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-09-01,4995991.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-10-01,5008455.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-11-01,5080900.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2021-12-01,5163418.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-01-01,5057021.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-02-01,5099961.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-03-01,5195270.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-04-01,5266184.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-05-01,5285102.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-06-01,5408061.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-07-01,5400740.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-08-01,5415749.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-09-01,5503708.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-10-01,5541255.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-11-01,5606249.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2022-12-01,5673711.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-01-01,5592447.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-02-01,5650870.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-03-01,5704655.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-04-01,5718133.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-05-01,5805893.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-06-01,5882966.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-07-01,5916617.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-08-01,5982656.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-09-01,6055902.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-10-01,6129710.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-11-01,6189424.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2023-12-01,6280631.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-01-01,6250550.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-02-01,6259240.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-03-01,6359008.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-04-01,6402542.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-05-01,6441461.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-06-01,6506151.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-07-01,6528147.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-08-01,6535785.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-09-01,6603214.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-10-01,6682261.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-11-01,6689315.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2024-12-01,6812131.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-01-01,6742693.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-02-01,6831926.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-03-01,6887196.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-04-01,6898221.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-05-01,6942441.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-06-01,6994625.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-07-01,6980057.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-08-01,7004750.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-09-01,7067430.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-10-01,7107944.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-11-01,7195834.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2025-12-01,7318744.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-01-01,7295070.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-02-01,7324021.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-03-01,7403726.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-04-01,7468989.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-05-01,7591436.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-06-01,7701541.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-07-01,7742567.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-08-01,7801134.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-09-01,7879898.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,loans,Bank loans to the private sector,level,,M,2026-10-01,7960710.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-01-01,41270.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-02-01,42253.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-03-01,44167.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-04-01,44962.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-05-01,45391.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-06-01,47477.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-07-01,48090.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-08-01,49361.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-09-01,51945.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-10-01,52852.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-11-01,55084.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1989-12-01,58705.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-01-01,58676.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-02-01,60056.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-03-01,64367.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-04-01,67521.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-05-01,68084.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-06-01,70125.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-07-01,71321.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-08-01,74064.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-09-01,76907.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-10-01,78413.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-11-01,80775.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1990-12-01,84630.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-01-01,84344.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-02-01,84392.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-03-01,81124.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-04-01,83168.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-05-01,84912.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-06-01,87756.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-07-01,89061.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-08-01,91170.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-09-01,93328.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-10-01,95518.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-11-01,97764.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1991-12-01,99059.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-01-01,98659.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-02-01,98955.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-03-01,100796.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-04-01,102361.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-05-01,104595.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-06-01,106921.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-07-01,107855.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-08-01,110272.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-09-01,113487.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-10-01,116238.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-11-01,118497.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1992-12-01,119053.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-01-01,119150.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-02-01,121123.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-03-01,123161.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-04-01,122890.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-05-01,123448.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-06-01,125030.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-07-01,127552.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-08-01,132843.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-09-01,136716.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-10-01,138684.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1993-12-01,145599.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-01-01,146933.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-02-01,151312.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-03-01,149311.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-04-01,150085.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-05-01,150860.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-06-01,152811.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-07-01,154853.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-08-01,158802.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-09-01,162774.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-10-01,165275.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-11-01,168376.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1994-12-01,174512.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-01-01,176227.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-02-01,179789.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-03-01,181701.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-04-01,182737.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-05-01,185164.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-06-01,192126.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-07-01,196820.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-08-01,202085.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-09-01,206079.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-10-01,211148.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-11-01,215788.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1995-12-01,223300.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-01-01,222865.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-02-01,227948.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-03-01,232493.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-04-01,238004.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-05-01,242153.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-06-01,249443.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-07-01,253392.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-08-01,255284.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-09-01,259926.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-10-01,268320.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-11-01,277356.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1996-12-01,288632.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-01-01,290853.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-02-01,293240.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-03-01,294581.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-04-01,299277.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-05-01,303667.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-06-01,312839.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-07-01,317533.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-08-01,325911.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-09-01,329074.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-10-01,340744.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-11-01,330559.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1997-12-01,355643.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-01-01,450697.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-02-01,430241.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-03-01,449824.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-04-01,453396.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-05-01,493909.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-06-01,565785.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-07-01,556552.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-08-01,540861.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-09-01,550404.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-10-01,531977.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-11-01,550936.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1998-12-01,577381.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-01-01,596541.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-02-01,602666.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-03-01,603325.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-04-01,613140.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-05-01,628260.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-06-01,615411.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-07-01,627207.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-08-01,636529.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-09-01,652289.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-10-01,628896.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-11-01,639347.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,1999-12-01,646205.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-01-01,650597.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-02-01,653334.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-03-01,656451.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-04-01,665651.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-05-01,683477.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-06-01,684335.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-07-01,689935.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-08-01,685602.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-09-01,686453.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-10-01,707447.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-11-01,720261.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2000-12-01,747028.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-01-01,738731.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-02-01,755898.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-03-01,766812.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-04-01,792227.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-05-01,788320.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-06-01,796440.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-07-01,771135.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-08-01,774037.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-09-01,783104.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-10-01,808514.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-11-01,821691.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2001-12-01,844053.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-01-01,838022.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-02-01,837160.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-03-01,831411.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-04-01,828278.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-05-01,833084.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-06-01,838635.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-07-01,852718.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-08-01,856835.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-09-01,859706.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-10-01,863010.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-11-01,870046.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2002-12-01,883908.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-01-01,873683.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-02-01,881215.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-03-01,877776.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-04-01,882808.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-05-01,893029.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-06-01,894213.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-07-01,901389.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-08-01,905498.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-09-01,911224.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-10-01,926325.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-11-01,944647.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2003-12-01,955692.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-01-01,939143.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-02-01,927053.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-03-01,927302.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-04-01,928584.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-05-01,951848.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-06-01,973398.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-07-01,974097.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-08-01,982669.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-09-01,988173.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-10-01,998167.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-11-01,1001586.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2004-12-01,1033877.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-01-01,1017491.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-02-01,1014376.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-03-01,1022703.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-04-01,1046656.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-05-01,1049516.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-06-01,1076526.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-07-01,1092206.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-08-01,1119102.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-09-01,1154053.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-10-01,1168842.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-11-01,1169085.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2005-12-01,1202762.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-01-01,1194939.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-02-01,1197772.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-03-01,1198748.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-04-01,1197122.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-05-01,1241865.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-06-01,1257785.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-07-01,1252816.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-08-01,1274084.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-09-01,1294744.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-10-01,1329425.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-11-01,1341940.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2006-12-01,1382493.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-01-01,1367957.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-02-01,1369243.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-03-01,1379237.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-04-01,1385715.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-05-01,1396067.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-06-01,1454577.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-07-01,1474769.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-08-01,1493050.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-09-01,1516884.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-10-01,1533846.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-11-01,1559570.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2007-12-01,1649662.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-01-01,1596565.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-02-01,1603750.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-03-01,1594390.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-04-01,1611691.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-05-01,1641733.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-06-01,1703381.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-07-01,1686050.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-08-01,1682811.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-09-01,1778139.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-10-01,1812490.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-11-01,1851023.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2008-12-01,1895839.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-01-01,1874145.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-02-01,1900208.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-03-01,1916752.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-04-01,1912623.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-05-01,1927069.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-06-01,1977532.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-07-01,1960950.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-08-01,1995294.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-09-01,2018510.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-10-01,2021517.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-11-01,2062206.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2009-12-01,2141383.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-01-01,2073859.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-02-01,2066481.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-03-01,2112082.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-04-01,2116023.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-05-01,2143234.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-06-01,2231144.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-07-01,2217588.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-08-01,2236459.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-09-01,2274954.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-10-01,2308846.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-11-01,2347806.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2010-12-01,2471205.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-01-01,2436679.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-02-01,2420191.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-03-01,2451356.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-04-01,2434478.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-05-01,2475286.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-06-01,2522783.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-07-01,2564556.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-08-01,2621345.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-09-01,2643331.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-10-01,2677786.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-11-01,2729538.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2011-12-01,2877219.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-01-01,2857126.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-02-01,2852004.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-03-01,2914194.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-04-01,2929610.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-05-01,2994474.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-06-01,3052786.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-07-01,3057335.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-08-01,3091568.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-09-01,3128179.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-10-01,3164443.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-11-01,3207908.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2012-12-01,3307507.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-01-01,3268789.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-02-01,3280420.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-03-01,3322529.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-04-01,3360928.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-05-01,3426304.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-06-01,3413378.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-07-01,3506573.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-08-01,3502419.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-09-01,3584080.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-10-01,3576869.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-11-01,3616049.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2013-12-01,3730409.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-01-01,3652349.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-02-01,3635060.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-03-01,3652530.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-04-01,3721882.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-05-01,3780955.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-06-01,3857961.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-07-01,3887407.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-08-01,3886520.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-09-01,4010146.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-10-01,4024488.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-11-01,4076669.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2014-12-01,4173326.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-01-01,4174825.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-02-01,4218122.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-03-01,4246361.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-04-01,4275711.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-05-01,4288369.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-06-01,4358801.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-07-01,4373208.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-08-01,4404085.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-09-01,4508603.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-10-01,4443078.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-11-01,4452324.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2015-12-01,4548800.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-01-01,4498361.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-02-01,4521951.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-03-01,4561872.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-04-01,4581877.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-05-01,4614061.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-06-01,4737451.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-07-01,4730379.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-08-01,4746026.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-09-01,4737630.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-10-01,4778478.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-11-01,4868651.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2016-12-01,5004976.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-01-01,4936882.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-02-01,4942919.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-03-01,5017643.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-04-01,5033780.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-05-01,5126370.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-06-01,5225165.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-07-01,5178078.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-08-01,5219647.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-09-01,5254138.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-10-01,5284320.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-11-01,5321431.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2017-12-01,5419165.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-01-01,5351684.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-02-01,5351650.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-03-01,5395826.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-04-01,5409088.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-05-01,5435082.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-06-01,5534149.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-07-01,5507791.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-08-01,5529451.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-09-01,5606779.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-10-01,5667512.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-11-01,5670975.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2018-12-01,5760046.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-01-01,5644985.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-02-01,5670777.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-03-01,5747246.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-04-01,5746731.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-05-01,5860508.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-06-01,5908509.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-07-01,5941133.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-08-01,5934561.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-09-01,6004277.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-10-01,6026908.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-11-01,6074377.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2019-12-01,6136776.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-01-01,6047998.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-02-01,6118513.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-03-01,6441495.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-04-01,6236651.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-05-01,6465361.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-06-01,6391611.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-07-01,6566671.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-08-01,6730993.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-09-01,6748814.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-10-01,6782147.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-11-01,6821198.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2020-12-01,6905939.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-01-01,6767407.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-02-01,6817787.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-03-01,6895564.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-04-01,6964386.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-05-01,7004093.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-06-01,7130061.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-07-01,7160560.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-08-01,7211500.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-09-01,7300920.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-10-01,7491704.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-11-01,7573319.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2021-12-01,7870452.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-01-01,7646789.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-02-01,7690134.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-03-01,7810949.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-04-01,7911484.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-05-01,7854186.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-06-01,7890747.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-07-01,7845551.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-08-01,7897628.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-09-01,7962693.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-10-01,8223055.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-11-01,8297349.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2022-12-01,8528022.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-01-01,8271838.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-02-01,8300648.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-03-01,8293283.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-04-01,8352349.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-05-01,8336170.8,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-06-01,8372990.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-07-01,8349492.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-08-01,8364739.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-09-01,8441236.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-10-01,8506544.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-11-01,8574917.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2023-12-01,8826531.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-01-01,8721949.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-02-01,8739574.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-03-01,8891424.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-04-01,8926465.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-05-01,8968821.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-06-01,9015355.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-07-01,8983383.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-08-01,8975511.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-09-01,9047998.7,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-10-01,9082755.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-11-01,9134672.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2024-12-01,9246630.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-01-01,9198352.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-02-01,9281079.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-03-01,9436700.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-04-01,9387895.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-05-01,9404299.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-06-01,9595253.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-07-01,9574893.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-08-01,9654347.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-09-01,9773410.0,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-10-01,9783848.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-11-01,9893337.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2025-12-01,10134654.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-01-01,10116181.9,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-02-01,10088126.6,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-03-01,10355718.2,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-04-01,10255254.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-05-01,10416472.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-06-01,10432019.3,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-07-01,10371597.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-08-01,10447597.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-09-01,10605267.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,m2,Broad money (M2),level,,M,2026-10-01,10698045.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
