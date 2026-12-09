@@ -320,6 +320,9 @@
    {"ref": "2026-12", "date": "2026-12-15", "from": "2026-12-15", "to": "2026-12-15", "status": "expected"},
    {"ref": "2027-01", "date": "2027-01-15", "from": "2027-01-15", "to": "2027-01-15", "status": "expected"},
    {"ref": "2027-02", "date": "2027-02-15", "from": "2027-02-15", "to": "2027-02-15", "status": "expected"},
-   {"ref": "2027-03", "date": "2027-03-15", "from": "2027-03-15", "to": "2027-03-15", "status": "expected"}]}
+   {"ref": "2027-03", "date": "2027-03-15", "from": "2027-03-15", "to": "2027-03-15", "status": "expected"}]},
+  "id_poverty": {"label": "Indonesia poverty line (BPS WebAPI): March reading in July, September reading in January; no published calendar", "sources": ["id_poverty_bps"], "time_sgt": "12:00", "dates": [
+   {"ref": "2026-09", "date": "2027-01-15", "from": "2027-01-10", "to": "2027-02-20", "status": "expected", "note": "September 2026 reading; past releases 15 Jan to 15 Feb"},
+   {"ref": "2027-03", "date": "2027-07-15", "from": "2027-07-01", "to": "2027-08-10", "status": "expected", "note": "March 2027 reading; past releases 1 Jul to 5 Aug"}]}
  }
 }

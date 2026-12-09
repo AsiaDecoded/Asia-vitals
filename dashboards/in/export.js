@@ -207,7 +207,7 @@
   const ICON_OPEN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>';
   const ICON_CLOSE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg>';
   const redraw = () => requestAnimationFrame(() => {
-    ['redrawGdp', 'redrawMfg', 'redrawCpi', 'redrawFx'].forEach((f) => { try { if (J && J[f]) J[f](); } catch (e) { /* best effort */ } });
+    ['redrawGdp', 'redrawMfg', 'redrawCpi', 'redrawFx', 'redrawSocio'].forEach((f) => { try { if (J && J[f]) J[f](); } catch (e) { /* best effort */ } });
   });
   const xcards = [];
   function setIcon(card, open) {

@@ -8,6 +8,7 @@
     <button role="tab" data-tab="manufacturing" aria-selected="false">Manufacturing</button>
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
+    <button role="tab" data-tab="socio" aria-selected="false">Socioeconomic</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
   </nav>
 
@@ -468,6 +469,29 @@
     </section>
   </section>
 
+  <section class="jg-page" id="socio" role="tabpanel" hidden>
+    <div class="jg-grid">
+      <section class="jg-card" id="s-pov" data-periods="none">
+        <div class="jg-cardhead">
+          <div><h2>India poverty lines</h2></div>
+          <div class="jg-seg" id="s-pov-seg" role="group" aria-label="Area">
+            <button data-v="rural" aria-pressed="true">Rural</button><button data-v="urban" aria-pressed="false">Urban</button>
+          </div>
+        </div>
+        <div class="s-legend" id="s-pov-legend"><div class="s-lrow"><span>Expert groups:</span></div><div class="s-lrow"><span>Later price updates:</span></div></div>
+        <div class="jg-chart" id="s-pov-chart" data-source="in_poverty_line"></div>
+        <div class="ad-foot"><span>Source: Planning Commission, SBI Research, Rangarajan &amp; Dev</span><span class="ad-brand">Asia Decoded</span></div>
+      </section>
+    </div>
+
+    <section class="jg-card ad-notes" id="s-notes">
+      <h2>Chart notes</h2>
+      <ol>
+        <li><b>Chart 1, India poverty lines:</b> All-India poverty lines, rupees per person per month, nominal, on a log scale, for rural or urban areas (toggle). India sets no combined national line. A line is published only for years with a large household consumption survey; each is a marker. <b>Lakdawala:</b> Planning Commission lines on the 1993 Expert Group method, a calorie-anchored 1973-74 basket updated with price indices, for 1973-74 to 2004-05. <b>Tendulkar:</b> the 2009 Expert Group lines for 2004-05, 2009-10 and 2011-12, the last official lines; none has been adopted since. <b>Rangarajan:</b> the 2014 Expert Group lines for 2009-10 and 2011-12, which the government did not adopt. <b>Later price updates</b> are not official: SBI Research carried the Tendulkar line to 2022-23 and 2023-24 using inflation and an imputation factor; C. Rangarajan and S. Mahendra Dev carried the Rangarajan line to the same years using price indices. Each update line is drawn from its expert group&rsquo;s 2011-12 value. The axis labels survey years by their first calendar year (1973 is 1973-74; 2022 is August 2022 to July 2023); 1983 is the calendar year. Entered by hand and updated when a new line is published.</li>
+      </ol>
+    </section>
+  </section>
+
   <section class="jg-page" id="methodology" role="tabpanel" hidden>
     <article class="jg-card ad-method" id="method-cpi">
       <h2>Consumer price index</h2>
@@ -497,6 +521,11 @@
       <h2>Exchange rate</h2>
       <p>Rupee per US dollar, daily, from the BIS bilateral exchange rate series (WS_XRU), compiled from national sources, as published; full history from 1973. A higher number means a weaker rupee. The Financial tab shows the full daily series; the slider below the chart selects a period.</p>
       <p>Data: BIS data portal, dataset WS_XRU (bilateral exchange rates, daily). Built by the AsiaDecoded/asia-vitals pipeline (data/in/fx/in_fx_daily.csv).</p>
+    </article>
+    <article class="jg-card ad-method" id="method-socio">
+      <h2>Poverty lines</h2>
+      <p>All-India poverty lines by expert group, rupees per person per month, rural and urban, as published. The two later price updates, by SBI Research and by C. Rangarajan and S. Mahendra Dev, are not official. Nothing is calculated here. India has had no official poverty line since 2011-12.</p>
+      <p>Data: Planning Commission (lines on the Lakdawala method; Tendulkar lines, including the press notes of 19 March 2012 and 22 July 2013), the 2014 Expert Group report (Rangarajan), SBI Research (27 February 2024 and 3 January 2025), Rangarajan and Dev. Entered by hand in the AsiaDecoded/asia-vitals repository (data/in/poverty/in_poverty_line.csv).</p>
     </article>
   </section>
 </div>

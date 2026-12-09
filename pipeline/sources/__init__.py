@@ -57,6 +57,7 @@ SOURCES = [
     "id_fiscal_seki",
     "id_fiscal_kemenkeu",
     "id_fiscal_gdp",
+    "id_poverty_bps",
     "tw_cpi_dgbas",
     "tw_ppi_dgbas",
     "cn_cpi_nbs",
