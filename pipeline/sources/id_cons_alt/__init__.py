@@ -19,6 +19,9 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - loans, loans_real, m2: SEKI I.1 (monetary survey): bank loans to the private sector (the loans line under claims
   on the private sector), Mar 2001-, and broad money M2, 1989-, Rp billion, all of I.1's monthly sheets; y/y
   calculated; loans_real y/y = (1 + y/y) / (1 + published CPI y/y) - 1 (calculated).
+- palm: palm oil production, crude palm oil + palm kernel oil, thousand tonnes, GAPKI (Indonesian Palm Oil
+  Association) monthly, from the hand file data/id/cons/id_palm_manual.csv (Jan 2020-; history from CEIC's copy
+  of GAPKI's series, later months from GAPKI's releases); y/y calculated.
 - ppi_mfg: BPS producer price inflation, manufacturing (section C), % y/y as published, quarterly (var 2276,
   2016 = 100; the WebAPI has 2023-), dated at the quarter's middle month; value = yoy.
 - credit_real: consumer loans of commercial and rural banks, rupiah and foreign currency (SEKI I.10), Rp billion,
@@ -92,6 +95,7 @@ LABELS = {
     "loans_real": ("Bank loans to the private sector, real", "Rp billion (nominal); yoy real", "Bank Indonesia SEKI I.1 / CPI (calculated)"),
     "loans": ("Bank loans to the private sector", "Rp billion", "Bank Indonesia SEKI I.1"),
     "m2": ("Broad money (M2)", "Rp billion", "Bank Indonesia SEKI I.1"),
+    "palm": ("Palm oil production, CPO and PKO", "thousand tonnes", "GAPKI"),
     "ppi_mfg": ("Producer prices, manufacturing (quarterly, dated mid-quarter)", "% y/y", "BPS"),
 }
 # how the table reads each column: growth (y/y) or level, and which direction is better
@@ -490,6 +494,24 @@ def imports_raw_releases(after, warnings):
     return out
 
 
+PALM = OUT / "id_palm_manual.csv"
+
+
+def palm(warnings):
+    """Palm oil production (crude palm oil + palm kernel oil), thousand tonnes, GAPKI monthly, from the hand file
+    data/id/cons/id_palm_manual.csv (history read from CEIC's GAPKI series; later months from GAPKI's releases).
+    Warns where a month's CPO equals the same month a year earlier (GAPKI's Apr-Jun 2026 CPO figures repeat 2025's)."""
+    if not PALM.exists():
+        return {}
+    rows = list(csv.DictReader(PALM.open()))
+    c = {r["date"][:7]: float(r["cpo"]) for r in rows if r["cpo"]}
+    out = {r["date"][:7]: float(r["cpo"]) + float(r["pko"]) for r in rows if r["cpo"] and r["pko"]}
+    same = [k for k in c if f"{int(k[:4]) - 1}{k[4:]}" in c and c[k] == c[f"{int(k[:4]) - 1}{k[4:]}"]]
+    if same:
+        warnings.append(f"palm oil: CPO equal to the same month a year earlier in {', '.join(sorted(same))} (as published by GAPKI)")
+    return out
+
+
 def ppi_mfg():
     """BPS producer price inflation y/y, manufacturing (section C), quarterly, as published (var 2276, 2016 = 100),
     keyed by the quarter's middle month."""
@@ -651,6 +673,9 @@ def update(force=False, **_):
     for k, (lv, g) in MC.items():
         for d in sorted(lv):
             rows.append({"indicator": k, "date": f"{d}-01", "value": round(lv[d], 1), "yoy": g.get(d)})
+    pl = palm(warnings)
+    for d in sorted(pl):
+        rows.append({"indicator": "palm", "date": f"{d}-01", "value": round(pl[d], 1), "yoy": yoy(pl, d)})
     for d in sorted(ppi):
         rows.append({"indicator": "ppi_mfg", "date": f"{d}-01", "value": ppi[d], "yoy": ppi[d]})
     latest = {k: max(S[k]) for k in S}
