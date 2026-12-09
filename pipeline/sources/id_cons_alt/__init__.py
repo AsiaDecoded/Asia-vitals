@@ -34,6 +34,10 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - invest, invest_ddi, invest_fdi: BKPM/Ministry of Investment realisation, quarterly 2010-, hand file
   data/id/cons/id_invest_manual.csv (domestic Rp bn, foreign US$ mn, from CEIC's copies); total (calculated) =
   domestic + foreign x the quarter's average rupiah rate (BIS, data/id/fx/id_fx_monthly.csv); dated mid-quarter.
+- lu_total, lu_inv, lu_wc, lu_cons: bank loans by use, rupiah and foreign currency, all banks incl. rural banks, Rp
+  billion: SEKI I.4 total, I.6 investment, I.8 working capital (current sheets' "Jumlah (1 s.d. 5)" row; older
+  sheets: the five bank groups summed), I.10 consumption; nominal y/y calculated. Warns if the three uses miss the
+  total by over 0.5%.
 - palm: palm oil production, crude palm oil + palm kernel oil, thousand tonnes, GAPKI (Indonesian Palm Oil
   Association) monthly, from the hand file data/id/cons/id_palm_manual.csv (Jan 2020-; history from CEIC's copy
   of GAPKI's series, later months from GAPKI's releases); y/y calculated.
@@ -120,6 +124,10 @@ LABELS = {
     "invest": ("Investment realisation, total (dated mid-quarter)", "Rp billion", "BKPM / Ministry of Investment (calculated)"),
     "invest_ddi": ("Investment realisation, domestic (dated mid-quarter)", "Rp billion", "BKPM / Ministry of Investment"),
     "invest_fdi": ("Investment realisation, foreign (dated mid-quarter)", "US$ million", "BKPM / Ministry of Investment"),
+    "lu_total": ("Bank loans, total (rupiah and foreign currency, all banks)", "Rp billion", "Bank Indonesia SEKI I.4"),
+    "lu_inv": ("Bank loans, investment", "Rp billion", "Bank Indonesia SEKI I.6"),
+    "lu_wc": ("Bank loans, working capital", "Rp billion", "Bank Indonesia SEKI I.8"),
+    "lu_cons": ("Bank loans, consumption", "Rp billion", "Bank Indonesia SEKI I.10"),
     "palm": ("Palm oil production, CPO and PKO", "thousand tonnes", "GAPKI"),
     "ppi_mfg": ("Producer prices, manufacturing (quarterly, dated mid-quarter)", "% y/y", "BPS"),
 }
@@ -435,18 +443,27 @@ def seki_monthly(b, find):
     out = {}
     for sh in wb.sheets():
         row = find([_seki_label(sh, r) for r in range(sh.nrows)])
-        if row is None:
+        if row is None or row == []:
             continue
+        first = min(row) if isinstance(row, list) else row
         cols = {}
         sers = [[(c, v) for c in range(3, sh.ncols) for v in [sh.cell_value(hr, c)] if isinstance(v, float) and 30000 < v < 60000]
-                for hr in range(min(12, row))]
+                for hr in range(min(12, first))]
         best = max(sers, key=len) if sers else []
         if len(best) >= 6:
             for c, v in best:
                 y, m = xlrd.xldate_as_tuple(v, wb.datemode)[:2]
                 cols[c] = f"{y}-{m:02d}"
+            # some sheets switch from Excel dates to month names part-way, with the year in a row above that column
+            hb = sers.index(best)
+            for c in range(3, sh.ncols):
+                k = str(sh.cell_value(hb, c)).strip().lower().rstrip("*")[:3]
+                if c not in cols and isinstance(sh.cell_value(hb, c), str) and k in SEKI_MON:
+                    ys = [v for rr in range(max(0, hb - 2), hb) for v in [sh.cell_value(rr, c)] if isinstance(v, float) and 1960 < v < 2100]
+                    if ys:
+                        cols[c] = f"{int(ys[-1])}-{SEKI_MON[k]:02d}"
         else:
-            for hr in range(min(12, row)):
+            for hr in range(min(12, first)):
                 names = [(c, SEKI_MON[k]) for c in range(3, sh.ncols) for k in [str(sh.cell_value(hr, c)).strip().lower().rstrip("*")[:3]]
                          if isinstance(sh.cell_value(hr, c), str) and k in SEKI_MON]
                 if len(names) < 6:
@@ -466,10 +483,11 @@ def seki_monthly(b, find):
                         y = ys.pop()
                         cols.update({c: f"{y}-{m:02d}" for c, m in run})
                 break
+        rows_ = row if isinstance(row, list) else [row]
         for c, k in cols.items():
-            v = sh.cell_value(row, c)
-            if isinstance(v, float) and v > 0:
-                out[k] = v
+            vs = [sh.cell_value(r_, c) for r_ in rows_]
+            if all(isinstance(v, float) for v in vs) and sum(vs) > 0:
+                out[k] = sum(vs)
     return dict(sorted(out.items()))
 
 
@@ -610,6 +628,27 @@ def money_credit():
     return m2, seki_monthly(b, loans_row)
 
 
+GROUPS = ("bank persero", "bank pemerintah daerah", "bank swasta nasional", "bank asing dan bank campuran", "bank perkreditan rakyat")
+
+
+def loans_by_use():
+    """Bank loans, rupiah and foreign currency, Rp billion, all banks incl. rural banks: total (SEKI I.4), investment
+    (I.6) and working capital (I.8). Current sheets: the "6. Jumlah (1 s.d. 5)" row; older sheets have no total
+    row, so the five bank groups are summed (a sheet counts only if all five are there)."""
+    def find(labs):
+        j = next((i for i, l in enumerate(labs) if re.search(r"jumlah \(1 s\.d\. 5\)", l, re.I)), None)
+        if j is not None:
+            return j
+        g = []
+        for name in GROUPS:
+            i = next((i for i, l in enumerate(labs) if re.sub(r"^[\d.\s]*", "", l).lower().startswith(name)), None)
+            if i is None:
+                return None
+            g.append(i)
+        return g
+    return {k: seki_monthly(seki.download(n)[0], find) for k, n in (("total", "1_4"), ("inv", "1_6"), ("wc", "1_8"))}
+
+
 def real_yoy(s, cpi):
     """(1 + nominal y/y) / (1 + published CPI y/y) - 1, % (calculated)."""
     out = {}
@@ -719,6 +758,17 @@ def update(force=False, **_):
     nom = lambda s: {k: g for k in s for g in [yoy(s, k)] if g is not None}  # noqa: E731
     # loans: real y/y (the table) and nominal y/y (the credit chart); M2: nominal y/y
     MC = {"loans_real": (ploans, real_yoy(ploans, cpi)), "loans": (ploans, nom(ploans)), "m2": (m2, nom(m2))}
+    # bank loans by use (nominal y/y); consumption from I.10 (credit_real's source); total = the three (checked)
+    try:
+        lu = loans_by_use()
+        MC.update({"lu_total": (lu["total"], nom(lu["total"])), "lu_inv": (lu["inv"], nom(lu["inv"])),
+                   "lu_wc": (lu["wc"], nom(lu["wc"])), "lu_cons": (loans, nom(loans))})
+        off = [k for k in lu["total"] if k in lu["inv"] and k in lu["wc"] and k in loans
+               and abs(lu["total"][k] - lu["inv"][k] - lu["wc"][k] - loans[k]) > 0.005 * lu["total"][k]]
+        if off:
+            warnings.append(f"loans by use: investment + working capital + consumption differs from total by over 0.5% in {len(off)} months ({off[0]}..{off[-1]})")
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"loans by use not read ({e})")
     try:
         ppi = ppi_mfg()
     except Exception as e:  # noqa: BLE001
