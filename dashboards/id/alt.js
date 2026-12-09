@@ -21,6 +21,13 @@
     ['unemployment', 'Unemployment rate', '%'],
     ['layoffs', 'Layoffs', 'Persons'],
   ];
+  // Production and activity table (the page's first sub-section)
+  const PCOLS = [
+    ['ip', 'Industrial production', 'Large and medium manufacturing'],
+    ['imports_raw', 'Raw material imports', 'US$'],
+    ['loans_real', 'Bank loans', 'Real, private sector'],
+    ['m2_real', 'Broad money (M2)', 'Real'],
+  ];
   // Four-way rule: each quarter better or worse than the previous quarter and than the same quarter a year earlier.
   // Growth columns compare % y/y (higher is better); level columns compare the level (confidence: higher is better;
   // unemployment and layoffs: lower is better).
@@ -47,14 +54,17 @@
   // How each monthly series becomes a quarter: sum (volumes), avg (indices), last (real credit growth, a stock),
   // one (unemployment: the quarter's survey month).
   const AGG = { air: 'sum', rail: 'sum', sea: 'sum', tourists: 'sum', motorcycles: 'sum', cars: 'sum', layoffs: 'sum',
-    retail: 'avg', confidence: 'avg', credit_real: 'last', unemployment: 'one', wages_real: 'one' };
+    retail: 'avg', confidence: 'avg', credit_real: 'last', unemployment: 'one', wages_real: 'one',
+    ip: 'avg', imports_raw: 'sum', loans_real: 'last', m2_real: 'last' };
   const NQ = 12;
   const qOf = (d) => `${d.slice(0, 4)}-Q${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
   const qShift = (q, n) => { const t = +q.slice(0, 4) * 4 + (+q.slice(6) - 1) + n; return `${Math.floor(t / 4)}-Q${(t % 4) + 1}`; };
   const qMonths = (q) => { const y = q.slice(0, 4), m0 = (+q.slice(6) - 1) * 3; return [1, 2, 3].map((i) => `${y}-${String(m0 + i).padStart(2, '0')}-01`); };
 
-  function consTable() {
-    const tb = document.querySelector('#a-cons-table tbody');
+  function consTable() { quarterTable('a-cons', COLS); }
+  function prodTable() { quarterTable('a-prod', PCOLS); }
+  function quarterTable(cid, cols) {
+    const tb = document.querySelector(`#${cid}-table tbody`);
     if (!tb) return;
     const D = dash.data('id_cons_monthly');
     if (bad(D)) { tb.replaceChildren(); return; }
@@ -69,7 +79,7 @@
     const num = (x) => (x !== '' && x != null && !isNaN(+x) ? +x : null);
     // Quarter value from the months present: {v, n (months used), months, prov}. For 'sum' and 'avg' the y/y compares
     // the same months a year earlier, so a quarter still in progress is compared like for like (marked *).
-    const field = (k) => (k === 'credit_real' || k === 'wages_real' ? 'yoy' : 'value');
+    const field = (k) => (['credit_real', 'wages_real', 'loans_real', 'm2_real'].includes(k) ? 'yoy' : 'value');
     const agg = (k, q, months) => {
       const ms = (months || qMonths(q)).filter((d) => num((by.get(`${k}|${d}`) || {})[field(k)]) != null);
       if (!ms.length) return null;
@@ -90,18 +100,20 @@
       if (!ago || ago.n !== cur.n || !ago.v) return null;
       return { x: (cur.v / ago.v - 1) * 100, partial, prov: cur.prov, raw: cur };
     };
-    const lastQ = qOf(d3.max(Object.values(meta), (m) => m.last));
+    const own = cols.map(([k]) => meta[k]).filter(Boolean);
+    if (!own.length) return;
+    const lastQ = qOf(d3.max(own, (m) => m.last));
     const qs = d3.range(NQ).map((i) => qShift(lastQ, i - NQ + 1));
     const show = (k, v) => (k === 'layoffs' ? fi(v) : k === 'unemployment' ? f2(v) : f1(v));
     const unitOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : '') : '%');
     tb.replaceChildren();
-    const card = document.getElementById('a-cons'), tip = J.tip(card);
+    const card = document.getElementById(cid), tip = J.tip(card);
     qs.forEach((q) => {
       const tr = tb.insertRow();
       // a quarter whose last month no indicator has reached yet is quarter to date
-      const maxLast = d3.max(Object.values(meta), (m) => m.last);
+      const maxLast = d3.max(own, (m) => m.last);
       tr.insertCell().textContent = qMonths(q)[2] > maxLast ? 'QTD' : `Q${q.slice(6)} ${q.slice(0, 4)}`;
-      COLS.forEach(([k, name]) => {
+      cols.forEach(([k, name]) => {
         const td = tr.insertCell(); td.className = 'heat';
         const c = cell(k, q);
         const last = (meta[k] || {}).last || '';
@@ -122,8 +134,8 @@
           const lines = [[null, `${name}: `, `${show(k, c.x)}${unitOf(k)}`]];
           if (c.partial) lines.push([null, 'Months: ', c.raw.months.map((d) => MON[+d.slice(5, 7) - 1]).join(', ')]);
           if (c.prov) lines.push([null, 'Status: ', 'very provisional']);
-          if (AGG[k] === 'sum' && k !== 'layoffs') lines.push([null, 'Total: ', fi(c.raw.v)]);
-          if (k === 'retail') lines.push([null, 'Index, average: ', f1(c.raw.v)]);
+          if (AGG[k] === 'sum' && k !== 'layoffs') lines.push([null, k === 'imports_raw' ? 'Total, US$ million: ' : 'Total: ', fi(c.raw.v)]);
+          if (k === 'retail' || k === 'ip') lines.push([null, 'Index, average: ', f1(c.raw.v)]);
           if (k === 'wages_real') {
             const d = c.raw.months[0], r = by.get(`wages_real|${d}`);
             lines.push([null, 'Survey: ', `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`]);
@@ -159,6 +171,12 @@
       { key: 'retail', name: 'Real retail sales', color: '#BD1B21', field: 'yoy' },
       { key: 'credit_real', name: 'Real consumer credit', color: '#0C84FF', field: 'yoy' }] },
     // survey readings (February and August; also May and November from 2025): joined, with a marker on each
+    'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'ip', name: 'Industrial production', color: '#1A2564', field: 'yoy' },
+      { key: 'imports_raw', name: 'Raw material imports', color: '#BD1B21', field: 'yoy' }] },
+    'a-money': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'loans_real', name: 'Real bank loans', color: '#1A2564', field: 'yoy' },
+      { key: 'm2_real', name: 'Real M2', color: '#0C84FF', field: 'yoy' }] },
     'a-wage': { unit: '% y/y', ref: 0, fmt: f1, pct: true, join: true, series: [
       { key: 'wages_real', name: 'Real wage growth', color: '#1A2564', field: 'yoy' }] },
   };
@@ -387,6 +405,9 @@
   })();
 
   J.drawing('a-cons-table', consTable);
+  J.drawing('a-prod-table', prodTable);
+  J.drawing('a-prodc-chart', () => lineChart('a-prodc'));
+  J.drawing('a-money-chart', () => lineChart('a-money'));
   J.drawing('a-conf-chart', () => lineChart('a-conf'));
   J.drawing('a-exp-chart', () => lineChart('a-exp'));
   J.drawing('a-cind-chart', () => lineChart('a-cind'));
