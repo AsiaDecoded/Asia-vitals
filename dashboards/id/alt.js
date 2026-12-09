@@ -177,8 +177,7 @@
       { key: 'ip_ma6', name: 'IP 6mma', tip: 'IP 6mma', color: '#BD1B21', ma: 6, of: 'ip', dash: '5 3' },
       { key: 'palm', name: 'Palm oil y/y', color: '#FFC000', field: 'yoy', hidden: true },  // hidden: feeds the 6mma only
       { key: 'palm_ma6', name: 'Palm oil 6mma', tip: 'Palm oil 6mma', color: '#92D050', ma: 6, of: 'palm', dash: '5 3' }],
-      // legend rows: a label, then its series
-      groups: [['', ['ip', 'ip_ma6']], ['', ['palm', 'palm_ma6']]] },
+    },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
