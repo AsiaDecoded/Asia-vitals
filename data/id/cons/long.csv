@@ -1624,6 +1624,7 @@ ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-06-01,225.0,"index, 2
 ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-07-01,224.9,"index, 2010 = 100",Bank Indonesia Retail Sales Survey,C2026-11
 ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-08-01,226.5,"index, 2010 = 100",Bank Indonesia Retail Sales Survey,C2026-11
 ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-09-01,219.5,"index, 2010 = 100",Bank Indonesia Retail Sales Survey,C2026-11
+ID,cons_hf,retail,"Retail sales, real (IPR)",level,,M,2026-10-01,223.1,"index, 2010 = 100",Bank Indonesia Retail Sales Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2010-01-01,106.7,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2010-02-01,101.8,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
 ID,cons_hf,confidence,Consumer confidence (IKK),level,,M,2010-03-01,101.9,index (above 100 = optimistic),Bank Indonesia Consumer Survey,C2026-11
@@ -3651,6 +3652,87 @@ ID,cons_hf,m2,Broad money (M2),level,,M,2026-07-01,10371597.5,Rp billion,Bank In
 ID,cons_hf,m2,Broad money (M2),level,,M,2026-08-01,10447597.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
 ID,cons_hf,m2,Broad money (M2),level,,M,2026-09-01,10605267.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
 ID,cons_hf,m2,Broad money (M2),level,,M,2026-10-01,10698045.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-01-01,3806.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-02-01,3605.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-03-01,3577.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-04-01,4044.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-05-01,3969.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-06-01,4503.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-07-01,4225.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-08-01,4804.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-09-01,5189.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-10-01,5235.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-11-01,4583.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-12-01,4043.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-01-01,3755.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-02-01,3380.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-03-01,4020.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-04-01,4097.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-05-01,4354.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-06-01,4908.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-07-01,4441.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-08-01,4618.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-09-01,4573.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-10-01,4412.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-11-01,4378.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2021-12-01,4363.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-01-01,4228.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-02-01,3834.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-03-01,4150.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-04-01,4255.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-05-01,3414.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-06-01,3619.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-07-01,3803.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-08-01,4306.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-09-01,4987.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-10-01,5000.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-11-01,4935.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2022-12-01,4717.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-01-01,4262.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-02-01,4252.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-03-01,4762.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-04-01,4519.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-05-01,5081.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-06-01,4421.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-07-01,4771.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-08-01,4221.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-09-01,4537.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-10-01,4953.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-11-01,4693.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2023-12-01,4376.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-01-01,4634.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-02-01,4257.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-03-01,4493.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-04-01,4508.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-05-01,4253.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-06-01,4045.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-07-01,3961.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-08-01,4377.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-09-01,4415.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-10-01,4843.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-11-01,4745.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2024-12-01,4237.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-01-01,4184.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-02-01,4143.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-03-01,4808.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-04-01,4904.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-05-01,4561.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-06-01,5288.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-07-01,5606.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-08-01,5543.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-09-01,4298.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-10-01,4757.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-11-01,4254.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2025-12-01,4207.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-01-01,5236.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-02-01,5500.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-03-01,4821.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-04-01,4903.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-05-01,4552.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-06-01,5272.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-07-01,5370.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-08-01,5344.0,thousand tonnes,GAPKI,C2026-11
+ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2026-09-01,5986.0,thousand tonnes,GAPKI,C2026-11
 ID,cons_hf,ppi_mfg,"Producer prices, manufacturing (quarterly, dated mid-quarter)",level,,M,2023-02-01,4.49,% y/y,BPS,C2026-11
 ID,cons_hf,ppi_mfg,"Producer prices, manufacturing (quarterly, dated mid-quarter)",level,,M,2023-05-01,2.38,% y/y,BPS,C2026-11
 ID,cons_hf,ppi_mfg,"Producer prices, manufacturing (quarterly, dated mid-quarter)",level,,M,2023-08-01,2.11,% y/y,BPS,C2026-11

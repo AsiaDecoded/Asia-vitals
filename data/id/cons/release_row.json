@@ -1,7 +1,7 @@
 [
  {
   "code": "C2026-11",
-  "label": "Latest month: October 2026; September 2026 for industrial production, retail sales; November 2026 for motorcycle sales, consumer confidence, layoffs",
+  "label": "Latest month: October 2026; September 2026 for industrial production; November 2026 for motorcycle sales, consumer confidence, layoffs",
   "latest": {
    "air": "2026-10",
    "rail": "2026-10",
@@ -10,7 +10,7 @@
    "ip": "2026-09",
    "imports_raw": "2026-10",
    "motorcycles": "2026-11",
-   "retail": "2026-09",
+   "retail": "2026-10",
    "confidence": "2026-11",
    "ike": "2026-11",
    "iek": "2026-11",
@@ -26,6 +26,6 @@
    "m2": "2026-10",
    "credit_real": "2026-10"
   },
-  "processed_at": "2026-12-09T01:11:01Z"
+  "processed_at": "2026-12-09T04:48:30Z"
  }
 ]

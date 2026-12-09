@@ -1,3 +1,3 @@
-== id_poverty_bps
-   1976-02-01..2026-03-01, 53 readings; national from 2019-09-01; latest urban 692906, rural 635172, national 669235; 13 poverty releases listed (2 read from the PDF), national line read for 13 periods
-   warning: 2013-09-01 urban: static table 308826 used; dynamic table gives 275779
+== id_cons_alt
+   air 2017-01..2026-10; rail 2017-01..2026-10; sea 2006-01..2026-10; tourists 2008-01..2026-10; ip 2010-01..2026-09; imports_raw 2021-01..2026-10; motorcycles 2021-01..2026-11; retail 2016-01..2026-10; confidence 2010-01..2026-11; ike 2019-08..2026-11; iek 2019-08..2026-11; iep 2019-08..2026-11; ieklk 2019-08..2026-11; ieku 2019-08..2026-11; unemployment 1986-08..2026-08; wages_real 2015-02..2026-08; layoffs 2025-01..2026-11; cars 1990-01..2026-10; loans_real 2011-01..2026-10; loans 2011-01..2026-10; m2 2011-01..2026-10; credit_real 2011-01..2026-10
+   warning: palm oil: CPO equal to the same month a year earlier in 2024-04, 2026-04, 2026-05, 2026-06 (as published by GAPKI)

@@ -1,6 +1,6 @@
 {
  "code": "C2026-11",
- "label": "Latest month: October 2026; September 2026 for industrial production, retail sales; November 2026 for motorcycle sales, consumer confidence, layoffs",
+ "label": "Latest month: October 2026; September 2026 for industrial production; November 2026 for motorcycle sales, consumer confidence, layoffs",
  "latest": {
   "air": "2026-10",
   "rail": "2026-10",
@@ -9,7 +9,7 @@
   "ip": "2026-09",
   "imports_raw": "2026-10",
   "motorcycles": "2026-11",
-  "retail": "2026-09",
+  "retail": "2026-10",
   "confidence": "2026-11",
   "ike": "2026-11",
   "iek": "2026-11",
@@ -25,11 +25,13 @@
   "m2": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-09T01:11:01Z",
- "rows": 3667,
- "warnings": [],
- "fingerprint": "e28207bf863b88bb",
- "long_rows": 3667,
+ "processed_at": "2026-12-09T04:48:30Z",
+ "rows": 3749,
+ "warnings": [
+  "palm oil: CPO equal to the same month a year earlier in 2024-04, 2026-04, 2026-05, 2026-06 (as published by GAPKI)"
+ ],
+ "fingerprint": "1367ce61ad54c860",
+ "long_rows": 3749,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -39,14 +41,13 @@
   "SPE-2017-03",
   "SPE-2018-05",
   "SPE-2021-01",
-  "SPE-2026-10",
   "SPE-2026-11",
   "SPE-2026-12"
  ],
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-09T01:11:01Z"
+   "processed_at": "2026-12-09T04:48:30Z"
   }
  ]
 }
