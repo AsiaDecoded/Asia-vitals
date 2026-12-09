@@ -110,8 +110,6 @@
       }
       const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.m).toFixed(1)},${y(p.x).toFixed(1)}`).join('');
       svg.appendChild(el('path', { d, fill: 'none', stroke: NAVY, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
-      // series not published every month (quarterly, survey months) get a marker on each print
-      if (pts.some((p, i) => i && p.m - pts[i - 1].m > 1)) pts.slice(0, -1).forEach((p) => svg.appendChild(el('circle', { cx: x(p.m), cy: y(p.x), r: 1.75, fill: NAVY })));
       if (last.m >= start) svg.appendChild(el('circle', { cx: x(last.m), cy: y(last.x), r: 3.5, fill: dotC, stroke: dotC, 'stroke-width': 1.5 }));
       const hov = el('circle', { r: 2.5, fill: INK, visibility: 'hidden' });
       svg.appendChild(hov);
