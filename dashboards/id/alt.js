@@ -70,10 +70,10 @@
   const qShift = (q, n) => { const t = +q.slice(0, 4) * 4 + (+q.slice(6) - 1) + n; return `${Math.floor(t / 4)}-Q${(t % 4) + 1}`; };
   const qMonths = (q) => { const y = q.slice(0, 4), m0 = (+q.slice(6) - 1) * 3; return [1, 2, 3].map((i) => `${y}-${String(m0 + i).padStart(2, '0')}-01`); };
 
-  function consTable() { quarterTable('a-cons', COLS); }
-  function prodTable() { quarterTable('a-prod', PCOLS); }
-  function invTable() { quarterTable('a-inv', ICOLS); }
-  function quarterTable(cid, cols) {
+  // Overview: the three tables in one, transposed (indicators down, quarters across), grouped by sub-section
+  const GROUPS = [['Production and activity', PCOLS], ['Consumption', COLS], ['Investment', ICOLS]];
+  function ovTable() { quarterTable('a-ov', GROUPS.flatMap((g) => g[1]), GROUPS); }
+  function quarterTable(cid, cols, groups) {
     const tb = document.querySelector(`#${cid}-table tbody`);
     if (!tb) return;
     const D = dash.data('id_cons_monthly');
@@ -118,50 +118,74 @@
     const unitOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : '') : '%');
     tb.replaceChildren();
     const card = document.getElementById(cid), tip = J.tip(card);
+    const maxLast = d3.max(own, (m) => m.last);
+    const qLabel = (q) => (qMonths(q)[2] > maxLast ? 'QTD' : `Q${q.slice(6)} ${q.slice(0, 4)}`);
+    const measureOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : k === 'layoffs' ? 'Persons' : 'Index') : '% y/y');
+    // one table cell for indicator k in quarter q
+    const fill = (td, k, name, q) => {
+      td.className = 'heat';
+      const c = cell(k, q);
+      const last = (meta[k] || {}).last || '';
+      if (!c) { td.textContent = !last || qMonths(q)[0] > last ? '–' : ''; td.classList.add('na'); return; }
+      td.textContent = show(k, c.x) + (c.prov ? '*' : '');
+      // compare with the previous quarter that has a reading, and the same quarter a year earlier
+      let pq = qShift(q, -1), pc = cell(k, pq);
+      for (let i = 0; !pc && i < 3; i += 1) { pq = qShift(pq, -1); pc = cell(k, pq); }
+      const yc = cell(k, qShift(q, -4));
+      if (pc && yc && !c.prov) {
+        const up = (meta[k] || {}).better !== 'down';
+        const bt = (a, b) => (up ? a >= b : a <= b);
+        const code = (bt(c.x, pc.x) ? 'b' : 'w') + (bt(c.x, yc.x) ? 'b' : 'w');
+        td.style.background = RULE.find((x) => x[0] === code)[1];
+      }
+      td.style.color = '#1a1a1a';
+      td.addEventListener('mousemove', (e) => {
+        const lines = [[null, `${name}: `, `${show(k, c.x)}${unitOf(k)}`]];
+        if (c.partial) lines.push([null, 'Months: ', c.raw.months.map((d) => MON[+d.slice(5, 7) - 1]).join(', ')]);
+        if (c.prov) lines.push([null, 'Status: ', 'very provisional']);
+        if (AGG[k] === 'sum' && k !== 'layoffs') lines.push([null, (k === 'imports_raw' || k === 'imports_cap') ? 'Total, US$ million: ' : k === 'cement' ? 'Total, thousand tonnes: ' : k === 'cv' || k === 'trucks' ? 'Total, units: ' : 'Total: ', fi(c.raw.v)]);
+        if (k === 'retail' || k === 'ip') lines.push([null, 'Index, average: ', f1(c.raw.v)]);
+        if (k === 'wages_real') {
+          const d = c.raw.months[0], r = by.get(`wages_real|${d}`);
+          lines.push([null, 'Survey: ', `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`]);
+          if (r && num(r.value) != null) lines.push([null, 'Nominal, Rp a month: ', fi(r.value)]);
+        }
+        if (k === 'cars') {
+          SPLIT.forEach(([f, l]) => {
+            const xs = c.raw.months.map((d) => num((by.get(`cars|${d}`) || {})[f]));
+            if (xs.every((x) => x != null)) lines.push([null, `${l}: `, fi(d3.sum(xs))]);
+          });
+        }
+        const b = card.getBoundingClientRect();
+        J.showTip(card, tip, `Q${q.slice(6)} ${q.slice(0, 4)}`, lines, e.clientX - b.left, e.clientY - b.top);
+      });
+      td.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+    };
+    if (groups) {
+      // transposed: header row of quarters, then a heading row per group and a row per indicator
+      const th = document.querySelector(`#${cid}-table thead`);
+      if (th) {
+        th.replaceChildren();
+        const hr = th.insertRow();
+        ['', ''].concat(qs.map(qLabel)).forEach((t) => { const h = document.createElement('th'); h.textContent = t; hr.appendChild(h); });
+      }
+      groups.forEach(([label, gcols]) => {
+        const gr = tb.insertRow(); gr.className = 'a-grp';
+        const g = gr.insertCell(); g.colSpan = qs.length + 2; g.textContent = label;
+        gcols.forEach(([k, name, sub]) => {
+          const tr = tb.insertRow();
+          const n = tr.insertCell(); n.className = 'a-ind'; const sb = ['%', 'Persons', 'Index'].includes(sub) ? '' : sub;  // the measure column says these
+          n.textContent = sb ? `${name} (${/^(US\$|Rp)$/.test(sb) ? sb : sb.charAt(0).toLowerCase() + sb.slice(1)})` : name;
+          const u = tr.insertCell(); u.className = 'a-unit'; u.textContent = measureOf(k);
+          qs.forEach((q) => fill(tr.insertCell(), k, name, q));
+        });
+      });
+      return;
+    }
     qs.forEach((q) => {
       const tr = tb.insertRow();
-      // a quarter whose last month no indicator has reached yet is quarter to date
-      const maxLast = d3.max(own, (m) => m.last);
-      tr.insertCell().textContent = qMonths(q)[2] > maxLast ? 'QTD' : `Q${q.slice(6)} ${q.slice(0, 4)}`;
-      cols.forEach(([k, name]) => {
-        const td = tr.insertCell(); td.className = 'heat';
-        const c = cell(k, q);
-        const last = (meta[k] || {}).last || '';
-        if (!c) { td.textContent = !last || qMonths(q)[0] > last ? '–' : ''; td.classList.add('na'); return; }
-        td.textContent = show(k, c.x) + (c.prov ? '*' : '');
-        // compare with the previous quarter that has a reading, and the same quarter a year earlier
-        let pq = qShift(q, -1), pc = cell(k, pq);
-        for (let i = 0; !pc && i < 3; i += 1) { pq = qShift(pq, -1); pc = cell(k, pq); }
-        const yc = cell(k, qShift(q, -4));
-        if (pc && yc && !c.prov) {
-          const up = (meta[k] || {}).better !== 'down';
-          const bt = (a, b) => (up ? a >= b : a <= b);
-          const code = (bt(c.x, pc.x) ? 'b' : 'w') + (bt(c.x, yc.x) ? 'b' : 'w');
-          td.style.background = RULE.find((x) => x[0] === code)[1];
-        }
-        td.style.color = '#1a1a1a';
-        td.addEventListener('mousemove', (e) => {
-          const lines = [[null, `${name}: `, `${show(k, c.x)}${unitOf(k)}`]];
-          if (c.partial) lines.push([null, 'Months: ', c.raw.months.map((d) => MON[+d.slice(5, 7) - 1]).join(', ')]);
-          if (c.prov) lines.push([null, 'Status: ', 'very provisional']);
-          if (AGG[k] === 'sum' && k !== 'layoffs') lines.push([null, (k === 'imports_raw' || k === 'imports_cap') ? 'Total, US$ million: ' : k === 'cement' ? 'Total, thousand tonnes: ' : k === 'cv' || k === 'trucks' ? 'Total, units: ' : 'Total: ', fi(c.raw.v)]);
-          if (k === 'retail' || k === 'ip') lines.push([null, 'Index, average: ', f1(c.raw.v)]);
-          if (k === 'wages_real') {
-            const d = c.raw.months[0], r = by.get(`wages_real|${d}`);
-            lines.push([null, 'Survey: ', `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`]);
-            if (r && num(r.value) != null) lines.push([null, 'Nominal, Rp a month: ', fi(r.value)]);
-          }
-          if (k === 'cars') {
-            SPLIT.forEach(([f, l]) => {
-              const xs = c.raw.months.map((d) => num((by.get(`cars|${d}`) || {})[f]));
-              if (xs.every((x) => x != null)) lines.push([null, `${l}: `, fi(d3.sum(xs))]);
-            });
-          }
-          const b = card.getBoundingClientRect();
-          J.showTip(card, tip, `Q${q.slice(6)} ${q.slice(0, 4)}`, lines, e.clientX - b.left, e.clientY - b.top);
-        });
-        td.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
-      });
+      tr.insertCell().textContent = qLabel(q);
+      cols.forEach(([k, name]) => fill(tr.insertCell(), k, name, q));
     });
   }
 
@@ -467,9 +491,7 @@
     });
   })();
 
-  J.drawing('a-cons-table', consTable);
-  J.drawing('a-prod-table', prodTable);
-  J.drawing('a-inv-table', invTable);
+  J.drawing('a-ov-table', ovTable);
   J.drawing('a-invc-chart', () => lineChart('a-invc'));
   J.drawing('a-cvc-chart', () => lineChart('a-cvc'));
   J.drawing('a-realc-chart', () => lineChart('a-realc'));
