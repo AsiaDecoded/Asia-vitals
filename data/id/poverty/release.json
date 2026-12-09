@@ -2,19 +2,19 @@
  "code": "P2026-03",
  "label": "Mar 2026",
  "latest": "2026-03-01",
- "processed_at": "2026-12-09T03:23:45Z",
+ "processed_at": "2026-12-09T03:27:00Z",
  "rows": 53,
  "warnings": [
   "2013-09-01 urban: static table 308826 used; dynamic table gives 275779"
  ],
- "fingerprint": "33717d333e550106",
- "long_rows": 116,
+ "fingerprint": "00077eb54bd49192",
+ "long_rows": 119,
  "static_updated": "2018-01-05 00:00:00",
  "dynamic_updated": "2026-08-05 13:34:02",
  "history": [
   {
    "code": "P2026-03",
-   "processed_at": "2026-12-09T03:23:45Z"
+   "processed_at": "2026-12-09T03:27:00Z"
   }
  ]
 }
