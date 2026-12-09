@@ -6,8 +6,14 @@ BPS WebAPI (key BPS_KEY):
     rural lines for each survey year. 1976-1996 on the old standard; BPS revised the standard in December 1998 and
     recalculated 1996, so 1996 appears twice (old, then new). Reference month February, except 1998 (December) and
     March from 2006.
-  - Dynamic table 195 (Garis Kemiskinan Menurut Provinsi dan Daerah): row INDONESIA, by area, March and September.
-Where both give a period they must agree within Rp 1, or the source stops. Nothing is calculated.
+  - Dynamic table 195 (Garis Kemiskinan Menurut Provinsi dan Daerah): row INDONESIA, urban and rural, March and
+    September, from March 2013. Where both tables give a period the static table is used; a difference is a warning
+    (table 195 repeats the rural figure as the urban one for September 2013).
+  - Poverty press releases (Profil Kemiskinan di Indonesia): the national (urban + rural) line, which neither table
+    carries, read from each release's abstract ("Garis Kemiskinan pada Maret 2026 tercatat sebesar Rp669.235,00",
+    or "naik ... dari Rp... pada September 2025 menjadi Rp... pada Maret 2026"). Kept only where it lies between the
+    rural and urban lines of the same period. Abstracts are kept in raw/id/poverty_bps/releases.json.gz.
+Nothing is calculated.
 """
 import csv
 import gzip
@@ -23,7 +29,7 @@ NAME = "id_poverty_bps"
 DESCRIPTION = "Indonesia poverty line (BPS), rupiah per person per month: urban, rural and national, as published"
 OUT = DATA / "id" / "poverty"
 RAWDIR = RAW / "id" / "poverty_bps"
-SOURCE = "BPS-Statistics Indonesia (WebAPI: static table 1494, dynamic table 195)"
+SOURCE = "BPS-Statistics Indonesia (WebAPI: static table 1494, dynamic table 195, poverty press releases)"
 STATIC = 1494
 VAR = 195
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -92,6 +98,39 @@ def dynamic_lines():
     return out, meta, sorted(skipped)
 
 
+RP = r"Rp\.?\s?(\d{2,3}(?:[.\s]\d{3})+|\d{5,7})(?:,\d{1,2}|,-)?"
+MONRE = "(" + "|".join(bps.MONTHS_ID) + ")"
+
+
+def national_lines():
+    """{date: value} for the national line, from the abstracts of BPS's poverty press releases; and a note."""
+    try:
+        rel = bps.rows("list/model/pressrelease/domain/0000/lang/ind/keyword/miskin")
+    except Exception as e:  # noqa: BLE001
+        return {}, f"press release list not read: {str(e)[:120]}"
+    rel = [r for r in rel if re.search(r"(?i)miskin", r.get("title") or "") and not re.search(r"(?i)provinsi|kabupaten|kota ", r.get("title") or "")]
+    out, kept = {}, []
+    for r in rel:
+        ab = r.get("abstract") or ""
+        if not ab and r.get("brs_id"):
+            try:
+                ab = (bps.call(f"view/model/pressrelease/domain/0000/lang/ind/id/{r['brs_id']}").get("data") or {}).get("abstract") or ""
+            except Exception:  # noqa: BLE001
+                ab = ""
+        ab = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(ab)))
+        kept.append({"brs_id": r.get("brs_id"), "rl_date": r.get("rl_date"), "title": r.get("title"), "abstract": ab})
+        low = ab.lower()
+        for m in re.finditer(r"garis kemiskinan pada (?:bulan )?" + MONRE + r" (\d{4}) (?:tercatat|adalah)? ?(?:sebesar )?" + RP.lower(), low):
+            out.setdefault(f"{m.group(2)}-{bps.MONTHS_ID[m.group(1)]:02d}-01", int(re.sub(r"\D", "", m.group(3))))
+        for m in re.finditer(r"dari " + RP.lower() + r"[^.;]{0,60}?pada (?:bulan )?" + MONRE + r" (\d{4}) menjadi " + RP.lower() + r"[^.;]{0,60}?pada (?:bulan )?" + MONRE + r" (\d{4})", low):
+            if "garis kemiskinan" in low[max(0, m.start() - 200): m.start()]:
+                out.setdefault(f"{m.group(3)}-{bps.MONTHS_ID[m.group(2)]:02d}-01", int(re.sub(r"\D", "", m.group(1))))
+                out.setdefault(f"{m.group(6)}-{bps.MONTHS_ID[m.group(5)]:02d}-01", int(re.sub(r"\D", "", m.group(4))))
+    with gzip.open(RAWDIR / "releases.json.gz", "wt", encoding="utf-8") as fh:
+        json.dump({"fields": sorted(rel[0]) if rel else [], "releases": kept}, fh, ensure_ascii=False)
+    return out, f"{len(rel)} poverty releases listed, national line read for {len(out)} periods"
+
+
 def update(force=False, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     RAWDIR.mkdir(parents=True, exist_ok=True)
@@ -111,17 +150,22 @@ def update(force=False, **_):
     for date, v in sorted(dyn.items()):
         k = (date, "new")
         old = rows.get(k)
-        if old:
+        if old:  # the static table is used; table 195 only checks it
             for a in ("urban", "rural"):
                 if a in v and abs(v[a] - old[a]) > 1:
-                    errors.append(f"{date} {a}: static {old[a]} vs dynamic {v[a]}")
+                    warnings.append(f"{date} {a}: static table {old[a]} used; dynamic table gives {v[a]}")
+            continue
         if "urban" not in v or "rural" not in v:
-            if not old:
-                warnings.append(f"{date}: dynamic table has {sorted(v)} only; left out")
-                continue
-        rows[k] = {"date": date, "standard": "new", "national": v.get("national", ""),
-                   "urban": v.get("urban", old["urban"] if old else ""), "rural": v.get("rural", old["rural"] if old else ""),
-                   "table": f"dynamic {VAR}" if not old else f"static {STATIC}, dynamic {VAR}"}
+            warnings.append(f"{date}: dynamic table has {sorted(v)} only; left out")
+            continue
+        rows[k] = {"date": date, "standard": "new", "national": "", "urban": v["urban"], "rural": v["rural"], "table": f"dynamic {VAR}"}
+    nat, natnote = national_lines()
+    for date, n in sorted(nat.items()):
+        r = rows.get((date, "new"))
+        if r and r["rural"] <= n <= r["urban"]:
+            r["national"] = n
+        else:
+            warnings.append(f"{date}: national line {n} from a release not used ({'no table row' if not r else 'outside rural-urban'})")
     out = [rows[k] for k in sorted(rows, key=lambda k: (k[0], 0 if k[1] == "old" else 1))]
     years = {r["date"][:4] for r in out}
     for y in ("1976", "1996", "1998", "2010", "2020"):
@@ -137,6 +181,7 @@ def update(force=False, **_):
         errors.append(f"latest reading {last['date']} before the stored {state['latest']}")
     if errors:
         raise CheckFailed(errors)
+    skipped = [x for x in skipped if "tahunan" not in x.lower()]
     if skipped:
         warnings.append("dynamic table labels not used: " + "; ".join(skipped[:8]))
     fp = hashlib.sha256(json.dumps(out, sort_keys=True).encode()).hexdigest()[:16]
@@ -158,4 +203,4 @@ def update(force=False, **_):
                   {"fingerprint": fp, "long_rows": nlong, "static_updated": stat_updated, "dynamic_updated": (meta or {}).get("last_update")})
     return {"updated": True, "code": code, "warnings": warnings,
             "summary": f"{out[0]['date']}..{last['date']}, {len(out)} readings; national from {nat[0]['date'] if nat else 'none'}; "
-                       f"latest urban {last['urban']}, rural {last['rural']}, national {last['national']}"}
+                       f"latest urban {last['urban']}, rural {last['rural']}, national {last['national']}; {natnote}"}
