@@ -188,10 +188,14 @@
       { key: 'palm', name: 'Palm oil y/y', color: '#FFC000', field: 'yoy', hidden: true },  // hidden: feeds the 6mma only
       { key: 'palm_ma6', name: 'Palm oil 6mma', tip: 'Palm oil 6mma', color: '#92D050', ma: 6, of: 'palm', dash: '5 3' }],
     },
-    'a-mfgq': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'ip_q', name: 'IP', color: '#0C84FF', field: 'yoy', q: true },
-      { key: 'mfg_va', name: 'Mfg', color: '#FFC000', field: 'yoy', q: true },
-      { key: 'mfg_xfb', name: 'Mfg ex-F&B', color: '#BD1B21', field: 'yoy', q: true }] },
+    // 4-quarter moving averages of the y/y rates (calculated); the quarterly y/y series are hidden inputs
+    'a-mfgq': { unit: '% y/y, 4-quarter average', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'ip_q', name: 'IP y/y', color: '#0C84FF', field: 'yoy', q: true, hidden: true },
+      { key: 'mfg_va', name: 'Mfg y/y', color: '#FFC000', field: 'yoy', q: true, hidden: true },
+      { key: 'mfg_xfb', name: 'Mfg ex-F&B y/y', color: '#BD1B21', field: 'yoy', q: true, hidden: true },
+      { key: 'ip_q4', name: 'IP', tip: 'IP, 4-quarter average', color: '#0C84FF', ma: 4, step: 3, of: 'ip_q', q: true },
+      { key: 'mfg_q4', name: 'Mfg', tip: 'Mfg, 4-quarter average', color: '#FFC000', ma: 4, step: 3, of: 'mfg_va', q: true },
+      { key: 'xfb_q4', name: 'Mfg ex-F&B', tip: 'Mfg ex-F&B, 4-quarter average', color: '#BD1B21', ma: 4, step: 3, of: 'mfg_xfb', q: true }] },
     'a-invc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'cement', name: 'Cement consumption', color: '#1A2564', field: 'yoy' },
       { key: 'imports_cap', name: 'Capital goods imports', color: '#0C84FF', field: 'yoy' }] },
@@ -237,7 +241,7 @@
       const src = series0.find((s) => s.key === c.of).rows;
       const mn = (d) => +d.slice(0, 4) * 12 + +d.slice(5, 7);
       c.rows = src.slice(c.ma - 1).map((r, i) => ({ r, w: src.slice(i, i + c.ma) }))
-        .filter(({ r, w }) => mn(r.date) - mn(w[0].date) === c.ma - 1)
+        .filter(({ r, w }) => mn(r.date) - mn(w[0].date) === (c.ma - 1) * (c.step || 1))
         .map(({ r, w }) => ({ date: r.date, v: d3.mean(w, (x) => x.v) }));
     });
     const months = Array.from(new Set(series0.flatMap((c) => c.rows.map((r) => r.date)))).sort().map((date) => ({ date }));
