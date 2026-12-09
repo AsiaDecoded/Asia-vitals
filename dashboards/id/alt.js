@@ -73,12 +73,11 @@
   // Overview: the three tables in one, transposed (indicators down, quarters across), grouped by sub-section
   const GROUPS = [['Production and activity', PCOLS], ['Consumption', COLS], ['Investment', ICOLS]];
   function ovTable() { quarterTable('a-ov', GROUPS.flatMap((g) => g[1]), GROUPS); }
-  function quarterTable(cid, cols, groups) {
-    const tb = document.querySelector(`#${cid}-table tbody`);
-    if (!tb) return;
+  // The quarter values both tables use (this page's overview and the Momentum page): null while loading, 'bad' on failure
+  function qModel() {
     const D = dash.data('id_cons_monthly');
-    if (bad(D)) { tb.replaceChildren(); return; }
-    if (D.status !== 'ok' || !D.data.length) return;
+    if (bad(D)) return 'bad';
+    if (D.status !== 'ok' || !D.data.length) return null;
     const by = new Map(), meta = {};
     D.data.forEach((r) => {
       const d = String(r.date).slice(0, 10);
@@ -110,17 +109,26 @@
       if (!ago || ago.n !== cur.n || !ago.v) return null;
       return { x: (cur.v / ago.v - 1) * 100, partial, prov: cur.prov, raw: cur };
     };
+    const show = (k, v) => (k === 'layoffs' ? fi(v) : k === 'unemployment' ? f2(v) : f1(v));
+    const unitOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : '') : '%');
+    const measureOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : k === 'layoffs' ? 'Persons' : 'Index') : '% y/y');
+    return { by, meta, num, field, agg, cell, show, unitOf, measureOf };
+  }
+  function quarterTable(cid, cols, groups) {
+    const tb = document.querySelector(`#${cid}-table tbody`);
+    if (!tb) return;
+    const M = qModel();
+    if (M === 'bad') { tb.replaceChildren(); return; }
+    if (!M) return;
+    const { by, meta, num, cell, show, unitOf, measureOf } = M;
     const own = cols.map(([k]) => meta[k]).filter(Boolean);
     if (!own.length) return;
     const lastQ = qOf(d3.max(own, (m) => m.last));
     const qs = d3.range(NQ).map((i) => qShift(lastQ, i - NQ + 1));
-    const show = (k, v) => (k === 'layoffs' ? fi(v) : k === 'unemployment' ? f2(v) : f1(v));
-    const unitOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : '') : '%');
     tb.replaceChildren();
     const card = document.getElementById(cid), tip = J.tip(card);
     const maxLast = d3.max(own, (m) => m.last);
     const qLabel = (q) => (qMonths(q)[2] > maxLast ? 'QTD' : `Q${q.slice(6)} ${q.slice(0, 4)}`);
-    const measureOf = (k) => ((meta[k] || {}).measure === 'level' ? (k === 'unemployment' ? '%' : k === 'layoffs' ? 'Persons' : 'Index') : '% y/y');
     // one table cell for indicator k in quarter q
     const fill = (td, k, name, q) => {
       td.className = 'heat';
@@ -508,4 +516,6 @@
   J.drawing('a-unemp-chart', unempChart);
   J.drawing('a-wage-chart', () => lineChart('a-wage'));
   J.redrawAlt = () => J.redrawPage('alt');
+  // for the Momentum page (momentum.js)
+  J.idq = { GROUPS, AGG, MON, qModel, qOf, qShift, qMonths, f1, fi, f2 };
 })();
