@@ -3,10 +3,10 @@
 // typical range in numbers. Quarter values come from alt.js (J.idq.qModel), so they match the overview table on the
 // Bottom-up indicators tab: volumes summed, indices averaged, credit and money at the quarter's last month, surveys
 // as read. Typical range (calculated): the middle half (25th to 75th percentile) of the indicator's quarterly
-// readings from 2015, leaving out 2020 and 2021; shown only where there are at least 8 such quarters.
+// readings over the 10 years to its latest quarter, leaving out 2020 and 2021; shown only where there are at least 8 such quarters.
 (() => {
   const J = window.JG;
-  const NQ = 12, W = 240, H = 30, PAD = 4, BAND_FROM = 2015, SKIP = [2020, 2021], MIN_BAND = 8;
+  const NQ = 12, W = 240, H = 30, PAD = 4, BAND_Q = 40, SKIP = [2020, 2021], MIN_BAND = 8;
   const GREEN = '#92D050', RED = '#BD1B21', NAVY = '#1A2564', GREY = '#ADB5BD', INK = '#495057';
   const SVG = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); return n; };
@@ -46,7 +46,7 @@
         const up = meta[k].better !== 'down';
         const better = (a, b) => (up ? a > b : a < b);
         // every quarter with a reading, back to the start of the band period
-        const start = `${BAND_FROM}-Q1`, all = [];
+        const start = qShift(lastQ, -(BAND_Q - 1)), all = [];
         // a level summed over the quarter (layoffs) is not comparable until the quarter is complete, so it is left out
         const sumLevel = AGG[k] === 'sum' && meta[k].measure === 'level';
         for (let q = start; q <= lastQ; q = qShift(q, 1)) { const c = cell(k, q); if (c && !(sumLevel && c.partial)) all.push({ q, c }); }
@@ -63,7 +63,9 @@
         const rc = tr.insertCell(); rc.className = 'm-num m-rng';
         if (!pts.length) { vc.textContent = '–'; return; }
 
-        const base = all.filter((p) => !SKIP.includes(+p.q.slice(0, 4)) && !p.c.prov).map((p) => p.c.x);
+        // typical range: the 10 years (40 quarters) to the indicator's latest reading
+        const lastOwn = all.length ? all[all.length - 1].q : lastQ;
+        const base = all.filter((p) => p.q > qShift(lastOwn, -BAND_Q)).filter((p) => !SKIP.includes(+p.q.slice(0, 4)) && !p.c.prov).map((p) => p.c.x);
         const band = base.length >= MIN_BAND ? [quantile(base, 0.25), quantile(base, 0.75)] : null;
         const last = pts[pts.length - 1];
         const prev = all.length > 1 ? all[all.length - 2] : null;
