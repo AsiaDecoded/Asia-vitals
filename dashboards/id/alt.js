@@ -174,7 +174,7 @@
     // ma: a moving average of another series of this chart, over that many consecutive months (calculated)
     'a-prodc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'ip', name: 'y/y', tip: 'Industrial production', color: '#0C84FF', field: 'yoy' },
-      { key: 'ip_ma6', name: '6-month average', tip: 'Industrial production, 6-month average', color: '#BD1B21', ma: 6, of: 'ip', dash: '5 3' },
+      { key: 'ip_ma6', name: 'IP 6mma', tip: 'IP 6mma', color: '#BD1B21', ma: 6, of: 'ip', dash: '5 3' },
       { key: 'palm', name: 'y/y', tip: 'Palm oil production', color: '#FFC000', field: 'yoy' },
       { key: 'palm_ma6', name: '6-month average', tip: 'Palm oil production, 6-month average', color: '#1A2564', ma: 6, of: 'palm', dash: '5 3' }],
       // legend rows: a label, then its series
