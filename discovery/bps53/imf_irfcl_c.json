@@ -1,0 +1,1 @@
+{"status":400,"code":40000,"message":"key IDN.*.*.*.M has more than expected 4 dimension(s)","devMessage":null,"timestamp":"2026-12-09T08:57:54.877922Z","correlationId":"60e204a90886fea5e89c57c776d9fa5f","path":"/api/v1/workspaces/default:integration/registry/sdmx/3.0/data/dataflow/IMF.STA/IRFCL/+/IDN.*.*.*.M","details":{}}

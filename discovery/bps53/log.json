@@ -1,0 +1,53 @@
+{
+ "imf_mfs_ir.json": {
+  "status": 200,
+  "bytes": 5089,
+  "error": "UnboundLocalError(\"cannot access local variable 'ns' where it is not associated with a value\")"
+ },
+ "imf_mfs_ir_b.json": {
+  "status": 200,
+  "bytes": 3247,
+  "error": "UnboundLocalError(\"cannot access local variable 'ns' where it is not associated with a value\")"
+ },
+ "imf_mfs_fmp.json": {
+  "status": 200,
+  "bytes": 1947,
+  "error": "KeyError('observations')"
+ },
+ "imf_il.json": {
+  "status": 200,
+  "bytes": 2085,
+  "error": "KeyError('observations')"
+ },
+ "imf_il_b.json": {
+  "status": 200,
+  "bytes": 12515,
+  "error": "UnboundLocalError(\"cannot access local variable 'ns' where it is not associated with a value\")"
+ },
+ "imf_irfcl.json": {
+  "status": 200,
+  "bytes": 36175,
+  "error": "UnboundLocalError(\"cannot access local variable 'ns' where it is not associated with a value\")"
+ },
+ "imf_irfcl_b.json": {
+  "status": 200,
+  "bytes": 2394,
+  "error": "KeyError('observations')"
+ },
+ "imf_irfcl_c.json": {
+  "status": 400,
+  "bytes": 325
+ },
+ "imf_mfs_ir_struct.json": {
+  "status": 200,
+  "bytes": 1362738
+ },
+ "imf_irfcl_struct.json": {
+  "status": 200,
+  "bytes": 2159841
+ },
+ "imf_il_struct.json": {
+  "status": 200,
+  "bytes": 1491829
+ }
+}
