@@ -44,7 +44,7 @@
         const up = meta[k].better !== 'down';
         const better = (a, b) => (up ? a > b : a < b);
         // every quarter with a reading, back to the start of the band period
-        const start = qShift(lastQ, -(BAND_Q - 1)), all = [];
+        const start = qShift(lastQ, -(BAND_Q + 7)), all = [];  // room for an indicator whose latest quarter is earlier than the table's
         // a level summed over the quarter (layoffs) is not comparable until the quarter is complete, so it is left out
         const sumLevel = AGG[k] === 'sum' && meta[k].measure === 'level';
         for (let q = start; q <= lastQ; q = qShift(q, 1)) { const c = cell(k, q); if (c && !(sumLevel && c.partial)) all.push({ q, c }); }
