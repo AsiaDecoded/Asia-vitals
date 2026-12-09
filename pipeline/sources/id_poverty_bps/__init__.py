@@ -127,6 +127,7 @@ def national_lines():
             return {}, f"press release list not read: {str(e)[:120]}"
     # releases before 2020 are not found by keyword: the whole list is walked once, back to 2010, and kept
     oldp = RAWDIR / "releases_old.json.gz"
+    walk = ""
     try:
         if oldp.exists():
             older = json.load(gzip.open(oldp, "rt", encoding="utf-8"))
@@ -137,8 +138,8 @@ def national_lines():
                 json.dump(older, fh, ensure_ascii=False)
         for r in older:
             rel.setdefault(r.get("brs_id"), r)
-    except Exception:  # noqa: BLE001
-        pass
+    except Exception as e:  # noqa: BLE001
+        walk = f"; older releases not read ({str(e)[:100]})"
     (RAWDIR / "brs").mkdir(parents=True, exist_ok=True)
     out, kept, pdfs = {}, [], 0
     for r in sorted(rel.values(), key=lambda r: r.get("rl_date") or "", reverse=True):
@@ -162,7 +163,7 @@ def national_lines():
                 pass
     with gzip.open(RAWDIR / "releases.json.gz", "wt", encoding="utf-8") as fh:
         json.dump({"releases": kept}, fh, ensure_ascii=False)
-    return out, f"{len(rel)} poverty releases listed ({pdfs} read from the PDF), national line read for {len(out)} periods"
+    return out, f"{len(rel)} poverty releases listed ({pdfs} read from the PDF), national line read for {len(out)} periods" + walk
 
 
 def update(force=False, **_):

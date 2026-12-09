@@ -232,6 +232,7 @@
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation and monetary policy</button>
     <button role="tab" data-tab="fiscal" aria-selected="false">Fiscal</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
+    <button role="tab" data-tab="socio" aria-selected="false">Socioeconomic</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
   </nav>
 
@@ -914,6 +915,26 @@
     <p class="jg-foot">Source: Bank for International Settlements, bilateral exchange rates (WS_XRU), compiled from national sources (<span data-source="fx_release" data-field="label" data-row="0" data-draw="rel">—</span>). Bank Indonesia’s own reference rate (JISDOR) starts in 2013. Jakarta Composite Index: Bank Indonesia, SEKI table III.3, from Indonesia Stock Exchange data (<span data-source="jci_release" data-field="label" data-row="0" data-draw="rel">—</span>). Daily index: Yahoo Finance (<span data-source="jci_daily_latest" data-field="label" data-row="0" data-draw="rel">—</span>). Foreign portfolio flows: Bank Indonesia, SEKI table V.7, balance of payments (<span data-source="bop_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
 
+  <section class="jg-page" id="socio" role="tabpanel" hidden="">
+    <div class="jg-grid">
+      <section class="jg-card ad-hasx" id="s-pov" data-start="1976-01-01">
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia poverty line</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="s-pov-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="s-pov-chart" data-source="id_poverty_line" data-draw="s-pov-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+        <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+      </section>
+    </div>
+
+    <section class="jg-card ad-notes" id="s-notes">
+      <h2>Chart notes</h2>
+      <ol>
+        <li><b>Chart 1, Indonesia poverty line:</b> BPS poverty line (garis kemiskinan), rupiah per person per month, as published, nominal, shown in Rp thousand on a log scale: the cost of 2,100 kcal a day from a 52-item food list plus a non-food allowance. BPS sets lines by province, separately for urban and rural areas; Urban and Rural are its all-Indonesia figures, from 1976. National is the urban and rural line combined, which BPS states only in its poverty press releases; it is shown from September 2019. BPS re-estimates the line at each survey from the spending of a reference group just above the previous line, so it moves with living standards as well as prices. Surveys were every two to three years to 1996 and yearly from 1999 (February; December in 1998; March from 2006), then in March and September from 2011, with no September 2023 reading. Readings for 1976 to 1996 use the old standard; BPS adopted a revised standard in December 1998 and recalculated 1996, so 1996 has two readings and each line restarts there. Released in January (September reading) and July (March reading).</li>
+      </ol>
+    </section>
+
+    <p class="jg-foot">Source: BPS-Statistics Indonesia (WebAPI: static table 1494, dynamic table 195, poverty press releases).</p>
+  </section>
+
   <section class="jg-page" id="methodology" role="tabpanel" hidden="">
     <article class="jg-card ad-method" id="method-data">
       <h2>Data</h2>
@@ -977,6 +998,18 @@
       <h3>Release timing</h3>
       <p>Bank Indonesia updates SEKI several weeks after the Ministry publishes; the budget tables change once or twice a year (new budget, then outturn), the securities table monthly.</p>
       <div class="ad-foot"><span>Source: Ministry of Finance, Bank Indonesia (SEKI)</span><span class="ad-brand">Asia Decoded</span></div>
+    </article>
+    <article class="jg-card ad-method" id="method-socio">
+      <h2>Poverty line</h2>
+      <p>BPS poverty line, rupiah per person per month, as published in the BPS WebAPI. Nothing is calculated here.</p>
+      <ul>
+        <li><b>Urban and rural lines:</b> static table 1494 (1976 to September 2017) and dynamic table 195 (row Indonesia, from March 2018). Where both give a period the static table is used: table 195 repeats the rural figure as the urban one for September 2013.</li>
+        <li><b>National line:</b> the abstract or PDF text of each poverty press release (Profil Kemiskinan di Indonesia); kept only where it lies between the rural and urban lines of the same period. Neither table carries it.</li>
+        <li><b>Standards:</b> 1976 to 1996 on the old standard; from 1996 on the standard BPS adopted in December 1998. 1996 is published on both.</li>
+      </ul>
+      <h3>Release timing</h3>
+      <p>BPS releases the March reading in July and the September reading in January.</p>
+      <div class="ad-foot"><span>Source: BPS-Statistics Indonesia</span><span class="ad-brand">Asia Decoded</span></div>
     </article>
   </section>
 </div>
@@ -1160,7 +1193,7 @@ window.JG = {
   J.show = show;
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   const linked = location.hash.slice(1);
-  if (['alt', 'inflation', 'fiscal', 'trade', 'financial', 'methodology'].includes(linked)) show(linked);
+  if (['alt', 'inflation', 'fiscal', 'trade', 'financial', 'socio', 'methodology'].includes(linked)) show(linked);
 })();
 </script>
 <script src="gdp.js"></script>
@@ -1168,5 +1201,6 @@ window.JG = {
 <script src="fiscal.js"></script>
 <script src="financial.js"></script>
 <script src="alt.js"></script>
+<script src="socio.js"></script>
 <script src="export.js"></script>
 
