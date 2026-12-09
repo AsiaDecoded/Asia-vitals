@@ -19,6 +19,10 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - loans, loans_real, m2: SEKI I.1 (monetary survey): bank loans to the private sector (the loans line under claims
   on the private sector), Mar 2001-, and broad money M2, 1989-, Rp billion, all of I.1's monthly sheets; y/y
   calculated; loans_real y/y = (1 + y/y) / (1 + published CPI y/y) - 1 (calculated).
+- ip_q: quarterly average of the monthly industrial production index (complete quarters), y/y calculated.
+- mfg_va, mfg_xfb: real manufacturing value added (GDP by industry, code 13000) and manufacturing less food and
+  beverages (13000 - 13020), Rp billion at 2010 prices, from data/id/gdp/id_gdp_industry.csv (id_gdp_bps);
+  y/y calculated (equals BPS's published y/y for manufacturing). All three dated at the quarter's middle month.
 - palm: palm oil production, crude palm oil + palm kernel oil, thousand tonnes, GAPKI (Indonesian Palm Oil
   Association) monthly, from the hand file data/id/cons/id_palm_manual.csv (Jan 2020-; history from CEIC's copy
   of GAPKI's series, later months from GAPKI's releases); y/y calculated.
@@ -95,6 +99,9 @@ LABELS = {
     "loans_real": ("Bank loans to the private sector, real", "Rp billion (nominal); yoy real", "Bank Indonesia SEKI I.1 / CPI (calculated)"),
     "loans": ("Bank loans to the private sector", "Rp billion", "Bank Indonesia SEKI I.1"),
     "m2": ("Broad money (M2)", "Rp billion", "Bank Indonesia SEKI I.1"),
+    "ip_q": ("Industrial production, quarterly average of the monthly index (dated mid-quarter)", "index, 2010 = 100", "BPS (calculated)"),
+    "mfg_va": ("Manufacturing value added, real (dated mid-quarter)", "Rp billion, 2010 prices", "BPS GDP"),
+    "mfg_xfb": ("Manufacturing value added excluding food and beverages, real (dated mid-quarter)", "Rp billion, 2010 prices", "BPS GDP (calculated)"),
     "palm": ("Palm oil production, CPO and PKO", "thousand tonnes", "GAPKI"),
     "ppi_mfg": ("Producer prices, manufacturing (quarterly, dated mid-quarter)", "% y/y", "BPS"),
 }
@@ -512,6 +519,24 @@ def palm(warnings):
     return out
 
 
+GDPIND = DATA / "id" / "gdp" / "id_gdp_industry.csv"
+
+
+def mfg_quarterly():
+    """Real manufacturing value added (code 13000) and manufacturing less food and beverages (13000 - 13020),
+    Rp billion at 2010 prices, quarterly, from id_gdp_bps's file; keyed by the quarter's middle month."""
+    if not GDPIND.exists():
+        return {}, {}
+    lv = {}
+    for r in csv.DictReader(GDPIND.open()):
+        if r["code"] in ("13000", "13020") and r["real_level"]:
+            lv[(r["code"], r["date"][:7])] = float(r["real_level"])
+    mid = lambda d: f"{d[:4]}-{int(d[5:7]) + 1:02d}"  # noqa: E731  quarter start month + 1
+    mfg = {mid(d): v for (c, d), v in lv.items() if c == "13000"}
+    xfb = {mid(d): v - lv[("13020", d)] for (c, d), v in lv.items() if c == "13000" and ("13020", d) in lv}
+    return mfg, xfb
+
+
 def ppi_mfg():
     """BPS producer price inflation y/y, manufacturing (section C), quarterly, as published (var 2276, 2016 = 100),
     keyed by the quarter's middle month."""
@@ -673,6 +698,19 @@ def update(force=False, **_):
     for k, (lv, g) in MC.items():
         for d in sorted(lv):
             rows.append({"indicator": k, "date": f"{d}-01", "value": round(lv[d], 1), "yoy": g.get(d)})
+    # quarterly: industrial production (average of complete quarters) and manufacturing value added
+    ipq = {}
+    for y in sorted({k[:4] for k in S.get("ip", {})}):
+        for qn in range(4):
+            ms = [f"{y}-{qn * 3 + i:02d}" for i in (1, 2, 3)]
+            if all(m in S["ip"] for m in ms):
+                ipq[f"{y}-{qn * 3 + 2:02d}"] = sum(S["ip"][m] for m in ms) / 3
+    mfg, xfb = mfg_quarterly()
+    if not mfg:
+        warnings.append("manufacturing value added: data/id/gdp/id_gdp_industry.csv not found")
+    for k, s_ in (("ip_q", ipq), ("mfg_va", mfg), ("mfg_xfb", xfb)):
+        for d in sorted(s_):
+            rows.append({"indicator": k, "date": f"{d}-01", "value": round(s_[d], 2), "yoy": yoy(s_, d)})
     pl = palm(warnings)
     for d in sorted(pl):
         rows.append({"indicator": "palm", "date": f"{d}-01", "value": round(pl[d], 1), "yoy": yoy(pl, d)})
