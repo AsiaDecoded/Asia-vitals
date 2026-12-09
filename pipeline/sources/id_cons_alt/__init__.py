@@ -16,9 +16,9 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - imports_raw: BPS imports of raw materials and auxiliary goods, US$ million CIF (var 2356, broad economic categories,
   the TOTAL IMPOR BAHAN BAKU row; the table runs Jan 2021-Dec 2025), later months from BPS's monthly trade press
   releases (table 9, imports by use; each also revises the month before); nominal, y/y calculated.
-- loans_real, m2_real: SEKI I.1 (monetary survey): bank loans to the private sector (the loans line under claims on
-  the private sector), Mar 2001-, and broad money M2, 1989-, Rp billion, all of I.1's monthly sheets; real y/y =
-  (1 + y/y) / (1 + published CPI y/y) - 1 (calculated).
+- loans, loans_real, m2: SEKI I.1 (monetary survey): bank loans to the private sector (the loans line under claims
+  on the private sector), Mar 2001-, and broad money M2, 1989-, Rp billion, all of I.1's monthly sheets; y/y
+  calculated; loans_real y/y = (1 + y/y) / (1 + published CPI y/y) - 1 (calculated).
 - credit_real: consumer loans of commercial and rural banks, rupiah and foreign currency (SEKI I.10), Rp billion,
   y/y deflated by the published CPI y/y (SEKI headline, data/id/cpi/id_cpi.csv): (1 + loans y/y) / (1 + CPI y/y) - 1,
   calculated. The value column is the nominal stock. Bank groups reclassified Jan 2025; the total is not affected.
@@ -88,7 +88,8 @@ LABELS = {
     "ip": ("Industrial production, large and medium manufacturing", "index, 2010 = 100", "BPS"),
     "imports_raw": ("Imports of raw materials and auxiliary goods", "US$ million (CIF)", "BPS"),
     "loans_real": ("Bank loans to the private sector, real", "Rp billion (nominal); yoy real", "Bank Indonesia SEKI I.1 / CPI (calculated)"),
-    "m2_real": ("Broad money (M2), real", "Rp billion (nominal); yoy real", "Bank Indonesia SEKI I.1 / CPI (calculated)"),
+    "loans": ("Bank loans to the private sector", "Rp billion", "Bank Indonesia SEKI I.1"),
+    "m2": ("Broad money (M2)", "Rp billion", "Bank Indonesia SEKI I.1"),
 }
 # how the table reads each column: growth (y/y) or level, and which direction is better
 MEASURE = {"ike": ("level", "up"), "iek": ("level", "up"), "iep": ("level", "up"), "ieklk": ("level", "up"),
@@ -600,7 +601,9 @@ def update(force=False, **_):
         if p in loans and k in cpi:
             ln[k] = round(((loans[k] / loans[p]) / (1 + cpi[k] / 100) - 1) * 100, 2)
     m2, ploans = money_credit()
-    MC = {"loans_real": (ploans, real_yoy(ploans, cpi)), "m2_real": (m2, real_yoy(m2, cpi))}
+    nom = lambda s: {k: g for k in s for g in [yoy(s, k)] if g is not None}  # noqa: E731
+    # loans: real y/y (the table) and nominal y/y (the credit chart); M2: nominal y/y
+    MC = {"loans_real": (ploans, real_yoy(ploans, cpi)), "loans": (ploans, nom(ploans)), "m2": (m2, nom(m2))}
     for k, (lv, g) in MC.items():
         if len(g) < 24:
             errors.append(f"{k}: only {len(g)} months")
