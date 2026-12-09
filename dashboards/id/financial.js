@@ -1,7 +1,8 @@
 // Financial tab: rupiah per US dollar (BIS, from national sources), daily from 1988 and monthly from 1967; Jakarta
 // Composite Index, daily from April 1990 (Yahoo Finance, not official) and end of month from July 1995 (Bank Indonesia SEKI III.3); the Asian financial crisis (July 1997 to
 // December 1998) shaded; foreign portfolio flows, quarterly and annual from 2004 (Bank Indonesia SEKI V.7, balance of
-// payments). Levels and flows as published; episode indices calculated.
+// payments); government bonds: Bank Indonesia and non-resident shares of traded rupiah SBN (calculated) and the
+// 10-year yield (Bank Indonesia SSKI Table 15). Levels and flows as published; episode indices calculated.
 (() => {
   const J = window.JG;
   const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
@@ -211,6 +212,59 @@
     'x-yoy': (r) => pc(r.yoy_pct),
     'x-ytd': (r) => pc(r.ytd_pct),
   };
+  // Government bonds: shares of traded rupiah SBN held by Bank Indonesia and by non-residents (left axis, calculated
+  // from BI's published holdings) and the 10-year benchmark yield (right axis, as published). Year-ends before the
+  // monthly data begin are joined by straight lines.
+  const SBN = [
+    { k: 'bi_share', name: 'Central bank owned', color: '#FFC000', r: false },
+    { k: 'foreign_share', name: 'Foreign holdings', color: '#0C84FF', r: false },
+    { k: 'y10', name: '10-yr yield (RHS)', color: '#BD1B21', r: true },
+  ];
+  function sbnChart() {
+    const box = document.getElementById('x-sbn-chart');
+    const D = dash.data('id_sbn_holders');
+    if (bad(D)) { J.fail(box); return; }
+    if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
+    const num = (v) => (v === '' || v == null || isNaN(+v) ? null : +v);
+    let rows = D.data.map((r) => ({ date: String(r.date).slice(0, 10), period: r.period, bi_share: num(r.bi_share), foreign_share: num(r.foreign_share), y10: num(r.y10) }));
+    rows = slice(rows, 'x-sbn');
+    if (!rows.length) { box.replaceChildren(); return; }
+    rows.forEach((r) => { r.t = dt(r.date); });
+    const H = J.H(box, 320), W = box.clientWidth;
+    box.replaceChildren();
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('role', 'img').attr('aria-label', 'Shares of traded rupiah government securities held by Bank Indonesia and by non-residents, and the 10-year yield');
+    // both axes start at zero and share their gridlines: the same number of steps on each
+    const maxL = d3.max(rows, (r) => Math.max(r.bi_share || 0, r.foreign_share || 0)) || 1, maxR = d3.max(rows, (r) => r.y10 || 0) || 1;
+    const sL = d3.tickStep(0, maxL, 6), sR = d3.tickStep(0, maxR, 6), n = Math.max(Math.ceil(maxL / sL), Math.ceil(maxR / sR));
+    const yl = d3.scaleLinear([0, sL * n], [H - 24, 10]), yr = d3.scaleLinear([0, sR * n], [H - 24, 10]);
+    const tl = d3.range(n + 1).map((i) => i * sL), tr = d3.range(n + 1).map((i) => i * sR);
+    const fl = d3.format(sL < 1 ? ',.1f' : ',.0f'), fr = d3.format(sR < 1 ? ',.1f' : ',.0f');
+    const ml = J.textWidth(svg, tl.map(fl)) + 10, mr = J.textWidth(svg, tr.map(fr)) + 10;
+    svg.append('g').selectAll('line').data(tl).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', yl).attr('y2', yl)
+      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
+    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(yl).tickValues(tl).tickSize(0).tickFormat(fl)));
+    J.axisStyle(svg.append('g').attr('transform', `translate(${W - mr + 4},0)`).call(d3.axisRight(yr).tickValues(tr).tickSize(0).tickFormat(fr)));
+    const x = d3.scaleUtc([rows[0].t, rows[rows.length - 1].t], [ml, W - mr]);
+    const span = (rows[rows.length - 1].t - rows[0].t) / (365.25 * 864e5);
+    const step = span > 30 ? 10 : span > 12 ? 5 : span > 5 ? 2 : 1;
+    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`)
+      .call(d3.axisBottom(x).ticks(d3.utcYear.every(step)).tickSize(0).tickFormat(d3.utcFormat('%Y'))));
+    SBN.forEach((s) => {
+      const y = s.r ? yr : yl;
+      svg.append('path').attr('d', d3.line().defined((r) => r[s.k] != null).x((r) => x(r.t)).y((r) => y(r[s.k]))(rows.filter((r) => r[s.k] != null)))
+        .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2);
+    });
+    const lg = document.getElementById('x-sbn-legend');
+    if (lg) {
+      lg.replaceChildren();
+      SBN.forEach((s) => { const sp = document.createElement('span'), mk = document.createElement('span'); mk.className = 'ln'; mk.style.background = s.color; sp.append(mk, document.createTextNode(s.name)); lg.appendChild(sp); });
+    }
+    const f = { svg, x, ml, W: W - mr + 8 };
+    hover(f, rows, H, 'x-sbn', (r) => (r.period === 'A' ? `End of ${r.date.slice(0, 4)}` : `${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`),
+      (r) => SBN.map((s) => [s.color, s.name.replace(' (RHS)', ''), r[s.k] == null ? '—' : `${d3.format(s.r ? '.2f' : '.1f')(r[s.k])}%`]));
+  }
+
   J.drawing('x-tile', (e) => {
     const L = dash.data('fx_latest');
     if (L.status === 'ok' && L.data.length) { e.textContent = X[e.id](L.data[0]); e.classList.remove('dash-skeleton'); }
@@ -309,5 +363,6 @@
   J.drawing('x-jci-chart', jciChart);
   J.drawing('x-jepi-chart', jciEpiChart);
   J.drawing('x-flow-chart', flowChart);
+  J.drawing('x-sbn-chart', sbnChart);
   J.redrawFinancial = () => J.redrawPage('financial');
 })();
