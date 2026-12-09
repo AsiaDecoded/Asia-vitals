@@ -1,0 +1,50 @@
+{
+ "imf_mfs_ir.json": {
+  "status": 400,
+  "bytes": 435
+ },
+ "imf_il.json": {
+  "status": 400,
+  "bytes": 435
+ },
+ "imf_il2.json": {
+  "status": 400,
+  "bytes": 435
+ },
+ "imf_irfcl.json": {
+  "status": 400,
+  "bytes": 435
+ },
+ "imf_irfcl2.json": {
+  "status": 400,
+  "bytes": 435
+ },
+ "imf_mfs_ir_all.json": {
+  "status": 400,
+  "bytes": 435
+ },
+ "imf_il_all.json": {
+  "status": 400,
+  "bytes": 435
+ },
+ "imf_irfcl_all.json": {
+  "status": 400,
+  "bytes": 435
+ },
+ "stooq_10y_m.csv": {
+  "status": 200,
+  "bytes": 796
+ },
+ "stooq_10y_d.csv": {
+  "status": 200,
+  "bytes": 796
+ },
+ "investing.html": {
+  "status": 200,
+  "bytes": 780275
+ },
+ "abo.json": {
+  "status": 404,
+  "bytes": 16
+ }
+}
