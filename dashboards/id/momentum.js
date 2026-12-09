@@ -73,7 +73,8 @@
     if (!own.length) { blank(); return; }
     const end = d3.max(own, (s) => s.pts[s.pts.length - 1].m), start = end - NM + 1;
     const card = document.getElementById(id), tip = J.tip(card);
-    set(period, `${mName(start)} to ${mName(end)}`);
+    const short = (i) => `${MON[i % 12]} '${String(Math.floor(i / 12)).slice(2)}`;
+    set(period, `${short(start)} - ${short(end)}`);
     const x = d3.scaleLinear().domain([start, end]).range([PAD, W - PAD]);
     // the provisional mark is the symbol the footnote starts with (editable in the HTML); the footnote shows only when used
     const mark = ((fn && fn.textContent.match(/^\s*([*†‡§#]+)/)) || [0, '*'])[1];
