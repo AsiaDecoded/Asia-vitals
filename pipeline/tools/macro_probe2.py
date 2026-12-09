@@ -12,20 +12,20 @@ import urllib.request
 from pathlib import Path
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
-IMF = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/{flow}/+/{key}?c[TIME_PERIOD]=ge:2025-01&attributes=none"
+B = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/"
+T = "?c%5BTIME_PERIOD%5D=ge:2025-06"
 PAGES = {
-    "imf_mfs_ir.json": IMF.format(flow="MFS_IR", key="IDN.*.M"),
-    "imf_il.json": IMF.format(flow="IL", key="IDN.*.M"),
-    "imf_il2.json": IMF.format(flow="IL", key="IDN.*.*.M"),
-    "imf_irfcl.json": IMF.format(flow="IRFCL", key="IDN.*.*.M"),
-    "imf_irfcl2.json": IMF.format(flow="IRFCL", key="IDN.*.M"),
-    "imf_mfs_ir_all.json": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/MFS_IR/+/IDN?c[TIME_PERIOD]=ge:2026-01",
-    "imf_il_all.json": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/IL/+/IDN?c[TIME_PERIOD]=ge:2026-01",
-    "imf_irfcl_all.json": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/IRFCL/+/IDN?c[TIME_PERIOD]=ge:2026-01",
-    "stooq_10y_m.csv": "https://stooq.com/q/d/l/?s=10yidy.b&i=m",
-    "stooq_10y_d.csv": "https://stooq.com/q/d/l/?s=10yidy.b&i=d",
-    "investing.html": "https://www.investing.com/rates-bonds/indonesia-10-year-bond-yield-historical-data",
-    "abo.json": "https://asianbondsonline.adb.org/data-portal/get-data.php?economy=ID&indicator=Yld_10yr",
+    "imf_mfs_ir.json": B + "MFS_IR/+/IDN.*.M" + T,
+    "imf_mfs_ir_b.json": B + "MFS_IR/+/IDN.*.M?lastNObservations=3",
+    "imf_mfs_fmp.json": B + "MFS_FMP/+/IDN.*.M" + T,
+    "imf_il.json": B + "IL/+/IDN.*.M" + T,
+    "imf_il_b.json": B + "IL/+/IDN.*.*.M" + T,
+    "imf_irfcl.json": B + "IRFCL/+/IDN.*.*.M" + T,
+    "imf_irfcl_b.json": B + "IRFCL/+/IDN.*.M" + T,
+    "imf_irfcl_c.json": B + "IRFCL/+/IDN.*.*.*.M" + T,
+    "imf_mfs_ir_struct.json": "https://api.imf.org/external/sdmx/3.0/structure/dataflow/IMF.STA/MFS_IR/+?references=descendants&detail=referencepartial",
+    "imf_irfcl_struct.json": "https://api.imf.org/external/sdmx/3.0/structure/dataflow/IMF.STA/IRFCL/+?references=descendants&detail=referencepartial",
+    "imf_il_struct.json": "https://api.imf.org/external/sdmx/3.0/structure/dataflow/IMF.STA/IL/+?references=descendants&detail=referencepartial",
 }
 
 
@@ -78,7 +78,7 @@ def main(out):
     for name, url in PAGES.items():
         st, body = fetch(url)
         log[name] = {"status": st, "bytes": len(body or b"")}
-        if name.endswith(".json") and name.startswith("imf") and st == 200:
+        if name.endswith(".json") and "struct" not in name and st == 200:
             try:
                 (out / name.replace(".json", ".txt")).write_text(summarise(body))
             except Exception as e:  # noqa: BLE001
