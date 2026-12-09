@@ -16,7 +16,7 @@
 (() => {
   const J = window.JG;
   const NM = 36, W = 240, H = 30, PAD = 6, YEARS = 10, MIN_BAND = 8, CUT = [0.15, 0.85];
-  const GREEN = '#92D050', RED = '#BD1B21', NAVY = '#1A2564', GREY = '#ADB5BD', INK = '#495057', ORANGE = '#EE7008';
+  const GREEN = '#92D050', RED = '#BD1B21', NAVY = '#1A2564', GREY = '#ADB5BD', INK = '#495057', ORANGE = '#EE7008', BLUE = '#0C84FF';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const QUARTERLY = ['invest'];            // stored at the quarter's middle month, named by quarter
   const SVG = 'http://www.w3.org/2000/svg';
@@ -96,7 +96,7 @@
       const xs = base.map((p) => p.x).sort(d3.ascending);
       const band = base.length >= MIN_BAND ? [d3.quantileSorted(xs, CUT[0]), d3.quantileSorted(xs, CUT[1])] : null;
       const pos = !band ? 0 : last.x > band[1] ? 1 : last.x < band[0] ? -1 : 0;
-      const dotC = pos === 0 ? NAVY : neutral ? ORANGE : (pos > 0) === up ? GREEN : RED;
+      const dotC = RED;   // the latest print (where it sits against the band is read from the band itself)
 
       // sparkline: every row shares the same 36 months; its own vertical scale, which holds the line and the whole
       // 10-year range, so the dashed line sits at the middle of the band
@@ -110,7 +110,7 @@
         svg.appendChild(el('line', { x1: PAD, x2: W - PAD, y1: mid, y2: mid, stroke: INK, 'stroke-width': 0.75, 'stroke-dasharray': '2 2' }));
       }
       const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.m).toFixed(1)},${y(p.x).toFixed(1)}`).join('');
-      svg.appendChild(el('path', { d, fill: 'none', stroke: NAVY, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+      svg.appendChild(el('path', { d, fill: 'none', stroke: BLUE, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
       if (last.m >= start) svg.appendChild(el('circle', { cx: x(last.m), cy: y(last.x), r: 3.5, fill: dotC, stroke: dotC, 'stroke-width': 1.5 }));
       const hov = el('circle', { r: 2.5, fill: INK, visibility: 'hidden' });
       svg.appendChild(hov);
