@@ -23,6 +23,17 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - mfg_va, mfg_xfb: real manufacturing value added (GDP by industry, code 13000) and manufacturing less food and
   beverages (13000 - 13020), Rp billion at 2010 prices, from data/id/gdp/id_gdp_industry.csv (id_gdp_bps);
   y/y calculated (equals BPS's published y/y for manufacturing). All three dated at the quarter's middle month.
+- imports_cap: BPS imports of capital goods, US$ million CIF (var 2356, the TOTAL IMPOR BARANG MODAL row, 2021-2025),
+  later months from the monthly trade releases (table 9, row Barang Modal); nominal, y/y calculated.
+- cement: domestic cement consumption, thousand tonnes, Indonesia Cement Association (ASI), monthly 2010-, hand file
+  data/id/cons/id_cement_manual.csv (from CEIC's copy, series 13536901; CEIC notes its figures from Jan 2016 come
+  from other sources than ASI directly, aggregate only).
+- cv, trucks: Gaikindo wholesales, units, monthly 2010-, hand file data/id/cons/id_cv_manual.csv (pick-ups under
+  5 t, trucks 5-24 t and over 24 t, buses 5-24 t and over 24 t, from CEIC's copies of Gaikindo's series); cv = all
+  five, trucks = trucks 5 t and over.
+- invest, invest_ddi, invest_fdi: BKPM/Ministry of Investment realisation, quarterly 2010-, hand file
+  data/id/cons/id_invest_manual.csv (domestic Rp bn, foreign US$ mn, from CEIC's copies); total (calculated) =
+  domestic + foreign x the quarter's average rupiah rate (BIS, data/id/fx/id_fx_monthly.csv); dated mid-quarter.
 - palm: palm oil production, crude palm oil + palm kernel oil, thousand tonnes, GAPKI (Indonesian Palm Oil
   Association) monthly, from the hand file data/id/cons/id_palm_manual.csv (Jan 2020-; history from CEIC's copy
   of GAPKI's series, later months from GAPKI's releases); y/y calculated.
@@ -102,6 +113,13 @@ LABELS = {
     "ip_q": ("Industrial production, quarterly average of the monthly index (dated mid-quarter)", "index, 2010 = 100", "BPS (calculated)"),
     "mfg_va": ("Manufacturing value added, real (dated mid-quarter)", "Rp billion, 2010 prices", "BPS GDP"),
     "mfg_xfb": ("Manufacturing value added excluding food and beverages, real (dated mid-quarter)", "Rp billion, 2010 prices", "BPS GDP (calculated)"),
+    "imports_cap": ("Imports of capital goods", "US$ million (CIF)", "BPS"),
+    "cement": ("Cement consumption, domestic", "thousand tonnes", "Indonesia Cement Association (ASI)"),
+    "cv": ("Commercial vehicle wholesales (pick-ups, trucks, buses)", "units", "Gaikindo"),
+    "trucks": ("Truck wholesales (5 tonnes and over)", "units", "Gaikindo"),
+    "invest": ("Investment realisation, total (dated mid-quarter)", "Rp billion", "BKPM / Ministry of Investment (calculated)"),
+    "invest_ddi": ("Investment realisation, domestic (dated mid-quarter)", "Rp billion", "BKPM / Ministry of Investment"),
+    "invest_fdi": ("Investment realisation, foreign (dated mid-quarter)", "US$ million", "BKPM / Ministry of Investment"),
     "palm": ("Palm oil production, CPO and PKO", "thousand tonnes", "GAPKI"),
     "ppi_mfg": ("Producer prices, manufacturing (quarterly, dated mid-quarter)", "% y/y", "BPS"),
 }
@@ -459,7 +477,7 @@ RAWTR = RAW / "id" / "trade_brs"
 NUM_ID = re.compile(r"-?\d{1,3}(?:\.\d{3})+,\d+|-?\d+,\d+")
 
 
-def imports_raw_releases(after, warnings):
+def imports_raw_releases(after, warnings, label=r"Bahan Baku/Penolong", name="raw-material"):
     """Imports of raw materials and auxiliary goods for months after `after` (the WebAPI table ends earlier), from
     BPS's monthly trade press releases, table 9 (imports by use), row Bahan Baku/Penolong: year-ago month, previous
     month, this month, two year-to-date sums, then % changes. This month's value, and the previous month's as revised.
@@ -487,13 +505,13 @@ def imports_raw_releases(after, warnings):
                 warnings.append(f"trade release {ym} not read ({e})")
                 continue
             f.write_bytes(gzip.compress(text.encode("utf-8")))
-        row = next((ln for ln in text.splitlines() if re.match(r"\s*Bahan Baku/Penolong\s", ln) and len(NUM_ID.findall(ln)) >= 9), None)
+        row = next((ln for ln in text.splitlines() if re.match(r"\s*" + label + r"\s", ln) and len(NUM_ID.findall(ln)) >= 9), None)
         if not row:
             warnings.append(f"trade release {ym}: imports-by-use row not found")
             continue
         n = [float(t.replace(".", "").replace(",", ".")) for t in NUM_ID.findall(row)]
         if abs((n[2] / n[0] - 1) * 100 - n[5]) > 0.05:
-            warnings.append(f"trade release {ym}: raw-material imports y/y {n[5]} does not match its values; skipped")
+            warnings.append(f"trade release {ym}: {name} imports y/y {n[5]} does not match its values; skipped")
             continue
         y, m = int(ym[:4]), int(ym[5:])
         out[f"{y - (m == 1)}-{(m - 2) % 12 + 1:02d}"] = n[1]
@@ -502,6 +520,40 @@ def imports_raw_releases(after, warnings):
 
 
 PALM = OUT / "id_palm_manual.csv"
+CEMENT = OUT / "id_cement_manual.csv"
+CV = OUT / "id_cv_manual.csv"
+INVEST = OUT / "id_invest_manual.csv"
+FXM = DATA / "id" / "fx" / "id_fx_monthly.csv"
+
+
+def investment_hand(warnings):
+    """Cement, commercial vehicles and investment realisation from the hand files (history read from CEIC's copies
+    of the national series; later months by hand from ASI, Gaikindo and BKPM releases).
+    Returns monthly cement, cv, trucks and quarterly (mid-quarter key) invest, invest_ddi, invest_fdi."""
+    M, Q = {}, {}
+    if CEMENT.exists():
+        M["cement"] = {r["date"][:7]: float(r["cement"]) for r in csv.DictReader(CEMENT.open()) if r["cement"]}
+    if CV.exists():
+        cv, tr = {}, {}
+        for r in csv.DictReader(CV.open()):
+            f = lambda k: float(r[k]) if r[k] else 0.0  # noqa: E731  bus >24t: blank before 2016 and in months with none
+            cv[r["date"][:7]] = f("pickup") + f("truck_5_24") + f("truck_24") + f("bus_5_24") + f("bus_24")
+            tr[r["date"][:7]] = f("truck_5_24") + f("truck_24")
+        M["cv"], M["trucks"] = cv, tr
+    if INVEST.exists():
+        fx = {r["date"][:7]: float(r["avg"]) for r in csv.DictReader(FXM.open())} if FXM.exists() else {}
+        ddi, fdi, tot = {}, {}, {}
+        for r in csv.DictReader(INVEST.open()):
+            y, m = int(r["quarter_end"][:4]), int(r["quarter_end"][5:7])
+            k = f"{y}-{m - 1:02d}"
+            ddi[k], fdi[k] = float(r["ddi_idr_bn"]), float(r["fdi_usd_mn"])
+            rates = [fx.get(f"{y}-{m - i:02d}") for i in (0, 1, 2)]
+            if all(rates):
+                tot[k] = ddi[k] + fdi[k] * (sum(rates) / 3) / 1000  # US$ mn x Rp per US$ / 1000 = Rp bn
+            else:
+                warnings.append(f"investment realisation {k}: no rupiah rate for the whole quarter; total left blank")
+        Q.update({"invest": tot, "invest_ddi": ddi, "invest_fdi": fdi})
+    return M, Q
 
 
 def palm(warnings):
@@ -588,6 +640,9 @@ def update(force=False, **_):
         S["imports_raw"] = bps_monthly(2356, lambda l: l.lower().startswith("total impor") and "bahan baku" in l.lower())
         if S["imports_raw"]:
             S["imports_raw"].update(imports_raw_releases(max(S["imports_raw"]), warnings))
+        S["imports_cap"] = bps_monthly(2356, lambda l: l.lower().startswith("total impor") and "modal" in l.lower())
+        if S["imports_cap"]:
+            S["imports_cap"].update(imports_raw_releases(max(S["imports_cap"]), warnings, r"Barang Modal", "capital-goods"))
     except Exception as e:  # noqa: BLE001
         errors.append(f"BPS: {e}")
     try:
@@ -678,7 +733,7 @@ def update(force=False, **_):
     if errors:
         raise CheckFailed(errors)
     rows = []
-    for k in ["air", "rail", "sea", "tourists", "motorcycles", "cars", "ip", "imports_raw"]:
+    for k in ["air", "rail", "sea", "tourists", "motorcycles", "cars", "ip", "imports_raw", "imports_cap"]:
         for d in sorted(S[k]):
             extra = car.get(d, {}) if k == "cars" else {}
             rows.append({"indicator": k, "date": f"{d}-01", "value": S[k][d], "yoy": yoy(S[k], d),
@@ -709,6 +764,10 @@ def update(force=False, **_):
     if not mfg:
         warnings.append("manufacturing value added: data/id/gdp/id_gdp_industry.csv not found")
     for k, s_ in (("ip_q", ipq), ("mfg_va", mfg), ("mfg_xfb", xfb)):
+        for d in sorted(s_):
+            rows.append({"indicator": k, "date": f"{d}-01", "value": round(s_[d], 2), "yoy": yoy(s_, d)})
+    IM, IQ = investment_hand(warnings)
+    for k, s_ in {**IM, **IQ}.items():
         for d in sorted(s_):
             rows.append({"indicator": k, "date": f"{d}-01", "value": round(s_[d], 2), "yoy": yoy(s_, d)})
     pl = palm(warnings)
