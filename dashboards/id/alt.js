@@ -28,6 +28,14 @@
     ['loans_real', 'Bank loans', 'Real, private sector'],
     ['m2', 'Broad money (M2)', ''],
   ];
+  // Investment table
+  const ICOLS = [
+    ['imports_cap', 'Capital goods imports', 'US$'],
+    ['cement', 'Cement consumption', ''],
+    ['cv', 'Commercial vehicles', 'Wholesales'],
+    ['trucks', 'Trucks', '5 tonnes and over'],
+    ['invest', 'Investment realisation', 'Rp'],
+  ];
   // Four-way rule: each quarter better or worse than the previous quarter and than the same quarter a year earlier.
   // Growth columns compare % y/y (higher is better); level columns compare the level (confidence: higher is better;
   // unemployment and layoffs: lower is better).
@@ -55,7 +63,8 @@
   // one (unemployment: the quarter's survey month).
   const AGG = { air: 'sum', rail: 'sum', sea: 'sum', tourists: 'sum', motorcycles: 'sum', cars: 'sum', layoffs: 'sum',
     retail: 'avg', confidence: 'avg', credit_real: 'last', unemployment: 'one', wages_real: 'one',
-    ip: 'avg', imports_raw: 'sum', loans_real: 'last', m2: 'last' };
+    ip: 'avg', imports_raw: 'sum', loans_real: 'last', m2: 'last',
+    imports_cap: 'sum', cement: 'sum', cv: 'sum', trucks: 'sum', invest: 'one' };
   const NQ = 12;
   const qOf = (d) => `${d.slice(0, 4)}-Q${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
   const qShift = (q, n) => { const t = +q.slice(0, 4) * 4 + (+q.slice(6) - 1) + n; return `${Math.floor(t / 4)}-Q${(t % 4) + 1}`; };
@@ -63,6 +72,7 @@
 
   function consTable() { quarterTable('a-cons', COLS); }
   function prodTable() { quarterTable('a-prod', PCOLS); }
+  function invTable() { quarterTable('a-inv', ICOLS); }
   function quarterTable(cid, cols) {
     const tb = document.querySelector(`#${cid}-table tbody`);
     if (!tb) return;
@@ -79,7 +89,7 @@
     const num = (x) => (x !== '' && x != null && !isNaN(+x) ? +x : null);
     // Quarter value from the months present: {v, n (months used), months, prov}. For 'sum' and 'avg' the y/y compares
     // the same months a year earlier, so a quarter still in progress is compared like for like (marked *).
-    const field = (k) => (['credit_real', 'wages_real', 'loans_real', 'm2'].includes(k) ? 'yoy' : 'value');
+    const field = (k) => (['credit_real', 'wages_real', 'loans_real', 'm2', 'invest'].includes(k) ? 'yoy' : 'value');
     const agg = (k, q, months) => {
       const ms = (months || qMonths(q)).filter((d) => num((by.get(`${k}|${d}`) || {})[field(k)]) != null);
       if (!ms.length) return null;
@@ -134,7 +144,7 @@
           const lines = [[null, `${name}: `, `${show(k, c.x)}${unitOf(k)}`]];
           if (c.partial) lines.push([null, 'Months: ', c.raw.months.map((d) => MON[+d.slice(5, 7) - 1]).join(', ')]);
           if (c.prov) lines.push([null, 'Status: ', 'very provisional']);
-          if (AGG[k] === 'sum' && k !== 'layoffs') lines.push([null, k === 'imports_raw' ? 'Total, US$ million: ' : 'Total: ', fi(c.raw.v)]);
+          if (AGG[k] === 'sum' && k !== 'layoffs') lines.push([null, (k === 'imports_raw' || k === 'imports_cap') ? 'Total, US$ million: ' : k === 'cement' ? 'Total, thousand tonnes: ' : k === 'cv' || k === 'trucks' ? 'Total, units: ' : 'Total: ', fi(c.raw.v)]);
           if (k === 'retail' || k === 'ip') lines.push([null, 'Index, average: ', f1(c.raw.v)]);
           if (k === 'wages_real') {
             const d = c.raw.months[0], r = by.get(`wages_real|${d}`);
@@ -182,6 +192,16 @@
       { key: 'ip_q', name: 'IP', color: '#0C84FF', field: 'yoy', q: true },
       { key: 'mfg_va', name: 'Mfg', color: '#FFC000', field: 'yoy', q: true },
       { key: 'mfg_xfb', name: 'Mfg ex-F&B', color: '#BD1B21', field: 'yoy', q: true }] },
+    'a-invc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'cement', name: 'Cement consumption', color: '#1A2564', field: 'yoy' },
+      { key: 'imports_cap', name: 'Capital goods imports', color: '#0C84FF', field: 'yoy' }] },
+    'a-cvc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'cv', name: 'Commercial vehicles', color: '#1A2564', field: 'yoy' },
+      { key: 'trucks', name: 'Trucks', color: '#BD1B21', field: 'yoy' }] },
+    'a-realc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
+      { key: 'invest', name: 'Total (Rp)', color: '#1A2564', field: 'yoy', q: true },
+      { key: 'invest_ddi', name: 'Domestic (Rp)', color: '#FFC000', field: 'yoy', q: true },
+      { key: 'invest_fdi', name: 'Foreign (US$)', color: '#0C84FF', field: 'yoy', q: true }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
@@ -438,6 +458,10 @@
 
   J.drawing('a-cons-table', consTable);
   J.drawing('a-prod-table', prodTable);
+  J.drawing('a-inv-table', invTable);
+  J.drawing('a-invc-chart', () => lineChart('a-invc'));
+  J.drawing('a-cvc-chart', () => lineChart('a-cvc'));
+  J.drawing('a-realc-chart', () => lineChart('a-realc'));
   J.drawing('a-prodc-chart', () => lineChart('a-prodc'));
   J.drawing('a-rawc-chart', () => lineChart('a-rawc'));
   J.drawing('a-mfgq-chart', () => lineChart('a-mfgq'));
