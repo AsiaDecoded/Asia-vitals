@@ -3652,6 +3652,207 @@ ID,cons_hf,m2,Broad money (M2),level,,M,2026-07-01,10371597.5,Rp billion,Bank In
 ID,cons_hf,m2,Broad money (M2),level,,M,2026-08-01,10447597.4,Rp billion,Bank Indonesia SEKI I.1,C2026-11
 ID,cons_hf,m2,Broad money (M2),level,,M,2026-09-01,10605267.5,Rp billion,Bank Indonesia SEKI I.1,C2026-11
 ID,cons_hf,m2,Broad money (M2),level,,M,2026-10-01,10698045.1,Rp billion,Bank Indonesia SEKI I.1,C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2010-02-01,98.41,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2010-05-01,102.35,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2010-08-01,98.12,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2010-11-01,101.11,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2011-02-01,101.86,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2011-05-01,105.02,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2011-08-01,105.56,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2011-11-01,103.94,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2012-02-01,103.62,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2012-05-01,107.16,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2012-08-01,107.27,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2012-11-01,115.47,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2013-02-01,112.93,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2013-05-01,114.41,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2013-08-01,115.0,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2013-11-01,117.2,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2014-02-01,116.91,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2014-05-01,119.21,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2014-08-01,121.64,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2014-11-01,123.68,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2015-02-01,122.82,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2015-05-01,125.47,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2015-08-01,126.51,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2015-11-01,129.56,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2016-02-01,127.89,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2016-05-01,131.76,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2016-08-01,132.67,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2016-11-01,132.28,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2017-02-01,133.59,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2017-05-01,136.88,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2017-08-01,139.91,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2017-11-01,139.06,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2018-02-01,140.75,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2018-05-01,139.18,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2018-08-01,145.29,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2018-11-01,146.45,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2019-02-01,147.02,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2019-05-01,144.21,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2019-08-01,151.61,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2019-11-01,151.76,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2020-02-01,148.15,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2020-05-01,115.75,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2020-08-01,131.81,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2020-11-01,138.74,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2021-02-01,140.92,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2021-05-01,141.43,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2021-08-01,145.18,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2021-11-01,147.13,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2022-02-01,143.52,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2022-05-01,144.27,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2022-08-01,155.61,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2022-11-01,154.28,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2023-02-01,148.6,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2023-05-01,146.35,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2023-08-01,159.73,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2023-11-01,157.4,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2024-02-01,152.79,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2024-05-01,150.54,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2024-08-01,161.17,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2024-11-01,163.53,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2025-02-01,157.44,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2025-05-01,157.15,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2025-08-01,165.73,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2025-11-01,170.47,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2026-02-01,160.5,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2026-05-01,165.52,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,ip_q,"Industrial production, quarterly average of the monthly index (dated mid-quarter)",level,,M,2026-08-01,174.47,"index, 2010 = 100",BPS (calculated),C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2010-02-01,371813.3,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2010-05-01,376831.9,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2010-08-01,381827.0,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2010-11-01,382288.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2011-02-01,388876.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2011-05-01,400406.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2011-08-01,409101.9,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2011-11-01,409067.1,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2012-02-01,411748.4,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2012-05-01,421984.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2012-08-01,430505.9,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2012-11-01,433548.4,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2013-02-01,430780.1,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2013-05-01,443932.4,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2013-08-01,445628.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2013-11-01,451620.9,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2014-02-01,449951.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2014-05-01,465493.4,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2014-08-01,468015.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2014-11-01,470796.3,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2015-02-01,468270.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2015-05-01,485053.0,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2015-08-01,489547.9,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2015-11-01,491661.8,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2016-02-01,490162.7,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2016-05-01,507478.3,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2016-08-01,511443.9,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2016-11-01,507792.0,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2017-02-01,511134.3,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2017-05-01,525246.7,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2017-08-01,536388.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2017-11-01,530696.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2018-02-01,534688.4,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2018-05-01,545680.9,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2018-08-01,559760.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2018-11-01,553238.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2019-02-01,555288.0,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2019-05-01,564913.0,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2019-08-01,582944.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2019-11-01,573522.3,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2020-02-01,566752.0,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2020-05-01,529988.8,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2020-08-01,557651.4,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2020-11-01,555528.1,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2021-02-01,558907.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2021-05-01,564865.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2021-08-01,578167.1,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2021-11-01,582881.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2022-02-01,587265.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2022-05-01,587497.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2022-08-01,606081.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2022-11-01,615758.3,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2023-02-01,613278.4,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2023-05-01,616158.3,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2023-08-01,637548.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2023-11-01,640814.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2024-02-01,638599.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2024-05-01,640486.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2024-08-01,667630.8,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2024-11-01,672137.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2025-02-01,667654.7,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2025-05-01,676884.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2025-08-01,704598.5,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2025-11-01,708448.6,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2026-02-01,701282.4,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2026-05-01,707462.7,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_va,"Manufacturing value added, real (dated mid-quarter)",level,,M,2026-08-01,745947.9,"Rp billion, 2010 prices",BPS GDP,C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2010-02-01,286629.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2010-05-01,288218.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2010-08-01,288165.8,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2010-11-01,289304.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2011-02-01,294557.0,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2011-05-01,300164.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2011-08-01,306741.1,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2011-11-01,305985.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2012-02-01,308712.0,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2012-05-01,312444.7,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2012-08-01,315912.2,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2012-11-01,319376.6,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2013-02-01,323486.8,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2013-05-01,328718.8,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2013-08-01,327968.1,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2013-11-01,332505.2,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2014-02-01,332554.2,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2014-05-01,337764.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2014-08-01,338497.2,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2014-11-01,342584.8,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2015-02-01,341291.4,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2015-05-01,346488.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2015-08-01,351037.8,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2015-11-01,354958.7,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2016-02-01,353528.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2016-05-01,357652.8,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2016-08-01,359116.6,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2016-11-01,360792.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2017-02-01,363973.6,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2017-05-01,365717.8,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2017-08-01,370479.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2017-11-01,363460.4,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2018-02-01,368733.5,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2018-05-01,372327.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2018-08-01,380419.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2018-11-01,381425.2,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2019-02-01,378090.1,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2019-05-01,377705.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2019-08-01,388655.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2019-11-01,388046.0,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2020-02-01,382577.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2020-05-01,342363.7,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2020-08-01,362086.7,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2020-11-01,366977.7,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2021-02-01,370221.6,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2021-05-01,371706.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2021-08-01,375783.5,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2021-11-01,392011.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2022-02-01,391511.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2022-05-01,387238.0,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2022-08-01,396477.4,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2022-11-01,408313.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2023-02-01,407091.4,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2023-05-01,406645.5,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2023-08-01,421073.8,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2023-11-01,423593.4,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2024-02-01,420314.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2024-05-01,419380.0,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2024-08-01,438565.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2024-11-01,441117.1,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2025-02-01,436191.3,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2025-05-01,442184.7,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2025-08-01,460677.6,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2025-11-01,461701.6,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2026-02-01,453526.0,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2026-05-01,457494.9,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
+ID,cons_hf,mfg_xfb,"Manufacturing value added excluding food and beverages, real (dated mid-quarter)",level,,M,2026-08-01,484722.6,"Rp billion, 2010 prices",BPS GDP (calculated),C2026-11
 ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-01-01,3806.0,thousand tonnes,GAPKI,C2026-11
 ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-02-01,3605.0,thousand tonnes,GAPKI,C2026-11
 ID,cons_hf,palm,"Palm oil production, CPO and PKO",level,,M,2020-03-01,3577.0,thousand tonnes,GAPKI,C2026-11

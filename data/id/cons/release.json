@@ -25,13 +25,13 @@
   "m2": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-09T04:48:30Z",
- "rows": 3749,
+ "processed_at": "2026-12-09T05:51:10Z",
+ "rows": 3950,
  "warnings": [
   "palm oil: CPO equal to the same month a year earlier in 2024-04, 2026-04, 2026-05, 2026-06 (as published by GAPKI)"
  ],
- "fingerprint": "1367ce61ad54c860",
- "long_rows": 3749,
+ "fingerprint": "15b62bb50278db6f",
+ "long_rows": 3950,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -47,7 +47,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-09T04:48:30Z"
+   "processed_at": "2026-12-09T05:51:10Z"
   }
  ]
 }
