@@ -240,13 +240,13 @@
   }
 
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
-  // colours: no orange (house style); neighbours in the rings alternate dark and light (red, light grey, navy, light
-  // red, blue, green, yellow). Navy is a partner here, so the total line is dark grey.
+  // colours: no orange (house style); neighbours in the rings alternate dark and light (red, light red, navy, light
+  // grey, blue, green, yellow). Navy is a partner here, so the total line is dark grey.
   const PARTNERS = [
     { key: 'us', name: 'US', color: RED },
-    { key: 'china', name: 'China', color: '#ADB5BD' },
+    { key: 'china', name: 'China', color: '#F1A9A0' },
     { key: 'asean', name: 'ASEAN', color: NAVY },
-    { key: 'eu', name: 'EU', color: '#F1A9A0' },
+    { key: 'eu', name: 'EU', color: '#ADB5BD' },
     { key: 'japan', name: 'Japan', color: BLUE },
     { key: 'rest_asia', name: 'Rest of Asia', color: '#92D050' },
     { key: 'row', name: 'RoW', color: '#FFC000' },
