@@ -1,15 +1,19 @@
 {
- "code": "M2026-12-188221",
+ "code": "M2026-12-63ff07",
  "label": "Latest: GDP 2026-07, CPI 2026-10, unemployment 2026-07, balance of payments 2026-07, reserves 2026-11",
- "processed_at": "2026-12-10T01:25:45Z",
- "rows": 4734,
+ "processed_at": "2026-12-10T15:01:31Z",
+ "rows": 6571,
  "warnings": [],
- "fingerprint": "188221ab7db7e193",
- "long_rows": 4734,
+ "fingerprint": "63ff074ffa21da2f",
+ "long_rows": 6571,
  "history": [
   {
    "code": "M2026-12-188221",
    "processed_at": "2026-12-10T01:25:45Z"
+  },
+  {
+   "code": "M2026-12-63ff07",
+   "processed_at": "2026-12-10T15:01:31Z"
   }
  ]
 }

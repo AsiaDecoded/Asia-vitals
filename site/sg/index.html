@@ -214,6 +214,9 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 #m-macro-table td.a-ind { text-align: left; padding-right: 10px; }
 #m-macro-table td.a-ind.a-sub { padding-left: 20px; }
 #m-macro-table td.a-unit { color: var(--ad-ink, var(--color-fg-muted)); padding-right: 8px; }
+#m-macro-table tr.a-grp td { font-weight: 700; padding-top: 12px; color: var(--ad-ink, var(--color-fg-muted)); cursor: pointer; user-select: none; text-align: left; }
+#m-macro-table tr.a-grp td::before { content: "▾"; display: inline-block; width: 1.1em; }
+#m-macro-table tr.a-grp.a-closed td::before { content: "▸"; }
 #m-macro-table .m-sp { padding: 1px 8px; line-height: 0; }
 #m-macro-table thead .m-sp { line-height: normal; text-align: center; }
 #m-macro-table .m-sp svg { display: block; }
@@ -246,35 +249,45 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
         <table id="m-macro-table" data-source="sg_macro">
           <thead><tr><th></th><th class="a-unit"></th><th class="m-sp"><span data-c="period"></span></th><th class="m-latest" colspan="2" style="text-align: center">Latest</th><th class="m-num">Change on previous print</th><th class="m-num">Typical range*</th></tr></thead>
           <tbody>
+            <tr class="a-grp"><td colspan="7">Economic activity</td></tr>
             <tr data-k="gdp_nom"><td class="a-ind">Nominal GDP growth</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="gdp"><td class="a-ind">Real GDP growth</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="gva"><td class="a-ind">Real GVA growth</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="mfg"><td class="a-ind a-sub">Manufacturing</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="cons"><td class="a-ind a-sub">Construction</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="serv"><td class="a-ind a-sub">Services</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="unemp"><td class="a-ind">Unemployment rate (SA)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="layoffs"><td class="a-ind">Retrenchments</td><td class="a-unit">Persons</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr class="a-grp"><td colspan="7">Monetary</td></tr>
             <tr data-k="cpi"><td class="a-ind">CPI</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="core"><td class="a-ind">MAS core inflation</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
-            <tr data-k="unemp"><td class="a-ind">Unemployment rate (SA)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr class="a-grp"><td colspan="7">Fiscal</td></tr>
             <tr data-k="gg_bal"><td class="a-ind">General govt budget balance (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="gg_debt"><td class="a-ind">General govt debt (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
-            <tr data-k="tb"><td class="a-ind">Goods trade balance (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr class="a-grp"><td colspan="7">External</td></tr>
+            <tr data-k="x_nom"><td class="a-ind">Export growth</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="m_nom"><td class="a-ind">Import growth</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="tb"><td class="a-ind">Trade balance (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="ca"><td class="a-ind">Current account balance (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="reserves"><td class="a-ind">FX reserves</td><td class="a-unit">US$ bn</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
-            <tr data-k="ext_debt"><td class="a-ind">Gross external debt (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="ext_debt"><td class="a-ind">External debt (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr class="a-grp"><td colspan="7">Markets</td></tr>
             <tr data-k="sti"><td class="a-ind">STI</td><td class="a-unit">Index</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="y10"><td class="a-ind">10-year bond yield</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="ust10"><td class="a-ind">10-year UST yield</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
             <tr data-k="usdsgd"><td class="a-ind">USD/SGD</td><td class="a-unit">S$</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
           </tbody>
         </table>
       </div>
       <p class="jg-note" id="m-macro-range" style="margin: 4px 0 0">* Typical range: the 15th to 85th percentile of the prints in the 10 years before the latest print. The lowest 15% and highest 15% of prints are left out.</p>
       <p class="jg-note" id="m-macro-prov" style="margin: 0" hidden>** Provisional.</p>
-      <div class="ad-foot"><span>Source: SingStat, MAS, MOM, BIS, IMF, CNBC, Asia Decoded calculations</span><span class="ad-brand">Asia Decoded</span></div>
+      <div class="ad-foot"><span>Source: SingStat, MAS, MOM, Enterprise Singapore, BIS, IMF, US Treasury, CNBC</span><span class="ad-brand">Asia Decoded</span></div>
     </section>
 
     <section class="jg-card ad-notes" id="economy-notes">
       <h2>Notes</h2>
       <ol>
-        <li><b>Singapore macro indicators:</b> each row at the frequency its series is published: its prints over the last 36 months, the typical range, the latest print and the change on the print before. Nominal and real GDP, manufacturing, construction and services producing industries: SingStat quarterly national accounts, growth on a year earlier as published (M015631). CPI: SingStat, all items, % y/y as published. MAS core inflation: MAS, % y/y as published. Unemployment rate: Ministry of Manpower, total, seasonally adjusted, end of quarter (SingStat M182342). General government budget balance and debt: IMF World Economic Outlook (net lending/borrowing, gross debt), annual, actual years only. Goods trade balance and current account balance: SingStat balance of payments (M060171), divided by the quarter&rsquo;s nominal GDP, not seasonally adjusted (M015651) (calculated). FX reserves: MAS official foreign reserves at month-end, US$ (SingStat M701211). Gross external debt: SingStat external debt statistics (M060221) at the end of the quarter, divided by the last four quarters&rsquo; nominal GDP (calculated). STI: Straits Times Index, the last close of each month and the latest close for the month in progress (CNBC; not an official source). 10-year bond yield: Singapore Government Securities 10-year bond yield, month-end (MAS, via SingStat M700071). USD/SGD: Singapore dollars per US dollar, the last rate of each month and the latest rate for the month in progress (BIS). Singapore has no policy interest rate (MAS sets monetary policy through the exchange rate), so the table has no policy-rate row.</li>
+        <li><b>Singapore macro indicators:</b> each row at the frequency its series is published: its prints over the last 36 months, the typical range, the latest print and the change on the print before. Nominal and real GDP, real GVA (gross value added at basic prices), manufacturing, construction and services (services producing industries): SingStat quarterly national accounts, growth on a year earlier as published (M015631). Unemployment rate: Ministry of Manpower, total, seasonally adjusted, end of quarter (SingStat M182342). Retrenchments: Ministry of Manpower, retrenched employees, persons a quarter (SingStat M183911). CPI: SingStat, all items, % y/y as published. MAS core inflation: MAS, % y/y as published. Singapore has no policy interest rate (MAS sets monetary policy through the exchange rate), so there is no policy-rate row. General government budget balance and debt: IMF World Economic Outlook (net lending/borrowing, gross debt), annual, actual years only. Export and import growth: total merchandise exports and imports in Singapore dollars (Enterprise Singapore, via SingStat M451001), against the same month a year earlier (calculated). Trade balance: the goods balance in the balance of payments (SingStat M060171), divided by the quarter&rsquo;s nominal GDP, not seasonally adjusted (M015651) (calculated). Current account balance: SingStat balance of payments (M060171), divided by the same GDP (calculated). FX reserves: MAS official foreign reserves at month-end, US$ (SingStat M701211). External debt: SingStat gross external debt (M060221) at the end of the quarter, divided by the last four quarters&rsquo; nominal GDP (calculated). STI: Straits Times Index, the last close of each month and the latest close for the month in progress (CNBC; not an official source). 10-year bond yield: Singapore Government Securities 10-year bond yield, month-end (MAS, via SingStat M700071). 10-year UST yield: the 10-year rate on the US Treasury&rsquo;s daily par yield curve, last quote of each month and the latest for the month in progress. USD/SGD: Singapore dollars per US dollar, the last rate of each month and the latest rate for the month in progress (BIS).</li>
       </ol>
     </section>
   </section>
@@ -1335,6 +1348,19 @@ dash.calc('expenditure_latest', {
     if (fn) fn.hidden = !anyProv;
   }
 
+  // Collapsible sections: a click (or Enter/Space) on a group heading row hides or shows the rows down to the next
+  // heading. Only class, hidden, tabindex and aria-expanded are set; the headings stay in the page's HTML.
+  document.querySelectorAll('#m-macro-table tr.a-grp').forEach((g) => {
+    const cell = g.cells[0]; if (!cell) return;
+    cell.tabIndex = 0; cell.setAttribute('aria-expanded', 'true');
+    const toggle = () => {
+      const closed = g.classList.toggle('a-closed');
+      cell.setAttribute('aria-expanded', String(!closed));
+      for (let r = g.nextElementSibling; r && !r.classList.contains('a-grp'); r = r.nextElementSibling) r.hidden = closed;
+    };
+    cell.addEventListener('click', toggle);
+    cell.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
   J.redrawEconomy = table;
   dash.onData(table);
 })();

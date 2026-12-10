@@ -2,13 +2,17 @@
 series, each at the frequency it is published, for the sparkline table. Modelled on id_macro.
 
 Read from this repo's own files (their sources run first):
-  GDP (SingStat, quarterly; data/sg/gdp/sg_gdp.csv): nominal and real GDP y/y, and real y/y of manufacturing,
-    construction and services producing industries, as published (M015631).
+  GDP (SingStat, quarterly; data/sg/gdp/sg_gdp.csv): nominal and real GDP y/y, and real y/y of gross value added
+    at basic prices, manufacturing, construction and services producing industries, as published (M015631).
+  Merchandise exports and imports (Enterprise Singapore via SingStat M451001, S$; data/asia/trade/asia_trade.csv,
+    source trade_sg), monthly: y/y on the same month a year earlier (CALCULATED, as on the Indonesia table).
+  10-year US Treasury yield (US Treasury daily par yield curve; data/id/macro/id_ust10_daily.csv, kept by id_macro).
   CPI y/y, all items and MAS core (data/sg/cpi/sg_cpi.csv), monthly, as published.
   Straits Times Index (data/asia/eq/asia_eq_daily.csv, CNBC via eq_yahoo; not an official source) and S$ per US$
     (BIS; data/sg/fx/sg_fx_daily.csv): last close of each month (latest month: latest day).
 Downloaded here (SingStat Table Builder, IMF API):
   M182342 total unemployment rate, seasonally adjusted, quarterly (end of period), as published.
+  M183911 retrenched employees, total, quarterly, persons (Ministry of Manpower), as published.
   M700071 10-year Singapore Government Securities bond yield, month-end, as published.
   M701211 official foreign reserves, US$ million, month-end, shown in US$ billion.
   M060171 balance of payments, quarterly, S$ million: goods balance and current account balance, each divided by
@@ -37,7 +41,7 @@ DESCRIPTION = "Singapore macro table: headline series at published frequency"
 OUT = DATA / "sg" / "macro"
 RAWDIR = RAW / "sg" / "macro"
 WEO = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/SGP.{code}.A?attributes=all"
-TABLES = ["M182342", "M700071", "M701211", "M060171", "M060221"]
+TABLES = ["M182342", "M183911", "M700071", "M701211", "M060171", "M060221"]
 QM = {"1Q": "01", "2Q": "04", "3Q": "07", "4Q": "10"}
 MON = {m: i + 1 for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
 
@@ -45,23 +49,28 @@ MON = {m: i + 1 for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 META = {
     "gdp_nom": ("Nominal GDP", "% y/y", "yoy", "up", 1),
     "gdp": ("Real GDP", "% y/y", "yoy", "up", 1),
+    "gva": ("Real gross value added", "% y/y", "yoy", "up", 1),
     "mfg": ("Manufacturing", "% y/y", "yoy", "up", 1),
     "cons": ("Construction", "% y/y", "yoy", "up", 1),
     "serv": ("Services producing industries", "% y/y", "yoy", "up", 1),
     "cpi": ("CPI", "% y/y", "yoy", "none", 1),
     "core": ("MAS core inflation", "% y/y", "yoy", "none", 1),
     "unemp": ("Unemployment rate", "%", "pct", "down", 1),
+    "layoffs": ("Retrenchments", "Persons", "level", "down", 0),
     "gg_bal": ("General government balance", "% of GDP", "pct", "up", 1),
     "gg_debt": ("General government debt", "% of GDP", "pct", "down", 1),
+    "x_nom": ("Merchandise exports, S$", "% y/y", "yoy", "up", 1),
+    "m_nom": ("Merchandise imports, S$", "% y/y", "yoy", "none", 1),
     "tb": ("Goods balance", "% of GDP", "pct", "up", 1),
     "ca": ("Current account balance", "% of GDP", "pct", "up", 1),
     "reserves": ("Official foreign reserves", "US$ bn", "level", "up", 1),
     "ext_debt": ("Gross external debt", "% of GDP", "pct", "down", 0),
     "sti": ("Straits Times Index", "Index", "level", "up", 0),
     "y10": ("10-year government bond yield", "%", "pct", "none", 2),
+    "ust10": ("10-year US Treasury yield", "%", "pct", "none", 2),
     "usdsgd": ("S$ per US$", "S$", "level", "none", 4),
 }
-INDUSTRY = {"gdp": "GDP", "mfg": "Manufacturing", "cons": "Construction", "serv": "Services producing industries"}
+INDUSTRY = {"gdp": "GDP", "gva": "Gross value added at basic prices", "mfg": "Manufacturing", "cons": "Construction", "serv": "Services producing industries"}
 
 
 def rows_of(path):
@@ -155,9 +164,21 @@ def update(force=False, from_dir=None, **_):
 
     for k, path, col, filt, src in [
             ("sti", DATA / "asia" / "eq" / "asia_eq_daily.csv", "close", lambda r: r["economy"] == "SG", "CNBC (SGX)"),
+            ("ust10", DATA / "id" / "macro" / "id_ust10_daily.csv", "y10", None, "US Treasury"),
             ("usdsgd", DATA / "sg" / "fx" / "sg_fx_daily.csv", "rate", None, "BIS")]:
         for ym, (d, v) in sorted(month_end(path, col, filt).items()):
             pts.append((k, "M", f"{ym}-01", v, f"as of {d}", src, "published"))
+
+    # merchandise trade, S$, monthly: y/y on the same month a year earlier (calculated)
+    tr = {"exports": {}, "imports": {}}
+    for r in rows_of(DATA / "asia" / "trade" / "asia_trade.csv"):
+        if r["economy"] == "SG" and r["partner"] == "WLD" and r["product"] == "TOTAL" and r["flow"] in tr and num(r["value"]) is not None:
+            tr[r["flow"]][r["date"]] = num(r["value"])
+    for k, flow in (("x_nom", "exports"), ("m_nom", "imports")):
+        for d, v in sorted(tr[flow].items()):
+            ago = tr[flow].get(f"{int(d[:4]) - 1}{d[4:]}")
+            if ago:
+                pts.append((k, "M", d, (v / ago - 1) * 100, "", "Enterprise Singapore via SingStat", "calculated"))
 
     # SingStat tables
     if from_dir:
@@ -165,17 +186,20 @@ def update(force=False, from_dir=None, **_):
     else:
         tb = {t: singstat.table(t) for t in TABLES}
     un = row(tb["M182342"], lambda r: r["rowText"].lower().startswith("total unemployment rate"))
+    lay = row(tb["M183911"], lambda r: r["seriesNo"] == "1")
     y10 = row(tb["M700071"], lambda r: "10-year bond yield" in r["rowText"].lower())
     res = row(tb["M701211"], lambda r: r["seriesNo"] == "1")
     ca = row(tb["M060171"], lambda r: r["seriesNo"] == "1.1")
     gb = row(tb["M060171"], lambda r: r["seriesNo"] == "1.1.1")
     ed = row(tb["M060221"], lambda r: r["seriesNo"] == "1")
-    for name, s in [("unemployment (M182342)", un), ("10-year yield (M700071)", y10), ("reserves (M701211)", res),
+    for name, s in [("unemployment (M182342)", un), ("retrenchments (M183911 1)", lay), ("10-year yield (M700071)", y10), ("reserves (M701211)", res),
                     ("current account (M060171 1.1)", ca), ("goods balance (M060171 1.1.1)", gb), ("external debt (M060221 1)", ed)]:
         if len(s) < 20:
             errors.append(f"{name}: {len(s)} observations")
     for d, v in sorted(un.items()):
         pts.append(("unemp", "Q", d, v, "", "MOM via SingStat", "published"))
+    for d, v in sorted(lay.items()):
+        pts.append(("layoffs", "Q", d, v, "", "MOM via SingStat", "published"))
     for d, v in sorted(y10.items()):
         pts.append(("y10", "M", d, v, "", "MAS via SingStat", "published"))
     for d, v in sorted(res.items()):
