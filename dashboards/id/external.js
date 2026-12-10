@@ -3,10 +3,12 @@
 //           exports_total and imports_total); y/y calculated here.
 //   e-vol   export and import volumes, % y/y, monthly: BPS's volumes in thousand tonnes (same dataset, series
 //           exports_total_vol and imports_total_vol); y/y and its 3-month moving average (toggle) calculated here.
-//   e-dest  exports, imports or the trade balance by partner (toggle): y/y lines for exports and imports; for the
-//           balance, stacked bars of each partner's balance in US$ billion (RoW at the bottom) and the total as a
-//           line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's "Asia and Middle East" less ASEAN,
-//           Japan and China) and RoW (the total less all of these). Dataset id_trade_partner.
+//   e-dest  exports, imports or the trade balance by partner (toggle), each a 3-month moving average (calculated):
+//           y/y lines for exports and imports; for the balance, stacked bars of each partner's balance in US$ billion
+//           (RoW at the bottom) and the total as a line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's
+//           "Asia and Middle East" less ASEAN, Japan and China) and RoW (the total less all of these). Dataset
+//           id_trade_partner.
+//   e-pie   partner shares of exports or imports (toggle), two rings: latest 6 months inside, latest 12 months outside.
 //   e-bal   goods, services, goods-and-services and current account balances, % of GDP, quarterly (dataset
 //           id_ext_bop: balance of payments, SEKI V.1; the current account ratio is BI's, the others calculated in
 //           the pipeline on GDP in US$).
@@ -251,14 +253,17 @@
     const P = partners();
     if (!ready('e-dest', P)) return;
     const f = J.state.eDest, F = P[f] || {};
+    // every view is a 3-month moving average (calculated): of the monthly balance in US$ bn, or of the y/y rates
     if (f === 'balance') {
-      const parts = PARTNERS.map((p) => ({ ...p, bar: true, z: p.key === 'row' ? 0 : 1, dec: 2, rows: (F[p.key] || []).map((r) => ({ date: r.date, v: r.v / 1000 })) }));
-      const total = { key: 'total', name: 'Total', color: NAVY, top: true, dec: 2, rows: (F.total || []).map((r) => ({ date: r.date, v: r.v / 1000 })) };
-      chart('e-dest', { off: 'e-dest-bal', unit: 'US$ bn', zero: true, aria: 'Goods trade balance by partner', series: parts.concat([total]) });
+      const bn = (k) => ma3((F[k] || []).map((r) => ({ date: r.date, v: r.v / 1000 })));
+      const parts = PARTNERS.map((p) => ({ ...p, bar: true, z: p.key === 'row' ? 0 : 1, dec: 2, rows: bn(p.key) }));
+      const total = { key: 'total', name: 'Total', color: NAVY, top: true, dec: 2, rows: bn('total') };
+      chart('e-dest', { off: 'e-dest-bal', unit: 'US$ bn, 3-month moving average', zero: true, aria: 'Goods trade balance by partner, 3-month moving average', series: parts.concat([total]) });
       return;
     }
-    chart('e-dest', { off: 'e-dest-yoy', unit: '% y/y', zero: true, aria: `Goods ${f} by partner, year-on-year growth`,
-      series: PARTNERS.map((p) => ({ ...p, suf: '%', rows: pick(F[p.key] || [], 'yoy') })).concat([{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: pick(F.total || [], 'yoy') }]) });
+    const g = (k) => ma3(pick(F[k] || [], 'yoy'));
+    chart('e-dest', { off: 'e-dest-yoy', unit: '% y/y, 3-month moving average', zero: true, aria: `Goods ${f} by partner, year-on-year growth, 3-month moving average`,
+      series: PARTNERS.map((p) => ({ ...p, suf: '%', rows: g(p.key) })).concat([{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: g('total') }]) });
   }
   (() => {
     const el = document.getElementById('e-dest-seg'); if (!el) return;
@@ -279,6 +284,63 @@
       dash.draw(`${id}-chart`);
     });
   });
+
+  // Partner shares of exports or imports (toggle), two rings: inner = the latest 6 months, outer = the latest 12
+  // months (each partner's US$ total over the period / the total, calculated). Slices in legend order, from 12 o'clock.
+  J.state.ePie = J.state.ePie || 'exports';
+  const LIGHT = ['#92D050', '#ADB5BD', '#FFC000'];      // slice colours that take dark labels
+  function pieChart() {
+    const P = partners();
+    if (!ready('e-pie', P)) return;
+    const box = document.getElementById('e-pie-chart'), f = J.state.ePie, F = P[f] || {};
+    const lg = document.getElementById('e-pie-legend');
+    if (lg) {
+      lg.replaceChildren();
+      PARTNERS.forEach((p) => { const sp = document.createElement('span'), mk = document.createElement('span'); mk.className = 'sw'; mk.style.background = p.color; sp.append(mk, document.createTextNode(p.name)); lg.appendChild(sp); });
+    }
+    box.replaceChildren();
+    const tot = F.total || [];
+    if (tot.length < 12) return;
+    const last = mi(tot[tot.length - 1].date);
+    const name = (i) => `${MON[i % 12]} ${Math.floor(i / 12)}`;
+    const ring = (n) => {
+      const sum = (k) => d3.sum((F[k] || []).filter((r) => mi(r.date) > last - n), (r) => r.v), all = sum('total');
+      return { n, period: `${name(last - n + 1)} to ${name(last)}`, parts: PARTNERS.map((p) => ({ ...p, v: (sum(p.key) / all) * 100 })) };
+    };
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, b: 8 };
+    if (W < 120) return;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart').attr('role', 'img')
+      .attr('aria-label', `Partner shares of goods ${f}: latest 6 months (inner ring) and latest 12 months (outer ring)`);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text(`% of ${f}`);
+    const R = Math.min(W / 2 - 10, (H - m.t - m.b) / 2), cx = W / 2, cy = m.t + (H - m.t - m.b) / 2;
+    const g = svg.append('g').attr('transform', `translate(${cx},${cy})`);
+    const card = document.getElementById('e-pie'), tip = J.tip(card);
+    const pie = d3.pie().sort(null).value((d) => d.v);
+    const labels = [];
+    [[ring(6), 0.42 * R, 0.68 * R], [ring(12), 0.72 * R, R]].forEach(([rg, r0, r1]) => {
+      const arc = d3.arc().innerRadius(r0).outerRadius(r1);
+      g.append('g').selectAll('path').data(pie(rg.parts)).join('path').attr('d', arc).attr('fill', (d) => d.data.color).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1)
+        .on('mousemove', (ev, d) => { const cr = card.getBoundingClientRect(); J.showTip(card, tip, rg.period, [[d.data.color, `${d.data.name}: `, `${d3.format('.1f')(d.data.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top); })
+        .on('mouseleave', () => { tip.style.display = 'none'; });
+      // shares of 7% or more are labelled inside their slice
+      pie(rg.parts).filter((d) => d.data.v >= 7).forEach((d) => { const [x, y] = arc.centroid(d); labels.push({ x, y, t: d3.format('.0f')(d.data.v), dark: LIGHT.includes(d.data.color) }); });
+    });
+    const tx = g.append('g').attr('text-anchor', 'middle').attr('pointer-events', 'none');
+    labels.forEach((l) => tx.append('text').attr('x', l.x).attr('y', l.y).attr('dy', '0.35em').attr('data-c', l.dark ? INK : '#FFFFFF').text(l.t));
+    tx.append('text').attr('y', -4).text('Inner: 6 months');
+    tx.append('text').attr('y', 12).text('Outer: 12 months');
+    ink(svg);
+    tx.selectAll('text[data-c]').each(function () { d3.select(this).style('fill', this.getAttribute('data-c')); });
+  }
+  (() => {
+    const el = document.getElementById('e-pie-seg'); if (!el) return;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      J.state.ePie = b.dataset.f;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dash.draw('e-pie-chart');
+    });
+  })();
 
   function balChart() {
     const B = bop();
@@ -315,6 +377,7 @@
   J.drawing('e-val-chart', valChart);
   J.drawing('e-vol-chart', volChart);
   J.drawing('e-dest-chart', destChart);
+  J.drawing('e-pie-chart', pieChart);
   J.drawing('e-bal-chart', balChart);
   J.drawing('e-res-chart', resChart);
   J.drawing('e-fdi-chart', fdiChart);
