@@ -17,8 +17,7 @@ figures online for those years). Import volumes start with the WebAPI in January
 
 Annual volumes (series exports_vol_annual, imports_vol_annual, dated 1 January of the year), thousand tonnes, as
 published: exports from the total row of static table 1009 (by destination, from 2000); imports from the total row
-of variable 1493 (by SITC group, from 2010), and from variable 1837 (by use of goods) for earlier years where it
-agrees with 1493.
+of variable 1837 (by use of goods, from 1989).
 
 Checks against the press release: the title of each monthly release states exports and imports in US$ billion
 (two decimals); the latest month must round to those. Releases: monthly, about the 1st to the 15th of the
@@ -163,8 +162,8 @@ def _idn(s):
 def annual_volumes():
     """Annual export and import volumes, thousand tonnes, as published by BPS: ({year: value}, {year: value}, notes).
     Exports: the total row of static table 1009 (export volume by destination, from 2000). Imports: the total row of
-    variable 1493 (import volume by SITC group), extended back with variable 1837 (import volume by use of goods)
-    for earlier years if that table has a total that agrees with 1493 where both exist (within 0.5%)."""
+    variable 1837 (import volume by use of goods, from 1989), which equals the sum of the monthly series in every
+    full year; variable 1493 (by SITC group, from 2010) is read only to report where it differs (2021 and 2022)."""
     import html  # noqa: PLC0415
     notes = []
     d = bps.call("view/model/statictable/domain/0000/id/1009/lang/ind")
@@ -192,17 +191,15 @@ def annual_volumes():
             if re.match(r"(?i)^(jumlah|total)\b", lab) and (r.get("unit") or "").lower().replace(" ", "") == "ributon" and r.get("value") is not None:
                 out[int(r["year"])] = float(r["value"])
         return out, sorted(labels)
-    im, _ = totals(1493)
-    use, labels = totals(1837)
-    if use:
-        both = sorted(set(use) & set(im))
-        off = [y for y in both if abs(use[y] / im[y] - 1) > 0.005]
-        early = sorted(y for y in use if y < min(im)) if im else []
-        notes.append(f"variable 1837 (imports by use) total: {min(use)}-{max(use)}; differs from 1493 in {off or 'no year'}; years before 1493: {early or 'none'}")
-        if early and not off:
-            im.update({y: use[y] for y in early})
+    im, labels = totals(1837)
+    sitc, _ = totals(1493)
+    if not im:
+        notes.append(f"variable 1837 (imports by use): no total row ({labels[:6]}); variable 1493 used instead")
+        im = sitc
     else:
-        notes.append(f"variable 1837 (imports by use): no total row; rows: {labels[:12]}")
+        off = [f"{y}: {im[y]:,.0f} vs {sitc[y]:,.0f}" for y in sorted(set(im) & set(sitc)) if abs(sitc[y] / im[y] - 1) > 0.005]
+        if off:
+            notes.append(f"import volume: the SITC table (1493) differs from the by-use table (1837, used) in {off}")
     return ex, im, notes
 
 
