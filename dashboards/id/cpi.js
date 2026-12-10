@@ -87,8 +87,6 @@ dash.calc('cpi_ctab', {
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const mLabel = (d) => (d ? MONTHS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '');
   const visible = () => !document.getElementById('inflation').hidden;
-  const pct = (v) => (v == null ? '—' : J.f1(v) + '%');
-  const pct2 = (v) => (v == null ? '—' : d3.format('.2f')(v) + '%');
   const failed = (st) => st === 'error' || st === 'connect' || st === 'declined';
   const C = J.PAL;
   const NAMES = { all: 'CPI', core: 'Core', administered: 'Administered prices', volatile: 'Volatile food', energy: 'Energy', food_component: 'Food (bahan makanan)' };
@@ -105,27 +103,11 @@ dash.calc('cpi_ctab', {
   seg('cpi-grp-seg', 'grp');
   seg('cpi-comp-seg', 'comp');
 
-  function legend(id, series) {
-    const el = document.getElementById(id);
-    el.replaceChildren();
-    series.forEach((s) => {
-      const span = document.createElement('span'); const ln = document.createElement('span');
-      ln.className = s.bar ? 'sw' : 'ln'; ln.style.background = s.color;
-      span.append(ln, document.createTextNode(s.name)); el.appendChild(span);
-    });
-  }
-
-  // Wide rows by date from several datasets: pick = [[name, dataset rows, series, measure]].
-  function wide(pick, id, keep) {
-    const by = new Map();
-    pick.forEach(([name, rows, series, meas]) => rows.forEach((r) => {
-      if (r.series !== series || r[meas] == null) return;
-      if (!by.has(r.date)) by.set(r.date, { date: r.date });
-      by.get(r.date)[name] = r[meas];
-    }));
-    const out = Array.from(by.values()).filter(keep || (() => true)).sort((a, b) => (a.date < b.date ? -1 : 1));
-    return J.slice(out, id);
-  }
+  // Rows {date, v} of one series and measure, in date order.
+  const pts = (rows, series, meas) => rows.filter((r) => r.series === series && r[meas] != null).map((r) => ({ date: r.date, v: r[meas] }))
+    .sort((p, q) => (p.date < q.date ? -1 : 1));
+  const BLUE = '#0C84FF', RED = '#BD1B21', NAVY = '#1A2564', YELLOW = '#FFC000', GREEN = '#92D050', PURPLE = '#7030A0';
+  const title = (id) => document.querySelector(`#${id} h2`).textContent;
 
   // Load the datasets a chart needs; null (and the box cleared or marked failed) until all are ready.
   function ready(box, ids) {
@@ -135,167 +117,38 @@ dash.calc('cpi_ctab', {
     return ds.map((d) => d.data);
   }
 
-  function xAxisBand(svg, rows, x, ml, W, H) {
-    const years = Array.from(new Set(rows.map((r) => r.date.slice(0, 4))));
-    let xt, xf;
-    if (years.length <= 3) {
-      const every = rows.length > 18 ? 3 : rows.length > 9 ? 2 : 1;
-      xt = rows.map((r) => r.date).filter((d) => (+d.slice(5, 7) - 1) % every === 0);
-      xf = (d) => `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`;
-    } else {
-      const step = [1, 2, 5, 10].find((n) => years.length / n <= Math.max(1, (W - ml) / 56)) || 10;
-      xt = rows.map((r) => r.date).filter((d) => d.slice(5, 7) === '01' && +d.slice(0, 4) % step === 0);
-      xf = (d) => d.slice(0, 4);
-    }
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(xt).tickSize(0).tickFormat(xf)));
+  // The charts below are drawn by the house chart frame (J.chart, in external.js).
+  // Lines, % y/y. series = [{ key, name, color, rows(datasets...) }].
+  function lineChart(cardId, ids, series) {
+    const ds = ready(document.getElementById(cardId + '-chart'), ids); if (!ds) return;
+    J.chart(cardId, { unit: '% y/y', zero: true, aria: title(cardId),
+      series: series.map((s) => ({ key: s.key, name: s.name, color: s.color, suf: '%', rows: s.rows(...ds) })) });
   }
 
-  // Line chart.
-  function lineChart(cardId, ids, series, rowsOf, H = 280) {
-    const box = document.getElementById(cardId + '-chart');
-    H = J.H(box, H);
-    const ds = ready(box, ids); if (!ds) return;
-    const rows = rowsOf(...ds);
-    if (!rows.length) { box.replaceChildren(); return; }
-    const keys = series.map((s) => s.key);
-    const W = box.clientWidth;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const vals = rows.flatMap((r) => keys.map((k) => r[k])).filter((v) => v != null);
-    const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [H - 24, 10]).nice(8);
-    const ticks = y.ticks(5);
-    const fmt = d3.format(ticks.some((v) => !Number.isInteger(v)) ? '.1f' : '.0f');
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    const x = d3.scaleUtc([J.date(rows[0].date), J.date(rows[rows.length - 1].date)], [ml, W - 8]);
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    const xax = d3.axisBottom(x).tickSize(0);
-    if (rows.length <= 36) xax.ticks(d3.utcMonth.every(rows.length > 18 ? 3 : rows.length > 9 ? 2 : 1)).tickFormat(d3.utcFormat('%b %y'));
-    else xax.ticks(Math.max(2, Math.round((W - ml) / 70))).tickFormat(d3.utcFormat('%Y'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(xax));
-    series.forEach((s) => {
-      svg.append('path').attr('d', d3.line().defined((r) => r[s.key] != null).x((r) => x(J.date(r.date))).y((r) => y(r[s.key]))(rows))
-        .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
-    });
-    legend(cardId + '-legend', series);
-    const card = document.getElementById(cardId), tip = J.tip(card);
-    const rule = svg.append('line').attr('y1', 8).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-reference)').attr('display', 'none');
-    const dots = series.map((s) => svg.append('circle').attr('r', 3.5).attr('fill', s.color).attr('display', 'none'));
-    const bis = d3.bisector((r) => J.date(r.date)).center;
-    svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const r = rows[bis(rows, x.invert(d3.pointer(ev)[0]))];
-        const px = x(J.date(r.date));
-        rule.attr('display', null).attr('x1', px).attr('x2', px);
-        dots.forEach((d, i) => (r[series[i].key] == null ? d.attr('display', 'none') : d.attr('display', null).attr('cx', px).attr('cy', y(r[series[i].key]))));
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, mLabel(r.date), series.map((s) => [s.color, s.name, pct(r[s.key])]), ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { rule.attr('display', 'none'); dots.forEach((d) => d.attr('display', 'none')); tip.style.display = 'none'; });
-  }
-
-  // Line (left axis) and bars (right axis, or the same axis) with the zero lines aligned.
-  function barLine(cardId, ids, line, bar, rowsOf, H = 280) {
-    const box = document.getElementById(cardId + '-chart');
-    H = J.H(box, H);
-    const ds = ready(box, ids); if (!ds) return;
-    const rows = rowsOf(...ds);
-    if (!rows.length) { box.replaceChildren(); return; }
-    const W = box.clientWidth;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const yv = rows.map((r) => r[line.key]).filter((v) => v != null), mv = rows.map((r) => r[bar.key]).filter((v) => v != null);
-    const ext = (v) => [Math.min(0, d3.min(v) ?? 0), Math.max(0, d3.max(v) ?? 0)];
-    const [ylo, yhi] = ext(yv), [mlo, mhi] = ext(mv);
-    const k = line.sameAxis || !yv.length ? 1 : Math.max(Math.abs(ylo), yhi, 0.1) / Math.max(Math.abs(mlo), mhi, 0.05);
-    const y = d3.scaleLinear([Math.min(ylo, mlo * k), Math.max(yhi, mhi * k)], [H - 24, 10]).nice();
-    const yR = d3.scaleLinear(y.domain().map((v) => v / k), y.range());
-    const ticks = y.ticks(5), rticks = yR.ticks(5);
-    const fmtOf = (t) => d3.format(t.some((v) => !Number.isInteger(v)) ? '.1f' : '.0f');
-    const fmt = fmtOf(ticks), rfmt = fmtOf(rticks);
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    const mr = line.sameAxis ? 8 : J.textWidth(svg, rticks.map(rfmt)) + 10;
-    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - mr]).padding(0.2);
-    const cx = (d) => x(d) + x.bandwidth() / 2;
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    if (!line.sameAxis) J.axisStyle(svg.append('g').attr('transform', `translate(${W - mr + 4},0)`).call(d3.axisRight(yR).tickValues(rticks).tickSize(0).tickFormat(rfmt)));
-    xAxisBand(svg, rows, x, ml, W, H);
-    svg.append('g').selectAll('rect').data(rows.filter((r) => r[bar.key] != null)).join('rect')
-      .attr('x', (r) => x(r.date)).attr('width', x.bandwidth())
-      .attr('y', (r) => yR(Math.max(0, r[bar.key]))).attr('height', (r) => Math.max(0.5, Math.abs(yR(r[bar.key]) - yR(0))))
-      .attr('fill', bar.color);
-    svg.append('path').attr('d', d3.line().defined((r) => r[line.key] != null).x((r) => cx(r.date)).y((r) => y(r[line.key]))(rows))
-      .attr('fill', 'none').attr('stroke', line.color).attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
-    legend(cardId + '-legend', [line, { ...bar, bar: true }]);
-    const card = document.getElementById(cardId), tip = J.tip(card);
-    const rule = svg.append('line').attr('y1', 8).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-reference)').attr('display', 'none');
-    const dot = svg.append('circle').attr('r', 3.5).attr('fill', line.color).attr('display', 'none');
-    svg.append('rect').attr('x', ml).attr('width', W - ml - mr).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((d3.pointer(ev)[0] - ml) / x.step())));
-        const r = rows[i], px = cx(r.date);
-        rule.attr('display', null).attr('x1', px).attr('x2', px);
-        if (r[line.key] == null) dot.attr('display', 'none'); else dot.attr('display', null).attr('cx', px).attr('cy', y(r[line.key]));
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, mLabel(r.date), [[line.color, line.name, (line.two ? pct2 : pct)(r[line.key])], [bar.color, bar.name, pct2(r[bar.key])]], ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { rule.attr('display', 'none'); dot.attr('display', 'none'); tip.style.display = 'none'; });
+  // y/y as a line on the left axis, m/m as bars on the right axis; the two axes share the zero line.
+  function barLine(cardId, ids, line, bar) {
+    const ds = ready(document.getElementById(cardId + '-chart'), ids); if (!ds) return;
+    J.chart(cardId, { unit: '% y/y', unitR: '% m/m', aria: title(cardId), series: [
+      { key: 'yoy', name: line.name, color: RED, suf: '%', rows: line.rows(...ds) },
+      { key: 'mom', name: bar.name, tip: bar.tip, color: BLUE, bar: true, right: true, dec: 2, suf: '%', rows: bar.rows(...ds) }] });
   }
 
   // Contributions to CPI y/y (stacked bars) with CPI y/y (line), all as published.
   function contribChart() {
-    const id = 'cpi-contrib', box = document.getElementById(id + '-chart');
-    const ds = ready(box, ['bps_series']); if (!ds) return;
+    const id = 'cpi-contrib';
+    const ds = ready(document.getElementById(id + '-chart'), ['bps_series']); if (!ds) return;
     // stacked from zero: core, then administered prices, then volatile food
     const PARTS = [
-      { key: 'core', name: 'Core', color: '#FFC000', bar: true },
-      { key: 'administered', name: 'Administered prices', color: '#1F4E79', bar: true },
-      { key: 'volatile', name: 'Volatile food', color: '#92D050', bar: true },
+      { key: 'core', name: 'Core', color: YELLOW },
+      { key: 'administered', name: 'Administered prices', color: NAVY },
+      { key: 'volatile', name: 'Volatile food', color: GREEN },
     ];
-    const lineColor = '#BD1B21';
-    const rows = wide([['all', ds[0], 'all', 'yoy']].concat(PARTS.map((p) => [p.key, ds[0], p.key, 'contrib_yoy'])), id,
-      (r) => r.all != null && PARTS.every((p) => r[p.key] != null));
-    if (!rows.length) { box.replaceChildren(); return; }
-    const keys = PARTS.map((p) => p.key);
-    const W = box.clientWidth, H = J.H(box, 280);
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const stack = d3.stack().keys(keys).value((d, k) => d[k] || 0).offset(d3.stackOffsetDiverging)(rows);
-    const lo = Math.min(0, d3.min(stack, (s) => d3.min(s, (d) => d[0])), d3.min(rows, (r) => r.all));
-    const hi = Math.max(0, d3.max(stack, (s) => d3.max(s, (d) => d[1])), d3.max(rows, (r) => r.all));
-    const y = d3.scaleLinear([lo, hi], [H - 24, 10]).nice();
-    const ticks = y.ticks(5);
-    const fmt = d3.format(ticks.some((v) => !Number.isInteger(v)) ? '.1f' : '.0f');
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - 8]).padding(0.15);
-    const cx = (d) => x(d) + x.bandwidth() / 2;
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    xAxisBand(svg, rows, x, ml, W, H);
-    svg.append('g').selectAll('g').data(stack).join('g').attr('fill', (s, i) => PARTS[i].color)
-      .selectAll('rect').data((s) => s).join('rect')
-      .attr('x', (d) => x(d.data.date)).attr('width', x.bandwidth())
-      .attr('y', (d) => y(Math.max(d[0], d[1]))).attr('height', (d) => Math.abs(y(d[0]) - y(d[1])));
-    svg.append('path').attr('d', d3.line().x((r) => cx(r.date)).y((r) => y(r.all))(rows))
-      .attr('fill', 'none').attr('stroke', lineColor).attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
-    legend(id + '-legend', [{ name: 'CPI, y/y', color: lineColor }].concat(PARTS.slice().reverse()));
-    const card = document.getElementById(id), tip = J.tip(card);
-    const hl = svg.append('rect').attr('fill', 'var(--color-fg)').attr('opacity', 0.06).attr('display', 'none');
-    const sg = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + d3.format('.2f')(v) + 'ppt');
-    svg.append('rect').attr('x', ml).attr('width', W - ml - 8).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((d3.pointer(ev)[0] - ml) / x.step())));
-        const r = rows[i];
-        hl.attr('display', null).attr('x', x(r.date) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', 0).attr('height', H - 22);
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, mLabel(r.date), [[lineColor, 'CPI, y/y', pct2(r.all)]].concat(PARTS.slice().reverse().map((p) => [p.color, p.name, sg(r[p.key])])),
-          ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { hl.attr('display', 'none'); tip.style.display = 'none'; });
+    // months for which CPI y/y and every contribution are published
+    const all = pts(ds[0], 'all', 'yoy'), part = PARTS.map((p) => pts(ds[0], p.key, 'contrib_yoy'));
+    const full = part.map((r) => new Set(r.map((x) => x.date))).concat([new Set(all.map((x) => x.date))]);
+    const keep = (rows) => rows.filter((r) => full.every((f) => f.has(r.date)));
+    J.chart(id, { unit: 'ppt', zero: true, aria: title(id), series: [{ key: 'all', name: 'CPI y/y', color: RED, top: true, dec: 2, suf: '%', rows: keep(all) }]
+      .concat(PARTS.map((p, i) => ({ key: p.key, name: p.name, color: p.color, bar: true, z: i, dec: 2, suf: ' ppt', rows: keep(part[i]) })).reverse()) });
   }
 
   // Tile figures and the takeaway's words: each figure is a drawing of its own.
@@ -462,7 +315,7 @@ dash.calc('cpi_ctab', {
     if (!J.state.polOff.cpi && cs.length) ser.push({ ...POL[1], rows: cs });
     box.replaceChildren();
     if (!ser.length) return;
-    const W = box.clientWidth, H = J.H(box, 280), m = { t: 28, r: 18, b: 26, l: 40 };
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
     const all = ser.flatMap((s) => s.rows);
     const t0 = d3.min(all, (r) => J.date(r.date)), t1 = d3.max(all, (r) => new Date(r.date + 'T00:00:00Z'));
@@ -536,7 +389,7 @@ dash.calc('cpi_ctab', {
     const ser = cfg.series.filter((s) => !off[s.key] && rows.some((r) => r[s.key] != null));
     box.replaceChildren();
     if (!ser.length || rows.length < 2) return;
-    const W = box.clientWidth, H = J.H(box, 280), m = { t: 28, r: 18, b: 26, l: 40 };
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
     const dt = (d) => new Date(d + 'T00:00:00Z');
     const t0 = dt(rows[0].date), t1 = dt(rows[rows.length - 1].date);
@@ -615,14 +468,15 @@ dash.calc('cpi_ctab', {
   }
 
   const D = (name, fn) => J.drawing(name, () => { if (visible()) fn(); });
-  D('ppi-cpi-chart', () => lineChart('ppi-cpi', ['cpi_series', 'ppi_series'], [{ key: 'wpi', name: 'WPI', color: C[0] }, { key: 'cpi', name: 'CPI', color: C[1] }],
-      (cpi, ppi) => wide([['cpi', cpi, 'all', 'yoy'], ['wpi', ppi, 'wpi', 'yoy']], 'ppi-cpi')));
+  const published = (b) => b.filter((r) => r.index != null);      // y/y only where the index is published
+  D('ppi-cpi-chart', () => lineChart('ppi-cpi', ['cpi_series', 'ppi_series'], [
+    { key: 'wpi', name: 'WPI', color: BLUE, rows: (cpi, ppi) => pts(ppi, 'wpi', 'yoy') },
+    { key: 'cpi', name: 'CPI', color: RED, rows: (cpi) => pts(cpi, 'all', 'yoy') }]));
   D('cpi-measures-chart', () => lineChart('cpi-measures', ['bps_series'], [
-      { key: 'all', name: 'CPI', color: C[1] }, { key: 'core', name: 'Core', color: C[4] },
-      { key: 'administered', name: 'Administered prices', color: C[0] }, { key: 'volatile', name: 'Volatile food', color: C[5] },
-    ], (b) => wide(['all', 'core', 'administered', 'volatile'].map((k) => [k, b.filter((r) => r.index != null), k, 'yoy']), 'cpi-measures')));
-  D('cpi-long-chart', () => lineChart('cpi-long', ['cpi_series'], [{ key: 'cpi', name: 'CPI', color: C[1] }],
-    (c) => wide([['cpi', c, 'all', 'yoy']], 'cpi-long')));
+    { key: 'all', name: 'CPI', color: RED }, { key: 'core', name: 'Core', color: YELLOW },
+    { key: 'administered', name: 'Administered prices', color: BLUE }, { key: 'volatile', name: 'Volatile food', color: GREEN },
+  ].map((s) => ({ ...s, rows: (b) => pts(published(b), s.key, 'yoy') }))));
+  D('cpi-long-chart', () => lineChart('cpi-long', ['cpi_series'], [{ key: 'cpi', name: 'CPI', color: RED, rows: (c) => pts(c, 'all', 'yoy') }]));
   D('cpi-pol-chart', polChart);
   D('cpi-real-chart', () => monChart({ id: 'cpi-real', sources: ['id_policy_rate', 'cpi_series'], build: realRows, unit: '%', dec: 2, brk: '2016-08-01',
     series: [{ key: 'nom', name: 'Nominal', tip: 'Nominal policy rate', color: '#1A2564', brk: true }, { key: 'real', name: 'Real', tip: 'Real policy rate', color: '#BD1B21', brk: true }] }));
@@ -631,20 +485,22 @@ dash.calc('cpi_ctab', {
       { key: 'diff', name: 'Differential', color: '#BD1B21', step: true, brk: true }] }));
   D('cpi-rrr-chart', () => monChart({ id: 'cpi-rrr', sources: ['id_rrr'], build: rrrRows, unit: '% of rupiah deposits', dec: 1, daily: true,
     series: [{ key: 'rrr', name: 'Reserve requirement', color: '#1A2564', step: true }] }));
-  D('cpi-ym-chart', () => barLine('cpi-ym', ['cpi_series'], { key: 'yoy', name: 'CPI, y/y (left)', color: C[1] }, { key: 'mom', name: 'CPI, m/m (right)', color: C[0] },
-      (c) => wide([['yoy', c, 'all', 'yoy'], ['mom', c, 'all', 'mom']], 'cpi-ym')));
-  D('cpi-comp-chart', () => barLine('cpi-comp', ['bps_series'], { key: 'yoy', name: `${NAMES[S.comp]}, y/y (left)`, color: C[1] }, { key: 'mom', name: `${NAMES[S.comp]}, m/m (right)`, color: C[0] },
-      (b) => wide([['yoy', b.filter((r) => r.index != null), S.comp, 'yoy'], ['mom', b, S.comp, 'mom']], 'cpi-comp')));
+  D('cpi-ym-chart', () => barLine('cpi-ym', ['cpi_series'], { name: 'CPI y/y', rows: (c) => pts(c, 'all', 'yoy') },
+    { name: 'CPI m/m (RHS)', rows: (c) => pts(c, 'all', 'mom') }));
+  D('cpi-comp-chart', () => barLine('cpi-comp', ['bps_series'], { name: `${NAMES[S.comp]} y/y`, rows: (b) => pts(published(b), S.comp, 'yoy') },
+    { name: `${NAMES[S.comp]} m/m (RHS)`, rows: (b) => pts(b, S.comp, 'mom') }));
   D('cpi-contrib-chart', contribChart);
-  D('cpi-fe-chart', () => lineChart('cpi-fe', ['bps_series'], [{ key: 'food', name: 'Food (bahan makanan)', color: C[5] }, { key: 'energy', name: 'Energy', color: C[0] }],
-      (b) => wide([['food', b, 'food_component', 'yoy'], ['energy', b, 'energy', 'yoy']], 'cpi-fe')));
-  D('cpi-grp-chart', () => barLine('cpi-grp', ['bps_series'], { key: 'yoy', name: `${GROUP_NAME[S.grp]}, y/y (left)`, color: C[1] }, { key: 'mom', name: 'm/m (right)', color: C[0] },
-      (b) => wide([['yoy', b, S.grp, 'yoy'], ['mom', b, S.grp, 'mom']], 'cpi-grp', (r) => r.yoy != null)));
+  D('cpi-fe-chart', () => lineChart('cpi-fe', ['bps_series'], [
+    { key: 'food', name: 'Food (bahan makanan)', color: GREEN, rows: (b) => pts(b, 'food_component', 'yoy') },
+    { key: 'energy', name: 'Energy', color: BLUE, rows: (b) => pts(b, 'energy', 'yoy') }]));
+  // m/m bars only for the months that have a y/y figure
+  D('cpi-grp-chart', () => barLine('cpi-grp', ['bps_series'], { name: `${GROUP_NAME[S.grp]}, y/y`, rows: (b) => pts(b, S.grp, 'yoy') },
+    { name: 'm/m (RHS)', tip: `${GROUP_NAME[S.grp]}, m/m`, rows: (b) => { const y = new Set(pts(b, S.grp, 'yoy').map((r) => r.date)); return pts(b, S.grp, 'mom').filter((r) => y.has(r.date)); } }));
   D('ppi-sec-chart', () => lineChart('ppi-sec', ['ppi_series'], [
-      { key: 'wpi', name: 'WPI', color: C[1] }, { key: 'agriculture', name: 'Agriculture, forestry, fishery', color: C[5] },
-      { key: 'ores_utilities', name: 'Ores, minerals, utilities', color: C[3] }, { key: 'food_textiles', name: 'Food, textiles, leather', color: C[4] },
-      { key: 'other_goods', name: 'Other transportable goods', color: C[0] }, { key: 'metal_machinery', name: 'Metals, machinery', color: C[6] },
-    ], (p) => wide(['wpi', 'agriculture', 'ores_utilities', 'food_textiles', 'other_goods', 'metal_machinery'].map((k) => [k, p, k, 'yoy']), 'ppi-sec')));
+    { key: 'wpi', name: 'WPI', color: RED }, { key: 'agriculture', name: 'Agriculture, forestry, fishery', color: GREEN },
+    { key: 'ores_utilities', name: 'Ores, minerals, utilities', color: C[3] }, { key: 'food_textiles', name: 'Food, textiles, leather', color: YELLOW },
+    { key: 'other_goods', name: 'Other transportable goods', color: BLUE }, { key: 'metal_machinery', name: 'Metals, machinery', color: PURPLE },
+  ].map((s) => ({ ...s, rows: (p) => pts(p, s.key, 'yoy') }))));
   J.drawing('cpi-heat-table', () => heatTable('cpi-heat-table', 'cpi_heat', 'yoy', (v) => J.f1(v), 'heatScrolled'));
   J.drawing('cpi-ctab-table', () => heatTable('cpi-ctab-table', 'cpi_ctab', 'contrib', (v) => d3.format('.2f')(v), 'ctabScrolled'));
   J.redrawCpi = () => J.redrawPage('inflation');

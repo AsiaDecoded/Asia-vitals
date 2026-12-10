@@ -135,6 +135,7 @@
     const ser = o.series.filter((s) => !off[s.ok || s.key]).map((s) => ({ ...s, rows: s.rows.filter((r) => r.date >= d0 && r.date <= d1) })).filter((s) => s.rows.length);
     if (!ser.length) return;
     const bars = ser.filter((s) => s.bar), left = ser.filter((s) => !s.right), right = ser.filter((s) => s.right);
+    const barR = bars.length > 0 && bars.every((s) => s.right);      // bars measured on the right axis
     const W = box.clientWidth, H = J.H(box, 340);
     if (W < 120) return;      // not laid out yet (its tab is hidden): drawn when the tab opens
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart').attr('role', 'img').attr('aria-label', o.aria);
@@ -148,15 +149,24 @@
       t.parts.push({ s, v: r.v, a, b, h: r.h, t: r.t });
       stack.set(r.date, t);
     }));
-    const lv = left.filter((s) => !s.bar).flatMap((s) => s.rows.map((r) => r.v)).concat(Array.from(stack.values()).flatMap((t) => [t.up, t.dn]));
-    const rv = right.flatMap((s) => s.rows.map((r) => r.v));
+    const sv = Array.from(stack.values()).flatMap((t) => [t.up, t.dn]);
+    const lv = left.filter((s) => !s.bar).flatMap((s) => s.rows.map((r) => r.v)).concat(barR ? [] : sv);
+    const rv = right.filter((s) => !s.bar).flatMap((s) => s.rows.map((r) => r.v)).concat(barR ? sv : []);
     let yl, yr, tl, tr;
     if (right.length) {
-      // two axes, both from zero, sharing gridlines: the same number of steps on each
-      const maxL = d3.max(lv) || 1, maxR = d3.max(rv) || 1, sL = d3.tickStep(0, maxL, 6), sR = d3.tickStep(0, maxR, 6);
-      const n = Math.max(left.length ? Math.ceil(maxL / sL) : 0, Math.ceil(maxR / sR), 1);
-      tl = d3.range(n + 1).map((i) => i * sL); tr = d3.range(n + 1).map((i) => i * sR);
-      yl = d3.scaleLinear([0, sL * n], [0, 1]); yr = d3.scaleLinear([0, sR * n], [0, 1]);
+      // two axes sharing gridlines and the zero line: the same number of steps on each, above zero and below it
+      const ext = (v) => { const lo = Math.min(0, d3.min(v) || 0), hi = Math.max(0, d3.max(v) || 0); return lo === hi ? [0, 1] : [lo, hi]; };
+      const [loL, hiL] = ext(lv), [loR, hiR] = ext(rv);
+      let sL, sR, up, dn;
+      for (let c = 6; c >= 3; c -= 1) {      // with values below zero, coarser steps until there are at most eight
+        sL = d3.tickStep(loL, hiL, c); sR = d3.tickStep(loR, hiR, c);
+        up = Math.max(left.length ? Math.ceil(hiL / sL) : 0, Math.ceil(hiR / sR));
+        dn = Math.max(left.length ? Math.ceil(-loL / sL) : 0, Math.ceil(-loR / sR));
+        if (!dn || up + dn <= 8) break;
+      }
+      if (!up && !dn) up = 1;
+      tl = d3.range(-dn, up + 1).map((i) => i * sL); tr = d3.range(-dn, up + 1).map((i) => i * sR);
+      yl = d3.scaleLinear([-dn * sL, up * sL], [0, 1]); yr = d3.scaleLinear([-dn * sR, up * sR], [0, 1]);
     } else {
       const lo = d3.min(lv), hi = d3.max(lv);
       if (o.cap != null) {      // shares: the axis stops at the cap (100)
@@ -167,7 +177,7 @@
         tl = yl.ticks(6);
       }
     }
-    const fmtT = (t) => d3.format((t[1] - t[0]) < 1 ? '.1f' : ',.0f');
+    const fmtT = (t) => d3.format((t[1] - t[0]) < 0.095 ? '.2f' : (t[1] - t[0]) < 1 ? '.1f' : ',.0f');
     const fl = fmtT(tl), fr = tr ? fmtT(tr) : null;
     const m = { t: 28, r: right.length ? Math.max(18, J.textWidth(svg, tr.map(fr)) + 12) : 18, b: 26, l: 40 };
     yl.range([H - m.b, m.t]); if (yr) yr.range([H - m.b, m.t]);
@@ -208,16 +218,23 @@
       // annual bars: the tick and label sit under the middle of the year's bar
       p: yearPx(yy) + (o.a && bars.length ? bw / 2 : 0), major: part.has(yy) || (yy - y0) % every === 0 })).filter((k) => k.p <= W - m.r + 0.5);
     ticks.filter((k) => k.ytd).forEach((k) => ticks.forEach((q) => { if (!q.ytd && q.major && q.yy !== y0 && Math.abs(q.p - k.p) < 40) q.major = false; }));
+    // a window that does not start in January: the first position carries its own date ("Oct 22", "Q4 22"), and a year
+    // label that would collide with it is dropped
+    if (!o.a && d0.slice(5, 7) !== '01') {
+      ticks.forEach((k) => { if (k.p - m.l < 40) k.major = false; });
+      xa.append('line').attr('x1', m.l).attr('x2', m.l).attr('y2', 5).attr('stroke', INK);
+      xa.append('text').attr('x', m.l).attr('y', 17).attr('text-anchor', 'middle').text(`${o.q ? `Q${Math.floor((+d0.slice(5, 7) - 1) / 3) + 1}` : MON[+d0.slice(5, 7) - 1]} ${d0.slice(2, 4)}`);
+    }
     ticks.forEach((k) => {
       xa.append('line').attr('x1', k.p).attr('x2', k.p).attr('y2', k.major ? 5 : 2.5).attr('stroke', INK);
       if (k.major) xa.append('text').attr('x', k.p).attr('y', 17).attr('text-anchor', 'middle').text(k.ytd ? 'YTD' : k.yy);
     });
 
-    const gap = bw >= 4 ? 1 : 0;
+    const gap = bw >= 4 ? 1 : 0, yb = barR ? yr : yl;
     stack.forEach((t, date) => t.parts.forEach((p) => {
-      svg.append('rect').attr('x', px(date) - bw / 2).attr('width', Math.max(0.5, bw - gap)).attr('y', yl(Math.max(p.a, p.b))).attr('height', Math.abs(yl(p.a) - yl(p.b))).attr('fill', p.s.color);
+      svg.append('rect').attr('x', px(date) - bw / 2).attr('width', Math.max(0.5, bw - gap)).attr('y', yb(Math.max(p.a, p.b))).attr('height', Math.abs(yb(p.a) - yb(p.b))).attr('fill', p.s.color);
     }));
-    if (yl.domain()[0] < 0 && yl.domain()[1] > 0 && !right.length) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(0)).attr('y2', yl(0)).attr('stroke', INK);
+    if (yl.domain()[0] < 0 && yl.domain()[1] > 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(0)).attr('y2', yl(0)).attr('stroke', INK);
     // the first series in the legend is drawn last (on top); a total goes above them all
     ser.filter((s) => !s.bar).slice().reverse().sort((p, q) => (p.top ? 1 : 0) - (q.top ? 1 : 0)).forEach((s) => {
       const y = yOf(s), runs = [[]];
@@ -241,7 +258,7 @@
         const [mx, my] = d3.pointer(ev);
         const k = dates.reduce((a, b) => (Math.abs(px(b) - mx) < Math.abs(px(a) - mx) ? b : a));
         // the bar part under the pointer, else the line nearest to it
-        const t = stack.get(k), part = t && t.parts.find((p) => my >= yl(Math.max(p.a, p.b)) && my <= yl(Math.min(p.a, p.b)));
+        const t = stack.get(k), part = t && t.parts.find((p) => my >= yb(Math.max(p.a, p.b)) && my <= yb(Math.min(p.a, p.b)));
         let hit = part ? { s: part.s, v: part.v, t: part.t } : null;
         if (!hit) {
           hit = ser.filter((s) => !s.bar).map((s) => ({ s, r: s.rows.find((r) => r.date === k) })).filter((h) => h.r)
