@@ -6,8 +6,8 @@
  "last_update": "2026-12-01 12:42:44",
  "release_date": "2026-12-01",
  "table": "BPS WebAPI: exports and imports (196, 497, 498, 1753, 1754, 2172, 2173, 2309, 2359, 2356); export and import price indices (2487-2492)",
- "processed_at": "2026-12-10T04:47:56Z",
- "rows": 6571,
+ "processed_at": "2026-12-10T05:22:05Z",
+ "rows": 6585,
  "warnings": [
   "latest month 2026-10-01: not yet published: ['exports_sitc_total', 'imports_sitc_total']",
   "2022-03-01 imports: SITC sections sum to 22003.0, total 22001.0",
@@ -47,12 +47,12 @@
   "2025-07: WebAPI 24722.1/20544.3 differs from the release title 24.75/20.57 bn (revised since)",
   "import volume: the SITC table (1493) differs from the by-use table (1837, used) in ['2021: 177,819 vs 193,938', '2022: 183,599 vs 199,449']"
  ],
- "fingerprint": "230a45cc0e347e04",
- "long_rows": 6769,
+ "fingerprint": "f1b8b4aa30af6880",
+ "long_rows": 6783,
  "history": [
   {
    "code": "T2026-10",
-   "processed_at": "2026-12-10T04:47:56Z"
+   "processed_at": "2026-12-10T05:22:05Z"
   }
  ]
 }
