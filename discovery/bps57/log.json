@@ -1,0 +1,62 @@
+{
+ "quote_2026": {
+  "status": 200,
+  "bytes": 465058,
+  "kind": "pdf"
+ },
+ "quote_2025": {
+  "status": 200,
+  "bytes": 333657,
+  "kind": "pdf"
+ },
+ "quote_2024": {
+  "status": 200,
+  "bytes": 29840,
+  "kind": "xlsx"
+ },
+ "quote_2019": {
+  "status": 200,
+  "bytes": 25494,
+  "kind": "xlsx"
+ },
+ "quote_2016": {
+  "status": 200,
+  "bytes": 27551,
+  "kind": "xlsx"
+ },
+ "quote_2010_15": {
+  "status": 200,
+  "bytes": 121920,
+  "kind": "xlsx"
+ },
+ "quote_2007_09": {
+  "status": 200,
+  "bytes": 75375,
+  "kind": "xlsx"
+ },
+ "own_2024": {
+  "status": 200,
+  "bytes": 450582,
+  "kind": "xlsx"
+ },
+ "own_2020": {
+  "status": 200,
+  "bytes": 432524,
+  "kind": "xlsx"
+ },
+ "own_2016": {
+  "status": 200,
+  "bytes": 604775,
+  "kind": "xlsx"
+ },
+ "own_2025_dec": {
+  "status": 200,
+  "bytes": 509861,
+  "kind": "pdf"
+ },
+ "own_2025_jan": {
+  "status": 200,
+  "bytes": 474924,
+  "kind": "pdf"
+ }
+}
