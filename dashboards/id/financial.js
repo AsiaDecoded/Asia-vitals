@@ -437,7 +437,7 @@
     const H = J.H(box, 320), W = box.clientWidth, C = '#0C84FF', NAME = 'Net foreign purchases';
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const y = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.v)), Math.max(0, d3.max(rows, (r) => r.v))], [H - 24, 10]).nice();
+    const y = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.v)), Math.max(0, d3.max(rows, (r) => r.v))], [H - 24, 10]).nice(6);   // the axis ends on a labelled tick below the lowest bar
     const ticks = y.ticks(6), f0 = d3.format(',.1f');
     const ml = J.textWidth(svg, ticks.map(f0)) + 10;
     svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
