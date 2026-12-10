@@ -6,16 +6,21 @@ in the BIS dataset and are not built.
 
 API: BIS SDMX v2 (stats.bis.org), CSV; no key. Weekend and holiday rows are NaN and are dropped.
 
-Also (asked for 10 Dec 2026, Fed rate against the BI rate): the United States policy rate from the same BIS dataset
-(D.US, from the Federal Reserve), daily, as published -> id_fed_rate.csv (date, rate). If the US download or its
-checks fail, the stored file is kept and the run warns; the Indonesia series does not depend on it. The differential
-(BI rate less Fed rate) is calculated on the dashboard page, not here.
+Also (asked for 10 Dec 2026, Fed rate against the BI rate): the federal funds target, daily, as published by the
+Federal Reserve Bank of New York with its effective federal funds rate (markets.newyorkfed.org, no key; business days
+from 3 Jul 2000) -> id_fed_rate.csv (date, rate, lower): rate is the upper bound of the target range ("Target Rate
+To"), and the single target before the range began on 16 Dec 2008 ("Target Rate From"); lower is the lower bound
+(empty before the range). The BIS series for the United States is the range's midpoint and FRED did not answer from
+the runner, so neither is used. If the download or its checks fail, the stored file is kept and the run warns; the
+Indonesia series does not depend on it. The differential (BI rate less Fed rate) is calculated on the dashboard page,
+not here.
 
 Hand file in the same folder, not read here: id_rrr_manual.csv (Bank Indonesia's rupiah reserve requirement for
 conventional commercial banks, one row per effective date, from Bank Indonesia regulations and Board of Governors
 decisions; add a row when the requirement changes).
 """
 import csv
+import datetime as dt
 import hashlib
 import io
 import json
@@ -29,7 +34,7 @@ DESCRIPTION = "Indonesia policy rate (BI Rate / BI 7-day repo rate), BIS, daily 
 OUT = DATA / "id" / "rate"
 SOURCE = "BIS, central bank policy rates (WS_CBPOL), from Bank Indonesia"
 URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.ID?format=csv"
-URL_US = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?format=csv"
+URL_US = "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.csv?startDate=2000-07-03&endDate={today}"
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -62,24 +67,30 @@ def update(force=False, **_):
         errors.append(f"latest day {ds[-1]} before the stored {state['latest']}")
     if errors:
         raise CheckFailed(errors)
-    # United States policy rate (same BIS dataset); a failure here keeps the stored file and warns
+    # federal funds target (New York Fed); a failure here keeps the stored file and warns
     us = {}
     try:
-        us = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in get(url=URL_US) if r["OBS_VALUE"] not in ("", "NaN")}
+        for r in get(url=URL_US.format(today=dt.date.today().isoformat())):
+            mm, dd, yy = r["Effective Date"].split("/")
+            lo, hi = r["Target Rate From (%)"].strip(), r["Target Rate To (%)"].strip()
+            if lo or hi:
+                us[f"{yy}-{mm}-{dd}"] = (float(hi or lo), float(lo) if hi else None)
         du = sorted(us)
         bad = []
-        if not du or du[0] > "2000-01-01":
+        if not du or du[0] > "2000-07-31":
             bad.append(f"starts {du[:1]}")
-        if any(not -0.5 <= v <= 25 for v in us.values()):
-            bad.append("rates outside -0.5 to 25%")
-        if us.get("2007-06-29") is None or not 5 <= us["2007-06-29"] <= 5.5:
-            bad.append(f"29 Jun 2007 rate {us.get('2007-06-29')} outside 5-5.5 (target 5.25)")
+        if any(not 0 <= v[0] <= 25 or (v[1] is not None and not 0 <= v[0] - v[1] <= 0.5) for v in us.values()):
+            bad.append("targets outside 0 to 25%, or a range wider than 0.5 points")
+        if us.get("2007-06-29", (None,))[0] != 5.25:
+            bad.append(f"29 Jun 2007 target {us.get('2007-06-29')} is not 5.25")
+        if us.get("2008-12-16") != (0.25, 0.0):
+            bad.append(f"16 Dec 2008 target range {us.get('2008-12-16')} is not 0 to 0.25")
         if state.get("latest_us") and du and du[-1] < state["latest_us"]:
             bad.append(f"latest day {du[-1]} before the stored {state['latest_us']}")
         if bad:
-            warnings.append("US policy rate not updated: " + "; ".join(bad)); us = {}
+            warnings.append("Fed target not updated: " + "; ".join(bad)); us = {}
     except Exception as e:  # noqa: BLE001
-        warnings.append(f"US policy rate not downloaded: {type(e).__name__}: {e}"[:200])
+        warnings.append(f"Fed target not downloaded: {type(e).__name__}: {e}"[:200])
     fp = hashlib.sha256(json.dumps([s, us], sort_keys=True).encode()).hexdigest()[:16]
     if state.get("fingerprint") == fp and not force:
         return {"updated": False, "code": state.get("code"), "summary": f"no change (latest {state.get('label')})"}
@@ -102,9 +113,9 @@ def update(force=False, **_):
     if us:
         with open(OUT / "id_fed_rate.csv", "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh, lineterminator="\n")
-            w.writerow(["date", "rate"])
+            w.writerow(["date", "rate", "lower"])
             for d in sorted(us):
-                w.writerow([d, us[d]])
+                w.writerow([d, us[d][0], "" if us[d][1] is None else us[d][1]])
     last = ds[-1]
     lc = ch[-1]
     code = f"R{max([last] + ([max(us)] if us else []))}"   # also moves when only the US series has a new day
@@ -121,7 +132,7 @@ def update(force=False, **_):
     if us:
         lu = max(us)
         extra["latest_us"] = lu
-        us_note = f"US {min(us)}..{lu}, latest {us[lu]}%"
+        us_note = f"US target (upper bound) {min(us)}..{lu}, latest {us[lu][0]}%"
     elif state.get("latest_us"):
         extra["latest_us"] = state["latest_us"]
     write_release(OUT, extra, warnings, len(ds), {"fingerprint": fp, "long_rows": nlong})
