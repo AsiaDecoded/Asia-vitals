@@ -4,6 +4,13 @@ name: DOSM discovery (manual)
 # and saves the responses to the "discovery" branch, under discovery/dosm.
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "probe script in pipeline/tools (default dosm_discover.py)"
+        default: dosm_discover.py
+      out:
+        description: "folder under discovery/"
+        default: dosm
   push:
     branches: [dev-my]
     paths:
@@ -23,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Query OpenDOSM
-        run: python -I pipeline/tools/dosm_discover.py discovery/dosm
+        run: python -I pipeline/tools/${{ inputs.script || 'dosm_discover.py' }} discovery/${{ inputs.out || 'dosm' }}
       - name: Push results to the discovery branch
         run: |
           git config user.name "asia-vitals bot"
@@ -34,7 +41,8 @@ jobs:
           else
             git checkout --orphan discovery && git rm -rf --quiet --cached .
           fi
-          mkdir -p discovery && rm -rf discovery/dosm && cp -r /tmp/discovery/dosm discovery/
-          git add discovery/dosm
+          D=${{ inputs.out || 'dosm' }}
+          mkdir -p discovery && rm -rf discovery/$D && cp -r /tmp/discovery/$D discovery/
+          git add discovery/$D
           git commit -m "DOSM discovery"
           git push origin discovery
