@@ -20,6 +20,17 @@ published: exports from the total row of static table 1009 (by destination, from
 same table's total as printed in BPS's statistical yearbooks (hand file data/id/trade/id_export_vol_yearbook.csv);
 imports from the total row of variable 1837 (by use of goods, from 1989).
 
+Imports by use (consumption goods, raw materials and auxiliary goods, capital goods; US$ million, cif), series
+imports_consumer, imports_raw, imports_capital: variable 2356 covers January 2021 to December 2025. Earlier months
+(from April 1997) and the annual figures from 1988 (series ..._annual) are from BPS's monthly bulletin "Indikator
+Ekonomi", table 6.14 (import values by broad economic category), entered from the bulletins into the hand file
+data/id/trade/id_import_use_bulletin.csv (each month from the latest issue read that prints it, with the issue
+named; read with pipeline/tools/imp_use_probe.py, the March, June, September and December issues of 1999-2026).
+A month is entered only where the three groups add up to the printed total, and that total equals BPS's monthly
+total imports (variable 1753) except in five months that BPS revised afterwards (noted in the file). Later months are from table 9 of the monthly trade press releases (this month and
+the month before, as revised). Annual volumes by use (series ..._vol_annual), thousand tonnes, from variable 1837
+(from 1989).
+
 Checks against the press release: the title of each monthly release states exports and imports in US$ billion
 (two decimals); the latest month must round to those. Releases: monthly, about the 1st to the 15th of the
 second month after the reference month (Aug 2026 on 1 Oct 2026), 11:00 Jakarta; price indices quarterly.
@@ -216,6 +227,76 @@ def annual_volumes():
     return ex, im, notes
 
 
+USE = {"consumer": ("Imports: consumption goods", r"Barang Konsumsi", "konsumsi"),
+       "raw": ("Imports: raw materials and auxiliary goods", r"Bahan Baku/Penolong", "bahan baku"),
+       "capital": ("Imports: capital goods", r"Barang Modal", "modal")}
+BULLETIN = OUT / "id_import_use_bulletin.csv"
+
+
+def imports_by_use(m, warnings):
+    """Adds to m the imports-by-use history and the months after the WebAPI table (see the module docstring).
+    Returns a short summary. Nothing is added for a month unless all three groups are read; the three must add up
+    to BPS's total imports for the month within 0.1% or a warning is raised (not for the months the hand file notes
+    as revised by BPS after the bulletin last printed them)."""
+    have = sorted(d for (s, d) in m if s == "imports_raw")
+    added = {"bulletin": 0, "releases": 0, "annual": 0, "volume": 0}
+    known = set()      # months whose total BPS revised after the bulletin last printed the split (noted in the file)
+    if BULLETIN.exists():
+        with open(BULLETIN, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                vals = {g: float(r[g]) for g in USE}
+                if r["freq"] == "A":
+                    for g, (lab, _row, _k) in USE.items():
+                        m[(f"imports_{g}_annual", r["date"])] = (f"{lab}, annual", UNIT_V, vals[g])
+                    added["annual"] += 1
+                elif ("imports_raw", r["date"]) not in m:
+                    for g, (lab, _row, _k) in USE.items():
+                        m[(f"imports_{g}", r["date"])] = (lab, UNIT_V, vals[g])
+                    added["bulletin"] += 1
+                    if "revised" in (r.get("note") or ""):
+                        known.add(r["date"])
+                else:
+                    off = [g for g in USE if abs(vals[g] / m[(f"imports_{g}", r["date"])][2] - 1) > 0.02]
+                    if off:
+                        warnings.append(f"imports by use {r['date'][:7]}: bulletin differs from the WebAPI table by more than 2% for {off}")
+    else:
+        warnings.append("imports by use: hand file id_import_use_bulletin.csv not found; history before 2021 left out")
+    if have:      # months after the WebAPI table: the trade press releases
+        from ..id_cons_alt import imports_raw_releases  # noqa: PLC0415
+        after, got = have[-1][:7], {}
+        for g, (_lab, row, _k) in USE.items():
+            got[g] = imports_raw_releases(after, warnings, row, g)
+        for ym in sorted(set(got["raw"]) & set(got["consumer"]) & set(got["capital"])):
+            if ym > after:
+                for g, (lab, _row, _k) in USE.items():
+                    m[(f"imports_{g}", f"{ym}-01")] = (lab, UNIT_V, got[g][ym])
+                added["releases"] += 1
+    ds = sorted(d for (s, d) in m if s == "imports_raw")
+    gaps = [b for a, b in zip(ds, ds[1:]) if (int(b[:4]) * 12 + int(b[5:7])) - (int(a[:4]) * 12 + int(a[5:7])) != 1]
+    if gaps:
+        warnings.append(f"imports by use: months missing before {gaps[:8]}")
+    off = []
+    for d in ds:
+        tot = m.get(("imports_total", d))
+        s = sum(m[(f"imports_{g}", d)][2] for g in USE)
+        if tot and d not in known and abs(s / tot[2] - 1) > 0.001:
+            off.append(f"{d[:7]} ({s:,.1f} vs {tot[2]:,.1f})")
+    if off:
+        warnings.append(f"imports by use: the three groups differ from total imports by more than 0.1% in {len(off)} months, e.g. {off[:6]}")
+    try:      # annual volumes by use
+        _meta, recs = bps.var_data(1837)
+        for r in recs:
+            lab = (r.get("vervar_label") or "").lower()
+            g = next((g for g, (_l, _row, k) in USE.items() if k in lab), None)
+            if g and (r.get("unit") or "").lower().replace(" ", "") == "ributon" and r.get("value") is not None:
+                m[(f"imports_{g}_vol_annual", f"{int(r['year'])}-01-01")] = (f"{USE[g][0]} (volume), annual", UNIT_T, float(r["value"]))
+                added["volume"] += 1
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"imports by use, annual volumes (variable 1837): {e}")
+    return (f"imports by use {ds[0][:7]}..{ds[-1][:7]} ({added['bulletin']} months from the bulletin file, {added['releases']} from releases), "
+            f"{added['annual']} annual rows, {added['volume'] // 3} years of volumes; {len(known)} months where BPS later revised the total") if ds else "imports by use: none"
+
+
 def release_titles():
     """{YYYY-MM: (exports bn, imports bn, release date)} from the monthly trade release titles."""
     out = {}
@@ -329,6 +410,7 @@ def update(force=False, **_):
     p = price_series(raw)
     titles = release_titles()
     errors, warnings = checks(m, p, titles)
+    use_note = imports_by_use(m, warnings)
     warnings += [f"{s}: years left out, unit not US$ million / thousand tonnes: {sorted(y)}" for s, y in SKIPPED.items()]
     warnings += anotes
     if len(ex_a) < 20 or len(im_a) < 10:
@@ -404,4 +486,4 @@ def update(force=False, **_):
                   warnings, len(rows), {"fingerprint": fp, "long_rows": nlong})
     return {"updated": True, "code": code, "summary": f"{label}: exports US$ {x:,.1f} mn, imports US$ {im:,.1f} mn; "
             f"prices to {platest}; annual volumes: exports {min(ex_a)}-{max(ex_a)}, imports {min(im_a)}-{max(im_a)}; "
-            f"{hand} volume months from the hand file", "warnings": warnings}
+            f"{hand} volume months from the hand file; {use_note}", "warnings": warnings}
