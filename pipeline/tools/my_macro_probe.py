@@ -28,9 +28,18 @@ CSVS = {
     "lfs_month_b": f"{S}/lfs/lfs_month.csv",
     "bop_balance": f"{S}/bop/bop_balance.csv",
     "trade_headline": f"{S}/trade/trade_headline.csv",
+    "gdp_qtr_real_supply": f"{S}/gdp/gdp_qtr_real_supply.csv",
+    "bnm_reserves_biweekly": "https://data.bnm.gov.my/dataset/international_reserves_biweekly.csv",
+    "bnm_reserves_monthly": "https://data.bnm.gov.my/dataset/external_reserves_monthly.csv",
+    "bnm_extdebt_q": "https://data.bnm.gov.my/dataset/external_debt_quarterly.csv",
+    "bnm_yields": "https://data.bnm.gov.my/dataset/benchmark_yields_daily.csv",
+    "bnm_opr": "https://data.bnm.gov.my/dataset/opr_decisions.csv",
+    "bnm_fedfin_q": "https://data.bnm.gov.my/dataset/federal_finance_quarterly.csv",
     "bis_cbpol": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.MY?format=csv",
 }
 PAGES = {
+    "cat_bnm_extdebt.html": "https://data.bnm.gov.my/data-catalogue/external_debt_quarterly",
+    "cat_bnm_reserves.html": "https://data.bnm.gov.my/data-catalogue/international_reserves_biweekly",
     "cat_gdp_qtr_real.html": "https://open.dosm.gov.my/data-catalogue/gdp_qtr_real",
     "cat_gdp_qtr_nominal.html": "https://open.dosm.gov.my/data-catalogue/gdp_qtr_nominal",
     "cat_gdp_qtr_real_demand.html": "https://open.dosm.gov.my/data-catalogue/gdp_qtr_real_demand",
