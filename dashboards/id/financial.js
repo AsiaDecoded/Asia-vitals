@@ -1,8 +1,9 @@
 // Financial tab: rupiah per US dollar (BIS, from national sources), daily from 1988 and monthly from 1967; Jakarta
 // Composite Index, daily from April 1990 (Yahoo Finance, not official) and end of month from July 1995 (Bank Indonesia SEKI III.3); the Asian financial crisis (July 1997 to
 // December 1998) shaded; foreign portfolio flows, quarterly and annual from 2004 (Bank Indonesia SEKI V.7, balance of
-// payments); government bonds: Bank Indonesia and non-resident shares of traded rupiah SBN (calculated) and the
-// 10-year yield (Bank Indonesia SSKI Table 15). Levels and flows as published; episode indices calculated.
+// payments); government bonds: Bank Indonesia and non-resident shares of tradable rupiah SBN (calculated) and the
+// 10-year yield, daily, one-month moving averages (Ministry of Finance, DJPPR). Levels and flows as published;
+// episode indices calculated.
 (() => {
   const J = window.JG;
   const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
@@ -212,30 +213,50 @@
     'x-yoy': (r) => pc(r.yoy_pct),
     'x-ytd': (r) => pc(r.ytd_pct),
   };
-  // Government bonds: shares of traded rupiah SBN held by Bank Indonesia and by non-residents (left axis, calculated
-  // from BI's published holdings) and the 10-year benchmark yield (right axis, as published). Year-ends before the
-  // monthly data begin are joined by straight lines.
+  // Government bonds: shares of tradable rupiah SBN held by Bank Indonesia and by non-residents (left axis,
+  // calculated from the Ministry of Finance's published holdings) and the 10-year benchmark yield (right axis, as
+  // published), each as a one-month moving average of the daily data (calculated: the mean of the days in the 30
+  // days to each date). Holdings are monthly before 2014 and are plotted as they are.
   const SBN = [
-    { k: 'bi_share', name: 'Central bank owned', color: '#FFC000', r: false },
-    { k: 'foreign_share', name: 'Foreign holdings', color: '#0C84FF', r: false },
-    { k: 'y10', name: '10-yr yield (RHS)', color: '#BD1B21', r: true },
+    { k: 'bi_share', ds: 'id_sbn_holders', name: 'Central bank owned', color: '#FFC000', r: false },
+    { k: 'foreign_share', ds: 'id_sbn_holders', name: 'Foreign holdings', color: '#0C84FF', r: false },
+    { k: 'y10', ds: 'id_yield_daily', name: '10-yr yield (RHS)', color: '#BD1B21', r: true },
   ];
+  const sbnCache = {};
+  function sbnSeries(s) {
+    const D = dash.data(s.ds);
+    if (bad(D)) return 'bad';
+    if (D.status !== 'ok' || !D.data.length) return null;
+    const c = sbnCache[s.k];
+    if (c && c.data === D.data) return c.pts;
+    const raw = D.data.map((r) => ({ date: String(r.date).slice(0, 10), v: r[s.k] === '' || r[s.k] == null ? NaN : +r[s.k], daily: s.ds !== 'id_sbn_holders' || r.freq === 'D' }))
+      .filter((r) => !isNaN(r.v));
+    raw.forEach((r) => { r.t = dt(r.date); });
+    let i0 = 0, sum = 0;
+    const pts = raw.map((r, i) => {
+      sum += r.v;
+      while (r.t - raw[i0].t > 30 * 864e5) { sum -= raw[i0].v; i0 += 1; }
+      return { date: r.date, t: r.t, v: r.daily ? sum / (i - i0 + 1) : r.v };
+    });
+    sbnCache[s.k] = { data: D.data, pts };
+    return pts;
+  }
   function sbnChart() {
     const box = document.getElementById('x-sbn-chart');
-    const D = dash.data('id_sbn_holders');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
-    const num = (v) => (v === '' || v == null || isNaN(+v) ? null : +v);
-    let rows = D.data.map((r) => ({ date: String(r.date).slice(0, 10), period: r.period, bi_share: num(r.bi_share), foreign_share: num(r.foreign_share), y10: num(r.y10) }));
-    rows = slice(rows, 'x-sbn');
-    if (!rows.length) { box.replaceChildren(); return; }
-    rows.forEach((r) => { r.t = dt(r.date); });
+    const all = SBN.map(sbnSeries);
+    if (all.includes('bad')) { J.fail(box); return; }
+    if (all.some((p) => !p)) { box.replaceChildren(); return; }
+    // the slider works on the yield's dates (the longest daily series); the other lines follow its range
+    const ref = slice(all[2].map((p) => ({ date: p.date, t: p.t })), 'x-sbn');
+    if (!ref.length) { box.replaceChildren(); return; }
+    const t0 = ref[0].t, t1 = ref[ref.length - 1].t;
+    const series = SBN.map((s, i) => ({ ...s, pts: all[i].filter((p) => p.t >= t0 && p.t <= t1) }));
     const H = J.H(box, 320), W = box.clientWidth;
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
-      .attr('role', 'img').attr('aria-label', 'Shares of traded rupiah government securities held by Bank Indonesia and by non-residents, and the 10-year yield');
+      .attr('role', 'img').attr('aria-label', 'Shares of tradable rupiah government securities held by Bank Indonesia and by non-residents, and the 10-year yield');
     // both axes start at zero and share their gridlines: the same number of steps on each
-    const maxL = d3.max(rows, (r) => Math.max(r.bi_share || 0, r.foreign_share || 0)) || 1, maxR = d3.max(rows, (r) => r.y10 || 0) || 1;
+    const maxL = d3.max(series.filter((s) => !s.r), (s) => d3.max(s.pts, (p) => p.v)) || 1, maxR = d3.max(series[2].pts, (p) => p.v) || 1;
     const sL = d3.tickStep(0, maxL, 6), sR = d3.tickStep(0, maxR, 6), n = Math.max(Math.ceil(maxL / sL), Math.ceil(maxR / sR));
     const yl = d3.scaleLinear([0, sL * n], [H - 24, 10]), yr = d3.scaleLinear([0, sR * n], [H - 24, 10]);
     const tl = d3.range(n + 1).map((i) => i * sL), tr = d3.range(n + 1).map((i) => i * sR);
@@ -245,24 +266,25 @@
       .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
     J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(yl).tickValues(tl).tickSize(0).tickFormat(fl)));
     J.axisStyle(svg.append('g').attr('transform', `translate(${W - mr + 4},0)`).call(d3.axisRight(yr).tickValues(tr).tickSize(0).tickFormat(fr)));
-    const x = d3.scaleUtc([rows[0].t, rows[rows.length - 1].t], [ml, W - mr]);
-    const span = (rows[rows.length - 1].t - rows[0].t) / (365.25 * 864e5);
+    const x = d3.scaleUtc([t0, t1], [ml, W - mr]);
+    const span = (t1 - t0) / (365.25 * 864e5);
     const step = span > 30 ? 10 : span > 12 ? 5 : span > 5 ? 2 : 1;
     J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`)
       .call(d3.axisBottom(x).ticks(d3.utcYear.every(step)).tickSize(0).tickFormat(d3.utcFormat('%Y'))));
-    SBN.forEach((s) => {
+    series.forEach((s) => {
       const y = s.r ? yr : yl;
-      svg.append('path').attr('d', d3.line().defined((r) => r[s.k] != null).x((r) => x(r.t)).y((r) => y(r[s.k]))(rows.filter((r) => r[s.k] != null)))
-        .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2);
+      svg.append('path').attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))(s.pts)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2);
     });
     const lg = document.getElementById('x-sbn-legend');
     if (lg) {
       lg.replaceChildren();
       SBN.forEach((s) => { const sp = document.createElement('span'), mk = document.createElement('span'); mk.className = 'ln'; mk.style.background = s.color; sp.append(mk, document.createTextNode(s.name)); lg.appendChild(sp); });
     }
-    const f = { svg, x, ml, W: W - mr + 8 };
-    hover(f, rows, H, 'x-sbn', (r) => (r.period === 'A' ? `End of ${r.date.slice(0, 4)}` : `${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`),
-      (r) => SBN.map((s) => [s.color, s.name.replace(' (RHS)', ''), r[s.k] == null ? '—' : `${d3.format(s.r ? '.2f' : '.1f')(r[s.k])}%`]));
+    // hover: the yield's date under the pointer; each holding share at its latest date up to then
+    const bis = d3.bisector((p) => p.t).right;
+    const rows = series[2].pts.map((p) => ({ t: p.t, date: p.date }));
+    hover({ svg, x, ml, W: W - mr + 8 }, rows, H, 'x-sbn', (r) => `${Number(r.date.slice(8, 10))} ${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`,
+      (r) => series.map((s) => { const i = bis(s.pts, r.t) - 1; return [s.color, s.name.replace(' (RHS)', ''), i < 0 ? '—' : `${d3.format(s.r ? '.2f' : '.1f')(s.pts[i].v)}%`]; }));
   }
 
   J.drawing('x-tile', (e) => {
