@@ -32,6 +32,10 @@ Downloaded here:
   Official reserve assets, monthly, US$ (Bank Indonesia's reserves template, via IMF IRFCL: IRFCLDT1_IRFCL65_USD).
   10-year government bond yield (Ministry of Finance, DJPPR daily benchmark quotations; data/id/djppr/
     id_yield_daily.csv, source id_sbn_djppr): last quote of each month.
+  10-year US Treasury yield (US Treasury, daily par yield curve rates, the "10 Yr" column; one CSV per year from
+    home.treasury.gov, no key; asked for 10 Dec 2026): kept in data/id/macro/id_ust10_daily.csv (date, y10), business
+    days from 2 Jan 1990; each run downloads the years from the last stored day's year on (every year on the first
+    run). Last quote of each month, as published. A failed download keeps the stored file and warns.
 
 Output data/id/macro/id_macro.csv: indicator, label, unit, measure (yoy, pct, level), better (up, down, none), dec
 (decimals shown), freq (M, Q, A), date (first month of the period for Q; December for A), value, status, source,
@@ -51,6 +55,8 @@ NAME = "id_macro"
 DESCRIPTION = "Indonesia macro table: headline series at published frequency"
 OUT = DATA / "id" / "macro"
 RAWDIR = RAW / "id" / "macro"
+UST = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+       "{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
 IRFCL = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/IRFCL/+/IDN.IRFCLDT1_IRFCL65_USD.S1XS1311.M"
 
 # key: (label, unit, measure, better, decimals)
@@ -84,6 +90,7 @@ META = {
     "ext_debt": ("External debt", "% of GDP", "pct", "down", 1),
     "jci": ("Jakarta Composite Index", "Index", "level", "up", 0),
     "y10": ("10-year government bond yield", "%", "pct", "none", 2),
+    "ust10": ("10-year US Treasury yield", "%", "pct", "none", 2),
     "usdidr": ("Rupiah per US$", "Rp", "level", "none", 0),
 }
 GDP_CODES = {"gdp": 800, "hh": 100, "gov": 300, "gfcf": 400, "xgs": 600, "mgs": 700, "xg": 610, "mg": 710}
@@ -162,6 +169,53 @@ def imf_monthly(url, tries=4):
         if m and o and o[0] not in (None, ""):
             out[f"{m.group(1)}-{m.group(2)}"] = float(o[0])
     return out
+
+
+def ust10_daily(warnings, today=None):
+    """Extend data/id/macro/id_ust10_daily.csv (date, y10) with the Treasury's yearly files from the last stored
+    day's year to this year; returns the file's path. A year that does not download stops the extension there (the
+    stored file is kept as it is and the run warns)."""
+    import datetime as dt  # noqa: PLC0415
+    import io  # noqa: PLC0415
+    path = OUT / "id_ust10_daily.csv"
+    have = {r["date"]: r["y10"] for r in rows_of(path)} if path.exists() else {}
+    y0 = int(max(have)[:4]) if have else 1990
+    new = {}
+    try:
+        for y in range(y0, (today or dt.date.today()).year + 1):
+            for i in range(3):
+                try:
+                    req = urllib.request.Request(UST.format(y=y), headers={"User-Agent": "Mozilla/5.0 asia-vitals", "Accept": "text/csv"})
+                    with urllib.request.urlopen(req, timeout=90) as r:
+                        body = r.read().decode("utf-8", "replace").lstrip("\ufeff")
+                    break
+                except Exception:  # noqa: BLE001
+                    if i == 2:
+                        raise
+                    time.sleep(5 * (i + 1))
+            got = 0
+            for r in csv.DictReader(io.StringIO(body)):
+                m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", (r.get("Date") or "").strip())
+                v = num(r.get("10 Yr"))
+                if m and v is not None:
+                    if not 0 < v < 20:
+                        raise ValueError(f"10-year yield {v} on {r['Date']}")
+                    new[f"{m.group(3)}-{m.group(1)}-{m.group(2)}"] = v
+                    got += 1
+            if not got and y < (today or dt.date.today()).year:
+                raise ValueError(f"no 10-year rows for {y}")
+            time.sleep(0.3)
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"US Treasury 10-year yield not updated: {type(e).__name__}: {e}"[:200])
+        return path
+    if new:
+        have.update({d: v for d, v in new.items()})
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(["date", "y10"])
+            for d in sorted(have):
+                w.writerow([d, have[d]])
+    return path
 
 
 def month_end(path, col):
@@ -244,10 +298,14 @@ def update(force=False, **_):
             pts.append(("unemp", "M", r["date"], num(r["value"]), "", "BPS", "published"))
 
     # month-end market series
+    ust = ust10_daily(warnings)
     for k, path, col, src in [("policy", DATA / "id" / "rate" / "id_policy_rate.csv", "rate", "Bank Indonesia via BIS"),
                               ("jci", DATA / "id" / "jci" / "id_jci_daily.csv", "close", "Yahoo Finance (IDX)"),
                               ("usdidr", DATA / "id" / "fx" / "id_fx_daily.csv", "usd_idr", "BIS"),
-                              ("y10", DATA / "id" / "djppr" / "id_yield_daily.csv", "y10", "Ministry of Finance (DJPPR)")]:
+                              ("y10", DATA / "id" / "djppr" / "id_yield_daily.csv", "y10", "Ministry of Finance (DJPPR)"),
+                              ("ust10", ust, "y10", "US Treasury")]:
+        if not path.exists():
+            continue
         for ym, (d, v) in sorted(month_end(path, col).items()):
             pts.append((k, "M", f"{ym}-01", v, f"as of {d}", src, "published"))
 
