@@ -560,6 +560,20 @@
     const sm = (r) => (A ? r : ma3(r));
     const what = view === 'V' ? 'volume' : 'value';
     const out = '';      // the year-to-date months are in the hover, not in the unit label
+    // annual view with the year to date: open at the first year from which an even label step reaches YTD, so the
+    // x-axis labels are evenly spaced (a span of a prime number of years, such as 1989 to 2026, has no such step;
+    // the chart then opens a year later; earlier years stay on the slider)
+    { const cardEl = document.getElementById('e-imp'), boxEl = document.getElementById('e-imp-chart');
+      let start = '1900-01-01';
+      const ref = mode === 's' ? rows[USE[0].key] : rows.total;
+      if (A && ytd && ref.length > 4) {
+        const F = +ref[0].date.slice(0, 4), Y = +ref[ref.length - 1].date.slice(0, 4), Wp = Math.max(200, (boxEl ? boxEl.clientWidth : 600) - 58);
+        for (let f = F; f < F + 4 && f < Y - 2; f += 1) {
+          const span = Y - f, kmin = Math.max(1, Math.ceil(40 / (Wp / (span + 1))));
+          if (d3.range(kmin, 13).some((k) => span % k === 0 && k < span)) { if (f > F) start = `${f}-01-01`; break; }
+        }
+      }
+      if (cardEl) cardEl.dataset.start = start; }
     const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) };
     if (mode === 's') {
       chart('e-imp', { off: 'e-imp', unit: `% of total import ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of import ${what} by use of goods`,
@@ -568,8 +582,8 @@
       chart('e-imp', { off: 'e-imp', unit: `% y/y, import ${what}${A ? out : ', 3mma'}`, zero: true, a: A, aria: `Growth of import ${what} by use of goods`,
         series: [total].concat(USE.map((u) => ({ ...u, suf: '%', rows: sm(rows[u.key]) }))) });
     } else {
-      chart('e-imp', { off: 'e-imp', unit: `% y/y and contributions in percentage points, import ${what}${A ? out : ', 3mma'}`, zero: true, a: A, aria: `Contributions to import ${what} growth by use of goods`,
-        series: [total].concat(USE.map((u, i) => ({ ...u, bar: true, z: i, suf: ' pp', rows: sm(rows[u.key]) }))) });
+      chart('e-imp', { off: 'e-imp', unit: A ? 'ppt' : 'ppt, 3mma', zero: true, a: A, aria: `Contributions to import ${what} growth by use of goods`,
+        series: [total].concat(USE.map((u, i) => ({ ...u, bar: true, z: i, suf: ' ppt', rows: sm(rows[u.key]) }))) });
     }
   }
   { const el = document.getElementById('e-imp-view');
