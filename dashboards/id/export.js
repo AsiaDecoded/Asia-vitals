@@ -21,6 +21,16 @@
   function svgImage(svg) {
     const clone = svg.cloneNode(true);
     const vb = svg.viewBox.baseVal;
+    // chart text: the page sets its font and size with CSS variables, which mean nothing inside a standalone image
+    // (the text would fall back to a large serif), so each label gets the size it has on the page and the export font
+    const live = svg.querySelectorAll('text');
+    clone.querySelectorAll('text').forEach((n, i) => {
+      const cs = live[i] ? getComputedStyle(live[i]) : null;
+      n.style.removeProperty('font-family'); n.style.removeProperty('font-size');
+      n.setAttribute('font-family', FONT);
+      if (cs && cs.fontSize) n.setAttribute('font-size', cs.fontSize);
+      if (cs && cs.fontWeight && cs.fontWeight !== '400') n.setAttribute('font-weight', cs.fontWeight);
+    });
     clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     clone.setAttribute('width', vb.width); clone.setAttribute('height', vb.height);
     clone.querySelectorAll('[display="none"]').forEach((n) => n.remove());
