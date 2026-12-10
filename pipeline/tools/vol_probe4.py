@@ -23,7 +23,7 @@ for kw in ("statistik indonesia", "statistical yearbook", "statistik perdagangan
 rows = [{"title": p.get("title"), "rl_date": p.get("rl_date"), "size": p.get("size"), "pdf": p.get("pdf")} for p in pubs.values()]
 (out / "publications.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
 print(len(rows), "publications listed", flush=True)
-want = re.compile(r"(?i)^(statistik indonesia|statistical yearbook of indonesia)\s*(19\d\d|200[0-6])\s*$|^statistik perdagangan luar negeri indonesia ekspor 2005")
+want = re.compile(r"(?i)^(statistik indonesia|statistical yearbook of indonesia)\s*(199[5-9]|200[0-4])\s*$")
 n = 0
 for p in sorted(pubs.values(), key=lambda p: p.get("title") or ""):
     t = (p.get("title") or "").strip()
@@ -35,7 +35,8 @@ for p in sorted(pubs.values(), key=lambda p: p.get("title") or ""):
         b = bps.download(p["pdf"])
         txt = bps.pdf_text(b)
         pages = txt.split("\f")
-        hits = [i for i, pg in enumerate(pages) if re.search(r"(?i)berat bersih|net weight", pg) and re.search(r"(?i)ekspor|export", pg)]
+        hits = [i for i, pg in enumerate(pages) if re.search(r"(?i)berat bersih|net weight|volume", pg) and re.search(r"(?i)ekspor|export", pg)
+                and re.search(r"(?i)negara tujuan|country of destination|sitc", pg)]
         keep = "\n".join(f"\f=== page {i + 1}\n{pages[i]}" for i in hits[:60])
         (out / f"{name}.txt").write_text(keep)
         print(t, len(b), "bytes;", len(pages), "pages;", len(txt.strip()), "chars; export net-weight pages", [i + 1 for i in hits[:40]], flush=True)
