@@ -241,50 +241,90 @@
     sbnCache[s.k] = { data: D.data, pts };
     return pts;
   }
+  J.state.sbnOff = J.state.sbnOff || {};
+  // house style (asia-decoded-chart-style): tick-box legend that hides a series and rescales its axis; units above
+  // each y-axis; margins 28/18/26/40 plus room for the right axis; horizontal labels, major/minor year ticks;
+  // dashed crosshair; tooltip "Name: value" for the series nearest the pointer
   function sbnChart() {
     const box = document.getElementById('x-sbn-chart');
     const all = SBN.map(sbnSeries);
     if (all.includes('bad')) { J.fail(box); return; }
     if (all.some((p) => !p)) { box.replaceChildren(); return; }
-    // the slider works on the yield's dates (the longest daily series); the other lines follow its range
-    const ref = slice(all[2].map((p) => ({ date: p.date, t: p.t })), 'x-sbn');
-    if (!ref.length) { box.replaceChildren(); return; }
-    const t0 = ref[0].t, t1 = ref[ref.length - 1].t;
-    const series = SBN.map((s, i) => ({ ...s, pts: all[i].filter((p) => p.t >= t0 && p.t <= t1) }));
-    const H = J.H(box, 320), W = box.clientWidth;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
-      .attr('role', 'img').attr('aria-label', 'Shares of tradable rupiah government securities held by Bank Indonesia and by non-residents, and the 10-year yield');
-    // both axes start at zero and share their gridlines: the same number of steps on each
-    const maxL = d3.max(series.filter((s) => !s.r), (s) => d3.max(s.pts, (p) => p.v)) || 1, maxR = d3.max(series[2].pts, (p) => p.v) || 1;
-    const sL = d3.tickStep(0, maxL, 6), sR = d3.tickStep(0, maxR, 6), n = Math.max(Math.ceil(maxL / sL), Math.ceil(maxR / sR));
-    const yl = d3.scaleLinear([0, sL * n], [H - 24, 10]), yr = d3.scaleLinear([0, sR * n], [H - 24, 10]);
-    const tl = d3.range(n + 1).map((i) => i * sL), tr = d3.range(n + 1).map((i) => i * sR);
-    const fl = d3.format(sL < 1 ? ',.1f' : ',.0f'), fr = d3.format(sR < 1 ? ',.1f' : ',.0f');
-    const ml = J.textWidth(svg, tl.map(fl)) + 10, mr = J.textWidth(svg, tr.map(fr)) + 10;
-    svg.append('g').selectAll('line').data(tl).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', yl).attr('y2', yl)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(yl).tickValues(tl).tickSize(0).tickFormat(fl)));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${W - mr + 4},0)`).call(d3.axisRight(yr).tickValues(tr).tickSize(0).tickFormat(fr)));
-    const x = d3.scaleUtc([t0, t1], [ml, W - mr]);
-    const span = (t1 - t0) / (365.25 * 864e5);
-    const step = span > 30 ? 10 : span > 12 ? 5 : span > 5 ? 2 : 1;
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`)
-      .call(d3.axisBottom(x).ticks(d3.utcYear.every(step)).tickSize(0).tickFormat(d3.utcFormat('%Y'))));
-    series.forEach((s) => {
-      const y = s.r ? yr : yl;
-      svg.append('path').attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))(s.pts)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2);
-    });
+    const off = J.state.sbnOff;
     const lg = document.getElementById('x-sbn-legend');
     if (lg) {
       lg.replaceChildren();
-      SBN.forEach((s) => { const sp = document.createElement('span'), mk = document.createElement('span'); mk.className = 'ln'; mk.style.background = s.color; sp.append(mk, document.createTextNode(s.name)); lg.appendChild(sp); });
+      SBN.forEach((s) => {
+        const on = !off[s.k];
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
+        b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
+        b.append(document.createTextNode(s.name));
+        b.addEventListener('click', () => { off[s.k] = on; dash.draw('x-sbn-chart'); });
+        lg.appendChild(b);
+      });
     }
-    // hover: the yield's date under the pointer; each holding share at its latest date up to then
+    // the slider works on the yield's dates (the longest daily series); the other lines follow its range
+    const ref = slice(all[2].map((p) => ({ date: p.date, t: p.t })), 'x-sbn');
+    box.replaceChildren();
+    if (!ref.length) return;
+    const t0 = ref[0].t, t1 = ref[ref.length - 1].t;
+    const series = SBN.map((s, i) => ({ ...s, pts: all[i].filter((p) => p.t >= t0 && p.t <= t1) })).filter((s) => !off[s.k] && s.pts.length);
+    const left = series.filter((s) => !s.r), right = series.filter((s) => s.r);
+    const H = J.H(box, 340), W = box.clientWidth;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart')
+      .attr('role', 'img').attr('aria-label', 'Shares of tradable rupiah government securities held by Bank Indonesia and by non-residents, and the 10-year yield');
+    // both axes start at zero and share their gridlines: the same number of steps on each
+    const maxL = d3.max(left, (s) => d3.max(s.pts, (p) => p.v)) || 1, maxR = d3.max(right, (s) => d3.max(s.pts, (p) => p.v)) || 1;
+    const sL = d3.tickStep(0, maxL, 6), sR = d3.tickStep(0, maxR, 6);
+    const n = Math.max(left.length ? Math.ceil(maxL / sL) : 0, right.length ? Math.ceil(maxR / sR) : 0, 1);
+    const tl = d3.range(n + 1).map((i) => i * sL), tr = d3.range(n + 1).map((i) => i * sR);
+    const fl = d3.format(sL < 1 ? '.1f' : '.0f'), fr = d3.format(sR < 1 ? '.1f' : '.0f');
+    const mr = right.length ? Math.max(18, J.textWidth(svg, tr.map(fr)) + 12) : 18;
+    const m = { t: 28, r: mr, b: 26, l: 40 };
+    const yl = d3.scaleLinear([0, sL * n], [H - m.b, m.t]), yr = d3.scaleLinear([0, sR * n], [H - m.b, m.t]);
+    const grid = left.length ? tl.map(yl) : tr.map(yr);
+    svg.append('g').selectAll('line').data(grid).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => v).attr('y2', (v) => v).attr('stroke', 'var(--ad-grid)');
+    if (left.length) {
+      const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yl).tickValues(tl).tickSize(0).tickPadding(8).tickFormat(fl));
+      ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
+      svg.append('text').attr('x', 0).attr('y', m.t - 14).text('% share in total, 1-month moving average');
+    }
+    if (right.length) {
+      const yb = svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yr).tickValues(tr).tickSize(0).tickPadding(8).tickFormat(fr));
+      yb.attr('font-size', null).attr('font-family', null); yb.select('.domain').attr('stroke', '#495057');
+      svg.append('text').attr('x', W).attr('y', m.t - 14).attr('text-anchor', 'end').text('%, 1-month moving average');
+    }
+    const x = d3.scaleUtc([t0, t1], [m.l, W - m.r]);
+    const y0 = t0.getUTCFullYear() + (t0.getUTCMonth() === 0 && t0.getUTCDate() <= 7 ? 0 : 1), y1 = t1.getUTCFullYear();
+    const pxYear = (W - m.l - m.r) / Math.max(1, (t1 - t0) / 3.156e10), step = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
+    d3.range(y0, y1 + 1).forEach((yy) => {
+      const px = x(Date.UTC(yy, 0, 1)), major = (yy - y0) % step === 0;
+      if (px < m.l - 0.5 || px > W - m.r + 0.5) return;
+      xa.append('line').attr('x1', px).attr('x2', px).attr('y2', major ? 5 : 2.5).attr('stroke', '#495057');
+      if (major) xa.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(yy);
+    });
+    series.slice().reverse().forEach((s) => {
+      const y = s.r ? yr : yl;
+      svg.append('path').attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))(s.pts)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2);
+    });
+    svg.selectAll('text').style('fill', '#495057').style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'Arial, var(--font-anthropic-sans), sans-serif');
+    const card = document.getElementById('x-sbn'), tip = J.tip(card);
     const bis = d3.bisector((p) => p.t).right;
-    const rows = series[2].pts.map((p) => ({ t: p.t, date: p.date }));
-    hover({ svg, x, ml, W: W - mr + 8 }, rows, H, 'x-sbn', (r) => `${Number(r.date.slice(8, 10))} ${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`,
-      (r) => series.map((s) => { const i = bis(s.pts, r.t) - 1; return [s.color, s.name.replace(' (RHS)', ''), i < 0 ? '—' : `${d3.format(s.r ? '.2f' : '.1f')(s.pts[i].v)}%`]; }));
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none');
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx, my] = d3.pointer(ev), t = x.invert(mx);
+        const hits = series.map((s) => { const i = bis(s.pts, t) - 1; return i < 0 ? null : { s, p: s.pts[i] }; }).filter(Boolean);
+        if (!hits.length) { tip.style.display = 'none'; return; }
+        const h = hits.sort((a, b) => Math.abs((a.s.r ? yr : yl)(a.p.v) - my) - Math.abs((b.s.r ? yr : yl)(b.p.v) - my))[0];
+        rule.attr('display', null).attr('x1', x(h.p.t)).attr('x2', x(h.p.t));
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, `${Number(h.p.date.slice(8, 10))} ${MON[Number(h.p.date.slice(5, 7)) - 1]} ${h.p.date.slice(0, 4)}`,
+          [[h.s.color, `${h.s.name.replace(' (RHS)', '')}: `, `${d3.format(h.s.r ? '.2f' : '.1f')(h.p.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
   J.drawing('x-tile', (e) => {
