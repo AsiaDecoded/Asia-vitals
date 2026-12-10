@@ -331,6 +331,7 @@
   // Exports by commodity, three views chosen in a dropdown, none mixing sources:
   //   Growth: BPS's own series (total, oil and gas, non-oil and gas), % y/y.
   //   Share: Bank Indonesia's commodity tables, each group as % of its non-oil-and-gas total (annual).
+  //   Share BPS: BPS's oil and gas and non-oil and gas exports as % of its total (annual).
   //   Contribution: Bank Indonesia's tables, each group's contribution to the growth of its non-oil-and-gas total
   //   (percentage points; calculated: the change in the group over the year / the total a year earlier), stacked,
   //   with the total's growth as a line.
@@ -367,10 +368,12 @@
     const C = commodity(), B = bps();
     if (!ready('e-com', C, B)) return;
     const S = J.state.eCom, G = C[S.measure] || {};
-    const view = S.view || 'g';      // g growth (BPS), s shares (Bank Indonesia, annual only), c contributions (Bank Indonesia)
-    const A = view === 's' || S.A;
+    // g growth (BPS), s shares (Bank Indonesia, annual only), sb shares of oil and gas and non-oil and gas (BPS, annual
+    // only), c contributions (Bank Indonesia)
+    const view = S.view || 'g', shares = view === 's' || view === 'sb';
+    const A = shares || S.A;
     J.state.annual['e-com'] = A;
-    syncSeg('e-com-fseg', A ? 'A' : '3', view === 's' ? '3' : null);
+    syncSeg('e-com-fseg', A ? 'A' : '3', shares ? '3' : null);
     // the source line of the view shown (each view's line is written in the page; the others are hidden)
     document.querySelectorAll('#e-com .ad-foot [data-v]').forEach((x) => { if (x.dataset.v === view) x.removeAttribute('hidden'); else x.setAttribute('hidden', ''); });
     if (view === 'g') {
@@ -385,6 +388,26 @@
       });
       chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}${open ? ` (YTD: ${open})` : ''}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
         aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
+      return;
+    }
+    if (view === 'sb') {
+      // shares, BPS only: oil and gas and non-oil and gas as % of total exports in the calendar year (the twelve
+      // months summed); the current year is the year to date (labelled YTD)
+      const sfx = S.measure === 'volume' ? '_vol' : '', w = S.measure === 'volume' ? 'volume' : 'value';
+      const T = B[`exports_total${sfx}`] || [], parts = GROW.filter((s) => s.key !== 'total').map((s) => ({ ...s, ms: B[`${s.mon}${sfx}`] || [], rows: [] }));
+      if (!T.length) return;
+      const byYear = (ms) => new Map(years(ms).map((r) => [+r.date.slice(0, 4), r.v]));
+      const last = T[T.length - 1].date, Y = +last.slice(0, 4), M = +last.slice(5, 7);
+      const ytdSum = (ms) => { const v = ms.filter((r) => +r.date.slice(0, 4) === Y && +r.date.slice(5, 7) <= M); return v.length === M ? d3.sum(v, (r) => r.v) : null; };
+      const full = byYear(T);
+      parts.forEach((s) => {
+        const y = byYear(s.ms);
+        Array.from(full.keys()).sort().forEach((yy) => { if (y.has(yy) && full.get(yy) > 0) s.rows.push({ date: `${yy}-01-01`, v: (y.get(yy) / full.get(yy)) * 100 }); });
+        const a = M < 12 ? ytdSum(s.ms) : null, b = M < 12 ? ytdSum(T) : null;
+        if (a != null && b > 0) s.rows.push({ date: `${Y}-01-01`, v: (a / b) * 100, h: true, t: `Jan–${MON[M - 1]} ${Y}` });
+      });
+      chart('e-com', { off: 'e-com-sb', unit: '% of total exports', zero: true, cap: 100, a: true, aria: `Shares of export ${w}: oil and gas, non-oil and gas`,
+        series: parts.map((s, i) => ({ key: s.key, name: s.name, color: s.color, bar: true, z: i, suf: '%', rows: s.rows })) });
       return;
     }
     // shares and contributions: Bank Indonesia's figures only. Periods: months, or calendar years with the current
