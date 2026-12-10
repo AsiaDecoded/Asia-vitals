@@ -325,7 +325,7 @@
     { key: 'coal', name: 'Coal', color: '#ADB5BD' },
     { key: 'palm', name: 'Palm oil', color: '#92D050' },
     { key: 'manuf_other', name: 'Other mfg', tip: 'Other manufactures', color: '#FFC000' },
-    { key: 'other', name: 'Others', color: '#495057' },
+    { key: 'other', name: 'Others', color: BLUE },
   ];
   const commodity = () => memo('id_export_commodity', (rows) => {
     const M = { value: {}, volume: {} };
