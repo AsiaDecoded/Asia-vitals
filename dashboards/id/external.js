@@ -337,19 +337,30 @@
     rows.forEach((r) => { const v = num(r.value); if (v != null && M[r.measure]) (M[r.measure][r.group] = M[r.measure][r.group] || new Map()).set(String(r.date).slice(0, 7), v); });
     return M;
   });
+  // show a pill group's state: the button with data-f = pressed is pressed; the one with data-f = disabled cannot be used
+  const syncSeg = (id, pressed, disabled) => {
+    const el = document.getElementById(id); if (!el) return;
+    el.querySelectorAll('button').forEach((x) => {
+      x.setAttribute('aria-pressed', String(x.dataset.f === pressed));
+      if (x.dataset.f === disabled) x.setAttribute('disabled', ''); else x.removeAttribute('disabled');
+    });
+  };
   J.state.eCom = J.state.eCom || { measure: 'volume', A: false };
   function comChart() {
     const C = commodity();
     if (!ready('e-com', C)) return;
     const S = J.state.eCom, G = C[S.measure] || {}, tot = G.total || new Map();
-    J.state.annual['e-com'] = S.A;
+    const view = S.view || 'g';      // g growth of each group, s shares of the total (annual only), c contributions
+    const A = view === 's' || S.A;
+    J.state.annual['e-com'] = A;
+    syncSeg('e-com-fseg', A ? 'A' : '3', view === 's' ? '3' : null);
     const months = Array.from(tot.keys()).sort();
     if (!months.length) return;
     // period sums: per month, or per calendar year (full years, and the latest year to date with the same months a year earlier)
     const P = [];      // [{date, t, h, cur: {group: v}, prev: {group: v}}]
     const keys = COM.map((c) => c.key).concat(['iron', 'agri', 'total']);
     const at = (k, m) => (G[k] ? G[k].get(m) : undefined);
-    if (S.A) {
+    if (A) {
       const last = months[months.length - 1], Y = +last.slice(0, 4), Mo = +last.slice(5, 7);
       const sum = (k, y, n) => { let s = 0; for (let i = 1; i <= n; i += 1) { const v = at(k, `${y}-${String(i).padStart(2, '0')}`); if (v == null) return null; s += v; } return s; };
       for (let y = +months[0].slice(0, 4) + 1; y <= Y; y += 1) {
@@ -374,20 +385,9 @@
       if (k === 'other') return o.other == null || o.agri == null ? null : o.other + o.agri;
       return o[k] == null ? null : o[k];
     };
-    const view = S.view || 'g';      // c contributions, g growth of each group, s shares of the total
     const rows = { total: [] }; COM.forEach((c) => { rows[c.key] = []; });
     let ytd = '';
-    if (view === 's' && !S.A) {
-      // shares of the three-month total ending in each month
-      const mi2 = (m) => +m.slice(0, 4) * 12 + +m.slice(5, 7);
-      months.forEach((m, i) => {
-        if (i < 2 || mi2(m) - mi2(months[i - 2]) !== 2) return;
-        const three = [months[i - 2], months[i - 1], m].map((x) => { const o = {}; keys.forEach((k) => { o[k] = at(k, x); }); return o; });
-        const T = d3.sum(three, (o) => o.total);
-        if (!(T > 0)) return;
-        COM.forEach((c) => { const v = three.map((o) => lev(o, c.key)); if (v.every((x) => x != null)) rows[c.key].push({ date: `${m}-01`, v: (d3.sum(v) / T) * 100 }); });
-      });
-    } else {
+    {
       P.forEach((p) => {
         const base = p.prev.total, extra = { h: p.h, t: p.t || undefined };
         if (p.h) ytd = p.t;
@@ -402,18 +402,18 @@
         rows.total.push({ date: p.date, v: (p.cur.total / base - 1) * 100, ...extra });
       });
     }
-    const smooth = (r) => (S.A || view === 's' ? r : ma3(r));
+    const smooth = (r) => (A ? r : ma3(r));
     const what = S.measure === 'volume' ? 'volume' : 'value';
-    const out = S.A ? (ytd ? ` (outlined: ${ytd})` : '') : '';
+    const out = A ? (ytd ? ` (outlined: ${ytd})` : '') : '';
     const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) };
     if (view === 's') {
-      chart('e-com', { off: 'e-com', unit: `% of total export ${what}${S.A ? out : ', 3-month totals'}`, zero: true, cap: 100, a: S.A, aria: `Shares of export ${what} by commodity group`,
+      chart('e-com', { off: 'e-com', unit: `% of total export ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of export ${what} by commodity group`,
         series: COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: '%', rows: rows[c.key] })) });
     } else if (view === 'g') {
-      chart('e-com', { off: 'e-com', unit: `% y/y, export ${what}${S.A ? out.replace('outlined', 'hollow') : ', 3-month moving average'}`, zero: true, a: S.A, aria: `Growth of export ${what} by commodity group`,
+      chart('e-com', { off: 'e-com', unit: `% y/y, export ${what}${A ? out.replace('outlined', 'hollow') : ', 3-month moving average'}`, zero: true, a: A, aria: `Growth of export ${what} by commodity group`,
         series: [total].concat(COM.map((c) => ({ ...c, suf: '%', rows: smooth(rows[c.key]) }))) });
     } else {
-      chart('e-com', { off: 'e-com', unit: `% y/y and contributions in percentage points, export ${what}${S.A ? out : ', 3-month moving average'}`, zero: true, a: S.A, aria: `Contributions to export ${what} growth by commodity group`,
+      chart('e-com', { off: 'e-com', unit: `% y/y and contributions in percentage points, export ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Contributions to export ${what} growth by commodity group`,
         series: [total].concat(COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))) });
     }
   }
@@ -445,9 +445,10 @@
   function impChart() {
     const B = bps();
     if (!ready('e-imp', B)) return;
-    const view = J.state.eImp.view, A = view !== '3';
+    const mode = J.state.eImp.mode || 'g';      // g growth of each group, s shares (annual only), c contributions
+    const view = mode === 's' && J.state.eImp.view === '3' ? 'A' : J.state.eImp.view, A = view !== '3';
     J.state.annual['e-imp'] = A;
-    const mode = J.state.eImp.mode || 'g';      // c contributions, g growth of each group, s shares
+    syncSeg('e-imp-seg', view, mode === 's' ? '3' : null);
     const rows = { total: [] };
     USE.forEach((u) => { rows[u.key] = []; });
     let ytd = '';
@@ -470,13 +471,7 @@
     USE.forEach((u) => { mon[u.key] = new Map((B[`imports_${u.key}`] || []).map((r) => [mi(r.date), r.v])); });
     const tot = new Map((B.imports_total || []).map((r) => [mi(r.date), r.v]));
     const ms = B.imports_raw || [];
-    if (!A && mode === 's') {
-      // shares of the three-month total ending in each month
-      ms.forEach((r) => {
-        const i = mi(r.date), three = [all(mon, i - 2), all(mon, i - 1), all(mon, i)];
-        if (three.every(Boolean)) { const o = {}; USE.forEach((u) => { o[u.key] = d3.sum(three, (x) => x[u.key]); }); push(r.date, o); }
-      });
-    } else if (!A) {
+    if (!A) {
       ms.forEach((r) => { const i = mi(r.date); push(r.date, all(mon, i), all(mon, i - 12), tot.get(i), tot.get(i - 12)); });
     } else {
       const V = view === 'V', lev = {};
@@ -492,12 +487,12 @@
         if (!lev.raw.has(Y)) { ytd = `Jan–${MON[M - 1]} ${Y}`; push(`${Y}-01-01`, grp(Y), grp(Y - 1), part(tot, Y), part(tot, Y - 1), { h: true, t: ytd }); }
       }
     }
-    const sm = (r) => (A || mode === 's' ? r : ma3(r));
+    const sm = (r) => (A ? r : ma3(r));
     const what = view === 'V' ? 'volume' : 'value';
     const out = A ? (ytd ? ` (outlined: ${ytd})` : '') : '';
     const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) };
     if (mode === 's') {
-      chart('e-imp', { off: 'e-imp', unit: `% of total import ${what}${A ? out : ', 3-month totals'}`, zero: true, cap: 100, a: A, aria: `Shares of import ${what} by use of goods`,
+      chart('e-imp', { off: 'e-imp', unit: `% of total import ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of import ${what} by use of goods`,
         series: USE.map((u, i) => ({ ...u, bar: true, z: i, suf: '%', rows: rows[u.key] })) });
     } else if (mode === 'g') {
       chart('e-imp', { off: 'e-imp', unit: `% y/y, import ${what}${A ? out.replace('outlined', 'hollow') : ', 3-month moving average'}`, zero: true, a: A, aria: `Growth of import ${what} by use of goods`,
