@@ -370,6 +370,8 @@
     const A = view === 's' || S.A;
     J.state.annual['e-com'] = A;
     syncSeg('e-com-fseg', A ? 'A' : '3', view === 's' ? '3' : null);
+    // the source line of the view shown (each view's line is written in the page; the others are hidden)
+    document.querySelectorAll('#e-com .ad-foot [data-v]').forEach((x) => { if (x.dataset.v === view) x.removeAttribute('hidden'); else x.setAttribute('hidden', ''); });
     if (view === 'g') {
       // growth: BPS's own series only (total, oil and gas, non-oil and gas), to the latest BPS month, calculated as in
       // the first chart: 3-month moving average of the monthly y/y, or the twelve months of each year summed
