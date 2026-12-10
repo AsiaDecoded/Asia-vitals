@@ -345,6 +345,13 @@
       if (x.dataset.f === disabled) x.setAttribute('disabled', ''); else x.removeAttribute('disabled');
     });
   };
+  // share view of the exports chart: Bank Indonesia's figures only, as % of its non-oil-and-gas total
+  const SHARE = [
+    { key: 'coal', name: 'Coal', color: '#ADB5BD', from: 'bi_coal' },
+    { key: 'palm', name: 'Palm oil', color: '#92D050', from: 'bi_palm' },
+    { key: 'manuf_other', name: 'Other mfg', tip: 'Other manufactures', color: '#FFC000', from: 'bi_manuf_other' },
+    { key: 'other', name: 'Others', color: BLUE },      // the total less the three above
+  ];
   // growth view of the exports chart: BPS series
   const GROW = [
     { key: 'total', name: 'Total', color: NAVY, top: true, mon: 'exports_total' },
@@ -372,6 +379,27 @@
       });
       chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}${open ? ` (hollow: ${open})` : ''}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
         aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
+      return;
+    }
+    if (view === 's') {
+      // shares: Bank Indonesia's figures only, each group as % of its non-oil-and-gas total for the calendar year;
+      // the current year to date is outlined
+      const tb = G.bi_total || new Map(), bm = Array.from(tb.keys()).sort(), w = S.measure === 'volume' ? 'volume' : 'value';
+      if (!bm.length) return;
+      const last = bm[bm.length - 1], Y = +last.slice(0, 4), Mo = +last.slice(5, 7);
+      const sum = (k, y, n) => { let s = 0; for (let i = 1; i <= n; i += 1) { const v = G[k] ? G[k].get(`${y}-${String(i).padStart(2, '0')}`) : undefined; if (v == null) return null; s += v; } return s; };
+      const rows = {}; SHARE.forEach((s) => { rows[s.key] = []; });
+      let open = '';
+      for (let y = +bm[0].slice(0, 4); y <= Y; y += 1) {
+        const n = y === Y ? Mo : 12, T = sum('bi_total', y, n), part = SHARE.filter((s) => s.from).map((s) => [s.key, sum(s.from, y, n)]);
+        if (!(T > 0) || part.some(([, v]) => v == null)) continue;
+        const extra = n < 12 ? { h: true, t: `Jan–${MON[n - 1]} ${y}` } : {};
+        if (n < 12) open = extra.t;
+        part.forEach(([k, v]) => rows[k].push({ date: `${y}-01-01`, v: (v / T) * 100, ...extra }));
+        rows.other.push({ date: `${y}-01-01`, v: ((T - d3.sum(part, ([, v]) => v)) / T) * 100, ...extra });
+      }
+      chart('e-com', { off: 'e-com-s', unit: `% of non-oil and gas export ${w}${open ? ` (outlined: ${open})` : ''}`, zero: true, cap: 100, a: true,
+        aria: `Shares of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s) => ({ ...s, bar: true, z: s.key === 'other' ? 0 : 1, suf: '%', rows: rows[s.key] })) });
       return;
     }
     const months = Array.from(tot.keys()).sort();
@@ -414,7 +442,6 @@
         COM.forEach((c) => {
           const a = lev(p.cur, c.key), b = lev(p.prev, c.key);
           if (a == null) return;
-          if (view === 's') { rows[c.key].push({ date: p.date, v: (a / p.cur.total) * 100, ...extra }); return; }
           if (b == null) return;
           rows[c.key].push({ date: p.date, v: ((a - b) / base) * 100, ...extra });
         });
@@ -425,13 +452,8 @@
     const what = S.measure === 'volume' ? 'volume' : 'value';
     const out = A ? (ytd ? ` (outlined: ${ytd})` : '') : '';
     const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) };
-    if (view === 's') {
-      chart('e-com', { off: 'e-com', unit: `% of total export ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of export ${what} by commodity group`,
-        series: COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: '%', rows: rows[c.key] })) });
-    } else {
-      chart('e-com', { off: 'e-com', unit: `% y/y and contributions in percentage points, export ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Contributions to export ${what} growth by commodity group`,
-        series: [total].concat(COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))) });
-    }
+    chart('e-com', { off: 'e-com', unit: `% y/y and contributions in percentage points, export ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Contributions to export ${what} growth by commodity group`,
+      series: [total].concat(COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))) });
   }
   { const el = document.getElementById('e-com-view');
     if (el) { el.value = J.state.eCom.view || 'g'; el.addEventListener('change', () => { J.state.eCom.view = el.value; dash.draw('e-com-chart'); }); } }
