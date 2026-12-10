@@ -256,14 +256,13 @@
     return rows;
   }
   // Exports and imports, nominal (US$ value) and volume (tonnes), % y/y: four lines chosen with the legend's tick
-  // boxes (the two volume lines start unticked), in a monthly, 3-month-average or annual view. Colour = flow (blues
-  // for exports, reds for imports); the lighter shade is the volume line (light blue #9DC3E6 is not in the house
-  // palette: chosen at Pri's request to pair with light red).
+  // boxes (the two volume lines start unticked), in a monthly, 3-month-average or annual view. Colour = flow (blue
+  // for exports, red for imports); the volume line is dashed in its flow's colour.
   const TRADE = [
     { key: 'xn', name: 'Exports nominal', tip: 'Exports, nominal', color: BLUE, mon: 'exports_total' },
-    { key: 'xv', name: 'Exports volume', tip: 'Exports, volume', color: '#9DC3E6', mon: 'exports_total_vol', ann: 'exports_vol_annual' },
+    { key: 'xv', name: 'Exports volume', tip: 'Exports, volume', color: BLUE, dash: '5 3', mon: 'exports_total_vol', ann: 'exports_vol_annual' },
     { key: 'mn', name: 'Imports nominal', tip: 'Imports, nominal', color: RED, mon: 'imports_total' },
-    { key: 'mv', name: 'Imports volume', tip: 'Imports, volume', color: '#F1A9A0', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
+    { key: 'mv', name: 'Imports volume', tip: 'Imports, volume', color: RED, dash: '5 3', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
   ];
   // views of the trade growth chart: Monthly and 3mma can be on together (each ticked series then has a thin monthly
   // line under its 3-month average); Annual stands alone
