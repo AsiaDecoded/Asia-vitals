@@ -81,7 +81,7 @@ META = {
     "klci": ("FBM KLCI", "Index", "level", "up", 0),
     "y10": ("10-year government bond yield", "%", "pct", "none", 2),
     "ust10": ("10-year US Treasury yield", "%", "pct", "none", 2),
-    "usdmyr": ("Ringgit per US$", "RM", "level", "none", 4),
+    "usdmyr": ("Ringgit per US$", "RM", "level", "none", 2),
 }
 DEMAND = {"gdp": "e0", "hh": "e1", "gov": "e2", "gfcf": "e3", "xgs": "e5", "mgs": "e6", "xg": "e5.1", "mg": "e6.1"}
 SUPPLY = {"gva_agri": "p1", "gva_mining": "p2", "gva_mfg": "p3", "gva_cons": "p4", "gva_serv": "p5"}
