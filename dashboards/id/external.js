@@ -321,20 +321,14 @@
       { key: '3', name: '3mma', tip: '3-month average', color: NAVY, top: true, dec: 2, rows: ma3(bal) }] });
   }
 
-  // Exports by commodity group: each group's contribution to total export growth (percentage points; calculated:
-  // the change in the group over the year / total exports a year earlier), stacked, with total growth as a line.
-  // Volume (thousand tonnes) or value (US$) by toggle; 3-month moving average of the monthly contributions, or annual
-  // (calendar-year sums; the current year to date against the same months a year earlier, labelled YTD). Groups from
-  // Bank Indonesia's commodity tables (non-oil and gas): coal, palm oil and other manufactures (all manufactured
-  // products except palm oil, so iron and steel is inside); oil and gas and the total from BPS; "others" is the rest
-  // of BPS's total, with agriculture folded in.
-  const COM = [
-    { key: 'oil_gas', name: 'Oil and gas', color: RED },
-    { key: 'coal', name: 'Coal', color: '#ADB5BD' },
-    { key: 'palm', name: 'Palm oil', color: '#92D050' },
-    { key: 'manuf_other', name: 'Other mfg', tip: 'Other manufactures', color: '#FFC000' },
-    { key: 'other', name: 'Others', color: BLUE },
-  ];
+  // Exports by commodity, three views chosen in a dropdown, none mixing sources:
+  //   Growth: BPS's own series (total, oil and gas, non-oil and gas), % y/y.
+  //   Share: Bank Indonesia's commodity tables, each group as % of its non-oil-and-gas total (annual).
+  //   Contribution: Bank Indonesia's tables, each group's contribution to the growth of its non-oil-and-gas total
+  //   (percentage points; calculated: the change in the group over the year / the total a year earlier), stacked,
+  //   with the total's growth as a line.
+  // Volume (thousand tonnes) or value (US$) by toggle; 3-month moving average of the monthly rates, or annual
+  // (calendar-year sums; the current year to date against the same months a year earlier, labelled YTD).
   const commodity = () => memo('id_export_commodity', (rows) => {
     const M = { value: {}, volume: {} };
     rows.forEach((r) => { const v = num(r.value); if (v != null && M[r.measure]) (M[r.measure][r.group] = M[r.measure][r.group] || new Map()).set(String(r.date).slice(0, 7), v); });
@@ -348,7 +342,7 @@
       if (x.dataset.f === disabled) x.setAttribute('disabled', ''); else x.removeAttribute('disabled');
     });
   };
-  // share view of the exports chart: Bank Indonesia's figures only, as % of its non-oil-and-gas total
+  // share and contribution views of the exports chart: Bank Indonesia's figures only (non-oil and gas)
   const SHARE = [
     { key: 'coal', name: 'Coal', color: '#ADB5BD', from: 'bi_coal' },
     { key: 'palm', name: 'Palm oil', color: '#92D050', from: 'bi_palm' },
@@ -365,8 +359,8 @@
   function comChart() {
     const C = commodity(), B = bps();
     if (!ready('e-com', C, B)) return;
-    const S = J.state.eCom, G = C[S.measure] || {}, tot = G.total || new Map();
-    const view = S.view || 'g';      // g growth (BPS series only), s shares of the total (annual only), c contributions
+    const S = J.state.eCom, G = C[S.measure] || {};
+    const view = S.view || 'g';      // g growth (BPS), s shares (Bank Indonesia, annual only), c contributions (Bank Indonesia)
     const A = view === 's' || S.A;
     J.state.annual['e-com'] = A;
     syncSeg('e-com-fseg', A ? 'A' : '3', view === 's' ? '3' : null);
@@ -386,77 +380,44 @@
         aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
       return;
     }
-    if (view === 's') {
-      // shares: Bank Indonesia's figures only, each group as % of its non-oil-and-gas total for the calendar year;
-      // the current year shows as the year to date (labelled YTD)
-      const tb = G.bi_total || new Map(), bm = Array.from(tb.keys()).sort(), w = S.measure === 'volume' ? 'volume' : 'value';
-      if (!bm.length) return;
+    // shares and contributions: Bank Indonesia's figures only. Periods: months, or calendar years with the current
+    // year to date (h, labelled YTD); "others" is the non-oil-and-gas total less the three named groups
+    const tb = G.bi_total || new Map(), bm = Array.from(tb.keys()).sort(), w = S.measure === 'volume' ? 'volume' : 'value';
+    if (!bm.length) return;
+    const named = SHARE.filter((s) => s.from);
+    const level = (get) => { const T = get('bi_total'), o = { total: T }; let rest = T; for (const s of named) { const v = get(s.from); if (v == null) return null; o[s.key] = v; rest -= v; } if (!(T > 0)) return null; o.other = rest; return o; };
+    const P = [];      // [{date, cur, prev, h, t}]
+    if (A) {
       const last = bm[bm.length - 1], Y = +last.slice(0, 4), Mo = +last.slice(5, 7);
       const sum = (k, y, n) => { let s = 0; for (let i = 1; i <= n; i += 1) { const v = G[k] ? G[k].get(`${y}-${String(i).padStart(2, '0')}`) : undefined; if (v == null) return null; s += v; } return s; };
-      const rows = {}; SHARE.forEach((s) => { rows[s.key] = []; });
       for (let y = +bm[0].slice(0, 4); y <= Y; y += 1) {
-        const n = y === Y ? Mo : 12, T = sum('bi_total', y, n), part = SHARE.filter((s) => s.from).map((s) => [s.key, sum(s.from, y, n)]);
-        if (!(T > 0) || part.some(([, v]) => v == null)) continue;
-        const extra = n < 12 ? { h: true, t: `Jan–${MON[n - 1]} ${y}` } : {};
-        part.forEach(([k, v]) => rows[k].push({ date: `${y}-01-01`, v: (v / T) * 100, ...extra }));
-        rows.other.push({ date: `${y}-01-01`, v: ((T - d3.sum(part, ([, v]) => v)) / T) * 100, ...extra });
+        const n = y === Y ? Mo : 12;
+        P.push({ date: `${y}-01-01`, cur: level((k) => sum(k, y, n)), prev: level((k) => sum(k, y - 1, n)), h: n < 12, t: n < 12 ? `Jan–${MON[n - 1]} ${y}` : undefined });
       }
+    } else {
+      bm.forEach((m) => { const p = `${+m.slice(0, 4) - 1}${m.slice(4)}`; P.push({ date: `${m}-01`, cur: level((k) => (G[k] ? G[k].get(m) : undefined)), prev: level((k) => (G[k] ? G[k].get(p) : undefined)) }); });
+    }
+    const rows = { total: [] }; SHARE.forEach((s) => { rows[s.key] = []; });
+    let ytd = '';
+    P.forEach((p) => {
+      if (!p.cur) return;
+      const extra = p.h ? { h: true, t: p.t } : {};
+      if (view === 's') { SHARE.forEach((s) => rows[s.key].push({ date: p.date, v: (p.cur[s.key] / p.cur.total) * 100, ...extra })); return; }
+      if (!p.prev) return;
+      if (p.h) ytd = p.t;
+      SHARE.forEach((s) => rows[s.key].push({ date: p.date, v: ((p.cur[s.key] - p.prev[s.key]) / p.prev.total) * 100, ...extra }));
+      rows.total.push({ date: p.date, v: (p.cur.total / p.prev.total - 1) * 100, ...extra });
+    });
+    if (view === 's') {
       chart('e-com', { off: 'e-com-s', unit: '% of non-oil and gas exports', zero: true, cap: 100, a: true,
         aria: `Shares of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s, i) => ({ ...s, bar: true, z: i, suf: '%', rows: rows[s.key] })) });      // stacked in legend order: coal at the bottom, others on top
       return;
     }
-    const months = Array.from(tot.keys()).sort();
-    if (!months.length) return;
-    // period sums: per month, or per calendar year (full years, and the latest year to date with the same months a year earlier)
-    const P = [];      // [{date, t, h, cur: {group: v}, prev: {group: v}}]
-    const keys = COM.map((c) => c.key).concat(['iron', 'agri', 'total']);
-    const at = (k, m) => (G[k] ? G[k].get(m) : undefined);
-    if (A) {
-      const last = months[months.length - 1], Y = +last.slice(0, 4), Mo = +last.slice(5, 7);
-      const sum = (k, y, n) => { let s = 0; for (let i = 1; i <= n; i += 1) { const v = at(k, `${y}-${String(i).padStart(2, '0')}`); if (v == null) return null; s += v; } return s; };
-      for (let y = +months[0].slice(0, 4) + 1; y <= Y; y += 1) {
-        const n = y === Y ? Mo : 12, cur = {}, prev = {};
-        keys.forEach((k) => { cur[k] = sum(k, y, n); prev[k] = sum(k, y - 1, n); });
-        if (cur.total == null || !prev.total) continue;
-        P.push({ date: `${y}-01-01`, cur, prev, h: n < 12, t: n < 12 ? `Jan–${MON[n - 1]} ${y}` : '' });
-      }
-    } else {
-      months.forEach((m) => {
-        const p = `${+m.slice(0, 4) - 1}${m.slice(4)}`;
-        if (!tot.get(p)) return;
-        const cur = {}, prev = {};
-        keys.forEach((k) => { cur[k] = at(k, m) == null ? null : at(k, m); prev[k] = at(k, p) == null ? null : at(k, p); });
-        P.push({ date: `${m}-01`, cur, prev });
-      });
-    }
-    // a group's level in a period: other manufactures include iron and steel (its own row in the data from 2017),
-    // others include agriculture
-    const lev = (o, k) => {
-      if (k === 'manuf_other') return o.manuf_other == null ? null : o.manuf_other + (o.iron || 0);
-      if (k === 'other') return o.other == null || o.agri == null ? null : o.other + o.agri;
-      return o[k] == null ? null : o[k];
-    };
-    const rows = { total: [] }; COM.forEach((c) => { rows[c.key] = []; });
-    let ytd = '';
-    {
-      P.forEach((p) => {
-        const base = p.prev.total, extra = { h: p.h, t: p.t || undefined };
-        if (p.h) ytd = p.t;
-        COM.forEach((c) => {
-          const a = lev(p.cur, c.key), b = lev(p.prev, c.key);
-          if (a == null) return;
-          if (b == null) return;
-          rows[c.key].push({ date: p.date, v: ((a - b) / base) * 100, ...extra });
-        });
-        rows.total.push({ date: p.date, v: (p.cur.total / base - 1) * 100, ...extra });
-      });
-    }
     const smooth = (r) => (A ? r : ma3(r));
-    const what = S.measure === 'volume' ? 'volume' : 'value';
-    const out = A ? (ytd ? ` (YTD: ${ytd})` : '') : '';
-    const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) };
-    chart('e-com', { off: 'e-com', unit: `% y/y and contributions in percentage points, export ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Contributions to export ${what} growth by commodity group`,
-      series: [total].concat(COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))) });
+    chart('e-com', { off: 'e-com-c', unit: `% y/y and contributions (pp), non-oil and gas export ${w}${A ? (ytd ? ` (YTD: ${ytd})` : '') : ', 3mma'}`, zero: true, a: A,
+      aria: `Contributions to non-oil and gas export ${w} growth by commodity group`,
+      series: [{ key: 'total', name: 'Total', tip: 'Total non-oil and gas', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) }]
+        .concat(SHARE.map((s, i) => ({ ...s, bar: true, z: i, suf: ' pp', rows: smooth(rows[s.key]) }))) });
   }
   { const el = document.getElementById('e-com-view');
     if (el) { el.value = J.state.eCom.view || 'g'; el.addEventListener('change', () => { J.state.eCom.view = el.value; dash.draw('e-com-chart'); }); } }
