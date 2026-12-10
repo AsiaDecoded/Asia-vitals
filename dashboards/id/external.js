@@ -8,7 +8,8 @@
 //           (RoW at the bottom) and the total as a line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's
 //           "Asia and Middle East" less ASEAN, Japan and China) and RoW (the total less all of these). Dataset
 //           id_trade_partner.
-//   e-pie   partner shares of exports or imports (toggle), two rings: latest 6 months inside, latest 12 months outside.
+//   e-pie   partner shares of exports, imports or trade (exports plus imports; toggle), two rings: a base year inside,
+//           the latest year to date outside.
 //   e-bal   goods, services, goods-and-services and current account balances, % of GDP, quarterly (dataset
 //           id_ext_bop: balance of payments, SEKI V.1; the current account ratio is BI's, the others calculated in
 //           the pipeline on GDP in US$).
@@ -285,39 +286,46 @@
     });
   });
 
-  // Partner shares of exports or imports (toggle), two rings: inner = the latest 6 months, outer = the latest 12
-  // months (each partner's US$ total over the period / the total, calculated). Slices in legend order, from 12 o'clock.
+  // Partner shares of exports, imports or trade (exports plus imports; toggle), two rings: inner = a base year,
+  // outer = the latest year to date (each partner's US$ total over the period / the total, calculated). Slices in
+  // legend order, from 12 o'clock.
+  const PIE_BASE = 2005;      // the first full year in the partner data (SEKI V.11 and V.20 start in January 2005)
   J.state.ePie = J.state.ePie || 'exports';
   const LIGHT = ['#92D050', '#ADB5BD', '#FFC000'];      // slice colours that take dark labels
   function pieChart() {
     const P = partners();
     if (!ready('e-pie', P)) return;
-    const box = document.getElementById('e-pie-chart'), f = J.state.ePie, F = P[f] || {};
+    const box = document.getElementById('e-pie-chart'), f = J.state.ePie;
     const lg = document.getElementById('e-pie-legend');
     if (lg) {
       lg.replaceChildren();
       PARTNERS.forEach((p) => { const sp = document.createElement('span'), mk = document.createElement('span'); mk.className = 'sw'; mk.style.background = p.color; sp.append(mk, document.createTextNode(p.name)); lg.appendChild(sp); });
     }
     box.replaceChildren();
-    const tot = F.total || [];
+    const flows = f === 'trade' ? ['exports', 'imports'] : [f];
+    const tot = (P[flows[0]] || {}).total || [];
     if (tot.length < 12) return;
-    const last = mi(tot[tot.length - 1].date);
-    const name = (i) => `${MON[i % 12]} ${Math.floor(i / 12)}`;
-    const ring = (n) => {
-      const sum = (k) => d3.sum((F[k] || []).filter((r) => mi(r.date) > last - n), (r) => r.v), all = sum('total');
-      return { n, period: `${name(last - n + 1)} to ${name(last)}`, parts: PARTNERS.map((p) => ({ ...p, v: (sum(p.key) / all) * 100 })) };
+    const last = tot[tot.length - 1].date, year = +last.slice(0, 4);
+    // a period's shares: months from..to of one year, summed over the flows shown
+    const ring = (y, to, label, period) => {
+      const sum = (k) => d3.sum(flows, (fl) => d3.sum(((P[fl] || {})[k] || []).filter((r) => +r.date.slice(0, 4) === y && +r.date.slice(5, 7) <= to), (r) => r.v)), all = sum('total');
+      return { label, period, parts: PARTNERS.map((p) => ({ ...p, v: all ? (sum(p.key) / all) * 100 : 0 })) };
     };
+    const ytd = +last.slice(5, 7) < 12;
+    const rings = [ring(PIE_BASE, 12, `${PIE_BASE}`, `${PIE_BASE}`),
+      ring(year, 12, ytd ? `${year} YTD` : `${year}`, ytd ? `Jan to ${MON[+last.slice(5, 7) - 1]} ${year}` : `${year}`)];
     const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, b: 8 };
     if (W < 120) return;
+    const what = f === 'trade' ? 'trade (exports plus imports)' : f;
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart').attr('role', 'img')
-      .attr('aria-label', `Partner shares of goods ${f}: latest 6 months (inner ring) and latest 12 months (outer ring)`);
-    svg.append('text').attr('x', 0).attr('y', m.t - 14).text(`% of ${f}`);
+      .attr('aria-label', `Partner shares of goods ${what}: ${rings[0].label} (inner ring) and ${rings[1].label} (outer ring)`);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text(`% of ${what}`);
     const R = Math.min(W / 2 - 10, (H - m.t - m.b) / 2), cx = W / 2, cy = m.t + (H - m.t - m.b) / 2;
     const g = svg.append('g').attr('transform', `translate(${cx},${cy})`);
     const card = document.getElementById('e-pie'), tip = J.tip(card);
     const pie = d3.pie().sort(null).value((d) => d.v);
     const labels = [];
-    [[ring(6), 0.42 * R, 0.68 * R], [ring(12), 0.72 * R, R]].forEach(([rg, r0, r1]) => {
+    [[rings[0], 0.42 * R, 0.68 * R], [rings[1], 0.72 * R, R]].forEach(([rg, r0, r1]) => {
       const arc = d3.arc().innerRadius(r0).outerRadius(r1);
       g.append('g').selectAll('path').data(pie(rg.parts)).join('path').attr('d', arc).attr('fill', (d) => d.data.color).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1)
         .on('mousemove', (ev, d) => { const cr = card.getBoundingClientRect(); J.showTip(card, tip, rg.period, [[d.data.color, `${d.data.name}: `, `${d3.format('.1f')(d.data.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top); })
@@ -327,8 +335,8 @@
     });
     const tx = g.append('g').attr('text-anchor', 'middle').attr('pointer-events', 'none');
     labels.forEach((l) => tx.append('text').attr('x', l.x).attr('y', l.y).attr('dy', '0.35em').attr('data-c', l.dark ? INK : '#FFFFFF').text(l.t));
-    tx.append('text').attr('y', -4).text('Inner: 6 months');
-    tx.append('text').attr('y', 12).text('Outer: 12 months');
+    tx.append('text').attr('y', -4).text(`Inner: ${rings[0].label}`);
+    tx.append('text').attr('y', 12).text(`Outer: ${rings[1].label}`);
     ink(svg);
     tx.selectAll('text[data-c]').each(function () { d3.select(this).style('fill', this.getAttribute('data-c')); });
   }
