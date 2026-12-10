@@ -197,6 +197,23 @@
 #m-macro-table .m-arr { font-size: 0.85em; }
 #m-macro-table .m-from { font-size: 0.85em; }
 @media (max-width: 700px) { #m-macro-table td.a-ind { white-space: normal; min-width: 130px; } }
+#e-bop-table { font-size: 0.8125rem; border-collapse: collapse; width: auto; }
+#e-bop-table th, #e-bop-table td { padding: 2px 6px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; vertical-align: middle; }
+#e-bop-table thead th { vertical-align: bottom; font-weight: 400; color: var(--ad-ink, var(--color-fg-muted)); text-align: left; }
+#e-bop-table td.a-ind { text-align: left; padding-right: 10px; }
+#e-bop-table td.a-ind.a-sub { padding-left: 20px; }
+#e-bop-table td.a-unit { color: var(--ad-ink, var(--color-fg-muted)); padding-right: 8px; }
+#e-bop-table tr.a-grp td { font-weight: 700; padding-top: 12px; color: var(--ad-ink, var(--color-fg-muted)); }
+#e-bop-table .m-sp { padding: 1px 8px; line-height: 0; }
+#e-bop-table thead .m-sp { line-height: normal; text-align: center; }
+#e-bop-table .m-sp svg { display: block; }
+#e-bop-table .m-num { text-align: right; font-variant-numeric: tabular-nums; }
+#e-bop-table .m-val { font-weight: 700; }
+#e-bop-table .m-q, #e-bop-table .m-rng { color: var(--ad-ink, var(--color-fg-muted)); }
+#e-bop-table .m-arr { font-size: 0.85em; }
+#e-bop-table .m-from { font-size: 0.85em; }
+@media (max-width: 700px) { #e-bop-table td.a-ind { white-space: normal; min-width: 130px; } }
+#e-bop-table td.a-ind.a-sub2 { padding-left: 34px; }
 #a-ov-table td.na { color: var(--ad-ink, var(--color-fg-muted)) !important; }
 #a-cons-table th, #a-cons-table td { padding: 3px 4px; border-bottom: 0; text-align: center; white-space: nowrap; }
 #a-cons-table thead th { white-space: normal; max-width: 6.5rem; line-height: 1.25; vertical-align: bottom; }
@@ -274,6 +291,7 @@
     <button role="tab" data-tab="alt" aria-selected="false">Bottom-up indicators</button>
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation and monetary policy</button>
     <button role="tab" data-tab="fiscal" aria-selected="false">Fiscal</button>
+    <button role="tab" data-tab="external" aria-selected="false">External</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
     <button role="tab" data-tab="socio" aria-selected="false">Socioeconomic</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
@@ -1031,6 +1049,91 @@
     <p class="jg-foot">Source: Ministry of Finance of the Republic of Indonesia, as republished by Bank Indonesia, Indonesian Economic and Financial Statistics (SEKI), tables IV.1–IV.4 (<span data-source="fiscal_release" data-field="label" data-row="0" data-draw="rel">—</span>), and year-to-date outturn from the Ministry’s APBN KiTa (<span data-source="fiscal_monthly_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
 
+  <section class="jg-page" id="external" role="tabpanel" hidden="">
+    <div class="jg-grid">
+      <section class="jg-card ad-hasx" id="e-val" data-start="2015-01-01">
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia goods exports and imports</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="e-val-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="e-val-chart" data-source="id_trade_bps" data-draw="e-val-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+        <div class="ad-foot"><span>Source: BPS, Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+      </section>
+      <section class="jg-card ad-hasx" id="e-vol" data-start="2015-01-01">
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia goods export and import volumes</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="e-vol-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="e-vol-chart" data-source="id_trade_bps" data-draw="e-vol-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+        <div class="ad-foot"><span>Source: BPS, Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+      </section>
+    </div>
+
+    <section class="jg-card ad-hasx" id="e-dest" data-start="2019-01-01">
+      <div class="jg-cardhead ad-titlerow"><h2>Indonesia goods trade by partner</h2><div class="ad-tr"><div class="jg-seg" id="e-dest-seg" role="group" aria-label="View"><button data-f="exports" aria-pressed="true">Exports</button><button data-f="imports" aria-pressed="false">Imports</button><button data-f="balance" aria-pressed="false">Trade balance</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+      <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="e-dest-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+      <div class="jg-chart" id="e-dest-chart" data-source="id_trade_partner" data-draw="e-dest-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+      <div class="ad-foot"><span>Source: Bank Indonesia (SEKI), Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+    </section>
+
+    <div class="jg-grid">
+      <section class="jg-card ad-hasx" id="e-bal" data-start="2010-01-01" data-freq="Q">
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia trade and current account balances</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="e-bal-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="e-bal-chart" data-source="id_ext_bop" data-draw="e-bal-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+        <div class="ad-foot"><span>Source: Bank Indonesia (SEKI), BPS, Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+      </section>
+      <section class="jg-card ad-hasx" id="e-res" data-start="2010-01-01">
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia FX reserves</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="e-res-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="e-res-chart" data-source="id_reserves" data-draw="e-res-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+        <div class="ad-foot"><span>Source: Bank Indonesia (SEKI), Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+      </section>
+    </div>
+
+    <div class="jg-grid">
+      <section class="jg-card ad-hasx" id="e-bop">
+        <div class="jg-tiphost" data-draw="e-bop-table"></div>
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia balance of payments</h2></div>
+        <div class="a-legend" id="e-bop-legend"><span class="a-key"><i style="background: rgba(173,181,189,0.35);"></i>Typical range*</span><span class="a-key"><span style="color: #92D050;">▲</span><span style="color: #BD1B21;">▼</span>Change on previous print: better, worse</span></div>
+        <div class="jg-tablewrap" style="margin-top: var(--cds-gap-sm)">
+          <table id="e-bop-table" data-source="id_ext_bop">
+            <thead><tr><th></th><th class="a-unit"></th><th class="m-sp"><span data-draw="sink" data-c="period"></span></th><th class="m-latest" colspan="2" style="text-align: center">Latest</th><th class="m-num">Change on previous print</th><th class="m-num">Typical range*</th></tr></thead>
+            <tbody>
+            <tr data-k="ca"><td class="a-ind">Current account</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="goods"><td class="a-ind a-sub">Goods</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="goods_x"><td class="a-ind a-sub2">Exports</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="goods_m"><td class="a-ind a-sub2">Imports</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="services"><td class="a-ind a-sub">Services</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="primary"><td class="a-ind a-sub">Primary income</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="secondary"><td class="a-ind a-sub">Secondary income</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="capital"><td class="a-ind">Capital account</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="financial"><td class="a-ind">Financial account</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="fdi"><td class="a-ind a-sub">Direct investment</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="portfolio"><td class="a-ind a-sub">Portfolio investment</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="derivatives"><td class="a-ind a-sub">Financial derivatives</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="other"><td class="a-ind a-sub">Other investment</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="errors"><td class="a-ind">Net errors and omissions</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="overall"><td class="a-ind">Overall balance</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            <tr data-k="reserves"><td class="a-ind">Reserve assets position</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="jg-note" id="e-bop-range" style="margin: 4px 0 0">* Typical range: the 15th to 85th percentile of the prints in the 10 years before the latest print. The lowest 15% and highest 15% of prints are left out.</p>
+        <p class="jg-note" id="e-bop-prov" style="margin: 0">** Provisional.</p>
+        <div class="ad-foot"><span>Source: Bank Indonesia (SEKI)</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+      </section>
+    </div>
+
+    <section class="jg-card ad-notes" id="e-notes">
+      <h2>Chart notes</h2>
+      <ol>
+        <li><b>Chart 1, goods exports and imports:</b> year-on-year change (calculated) in the monthly US$ value of goods exports (fob) and imports (cif), BPS customs data (oil and gas plus non-oil and gas), monthly from January 1993, so growth starts in January 1994. Recent months are revised by BPS.</li>
+        <li><b>Chart 2, export and import volumes:</b> year-on-year change (calculated) in BPS’s monthly export and import volumes, in thousand tonnes (oil and gas plus non-oil and gas), from January 2012, so growth starts in January 2013. Tonnage adds up goods of very different value per tonne, so it follows bulk goods such as coal, ores, palm oil and crude oil; it is not a price-adjusted (real) measure of trade.</li>
+        <li><b>Chart 3, goods trade by partner:</b> Bank Indonesia’s SEKI tables V.11 (exports by country of destination, fob) and V.20 (imports by country of origin, cif), monthly from January 2005, US$; the latest months are provisional. Bank Indonesia’s totals differ a little from BPS’s in chart 1 (they include goods procured in ports by carriers) and run a month behind them. Exports and imports: year-on-year change (calculated). Trade balance (calculated): exports (fob) less imports (cif) with each partner, US$ billion, stacked (positive balances above zero, negative below), with the total as a line; because imports include insurance and freight, this balance is lower than the balance of payments goods balance in chart 4. ASEAN: the other nine members. EU: the European Union as Bank Indonesia defines it at each date (Bulgaria and Romania from January 2007, Croatia from July 2013; the United Kingdom is left out from January 2020, which lowers EU growth during 2020). Rest of Asia (calculated): Bank Indonesia’s “Asia and Middle East” group less ASEAN, Japan and China, so it includes India, South Korea, Taiwan, Hong Kong and the Middle East. RoW (calculated): rest of world, the total less all of the above (the rest of the Americas and of Europe, Australia and Oceania, Africa, and goods not classified by country).</li>
+        <li><b>Chart 4, trade and current account balances:</b> balance of payments (SEKI V.1), quarterly from Q1 2010; the latest quarters are provisional. Current account: Bank Indonesia’s published ratio to GDP. Goods, services, and goods and services (calculated): each quarter’s balance in US$ divided by that quarter’s nominal GDP (BPS) converted to US$ at the quarter’s average exchange rate (BIS). Quarterly ratios, not four-quarter sums.</li>
+        <li><b>Chart 5, FX reserves:</b> official reserve assets at the end of each month, US$ billion (SEKI V.9), from January 2010. Import cover, right axis (calculated): reserves divided by average monthly goods imports (cif, SEKI V.20) over the 12 months to that month; shown to the latest month with import data. Bank Indonesia’s own quarterly measure (SEKI V.1) is months of imports and government external debt payments, a wider base, so it is lower.</li>
+        <li><b>Balance of payments table:</b> SEKI V.1, quarterly, US$ billion (US$ million as published, divided by 1,000), with Bank Indonesia’s signs: imports and other payments are negative; in the financial account a positive figure is a net inflow. Reserve assets position: the stock at the end of the quarter. Each row shows the last 12 quarters, the latest quarter, the change on the quarter before and the typical range, as in the tables on the State of the economy page.</li>
+      </ol>
+    </section>
+  </section>
+
   <section class="jg-page" id="financial" role="tabpanel" hidden="">
     <div class="jg-pagehead">
       <div class="jg-note" style="margin:0"><span data-source="fx_release" data-field="label" data-row="0" class="dash-skeleton" style="color: var(--color-fg)" data-draw="rel">—</span></div>
@@ -1275,7 +1378,7 @@ window.JG = {
     const card = document.getElementById(id), lbl = card && card.querySelector('.ad-slider-lbl');
     if (lbl && out.length) {
       const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const q = card.closest('.jg-page') && card.closest('.jg-page').id === 'gdp';
+      const q = (card.closest('.jg-page') && card.closest('.jg-page').id === 'gdp') || card.dataset.freq === 'Q';
       const f = (d) => (q ? `Q${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1} ${d.slice(0, 4)}` : MON[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4));
       lbl.textContent = `${f(out[0].date)} to ${f(out[out.length - 1].date)}`;
     }
@@ -1401,7 +1504,7 @@ window.JG = {
   J.show = show;
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   const linked = location.hash.slice(1);
-  if (['gdp', 'alt', 'momentum', 'inflation', 'fiscal', 'trade', 'financial', 'socio', 'methodology'].includes(linked)) show(linked);
+  if (['gdp', 'alt', 'momentum', 'inflation', 'fiscal', 'external', 'trade', 'financial', 'socio', 'methodology'].includes(linked)) show(linked);
 })();
 </script>
 <script src="gdp.js"></script>
@@ -1410,6 +1513,7 @@ window.JG = {
 <script src="financial.js"></script>
 <script src="alt.js"></script>
 <script src="momentum.js"></script>
+<script src="external.js"></script>
 <script src="socio.js"></script>
 <script src="export.js"></script>
 

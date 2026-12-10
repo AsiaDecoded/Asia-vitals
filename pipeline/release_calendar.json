@@ -212,7 +212,7 @@
    {"ref": "2026-12", "date": "2027-01-28", "from": "2027-01-25", "to": "2027-02-02", "status": "expected"},
    {"ref": "2027-01", "date": "2027-02-26", "from": "2027-02-23", "to": "2027-03-03", "status": "expected"},
    {"ref": "2027-02", "date": "2027-03-29", "from": "2027-03-25", "to": "2027-04-02", "status": "expected"}]},
-  "id_cpi": {"label": "Indonesia CPI, JCI month-end, fiscal and balance-of-payments portfolio tables (Bank Indonesia SEKI; V.7 is quarterly, ~7 weeks after the quarter)", "sources": ["id_cpi_seki", "id_jci_seki", "id_fiscal_seki", "id_fiscal_gdp", "id_bop_seki", "id_macro"], "time_sgt": "12:00", "dates": [
+  "id_cpi": {"label": "Indonesia CPI, JCI month-end, fiscal and balance-of-payments and external-sector tables (Bank Indonesia SEKI; V.1 and V.7 are quarterly, ~7 weeks after the quarter)", "sources": ["id_cpi_seki", "id_jci_seki", "id_fiscal_seki", "id_fiscal_gdp", "id_bop_seki", "id_macro", "id_ext_seki"], "time_sgt": "12:00", "dates": [
    {"ref": "2026-10", "date": "2026-11-02", "from": "2026-11-02", "to": "2026-11-23", "status": "expected"},
    {"ref": "2026-11", "date": "2026-12-01", "from": "2026-12-01", "to": "2026-12-22", "status": "expected"},
    {"ref": "2026-12", "date": "2027-01-04", "from": "2027-01-04", "to": "2027-01-25", "status": "expected"},
@@ -296,7 +296,7 @@
    {"ref": "2027-W10", "date": "2027-03-12", "from": "2027-03-12", "to": "2027-03-12", "status": "expected"},
    {"ref": "2027-W11", "date": "2027-03-19", "from": "2027-03-19", "to": "2027-03-19", "status": "expected"},
    {"ref": "2027-W12", "date": "2027-03-26", "from": "2027-03-26", "to": "2027-03-26", "status": "expected"}]},
-  "id_cons": {"label": "Indonesia consumption indicators (BPS transport and tourism, AISI, Gaikindo, SEKI I.10): daily 1st-20th", "sources": ["id_cons_alt", "id_sbn_djppr", "id_macro"], "time_sgt": "08:00", "dates": [
+  "id_cons": {"label": "Indonesia consumption indicators (BPS transport and tourism, AISI, Gaikindo, SEKI I.10), BPS trade and SEKI external tables: daily 1st-20th", "sources": ["id_cons_alt", "id_sbn_djppr", "id_macro", "id_trade_bps", "id_ext_seki"], "time_sgt": "08:00", "dates": [
    {"ref": "2026-12", "date": "2026-12-02", "from": "2026-12-01", "to": "2026-12-20", "status": "expected"},
    {"ref": "2027-01", "date": "2027-01-02", "from": "2027-01-01", "to": "2027-01-20", "status": "expected"},
    {"ref": "2027-02", "date": "2027-02-02", "from": "2027-02-01", "to": "2027-02-20", "status": "expected"},

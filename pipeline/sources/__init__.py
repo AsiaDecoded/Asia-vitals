@@ -61,6 +61,8 @@ SOURCES = [
     "id_poverty_bps",
     "id_sbn_djppr",
     "id_macro",
+    "id_trade_bps",
+    "id_ext_seki",
     "tw_cpi_dgbas",
     "tw_ppi_dgbas",
     "cn_cpi_nbs",

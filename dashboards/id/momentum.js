@@ -71,9 +71,11 @@
     if (!M) return;
     const own = rows.map((tr) => M[tr.dataset.k]).filter((s) => s && s.pts.length);
     if (!own.length) { blank(); return; }
-    const end = d3.max(own, (s) => s.pts[s.pts.length - 1].m), start = end - NM + 1;
+    // a table whose rows are all quarterly counts 12 quarters and names them in its header
+    const allQ = own.every((s) => s.pts[s.pts.length - 1].freq === 'Q');
+    const end = d3.max(own, (s) => s.pts[s.pts.length - 1].m), start = end - NM + (allQ ? 3 : 1);
     const card = document.getElementById(id), tip = J.tip(card);
-    const short = (i) => `${MON[i % 12]} '${String(Math.floor(i / 12)).slice(2)}`;
+    const short = (i) => `${allQ ? `Q${Math.floor((i % 12) / 3) + 1}` : MON[i % 12]} '${String(Math.floor(i / 12)).slice(2)}`;
     set(period, `${short(start)} - ${short(end)}`);
     const x = d3.scaleLinear().domain([start, end]).range([PAD, W - PAD]);
     // the provisional mark is the symbol the footnote starts with (editable in the HTML); the footnote shows only when used
@@ -150,5 +152,6 @@
 
   J.drawing('m-macro-table', () => table('m-macro', 'id_macro'));
   J.drawing('m-spark-table', () => table('m-spark', 'id_cons_monthly'));
+  J.sparkTable = table;        // other pages' tables in the same layout (External: balance of payments)
   J.redrawMomentum = () => J.redrawPage('momentum');
 })();

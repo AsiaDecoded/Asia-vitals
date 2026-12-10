@@ -1,0 +1,289 @@
+// External tab.
+//   e-val   goods exports (fob) and imports (cif), % y/y, monthly: BPS's US$ values (dataset id_trade_bps, series
+//           exports_total and imports_total); y/y calculated here.
+//   e-vol   export and import volumes, % y/y, monthly: BPS's volumes in thousand tonnes (same dataset, series
+//           exports_total_vol and imports_total_vol); y/y calculated here.
+//   e-dest  exports, imports or the trade balance by partner (toggle): y/y lines for exports and imports; for the
+//           balance, stacked bars of each partner's balance in US$ billion (RoW at the bottom) and the total as a
+//           line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's "Asia and Middle East" less ASEAN,
+//           Japan and China) and RoW (the total less all of these). Dataset id_trade_partner.
+//   e-bal   goods, services, goods-and-services and current account balances, % of GDP, quarterly (dataset
+//           id_ext_bop: balance of payments, SEKI V.1; the current account ratio is BI's, the others calculated in
+//           the pipeline on GDP in US$).
+//   e-res   official reserve assets, US$ billion (SEKI V.9, left axis) and months of goods imports they cover
+//           (right axis; calculated in the pipeline: reserves / average monthly imports, cif, over 12 months).
+//   e-bop   balance of payments table in US$ billion: drawn by momentum.js (J.sparkTable), rows in the HTML.
+// House style (asia-decoded-chart-style): tick-box legend that hides a series and rescales the axis; units above
+// the y-axis; margins 28/18/26/40; horizontal year labels with major and minor ticks; dashed crosshair; tooltip
+// "Name: value" for the series nearest the pointer.
+(() => {
+  const J = window.JG;
+  const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const INK = '#495057', NAVY = '#1A2564', ORANGE = '#EE7008', BLUE = '#0C84FF', RED = '#BD1B21';
+  const dt = (d) => new Date(d + 'T00:00:00Z');
+  const mi = (d) => +d.slice(0, 4) * 12 + (+d.slice(5, 7) - 1);
+  const num = (x) => (x !== '' && x != null && isFinite(+x) ? +x : null);
+  const ink = (svg) => svg.selectAll('text').style('fill', INK).style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'Arial, var(--font-anthropic-sans), sans-serif');
+
+  // each dataset is rebuilt into series once, and again only when its data changes
+  const cache = {};
+  function memo(name, build) {
+    const D = dash.data(name);
+    if (bad(D)) return 'bad';
+    if (D.status !== 'ok' || !D.data.length) return null;
+    const c = cache[name];
+    if (c && c.data === D.data) return c.v;
+    const v = build(D.data);
+    cache[name] = { data: D.data, v };
+    return v;
+  }
+  const byDate = (a, b) => (a.date < b.date ? -1 : 1);
+  // {flow: {partner: [{date, v, yoy}]}}
+  const partners = () => memo('id_trade_partner', (rows) => {
+    const M = {};
+    rows.forEach((r) => {
+      const v = num(r.value);
+      if (v == null) return;
+      ((M[r.flow] = M[r.flow] || {})[r.partner] = M[r.flow][r.partner] || []).push({ date: String(r.date).slice(0, 10), v, yoy: num(r.yoy) });
+    });
+    Object.values(M).forEach((f) => Object.values(f).forEach((s) => s.sort(byDate)));
+    return M;
+  });
+  // {series: [{date, v, yoy}]}; y/y calculated: the month against the same month a year earlier
+  const bps = () => memo('id_trade_bps', (rows) => {
+    const M = {};
+    rows.forEach((r) => { const v = num(r.value); if (v != null) (M[r.series] = M[r.series] || []).push({ date: String(r.date).slice(0, 10), v }); });
+    Object.values(M).forEach((s) => {
+      s.sort(byDate);
+      const at = new Map(s.map((p) => [mi(p.date), p.v]));
+      s.forEach((p) => { const a = at.get(mi(p.date) - 12); p.yoy = a > 0 ? (p.v / a - 1) * 100 : null; });
+    });
+    return M;
+  });
+  // {indicator: [{date, v}]}
+  const bop = () => memo('id_ext_bop', (rows) => {
+    const M = {};
+    rows.forEach((r) => { const v = num(r.value); if (v != null) (M[r.indicator] = M[r.indicator] || []).push({ date: String(r.date).slice(0, 10), v }); });
+    Object.values(M).forEach((s) => s.sort(byDate));
+    return M;
+  });
+  const reserves = () => memo('id_reserves', (rows) => rows.map((r) => ({ date: String(r.date).slice(0, 10), res: num(r.reserves_bn), cover: num(r.cover_months) })).sort(byDate));
+  const pick = (rows, f) => rows.filter((r) => r[f] != null).map((r) => ({ date: r.date, v: r[f] }));
+
+  J.state.extOff = J.state.extOff || {};
+  function legend(id, series, off, draw) {
+    const lg = document.getElementById(`${id}-legend`);
+    if (!lg) return;
+    lg.replaceChildren();
+    series.forEach((s) => {
+      const on = !off[s.key];
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
+      b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
+      b.append(document.createTextNode(s.name));
+      b.addEventListener('click', () => { off[s.key] = on; dash.draw(draw); });
+      lg.appendChild(b);
+    });
+  }
+
+  // One chart. o.series: [{key, name, color, rows: [{date, v}], bar, z, right, dec, suf}] (bar: a part of the stacked
+  // bars, stacked in order of z; right: on the right axis). o: {unit, unitR, q (quarterly), zero (axis includes zero), aria}.
+  function chart(id, o) {
+    const box = document.getElementById(`${id}-chart`);
+    if (!box) return;
+    const off = J.state.extOff[o.off || id] || (J.state.extOff[o.off || id] = {});
+    legend(id, o.series, off, `${id}-chart`);
+    const periods = Array.from(new Set(o.series.flatMap((s) => s.rows.map((r) => r.date)))).sort().map((date) => ({ date }));
+    const win = J.slice(periods, id);
+    box.replaceChildren();
+    if (!win.length) return;
+    const d0 = win[0].date, d1 = win[win.length - 1].date;
+    const ser = o.series.filter((s) => !off[s.key]).map((s) => ({ ...s, rows: s.rows.filter((r) => r.date >= d0 && r.date <= d1) })).filter((s) => s.rows.length);
+    if (!ser.length) return;
+    const bars = ser.filter((s) => s.bar), left = ser.filter((s) => !s.right), right = ser.filter((s) => s.right);
+    const W = box.clientWidth, H = J.H(box, 340);
+    if (W < 120) return;      // not laid out yet (its tab is hidden): drawn when the tab opens
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart').attr('role', 'img').attr('aria-label', o.aria);
+
+    // stacked bars: positive parts above zero, negative parts below, in the order given (the first sits on zero)
+    const stack = new Map();
+    bars.slice().sort((p, q) => (p.z || 0) - (q.z || 0)).forEach((s) => s.rows.forEach((r) => {
+      const t = stack.get(r.date) || { up: 0, dn: 0, parts: [] };
+      const a = r.v >= 0 ? t.up : t.dn, b = a + r.v;
+      if (r.v >= 0) t.up = b; else t.dn = b;
+      t.parts.push({ s, v: r.v, a, b });
+      stack.set(r.date, t);
+    }));
+    const lv = left.filter((s) => !s.bar).flatMap((s) => s.rows.map((r) => r.v)).concat(Array.from(stack.values()).flatMap((t) => [t.up, t.dn]));
+    const rv = right.flatMap((s) => s.rows.map((r) => r.v));
+    let yl, yr, tl, tr;
+    if (right.length) {
+      // two axes, both from zero, sharing gridlines: the same number of steps on each
+      const maxL = d3.max(lv) || 1, maxR = d3.max(rv) || 1, sL = d3.tickStep(0, maxL, 6), sR = d3.tickStep(0, maxR, 6);
+      const n = Math.max(left.length ? Math.ceil(maxL / sL) : 0, Math.ceil(maxR / sR), 1);
+      tl = d3.range(n + 1).map((i) => i * sL); tr = d3.range(n + 1).map((i) => i * sR);
+      yl = d3.scaleLinear([0, sL * n], [0, 1]); yr = d3.scaleLinear([0, sR * n], [0, 1]);
+    } else {
+      const lo = d3.min(lv), hi = d3.max(lv);
+      yl = d3.scaleLinear([o.zero ? Math.min(0, lo) : lo, o.zero ? Math.max(0, hi) : hi], [0, 1]).nice(6);
+      tl = yl.ticks(6);
+    }
+    const fmtT = (t) => d3.format((t[1] - t[0]) < 1 ? '.1f' : ',.0f');
+    const fl = fmtT(tl), fr = tr ? fmtT(tr) : null;
+    const m = { t: 28, r: right.length ? Math.max(18, J.textWidth(svg, tr.map(fr)) + 12) : 18, b: 26, l: 40 };
+    yl.range([H - m.b, m.t]); if (yr) yr.range([H - m.b, m.t]);
+    const yOf = (s) => (s.right ? yr : yl);
+    const grid = left.length ? tl.map(yl) : tr.map(yr);
+    svg.append('g').selectAll('line').data(grid).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => v).attr('y2', (v) => v).attr('stroke', 'var(--ad-grid)');
+    if (left.length) {
+      const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yl).tickValues(tl).tickSize(0).tickPadding(8).tickFormat(fl));
+      ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', INK);
+      svg.append('text').attr('x', 0).attr('y', m.t - 14).text(o.unit);
+    }
+    if (right.length) {
+      const yb = svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yr).tickValues(tr).tickSize(0).tickPadding(8).tickFormat(fr));
+      yb.attr('font-size', null).attr('font-family', null); yb.select('.domain').attr('stroke', INK);
+      svg.append('text').attr('x', W).attr('y', m.t - 14).attr('text-anchor', 'end').text(o.unitR);
+    }
+
+    // x: lines run from the y-axis to the right edge; bars fill the width with no gap before the first
+    const step = o.q ? 3 : 1, i0 = mi(d0), n = (mi(d1) - i0) / step;
+    const bw = (W - m.l - m.r) / (bars.length ? n + 1 : Math.max(1, n));
+    const px = (d) => m.l + ((mi(d) - i0) / step) * bw + (bars.length ? bw / 2 : 0);
+    const yearPx = (yy) => m.l + ((yy * 12 - i0) / step) * bw;
+    const y0 = +d0.slice(0, 4) + (d0.slice(5, 7) === '01' ? 0 : 1), y1 = +d1.slice(0, 4);
+    const pxYear = (12 / step) * bw, every = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
+    d3.range(y0, y1 + 1).forEach((yy) => {
+      const p = yearPx(yy), major = (yy - y0) % every === 0;
+      if (p > W - m.r + 0.5) return;
+      xa.append('line').attr('x1', p).attr('x2', p).attr('y2', major ? 5 : 2.5).attr('stroke', INK);
+      if (major) xa.append('text').attr('x', p).attr('y', 17).attr('text-anchor', 'middle').text(yy);
+    });
+
+    const gap = bw >= 4 ? 1 : 0;
+    stack.forEach((t, date) => t.parts.forEach((p) => {
+      svg.append('rect').attr('x', px(date) - bw / 2).attr('width', Math.max(0.5, bw - gap)).attr('y', yl(Math.max(p.a, p.b))).attr('height', Math.abs(yl(p.a) - yl(p.b))).attr('fill', p.s.color);
+    }));
+    if (yl.domain()[0] < 0 && yl.domain()[1] > 0 && !right.length) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(0)).attr('y2', yl(0)).attr('stroke', INK);
+    // the first series in the legend is drawn last (on top); a total goes above them all
+    ser.filter((s) => !s.bar).slice().reverse().sort((p, q) => (p.top ? 1 : 0) - (q.top ? 1 : 0)).forEach((s) => {
+      const y = yOf(s), runs = [[]];
+      s.rows.forEach((r, i) => { if (i && mi(r.date) - mi(s.rows[i - 1].date) > step) runs.push([]); runs[runs.length - 1].push(r); });
+      const line = d3.line().x((r) => px(r.date)).y((r) => y(r.v));
+      runs.forEach((p) => {
+        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+        else svg.append('circle').attr('cx', px(p[0].date)).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', s.color);
+      });
+      if (o.q && bw >= 14) svg.append('g').selectAll('circle').data(s.rows).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
+    });
+    ink(svg);
+
+    const card = document.getElementById(id), tip = J.tip(card);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', INK).attr('stroke-dasharray', '3 3').attr('display', 'none');
+    const dates = win.map((w) => w.date);
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx, my] = d3.pointer(ev);
+        const k = dates.reduce((a, b) => (Math.abs(px(b) - mx) < Math.abs(px(a) - mx) ? b : a));
+        // the bar part under the pointer, else the line nearest to it
+        const t = stack.get(k), part = t && t.parts.find((p) => my >= yl(Math.max(p.a, p.b)) && my <= yl(Math.min(p.a, p.b)));
+        let hit = part ? { s: part.s, v: part.v } : null;
+        if (!hit) {
+          hit = ser.filter((s) => !s.bar).map((s) => ({ s, r: s.rows.find((r) => r.date === k) })).filter((h) => h.r)
+            .map((h) => ({ s: h.s, v: h.r.v, d: Math.abs(yOf(h.s)(h.r.v) - my) })).sort((a, b) => a.d - b.d)[0];
+        }
+        if (!hit) { tip.style.display = 'none'; rule.attr('display', 'none'); return; }
+        rule.attr('display', null).attr('x1', px(k)).attr('x2', px(k));
+        const cr = card.getBoundingClientRect();
+        const ttl = o.q ? `Q${Math.floor((+k.slice(5, 7) - 1) / 3) + 1} ${k.slice(0, 4)}` : `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`;
+        J.showTip(card, tip, ttl, [[hit.s.color, `${hit.s.tip || hit.s.name.replace(' (RHS)', '')}: `, d3.format(`,.${hit.s.dec == null ? 1 : hit.s.dec}f`)(hit.v) + (hit.s.suf || '')]], ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
+  }
+
+  // a chart's data: 'bad' fails the chart, null (still loading) leaves it empty
+  const ready = (id, ...ms) => {
+    const box = document.getElementById(`${id}-chart`);
+    if (!box) return false;
+    if (ms.includes('bad')) { J.fail(box); return false; }
+    if (ms.some((x) => !x)) { box.replaceChildren(); return false; }
+    return true;
+  };
+
+  function valChart() {
+    const B = bps();
+    if (!ready('e-val', B)) return;
+    chart('e-val', { unit: '% y/y', zero: true, aria: 'Goods exports and imports, year-on-year growth', series: [
+      { key: 'x', name: 'Exports', color: NAVY, suf: '%', rows: pick(B.exports_total || [], 'yoy') },
+      { key: 'm', name: 'Imports', color: ORANGE, suf: '%', rows: pick(B.imports_total || [], 'yoy') }] });
+  }
+
+  function volChart() {
+    const B = bps();
+    if (!ready('e-vol', B)) return;
+    chart('e-vol', { unit: '% y/y', zero: true, aria: 'Goods export and import volumes, year-on-year growth', series: [
+      { key: 'x', name: 'Exports', color: NAVY, suf: '%', rows: pick(B.exports_total_vol || [], 'yoy') },
+      { key: 'm', name: 'Imports', color: ORANGE, suf: '%', rows: pick(B.imports_total_vol || [], 'yoy') }] });
+  }
+
+  // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
+  const PARTNERS = [
+    { key: 'us', name: 'US', color: '#92D050' },
+    { key: 'china', name: 'China', color: '#ADB5BD' },
+    { key: 'asean', name: 'ASEAN', color: BLUE },
+    { key: 'eu', name: 'EU', color: '#7030A0' },
+    { key: 'japan', name: 'Japan', color: RED },
+    { key: 'rest_asia', name: 'Rest of Asia', color: ORANGE },
+    { key: 'row', name: 'RoW', color: '#FFC000' },
+  ];
+  J.state.eDest = J.state.eDest || 'exports';
+  function destChart() {
+    const P = partners();
+    if (!ready('e-dest', P)) return;
+    const f = J.state.eDest, F = P[f] || {};
+    if (f === 'balance') {
+      const parts = PARTNERS.map((p) => ({ ...p, bar: true, z: p.key === 'row' ? 0 : 1, dec: 2, rows: (F[p.key] || []).map((r) => ({ date: r.date, v: r.v / 1000 })) }));
+      const total = { key: 'total', name: 'Total', color: NAVY, top: true, dec: 2, rows: (F.total || []).map((r) => ({ date: r.date, v: r.v / 1000 })) };
+      chart('e-dest', { off: 'e-dest-bal', unit: 'US$ bn', zero: true, aria: 'Goods trade balance by partner', series: parts.concat([total]) });
+      return;
+    }
+    chart('e-dest', { off: 'e-dest-yoy', unit: '% y/y', zero: true, aria: `Goods ${f} by partner, year-on-year growth`,
+      series: PARTNERS.map((p) => ({ ...p, suf: '%', rows: pick(F[p.key] || [], 'yoy') })).concat([{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: pick(F.total || [], 'yoy') }]) });
+  }
+  (() => {
+    const el = document.getElementById('e-dest-seg'); if (!el) return;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      J.state.eDest = b.dataset.f;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dash.draw('e-dest-chart');
+    });
+  })();
+
+  function balChart() {
+    const B = bop();
+    if (!ready('e-bal', B)) return;
+    const s = (key, name, color, k) => ({ key, name, color, suf: '%', rows: B[k] || [] });
+    chart('e-bal', { unit: '% of GDP', zero: true, q: true, aria: 'Goods, services and current account balances, % of GDP', series: [
+      s('goods', 'Goods', BLUE, 'goods_gdp'), s('services', 'Services', ORANGE, 'services_gdp'),
+      s('gs', 'Goods and services', NAVY, 'gs_gdp'), s('ca', 'Current account', RED, 'ca_gdp')] });
+  }
+
+  function resChart() {
+    const R = reserves();
+    if (!ready('e-res', R)) return;
+    chart('e-res', { unit: 'US$ bn', unitR: 'Months of imports', aria: 'Official reserve assets and months of goods imports covered', series: [
+      { key: 'res', name: 'FX reserves', color: NAVY, rows: pick(R, 'res') },
+      { key: 'cover', name: 'Import cover (RHS)', color: RED, right: true, suf: ' months', rows: pick(R, 'cover') }] });
+  }
+
+  J.drawing('e-val-chart', valChart);
+  J.drawing('e-vol-chart', volChart);
+  J.drawing('e-dest-chart', destChart);
+  J.drawing('e-bal-chart', balChart);
+  J.drawing('e-res-chart', resChart);
+  J.drawing('e-bop-table', () => J.sparkTable && J.sparkTable('e-bop', 'id_ext_bop'));
+  J.redrawExternal = () => J.redrawPage('external');
+})();
