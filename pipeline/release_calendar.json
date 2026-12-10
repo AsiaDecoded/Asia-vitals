@@ -14,6 +14,7 @@
   "hk_cpi": "C&SD schedule of regular press releases (censtatd.gov.hk press_release.html, data/en/press_release/press_release_index.json), to Dec 2027",
   "hk_ppi": "C&SD schedule of regular press releases: PPI for manufacturing (quarterly) and volume and price statistics of external merchandise trade (monthly), to Dec 2027",
   "my_cpi": "DOSM: next date from OpenDOSM's catalogue (cpi_headline 'next update'); later dates expected from the pattern (around the 19th-23rd, 12:00-12:30 MYT)",
+  "my_macro": "DOSM: next dates from OpenDOSM's catalogue 'next update' (lfs_month 11 Dec 2026 12:30, trade_headline 28 Dec 2026 13:00, gdp_qtr_real and bop_balance 17 Feb 2027 13:00); later dates expected from the pattern. BNM's reserves, external debt and MGS yield files carry no next-update date and are read on the same runs and the weekly Friday run",
   "my_ppi": "DOSM: next date from OpenDOSM's catalogue (ppi 'next update'); later dates expected from the pattern (around the 26th-30th, 12:00 MYT)",
   "ph_cpi": "PSA: no calendar found; pattern: around the 5th, 09:00 Manila (Sep 2026 CPI released 6 Oct 2026)",
   "ph_ppi": "PSA PPI for manufacturing (MISSI): no calendar found; about two months after the month (Jul 2026 table updated 9 Sep 2026)",
@@ -111,12 +112,22 @@
    {"ref": "2026-12", "date": "2026-12-31", "status": "official", "note": "first release on the 2025 base: the source will stop with an ACTION error until updated"},
    {"ref": "2027-01", "date": "2027-02-02", "from": "2027-02-01", "to": "2027-02-05", "status": "expected"},
    {"ref": "2027-02", "date": "2027-03-03", "from": "2027-03-02", "to": "2027-03-06", "status": "expected"}]},
-  "my_cpi": {"label": "Malaysia CPI", "sources": ["my_cpi_dosm"], "time_sgt": "12:30", "dates": [
+  "my_cpi": {"label": "Malaysia CPI", "sources": ["my_cpi_dosm", "my_macro"], "time_sgt": "12:30", "dates": [
    {"ref": "2026-10", "date": "2026-11-19", "status": "official"},
    {"ref": "2026-11", "date": "2026-12-22", "from": "2026-12-18", "to": "2026-12-29", "status": "expected"},
    {"ref": "2026-12", "date": "2027-01-21", "from": "2027-01-19", "to": "2027-01-27", "status": "expected"},
    {"ref": "2027-01", "date": "2027-02-23", "from": "2027-02-19", "to": "2027-02-27", "status": "expected"},
    {"ref": "2027-02", "date": "2027-03-22", "from": "2027-03-19", "to": "2027-03-26", "status": "expected"}]},
+  "my_macro": {"label": "Malaysia macro table: DOSM labour force (~11th), external trade (~28th), GDP and balance of payments (mid Feb, May, Aug, Nov)", "sources": ["my_macro"], "time_sgt": "13:00", "dates": [
+   {"ref": "2026-10 labour", "date": "2026-12-11", "status": "official"},
+   {"ref": "2026-11 trade", "date": "2026-12-28", "status": "official"},
+   {"ref": "2026-11 labour", "date": "2027-01-11", "from": "2027-01-08", "to": "2027-01-15", "status": "expected"},
+   {"ref": "2026-12 trade", "date": "2027-01-28", "from": "2027-01-18", "to": "2027-02-01", "status": "expected"},
+   {"ref": "2026-12 labour", "date": "2027-02-10", "from": "2027-02-08", "to": "2027-02-15", "status": "expected"},
+   {"ref": "2026-Q4 GDP and balance of payments", "date": "2027-02-17", "status": "official"},
+   {"ref": "2027-01 trade", "date": "2027-02-26", "from": "2027-02-18", "to": "2027-03-02", "status": "expected"},
+   {"ref": "2027-01 labour", "date": "2027-03-11", "from": "2027-03-08", "to": "2027-03-15", "status": "expected"},
+   {"ref": "2027-02 trade", "date": "2027-03-26", "from": "2027-03-18", "to": "2027-03-31", "status": "expected"}]},
   "my_ppi": {"label": "Malaysia producer prices", "sources": ["my_ppi_dosm"], "time_sgt": "12:00", "dates": [
    {"ref": "2026-09", "date": "2026-10-28", "status": "official"},
    {"ref": "2026-10", "date": "2026-11-27", "from": "2026-11-25", "to": "2026-12-03", "status": "expected"},
@@ -301,7 +312,7 @@
    {"ref": "2027-01", "date": "2027-01-02", "from": "2027-01-01", "to": "2027-01-20", "status": "expected"},
    {"ref": "2027-02", "date": "2027-02-02", "from": "2027-02-01", "to": "2027-02-20", "status": "expected"},
    {"ref": "2027-03", "date": "2027-03-02", "from": "2027-03-01", "to": "2027-03-20", "status": "expected"}]},
-  "id_fx": {"label": "Exchange rates per US$ (BIS): Indonesia and 11 other economies; Indonesia policy rate (BIS)", "sources": ["id_fx_bis", "fx_bis", "mfg_asia", "id_rate_bis", "id_sbn_djppr", "id_macro", "sg_macro"], "time_sgt": "08:00", "dates": [
+  "id_fx": {"label": "Exchange rates per US$ (BIS): Indonesia and 11 other economies; Indonesia policy rate (BIS)", "sources": ["id_fx_bis", "fx_bis", "mfg_asia", "id_rate_bis", "id_sbn_djppr", "id_macro", "sg_macro", "my_macro"], "time_sgt": "08:00", "dates": [
    {"ref": "2026-W45", "date": "2026-11-06", "from": "2026-11-06", "to": "2026-11-06", "status": "expected"},
    {"ref": "2026-W46", "date": "2026-11-13", "from": "2026-11-13", "to": "2026-11-13", "status": "expected"},
    {"ref": "2026-W47", "date": "2026-11-20", "from": "2026-11-20", "to": "2026-11-20", "status": "expected"},

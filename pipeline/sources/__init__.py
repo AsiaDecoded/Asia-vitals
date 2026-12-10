@@ -75,6 +75,7 @@ SOURCES = [
     "fx_bis",
     "eq_yahoo",
     "sg_macro",
+    "my_macro",
     "gni_wdi",
     "mfg_asia",
     "trade_jp",
