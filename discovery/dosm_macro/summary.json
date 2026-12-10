@@ -968,8 +968,685 @@
    ]
   }
  },
+ "gdp_qtr_real_supply": {
+  "n": 952,
+  "head": [
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "sector": "p0",
+    "value": "282255.302"
+   },
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "sector": "p1",
+    "value": "21691.485"
+   },
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "sector": "p2",
+    "value": "26879.46"
+   }
+  ],
+  "tail": [
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "sector": "p1",
+    "value": "19.2"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "sector": "p2",
+    "value": "-6.5"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "sector": "p3",
+    "value": "5.1"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "sector": "p4",
+    "value": "8.1"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "sector": "p5",
+    "value": "4.2"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "sector": "p6",
+    "value": "2.0"
+   }
+  ],
+  "cats": {
+   "series": [
+    "abs",
+    "growth_qoq",
+    "growth_yoy"
+   ],
+   "sector": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ]
+  }
+ },
+ "bnm_reserves_biweekly": {
+  "n": 3177,
+  "head": [
+   {
+    "date": "1998-01-15",
+    "item": "international_reserves",
+    "item_level": "0",
+    "value": "20316000000"
+   },
+   {
+    "date": "1998-01-27",
+    "item": "international_reserves",
+    "item_level": "0",
+    "value": "20246600000"
+   },
+   {
+    "date": "1998-02-14",
+    "item": "international_reserves",
+    "item_level": "0",
+    "value": "20462400000"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2026-11-30",
+    "item": "international_reserves",
+    "item_level": "0",
+    "value": "131300000000"
+   },
+   {
+    "date": "2026-11-30",
+    "item": "foreign_currency_reserves",
+    "item_level": "1",
+    "value": "115500000000"
+   },
+   {
+    "date": "2026-11-30",
+    "item": "imf_reserve_position",
+    "item_level": "1",
+    "value": "1300000000"
+   },
+   {
+    "date": "2026-11-30",
+    "item": "sdrs",
+    "item_level": "1",
+    "value": "6000000000"
+   },
+   {
+    "date": "2026-11-30",
+    "item": "gold",
+    "item_level": "1",
+    "value": "6300000000"
+   },
+   {
+    "date": "2026-11-30",
+    "item": "others",
+    "item_level": "1",
+    "value": "2200000000"
+   }
+  ],
+  "cats": {
+   "item": [
+    "foreign_currency_reserves",
+    "gold",
+    "imf_reserve_position",
+    "international_reserves",
+    "others",
+    "sdrs"
+   ],
+   "item_level": [
+    "0",
+    "1"
+   ]
+  }
+ },
+ "bnm_reserves_monthly": {
+  "n": 2768,
+  "head": [
+   {
+    "date": "1998-01-01",
+    "item": "net_official_reserves",
+    "item_level": "0",
+    "value": "56714400000"
+   },
+   {
+    "date": "1998-01-01",
+    "item": "net_international_reserves",
+    "item_level": "1",
+    "value": "56559000000"
+   },
+   {
+    "date": "1998-01-01",
+    "item": "net_international_reserves_gross",
+    "item_level": "2",
+    "value": "56608800000"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2026-10-01",
+    "item": "net_international_reserves_gross",
+    "item_level": "2",
+    "value": "540895606149.2"
+   },
+   {
+    "date": "2026-10-01",
+    "item": "net_international_reserves_gross_sdr",
+    "item_level": "3",
+    "value": "24293186929.27"
+   },
+   {
+    "date": "2026-10-01",
+    "item": "net_international_reserves_gross_imf_position",
+    "item_level": "3",
+    "value": "5329536467.14"
+   },
+   {
+    "date": "2026-10-01",
+    "item": "net_international_reserves_gross_gold_fx",
+    "item_level": "3",
+    "value": "511272882752.79"
+   },
+   {
+    "date": "2026-10-01",
+    "item": "net_international_reserves_liabilities",
+    "item_level": "2",
+    "value": "-52278847.4"
+   },
+   {
+    "date": "2026-10-01",
+    "item": "other_official_reserves",
+    "item_level": "1",
+    "value": "111483887.22"
+   }
+  ],
+  "cats": {
+   "item": [
+    "net_international_reserves",
+    "net_international_reserves_gross",
+    "net_international_reserves_gross_gold_fx",
+    "net_international_reserves_gross_imf_position",
+    "net_international_reserves_gross_sdr",
+    "net_international_reserves_liabilities",
+    "net_official_reserves",
+    "other_official_reserves"
+   ],
+   "item_level": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  }
+ },
+ "bnm_extdebt_q": {
+  "n": 3805,
+  "head": [
+   {
+    "date": "1990-01-01",
+    "instrument": "offshore_borrowing",
+    "instrument_level": "1",
+    "maturity": "total",
+    "maturity_level": "0",
+    "sector": "total",
+    "sector_level": "0",
+    "value": "39969000000"
+   },
+   {
+    "date": "1990-01-01",
+    "instrument": "offshore_borrowing",
+    "instrument_level": "1",
+    "maturity": "total",
+    "maturity_level": "0",
+    "sector": "public_sector",
+    "sector_level": "1",
+    "value": "35515000000"
+   },
+   {
+    "date": "1990-01-01",
+    "instrument": "offshore_borrowing",
+    "instrument_level": "1",
+    "maturity": "total",
+    "maturity_level": "0",
+    "sector": "public_sector_federal_government",
+    "sector_level": "2",
+    "value": "23759000000"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2026-07-01",
+    "instrument": "non_resident_deposits",
+    "instrument_level": "1",
+    "maturity": "short_term",
+    "maturity_level": "1",
+    "sector": "total",
+    "sector_level": "0",
+    "value": "176165215235.16"
+   },
+   {
+    "date": "2026-07-01",
+    "instrument": "non_resident_deposits",
+    "instrument_level": "1",
+    "maturity": "short_term",
+    "maturity_level": "1",
+    "sector": "private_sector",
+    "sector_level": "1",
+    "value": "176165215235.16"
+   },
+   {
+    "date": "2026-07-01",
+    "instrument": "non_resident_deposits",
+    "instrument_level": "1",
+    "maturity": "short_term",
+    "maturity_level": "1",
+    "sector": "private_sector_banking",
+    "sector_level": "2",
+    "value": "176165215235.16"
+   },
+   {
+    "date": "2026-07-01",
+    "instrument": "others",
+    "instrument_level": "1",
+    "maturity": "total",
+    "maturity_level": "0",
+    "sector": "total",
+    "sector_level": "0",
+    "value": "295083284813.05"
+   },
+   {
+    "date": "2026-07-01",
+    "instrument": "others",
+    "instrument_level": "1",
+    "maturity": "short_term",
+    "maturity_level": "1",
+    "sector": "total",
+    "sector_level": "0",
+    "value": "247772260072.35"
+   },
+   {
+    "date": "2026-07-01",
+    "instrument": "others",
+    "instrument_level": "1",
+    "maturity": "medium_long_term",
+    "maturity_level": "1",
+    "sector": "total",
+    "sector_level": "0",
+    "value": "47311024740.7"
+   }
+  ],
+  "cats": {
+   "instrument": [
+    "non_resident_debt_securities",
+    "non_resident_deposits",
+    "offshore_borrowing",
+    "others",
+    "total"
+   ],
+   "instrument_level": [
+    "0",
+    "1"
+   ],
+   "maturity": [
+    "medium_long_term",
+    "short_term",
+    "total"
+   ],
+   "maturity_level": [
+    "0",
+    "1"
+   ],
+   "sector": [
+    "federal_government",
+    "others",
+    "private_sector",
+    "private_sector_banking",
+    "private_sector_non_bank",
+    "public_sector",
+    "public_sector_federal_government",
+    "public_sector_public_enterprises",
+    "total"
+   ],
+   "sector_level": [
+    "0",
+    "1",
+    "2"
+   ]
+  }
+ },
+ "bnm_yields": {
+  "n": 35215,
+  "head": [
+   {
+    "date": "2006-09-29",
+    "instrument": "gii",
+    "tenure": "5y",
+    "maturity": "2011-07",
+    "coupon": "",
+    "low": "3.96",
+    "high": "3.96",
+    "close": "3.96",
+    "volume": "25000000",
+    "daily_change": "3.96"
+   },
+   {
+    "date": "2006-09-29",
+    "instrument": "mgs",
+    "tenure": "10y",
+    "maturity": "2016-09",
+    "coupon": "4.262",
+    "low": "4.16",
+    "high": "4.17",
+    "close": "4.17",
+    "volume": "560000000",
+    "daily_change": "4.17"
+   },
+   {
+    "date": "2006-09-29",
+    "instrument": "mgs",
+    "tenure": "3y",
+    "maturity": "2009-03",
+    "coupon": "7",
+    "low": "3.92",
+    "high": "3.95",
+    "close": "3.93",
+    "volume": "117310000",
+    "daily_change": "3.93"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2026-12-10",
+    "instrument": "gii",
+    "tenure": "7y",
+    "maturity": "2033-03",
+    "coupon": "",
+    "low": "3.74",
+    "high": "3.74",
+    "close": "3.74",
+    "volume": "10000000",
+    "daily_change": "0.02"
+   },
+   {
+    "date": "2026-12-10",
+    "instrument": "mgs",
+    "tenure": "10y",
+    "maturity": "2036-10",
+    "coupon": "3.92",
+    "low": "3.82",
+    "high": "3.83",
+    "close": "3.82",
+    "volume": "5160000",
+    "daily_change": "-0.01"
+   },
+   {
+    "date": "2026-12-10",
+    "instrument": "mgs",
+    "tenure": "20y",
+    "maturity": "2046-04",
+    "coupon": "3.987",
+    "low": "4.21",
+    "high": "4.21",
+    "close": "4.21",
+    "volume": "47250000",
+    "daily_change": "0.01"
+   },
+   {
+    "date": "2026-12-10",
+    "instrument": "mgs",
+    "tenure": "30y",
+    "maturity": "2056-12",
+    "coupon": "4.305",
+    "low": "4.32",
+    "high": "4.32",
+    "close": "4.32",
+    "volume": "30000000",
+    "daily_change": "0"
+   },
+   {
+    "date": "2026-12-10",
+    "instrument": "mgs",
+    "tenure": "3y",
+    "maturity": "2029-03",
+    "coupon": "3.237",
+    "low": "3.35",
+    "high": "3.36",
+    "close": "3.36",
+    "volume": "30020000",
+    "daily_change": "0.01"
+   },
+   {
+    "date": "2026-12-10",
+    "instrument": "mgs",
+    "tenure": "7y",
+    "maturity": "2033-04",
+    "coupon": "3.844",
+    "low": "3.75",
+    "high": "3.75",
+    "close": "3.75",
+    "volume": "100000000",
+    "daily_change": "0"
+   }
+  ],
+  "cats": {
+   "instrument": [
+    "gii",
+    "mgs"
+   ],
+   "tenure": [
+    "10y",
+    "15y",
+    "20y",
+    "30y",
+    "3y",
+    "5y",
+    "7y"
+   ]
+  }
+ },
+ "bnm_opr": {
+  "n": 142,
+  "head": [
+   {
+    "date": "2004-05-26",
+    "opr": "2.7",
+    "corridor_ceiling": "2.95",
+    "corridor_floor": "2.45"
+   },
+   {
+    "date": "2004-08-25",
+    "opr": "2.7",
+    "corridor_ceiling": "2.95",
+    "corridor_floor": "2.45"
+   },
+   {
+    "date": "2004-11-30",
+    "opr": "2.7",
+    "corridor_ceiling": "2.95",
+    "corridor_floor": "2.45"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2026-01-22",
+    "opr": "2.75",
+    "corridor_ceiling": "3",
+    "corridor_floor": "2.5"
+   },
+   {
+    "date": "2026-03-05",
+    "opr": "2.75",
+    "corridor_ceiling": "3",
+    "corridor_floor": "2.5"
+   },
+   {
+    "date": "2026-05-07",
+    "opr": "2.75",
+    "corridor_ceiling": "3",
+    "corridor_floor": "2.5"
+   },
+   {
+    "date": "2026-07-09",
+    "opr": "2.75",
+    "corridor_ceiling": "3",
+    "corridor_floor": "2.5"
+   },
+   {
+    "date": "2026-09-03",
+    "opr": "2.75",
+    "corridor_ceiling": "3",
+    "corridor_floor": "2.5"
+   },
+   {
+    "date": "2026-11-05",
+    "opr": "2.75",
+    "corridor_ceiling": "3",
+    "corridor_floor": "2.5"
+   }
+  ],
+  "cats": {
+   "opr": [
+    "1.75",
+    "2",
+    "2.25",
+    "2.5",
+    "2.7",
+    "2.75",
+    "3",
+    "3.25",
+    "3.5"
+   ],
+   "corridor_ceiling": [
+    "2",
+    "2.25",
+    "2.5",
+    "2.75",
+    "2.95",
+    "3",
+    "3.25",
+    "3.5",
+    "3.75"
+   ],
+   "corridor_floor": [
+    "1.5",
+    "1.75",
+    "2",
+    "2.25",
+    "2.45",
+    "2.5",
+    "2.75",
+    "3",
+    "3.25"
+   ]
+  }
+ },
+ "bnm_fedfin_q": {
+  "n": 1830,
+  "head": [
+   {
+    "date": "1996-01-01",
+    "item": "overall_balance",
+    "item_level": "0",
+    "value": "3292000000"
+   },
+   {
+    "date": "1996-01-01",
+    "item": "overall_balance_current",
+    "item_level": "1",
+    "value": "4474000000"
+   },
+   {
+    "date": "1996-01-01",
+    "item": "overall_balance_current_revenue",
+    "item_level": "2",
+    "value": "12947000000"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2026-04-01",
+    "item": "net_domestic_borrowing_gross",
+    "item_level": "1",
+    "value": "50000000000"
+   },
+   {
+    "date": "2026-04-01",
+    "item": "net_domestic_borrowing_repayment",
+    "item_level": "1",
+    "value": "-8434300000"
+   },
+   {
+    "date": "2026-04-01",
+    "item": "net_foreign_borrowing",
+    "item_level": "0",
+    "value": "-3977000000"
+   },
+   {
+    "date": "2026-04-01",
+    "item": "net_foreign_borrowing_gross",
+    "item_level": "1",
+    "value": "0"
+   },
+   {
+    "date": "2026-04-01",
+    "item": "net_foreign_borrowing_repayment",
+    "item_level": "1",
+    "value": "-3977000000"
+   },
+   {
+    "date": "2026-04-01",
+    "item": "use_of_assets",
+    "item_level": "0",
+    "value": "-9715000000"
+   }
+  ],
+  "cats": {
+   "item": [
+    "net_domestic_borrowing",
+    "net_domestic_borrowing_gross",
+    "net_domestic_borrowing_repayment",
+    "net_foreign_borrowing",
+    "net_foreign_borrowing_gross",
+    "net_foreign_borrowing_repayment",
+    "overall_balance",
+    "overall_balance_covid19_fund",
+    "overall_balance_current",
+    "overall_balance_current_opex",
+    "overall_balance_current_revenue",
+    "overall_balance_net_devex",
+    "overall_balance_net_devex_gross",
+    "overall_balance_net_devex_loan_recoveries",
+    "use_of_assets"
+   ],
+   "item_level": [
+    "0",
+    "1",
+    "2"
+   ]
+  }
+ },
  "bis_cbpol": {
-  "n": 11118,
+  "n": 11126,
   "head": [
    {
     "FREQ": "D",
@@ -1035,7 +1712,7 @@
     "SOURCE_REF": "Bank Negara Malaysia ",
     "SUPP_INFO_BREAKS": "",
     "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
-    "TIME_PERIOD": "2026-11-25",
+    "TIME_PERIOD": "2026-12-03",
     "OBS_VALUE": "2.75",
     "OBS_STATUS": "A",
     "OBS_CONF": "F",
@@ -1052,7 +1729,7 @@
     "SOURCE_REF": "Bank Negara Malaysia ",
     "SUPP_INFO_BREAKS": "",
     "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
-    "TIME_PERIOD": "2026-11-26",
+    "TIME_PERIOD": "2026-12-04",
     "OBS_VALUE": "2.75",
     "OBS_STATUS": "A",
     "OBS_CONF": "F",
@@ -1069,24 +1746,7 @@
     "SOURCE_REF": "Bank Negara Malaysia ",
     "SUPP_INFO_BREAKS": "",
     "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
-    "TIME_PERIOD": "2026-11-27",
-    "OBS_VALUE": "2.75",
-    "OBS_STATUS": "A",
-    "OBS_CONF": "F",
-    "OBS_PRE_BREAK": ""
-   },
-   {
-    "FREQ": "D",
-    "REF_AREA": "MY",
-    "UNIT_MEASURE": "368",
-    "UNIT_MULT": "0",
-    "TIME_FORMAT": "",
-    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
-    "DECIMALS": "4",
-    "SOURCE_REF": "Bank Negara Malaysia ",
-    "SUPP_INFO_BREAKS": "",
-    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
-    "TIME_PERIOD": "2026-11-28",
+    "TIME_PERIOD": "2026-12-05",
     "OBS_VALUE": "NaN",
     "OBS_STATUS": "M",
     "OBS_CONF": "F",
@@ -1103,7 +1763,7 @@
     "SOURCE_REF": "Bank Negara Malaysia ",
     "SUPP_INFO_BREAKS": "",
     "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
-    "TIME_PERIOD": "2026-11-29",
+    "TIME_PERIOD": "2026-12-06",
     "OBS_VALUE": "NaN",
     "OBS_STATUS": "M",
     "OBS_CONF": "F",
@@ -1120,7 +1780,24 @@
     "SOURCE_REF": "Bank Negara Malaysia ",
     "SUPP_INFO_BREAKS": "",
     "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
-    "TIME_PERIOD": "2026-11-30",
+    "TIME_PERIOD": "2026-12-07",
+    "OBS_VALUE": "2.75",
+    "OBS_STATUS": "A",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   },
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "2026-12-08",
     "OBS_VALUE": "2.75",
     "OBS_STATUS": "A",
     "OBS_CONF": "F",
@@ -1170,8 +1847,22 @@
    ]
   }
  },
+ "cat_bnm_extdebt.html": {
+  "bytes": 63082,
+  "storage": [],
+  "links": [
+   "https://data.bnm.gov.my/dataset/external_debt_quarterly.csv"
+  ]
+ },
+ "cat_bnm_reserves.html": {
+  "bytes": 49862,
+  "storage": [],
+  "links": [
+   "https://data.bnm.gov.my/dataset/international_reserves_biweekly.csv"
+  ]
+ },
  "cat_gdp_qtr_real.html": {
-  "bytes": 90801,
+  "bytes": 90999,
   "storage": [
    "https://storage.dosm.gov.my/gdp/gdp_qtr_real.csv",
    "https://storage.dosm.gov.my/gdp/gdp_qtr_real.parquet",
@@ -1186,7 +1877,7 @@
   "data_as_of": "2026-Q3"
  },
  "cat_gdp_qtr_nominal.html": {
-  "bytes": 90748,
+  "bytes": 90946,
   "storage": [
    "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal.csv",
    "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal.parquet",
@@ -1201,7 +1892,7 @@
   "data_as_of": "2026-Q3"
  },
  "cat_gdp_qtr_real_demand.html": {
-  "bytes": 97318,
+  "bytes": 97516,
   "storage": [
    "https://storage.dosm.gov.my/gdp/gdp_qtr_real_demand.csv",
    "https://storage.dosm.gov.my/gdp/gdp_qtr_real_demand.parquet",
@@ -1216,7 +1907,7 @@
   "data_as_of": "2026-Q3"
  },
  "cat_gdp_qtr_nominal_demand.html": {
-  "bytes": 97265,
+  "bytes": 97463,
   "storage": [
    "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal_demand.csv",
    "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal_demand.parquet",
@@ -1231,7 +1922,7 @@
   "data_as_of": "2026-Q3"
  },
  "cat_gdp_lookup.html": {
-  "bytes": 104067,
+  "bytes": 104265,
   "storage": [
    "https://storage.dosm.gov.my/gdp/gdp_lookup.csv",
    "https://storage.dosm.gov.my/gdp/gdp_lookup.parquet"
@@ -1244,7 +1935,7 @@
   "data_as_of": "2024-Q1"
  },
  "cat_lfs_month.html": {
-  "bytes": 132404,
+  "bytes": 132602,
   "storage": [
    "https://storage.dosm.gov.my/labour/lfs_month.csv",
    "https://storage.dosm.gov.my/labour/lfs_month.parquet"
@@ -1257,7 +1948,7 @@
   "data_as_of": "2026-09"
  },
  "cat_trade_headline.html": {
-  "bytes": 195438,
+  "bytes": 195636,
   "storage": [
    "https://storage.dosm.gov.my/trade/trade_headline.csv",
    "https://storage.dosm.gov.my/trade/trade_headline.parquet"
@@ -1270,7 +1961,7 @@
   "data_as_of": "2026-10"
  },
  "cat_bop_balance.html": {
-  "bytes": 93684,
+  "bytes": 93882,
   "storage": [
    "https://storage.dosm.gov.my/bop/bop_balance.csv",
    "https://storage.dosm.gov.my/bop/bop_balance.parquet"
@@ -1295,7 +1986,7 @@
   "start": "{\"meta\":{},\"data\":{\"dataSets\":[{\"structure\":0,\"action\":\"Replace\",\"series\":{\"0:0:0:0\":{\"attributes\":[0,null,null],\"observations\":{\"0\":[\"32665800000\",null,0,null],\"1\":[\"32534980000\",null,0,null],\"2\":[\"32474110000\",null,0,null],\"3\":[\"31996190000\",null,0,null],\"4\":[\"31842920000\",null,0,null],\"5\":[\"30998080000\",null,0,null],\"6\":[\"29551310000\",null,0,null],\"7\":[\"29033220000\",null,0,null],\"8\":[\"28708040000\",null,0,null],\"9\":[\"28358230000\",null,0,null],\"10\":[\"27852210000\",null,0,null],\"11\":[\"26045260000\",null,0,null],\"12\":[\"25383370000\",null,0,null],\"13\":[\"24888370000\",null,0,null],\"14\":[\"24986910000\",null,0,null],\"15\":[\"26213050000\",null,0,null],\"16\":[\"26701720000\",null,0,null],\"17\":[\"28726940000\",null,0,null],\"18\":[\"29255030000\",null,0,null],\"19\":[\"29716680000\",null,0,null],\"20\":[\"29896330000\",null,0,null],\"21\":[\"29982690000\",null,0,null],\"22\":[\"30547210000\",null,0,null],\"23\":[\"31820680000\",null,0,null],\"24\":[\"31790600000\",null,0,null],\"25\":[\"31620800000\",null,0,null],\"26\":[\"32686600000\",null,0,null],\"27\":[\"33113400000\",null,0,null],\"28\":[\"33329700000\",null,0,null],\"29\":[\"33049300000\",null,0,null],\"30\":[\"33013400000\",null,0,null],\"31\":[\"33544400000\",null,0,null],\"32\":[\"33740700000\",null,0,null],\"33\":[\"33756500000\",null,0,null],\"34\":[\"33962500000\",null,0,null],\"35\":[\"34077200000\",null,0,null],\"36\":[\"34700200000\",null,0,null],\"37\":[\"35660300000\",null,0,null],\"38\":[\"36302700000\",null,0,null],\"39\":[\"37472000000\",null,0,null],\"40\":[\"37941300000\",null,0,null],\"41\":[\"40008800000\",null,0,n"
  },
  "mfs_ir.json": {
-  "bytes": 20566813,
+  "bytes": 20568110,
   "start": "{\"meta\":{},\"data\":{\"dataSets\":[{\"structure\":0,\"action\":\"Replace\",\"observations\":{\"0:0:0:0\":[\"2.91\",null,0,null],\"0:0:0:1\":[\"4.15209700993112\",null,0,null],\"0:0:0:2\":[\"4.99833333333333\",null,0,null],\"0:0:0:3\":[\"4.06416666666667\",null,0,null],\"0:0:0:4\":[\"3.04083333333333\",null,0,null],\"0:0:0:5\":[\"2.94833333333333\",null,0,null],\"0:0:0:6\":[\"2.01\",null,0,null],\"0:0:0:7\":[\"1.5335\",null,0,null],\"0:0:0:8\":[\"2.06583333333333\",null,0,null],\"0:0:0:9\":[\"3.55583333333333\",null,0,null],\"0:0:0:10\":[\"2.79296664127734\",null,0,null],\"0:0:0:11\":[\"3.0008787653571\",null,0,null],\"0:0:0:12\":[\"1.18556602096475\",null,0,null],\"0:0:0:13\":[\"1.34043106225855\",null,0,null],\"0:0:0:14\":[\"1.86406683004073\",null,0,null],\"0:0:1:15\":[\"2.91\",null,0,null],\"0:0:1:16\":[\"3.97\",null,0,null],\"0:0:1:17\":[\"4\",null,0,null],\"0:0:1:18\":[\"3.92\",null,0,null],\"0:0:1:19\":[\"4.11\",null,0,null],\"0:0:1:20\":[\"4.02\",null,0,null],\"0:0:1:21\":[\"4.03\",null,0,null],\"0:0:1:22\":[\"4.13\",null,0,null],\"0:0:1:23\":[\"3.86\",null,0,null],\"0:0:1:24\":[\"4.05\",null,0,null],\"0:0:1:25\":[\"4.31\",null,0,null],\"0:0:1:26\":[\"4.65516411917344\",null,0,null],\"0:0:1:27\":[\"4.77\",null,0,null],\"0:0:1:28\":[\"4.29\",null,0,null],\"0:0:1:29\":[\"6.84\",null,0,null],\"0:0:1:30\":[\"3.1\",null,0,null],\"0:0:1:31\":[\"6.55\",null,0,null],\"0:0:1:32\":[\"4.3\",null,0,null],\"0:0:1:33\":[\"4.23\",null,0,null],\"0:0:1:34\":[\"4.94\",null,0,null],\"0:0:1:35\":[\"5.09\",null,0,null],\"0:0:1:36\":[\"5.04\",null,0,null],\"0:0:1:37\":[\"4.6\",null,0,null],\"0:0:1:38\":[\"6.36\",null,0,null],\"0:0:1:39\":[\"4.64\",null,0,null"
  },
  "bnm_opr.json": {
@@ -1306,14 +1997,14 @@
   "error": "<HTTPError 404: 'Not Found'>"
  },
  "bnm_gsy.html": {
-  "bytes": 58880,
+  "bytes": 58882,
   "storage": [],
   "links": [
    "https://data.bnm.gov.my/dataset/benchmark_yields_daily.csv"
   ]
  },
  "bnm_mhs_2026.html": {
-  "bytes": 273792,
+  "bytes": 267146,
   "storage": [],
   "links": []
  },
