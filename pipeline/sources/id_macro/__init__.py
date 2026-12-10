@@ -19,8 +19,6 @@ Read from this repo's own files (their sources run first):
   CPI y/y (BPS via SEKI; data/id/cpi/id_cpi.csv, series all) and core CPI y/y (BPS release;
     data/id/cpi_bps/id_cpi_bps.csv, series core, from Oct 2022), monthly, as published.
   Unemployment rate (BPS Sakernas; data/id/cons/id_cons_monthly.csv), survey months.
-  Broad money M2 (Bank Indonesia SEKI I.1; data/id/cons/id_cons_monthly.csv, indicator m2; asked for 10 Dec 2026,
-    moved here from the bottom-up table): nominal y/y as that file has it (calculated there from the published level).
   Policy rate (BIS; data/id/rate/id_policy_rate.csv): the rate on the last day of each month (latest month: latest day).
   General government balance, % of GDP (IMF WEO, annual; data/id/fiscal_imf/id_fiscal_imf.csv), actual years only.
   General government debt, % of GDP (data/id/debt/id_debt_gg.csv): year-ends and the latest quarter.
@@ -74,7 +72,6 @@ META = {
     "gva_serv": ("Services", "% y/y", "yoy", "up", 1),
     "x_nom": ("Goods exports, US$", "% y/y", "yoy", "up", 1),
     "m_nom": ("Goods imports, US$", "% y/y", "yoy", "none", 1),
-    "m2": ("Broad money (M2)", "% y/y", "yoy", "none", 1),
     "cpi": ("CPI", "% y/y", "yoy", "none", 2),
     "core": ("Core CPI", "% y/y", "yoy", "none", 2),
     "unemp": ("Unemployment rate", "%", "pct", "down", 2),
@@ -245,8 +242,6 @@ def update(force=False, **_):
     for r in rows_of(DATA / "id" / "cons" / "id_cons_monthly.csv"):
         if r["indicator"] == "unemployment" and num(r["value"]) is not None:
             pts.append(("unemp", "M", r["date"], num(r["value"]), "", "BPS", "published"))
-        if r["indicator"] == "m2" and num(r["yoy"]) is not None:
-            pts.append(("m2", "M", r["date"], num(r["yoy"]), "", "Bank Indonesia", "calculated"))
 
     # month-end market series
     for k, path, col, src in [("policy", DATA / "id" / "rate" / "id_policy_rate.csv", "rate", "Bank Indonesia via BIS"),

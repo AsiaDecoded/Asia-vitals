@@ -152,6 +152,20 @@
 
   J.drawing('m-macro-table', () => table('m-macro', 'id_macro'));
   J.drawing('m-spark-table', () => table('m-spark', 'id_cons_monthly'));
+  // Collapsible sections in the macro table (10 Dec 2026): a click (or Enter/Space) on a group heading row hides or
+  // shows the rows down to the next heading. Only class, hidden, tabindex and aria-expanded are set; the headings
+  // themselves stay in the page's HTML.
+  document.querySelectorAll('#m-macro-table tr.a-grp').forEach((g) => {
+    const cell = g.cells[0]; if (!cell) return;
+    cell.tabIndex = 0; cell.setAttribute('aria-expanded', 'true');
+    const toggle = () => {
+      const closed = g.classList.toggle('a-closed');
+      cell.setAttribute('aria-expanded', String(!closed));
+      for (let r = g.nextElementSibling; r && !r.classList.contains('a-grp'); r = r.nextElementSibling) r.hidden = closed;
+    };
+    cell.addEventListener('click', toggle);
+    cell.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
   J.sparkTable = table;        // other pages' tables in the same layout (External: balance of payments)
   J.redrawMomentum = () => J.redrawPage('momentum');
 })();

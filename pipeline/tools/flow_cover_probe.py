@@ -150,10 +150,31 @@ def part2(out, log):
     (out / "cover.txt").write_text("\n".join(text))
 
 
+def part3(out, log):
+    """US 10-year Treasury yield: the Treasury's daily par yield curve CSV by year; the New York Fed target range."""
+    text = []
+    for y in (2026, 2025, 2005, 1990):
+        u = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+             f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+        st, body = fetch(u, timeout=90)
+        lines = body.decode("utf-8", "replace").splitlines()
+        text.append(f"treasury {y}: status {st}, {len(body)} bytes, {len(lines)} lines")
+        text += ["   " + ln[:260] for ln in lines[:3] + lines[-2:]]
+        if st == 200 and y == 2026:
+            (out / "treasury_2026.csv").write_bytes(body)
+    for name, u in (("nyfed_effr_json", "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2026-11-01&endDate=2026-12-10"),
+                    ("nyfed_effr_csv_long", "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.csv?startDate=2000-07-03&endDate=2026-12-10")):
+        st, body = fetch(u, timeout=90)
+        lines = body.decode("utf-8", "replace").splitlines()
+        text.append(f"{name}: status {st}, {len(body)} bytes, {len(lines)} lines")
+        text += ["   " + ln[:400] for ln in lines[:3] + lines[-2:]]
+    (out / "us.txt").write_text("\n".join(text))
+
+
 def main(out):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     log = {}
-    for part in (part1, part2):
+    for part in (part3, part1, part2):
         try:
             part(out, log)
         except Exception as e:  # noqa: BLE001
