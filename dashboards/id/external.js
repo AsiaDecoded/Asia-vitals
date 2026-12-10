@@ -408,9 +408,10 @@
         if (h) open = h.t;
         return { ...s, suf: '%', rows };
       });
-      // non-oil and gas less coal: BPS publishes no monthly coal series, so this line is Bank Indonesia's own
-      // non-oil-and-gas total less its coal (with lignite), one source throughout; it ends a month before the BPS lines
-      const xc = Array.from((G.bi_total || new Map()).keys()).sort().filter((m) => G.bi_coal && G.bi_coal.has(m)).map((m) => ({ date: `${m}-01`, v: G.bi_total.get(m) - G.bi_coal.get(m) }));
+      // non-oil and gas less coal: BPS's non-oil and gas less Bank Indonesia's coal (with lignite), since BPS has no
+      // monthly coal series here; months where both exist, so it ends with Bank Indonesia's table, a month before BPS
+      const coal = G.bi_coal || new Map();
+      const xc = (B[`exports_nonoilgas${sfx}`] || []).filter((r) => coal.has(r.date.slice(0, 7))).map((r) => ({ date: r.date, v: r.v - coal.get(r.date.slice(0, 7)) }));
       if (xc.length) {
         const at = new Map(xc.map((r) => [mi(r.date), r.v]));
         const yoy = xc.filter((r) => at.get(mi(r.date) - 12) > 0).map((r) => ({ date: r.date, v: (r.v / at.get(mi(r.date) - 12) - 1) * 100 }));
