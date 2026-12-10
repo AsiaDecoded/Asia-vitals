@@ -186,12 +186,16 @@
     const pxYear = (12 / step) * bw, every = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
-    d3.range(y0, y1 + 1).forEach((yy) => {
+    // annual views: a year shown as the year to date (rows with h) is labelled "YTD", always; a regular year label
+    // that would collide with it is dropped (never the first label)
+    const part = new Set(o.a ? ser.flatMap((s) => s.rows.filter((r) => r.h).map((r) => +r.date.slice(0, 4))) : []);
+    const ticks = d3.range(y0, y1 + 1).map((yy) => ({ yy, ytd: part.has(yy),
       // annual bars: the tick and label sit under the middle of the year's bar
-      const p = yearPx(yy) + (o.a && bars.length ? bw / 2 : 0), major = (yy - y0) % every === 0;
-      if (p > W - m.r + 0.5) return;
-      xa.append('line').attr('x1', p).attr('x2', p).attr('y2', major ? 5 : 2.5).attr('stroke', INK);
-      if (major) xa.append('text').attr('x', p).attr('y', 17).attr('text-anchor', 'middle').text(yy);
+      p: yearPx(yy) + (o.a && bars.length ? bw / 2 : 0), major: part.has(yy) || (yy - y0) % every === 0 })).filter((k) => k.p <= W - m.r + 0.5);
+    ticks.filter((k) => k.ytd).forEach((k) => ticks.forEach((q) => { if (!q.ytd && q.major && q.yy !== y0 && Math.abs(q.p - k.p) < 40) q.major = false; }));
+    ticks.forEach((k) => {
+      xa.append('line').attr('x1', k.p).attr('x2', k.p).attr('y2', k.major ? 5 : 2.5).attr('stroke', INK);
+      if (k.major) xa.append('text').attr('x', k.p).attr('y', 17).attr('text-anchor', 'middle').text(k.ytd ? 'YTD' : k.yy);
     });
 
     const gap = bw >= 4 ? 1 : 0;
@@ -288,7 +292,7 @@
       if (open) ytd = open.t;
       return { ...s, suf: '%', rows };
     });
-    const unit = A ? (ytd ? `% y/y (open markers: ${ytd})` : '% y/y') : '% y/y, 3-month moving average';
+    const unit = A ? (ytd ? `% y/y (YTD: ${ytd})` : '% y/y') : '% y/y, 3-month moving average';
     chart('e-val', { unit, zero: true, a: A, aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series });
   }
 
@@ -309,7 +313,7 @@
         const last = bal[bal.length - 1].date, Y = last.slice(0, 4), M = +last.slice(5, 7);
         if (!rows.some((r) => r.date.slice(0, 4) === Y)) { ytd = `Jan–${MON[M - 1]} ${Y}`; rows.push({ date: `${Y}-01-01`, v: d3.sum(bal.filter((r) => r.date.slice(0, 4) === Y), (r) => r.v), h: true, t: ytd }); }
       }
-      chart('e-tb', { off: 'e-tb-a', unit: ytd ? `US$ bn (outlined bar: ${ytd})` : 'US$ bn', zero: true, a: true, aria: 'Goods trade balance, annual', series: [
+      chart('e-tb', { off: 'e-tb-a', unit: ytd ? `US$ bn (YTD: ${ytd})` : 'US$ bn', zero: true, a: true, aria: 'Goods trade balance, annual', series: [
         { key: 'a', name: 'Annual', color: BLUE, bar: true, dec: 1, rows }] });
       return;
     }
@@ -377,7 +381,7 @@
         if (h) open = h.t;
         return { ...s, suf: '%', rows };
       });
-      chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}${open ? ` (hollow: ${open})` : ''}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
+      chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}${open ? ` (YTD: ${open})` : ''}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
         aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
       return;
     }
@@ -398,7 +402,7 @@
         part.forEach(([k, v]) => rows[k].push({ date: `${y}-01-01`, v: (v / T) * 100, ...extra }));
         rows.other.push({ date: `${y}-01-01`, v: ((T - d3.sum(part, ([, v]) => v)) / T) * 100, ...extra });
       }
-      chart('e-com', { off: 'e-com-s', unit: `% of non-oil and gas export ${w}${open ? ` (outlined: ${open})` : ''}`, zero: true, cap: 100, a: true,
+      chart('e-com', { off: 'e-com-s', unit: `% of non-oil and gas export ${w}${open ? ` (YTD: ${open})` : ''}`, zero: true, cap: 100, a: true,
         aria: `Shares of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s) => ({ ...s, bar: true, z: s.key === 'other' ? 0 : 1, suf: '%', rows: rows[s.key] })) });
       return;
     }
@@ -450,7 +454,7 @@
     }
     const smooth = (r) => (A ? r : ma3(r));
     const what = S.measure === 'volume' ? 'volume' : 'value';
-    const out = A ? (ytd ? ` (outlined: ${ytd})` : '') : '';
+    const out = A ? (ytd ? ` (YTD: ${ytd})` : '') : '';
     const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) };
     chart('e-com', { off: 'e-com', unit: `% y/y and contributions in percentage points, export ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Contributions to export ${what} growth by commodity group`,
       series: [total].concat(COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))) });
@@ -527,13 +531,13 @@
     }
     const sm = (r) => (A ? r : ma3(r));
     const what = view === 'V' ? 'volume' : 'value';
-    const out = A ? (ytd ? ` (outlined: ${ytd})` : '') : '';
+    const out = A ? (ytd ? ` (YTD: ${ytd})` : '') : '';
     const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) };
     if (mode === 's') {
       chart('e-imp', { off: 'e-imp', unit: `% of total import ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of import ${what} by use of goods`,
         series: USE.map((u, i) => ({ ...u, bar: true, z: i, suf: '%', rows: rows[u.key] })) });
     } else if (mode === 'g') {
-      chart('e-imp', { off: 'e-imp', unit: `% y/y, import ${what}${A ? out.replace('outlined', 'hollow') : ', 3-month moving average'}`, zero: true, a: A, aria: `Growth of import ${what} by use of goods`,
+      chart('e-imp', { off: 'e-imp', unit: `% y/y, import ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Growth of import ${what} by use of goods`,
         series: [total].concat(USE.map((u) => ({ ...u, suf: '%', rows: sm(rows[u.key]) }))) });
     } else {
       chart('e-imp', { off: 'e-imp', unit: `% y/y and contributions in percentage points, import ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Contributions to import ${what} growth by use of goods`,
