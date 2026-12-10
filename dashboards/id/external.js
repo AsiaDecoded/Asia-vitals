@@ -374,7 +374,7 @@
       if (k === 'other') return o.other == null || o.agri == null ? null : o.other + o.agri;
       return o[k] == null ? null : o[k];
     };
-    const view = S.view || 'c';      // c contributions, g growth of each group, s shares of the total
+    const view = S.view || 'g';      // c contributions, g growth of each group, s shares of the total
     const rows = { total: [] }; COM.forEach((c) => { rows[c.key] = []; });
     let ytd = '';
     if (view === 's' && !S.A) {
@@ -418,7 +418,7 @@
     }
   }
   { const el = document.getElementById('e-com-view');
-    if (el) { el.value = J.state.eCom.view || 'c'; el.addEventListener('change', () => { J.state.eCom.view = el.value; dash.draw('e-com-chart'); }); } }
+    if (el) { el.value = J.state.eCom.view || 'g'; el.addEventListener('change', () => { J.state.eCom.view = el.value; dash.draw('e-com-chart'); }); } }
   [['e-com-seg', 'measure'], ['e-com-fseg', 'A']].forEach(([sid, field]) => {
     const el = document.getElementById(sid); if (!el) return;
     el.addEventListener('click', (e) => {
@@ -447,7 +447,7 @@
     if (!ready('e-imp', B)) return;
     const view = J.state.eImp.view, A = view !== '3';
     J.state.annual['e-imp'] = A;
-    const mode = J.state.eImp.mode || 'c';      // c contributions, g growth of each group, s shares
+    const mode = J.state.eImp.mode || 'g';      // c contributions, g growth of each group, s shares
     const rows = { total: [] };
     USE.forEach((u) => { rows[u.key] = []; });
     let ytd = '';
@@ -508,7 +508,7 @@
     }
   }
   { const el = document.getElementById('e-imp-view');
-    if (el) { el.value = J.state.eImp.mode || 'c'; el.addEventListener('change', () => { J.state.eImp.mode = el.value; dash.draw('e-imp-chart'); }); } }
+    if (el) { el.value = J.state.eImp.mode || 'g'; el.addEventListener('change', () => { J.state.eImp.mode = el.value; dash.draw('e-imp-chart'); }); } }
   { const el = document.getElementById('e-imp-seg');
     if (el) el.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
