@@ -8,6 +8,8 @@
     account as % of GDP and reserves in months of imports and government external debt payments are BI's own
     figures. CALCULATED: goods, services and goods-and-services balances as % of GDP in US$ (BPS nominal GDP at
     the quarter's average rupiah rate, as in id_macro).
+  V.6 direct investment: quarterly, US$ million, as published: direct investment in Indonesia (BI's "PMA", by direction
+    of investment) with its equity and debt parts, and direct investment abroad.
   V.9 official reserve assets: monthly, US$ million. CALCULATED: months of goods imports covered = reserves
     divided by average monthly imports (cif, V.20) over the latest 12 months.
 
@@ -201,6 +203,23 @@ def update(force=False, **_):
                     add(key, label, "% of GDP", "pct", "up", 1, q, sum(bop[i][q][0] for i in items) / gdp_usd[q] * 100, bop[2][q][1], "calculated")
     for q, (v, st) in sorted(bop[56].items()):
         add("ca_gdp", "Current account balance", "% of GDP", "pct", "up", 1, q, v, st, "published")
+    # ---- direct investment by direction (V.6): in Indonesia (PMA) and abroad, with the equity / debt split of inflows
+    fdi, lm6, b6, seen6 = seki_quarterly("5_6", {1, 12, 15, 16, 17})
+    seen += seen6
+    if len(fdi[15]) < 40:
+        errors.append(f"V.6 direct investment in Indonesia not read: {seen6}")
+        raise CheckFailed(errors)
+    for item, key, label, better in ((15, "fdi_in", "Direct investment in Indonesia", "up"), (16, "fdi_in_equity", "Direct investment in Indonesia: equity capital", "up"),
+                                     (17, "fdi_in_debt", "Direct investment in Indonesia: debt instruments", "none"), (12, "fdi_abroad", "Direct investment abroad", "none")):
+        for q, (v, st) in sorted(fdi[item].items()):
+            add(key, label, "US$ bn", "level", better, 1, q, v / 1000, st, "published")
+    for q, (v, _) in fdi[1].items():
+        if q in bop[32] and abs(v - bop[32][q][0]) > 1.5:
+            warnings.append(f"{q}: direct investment V.6 {v:,.1f} vs V.1 {bop[32][q][0]:,.1f}")
+    for q in fdi[15]:
+        parts = [fdi[i].get(q, (None,))[0] for i in (16, 17)]
+        if None not in parts and abs(sum(parts) - fdi[15][q][0]) > 1.5:
+            errors.append(f"{q}: direct investment in Indonesia: equity + debt {sum(parts):.1f} vs {fdi[15][q][0]}")
     for q, (v, st) in sorted(bop[55].items()):
         add("cover_bi", "Reserves, months of imports and government external debt payments", "Months", "level", "up", 1, q, v, st, "published")
     for q, (v, _) in bop[1].items():
@@ -243,17 +262,17 @@ def update(force=False, **_):
             w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
-    for t, b in list(raws.items()) + [("5_1", b1), ("5_9", b9)]:
+    for t, b in list(raws.items()) + [("5_1", b1), ("5_6", b6), ("5_9", b9)]:
         (RAWDIR / f"TABEL{t}.xls").write_bytes(b)
     code = f"X{lt}-{fp[:6]}"
     label = f"Trade by partner to {lt}; balance of payments to {lq}; reserves to {lr}"
     nlong = write_long(({"country": "ID", "indicator": "ext", "series": r["indicator"], "label": r["label"], "measure": r["measure"], "area": "", "freq": "Q",
                          "date": r["date"], "value": r["value"], "unit": r["unit"], "source": r["source"], "release": code} for r in table), OUT / "long.csv")
-    write_release(OUT, {"code": code, "label": label, "seki_v1": lm1, "seki_v9": lm9, "seki_v11": stamps["exports"], "seki_v20": stamps["imports"]}, warnings,
+    write_release(OUT, {"code": code, "label": label, "seki_v1": lm1, "seki_v6": lm6, "seki_v9": lm9, "seki_v11": stamps["exports"], "seki_v20": stamps["imports"]}, warnings,
                   len(trade) + len(table) + len(reserves), {"fingerprint": fp, "long_rows": nlong, "trade": lt, "bop": lq, "reserves": lr, "sheets": seen})
     x, im = flows["exports"][lt], flows["imports"][lt]
     cov = [r for r in reserves if r["cover_months"] != ""][-1]
     return {"updated": True, "code": code, "warnings": warnings,
             "summary": f"trade {months[0]}..{lt}: exports {x['total']:,.0f}, imports {im['total']:,.0f} US$ mn; exports by partner {json.dumps({k: round(v) for k, v in x.items()})}; "
-                       f"BoP {min(bop[1])}..{lq}: CA {bop[1][lq][0]:,.0f}, goods {bop[2][lq][0]:,.0f}, services {bop[17][lq][0]:,.0f}; "
+                       f"BoP {min(bop[1])}..{lq}: CA {bop[1][lq][0]:,.0f}, goods {bop[2][lq][0]:,.0f}, services {bop[17][lq][0]:,.0f}, FDI in Indonesia {fdi[15][max(fdi[15])][0]:,.0f} ({max(fdi[15])}); "
                        f"reserves {min(res)}..{lr} {res[lr]:,.0f}, cover {cov['cover_months']} months ({cov['date'][:7]}) | {seen}"}
