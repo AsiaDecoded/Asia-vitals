@@ -71,7 +71,46 @@ def describe(body, name):
     return out + [body[:300].decode("utf-8", "replace")], "other"
 
 
+SAMPLE = {"quote_2026": "6CA1AC3A-5295-4C32-AFC0-485B196F4584", "quote_2025": "6AFE5AF2-CD9C-406C-8D0F-9DBCD6DF1830",
+          "quote_2024": "365E46F3-1E88-4BBF-8FE1-751C9F76A830", "quote_2019": "84D2E746-5192-49B5-BEB5-AA5BEDFE01FB",
+          "quote_2016": "510A426F-8734-4F59-8C52-A55CF116E362", "quote_2010_15": "05F00F8F-9246-48F8-BB49-FE32E16A4382",
+          "quote_2007_09": "B36AFA5C-3BDA-4E07-8C1A-81AB29F1C507", "own_2024": "B2E477EE-E69E-4B94-A643-E31D928EE80A",
+          "own_2020": "BB865060-7790-46A6-AC04-2AB6B0DDBD88", "own_2016": "A7B36C6B-355F-4B29-AE2D-928FEB9CED18",
+          "own_2025_dec": "2CF5C29C-969A-414E-A54F-9FD03174AAEA", "own_2025_jan": "863CD8EA-3EA2-4FFF-8C76-973A576F4B87"}
+
+
 def main(out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    text, log = [], {}
+    for name, g in SAMPLE.items():
+        st, body, hd = fetch(API + "media/" + g)
+        desc, kind = describe(body, f"{name} / {g} ({hd.get('Content-Type')}, {hd.get('Content-Disposition')})")
+        text += desc
+        log[name] = {"status": st, "bytes": len(body), "kind": kind}
+        if kind == "pdf" and len(body) < 4_000_000:
+            (out / f"{name}.pdf").write_bytes(body)
+        if kind in ("xlsx", "xls"):
+            try:
+                if kind == "xlsx":
+                    import openpyxl  # noqa: PLC0415
+                    wb = openpyxl.load_workbook(io.BytesIO(body), read_only=True, data_only=True)
+                    for ws in wb.worksheets[:6]:
+                        rows = list(ws.iter_rows(values_only=True))
+                        text.append(f"## {name} sheet {ws.title}: {len(rows)} rows; last rows:")
+                        for r in rows[-4:]:
+                            text.append(" | ".join("" if v is None else str(v)[:22] for v in r[:20]))
+                        for i, r in enumerate(rows[14:40]):
+                            text.append(f"{i + 14} | " + " | ".join("" if v is None else str(v)[:22] for v in r[:20]))
+            except Exception as e:  # noqa: BLE001
+                text.append(f"error {e!r}")
+        print(name, log[name], flush=True)
+    (out / "djppr2.txt").write_text("\n".join(text))
+    (out / "log.json").write_text(json.dumps(log, indent=1))
+
+
+def main_pages(out):
+
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     log, text = {}, []
