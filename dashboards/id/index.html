@@ -451,7 +451,7 @@
 <div class="ad-tr"><div class="jg-seg" id="g-growth-seg" role="group" aria-label="Growth basis">
 <button data-g="yoy" aria-pressed="true">y/y</button><button data-g="qoq" aria-pressed="false">q/q</button>
 </div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units">%, 2010 prices</span><div class="jg-legend" id="g-growth-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-growth-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
 <div class="jg-chart" id="g-growth-chart" data-source="gdp_series" data-draw="g-growth-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
     </section>
@@ -472,7 +472,7 @@
 <div class="ad-tr"><div class="jg-seg" id="g-contrib-seg" role="group" aria-label="Contribution basis">
 <button data-c="yoy" aria-pressed="true">y/y</button><button data-c="qoq" aria-pressed="false">q/q</button>
 </div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units">ppt</span><div class="jg-legend" id="g-contrib-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-contrib-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
 <div class="jg-chart" id="g-contrib-chart" data-source="id_gdp" data-draw="g-contrib-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
     </section>
@@ -485,13 +485,13 @@
 <div class="ad-tr"><div class="jg-seg" id="g-level-seg" role="group" aria-label="Price basis">
 <button data-b="real" aria-pressed="true">Real</button><button data-b="nominal" aria-pressed="false">Nominal</button>
 </div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units">Rp trillion per quarter, not seasonally adjusted</span><span></span><span class="ad-units r"></span></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-level-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
 <div class="jg-chart small" id="g-level-chart" data-source="gdp_series" data-draw="g-level-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
 <section class="jg-card ad-hasx" id="g-deflator" data-start="2011-01-01">
 <div class="jg-cardhead ad-titlerow"><h2>Indonesia GDP deflator</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units">% y/y</span><span></span><span class="ad-units r"></span></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-deflator-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
 <div class="jg-chart small" id="g-deflator-chart" data-source="gdp_series" data-draw="g-deflator-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
@@ -1617,13 +1617,13 @@ window.JG = {
   if (['gdp', 'alt', 'momentum', 'inflation', 'fiscal', 'external', 'trade', 'financial', 'socio', 'methodology'].includes(linked)) show(linked);
 })();
 </script>
+<script src="external.js"></script>
 <script src="gdp.js"></script>
 <script src="cpi.js"></script>
 <script src="fiscal.js"></script>
 <script src="financial.js"></script>
 <script src="alt.js"></script>
 <script src="momentum.js"></script>
-<script src="external.js"></script>
 <script src="socio.js"></script>
 <script src="export.js"></script>
 

@@ -256,6 +256,8 @@
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
+  J.chart = chart;      // the house chart frame, used by the other tabs' scripts too (this file is loaded first)
+
   // a chart's data: 'bad' fails the chart, null (still loading) leaves it empty
   const ready = (id, ...ms) => {
     const box = document.getElementById(`${id}-chart`);

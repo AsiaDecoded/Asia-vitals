@@ -90,11 +90,11 @@ dash.calc('industry_latest', {
   // BPS publishes no contribution for inventories or the statistical discrepancy, so the bars do not add up to GDP.
   const PARTS = [
     { code: 100, name: 'Household consumption', color: '#FFC000' },
-    { code: 200, name: 'NPISH consumption', color: '#A6A6A6' },
+    { code: 200, name: 'NPISH consumption', color: '#ADB5BD' },
     { code: 300, name: 'Government consumption', color: '#92D050' },
-    { code: 400, name: 'Fixed investment', color: '#1F4E79' },
+    { code: 400, name: 'Fixed investment', color: '#1A2564' },
     { code: 600, name: 'Exports', color: '#0C84FF' },
-    { code: 700, name: 'Imports (subtracted)', color: '#EE6631', sign: -1 },
+    { code: 700, name: 'Imports (subtracted)', color: '#7030A0', sign: -1 },
   ];
   const pct = (v) => (v == null ? '—' : J.f1(v) + '%');
   const qlab = (d) => `Q${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1} ${d.slice(0, 4)}`;
@@ -129,170 +129,57 @@ dash.calc('industry_latest', {
   });
   J.drawing('g-tk-c', (el) => { const r = gComp(Number(el.dataset.code)); el.textContent = r && r.contrib_yoy != null ? J.f1(r.contrib_yoy) : '—'; });
 
-  function axes(svg, y, ticks, ml, W, H, fmt) {
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-  }
-
-  function legend(id, items) {
-    const lg = document.getElementById(id); if (!lg) return;
-    lg.replaceChildren();
-    items.forEach(([cls, col, txt]) => {
-      const sp = document.createElement('span'), m = document.createElement('span'); m.className = cls; m.style.background = col;
-      sp.append(m, document.createTextNode(txt)); lg.appendChild(sp);
-    });
-  }
-
   function growthChart() {
-    const box = document.getElementById('g-growth-chart');
     const D = dash.data('gdp_series');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const k = 'real_' + J.state.gGrowth;
-    const rows = J.slice(D.data.filter((r) => r[k] != null), 'g-growth');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const W = box.clientWidth, H = J.H(box, 280);
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const vals = rows.map((r) => r[k]);
-    const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [H - 24, 10]).nice();
-    const ticks = y.ticks(5);
-    const ml = J.textWidth(svg, ticks.map((v) => d3.format('.0f')(v))) + 10;
-    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - 8]).padding(0.2);
-    axes(svg, y, ticks, ml, W, H, d3.format('.0f'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(J.yearTicks(rows.map((r) => r.date), W - ml)).tickSize(0).tickFormat((d) => d.slice(0, 4))));
-    const col = J.PAL[0], lc = J.PAL[1];
-    svg.append('g').selectAll('rect').data(rows).join('rect')
-      .attr('x', (r) => x(r.date)).attr('width', x.bandwidth())
-      .attr('y', (r) => y(Math.max(0, r[k]))).attr('height', (r) => Math.abs(y(r[k]) - y(0))).attr('fill', col);
-    if (J.state.gGrowth === 'yoy') {
-      const line = d3.line().defined((r) => r.real_ctc != null).x((r) => x(r.date) + x.bandwidth() / 2).y((r) => y(r.real_ctc));
-      svg.append('path').attr('d', line(rows)).attr('fill', 'none').attr('stroke', lc).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-    }
-    legend('g-growth-legend', J.state.gGrowth === 'yoy'
-      ? [['sw', col, 'y/y'], ['ln', lc, 'year to date (c-to-c)']]
-      : [['sw', col, 'q/q, not seasonally adjusted']]);
-    const hl = svg.append('rect').attr('fill', 'var(--color-fg)').attr('opacity', 0.06).attr('display', 'none');
-    const card = document.getElementById('g-growth'), tip = J.tip(card);
-    svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const [mx] = d3.pointer(ev);
-        const r = rows[Math.max(0, Math.min(rows.length - 1, Math.floor((mx - ml) / x.step())))];
-        hl.attr('display', null).attr('x', x(r.date) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('height', H - 22);
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, qlab(r.date), [[col, 'y/y', pct(r.real_yoy)], [lc, 'year to date', pct(r.real_ctc)], [null, 'q/q', pct(r.real_qoq)]],
-          ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { hl.attr('display', 'none'); tip.style.display = 'none'; });
+    if (!gReady('g-growth', D)) return;
+    const yoy = J.state.gGrowth === 'yoy';
+    J.chart('g-growth', { unit: yoy ? '% y/y' : '% q/q', zero: true, q: true, aria: 'Real GDP growth', series: [
+      { key: 'g', name: yoy ? 'GDP y/y' : 'GDP q/q, not seasonally adjusted', color: BLUE, bar: true, suf: '%', rows: pts(D.data, 'real_' + J.state.gGrowth) }]
+      .concat(yoy ? [{ key: 'ctc', name: 'GDP year to date (c-to-c)', color: RED, top: true, suf: '%', rows: pts(D.data, 'real_ctc') }] : []) });
   }
 
-  function lineChart(boxId, cardId, rowsAll, series, fmt, zero, extra) {
-    const box = document.getElementById(boxId);
-    const rows = J.slice(rowsAll.filter((r) => series.every((s) => r[s.key] != null)), cardId);
-    if (!rows.length) { box.replaceChildren(); return; }
-    const W = box.clientWidth, H = J.H(box, 260), mr = 8;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const vals = rows.flatMap((r) => series.map((s) => r[s.key]));
-    let lo = d3.min(vals), hi = d3.max(vals);
-    if (zero) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
-    const y = d3.scaleLinear([lo, hi], [H - 24, 12]).nice();
-    const ticks = y.ticks(4);
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    const x = d3.scaleUtc([J.date(rows[0].date), J.date(rows[rows.length - 1].date)], [ml, W - mr]);
-    axes(svg, y, ticks, ml, W, H, fmt);
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).ticks(Math.max(1, Math.round((W - ml) / 56))).tickSize(0).tickFormat(d3.utcFormat('%Y'))));
-    series.forEach((s) => {
-      svg.append('path').attr('d', d3.line().x((r) => x(J.date(r.date))).y((r) => y(r[s.key]))(rows))
-        .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-    });
-    const card = document.getElementById(cardId), tip = J.tip(card);
-    const rule = svg.append('line').attr('y1', 8).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-reference)').attr('display', 'none');
-    const bis = d3.bisector((r) => J.date(r.date)).center;
-    svg.append('rect').attr('x', ml).attr('width', W - ml - mr).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const r = rows[bis(rows, x.invert(d3.pointer(ev)[0]))];
-        const px = x(J.date(r.date)); rule.attr('display', null).attr('x1', px).attr('x2', px);
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, qlab(r.date), series.map((s) => [series.length > 1 ? s.color : null, s.name, fmt(r[s.key])]).concat(extra ? extra(r) : []),
-          ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
-  }
+  // Charts on the house frame (J.chart, defined in external.js): tick-box legend, unit label above the y-axis, axis
+  // lines and tick marks, hover "Name: value" for the bar or line under the pointer. Quarterly data.
+  const BLUE = '#0C84FF', RED = '#BD1B21';
+  const pts = (rows, f, g) => rows.filter((r) => r[f] != null).map((r) => ({ date: r.date, v: g ? g(r[f]) : r[f] }));
+  const gReady = (id, D) => {
+    const box = document.getElementById(`${id}-chart`);
+    if (bad(D)) { J.fail(box); return false; }
+    if (D.status !== 'ok') { box.replaceChildren(); return false; }
+    return true;
+  };
 
   function levelChart() {
-    const box = document.getElementById('g-level-chart');
     const D = dash.data('gdp_series');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const b = J.state.gLevel;
-    const rows = D.data.map((r) => ({ date: r.date, v: r[b + '_level'] == null ? null : r[b + '_level'] / 1000, yoy: b === 'real' ? r.real_yoy : null }));
-    lineChart('g-level-chart', 'g-level', rows, [{ key: 'v', name: b === 'real' ? 'Real (2010 prices)' : 'Nominal', color: b === 'real' ? J.PAL[0] : J.PAL[1] }],
-      (v) => 'Rp' + d3.format(',.0f')(v), false, (r) => (b === 'real' ? [[null, 'y/y', pct(r.yoy)]] : []));
+    if (!gReady('g-level', D)) return;
+    const real = J.state.gLevel === 'real';
+    J.chart('g-level', { unit: real ? 'Rp trn, 2010 prices' : 'Rp trn', q: true, aria: 'GDP level, Rp trillion a quarter', series: [
+      { key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: real ? BLUE : RED, dec: 0, rows: pts(D.data, (real ? 'real' : 'nominal') + '_level', (v) => v / 1000) }] });
   }
 
   function deflatorChart() {
-    const box = document.getElementById('g-deflator-chart');
     const D = dash.data('gdp_series');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    lineChart('g-deflator-chart', 'g-deflator', D.data, [{ key: 'deflator_yoy', name: 'y/y', color: J.PAL[0] }], (v) => d3.format('.1f')(v) + '%', true);
+    if (!gReady('g-deflator', D)) return;
+    J.chart('g-deflator', { unit: '% y/y', zero: true, q: true, aria: 'GDP deflator, % y/y', series: [
+      { key: 'd', name: 'GDP deflator', color: BLUE, suf: '%', rows: pts(D.data, 'deflator_yoy') }] });
   }
 
   function contribChart() {
-    const box = document.getElementById('g-contrib-chart');
     const D = dash.data('id_gdp');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const k = 'contrib_' + J.state.gContrib, gk = 'real_' + J.state.gContrib;
-    const by = d3.group(D.data, (r) => r.date);
-    let rows = Array.from(by, ([date, rs]) => {
-      const o = { date };
-      rs.forEach((r) => {
-        const c = Number(r.code);
-        if (c === 800) o.GDP = gnum(r[gk]);
-        const p = PARTS.find((q) => q.code === c);
-        if (p) { const v = gnum(r[k]); o['p' + c] = v; o['s' + c] = v == null ? null : v * (p.sign || 1); }
-      });
-      return o;
-    }).filter((o) => o.GDP != null && o.s100 != null).sort((a, b) => (a.date < b.date ? -1 : 1));
-    rows = J.slice(rows, 'g-contrib');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const W = box.clientWidth, H = J.H(box, 300);
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const keys = PARTS.map((p) => 's' + p.code);
-    const stack = d3.stack().keys(keys).value((d, key) => d[key] || 0).offset(d3.stackOffsetDiverging)(rows);
-    const lo = Math.min(d3.min(stack, (s) => d3.min(s, (d) => d[0])), d3.min(rows, (r) => r.GDP));
-    const hi = Math.max(d3.max(stack, (s) => d3.max(s, (d) => d[1])), d3.max(rows, (r) => r.GDP));
-    const y = d3.scaleLinear([Math.min(0, lo), Math.max(0, hi)], [H - 24, 10]).nice();
-    const ticks = y.ticks(5);
-    const ml = J.textWidth(svg, ticks.map((v) => d3.format('.0f')(v))) + 10;
-    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - 8]).padding(0.2);
-    axes(svg, y, ticks, ml, W, H, d3.format('.0f'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(J.yearTicks(rows.map((r) => r.date), W - ml)).tickSize(0).tickFormat((d) => d.slice(0, 4))));
-    svg.append('g').selectAll('g').data(stack).join('g').attr('fill', (s, i) => PARTS[i].color)
-      .selectAll('rect').data((s) => s).join('rect')
-      .attr('x', (d) => x(d.data.date)).attr('width', x.bandwidth())
-      .attr('y', (d) => y(Math.max(d[0], d[1]))).attr('height', (d) => Math.abs(y(d[0]) - y(d[1])));
-    svg.append('path').attr('d', d3.line().x((r) => x(r.date) + x.bandwidth() / 2).y((r) => y(r.GDP))(rows))
-      .attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-    const hl = svg.append('rect').attr('fill', 'var(--color-fg)').attr('opacity', 0.06).attr('display', 'none');
-    const card = document.getElementById('g-contrib'), tip = J.tip(card);
-    svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const [mx] = d3.pointer(ev);
-        const r = rows[Math.max(0, Math.min(rows.length - 1, Math.floor((mx - ml) / x.step())))];
-        hl.attr('display', null).attr('x', x(r.date) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('height', H - 22);
-        const cr = card.getBoundingClientRect();
-        const lines = [['#BD1B21', 'GDP, ' + (J.state.gContrib === 'qoq' ? 'q/q' : 'y/y'), pct(r.GDP)]]
-          .concat(PARTS.slice().reverse().map((p) => [p.color, p.name + (p.sign ? ' (BPS: ' + J.f1(r['p' + p.code]) + ')' : ''),
-            r['s' + p.code] == null ? '—' : (r['s' + p.code] > 0 ? '+' : '') + J.f1(r['s' + p.code]) + 'ppt']));
-        J.showTip(card, tip, qlab(r.date), lines, ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { hl.attr('display', 'none'); tip.style.display = 'none'; });
-    legend('g-contrib-legend', [['ln', '#BD1B21', 'GDP growth']].concat(PARTS.slice().reverse().map((p) => ['sw', p.color, p.name])));
+    if (!gReady('g-contrib', D)) return;
+    const k = 'contrib_' + J.state.gContrib, gk = 'real_' + J.state.gContrib, lab = J.state.gContrib === 'qoq' ? 'q/q' : 'y/y';
+    const by = new Map(PARTS.map((p) => [p.code, []])), gdp = [];
+    D.data.forEach((r) => {
+      const c = Number(r.code);
+      if (c === 800) { const v = gnum(r[gk]); if (v != null) gdp.push({ date: r.date, v }); }
+      const p = PARTS.find((q) => q.code === c), v = p ? gnum(r[k]) : null;
+      if (v != null) by.get(c).push({ date: r.date, v: v * (p.sign || 1) });
+    });
+    const byDate = (a, b) => (a.date < b.date ? -1 : 1);
+    const have = new Set(by.get(100).map((r) => r.date));      // quarters with BPS's sources of growth
+    J.chart('g-contrib', { unit: 'ppt', zero: true, q: true, aria: `Contributions to real GDP growth, ${lab}`, series: [
+      { key: 'gdp', name: `GDP ${lab}`, color: RED, top: true, suf: '%', rows: gdp.filter((r) => have.has(r.date)).sort(byDate) }]
+      .concat(PARTS.slice().reverse().map((p) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: by.get(p.code).sort(byDate) }))) });
   }
 
   function table(id, src, cols, cls) {
@@ -331,7 +218,7 @@ dash.calc('industry_latest', {
     { code: 100, name: 'Household consumption', color: '#FFC000' },
     { code: 300, name: 'Government consumption', color: '#92D050' },
     { code: 400, name: 'Fixed investment', color: '#0C84FF' },
-    { code: 600, name: 'Exports', color: '#EE7008' },
+    { code: 600, name: 'Exports', color: '#BD1B21' },
     { code: 700, name: 'Imports', color: '#7030A0' },
   ];
   J.state.gCompOff = J.state.gCompOff || {};
