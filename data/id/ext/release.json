@@ -1,25 +1,31 @@
 {
- "code": "X2026-09-295bf7",
+ "code": "X2026-09-2611b8",
  "label": "Trade by partner to 2026-09; balance of payments to 2026-Q3; reserves to 2026-11",
  "seki_v1": "Mon, 23 Nov 2026 11:33:14 GMT",
+ "seki_v6": "Fri, 20 Nov 2026 03:52:00 GMT",
  "seki_v9": "Wed, 02 Dec 2026 03:48:13 GMT",
  "seki_v11": "Fri, 20 Nov 2026 03:52:00 GMT",
  "seki_v20": "Fri, 20 Nov 2026 03:52:00 GMT",
- "processed_at": "2026-12-10T02:19:52Z",
- "rows": 7938,
+ "processed_at": "2026-12-10T02:45:36Z",
+ "rows": 8206,
  "warnings": [],
- "fingerprint": "295bf7d5f52f5025",
- "long_rows": 1471,
+ "fingerprint": "2611b84d4b03c365",
+ "long_rows": 1739,
  "trade": "2026-09",
  "bop": "2026-Q3",
  "reserves": "2026-11",
  "sheets": [
-  "5.1: header row 9, items [1, 2, 3, 4, 17, 20, 23, 26, 29, 32, 35, 40, 41, 47, 48, 54, 55, 56], 1203 values"
+  "5.1: header row 9, items [1, 2, 3, 4, 17, 20, 23, 26, 29, 32, 35, 40, 41, 47, 48, 54, 55, 56], 1203 values",
+  "5.6: header row 7, items [1, 12, 15, 16, 17], 335 values"
  ],
  "history": [
   {
    "code": "X2026-09-295bf7",
    "processed_at": "2026-12-10T02:19:52Z"
+  },
+  {
+   "code": "X2026-09-2611b8",
+   "processed_at": "2026-12-10T02:45:36Z"
   }
  ]
 }
