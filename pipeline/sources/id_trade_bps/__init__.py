@@ -9,6 +9,9 @@ Monthly (US$ million; exports FOB, imports CIF; volumes in thousand tonnes):
 Quarterly (2023 = 100, from Q1 2024; BPS rebased from 2010 = 100 in March 2025):
   2487, 2490 export and import price indices (oil and gas, non-oil and gas, total); 2488, 2491 q/q; 2489, 2492 y/y.
 
+Volumes before January 2012 (not in the WebAPI): total exports from January 1993 and total imports from January 2008
+are read from the hand file data/id/trade/id_trade_vol_manual.csv (BPS figures as carried by CEIC).
+
 Checks against the press release: the title of each monthly release states exports and imports in US$ billion
 (two decimals); the latest month must round to those. Releases: monthly, about the 1st to the 15th of the
 second month after the reference month (Aug 2026 on 1 Oct 2026), 11:00 Jakarta; price indices quarterly.
@@ -123,6 +126,23 @@ def price_series(raw):
     return out
 
 
+def manual_volumes(m):
+    """Total export and import volumes for months before the WebAPI's first (January 2012), from the hand file
+    data/id/trade/id_trade_vol_manual.csv (date, exports_vol, imports_vol, source): BPS figures as carried by CEIC,
+    thousand tonnes. Only months the WebAPI does not have are added; returns how many."""
+    path = OUT / "id_trade_vol_manual.csv"
+    if not path.exists():
+        return 0
+    n = 0
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            for col, series, label in (("exports_vol", "exports_total_vol", "Exports: Total (volume)"), ("imports_vol", "imports_total_vol", "Imports: Total (volume)")):
+                if r.get(col) not in ("", None) and (series, r["date"]) not in m:
+                    m[(series, r["date"])] = (label, UNIT_T, float(r[col]))
+                    n += 1
+    return n
+
+
 def release_titles():
     """{YYYY-MM: (exports bn, imports bn, release date)} from the monthly trade release titles."""
     out = {}
@@ -228,10 +248,16 @@ def update(force=False, **_):
         raw[vid] = bps.var_data(vid)
     m = monthly_series(raw)
     m.update(bec_totals(m))
+    hand = manual_volumes(m)
     p = price_series(raw)
     titles = release_titles()
     errors, warnings = checks(m, p, titles)
     warnings += [f"{s}: years left out, unit not US$ million / thousand tonnes: {sorted(y)}" for s, y in SKIPPED.items()]
+    for s in ("exports_total_vol", "imports_total_vol"):       # the hand file must meet the WebAPI series with no gap
+        ds = sorted(d for (ss, d) in m if ss == s)
+        gaps = [b for a, b in zip(ds, ds[1:]) if (int(b[:4]) * 12 + int(b[5:7])) - (int(a[:4]) * 12 + int(a[5:7])) != 1]
+        if gaps:
+            errors.append(f"{s}: months missing before {gaps[:6]}")
     if state.get("latest_month") and latest < state["latest_month"]:
         errors.append(f"latest month {latest} is before the one stored ({state['latest_month']})")
     if errors:
@@ -292,4 +318,4 @@ def update(force=False, **_):
                                  "2356); export and import price indices (2487-2492)"},
                   warnings, len(rows), {"fingerprint": fp, "long_rows": nlong})
     return {"updated": True, "code": code, "summary": f"{label}: exports US$ {x:,.1f} mn, imports US$ {im:,.1f} mn; "
-            f"prices to {platest}", "warnings": warnings}
+            f"prices to {platest}; {hand} volume months from the hand file", "warnings": warnings}
