@@ -193,6 +193,13 @@
       // annual bars: the tick and label sit under the middle of the year's bar
       p: yearPx(yy) + (o.a && bars.length ? bw / 2 : 0), major: part.has(yy) || (yy - y0) % every === 0 })).filter((k) => k.p <= W - m.r + 0.5);
     ticks.filter((k) => k.ytd).forEach((k) => ticks.forEach((q) => { if (!q.ytd && q.major && q.yy !== y0 && Math.abs(q.p - k.p) < 40) q.major = false; }));
+    // the first position always carries a label: where the window opens after January, its year goes at the left
+    // edge and a regular label that would collide with it is dropped
+    if (!o.a && d0.slice(5, 7) !== '01') {
+      const p0 = m.l + (bars.length ? bw / 2 : 0);
+      ticks.forEach((q) => { if (q.major && !q.ytd && Math.abs(q.p - p0) < 40) q.major = false; });
+      ticks.unshift({ yy: +d0.slice(0, 4), p: p0, major: true });
+    }
     ticks.forEach((k) => {
       xa.append('line').attr('x1', k.p).attr('x2', k.p).attr('y2', k.major ? 5 : 2.5).attr('stroke', INK);
       if (k.major) xa.append('text').attr('x', k.p).attr('y', 17).attr('text-anchor', 'middle').text(k.ytd ? 'YTD' : k.yy);
