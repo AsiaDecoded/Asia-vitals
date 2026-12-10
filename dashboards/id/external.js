@@ -257,10 +257,11 @@
   }
   // Exports and imports, nominal (US$ value) and volume (tonnes), % y/y: four lines chosen with the legend's tick
   // boxes (the two volume lines start unticked), in a monthly, 3-month-average or annual view. Colour = flow (blues
-  // for exports, reds for imports); the darker or lighter shade is the volume line.
+  // for exports, reds for imports); the lighter shade is the volume line (light blue #9DC3E6 is not in the house
+  // palette: chosen at Pri's request to pair with light red).
   const TRADE = [
     { key: 'xn', name: 'Exports nominal', tip: 'Exports, nominal', color: BLUE, mon: 'exports_total' },
-    { key: 'xv', name: 'Exports volume', tip: 'Exports, volume', color: NAVY, mon: 'exports_total_vol', ann: 'exports_vol_annual' },
+    { key: 'xv', name: 'Exports volume', tip: 'Exports, volume', color: '#9DC3E6', mon: 'exports_total_vol', ann: 'exports_vol_annual' },
     { key: 'mn', name: 'Imports nominal', tip: 'Imports, nominal', color: RED, mon: 'imports_total' },
     { key: 'mv', name: 'Imports volume', tip: 'Imports, volume', color: '#F1A9A0', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
   ];
