@@ -3,6 +3,8 @@
 //           exports_total and imports_total); y/y calculated here.
 //   e-vol   export and import volumes, % y/y, monthly: BPS's volumes in thousand tonnes (same dataset, series
 //           exports_total_vol and imports_total_vol); y/y and its 3-month moving average (toggle) calculated here.
+//   e-vola  export and import volumes, % y/y, annual: BPS's annual tables (series exports_vol_annual and
+//           imports_vol_annual in id_trade_bps); the current year is the year to date from the monthly series.
 //   e-dest  exports, imports or the trade balance by partner (toggle), each a 3-month moving average (calculated):
 //           y/y lines for exports and imports; for the balance, stacked bars of each partner's balance in US$ billion
 //           (RoW at the bottom) and the total as a line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's
@@ -102,7 +104,8 @@
   }
 
   // One chart. o.series: [{key, name, color, rows: [{date, v}], bar, z, right, dec, suf}] (bar: a part of the stacked
-  // bars, stacked in order of z; right: on the right axis). o: {unit, unitR, q (quarterly), zero (axis includes zero), aria}.
+  // bars, stacked in order of z; right: on the right axis; a row with h is drawn as a hollow marker and t is its hover
+  // title). o: {unit, unitR, q (quarterly), a (annual), zero (axis includes zero), aria}.
   function chart(id, o) {
     const box = document.getElementById(`${id}-chart`);
     if (!box) return;
@@ -162,7 +165,7 @@
     }
 
     // x: lines run from the y-axis to the right edge; bars fill the width with no gap before the first
-    const step = o.q ? 3 : 1, i0 = mi(d0), n = (mi(d1) - i0) / step;
+    const step = o.a ? 12 : o.q ? 3 : 1, i0 = mi(d0), n = (mi(d1) - i0) / step;
     const bw = (W - m.l - m.r) / (bars.length ? n + 1 : Math.max(1, n));
     const px = (d) => m.l + ((mi(d) - i0) / step) * bw + (bars.length ? bw / 2 : 0);
     const yearPx = (yy) => m.l + ((yy * 12 - i0) / step) * bw;
@@ -191,7 +194,9 @@
         if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-dasharray', s.dash || null);
         else svg.append('circle').attr('cx', px(p[0].date)).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', s.color);
       });
-      if (o.q && bw >= 14) svg.append('g').selectAll('circle').data(s.rows).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
+      if ((o.q || o.a) && bw >= 14) svg.append('g').selectAll('circle').data(s.rows.filter((r) => !r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
+      // a part-year point (year to date): hollow marker
+      svg.append('g').selectAll('circle').data(s.rows.filter((r) => r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 3).attr('fill', 'var(--color-panel)').attr('stroke', s.color).attr('stroke-width', 1.5);
     });
     ink(svg);
 
@@ -207,12 +212,12 @@
         let hit = part ? { s: part.s, v: part.v } : null;
         if (!hit) {
           hit = ser.filter((s) => !s.bar).map((s) => ({ s, r: s.rows.find((r) => r.date === k) })).filter((h) => h.r)
-            .map((h) => ({ s: h.s, v: h.r.v, d: Math.abs(yOf(h.s)(h.r.v) - my) })).sort((a, b) => a.d - b.d)[0];
+            .map((h) => ({ s: h.s, v: h.r.v, t: h.r.t, d: Math.abs(yOf(h.s)(h.r.v) - my) })).sort((a, b) => a.d - b.d)[0];
         }
         if (!hit) { tip.style.display = 'none'; rule.attr('display', 'none'); return; }
         rule.attr('display', null).attr('x1', px(k)).attr('x2', px(k));
         const cr = card.getBoundingClientRect();
-        const ttl = o.q ? `Q${Math.floor((+k.slice(5, 7) - 1) / 3) + 1} ${k.slice(0, 4)}` : `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`;
+        const ttl = hit.t || (o.a ? k.slice(0, 4) : o.q ? `Q${Math.floor((+k.slice(5, 7) - 1) / 3) + 1} ${k.slice(0, 4)}` : `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`);
         J.showTip(card, tip, ttl, [[hit.s.color, `${hit.s.tip || hit.s.name.replace(' (RHS)', '')}: `, d3.format(`,.${hit.s.dec == null ? 1 : hit.s.dec}f`)(hit.v) + (hit.s.suf || '')]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
@@ -237,6 +242,31 @@
     const B = bps();
     if (!ready('e-vol', B)) return;
     growth('e-vol', pick(B.exports_total_vol || [], 'yoy'), pick(B.imports_total_vol || [], 'yoy'), 'Goods export and import volumes');
+  }
+
+  // Annual volumes: BPS's annual tables (thousand tonnes), y/y calculated; the latest year, if BPS has not published
+  // it yet, is the year to date from the monthly series against the same months a year earlier (hollow marker).
+  function volaChart() {
+    const B = bps();
+    if (!ready('e-vola', B)) return;
+    let ytd = '';
+    const ser = (ann, mon) => {
+      const rows = pick(B[ann] || [], 'yoy'), ms = B[mon] || [];
+      if (ms.length && rows.length) {
+        const last = ms[ms.length - 1].date, Y = +last.slice(0, 4), M = +last.slice(5, 7);
+        const sum = (y) => { const v = ms.filter((r) => +r.date.slice(0, 4) === y && +r.date.slice(5, 7) <= M); return v.length === M ? d3.sum(v, (r) => r.v) : null; };
+        const a = sum(Y), b = sum(Y - 1);
+        if (!(B[ann] || []).some((r) => +r.date.slice(0, 4) === Y) && a != null && b > 0) {
+          ytd = `Jan–${MON[M - 1]} ${Y}`;
+          rows.push({ date: `${Y}-01-01`, v: (a / b - 1) * 100, h: true, t: ytd });
+        }
+      }
+      return rows;
+    };
+    const x = ser('exports_vol_annual', 'exports_total_vol'), m = ser('imports_vol_annual', 'imports_total_vol');
+    chart('e-vola', { unit: ytd ? `% y/y (open markers: ${ytd})` : '% y/y', zero: true, a: true, aria: 'Goods export and import volumes, annual growth', series: [
+      { key: 'x', name: 'Exports', color: BLUE, suf: '%', rows: x },
+      { key: 'm', name: 'Imports', color: RED, suf: '%', rows: m }] });
   }
 
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
@@ -386,6 +416,7 @@
 
   J.drawing('e-val-chart', valChart);
   J.drawing('e-vol-chart', volChart);
+  J.drawing('e-vola-chart', volaChart);
   J.drawing('e-dest-chart', destChart);
   J.drawing('e-pie-chart', pieChart);
   J.drawing('e-bal-chart', balChart);
