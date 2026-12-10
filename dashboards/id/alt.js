@@ -196,7 +196,7 @@
       { key: 'invest_fdi', name: 'Foreign (US$)', color: '#0C84FF', field: 'yoy', q: true }] },
     // q: a quarterly series dated at the quarter's middle month (marker on each quarter; hover names the quarter)
     'a-rawc': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
-      { key: 'imports_raw', name: 'Raw material imports', color: '#1A2564', field: 'yoy' },
+      { key: 'imports_raw', name: 'Raw materials and auxiliary goods imports', color: '#1A2564', field: 'yoy' },
       { key: 'ppi_mfg', name: 'Producer prices, manufacturing', color: '#BD1B21', field: 'yoy', q: true }] },
     'a-credit': { unit: '% y/y', ref: 0, fmt: f1, pct: true, series: [
       { key: 'loans', name: 'Nominal', color: '#1A2564', field: 'yoy' },

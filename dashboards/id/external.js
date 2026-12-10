@@ -507,7 +507,7 @@
   // year to date against the same months a year earlier, labelled YTD) and Annual volume (thousand tonnes). All BPS
   // (dataset id_trade_bps).
   const USE = [
-    { key: 'raw', name: 'Raw materials', color: BLUE },
+    { key: 'raw', name: 'Raw materials and auxiliary goods', color: BLUE },   // BPS: bahan baku/penolong
     { key: 'capital', name: 'Capital goods', color: RED },
     { key: 'consumer', name: 'Consumer goods', color: '#FFC000' },
   ];
