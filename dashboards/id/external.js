@@ -345,15 +345,35 @@
       if (x.dataset.f === disabled) x.setAttribute('disabled', ''); else x.removeAttribute('disabled');
     });
   };
+  // growth view of the exports chart: BPS series
+  const GROW = [
+    { key: 'total', name: 'Total', color: NAVY, top: true, mon: 'exports_total' },
+    { key: 'oil_gas', name: 'Oil and gas', color: RED, mon: 'exports_oilgas' },
+    { key: 'nonoil', name: 'Non-oil and gas', color: BLUE, mon: 'exports_nonoilgas' },
+  ];
   J.state.eCom = J.state.eCom || { measure: 'volume', A: false };
   function comChart() {
-    const C = commodity();
-    if (!ready('e-com', C)) return;
+    const C = commodity(), B = bps();
+    if (!ready('e-com', C, B)) return;
     const S = J.state.eCom, G = C[S.measure] || {}, tot = G.total || new Map();
-    const view = S.view || 'g';      // g growth of each group, s shares of the total (annual only), c contributions
+    const view = S.view || 'g';      // g growth (BPS series only), s shares of the total (annual only), c contributions
     const A = view === 's' || S.A;
     J.state.annual['e-com'] = A;
     syncSeg('e-com-fseg', A ? 'A' : '3', view === 's' ? '3' : null);
+    if (view === 'g') {
+      // growth: BPS's own series only (total, oil and gas, non-oil and gas), to the latest BPS month, calculated as in
+      // the first chart: 3-month moving average of the monthly y/y, or the twelve months of each year summed
+      const sfx = S.measure === 'volume' ? '_vol' : '', w = S.measure === 'volume' ? 'volume' : 'value';
+      let open = '';
+      const series = GROW.map((s) => {
+        const ms = B[`${s.mon}${sfx}`] || [], rows = A ? annualRows(years(ms), ms) : ma3(pick(ms, 'yoy')), h = rows.find((r) => r.h);
+        if (h) open = h.t;
+        return { ...s, suf: '%', rows };
+      });
+      chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}${open ? ` (hollow: ${open})` : ''}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
+        aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
+      return;
+    }
     const months = Array.from(tot.keys()).sort();
     if (!months.length) return;
     // period sums: per month, or per calendar year (full years, and the latest year to date with the same months a year earlier)
@@ -396,7 +416,6 @@
           if (a == null) return;
           if (view === 's') { rows[c.key].push({ date: p.date, v: (a / p.cur.total) * 100, ...extra }); return; }
           if (b == null) return;
-          if (view === 'g') { if (a > 0 && b > 0) rows[c.key].push({ date: p.date, v: (a / b - 1) * 100, ...extra }); return; }      // no growth rate where a level is zero or negative (others, a residual)
           rows[c.key].push({ date: p.date, v: ((a - b) / base) * 100, ...extra });
         });
         rows.total.push({ date: p.date, v: (p.cur.total / base - 1) * 100, ...extra });
@@ -409,9 +428,6 @@
     if (view === 's') {
       chart('e-com', { off: 'e-com', unit: `% of total export ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of export ${what} by commodity group`,
         series: COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: '%', rows: rows[c.key] })) });
-    } else if (view === 'g') {
-      chart('e-com', { off: 'e-com', unit: `% y/y, export ${what}${A ? out.replace('outlined', 'hollow') : ', 3-month moving average'}`, zero: true, a: A, aria: `Growth of export ${what} by commodity group`,
-        series: [total].concat(COM.map((c) => ({ ...c, suf: '%', rows: smooth(rows[c.key]) }))) });
     } else {
       chart('e-com', { off: 'e-com', unit: `% y/y and contributions in percentage points, export ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Contributions to export ${what} growth by commodity group`,
         series: [total].concat(COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))) });
