@@ -6,6 +6,7 @@
   "rail": "2026-10",
   "sea": "2026-10",
   "tourists": "2026-10",
+  "dom_tourists": "2026-10",
   "ip": "2026-09",
   "imports_raw": "2026-10",
   "imports_cap": "2026-10",
@@ -30,13 +31,13 @@
   "lu_cons": "2026-10",
   "credit_real": "2026-10"
  },
- "processed_at": "2026-12-09T07:24:37Z",
- "rows": 5923,
+ "processed_at": "2026-12-10T13:45:27Z",
+ "rows": 6017,
  "warnings": [
   "palm oil: CPO equal to the same month a year earlier in 2024-04, 2026-04, 2026-05, 2026-06 (as published by GAPKI)"
  ],
- "fingerprint": "bcb44bc529c3b432",
- "long_rows": 5923,
+ "fingerprint": "f1a8952fdf594d45",
+ "long_rows": 6017,
  "bi_misses": [
   "SK-2018-01",
   "SK-2018-03",
@@ -52,7 +53,7 @@
  "history": [
   {
    "code": "C2026-11",
-   "processed_at": "2026-12-09T07:24:37Z"
+   "processed_at": "2026-12-10T13:45:27Z"
   }
  ]
 }
