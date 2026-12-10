@@ -1002,6 +1002,12 @@
         <div class="jg-chart" id="f-hold-chart" data-source="sbn_wide" data-draw="f-hold-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
         <div class="ad-foot"><span>Source: Ministry of Finance, Bank Indonesia (SEKI)</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
       </section>
+      <section class="jg-card ad-hasx" id="x-sbn" data-start="2009-01-01">
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia government bonds</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+        <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-sbn-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="x-sbn-chart" data-source="id_sbn_holders id_yield_daily" data-draw="x-sbn-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+        <div class="ad-foot"><span>Source: Ministry of Finance (DJPPR), Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+      </section>
     </div>
 
     <section class="jg-card ad-notes" id="f-notes">
@@ -1018,6 +1024,7 @@
         <li><b>Chart 7, revenue and expenditure by type:</b> actual revenue by tax and non-tax source, or actual expenditure by economic type plus transfers to regions and villages; the parts are the published items and add up to the published totals. Revenue from 2001; expenditure from 2005 (before 2005 SEKI splits spending into routine and development spending, with no capital or social-assistance items).</li>
         <li><b>Chart 8, government securities outstanding:</b> tradable government debt securities: government bonds (Obligasi Negara) and treasury bills (SPN), which together make up SUN, and Islamic securities (SBSN), at the end of each month from January 2010 (December only for 2008 and 2009). Loans are not included, so this is not total government debt.</li>
         <li><b>Chart 9, government bonds by holder:</b> Obligasi Negara by holder. Bank Indonesia’s holdings include repo, reverse repo and FX-term securities. Non-bank holders (nasabah) include foreign investors, insurers, pension funds, mutual funds and individuals; SEKI does not split them.</li>
+        <li><b>Indonesia government bonds:</b> Ministry of Finance, Directorate General of Budget Financing and Risk Management (DJPPR). Shares (calculated from the published holdings) of tradable rupiah government securities (SBN, conventional and sharia) held by Bank Indonesia (DJPPR’s “state institutions” row: net of securities used in monetary operations with banks) and by non-residents: monthly from January 2007, daily from 2 January 2014. The 10-year yield, right axis: DJPPR’s daily quotations from primary dealers for the 10-year benchmark government bond, from 20 March 2007; the benchmark series changes each year (FR0108 in 2026). Each line is a one-month moving average (calculated: the mean of the daily values in the 30 days to each date); monthly holdings before 2014 are plotted as they are. The chart opens in 2009; the slider goes back to 2007. One quotation in the source looks mistyped (5 January 2009: 9.19% between days above 11%) and is left as published.</li>
       </ol>
     </section>
 
@@ -1098,13 +1105,6 @@
       <div class="ad-foot"><span>Source: Bank Indonesia SEKI V.7</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
     </section>
 
-    <section class="jg-card ad-hasx" id="x-sbn" data-start="2009-01-01">
-      <div class="jg-cardhead ad-titlerow"><h2>Indonesia government bonds</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-      <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-sbn-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-      <div class="jg-chart" id="x-sbn-chart" data-source="id_sbn_holders id_yield_daily" data-draw="x-sbn-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
-      <div class="ad-foot"><span>Source: Ministry of Finance (DJPPR), Asia Decoded calculations</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
-    </section>
-
     <section class="jg-card ad-notes" id="x-notes">
       <h2>Chart notes</h2>
       <ol>
@@ -1116,7 +1116,7 @@
         <li><b>Chart 6, JCI in the AFC and the August 2025 protests (calculated):</b> the daily JCI close from Yahoo Finance (chart 2) indexed to 100 on the first trading day of each episode, from 12 months before to three years after: the Asian financial crisis from 2 July 1997 (the day Thailand floated the baht; 730.16) and the August 2025 protests from 25 August 2025 (7,926.91). The horizontal axis is months from the start (dashed line); the 2025 line ends at the latest data. Below 100 means the index is lower than at the start. Not an official source; see note 2.</li>
         <li><b>Chart 7, foreign portfolio flows:</b> portfolio investment liabilities in Indonesia’s balance of payments, as published by Bank Indonesia (SEKI table V.7): non-residents’ net purchases (positive) or net sales (negative) of Indonesian securities, quarterly and annual from 2004, US$ billion (US$ million ÷ 1,000). Bars by type: equity (private sector, mainly listed shares), government bonds in rupiah (SBN) and in foreign currency (global bonds and sukuk, mostly new issuance), Bank Indonesia securities (SBI, SRBI) and corporate debt securities; the line is total portfolio liabilities. The annual view uses BI’s published annual totals. Lighter bars are provisional (*) or very provisional (**) quarters. Released with the balance of payments, about seven weeks after the quarter. Residents’ purchases abroad (portfolio assets) are not shown. Higher-frequency flows are not available to the pipeline: the stock exchange’s daily foreign net buy/sell is blocked to automated access, and Bank Indonesia stopped its weekly release of non-resident flows in stocks, SBN and SRBI in March 2026.</li>
         <li><b>Tiles:</b> the latest daily rate, and its change against the same date a year earlier and against the last rate of the previous year (calculated).</li>
-        <li><b>Indonesia government bonds:</b> Ministry of Finance, Directorate General of Budget Financing and Risk Management (DJPPR). Shares (calculated from the published holdings) of tradable rupiah government securities (SBN, conventional and sharia) held by Bank Indonesia (DJPPR’s “state institutions” row: net of securities used in monetary operations with banks) and by non-residents: monthly from January 2007, daily from 2 January 2014. The 10-year yield, right axis: DJPPR’s daily quotations from primary dealers for the 10-year benchmark government bond, from 20 March 2007; the benchmark series changes each year (FR0108 in 2026). Each line is a one-month moving average (calculated: the mean of the daily values in the 30 days to each date); monthly holdings before 2014 are plotted as they are. The chart opens in 2009; the slider goes back to 2007. One quotation in the source looks mistyped (5 January 2009: 9.19% between days above 11%) and is left as published.</li>
+        
       </ol>
     </section>
 
