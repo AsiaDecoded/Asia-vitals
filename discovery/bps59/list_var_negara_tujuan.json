@@ -1,0 +1,30 @@
+[
+ {
+  "var_id": 2380,
+  "title": "Nilai Ekspor Nonmigas Bulanan Menurut Negara Tujuan",
+  "sub_id": 8,
+  "sub_name": "Ekspor-Impor",
+  "subcsa_id": 535,
+  "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+  "def": "",
+  "notes": "<p><br /></p><p>Catatan: \t\t\t\t\t\t\t\t\t\nDiolah dari dokumen kepabeanan Ditjen Bea dan Cukai (PEB dan PIB)\t\t\t\t\t\t\t\t\t\n<br /></p><p><br /></p><p>Sejak Januari 2020, Inggris bukan bagian dari Uni Eropa<br /></p><p><br /></p><p><br /></p><p><br /></p>\nData tahun 2021-2025 merupakan data revisi",
+  "vertical": 576,
+  "unit": "Ribu US$",
+  "graph_id": 3,
+  "graph_name": "line"
+ },
+ {
+  "var_id": 2382,
+  "title": "Nilai Ekspor Migas Bulanan Menurut Negara Tujuan",
+  "sub_id": 8,
+  "sub_name": "Ekspor-Impor",
+  "subcsa_id": 535,
+  "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+  "def": "",
+  "notes": "<p><br /></p><p>Catatan: \t\t\t\t\t\t\t\t\t\nDiolah dari dokumen kepabeanan Ditjen Bea dan Cukai (PEB dan PIB)\t\t\t\t\t\t\t\t\t\n<br /></p><p><br /></p><p>Sejak Januari 2020, Inggris bukan bagian dari Uni Eropa<br /></p><p><br /></p><p><br /></p><p>\nData tahun 2021-2025 merupakan data revisi<br /></p>",
+  "vertical": 575,
+  "unit": "Ribu US$",
+  "graph_id": 1,
+  "graph_name": "bar"
+ }
+]

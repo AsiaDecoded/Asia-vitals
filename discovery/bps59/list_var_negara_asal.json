@@ -1,0 +1,30 @@
+[
+ {
+  "var_id": 2389,
+  "title": "Nilai Impor Nonmigas Bulanan Menurut Negara Asal",
+  "sub_id": 8,
+  "sub_name": "Ekspor-Impor",
+  "subcsa_id": 535,
+  "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+  "def": "",
+  "notes": "Diolah dari dokumen impor kepabeanan Ditjen Bea dan Cukai (PIB)\n",
+  "vertical": 580,
+  "unit": "Ribu US$",
+  "graph_id": 3,
+  "graph_name": "line"
+ },
+ {
+  "var_id": 2390,
+  "title": "Nilai Impor Migas Bulanan Menurut Negara Asal",
+  "sub_id": 8,
+  "sub_name": "Ekspor-Impor",
+  "subcsa_id": 535,
+  "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+  "def": "",
+  "notes": "<p><br /></p><p>Diolah dari dokumen impor kepabeanan Ditjen Bea dan Cukai (PIB)\n<br /></p><p><br /></p>",
+  "vertical": 581,
+  "unit": "Ribu US$",
+  "graph_id": 3,
+  "graph_name": "line"
+ }
+]
