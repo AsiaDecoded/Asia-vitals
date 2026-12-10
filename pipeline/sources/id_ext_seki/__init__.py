@@ -34,11 +34,12 @@ RAWDIR = RAW / "id" / "ext"
 PARTNERS = {"us": r"amerika serikat", "china": r"republik rakyat (cina|tiongkok)", "asean": r"asean", "eu": r"uni eropa",
             "japan": r"jepang", "asia": r"asia dan timur tengah"}
 PLABEL = {"us": "US", "china": "China", "asean": "ASEAN", "eu": "EU", "japan": "Japan", "rest_asia": "Rest of Asia", "row": "RoW", "total": "Total"}
-# balance of payments rows: item number in V.1 -> (key, label, better)
+# balance of payments rows: item number in V.1 -> (key, label, better). "better" colours the table's change arrows:
+# a higher balance is marked better; imports and financial-account flows are not judged ("none")
 BOP = {1: ("ca", "Current account", "up"), 2: ("goods", "Goods", "up"), 3: ("goods_x", "Goods exports", "up"), 4: ("goods_m", "Goods imports", "none"),
        17: ("services", "Services", "up"), 20: ("primary", "Primary income", "up"), 23: ("secondary", "Secondary income", "up"),
-       26: ("capital", "Capital account", "up"), 29: ("financial", "Financial account", "up"), 32: ("fdi", "Direct investment", "up"),
-       35: ("portfolio", "Portfolio investment", "up"), 40: ("derivatives", "Financial derivatives", "none"), 41: ("other", "Other investment", "up"),
+       26: ("capital", "Capital account", "up"), 29: ("financial", "Financial account", "none"), 32: ("fdi", "Direct investment", "none"),
+       35: ("portfolio", "Portfolio investment", "none"), 40: ("derivatives", "Financial derivatives", "none"), 41: ("other", "Other investment", "none"),
        47: ("errors", "Net errors and omissions", "none"), 48: ("overall", "Overall balance", "up"), 54: ("reserves", "Reserve assets position", "up")}
 EXTRA = {55: "cover_bi", 56: "ca_gdp_bi"}
 
