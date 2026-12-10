@@ -4,10 +4,12 @@
  "latest_month": "2026-09-01",
  "source": "trade_id",
  "table": "BI SEKI V.11, V.20; BPS WebAPI dataexim",
- "processed_at": "2026-12-10T13:10:53Z",
- "rows": 7354,
- "warnings": [],
- "fetched": 6,
+ "processed_at": "2026-12-10T14:54:55Z",
+ "rows": 7308,
+ "warnings": [
+  "BPS dataexim: RuntimeError: BPS WebAPI dataexim/sumber/1/kodehs/84/jenishs/2/tahun/2026/periode/1: HTTP Error 503: Service Unavailable"
+ ],
+ "fetched": 1,
  "history": [
   {
    "code": "T2026-08h40",
@@ -19,7 +21,7 @@
   },
   {
    "code": "T2026-09h45",
-   "processed_at": "2026-12-10T13:10:53Z"
+   "processed_at": "2026-12-10T14:54:55Z"
   }
  ]
 }
