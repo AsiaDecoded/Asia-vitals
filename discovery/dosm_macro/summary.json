@@ -1,0 +1,1339 @@
+{
+ "gdp_qtr_real": {
+  "n": 136,
+  "head": [
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "value": "282255.302"
+   },
+   {
+    "series": "abs",
+    "date": "2015-04-01",
+    "value": "288975.211"
+   },
+   {
+    "series": "abs",
+    "date": "2015-07-01",
+    "value": "297965.0"
+   }
+  ],
+  "tail": [
+   {
+    "series": "growth_qoq",
+    "date": "2025-04-01",
+    "value": "1.2"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2025-07-01",
+    "value": "5.4"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2025-10-01",
+    "value": "3.3"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-01-01",
+    "value": "-4.4"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-04-01",
+    "value": "1.9"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "value": "4.8"
+   }
+  ],
+  "cats": {
+   "series": [
+    "abs",
+    "growth_qoq",
+    "growth_yoy"
+   ]
+  }
+ },
+ "gdp_qtr_nominal": {
+  "n": 136,
+  "head": [
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "value": "281642.967"
+   },
+   {
+    "series": "abs",
+    "date": "2015-04-01",
+    "value": "288307.08"
+   },
+   {
+    "series": "abs",
+    "date": "2015-07-01",
+    "value": "297421.675"
+   }
+  ],
+  "tail": [
+   {
+    "series": "growth_qoq",
+    "date": "2025-04-01",
+    "value": "1.0"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2025-07-01",
+    "value": "5.7"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2025-10-01",
+    "value": "3.0"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-01-01",
+    "value": "-3.7"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-04-01",
+    "value": "6.0"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "value": "6.4"
+   }
+  ],
+  "cats": {
+   "series": [
+    "abs",
+    "growth_qoq",
+    "growth_yoy"
+   ]
+  }
+ },
+ "gdp_qtr_real_demand": {
+  "n": 863,
+  "head": [
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e0",
+    "value": "282255.302"
+   },
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e1",
+    "value": "154769.449"
+   },
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e2",
+    "value": "32731.092"
+   }
+  ],
+  "tail": [
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e0",
+    "value": "4.8"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e1",
+    "value": "5.3"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e2",
+    "value": "3.6"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e3",
+    "value": "-0.1"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e5",
+    "value": "13.5"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e6",
+    "value": "12.0"
+   }
+  ],
+  "cats": {
+   "series": [
+    "abs",
+    "growth_qoq",
+    "growth_yoy"
+   ],
+   "type": [
+    "e0",
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+   ]
+  }
+ },
+ "gdp_qtr_real_demand_sub": {
+  "n": 3583,
+  "head": [
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e0",
+    "value": "282255.302"
+   },
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e1",
+    "value": "154769.449"
+   },
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e1.1.01",
+    "value": "34523.403"
+   }
+  ],
+  "tail": [
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e5",
+    "value": "13.5"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e5.1",
+    "value": "15.6"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e5.2",
+    "value": "4.2"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e6",
+    "value": "12.0"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e6.1",
+    "value": "10.8"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e6.2",
+    "value": "17.3"
+   }
+  ],
+  "cats": {
+   "series": [
+    "abs",
+    "growth_qoq",
+    "growth_yoy"
+   ],
+   "type": [
+    "e0",
+    "e1",
+    "e1.1.01",
+    "e1.1.03",
+    "e1.1.04",
+    "e1.1.05",
+    "e1.1.07",
+    "e1.1.08",
+    "e1.1.09",
+    "e1.1.11",
+    "e1.1.12",
+    "e2",
+    "e3",
+    "e3.1",
+    "e3.1.1",
+    "e3.1.2",
+    "e3.1.3",
+    "e3.2",
+    "e3.2.1",
+    "e3.2.2",
+    "e4",
+    "e5",
+    "e5.1",
+    "e5.2",
+    "e6",
+    "e6.1",
+    "e6.2"
+   ]
+  }
+ },
+ "gdp_qtr_nominal_demand": {
+  "n": 863,
+  "head": [
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e0",
+    "value": "281642.967"
+   },
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e1",
+    "value": "152097.448"
+   },
+   {
+    "series": "abs",
+    "date": "2015-01-01",
+    "type": "e2",
+    "value": "32733.046"
+   }
+  ],
+  "tail": [
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e0",
+    "value": "6.4"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e1",
+    "value": "8.4"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e2",
+    "value": "4.6"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e3",
+    "value": "0.3"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e5",
+    "value": "13.4"
+   },
+   {
+    "series": "growth_qoq",
+    "date": "2026-07-01",
+    "type": "e6",
+    "value": "12.4"
+   }
+  ],
+  "cats": {
+   "series": [
+    "abs",
+    "growth_qoq",
+    "growth_yoy"
+   ],
+   "type": [
+    "e0",
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+   ]
+  }
+ },
+ "gdp_lookup": {
+  "n": 174,
+  "head": [
+   {
+    "method": "production",
+    "code": "p0",
+    "desc_en": "GDP at purchasers' prices",
+    "desc_bm": "KDNK pada harga pembeli"
+   },
+   {
+    "method": "production",
+    "code": "p1",
+    "desc_en": "Agriculture",
+    "desc_bm": "Pertanian"
+   },
+   {
+    "method": "production",
+    "code": "p1.1",
+    "desc_en": "Crops",
+    "desc_bm": "Tanaman"
+   }
+  ],
+  "tail": [
+   {
+    "method": "income",
+    "code": "i0",
+    "desc_en": "GDP at purchasers' prices",
+    "desc_bm": "KDNK pada harga pembeli"
+   },
+   {
+    "method": "income",
+    "code": "i1",
+    "desc_en": "Compensation of employees",
+    "desc_bm": "Pampasan pekerja"
+   },
+   {
+    "method": "income",
+    "code": "i2",
+    "desc_en": "Gross operating surplus",
+    "desc_bm": "Lebihan kendalian kasar"
+   },
+   {
+    "method": "income",
+    "code": "i3",
+    "desc_en": "Taxes less subsidies on production and imports",
+    "desc_bm": "Cukai tolak subsidi ke atas pengeluaran dan import"
+   },
+   {
+    "method": "income",
+    "code": "i3.1",
+    "desc_en": "Taxes on production and imports",
+    "desc_bm": "Cukai ke atas pengeluaran dan import"
+   },
+   {
+    "method": "income",
+    "code": "i3.2",
+    "desc_en": "(less) subsidies",
+    "desc_bm": "(tolak) subsidi"
+   }
+  ],
+  "cats": {
+   "method": [
+    "expenditure",
+    "income",
+    "production"
+   ]
+  }
+ },
+ "lfs_month": {
+  "n": 201,
+  "head": [
+   {
+    "date": "2010-01-01",
+    "lf": "12367.9",
+    "lf_employed": "11931.2",
+    "lf_unemployed": "436.7",
+    "lf_outside": "6927.5",
+    "p_rate": "64.1",
+    "ep_ratio": "61.8",
+    "u_rate": "3.5"
+   },
+   {
+    "date": "2010-02-01",
+    "lf": "12059.8",
+    "lf_employed": "11632.3",
+    "lf_unemployed": "427.4",
+    "lf_outside": "7225.1",
+    "p_rate": "62.5",
+    "ep_ratio": "60.3",
+    "u_rate": "3.5"
+   },
+   {
+    "date": "2010-03-01",
+    "lf": "12324.2",
+    "lf_employed": "11895.9",
+    "lf_unemployed": "428.3",
+    "lf_outside": "6993.0",
+    "p_rate": "63.8",
+    "ep_ratio": "61.6",
+    "u_rate": "3.5"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2026-04-01",
+    "lf": "17327.6",
+    "lf_employed": "16815.8",
+    "lf_unemployed": "511.8",
+    "lf_outside": "7100.8",
+    "p_rate": "70.9",
+    "ep_ratio": "68.8",
+    "u_rate": "3.0"
+   },
+   {
+    "date": "2026-05-01",
+    "lf": "17338.2",
+    "lf_employed": "16824.8",
+    "lf_unemployed": "513.4",
+    "lf_outside": "7103.4",
+    "p_rate": "70.9",
+    "ep_ratio": "68.8",
+    "u_rate": "3.0"
+   },
+   {
+    "date": "2026-06-01",
+    "lf": "17344.9",
+    "lf_employed": "16827.1",
+    "lf_unemployed": "517.8",
+    "lf_outside": "7109.8",
+    "p_rate": "70.9",
+    "ep_ratio": "68.8",
+    "u_rate": "3.0"
+   },
+   {
+    "date": "2026-07-01",
+    "lf": "17365.9",
+    "lf_employed": "16845.6",
+    "lf_unemployed": "520.3",
+    "lf_outside": "7110.5",
+    "p_rate": "70.9",
+    "ep_ratio": "68.8",
+    "u_rate": "3.0"
+   },
+   {
+    "date": "2026-08-01",
+    "lf": "17386.0",
+    "lf_employed": "16874.4",
+    "lf_unemployed": "511.6",
+    "lf_outside": "7106.0",
+    "p_rate": "71.0",
+    "ep_ratio": "68.9",
+    "u_rate": "2.9"
+   },
+   {
+    "date": "2026-09-01",
+    "lf": "17402.7",
+    "lf_employed": "16889.5",
+    "lf_unemployed": "513.2",
+    "lf_outside": "7104.0",
+    "p_rate": "71.0",
+    "ep_ratio": "68.9",
+    "u_rate": "2.9"
+   }
+  ],
+  "cats": {
+   "p_rate": [
+    "62.5",
+    "62.7",
+    "62.9",
+    "63.1",
+    "63.2",
+    "63.6",
+    "63.7",
+    "63.8",
+    "64.0",
+    "64.1",
+    "64.4",
+    "64.5",
+    "64.7",
+    "65.0",
+    "65.1",
+    "65.2",
+    "65.4",
+    "65.6",
+    "65.7",
+    "65.8",
+    "65.9",
+    "66.0",
+    "66.4",
+    "66.6",
+    "67.1",
+    "67.3",
+    "67.5",
+    "67.6",
+    "67.7",
+    "67.8",
+    "67.9",
+    "68.0",
+    "68.1",
+    "68.2",
+    "68.3",
+    "68.4",
+    "68.5",
+    "68.6",
+    "68.7",
+    "68.8",
+    "68.9",
+    "69.0",
+    "69.1",
+    "69.2",
+    "69.4",
+    "69.5",
+    "69.6",
+    "69.7",
+    "69.8",
+    "69.9",
+    "70.0",
+    "70.1",
+    "70.2",
+    "70.5",
+    "70.6",
+    "70.7",
+    "70.8",
+    "70.9",
+    "71.0"
+   ],
+   "u_rate": [
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "3.0",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "5.0",
+    "5.3"
+   ]
+  }
+ },
+ "lfs_month_sa": {
+  "n": 201,
+  "head": [
+   {
+    "date": "2010-01-01",
+    "lf": "12368.0",
+    "lf_employed": "11959.8",
+    "lf_unemployed": "408.2",
+    "p_rate": "64.0",
+    "u_rate": "3.3"
+   },
+   {
+    "date": "2010-02-01",
+    "lf": "12120.1",
+    "lf_employed": "11712.8",
+    "lf_unemployed": "402.2",
+    "p_rate": "62.9",
+    "u_rate": "3.3"
+   },
+   {
+    "date": "2010-03-01",
+    "lf": "12242.4",
+    "lf_employed": "11817.2",
+    "lf_unemployed": "416.7",
+    "p_rate": "63.4",
+    "u_rate": "3.4"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2026-04-01",
+    "lf": "17328.8",
+    "lf_employed": "16815.0",
+    "lf_unemployed": "510.8",
+    "p_rate": "70.9",
+    "u_rate": "2.9"
+   },
+   {
+    "date": "2026-05-01",
+    "lf": "17333.5",
+    "lf_employed": "16821.8",
+    "lf_unemployed": "512.5",
+    "p_rate": "70.9",
+    "u_rate": "3.0"
+   },
+   {
+    "date": "2026-06-01",
+    "lf": "17330.2",
+    "lf_employed": "16816.5",
+    "lf_unemployed": "517.8",
+    "p_rate": "70.9",
+    "u_rate": "3.0"
+   },
+   {
+    "date": "2026-07-01",
+    "lf": "17351.2",
+    "lf_employed": "16837.2",
+    "lf_unemployed": "518.8",
+    "p_rate": "70.9",
+    "u_rate": "3.0"
+   },
+   {
+    "date": "2026-08-01",
+    "lf": "17372.5",
+    "lf_employed": "16863.3",
+    "lf_unemployed": "511.3",
+    "p_rate": "71.0",
+    "u_rate": "2.9"
+   },
+   {
+    "date": "2026-09-01",
+    "lf": "17383.2",
+    "lf_employed": "16873.8",
+    "lf_unemployed": "513.4",
+    "p_rate": "71.0",
+    "u_rate": "3.0"
+   }
+  ],
+  "cats": {
+   "p_rate": [
+    "62.9",
+    "63.0",
+    "63.3",
+    "63.4",
+    "63.6",
+    "63.8",
+    "64.0",
+    "64.3",
+    "64.5",
+    "64.6",
+    "64.7",
+    "64.8",
+    "64.9",
+    "65.1",
+    "65.3",
+    "65.4",
+    "65.5",
+    "65.6",
+    "65.7",
+    "65.8",
+    "65.9",
+    "66.1",
+    "66.3",
+    "66.7",
+    "67.0",
+    "67.3",
+    "67.4",
+    "67.5",
+    "67.6",
+    "67.7",
+    "67.8",
+    "67.9",
+    "68.0",
+    "68.1",
+    "68.2",
+    "68.3",
+    "68.4",
+    "68.5",
+    "68.6",
+    "68.7",
+    "68.8",
+    "68.9",
+    "69.0",
+    "69.1",
+    "69.2",
+    "69.5",
+    "69.6",
+    "69.7",
+    "69.8",
+    "69.9",
+    "70.0",
+    "70.1",
+    "70.2",
+    "70.5",
+    "70.6",
+    "70.7",
+    "70.8",
+    "70.9",
+    "71.0"
+   ],
+   "u_rate": [
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "3.0",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "5.0",
+    "5.2"
+   ]
+  }
+ },
+ "lfs_month_b": {
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "bop_balance": {
+  "n": 435,
+  "head": [
+   {
+    "date": "2005-01-01",
+    "account": "reserves",
+    "balance": "-26474.786"
+   },
+   {
+    "date": "2005-04-01",
+    "account": "reserves",
+    "balance": "-16704.701"
+   },
+   {
+    "date": "2005-07-01",
+    "account": "reserves",
+    "balance": "-20462.133"
+   }
+  ],
+  "tail": [
+   {
+    "date": "2025-04-01",
+    "account": "neo",
+    "balance": "10.797"
+   },
+   {
+    "date": "2025-07-01",
+    "account": "neo",
+    "balance": "-603.07"
+   },
+   {
+    "date": "2025-10-01",
+    "account": "neo",
+    "balance": "-11006.39"
+   },
+   {
+    "date": "2026-01-01",
+    "account": "neo",
+    "balance": "-26183.719"
+   },
+   {
+    "date": "2026-04-01",
+    "account": "neo",
+    "balance": "33179.455"
+   },
+   {
+    "date": "2026-07-01",
+    "account": "neo",
+    "balance": "-20325.595"
+   }
+  ],
+  "cats": {
+   "account": [
+    "ca",
+    "fa",
+    "ka",
+    "neo",
+    "reserves"
+   ]
+  }
+ },
+ "trade_headline": {
+  "n": 1313,
+  "head": [
+   {
+    "series": "abs",
+    "date": "1990-01-01",
+    "exports": "6030232066.0",
+    "exports_domestic": "5676955286.0",
+    "re_exports": "353276780.0",
+    "imports": "5370020328.0",
+    "imports_retained": "5016743548.0",
+    "total": "11400252394.0",
+    "balance": "660211738.0"
+   },
+   {
+    "series": "abs",
+    "date": "1990-02-01",
+    "exports": "5378513116.0",
+    "exports_domestic": "5131083229.0",
+    "re_exports": "247429887.0",
+    "imports": "5297826203.0",
+    "imports_retained": "5050396316.0",
+    "total": "10676339319.0",
+    "balance": "80686913.0"
+   },
+   {
+    "series": "abs",
+    "date": "1990-03-01",
+    "exports": "6433553466.0",
+    "exports_domestic": "6250767613.0",
+    "re_exports": "182785853.0",
+    "imports": "6472339555.0",
+    "imports_retained": "6289553702.0",
+    "total": "12905893021.0",
+    "balance": "-38786089.0"
+   }
+  ],
+  "tail": [
+   {
+    "series": "growth_mom",
+    "date": "2026-05-01",
+    "exports": "0.3",
+    "exports_domestic": "28.3",
+    "re_exports": "-43.2",
+    "imports": "-6.5",
+    "imports_retained": "25.4",
+    "total": "-2.8",
+    "balance": "36.4"
+   },
+   {
+    "series": "growth_mom",
+    "date": "2026-06-01",
+    "exports": "-3.2",
+    "exports_domestic": "-3.2",
+    "re_exports": "-3.4",
+    "imports": "12.6",
+    "imports_retained": "18.9",
+    "total": "3.7",
+    "balance": "-60.4"
+   },
+   {
+    "series": "growth_mom",
+    "date": "2026-07-01",
+    "exports": "8.8",
+    "exports_domestic": "2.0",
+    "re_exports": "32.8",
+    "imports": "5.5",
+    "imports_retained": "-3.3",
+    "total": "7.2",
+    "balance": "42.8"
+   },
+   {
+    "series": "growth_mom",
+    "date": "2026-08-01",
+    "exports": "-1.3",
+    "exports_domestic": "6.8",
+    "re_exports": "-23.3",
+    "imports": "-4.7",
+    "imports_retained": "3.4",
+    "total": "-2.9",
+    "balance": "24.6"
+   },
+   {
+    "series": "growth_mom",
+    "date": "2026-09-01",
+    "exports": "12.9",
+    "exports_domestic": "7.8",
+    "re_exports": "32.3",
+    "imports": "11.3",
+    "imports_retained": "4.5",
+    "total": "12.2",
+    "balance": "22.3"
+   },
+   {
+    "series": "growth_mom",
+    "date": "2026-10-01",
+    "exports": "10.9",
+    "exports_domestic": "7.6",
+    "re_exports": "20.9",
+    "imports": "8.8",
+    "imports_retained": "3.8",
+    "total": "9.9",
+    "balance": "21.7"
+   }
+  ],
+  "cats": {
+   "series": [
+    "abs",
+    "growth_mom",
+    "growth_yoy"
+   ]
+  }
+ },
+ "bis_cbpol": {
+  "n": 11118,
+  "head": [
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "1995-11-03",
+    "OBS_VALUE": "6.78",
+    "OBS_STATUS": "A",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   },
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "1995-11-04",
+    "OBS_VALUE": "6.74",
+    "OBS_STATUS": "A",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   },
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "1995-11-06",
+    "OBS_VALUE": "6.7",
+    "OBS_STATUS": "A",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   }
+  ],
+  "tail": [
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "2026-11-25",
+    "OBS_VALUE": "2.75",
+    "OBS_STATUS": "A",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   },
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "2026-11-26",
+    "OBS_VALUE": "2.75",
+    "OBS_STATUS": "A",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   },
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "2026-11-27",
+    "OBS_VALUE": "2.75",
+    "OBS_STATUS": "A",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   },
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "2026-11-28",
+    "OBS_VALUE": "NaN",
+    "OBS_STATUS": "M",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   },
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "2026-11-29",
+    "OBS_VALUE": "NaN",
+    "OBS_STATUS": "M",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   },
+   {
+    "FREQ": "D",
+    "REF_AREA": "MY",
+    "UNIT_MEASURE": "368",
+    "UNIT_MULT": "0",
+    "TIME_FORMAT": "",
+    "COMPILATION": "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate.",
+    "DECIMALS": "4",
+    "SOURCE_REF": "Bank Negara Malaysia ",
+    "SUPP_INFO_BREAKS": "",
+    "TITLE": " Central bank policy rates - Malaysia - Daily - End of period",
+    "TIME_PERIOD": "2026-11-30",
+    "OBS_VALUE": "2.75",
+    "OBS_STATUS": "A",
+    "OBS_CONF": "F",
+    "OBS_PRE_BREAK": ""
+   }
+  ],
+  "cats": {
+   "FREQ": [
+    "D"
+   ],
+   "REF_AREA": [
+    "MY"
+   ],
+   "UNIT_MEASURE": [
+    "368"
+   ],
+   "UNIT_MULT": [
+    "0"
+   ],
+   "TIME_FORMAT": [
+    ""
+   ],
+   "COMPILATION": [
+    "From 26 Apr 2004 onwards: overnight policy rate; from 1 Jan 1998 to 25 Apr 2004: 3 month intervention rate; from 3 Nov 1995 to 31 Dec 1997: 3 month interbank rate."
+   ],
+   "DECIMALS": [
+    "4"
+   ],
+   "SOURCE_REF": [
+    "Bank Negara Malaysia "
+   ],
+   "SUPP_INFO_BREAKS": [
+    ""
+   ],
+   "TITLE": [
+    " Central bank policy rates - Malaysia - Daily - End of period"
+   ],
+   "OBS_STATUS": [
+    "A",
+    "M"
+   ],
+   "OBS_CONF": [
+    "F"
+   ],
+   "OBS_PRE_BREAK": [
+    ""
+   ]
+  }
+ },
+ "cat_gdp_qtr_real.html": {
+  "bytes": 90801,
+  "storage": [
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_real.csv",
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_real.parquet",
+   "https://storage.dosm.gov.my/technotes/sna_2008.pdf"
+  ],
+  "links": [
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_real.csv",
+   "https://storage.dosm.gov.my/technotes/sna_2008.pdf"
+  ],
+  "last_updated": "2026-11-18 13:00",
+  "next_update": "2027-02-17 13:00",
+  "data_as_of": "2026-Q3"
+ },
+ "cat_gdp_qtr_nominal.html": {
+  "bytes": 90748,
+  "storage": [
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal.csv",
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal.parquet",
+   "https://storage.dosm.gov.my/technotes/sna_2008.pdf"
+  ],
+  "links": [
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal.csv",
+   "https://storage.dosm.gov.my/technotes/sna_2008.pdf"
+  ],
+  "last_updated": "2026-11-18 13:00",
+  "next_update": "2027-02-17 13:00",
+  "data_as_of": "2026-Q3"
+ },
+ "cat_gdp_qtr_real_demand.html": {
+  "bytes": 97318,
+  "storage": [
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_real_demand.csv",
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_real_demand.parquet",
+   "https://storage.dosm.gov.my/technotes/sna_2008.pdf"
+  ],
+  "links": [
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_real_demand.csv",
+   "https://storage.dosm.gov.my/technotes/sna_2008.pdf"
+  ],
+  "last_updated": "2026-11-18 13:00",
+  "next_update": "2027-02-17 13:00",
+  "data_as_of": "2026-Q3"
+ },
+ "cat_gdp_qtr_nominal_demand.html": {
+  "bytes": 97265,
+  "storage": [
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal_demand.csv",
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal_demand.parquet",
+   "https://storage.dosm.gov.my/technotes/sna_2008.pdf"
+  ],
+  "links": [
+   "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal_demand.csv",
+   "https://storage.dosm.gov.my/technotes/sna_2008.pdf"
+  ],
+  "last_updated": "2026-11-18 13:00",
+  "next_update": "2027-02-17 13:00",
+  "data_as_of": "2026-Q3"
+ },
+ "cat_gdp_lookup.html": {
+  "bytes": 104067,
+  "storage": [
+   "https://storage.dosm.gov.my/gdp/gdp_lookup.csv",
+   "https://storage.dosm.gov.my/gdp/gdp_lookup.parquet"
+  ],
+  "links": [
+   "https://storage.dosm.gov.my/gdp/gdp_lookup.csv"
+  ],
+  "last_updated": "2024-05-17 12:00",
+  "next_update": "—",
+  "data_as_of": "2024-Q1"
+ },
+ "cat_lfs_month.html": {
+  "bytes": 132404,
+  "storage": [
+   "https://storage.dosm.gov.my/labour/lfs_month.csv",
+   "https://storage.dosm.gov.my/labour/lfs_month.parquet"
+  ],
+  "links": [
+   "https://storage.dosm.gov.my/labour/lfs_month.csv"
+  ],
+  "last_updated": "2026-11-11 12:30",
+  "next_update": "2026-12-11 12:30",
+  "data_as_of": "2026-09"
+ },
+ "cat_trade_headline.html": {
+  "bytes": 195438,
+  "storage": [
+   "https://storage.dosm.gov.my/trade/trade_headline.csv",
+   "https://storage.dosm.gov.my/trade/trade_headline.parquet"
+  ],
+  "links": [
+   "https://storage.dosm.gov.my/trade/trade_headline.csv"
+  ],
+  "last_updated": "2026-11-27 13:00",
+  "next_update": "2026-12-28 13:00",
+  "data_as_of": "2026-10"
+ },
+ "cat_bop_balance.html": {
+  "bytes": 93684,
+  "storage": [
+   "https://storage.dosm.gov.my/bop/bop_balance.csv",
+   "https://storage.dosm.gov.my/bop/bop_balance.parquet"
+  ],
+  "links": [
+   "https://storage.dosm.gov.my/bop/bop_balance.csv"
+  ],
+  "last_updated": "2026-11-18 13:00",
+  "next_update": "2027-02-17 13:00",
+  "data_as_of": "2026-Q3"
+ },
+ "weo_bal.json": {
+  "bytes": 11385,
+  "start": "{\"meta\":{},\"data\":{\"dataSets\":[{\"structure\":0,\"action\":\"Replace\",\"attributes\":[null,[{\"en\":\"The World Economic Outlook (WEO) database contains selected macroeconomic data series from the statistical appendix of the World Economic Outlook report, which presents the IMF staff's analysis and projections of economic developments at the global level, in major country groups and in many individual countries. The WEO is released in April and September/October each year. Use this database to find data on national accounts, gross domestic product (GDP), inflation, unemployment rates, balance of payments, fiscal indicators, trade for countries and country groups (aggregates), and commodity prices whose data are reported by the IMF. Data are available from 1980 to the present, and projections are given for the next two years. Additionally, medium-term projections are available for selected indicators. For some countries, data are incomplete or unavailable for certain years.\"}],null,0,0,[\"datahelp@imf.org\"],0,[{\"en\":\"Demographics\"},{\"en\":\" Real sector\"},{\"en\":\" Price indexes\"},{\"en\":\" Gross domestic product\"},{\"en\":\" National accounts\"},{\"en\":\" Labor markets\"},{\"en\":\" Unemployment\"},{\"en\":\" International trade\"},{\"en\":\" Export prices\"},{\"en\":\" Import prices\"},{\"en\":\" International reserves\"},{\"en\":\" Monetary aggregates\"},{\"en\":\" Consumer prices\"},{\"en\":\" Exchange rates\"},{\"en\":\" External position\"},{\"en\":\" Financial account\"},{\"en\":\" Balance of payments\"},{\"en\":\" Capital account\"},{\"en\":"
+ },
+ "weo_debt.json": {
+  "bytes": 11370,
+  "start": "{\"meta\":{},\"data\":{\"dataSets\":[{\"structure\":0,\"action\":\"Replace\",\"attributes\":[null,[{\"en\":\"The World Economic Outlook (WEO) database contains selected macroeconomic data series from the statistical appendix of the World Economic Outlook report, which presents the IMF staff's analysis and projections of economic developments at the global level, in major country groups and in many individual countries. The WEO is released in April and September/October each year. Use this database to find data on national accounts, gross domestic product (GDP), inflation, unemployment rates, balance of payments, fiscal indicators, trade for countries and country groups (aggregates), and commodity prices whose data are reported by the IMF. Data are available from 1980 to the present, and projections are given for the next two years. Additionally, medium-term projections are available for selected indicators. For some countries, data are incomplete or unavailable for certain years.\"}],null,0,0,[\"datahelp@imf.org\"],0,[{\"en\":\"Demographics\"},{\"en\":\" Real sector\"},{\"en\":\" Price indexes\"},{\"en\":\" Gross domestic product\"},{\"en\":\" National accounts\"},{\"en\":\" Labor markets\"},{\"en\":\" Unemployment\"},{\"en\":\" International trade\"},{\"en\":\" Export prices\"},{\"en\":\" Import prices\"},{\"en\":\" International reserves\"},{\"en\":\" Monetary aggregates\"},{\"en\":\" Consumer prices\"},{\"en\":\" Exchange rates\"},{\"en\":\" External position\"},{\"en\":\" Financial account\"},{\"en\":\" Balance of payments\"},{\"en\":\" Capital account\"},{\"en\":"
+ },
+ "irfcl.json": {
+  "bytes": 20188,
+  "start": "{\"meta\":{},\"data\":{\"dataSets\":[{\"structure\":0,\"action\":\"Replace\",\"series\":{\"0:0:0:0\":{\"attributes\":[0,null,null],\"observations\":{\"0\":[\"32665800000\",null,0,null],\"1\":[\"32534980000\",null,0,null],\"2\":[\"32474110000\",null,0,null],\"3\":[\"31996190000\",null,0,null],\"4\":[\"31842920000\",null,0,null],\"5\":[\"30998080000\",null,0,null],\"6\":[\"29551310000\",null,0,null],\"7\":[\"29033220000\",null,0,null],\"8\":[\"28708040000\",null,0,null],\"9\":[\"28358230000\",null,0,null],\"10\":[\"27852210000\",null,0,null],\"11\":[\"26045260000\",null,0,null],\"12\":[\"25383370000\",null,0,null],\"13\":[\"24888370000\",null,0,null],\"14\":[\"24986910000\",null,0,null],\"15\":[\"26213050000\",null,0,null],\"16\":[\"26701720000\",null,0,null],\"17\":[\"28726940000\",null,0,null],\"18\":[\"29255030000\",null,0,null],\"19\":[\"29716680000\",null,0,null],\"20\":[\"29896330000\",null,0,null],\"21\":[\"29982690000\",null,0,null],\"22\":[\"30547210000\",null,0,null],\"23\":[\"31820680000\",null,0,null],\"24\":[\"31790600000\",null,0,null],\"25\":[\"31620800000\",null,0,null],\"26\":[\"32686600000\",null,0,null],\"27\":[\"33113400000\",null,0,null],\"28\":[\"33329700000\",null,0,null],\"29\":[\"33049300000\",null,0,null],\"30\":[\"33013400000\",null,0,null],\"31\":[\"33544400000\",null,0,null],\"32\":[\"33740700000\",null,0,null],\"33\":[\"33756500000\",null,0,null],\"34\":[\"33962500000\",null,0,null],\"35\":[\"34077200000\",null,0,null],\"36\":[\"34700200000\",null,0,null],\"37\":[\"35660300000\",null,0,null],\"38\":[\"36302700000\",null,0,null],\"39\":[\"37472000000\",null,0,null],\"40\":[\"37941300000\",null,0,null],\"41\":[\"40008800000\",null,0,n"
+ },
+ "mfs_ir.json": {
+  "bytes": 20566813,
+  "start": "{\"meta\":{},\"data\":{\"dataSets\":[{\"structure\":0,\"action\":\"Replace\",\"observations\":{\"0:0:0:0\":[\"2.91\",null,0,null],\"0:0:0:1\":[\"4.15209700993112\",null,0,null],\"0:0:0:2\":[\"4.99833333333333\",null,0,null],\"0:0:0:3\":[\"4.06416666666667\",null,0,null],\"0:0:0:4\":[\"3.04083333333333\",null,0,null],\"0:0:0:5\":[\"2.94833333333333\",null,0,null],\"0:0:0:6\":[\"2.01\",null,0,null],\"0:0:0:7\":[\"1.5335\",null,0,null],\"0:0:0:8\":[\"2.06583333333333\",null,0,null],\"0:0:0:9\":[\"3.55583333333333\",null,0,null],\"0:0:0:10\":[\"2.79296664127734\",null,0,null],\"0:0:0:11\":[\"3.0008787653571\",null,0,null],\"0:0:0:12\":[\"1.18556602096475\",null,0,null],\"0:0:0:13\":[\"1.34043106225855\",null,0,null],\"0:0:0:14\":[\"1.86406683004073\",null,0,null],\"0:0:1:15\":[\"2.91\",null,0,null],\"0:0:1:16\":[\"3.97\",null,0,null],\"0:0:1:17\":[\"4\",null,0,null],\"0:0:1:18\":[\"3.92\",null,0,null],\"0:0:1:19\":[\"4.11\",null,0,null],\"0:0:1:20\":[\"4.02\",null,0,null],\"0:0:1:21\":[\"4.03\",null,0,null],\"0:0:1:22\":[\"4.13\",null,0,null],\"0:0:1:23\":[\"3.86\",null,0,null],\"0:0:1:24\":[\"4.05\",null,0,null],\"0:0:1:25\":[\"4.31\",null,0,null],\"0:0:1:26\":[\"4.65516411917344\",null,0,null],\"0:0:1:27\":[\"4.77\",null,0,null],\"0:0:1:28\":[\"4.29\",null,0,null],\"0:0:1:29\":[\"6.84\",null,0,null],\"0:0:1:30\":[\"3.1\",null,0,null],\"0:0:1:31\":[\"6.55\",null,0,null],\"0:0:1:32\":[\"4.3\",null,0,null],\"0:0:1:33\":[\"4.23\",null,0,null],\"0:0:1:34\":[\"4.94\",null,0,null],\"0:0:1:35\":[\"5.09\",null,0,null],\"0:0:1:36\":[\"5.04\",null,0,null],\"0:0:1:37\":[\"4.6\",null,0,null],\"0:0:1:38\":[\"6.36\",null,0,null],\"0:0:1:39\":[\"4.64\",null,0,null"
+ },
+ "bnm_opr.json": {
+  "bytes": 144,
+  "start": "{\"data\":{\"year\":2026,\"date\":\"2026-11-05\",\"change_in_opr\":0,\"new_opr_level\":2.75},\"meta\":{\"last_updated\":\"2026-11-10 00:44:02\",\"total_result\":1}}"
+ },
+ "bnm_api_home.html": {
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "bnm_gsy.html": {
+  "bytes": 58880,
+  "storage": [],
+  "links": [
+   "https://data.bnm.gov.my/dataset/benchmark_yields_daily.csv"
+  ]
+ },
+ "bnm_mhs_2026.html": {
+  "bytes": 273792,
+  "storage": [],
+  "links": []
+ },
+ "bnm_mhs_oct2026.html": {
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "bnm_mhs_sep2026.html": {
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "bnm_quarterly.html": {
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "bnm_sdds.html": {
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "bnm_opendata.html": {
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "wb_qeds.json": {
+  "bytes": 31105,
+  "start": "[{\"page\":1,\"pages\":1,\"per_page\":200,\"total\":114,\"sourceid\":\"22\",\"lastupdated\":\"2026-10-30\"},[{\"indicator\":{\"id\":\"DT.DOD.DECT.CD.GG.AR.US\",\"value\":\"Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD\"},\"country\":{\"id\":\"MYS\",\"value\":\"Malaysia\"},\"countryiso3code\":\"\",\"date\":\"2026Q2\",\"value\":72793331311.9285,\"unit\":\"\",\"obs_status\":\"\",\"decimal\":0},{\"indicator\":{\"id\":\"DT.DOD.DECT.CD.GG.AR.US\",\"value\":\"Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD\"},\"country\":{\"id\":\"MYS\",\"value\":\"Malaysia\"},\"countryiso3code\":\"\",\"date\":\"2026Q1\",\"value\":74382788835.966,\"unit\":\"\",\"obs_status\":\"\",\"decimal\":0},{\"indicator\":{\"id\":\"DT.DOD.DECT.CD.GG.AR.US\",\"value\":\"Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD\"},\"country\":{\"id\":\"MYS\",\"value\":\"Malaysia\"},\"countryiso3code\":\"\",\"date\":\"2025Q4\",\"value\":73025327933.7406,\"unit\":\"\",\"obs_status\":\"\",\"decimal\":0},{\"indicator\":{\"id\":\"DT.DOD.DECT.CD.GG.AR.US\",\"value\":\"Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD\"},\"country\":{\"id\":\"MYS\",\"value\":\"Malaysia\"},\"countryiso3code\":\"\",\"date\":\"2025Q3\",\"value\":68304026832.0316,\"unit\":\"\",\"obs_status\":\"\",\"decimal\":0},{\"indicator\":{\"id\":\"DT.DOD.DECT.CD.GG.AR.US\",\"value\":\"Gross Ext. Debt Pos., General Government, All maturities, All instruments, USD\"},\"country\":{\"id\":\"MYS\",\"value\":\"Malaysia\"},\"countryiso3code\":\"\",\"date\":\"2025Q2\",\"value\":70604659202.2195,\"unit\":\"\",\"obs_status\":\"\",\"decimal\":0},{\"indicator\":{\"id\""
+ }
+}
