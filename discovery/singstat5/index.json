@@ -1,0 +1,693 @@
+{
+ "M181571": {
+  "title": "Re-Entry Into Employment Rate, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1997 1Q",
+  "end": "2026 2Q",
+  "updated": "22/09/2026",
+  "rows": [
+   [
+    "1",
+    "Re-Entry Rate Of Residents Made Redundant",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M183881": {
+  "title": "Retrenched Permanent Employees By Industry (SSIC 2020) And Occupational Group, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1990 1Q",
+  "end": "2026 2Q",
+  "updated": "22/09/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "Food, Beverages & Tobacco",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "Paper/Rubber/Plastic Products & Printing",
+    "Number"
+   ],
+   [
+    "1.1.3",
+    "Petroleum, Chemical & Pharmaceutical Products",
+    "Number"
+   ],
+   [
+    "1.1.4",
+    "Fabricated Metal Products, Machinery & Equipment",
+    "Number"
+   ],
+   [
+    "1.1.5",
+    "Electronic, Computer & Optical Products",
+    "Number"
+   ],
+   [
+    "1.1.6",
+    "Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.1.7",
+    "Other Manufacturing Industries",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Number"
+   ],
+   [
+    "1.3",
+    "Services",
+    "Number"
+   ],
+   [
+    "1.3.1",
+    "Wholesale And Retail Trade",
+    "Number"
+   ],
+   [
+    "1.3.1.1",
+    "Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.3.1.2",
+    "Retail Trade",
+    "Number"
+   ],
+   [
+    "1.3.2",
+    "Transportation And Storage",
+    "Number"
+   ],
+   [
+    "1.3.2.1",
+    "Land Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.2.2",
+    "Water Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.2.3",
+    "Air Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.2.4",
+    "Other Transportation & Storage Services",
+    "Number"
+   ],
+   [
+    "1.3.3",
+    "Accommodation And Food Services",
+    "Number"
+   ],
+   [
+    "1.3.3.1",
+    "Accommodation",
+    "Number"
+   ],
+   [
+    "1.3.3.2",
+    "Food & Beverage Services",
+    "Number"
+   ],
+   [
+    "1.3.4",
+    "Information And Communications",
+    "Number"
+   ],
+   [
+    "1.3.4.1",
+    "Telecommunications, Broadcasting & Publishing",
+    "Number"
+   ],
+   [
+    "1.3.4.2",
+    "IT & Other Information Services",
+    "Number"
+   ],
+   [
+    "1.3.5",
+    "Financial And Insurance Services",
+    "Number"
+   ],
+   [
+    "1.3.5.1",
+    "Financial Services",
+    "Number"
+   ],
+   [
+    "1.3.5.2",
+    "Insurance Services",
+    "Number"
+   ],
+   [
+    "1.3.6",
+    "Real Estate Services",
+    "Number"
+   ],
+   [
+    "1.3.7",
+    "Professional Services",
+    "Number"
+   ],
+   [
+    "1.3.7.1",
+    "Legal, Accounting & Management Services",
+    "Number"
+   ],
+   [
+    "1.3.7.2",
+    "Architectural & Engineering Services",
+    "Number"
+   ],
+   [
+    "1.3.7.3",
+    "Other Professional Services",
+    "Number"
+   ],
+   [
+    "1.3.8",
+    "Administrative And Support Services",
+    "Number"
+   ],
+   [
+    "1.3.8.1",
+    "Security & Investigation",
+    "Number"
+   ],
+   [
+    "1.3.8.3",
+    "Other Administrative & Support Services",
+    "Number"
+   ],
+   [
+    "1.3.9",
+    "Community, Social And Personal Services",
+    "Number"
+   ],
+   [
+    "1.3.9.1",
+    "Public Administration & Education",
+    "Number"
+   ],
+   [
+    "1.3.9.2",
+    "Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.3.9.3",
+    "Arts, Entertainment & Recreation",
+    "Number"
+   ],
+   [
+    "1.3.9.4",
+    "Other Community, Social & Personal Services",
+    "Number"
+   ],
+   [
+    "1.4",
+    "Others",
+    "Number"
+   ],
+   [
+    "2",
+    "Professionals, Managers, Executives & Technicians",
+    "Number"
+   ],
+   [
+    "3",
+    "Clerical, Sales & Service Workers",
+    "Number"
+   ],
+   [
+    "4",
+    "Production & Transport Operators, Cleaners & Labourers",
+    "Number"
+   ]
+  ]
+ },
+ "M183911": {
+  "title": "Retrenched Employees By Industry (SSIC 2020) And Occupational Group, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1998 1Q",
+  "end": "2026 2Q",
+  "updated": "22/09/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "Food, Beverages & Tobacco",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "Paper/Rubber/Plastic Products & Printing",
+    "Number"
+   ],
+   [
+    "1.1.3",
+    "Petroleum, Chemical & Pharmaceutical Products",
+    "Number"
+   ],
+   [
+    "1.1.4",
+    "Fabricated Metal Products, Machinery & Equipment",
+    "Number"
+   ],
+   [
+    "1.1.5",
+    "Electronic, Computer & Optical Products",
+    "Number"
+   ],
+   [
+    "1.1.6",
+    "Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.1.7",
+    "Other Manufacturing Industries",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Number"
+   ],
+   [
+    "1.3",
+    "Services",
+    "Number"
+   ],
+   [
+    "1.3.1",
+    "Wholesale And Retail Trade",
+    "Number"
+   ],
+   [
+    "1.3.1.1",
+    "Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.3.1.2",
+    "Retail Trade",
+    "Number"
+   ],
+   [
+    "1.3.2",
+    "Transportation And Storage",
+    "Number"
+   ],
+   [
+    "1.3.2.1",
+    "Land Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.2.2",
+    "Water Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.2.3",
+    "Air Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.2.4",
+    "Other Transportation & Storage Services",
+    "Number"
+   ],
+   [
+    "1.3.3",
+    "Accommodation And Food Services",
+    "Number"
+   ],
+   [
+    "1.3.3.1",
+    "Accommodation",
+    "Number"
+   ],
+   [
+    "1.3.3.2",
+    "Food & Beverage Services",
+    "Number"
+   ],
+   [
+    "1.3.4",
+    "Information And Communications",
+    "Number"
+   ],
+   [
+    "1.3.4.1",
+    "Telecommunications, Broadcasting & Publishing",
+    "Number"
+   ],
+   [
+    "1.3.4.2",
+    "IT & Other Information Services",
+    "Number"
+   ],
+   [
+    "1.3.5",
+    "Financial And Insurance Services",
+    "Number"
+   ],
+   [
+    "1.3.5.1",
+    "Financial Services",
+    "Number"
+   ],
+   [
+    "1.3.5.2",
+    "Insurance Services",
+    "Number"
+   ],
+   [
+    "1.3.6",
+    "Real Estate Services",
+    "Number"
+   ],
+   [
+    "1.3.7",
+    "Professional Services",
+    "Number"
+   ],
+   [
+    "1.3.7.1",
+    "Legal, Accounting & Management Services",
+    "Number"
+   ],
+   [
+    "1.3.7.2",
+    "Architectural & Engineering Services",
+    "Number"
+   ],
+   [
+    "1.3.7.3",
+    "Other Professional Services",
+    "Number"
+   ],
+   [
+    "1.3.8",
+    "Administrative And Support Services",
+    "Number"
+   ],
+   [
+    "1.3.8.1",
+    "Security & Investigation",
+    "Number"
+   ],
+   [
+    "1.3.8.2",
+    "Cleaning & Landscaping",
+    "Number"
+   ],
+   [
+    "1.3.8.3",
+    "Other Administrative & Support Services",
+    "Number"
+   ],
+   [
+    "1.3.9",
+    "Community, Social And Personal Services",
+    "Number"
+   ],
+   [
+    "1.3.9.1",
+    "Public Administration & Education",
+    "Number"
+   ],
+   [
+    "1.3.9.2",
+    "Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.3.9.3",
+    "Arts, Entertainment & Recreation",
+    "Number"
+   ],
+   [
+    "1.3.9.4",
+    "Other Community, Social & Personal Services",
+    "Number"
+   ],
+   [
+    "1.4",
+    "Others",
+    "Number"
+   ],
+   [
+    "2",
+    "Professionals, Managers, Executives & Technicians",
+    "Number"
+   ],
+   [
+    "3",
+    "Clerical, Sales & Service Workers",
+    "Number"
+   ],
+   [
+    "4",
+    "Production & Transport Operators, Cleaners & Labourers",
+    "Number"
+   ]
+  ]
+ },
+ "M183921": {
+  "title": "Retrenched Term Contract Employees By Industry (SSIC 2020) And Occupational Group, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1998 1Q",
+  "end": "2026 2Q",
+  "updated": "22/09/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "Food, Beverages & Tobacco",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "Paper/Rubber/Plastic Products & Printing",
+    "Number"
+   ],
+   [
+    "1.1.3",
+    "Petroleum, Chemical & Pharmaceutical Products",
+    "Number"
+   ],
+   [
+    "1.1.4",
+    "Fabricated Metal Products, Machinery & Equipment",
+    "Number"
+   ],
+   [
+    "1.1.6",
+    "Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.1.7",
+    "Other Manufacturing Industries",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Number"
+   ],
+   [
+    "1.3",
+    "Services",
+    "Number"
+   ],
+   [
+    "1.3.1",
+    "Wholesale And Retail Trade",
+    "Number"
+   ],
+   [
+    "1.3.1.1",
+    "Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.3.1.2",
+    "Retail Trade",
+    "Number"
+   ],
+   [
+    "1.3.2",
+    "Transportation And Storage",
+    "Number"
+   ],
+   [
+    "1.3.2.1",
+    "Land Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.2.2",
+    "Water Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.2.3",
+    "Air Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.3.3",
+    "Accommodation And Food Services",
+    "Number"
+   ],
+   [
+    "1.3.3.1",
+    "Accommodation",
+    "Number"
+   ],
+   [
+    "1.3.3.2",
+    "Food & Beverage Services",
+    "Number"
+   ],
+   [
+    "1.3.4",
+    "Information And Communications",
+    "Number"
+   ],
+   [
+    "1.3.4.1",
+    "Telecommunications, Broadcasting & Publishing",
+    "Number"
+   ],
+   [
+    "1.3.4.2",
+    "IT & Other Information Services",
+    "Number"
+   ],
+   [
+    "1.3.6",
+    "Real Estate Services",
+    "Number"
+   ],
+   [
+    "1.3.7",
+    "Professional Services",
+    "Number"
+   ],
+   [
+    "1.3.7.1",
+    "Legal, Accounting & Management Services",
+    "Number"
+   ],
+   [
+    "1.3.7.2",
+    "Architectural & Engineering Services",
+    "Number"
+   ],
+   [
+    "1.3.7.3",
+    "Other Professional Services",
+    "Number"
+   ],
+   [
+    "1.3.8",
+    "Administrative And Support Services",
+    "Number"
+   ],
+   [
+    "1.3.8.1",
+    "Security & Investigation",
+    "Number"
+   ],
+   [
+    "1.3.8.2",
+    "Cleaning & Landscaping",
+    "Number"
+   ],
+   [
+    "1.3.9",
+    "Community, Social And Personal Services",
+    "Number"
+   ],
+   [
+    "1.3.9.1",
+    "Public Administration & Education",
+    "Number"
+   ],
+   [
+    "1.3.9.2",
+    "Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.3.9.3",
+    "Arts, Entertainment & Recreation",
+    "Number"
+   ],
+   [
+    "1.3.9.4",
+    "Other Community, Social & Personal Services",
+    "Number"
+   ],
+   [
+    "2",
+    "Professionals, Managers, Executives & Technicians",
+    "Number"
+   ],
+   [
+    "3",
+    "Clerical, Sales & Service Workers",
+    "Number"
+   ],
+   [
+    "4",
+    "Production & Transport Operators, Cleaners & Labourers",
+    "Number"
+   ]
+  ]
+ }
+}
