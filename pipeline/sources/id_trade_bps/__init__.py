@@ -141,21 +141,29 @@ def checks(m, p, titles):
     if not dates:
         return ["no monthly exports"], warnings
     latest = dates[-1]
-    for s in ("exports_total", "imports_total", "balance_total", "exports_oilgas", "exports_nonoilgas",
-              "imports_oilgas", "imports_nonoilgas", "exports_sitc_total", "imports_sitc_total"):
+    for s in ("exports_total", "imports_total"):
         if (s, latest) not in m:
             errors.append(f"latest month {latest}: {s} missing")
+    late = [s for s in ("balance_total", "exports_oilgas", "exports_nonoilgas", "imports_oilgas", "imports_nonoilgas",
+                        "exports_sitc_total", "imports_sitc_total") if (s, latest) not in m]
+    if late:      # BPS fills the detail tables after the headline ones
+        warnings.append(f"latest month {latest}: not yet published: {late}")
     y0 = int(dates[0][:4])
     want = [f"{y}-{mm:02d}-01" for y in range(y0, int(latest[:4]) + 1) for mm in range(1, 13) if f"{y}-{mm:02d}-01" <= latest]
     miss = [d for d in want if d >= dates[0] and ("exports_total", d) not in m]
     if miss:
         errors.append(f"exports missing for {miss[:8]}")
     v = lambda s, d: m[(s, d)][2] if (s, d) in m else None  # noqa: E731
-    bad = []
+    bad, dropped = [], []
     for d in want:
         x, im, b = v("exports_total", d), v("imports_total", d), v("balance_total", d)
         if None not in (x, im, b) and abs(x - im - b) > 0.25:
-            bad.append(f"{d} balance {b} vs {x - im:.1f}")
+            # the balance table states US$ million but carries US$ billion in some years: those values are left out
+            if abs(b * 1000 - (x - im)) <= 60:
+                del m[("balance_total", d)]
+                dropped.append(d)
+            else:
+                bad.append(f"{d} balance {b} vs {x - im:.1f}")
         for flow in ("exports", "imports"):
             t, o, n = v(f"{flow}_total", d), v(f"{flow}_oilgas", d), v(f"{flow}_nonoilgas", d)
             if None not in (t, o, n) and abs(o + n - t) > 0.25:
@@ -166,6 +174,8 @@ def checks(m, p, titles):
                 bad.append(f"{d} {flow}: SITC total {st} vs {t}")
             if st is not None and None not in secs and abs(sum(secs) - st) > 1.0:
                 warnings.append(f"{d} {flow}: SITC sections sum to {sum(secs):.1f}, total {st}")
+    if dropped:
+        warnings.append(f"trade balance left out for {len(dropped)} months ({dropped[0]} to {dropped[-1]}): published in US$ billion under a US$ million label")
     if bad:
         errors.append(f"published totals do not add up: {bad[:8]}")
     ym = latest[:7]
