@@ -204,6 +204,25 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 .ad-notes { font-family: Arial, Helvetica, sans-serif; }
 .ad-notes ol { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: 0.8125rem; line-height: 1.5; color: var(--ad-ink, var(--color-fg-muted)); max-width: 60rem; }
 .ad-notes ol b { color: var(--ad-ink, var(--color-fg)); }
+/* State of the economy: sparkline table */
+.a-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.75rem; color: var(--ad-ink, var(--color-fg-muted)); margin-top: 6px; }
+.a-key { display: inline-flex; align-items: center; gap: 6px; }
+.a-key i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+#m-macro-table { font-size: 0.8125rem; border-collapse: collapse; width: auto; }
+#m-macro-table th, #m-macro-table td { padding: 2px 6px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; vertical-align: middle; }
+#m-macro-table thead th { vertical-align: bottom; font-weight: 400; color: var(--ad-ink, var(--color-fg-muted)); text-align: left; }
+#m-macro-table td.a-ind { text-align: left; padding-right: 10px; }
+#m-macro-table td.a-ind.a-sub { padding-left: 20px; }
+#m-macro-table td.a-unit { color: var(--ad-ink, var(--color-fg-muted)); padding-right: 8px; }
+#m-macro-table .m-sp { padding: 1px 8px; line-height: 0; }
+#m-macro-table thead .m-sp { line-height: normal; text-align: center; }
+#m-macro-table .m-sp svg { display: block; }
+#m-macro-table .m-num { text-align: right; font-variant-numeric: tabular-nums; }
+#m-macro-table .m-val { font-weight: 700; }
+#m-macro-table .m-q, #m-macro-table .m-rng { color: var(--ad-ink, var(--color-fg-muted)); }
+#m-macro-table .m-arr { font-size: 0.85em; }
+#m-macro-table .m-from { font-size: 0.85em; }
+@media (max-width: 700px) { #m-macro-table td.a-ind { white-space: normal; min-width: 130px; } }
 </style>
 
 <div class="jg">
@@ -212,13 +231,55 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
   </header>
 
   <nav class="jg-tabs" role="tablist" aria-label="Sections">
-    <button role="tab" data-tab="gdp" aria-selected="true">GDP</button>
+    <button role="tab" data-tab="economy" aria-selected="true">State of the economy</button>
+    <button role="tab" data-tab="gdp" aria-selected="false">GDP</button>
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
   </nav>
 
-  <section class="jg-page" id="gdp" role="tabpanel">
+  <section class="jg-page" id="economy" role="tabpanel">
+    <section class="jg-card" id="m-macro">
+      <div class="jg-cardhead"><h2>Singapore macro indicators</h2></div>
+      <div class="a-legend" id="m-macro-legend"><span class="a-key"><i style="background: rgba(173,181,189,0.35);"></i>Typical range*</span><span class="a-key"><span style="color: #92D050;">▲</span><span style="color: #BD1B21;">▼</span>Change on previous print: better, worse</span></div>
+      <div class="jg-tablewrap" style="margin-top: var(--cds-gap-sm)">
+        <table id="m-macro-table" data-source="sg_macro">
+          <thead><tr><th></th><th class="a-unit"></th><th class="m-sp"><span data-c="period"></span></th><th class="m-latest" colspan="2" style="text-align: center">Latest</th><th class="m-num">Change on previous print</th><th class="m-num">Typical range*</th></tr></thead>
+          <tbody>
+            <tr data-k="gdp_nom"><td class="a-ind">Nominal GDP growth</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="gdp"><td class="a-ind">Real GDP growth</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="mfg"><td class="a-ind a-sub">Manufacturing</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="cons"><td class="a-ind a-sub">Construction</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="serv"><td class="a-ind a-sub">Services</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="cpi"><td class="a-ind">CPI</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="core"><td class="a-ind">MAS core inflation</td><td class="a-unit">% y/y</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="unemp"><td class="a-ind">Unemployment rate (SA)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="gg_bal"><td class="a-ind">General govt budget balance (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="gg_debt"><td class="a-ind">General govt debt (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="tb"><td class="a-ind">Goods trade balance (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="ca"><td class="a-ind">Current account balance (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="reserves"><td class="a-ind">FX reserves</td><td class="a-unit">US$ bn</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="ext_debt"><td class="a-ind">Gross external debt (% of GDP)</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="sti"><td class="a-ind">STI</td><td class="a-unit">Index</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="y10"><td class="a-ind">10-year bond yield</td><td class="a-unit">%</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+            <tr data-k="usdsgd"><td class="a-ind">USD/SGD</td><td class="a-unit">S$</td><td class="m-sp" data-c="spark"></td><td class="m-num m-val" data-c="val"></td><td class="m-q" data-c="q"></td><td class="m-num m-chg" data-c="chg"></td><td class="m-num m-rng" data-c="rng"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="jg-note" id="m-macro-range" style="margin: 4px 0 0">* Typical range: the 15th to 85th percentile of the prints in the 10 years before the latest print. The lowest 15% and highest 15% of prints are left out.</p>
+      <p class="jg-note" id="m-macro-prov" style="margin: 0" hidden>** Provisional.</p>
+      <div class="ad-foot"><span>Source: SingStat, MAS, MOM, BIS, IMF, CNBC, Asia Decoded calculations</span><span class="ad-brand">Asia Decoded</span></div>
+    </section>
+
+    <section class="jg-card ad-notes" id="economy-notes">
+      <h2>Notes</h2>
+      <ol>
+        <li><b>Singapore macro indicators:</b> each row at the frequency its series is published: its prints over the last 36 months, the typical range, the latest print and the change on the print before. Nominal and real GDP, manufacturing, construction and services producing industries: SingStat quarterly national accounts, growth on a year earlier as published (M015631). CPI: SingStat, all items, % y/y as published. MAS core inflation: MAS, % y/y as published. Unemployment rate: Ministry of Manpower, total, seasonally adjusted, end of quarter (SingStat M182342). General government budget balance and debt: IMF World Economic Outlook (net lending/borrowing, gross debt), annual, actual years only. Goods trade balance and current account balance: SingStat balance of payments (M060171), divided by the quarter&rsquo;s nominal GDP, not seasonally adjusted (M015651) (calculated). FX reserves: MAS official foreign reserves at month-end, US$ (SingStat M701211). Gross external debt: SingStat external debt statistics (M060221) at the end of the quarter, divided by the last four quarters&rsquo; nominal GDP (calculated). STI: Straits Times Index, the last close of each month and the latest close for the month in progress (CNBC; not an official source). 10-year bond yield: Singapore Government Securities 10-year bond yield, month-end (MAS, via SingStat M700071). USD/SGD: Singapore dollars per US dollar, the last rate of each month and the latest rate for the month in progress (BIS). Singapore has no policy interest rate (MAS sets monetary policy through the exchange rate), so the table has no policy-rate row.</li>
+      </ol>
+    </section>
+  </section>
+
+  <section class="jg-page" id="gdp" role="tabpanel" hidden>
   <div class="jg-pagehead">
     <div class="jg-note" id="latest-q" style="margin:0"><span data-source="gdp_release" data-field="label" data-row="0" class="dash-skeleton" style="color: var(--color-fg)">—</span></div>
     <p class="jg-take" id="takeaway"><span class="dash-skeleton">—</span></p>
@@ -877,7 +938,7 @@ dash.calc('expenditure_latest', {
     'Real estate, professional services and administrative & support services': 'Real estate & business services',
     'Other services industries': 'Other services', Manufacturing: 'Manufacturing', Construction: 'Construction', Utilities: 'Utilities',
   };
-  const COLORS = J.PAL.concat(['#7FB8FF', '#E8A0A3']);
+  const COLORS = J.PAL.concat(['#F1A9A0', '#7030A0']);
   // Industries for the takeaway: the most detailed level that covers GDP without overlap.
   const PARTS = GOODS.concat(SERV, TAIL);
   const millions = (v) => d3.format(',.0f')(v);
@@ -1149,6 +1210,137 @@ dash.calc('expenditure_latest', {
 </script>
 
 <script>
+// State of the economy tab: a sparkline table, each row at the frequency its series is published (dataset sg_macro).
+// One row per indicator: its prints over the last 36 months, a band for its typical range, the latest print, the
+// change on the print before, and the typical range in numbers.
+// Typical range (calculated): the 15th to 85th percentile of the prints in the 10 years ending one print before the
+// latest (the lowest and highest 15% are left out); shown where there are at least 8 such prints. The dashed line is
+// the middle of the band. Rows, labels and footnotes are in the HTML: each row is <tr data-k="indicator"> with a
+// label cell and five empty cells (data-c: spark, val, q, chg, rng), which this fills.
+(() => {
+  const J = window.JG;
+  const NM = 36, W = 240, H = 30, PAD = 6, YEARS = 10, MIN_BAND = 8, CUT = [0.15, 0.85];
+  const GREEN = '#92D050', RED = '#BD1B21', GREY = '#ADB5BD', INK = '#495057', BLUE = '#0C84FF';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const SVG = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); return n; };
+  const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
+  const num = (x) => (x !== '' && x != null && !isNaN(+x) ? +x : null);
+  const fmt = (v, dec) => { const t = d3.format(`,.${dec}f`)(+v).replace('−', '-'); return /^-0(\.0+)?$/.test(t) ? t.slice(1) : t; };
+  const mIdx = (d) => +d.slice(0, 4) * 12 + (+d.slice(5, 7) - 1);
+  const mName = (i) => `${MON[i % 12]} ${Math.floor(i / 12)}`;
+
+  let cache = null;
+  function model() {
+    const D = dash.data('sg_macro');
+    if (bad(D)) return 'bad';
+    if (D.status !== 'ok' || !D.data.length) return null;
+    if (cache && cache.data === D.data) return cache.M;
+    const M = {};
+    D.data.forEach((r) => {
+      const k = r.indicator, st = String(r.status || ''), date = String(r.date).slice(0, 10);
+      const s = M[k] || (M[k] = { measure: r.measure, better: r.better || 'up', dec: +r.dec || 0, pts: [] });
+      const x = num(r.value);
+      if (x == null) return;
+      s.pts.push({ m: mIdx(date), x, prov: /provisional/.test(st), freq: r.freq || 'M', asof: /^as of /.test(st) ? st.slice(6) : '' });
+    });
+    Object.values(M).forEach((s) => s.pts.sort((a, b) => a.m - b.m));
+    cache = { data: D.data, M };
+    return M;
+  }
+  const when = (p) => {
+    if (p.asof) return `${+p.asof.slice(8, 10)} ${MON[+p.asof.slice(5, 7) - 1]} ${p.asof.slice(0, 4)}`;
+    const y = Math.floor(p.m / 12);
+    return p.freq === 'A' ? `${y}` : p.freq === 'Q' ? `Q${Math.floor((p.m % 12) / 3) + 1} ${y}` : mName(p.m);
+  };
+
+  function table() {
+    if (document.getElementById('economy').hidden) return;
+    const id = 'm-macro', tbl = document.getElementById(`${id}-table`);
+    if (!tbl) return;
+    const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]'));
+    const part = (tr, c) => tr.querySelector(`[data-c="${c}"]`);
+    const set = (n, t) => { if (n) n.textContent = t; };
+    const period = tbl.querySelector('thead [data-c="period"]'), fn = document.getElementById(`${id}-prov`);
+    const M = model();
+    if (M === 'bad') { set(period, ''); rows.forEach((tr) => ['spark', 'val', 'q', 'chg', 'rng'].forEach((c) => { const n = part(tr, c); if (n) n.replaceChildren(); })); return; }
+    if (!M) return;
+    const own = rows.map((tr) => M[tr.dataset.k]).filter((s) => s && s.pts.length);
+    if (!own.length) return;
+    const end = d3.max(own, (s) => s.pts[s.pts.length - 1].m), start = end - NM + 1;
+    const card = document.getElementById(id), tip = J.tip(card);
+    const short = (i) => `${MON[i % 12]} '${String(Math.floor(i / 12)).slice(2)}`;
+    set(period, `${short(start)} - ${short(end)}`);
+    const x = d3.scaleLinear().domain([start, end]).range([PAD, W - PAD]);
+    const mark = ((fn && fn.textContent.match(/^\s*([*†‡§#]+)/)) || [0, '*'])[1];
+    let anyProv = false;
+    rows.forEach((tr) => {
+      const k = tr.dataset.k, lab = tr.querySelector('.a-ind'), name = ((lab && lab.textContent) || k).trim();
+      const sp = part(tr, 'spark'), vc = part(tr, 'val'), qc = part(tr, 'q'), cc = part(tr, 'chg'), rc = part(tr, 'rng');
+      [sp, vc, qc, cc, rc].forEach((n) => { if (n) n.replaceChildren(); });
+      const s = M[k];
+      if (!s || !s.pts.length) { set(vc, '–'); return; }
+      const neutral = s.better === 'none', up = s.better !== 'down';
+      const show = (v) => fmt(v, s.dec);
+      const unit = s.measure === 'level' ? '' : '%', pp = s.measure === 'level' ? '' : ' pp';
+      const all = s.pts, last = all[all.length - 1], prev = all.length > 1 ? all[all.length - 2] : null;
+      const pts = all.filter((p) => p.m >= start);
+      const base = all.filter((p) => p.m < last.m && p.m >= last.m - YEARS * 12);
+      const xs = base.map((p) => p.x).sort(d3.ascending);
+      const band = base.length >= MIN_BAND ? [d3.quantileSorted(xs, CUT[0]), d3.quantileSorted(xs, CUT[1])] : null;
+      let [lo, hi] = d3.extent(pts.map((p) => p.x).concat(band || []));
+      if (hi === lo) { lo -= 1; hi += 1; }
+      const y = d3.scaleLinear().domain([lo, hi]).range([H - PAD, PAD]);
+      const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${name}, last ${NM} months` });
+      if (band) {
+        svg.appendChild(el('rect', { x: PAD, width: W - 2 * PAD, y: y(band[1]), height: Math.max(1, y(band[0]) - y(band[1])), fill: GREY, 'fill-opacity': 0.35 }));
+        const mid = y((band[0] + band[1]) / 2);
+        svg.appendChild(el('line', { x1: PAD, x2: W - PAD, y1: mid, y2: mid, stroke: INK, 'stroke-width': 0.75, 'stroke-dasharray': '2 2' }));
+      }
+      const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.m).toFixed(1)},${y(p.x).toFixed(1)}`).join('');
+      svg.appendChild(el('path', { d, fill: 'none', stroke: BLUE, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+      if (last.m >= start) svg.appendChild(el('circle', { cx: x(last.m), cy: y(last.x), r: 2.5, fill: RED }));
+      const hov = el('circle', { r: 2.5, fill: INK, visibility: 'hidden' });
+      svg.appendChild(hov);
+      if (sp) sp.appendChild(svg);
+      svg.addEventListener('mousemove', (e) => {
+        if (!pts.length) return;
+        const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) * (W / r.width);
+        const p = pts.reduce((a, b) => (Math.abs(x(b.m) - mx) < Math.abs(x(a.m) - mx) ? b : a));
+        hov.setAttribute('cx', x(p.m)); hov.setAttribute('cy', y(p.x)); hov.setAttribute('visibility', 'visible');
+        const lines = [[null, `${name}: `, `${show(p.x)}${unit}`]];
+        if (p.prov) lines.push([null, 'Status: ', 'provisional']);
+        const b = card.getBoundingClientRect();
+        J.showTip(card, tip, when(p), lines, e.clientX - b.left, e.clientY - b.top);
+      });
+      svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; hov.setAttribute('visibility', 'hidden'); });
+
+      set(vc, show(last.x) + (last.prov ? mark : ''));
+      if (last.prov) anyProv = true;
+      set(qc, when(last));
+      if (prev && cc) {
+        const ch = last.x - prev.x, txt = show(Math.abs(ch));
+        const flat = +txt.replace(/,/g, '') === 0;
+        const a = document.createElement('span'); a.className = 'm-arr';
+        a.textContent = flat ? '' : ch > 0 ? '▲' : '▼';
+        if (!flat) a.style.color = neutral ? INK : (up ? ch > 0 : ch < 0) ? GREEN : RED;
+        cc.append(a, document.createTextNode(` ${txt}${pp}`));
+        cc.title = `vs ${when(prev)}`;
+      }
+      if (rc) {
+        set(rc, band ? `${show(band[0])} to ${show(band[1])}` : '–');
+        if (band && base[0].m > last.m - YEARS * 12 + 12) { const n = document.createElement('span'); n.className = 'm-from'; n.textContent = ` from ${Math.floor(base[0].m / 12)}`; rc.appendChild(n); }
+      }
+    });
+    if (fn) fn.hidden = !anyProv;
+  }
+
+  J.redrawEconomy = table;
+  dash.onData(table);
+})();
+</script>
+
+<script>
 (() => {
   const J = window.JG;
   J.theme();
@@ -1161,13 +1353,14 @@ dash.calc('expenditure_latest', {
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
     document.querySelectorAll('.jg-page').forEach((p) => { p.hidden = p.id !== id; });
     dash.setLink(id);
+    if (id === 'economy' && J.redrawEconomy) J.redrawEconomy();
     if (id === 'gdp' && J.redraw) J.redraw();
     if (id === 'inflation' && J.redrawCpi) J.redrawCpi();
     if (id === 'financial' && J.redrawFx) J.redrawFx();
   };
   J.show = show;
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
-  if (['inflation', 'methodology', 'financial'].includes(location.hash.slice(1))) show(location.hash.slice(1));
+  if (['gdp', 'inflation', 'methodology', 'financial'].includes(location.hash.slice(1))) show(location.hash.slice(1));
 })();
 </script>
 </div>

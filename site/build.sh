@@ -13,6 +13,7 @@ cp data/sg/ppi/release_row.json public/sg/data/ppi_release.json
 cp data/sg/gdp/sg_gdp.csv data/sg/gdp/sg_gdp_exp.csv public/sg/data/
 cp data/sg/gdp/release_row.json public/sg/data/gdp_release.json
 cp data/sg/fx/sg_fx_daily.csv public/sg/data/
+cp data/sg/macro/sg_macro.csv public/sg/data/
 # root goes to the Singapore page for now
 cat > public/index.html <<'HTML'
 <!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=sg/"><title>Asia Decoded</title><a href="sg/">Singapore</a>

@@ -5,7 +5,7 @@
     sg_cpi: 'data/sg_cpi.csv', sg_cpi_contrib: 'data/sg_cpi_contrib.csv', sg_cpi_diffusion: 'data/sg_cpi_diffusion.csv',
     sg_cpi_items: 'data/sg_cpi_items.csv', sg_ppi: 'data/sg_ppi.csv', sg_cpi_series_weights: 'data/sg_cpi_series_weights.csv',
     cpi_release: 'data/cpi_release.json', mas_forecast: 'data/mas_forecast.csv', sg_cpi_hh: 'data/sg_cpi_hh.csv', ppi_release: 'data/ppi_release.json',
-    sg_gdp: 'data/sg_gdp.csv', sg_gdp_exp: 'data/sg_gdp_exp.csv', gdp_release: 'data/gdp_release.json', sg_fx_daily: 'data/sg_fx_daily.csv',
+    sg_gdp: 'data/sg_gdp.csv', sg_gdp_exp: 'data/sg_gdp_exp.csv', gdp_release: 'data/gdp_release.json', sg_fx_daily: 'data/sg_fx_daily.csv', sg_macro: 'data/sg_macro.csv',
   };
   const store = {}, calcs = {}, subs = [];
   let queued = false;
