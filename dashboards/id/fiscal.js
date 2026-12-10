@@ -214,12 +214,11 @@ dash.calc('sbn_latest', {
     f.svg.append('g').selectAll('rect').data(rows.filter((r) => r.balance != null)).join('rect')
       .attr('x', (r) => f.x(String(r.year))).attr('width', f.x.bandwidth())
       .attr('y', (r) => f.y(Math.max(0, t(r.balance)))).attr('height', (r) => Math.abs(f.y(t(r.balance)) - f.y(0)))
-      .attr('fill', (r) => (r.basis === 'ytd' ? 'none' : '#BD1B21')).attr('stroke', (r) => (r.basis === 'ytd' ? '#BD1B21' : 'none'))
-      .attr('stroke-width', 1.5).attr('stroke-dasharray', (r) => (r.basis === 'ytd' ? '3 2' : null));
+      .attr('fill', '#BD1B21');   // the year to date is filled like the other years
     [['rev', '#0C84FF'], ['exp', '#FFC000']].forEach(([k, c]) => {
       f.svg.append('path').attr('d', d3.line().x(cx).y((r) => f.y(t(r[k])))(act)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
       f.svg.append('g').selectAll('circle').data(ytd).join('circle').attr('cx', cx).attr('cy', (r) => f.y(t(r[k])))
-        .attr('r', 4).attr('fill', 'var(--color-panel)').attr('stroke', c).attr('stroke-width', 2);
+        .attr('r', 4).attr('fill', c);   // solid: hollow markers are for forecasts only
     });
     const items = [['ln', '#0C84FF', 'Revenue and grants'], ['ln', '#FFC000', 'Expenditure'], ['sw', '#BD1B21', 'Fiscal balance']];
     legend('f-balance-legend', items);
@@ -248,12 +247,11 @@ dash.calc('sbn_latest', {
     f.svg.append('g').selectAll('rect').data(rows).join('rect')
       .attr('x', (r) => f.x(String(r.year))).attr('width', f.x.bandwidth())
       .attr('y', (r) => f.y(Math.max(0, r.bal))).attr('height', (r) => Math.abs(f.y(r.bal) - f.y(0)))
-      .attr('fill', (r) => (r.basis === 'ytd' ? 'none' : '#BD1B21')).attr('stroke', (r) => (r.basis === 'ytd' ? '#BD1B21' : 'none'))
-      .attr('stroke-width', 1.5).attr('stroke-dasharray', (r) => (r.basis === 'ytd' ? '3 2' : null));
+      .attr('fill', '#BD1B21');   // the year to date is filled like the other years
     [['rev', '#0C84FF'], ['exp', '#FFC000']].forEach(([k, c]) => {
       f.svg.append('path').attr('d', d3.line().x(cx).y((r) => f.y(r[k]))(act.filter((r) => r[k] != null))).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
       f.svg.append('g').selectAll('circle').data(ytd.filter((r) => r[k] != null)).join('circle').attr('cx', cx).attr('cy', (r) => f.y(r[k]))
-        .attr('r', 4).attr('fill', 'var(--color-panel)').attr('stroke', c).attr('stroke-width', 2);
+        .attr('r', 4).attr('fill', c);   // solid: hollow markers are for forecasts only
     });
     legend('f-balance-legend', [['ln', '#0C84FF', 'Revenue and grants'], ['ln', '#FFC000', 'Expenditure'], ['sw', '#BD1B21', 'Fiscal balance']]);
     const mo = (d) => MON[Number(d.slice(5, 7)) - 1];
