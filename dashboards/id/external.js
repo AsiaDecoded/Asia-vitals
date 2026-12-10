@@ -241,12 +241,12 @@
 
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
   const PARTNERS = [
-    { key: 'us', name: 'US', color: '#92D050' },
+    { key: 'us', name: 'US', color: RED },
     { key: 'china', name: 'China', color: '#ADB5BD' },
     { key: 'asean', name: 'ASEAN', color: BLUE },
     { key: 'eu', name: 'EU', color: '#7030A0' },
-    { key: 'japan', name: 'Japan', color: RED },
-    { key: 'rest_asia', name: 'Rest of Asia', color: ORANGE },
+    { key: 'japan', name: 'Japan', color: ORANGE },
+    { key: 'rest_asia', name: 'Rest of Asia', color: '#92D050' },
     { key: 'row', name: 'RoW', color: '#FFC000' },
   ];
   J.state.eDest = J.state.eDest || 'exports';
