@@ -1,0 +1,18 @@
+FAIL fred_DFEDTARU.csv attempt 1: TimeoutError: The read operation timed out after 60.1s
+FAIL fred_DFEDTARU.csv attempt 2: TimeoutError: The read operation timed out after 60.1s
+FAIL fred_DFEDTARU.csv attempt 3: TimeoutError: The read operation timed out after 60.1s
+FAIL fred_DFEDTARL.csv attempt 1: TimeoutError: The read operation timed out after 60.1s
+FAIL fred_DFEDTARL.csv attempt 2: TimeoutError: The read operation timed out after 60.1s
+FAIL fred_DFEDTARL.csv attempt 3: TimeoutError: The read operation timed out after 60.2s
+FAIL fred_DFEDTAR.csv attempt 1: TimeoutError: The read operation timed out after 60.1s
+FAIL fred_DFEDTAR.csv attempt 2: TimeoutError: The read operation timed out after 60.2s
+FAIL fred_DFEDTAR.csv attempt 3: TimeoutError: The read operation timed out after 60.1s
+FAIL fred_DFEDTARU_cosd.csv attempt 1: TimeoutError: The read operation timed out after 60.2s
+FAIL fred_DFEDTARU_cosd.csv attempt 2: TimeoutError: The read operation timed out after 60.2s
+FAIL fred_DFEDTARU_cosd.csv attempt 3: TimeoutError: The read operation timed out after 60.1s
+OK nyfed_effr.json: 13018 bytes, 1 lines, 0.3s (attempt 1)
+   head: { "refRates": [ { "effectiveDate": "2026-12-08", "type": "EFFR" ,"percentRate": 3.89 ,"percentPercentile1": 3.86 ,"percentPercentile25": 3.88 ,"percentPercentile75": 3.90 ,"percentPercentile99": 3.95 ,"targetRateFrom": 3.75 ,"targetRateTo": 4.00 ,"volumeInBillions": 93 ,"revisionIndicator": "" }, { "effectiveDate": "2026-12-07", "type": "EFFR" ,"percentRate": 3.89 ,"percentPercentile1": 3.86 ,"per
+   tail: { "refRates": [ { "effectiveDate": "2026-12-08", "type": "EFFR" ,"percentRate": 3.89 ,"percentPercentile1": 3.86 ,"percentPercentile25": 3.88 ,"percentPercentile75": 3.90 ,"percentPercentile99": 3.95 ,"targetRateFrom": 3.75 ,"targetRateTo": 4.00 ,"volumeInBillions": 93 ,"revisionIndicator": "" }, { "effectiveDate": "2026-12-07", "type": "EFFR" ,"percentRate": 3.89 ,"percentPercentile1": 3.86 ,"per
+OK nyfed_effr_long.csv: 387347 bytes, 6644 lines, 0.8s (attempt 1)
+   head: Effective Date,Rate Type,Rate (%),1st Percentile (%),25th Percentile (%),75th Percentile (%),99th Percentile (%),Volume ($Billions),Target Rate From (%),Target Rate To (%),Intra Day - Low (%),Intra Day - High (%),Standard Deviation (%),30-Day Average SOFR,90-Day Average SOFR,180-Day Average SOFR,SOFR Index,Revision Indicator (Y/N),Footnote ID | 12/08/2026,EFFR,3.89,3.86,3.88,3.90,3.95,93,3.75,4.00
+   tail: 07/05/2000,EFFR,6.52,,,,,,6.50,,2.00,6.94,0.50,,,,,, | 07/03/2000,EFFR,7.03,,,,,,6.50,,5.50,7.50,0.28,,,,,, | 
