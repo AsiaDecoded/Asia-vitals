@@ -5,6 +5,15 @@ table); Bank Indonesia's own BI-Rate page lists decisions but is not a series. D
 in the BIS dataset and are not built.
 
 API: BIS SDMX v2 (stats.bis.org), CSV; no key. Weekend and holiday rows are NaN and are dropped.
+
+Also (asked for 10 Dec 2026, Fed rate against the BI rate): the United States policy rate from the same BIS dataset
+(D.US, from the Federal Reserve), daily, as published -> id_fed_rate.csv (date, rate). If the US download or its
+checks fail, the stored file is kept and the run warns; the Indonesia series does not depend on it. The differential
+(BI rate less Fed rate) is calculated on the dashboard page, not here.
+
+Hand file in the same folder, not read here: id_rrr_manual.csv (Bank Indonesia's rupiah reserve requirement for
+conventional commercial banks, one row per effective date, from Bank Indonesia regulations and Board of Governors
+decisions; add a row when the requirement changes).
 """
 import csv
 import hashlib
@@ -20,13 +29,14 @@ DESCRIPTION = "Indonesia policy rate (BI Rate / BI 7-day repo rate), BIS, daily 
 OUT = DATA / "id" / "rate"
 SOURCE = "BIS, central bank policy rates (WS_CBPOL), from Bank Indonesia"
 URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.ID?format=csv"
+URL_US = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?format=csv"
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
-def get(tries=4):
+def get(tries=4, url=URL):
     for i in range(tries):
         try:
-            req = urllib.request.Request(URL, headers={"User-Agent": "asia-vitals", "Accept": "text/csv"})
+            req = urllib.request.Request(url, headers={"User-Agent": "asia-vitals", "Accept": "text/csv"})
             with urllib.request.urlopen(req, timeout=180) as r:
                 return list(csv.DictReader(io.StringIO(r.read().decode("utf-8"))))
         except Exception:  # noqa: BLE001
@@ -52,7 +62,25 @@ def update(force=False, **_):
         errors.append(f"latest day {ds[-1]} before the stored {state['latest']}")
     if errors:
         raise CheckFailed(errors)
-    fp = hashlib.sha256(json.dumps(s, sort_keys=True).encode()).hexdigest()[:16]
+    # United States policy rate (same BIS dataset); a failure here keeps the stored file and warns
+    us = {}
+    try:
+        us = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in get(url=URL_US) if r["OBS_VALUE"] not in ("", "NaN")}
+        du = sorted(us)
+        bad = []
+        if not du or du[0] > "2000-01-01":
+            bad.append(f"starts {du[:1]}")
+        if any(not -0.5 <= v <= 25 for v in us.values()):
+            bad.append("rates outside -0.5 to 25%")
+        if us.get("2007-06-29") is None or not 5 <= us["2007-06-29"] <= 5.5:
+            bad.append(f"29 Jun 2007 rate {us.get('2007-06-29')} outside 5-5.5 (target 5.25)")
+        if state.get("latest_us") and du and du[-1] < state["latest_us"]:
+            bad.append(f"latest day {du[-1]} before the stored {state['latest_us']}")
+        if bad:
+            warnings.append("US policy rate not updated: " + "; ".join(bad)); us = {}
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"US policy rate not downloaded: {type(e).__name__}: {e}"[:200])
+    fp = hashlib.sha256(json.dumps([s, us], sort_keys=True).encode()).hexdigest()[:16]
     if state.get("fingerprint") == fp and not force:
         return {"updated": False, "code": state.get("code"), "summary": f"no change (latest {state.get('label')})"}
     # decision dates: days the rate changed (as observed in the daily series)
@@ -71,9 +99,15 @@ def update(force=False, **_):
         w.writerow(["date", "rate", "change"])
         for d, v, c in ch:
             w.writerow([d, v, "" if c is None else c])
+    if us:
+        with open(OUT / "id_fed_rate.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(["date", "rate"])
+            for d in sorted(us):
+                w.writerow([d, us[d]])
     last = ds[-1]
     lc = ch[-1]
-    code = f"R{last}"
+    code = f"R{max([last] + ([max(us)] if us else []))}"   # also moves when only the US series has a new day
     label = f"policy rate to {int(last[8:])} {MON[int(last[5:7]) - 1]} {last[:4]} (BIS, from Bank Indonesia)"
     with open(OUT / "id_policy_rate_latest.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
@@ -82,5 +116,14 @@ def update(force=False, **_):
     nlong = write_long(({"country": "ID", "indicator": "policy_rate", "series": "bi_rate", "label": "Bank Indonesia policy rate",
                          "measure": "level", "area": "", "freq": "D", "date": d, "value": s[d], "unit": "% per year",
                          "source": SOURCE, "release": code} for d in ds), OUT / "long.csv")
-    write_release(OUT, {"code": code, "label": label, "latest": last}, warnings, len(ds), {"fingerprint": fp, "long_rows": nlong})
-    return {"updated": True, "code": code, "summary": f"{ds[0]}..{last}; {len(ch) - 1} changes; latest {s[last]}% (last change {lc[0]}, {lc[2]:+})"}
+    extra = {"code": code, "label": label, "latest": last}
+    us_note = "US not updated"
+    if us:
+        lu = max(us)
+        extra["latest_us"] = lu
+        us_note = f"US {min(us)}..{lu}, latest {us[lu]}%"
+    elif state.get("latest_us"):
+        extra["latest_us"] = state["latest_us"]
+    write_release(OUT, extra, warnings, len(ds), {"fingerprint": fp, "long_rows": nlong})
+    return {"updated": True, "code": code, "warnings": warnings,
+            "summary": f"{ds[0]}..{last}; {len(ch) - 1} changes; latest {s[last]}% (last change {lc[0]}, {lc[2]:+}); {us_note}"}
