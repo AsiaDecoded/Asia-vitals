@@ -12,6 +12,8 @@
 //           the pipeline on GDP in US$).
 //   e-res   official reserve assets, US$ billion (SEKI V.9, left axis) and months of goods imports they cover
 //           (right axis; calculated in the pipeline: reserves / average monthly imports, cif, over 12 months).
+//   e-fdi   foreign direct investment, US$ billion, quarterly: direct investment in Indonesia (balance of payments,
+//           SEKI V.6) and BKPM's realised foreign investment. Both as published (US$ million / 1,000).
 //   e-bop   balance of payments table in US$ billion: drawn by momentum.js (J.sparkTable), rows in the HTML.
 // House style (asia-decoded-chart-style): tick-box legend that hides a series and rescales the axis; units above
 // the y-axis; margins 28/18/26/40; horizontal year labels with major and minor ticks; dashed crosshair; tooltip
@@ -287,6 +289,21 @@
       s('gs', 'Goods and services', NAVY, 'gs_gdp'), s('ca', 'Current account', RED, 'ca_gdp')] });
   }
 
+  // FDI, two measures, quarterly, US$ bn: direct investment in Indonesia in the balance of payments (SEKI V.6, in
+  // id_ext_bop as fdi_in) and BKPM's realised foreign investment (id_cons_monthly, indicator invest_fdi, US$ million,
+  // stored at mid-quarter; plotted at the quarter's first month)
+  const bkpm = () => memo('id_cons_monthly', (rows) => rows.filter((r) => r.indicator === 'invest_fdi' && num(r.value) != null).map((r) => {
+    const d = String(r.date).slice(0, 10), m = Math.floor((+d.slice(5, 7) - 1) / 3) * 3 + 1;
+    return { date: `${d.slice(0, 5)}${String(m).padStart(2, '0')}-01`, v: num(r.value) / 1000 };
+  }).sort(byDate));
+  function fdiChart() {
+    const B = bop(), K = bkpm();
+    if (!ready('e-fdi', B, K)) return;
+    chart('e-fdi', { unit: 'US$ bn', zero: true, q: true, aria: 'Foreign direct investment: balance of payments and BKPM investment realisation', series: [
+      { key: 'bop', name: 'Balance of payments (BI)', color: NAVY, rows: B.fdi_in || [] },
+      { key: 'bkpm', name: 'Investment realisation (BKPM)', color: ORANGE, rows: K }] });
+  }
+
   function resChart() {
     const R = reserves();
     if (!ready('e-res', R)) return;
@@ -300,6 +317,7 @@
   J.drawing('e-dest-chart', destChart);
   J.drawing('e-bal-chart', balChart);
   J.drawing('e-res-chart', resChart);
+  J.drawing('e-fdi-chart', fdiChart);
   J.drawing('e-bop-table', () => J.sparkTable && J.sparkTable('e-bop', 'id_ext_bop'));
   J.redrawExternal = () => J.redrawPage('external');
 })();
