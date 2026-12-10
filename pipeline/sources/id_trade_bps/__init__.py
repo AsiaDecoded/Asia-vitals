@@ -9,8 +9,9 @@ Monthly (US$ million; exports FOB, imports CIF; volumes in thousand tonnes):
 Quarterly (2023 = 100, from Q1 2024; BPS rebased from 2010 = 100 in March 2025):
   2487, 2490 export and import price indices (oil and gas, non-oil and gas, total); 2488, 2491 q/q; 2489, 2492 y/y.
 
-Volumes before January 2012 (not in the WebAPI): total exports from January 1993 and total imports from January 2008
-are read from the hand file data/id/trade/id_trade_vol_manual.csv (BPS figures as carried by CEIC).
+Volumes before January 2012 (not in the WebAPI): total exports from January 2001 are read from the hand file
+data/id/trade/id_trade_vol_manual.csv (BPS figures as carried by CEIC, kept only for years whose annual sums match
+BPS's own annual table). Import volumes start with the WebAPI in January 2012.
 
 Checks against the press release: the title of each monthly release states exports and imports in US$ billion
 (two decimals); the latest month must round to those. Releases: monthly, about the 1st to the 15th of the
