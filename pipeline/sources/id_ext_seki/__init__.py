@@ -11,7 +11,9 @@
   V.9 official reserve assets: monthly, US$ million. CALCULATED: months of goods imports covered = reserves
     divided by average monthly imports (cif, V.20) over the latest 12 months.
 
-Output data/id/ext/: id_trade_partner.csv (date, flow, partner, value in US$ million, yoy), id_ext_bop.csv (the
+Months are dated from the sheets' own headers (see month_cols); BI's provisional marks (*, **) are kept as status.
+
+Output data/id/ext/: id_trade_partner.csv (date, flow, partner, label, value in US$ million, yoy, status), id_ext_bop.csv (the
 balance of payments rows in the macro-table layout: indicator, label, unit, measure, better, dec, freq, date,
 value, status, source, method), id_reserves.csv (date, reserves_bn, imports_avg_bn, cover_months).
 """
@@ -22,7 +24,6 @@ import re
 
 from core import seki
 from core.common import DATA, RAW, CheckFailed, read_json, write_long, write_release
-from sources.id_cons_alt import seki_monthly
 from sources.id_macro import seki_quarterly
 
 NAME = "id_ext_seki"
@@ -47,15 +48,79 @@ def rows_of(path):
         return list(csv.DictReader(f))
 
 
-def find(pattern):
-    rx = re.compile(rf"^{pattern}\s*[\d)*¹²³]*$", re.I)
-    return lambda labels: next((i for i, l in enumerate(labels) if rx.match(l.strip())), None)
+MON = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "mei": 5, "jun": 6, "jul": 7, "aug": 8, "agu": 8, "ags": 8, "sep": 9,
+       "oct": 10, "okt": 10, "nov": 11, "dec": 12, "des": 12}
+STATUS = {"": "", "*": "provisional", "**": "very provisional"}
+
+
+def month_cols(sh, wb):
+    """{column: ('YYYY-MM', status)} for a SEKI sheet with monthly columns. Older sheets date each column with an
+    Excel date. The current sheets name the months (Jan ... Dec, * provisional, ** very provisional) with a column
+    of annual totals after each December and label the year on one column of each year (its first month in older
+    years, its last in recent ones), so months are counted on from the first year and every year label must agree."""
+    import xlrd  # noqa: PLC0415
+    best = []
+    for hr in range(min(12, sh.nrows)):
+        d = [(c, v) for c in range(1, sh.ncols) for v in [sh.cell_value(hr, c)]      # first-of-month Excel dates, not data
+             if isinstance(v, float) and 30000 < v < 60000 and v.is_integer() and xlrd.xldate_as_tuple(v, wb.datemode)[2] == 1]
+        if len(d) > len(best):
+            best = d
+    if len(best) >= 24:
+        return {c: ("%04d-%02d" % xlrd.xldate_as_tuple(v, wb.datemode)[:2], "") for c, v in best}
+    for hr in range(min(12, sh.nrows)):
+        names = []
+        for c in range(1, sh.ncols):
+            m = re.fullmatch(r"([A-Za-z]{3})[a-z]*\s*(\**)", str(sh.cell_value(hr, c)).strip())
+            if m and m.group(1).lower() in MON:
+                names.append((c, MON[m.group(1).lower()], STATUS.get(m.group(2), "provisional")))
+        if len(names) < 12:
+            continue
+        runs, last = [[]], 0
+        for c, mo, st in names:
+            if mo <= last:
+                runs.append([])
+            runs[-1].append((c, mo, st))
+            last = mo
+        base = set()
+        for r in range(max(0, hr - 3), hr):
+            for c in range(1, sh.ncols):
+                v = sh.cell_value(r, c)
+                if isinstance(v, float) and 1990 < v < 2100:
+                    i = next((i for i, run in enumerate(runs) if run[0][0] <= c <= run[-1][0]), None)
+                    if i is not None:
+                        base.add(int(v) - i)
+        if len(base) != 1 or any(len(run) != 12 for run in runs[:-1]):
+            raise CheckFailed([f"sheet {sh.name}: month columns not dated (year labels give first years {sorted(base)}; months per year {[len(r) for r in runs]})"])
+        y0 = base.pop()
+        return {c: (f"{y0 + i}-{mo:02d}", st) for i, run in enumerate(runs) for c, mo, st in run}
+    return {}
+
+
+def monthly(b, pattern):
+    """{'YYYY-MM': (value, status)} for the row whose label matches, from every sheet (later sheets win)."""
+    import xlrd  # noqa: PLC0415
+    wb = xlrd.open_workbook(file_contents=b)
+    rx = re.compile(rf"^(?:[IVX]+\.\s*)?{pattern}(?:\s*\(.*\))?\s*[\d)*¹²³]*$", re.I)
+    out = {}
+    for sh in wb.sheets():
+        cols = month_cols(sh, wb)
+        if not cols:
+            continue
+        row = next((r for r in range(sh.nrows) for c in range(min(4, sh.ncols))
+                    if isinstance(sh.cell_value(r, c), str) and rx.match(sh.cell_value(r, c).strip())), None)
+        if row is None:
+            continue
+        for c, (m, st) in cols.items():
+            v = sh.cell_value(row, c)
+            if isinstance(v, float):
+                out[m] = (v, st)
+    return out
 
 
 def by_partner(table, total):
     b, lm = seki.download(table)
-    got = {k: seki_monthly(b, find(p)) for k, p in PARTNERS.items()}
-    got["total"] = seki_monthly(b, find(total))
+    got = {k: monthly(b, p) for k, p in PARTNERS.items()}
+    got["total"] = monthly(b, total)
     return got, lm, b
 
 
@@ -66,7 +131,7 @@ def update(force=False, **_):
     errors, warnings = [], []
 
     # ---- trade by partner, monthly (US$ thousand -> million)
-    flows, stamps, raws = {}, {}, {}
+    flows, stamps, raws, status = {}, {}, {}, {"exports": {}, "imports": {}}
     for flow, table, total in (("exports", "5_11", r"jumlah,? fob"), ("imports", "5_20", r"jumlah,? cif")):
         got, stamps[flow], raws[table] = by_partner(table, total)
         miss = [k for k, v in got.items() if len(v) < 60]
@@ -76,7 +141,7 @@ def update(force=False, **_):
         months = sorted(set(got["total"]))
         out = {}
         for m in months:
-            v = {k: got[k].get(m) for k in got}
+            v = {k: got[k][m][0] if m in got[k] else None for k in got}
             if any(x is None for x in v.values()):
                 continue
             rest_asia = v["asia"] - v["asean"] - v["japan"] - v["china"]
@@ -86,6 +151,7 @@ def update(force=False, **_):
             out[m] = {"us": v["us"], "china": v["china"], "asean": v["asean"], "eu": v["eu"], "japan": v["japan"],
                       "rest_asia": rest_asia, "row": row, "total": v["total"]}
             out[m] = {k: x / 1000 for k, x in out[m].items()}
+            status[flow][m] = got["total"][m][1]
         flows[flow] = out
     if errors:
         raise CheckFailed(errors[:12])
@@ -100,8 +166,9 @@ def update(force=False, **_):
             ago = f"{int(m[:4]) - 1}{m[4:]}"
             for k in PLABEL:
                 v, a = flows[flow][m][k], flows[flow].get(ago, {}).get(k)
+                st = status["exports"].get(m, "") or status["imports"].get(m, "") if flow == "balance" else status[flow].get(m, "")
                 trade.append({"date": f"{m}-01", "flow": flow, "partner": k, "label": PLABEL[k], "value": round(v, 3),
-                              "yoy": "" if flow == "balance" or not a or a <= 0 else round((v / a - 1) * 100, 3)})
+                              "yoy": "" if flow == "balance" or not a or a <= 0 else round((v / a - 1) * 100, 3), "status": st})
 
     # ---- balance of payments, quarterly (V.1)
     bop, lm1, b1, seen = seki_quarterly("5_1", set(BOP) | set(EXTRA))
@@ -145,7 +212,7 @@ def update(force=False, **_):
 
     # ---- reserves, monthly (V.9), and months of imports (calculated)
     b9, lm9 = seki.download("5_9")
-    res = seki_monthly(b9, find(r"total"))
+    res = {m: v for m, (v, _) in monthly(b9, r"total").items()}
     if len(res) < 60:
         errors.append(f"V.9 reserves: {len(res)} months read")
     imports = {m: flows["imports"][m]["total"] for m in flows["imports"]}
@@ -184,7 +251,8 @@ def update(force=False, **_):
     write_release(OUT, {"code": code, "label": label, "seki_v1": lm1, "seki_v9": lm9, "seki_v11": stamps["exports"], "seki_v20": stamps["imports"]}, warnings,
                   len(trade) + len(table) + len(reserves), {"fingerprint": fp, "long_rows": nlong, "trade": lt, "bop": lq, "reserves": lr, "sheets": seen})
     x, im = flows["exports"][lt], flows["imports"][lt]
+    cov = [r for r in reserves if r["cover_months"] != ""][-1]
     return {"updated": True, "code": code, "warnings": warnings,
             "summary": f"trade {months[0]}..{lt}: exports {x['total']:,.0f}, imports {im['total']:,.0f} US$ mn; exports by partner {json.dumps({k: round(v) for k, v in x.items()})}; "
                        f"BoP {min(bop[1])}..{lq}: CA {bop[1][lq][0]:,.0f}, goods {bop[2][lq][0]:,.0f}, services {bop[17][lq][0]:,.0f}; "
-                       f"reserves {min(res)}..{lr} {res[lr]:,.0f}, cover {reserves[-1]['cover_months']} months | {seen}"}
+                       f"reserves {min(res)}..{lr} {res[lr]:,.0f}, cover {cov['cover_months']} months ({cov['date'][:7]}) | {seen}"}
