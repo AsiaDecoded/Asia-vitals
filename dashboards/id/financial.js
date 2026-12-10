@@ -418,6 +418,51 @@
     });
   })();
 
+  // Foreign investors' net share purchases on the Indonesia Stock Exchange, monthly, Rp trillion (Rp billion / 1,000;
+  // Bank Indonesia SSKI Table 14, from Indonesia Stock Exchange and OJK data). As published.
+  function eqfChart() {
+    const box = document.getElementById('x-eqf-chart');
+    const D = dash.data('id_equity_flow');
+    if (bad(D)) { J.fail(box); return; }
+    if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
+    let rows = D.data.filter((r) => r.net !== '' && r.net != null && isFinite(Number(r.net))).map((r) => ({ date: r.date, v: Number(r.net) / 1000 }));
+    rows = slice(rows, 'x-eqf');
+    if (!rows.length) { box.replaceChildren(); return; }
+    const H = J.H(box, 320), W = box.clientWidth, C = '#0C84FF', NAME = 'Net foreign purchases';
+    box.replaceChildren();
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const y = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.v)), Math.max(0, d3.max(rows, (r) => r.v))], [H - 24, 10]).nice();
+    const ticks = y.ticks(6), f0 = d3.format(',.0f');
+    const ml = J.textWidth(svg, ticks.map(f0)) + 10;
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
+      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
+    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(f0)));
+    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - 8]).padding(0.15);
+    // labels every 1, 2 or 5 years, counted from the first month shown (a year when that month is January)
+    const every = [1, 2, 5, 10].find((n) => x.step() * 12 * n >= 40) || 10;
+    const jan = rows[0].date.slice(5, 7) === '01';
+    const lab = (d) => (jan ? d.slice(0, 4) : `${MON[+d.slice(5, 7) - 1]} ’${d.slice(2, 4)}`);
+    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`)
+      .call(d3.axisBottom(x).tickValues(rows.filter((r, i) => i % (12 * every) === 0).map((r) => r.date)).tickSize(0).tickFormat(lab)));
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date)).attr('width', x.bandwidth())
+      .attr('y', (r) => y(Math.max(0, r.v))).attr('height', (r) => Math.abs(y(r.v) - y(0))).attr('fill', C);
+    const lg = document.getElementById('x-eqf-legend');
+    if (lg) {
+      const sp = document.createElement('span'), mk = document.createElement('span');
+      mk.className = 'sw'; mk.style.background = C; sp.append(mk, document.createTextNode(NAME)); lg.replaceChildren(sp);
+    }
+    const card = document.getElementById('x-eqf'), tip = J.tip(card), f1 = d3.format('+,.1f');
+    svg.append('rect').attr('x', ml).attr('width', W - 8 - ml).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx] = d3.pointer(ev);
+        const r = rows[Math.max(0, Math.min(rows.length - 1, Math.floor((mx - ml) / x.step())))];
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, `${MON[+r.date.slice(5, 7) - 1]} ${r.date.slice(0, 4)}`, [[C, NAME, f1(r.v)]], ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+  }
+
+  J.drawing('x-eqf-chart', eqfChart);
   J.drawing('x-daily-chart', dailyChart);
   J.drawing('x-monthly-chart', monthlyChart);
   J.drawing('x-epi-chart', () => episodeChart());
