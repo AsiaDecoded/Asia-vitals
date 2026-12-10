@@ -305,7 +305,7 @@
       if (open) ytd = open.t;
       return { ...s, suf: '%', rows };
     });
-    const unit = A ? (ytd ? `% y/y (YTD: ${ytd})` : '% y/y') : '% y/y, 3-month moving average';
+    const unit = A ? '% y/y' : '% y/y, 3-month moving average';
     // the series are chosen in the "Series" dropdown (any combination); the legend is a colour key of the chosen ones
     const off = J.state.extOff['e-val'];
     document.querySelectorAll('#e-val-dd input[data-k]').forEach((x) => { x.checked = !off[x.dataset.k]; });
@@ -340,7 +340,7 @@
         const last = bal[bal.length - 1].date, Y = last.slice(0, 4), M = +last.slice(5, 7);
         if (!rows.some((r) => r.date.slice(0, 4) === Y)) { ytd = `Jan–${MON[M - 1]} ${Y}`; rows.push({ date: `${Y}-01-01`, v: d3.sum(bal.filter((r) => r.date.slice(0, 4) === Y), (r) => r.v), h: true, t: ytd }); }
       }
-      chart('e-tb', { off: 'e-tb-a', unit: ytd ? `US$ bn (YTD: ${ytd})` : 'US$ bn', zero: true, a: true, aria: 'Goods trade balance, annual', series: [
+      chart('e-tb', { off: 'e-tb-a', unit: 'US$ bn', zero: true, a: true, aria: 'Goods trade balance, annual', series: [
         { key: 'a', name: 'Annual', color: BLUE, bar: true, dec: 1, rows }] });
       return;
     }
@@ -408,7 +408,7 @@
         if (h) open = h.t;
         return { ...s, suf: '%', rows };
       });
-      chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}${open ? ` (YTD: ${open})` : ''}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
+      chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
         aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
       return;
     }
@@ -468,7 +468,7 @@
     }
     const smooth = (r) => (A ? r : ma3(r));
     if (view === 'gb') {
-      chart('e-com', { off: 'e-com-gb', unit: A ? `% y/y, export ${w}${ytd ? ` (YTD: ${ytd})` : ''}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
+      chart('e-com', { off: 'e-com-gb', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
         aria: `Growth of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s) => ({ ...s, suf: '%', rows: smooth(rows[s.key]) })) });
       return;
     }
@@ -549,7 +549,7 @@
     }
     const sm = (r) => (A ? r : ma3(r));
     const what = view === 'V' ? 'volume' : 'value';
-    const out = A ? (ytd ? ` (YTD: ${ytd})` : '') : '';
+    const out = '';      // the year-to-date months are in the hover, not in the unit label
     const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) };
     if (mode === 's') {
       chart('e-imp', { off: 'e-imp', unit: `% of total import ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of import ${what} by use of goods`,
