@@ -397,8 +397,8 @@
 
   // Imports by use: each group's contribution to total import growth (percentage points; calculated: the change in
   // the group over the year / total imports a year earlier), stacked, with total growth as a line. Total imports are
-  // BPS's own total (the series of the first chart); "Unallocated" is that total less the three groups, which is not
-  // zero only where BPS revised a month's total after the bulletin last printed its split. Views: 3mma (3-month moving
+  // BPS's own total (the series of the first chart), so the bars fall short of the line where BPS revised a month's
+  // total after the bulletin last printed its split (five months; see the note). Views: 3mma (3-month moving
   // average of the monthly contributions, US$ values), Annual (US$ values: BPS's annual figures by use; the current
   // year to date against the same months a year earlier, outlined) and Annual volume (thousand tonnes). All BPS
   // (dataset id_trade_bps).
@@ -413,15 +413,13 @@
     if (!ready('e-imp', B)) return;
     const view = J.state.eImp.view, A = view !== '3';
     J.state.annual['e-imp'] = A;
-    const rows = { total: [], rest: [] };
+    const rows = { total: [] };
     USE.forEach((u) => { rows[u.key] = []; });
     let ytd = '';
     // one period: the groups now and a year earlier (cur, prev) and total imports now and a year earlier (T, Tp)
     const push = (date, cur, prev, T, Tp, extra) => {
       if (!cur || !prev || !(Tp > 0) || T == null) return;
-      let s = 0, sp = 0;
-      USE.forEach((u) => { rows[u.key].push({ date, v: ((cur[u.key] - prev[u.key]) / Tp) * 100, ...extra }); s += cur[u.key]; sp += prev[u.key]; });
-      rows.rest.push({ date, v: (((T - s) - (Tp - sp)) / Tp) * 100, ...extra });
+      USE.forEach((u) => { rows[u.key].push({ date, v: ((cur[u.key] - prev[u.key]) / Tp) * 100, ...extra }); });
       rows.total.push({ date, v: (T / Tp - 1) * 100, ...extra });
     };
     // all three groups at a key of the maps in at, or null
@@ -452,8 +450,7 @@
     const unit = `% y/y and contributions in percentage points, import ${what}${A ? (ytd ? ` (outlined: ${ytd})` : '') : ', 3-month moving average'}`;
     chart('e-imp', { off: 'e-imp', unit, zero: true, a: A, aria: `Contributions to import ${what} growth by use of goods`,
       series: USE.map((u, i) => ({ ...u, bar: true, z: i, suf: ' pp', rows: sm(rows[u.key]) }))
-        .concat([{ key: 'rest', name: 'Unallocated', color: '#ADB5BD', bar: true, z: 9, suf: ' pp', rows: sm(rows.rest) },
-          { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) }]) });
+        .concat([{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) }]) });
   }
   { const el = document.getElementById('e-imp-seg');
     if (el) el.addEventListener('click', (e) => {
