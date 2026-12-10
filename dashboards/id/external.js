@@ -1,6 +1,7 @@
 // External tab.
 //   e-val   goods exports (fob) and imports (cif), % y/y, monthly: BPS's US$ values (dataset id_trade_bps, series
-//           exports_total and imports_total); y/y calculated here.
+//           exports_total and imports_total); y/y and its 3-month moving average (toggle) calculated here.
+//           Annual view (toggle): the twelve monthly values of each year summed, then y/y (calculated).
 //   e-vol   export and import volumes, % y/y, monthly: BPS's volumes in thousand tonnes (same dataset, series
 //           exports_total_vol and imports_total_vol); y/y and its 3-month moving average (toggle) calculated here.
 //           Annual view (toggle): BPS's annual tables (series exports_vol_annual and imports_vol_annual); the
@@ -232,40 +233,45 @@
     return true;
   };
 
+  J.state.annual = J.state.annual || {};      // cards showing an annual view: their slider label names years
+  // full calendar years of a monthly series, summed (calculated): [{date: 'YYYY-01-01', v}]
+  const years = (ms) => { const by = new Map(); ms.forEach((r) => { const y = r.date.slice(0, 4), a = by.get(y) || { n: 0, v: 0 }; a.n += 1; a.v += r.v; by.set(y, a); }); return Array.from(by).filter(([, a]) => a.n === 12).map(([y, a]) => ({ date: `${y}-01-01`, v: a.v })); };
   function valChart() {
     const B = bps();
     if (!ready('e-val', B)) return;
+    J.state.annual['e-val'] = J.state.eMa['e-val'] === 'A';
+    // annual view: each year's twelve monthly values summed, then y/y (calculated)
+    if (J.state.annual['e-val']) { annual('e-val', years(B.exports_total || []), years(B.imports_total || []), B.exports_total || [], B.imports_total || [], 'Goods exports and imports, annual growth'); return; }
     growth('e-val', pick(B.exports_total || [], 'yoy'), pick(B.imports_total || [], 'yoy'), 'Goods exports and imports');
   }
-
-  J.state.annual = J.state.annual || {};      // cards showing an annual view: their slider label names years
   function volChart() {
     const B = bps();
     if (!ready('e-vol', B)) return;
     J.state.annual['e-vol'] = J.state.eMa['e-vol'] === 'A';
-    if (J.state.annual['e-vol']) { annualVol(B); return; }
+    // annual view: BPS's annual tables (thousand tonnes), then y/y (calculated)
+    if (J.state.annual['e-vol']) { annual('e-vol', B.exports_vol_annual || [], B.imports_vol_annual || [], B.exports_total_vol || [], B.imports_total_vol || [], 'Goods export and import volumes, annual growth'); return; }
     growth('e-vol', pick(B.exports_total_vol || [], 'yoy'), pick(B.imports_total_vol || [], 'yoy'), 'Goods export and import volumes');
   }
-
-  // Annual view of the volume chart (toggle): BPS's annual tables (thousand tonnes), y/y calculated; the latest year, if BPS has not published
-  // it yet, is the year to date from the monthly series against the same months a year earlier (hollow marker).
-  function annualVol(B) {
+  // Annual view (toggle): y/y of annual levels xa and ma ([{date, v}]); a year not yet in them is shown as the year
+  // to date from the monthly series xm and mm against the same months a year earlier (hollow marker).
+  function annual(id, xa, ma, xm, mm, aria) {
     let ytd = '';
-    const ser = (ann, mon) => {
-      const rows = pick(B[ann] || [], 'yoy'), ms = B[mon] || [];
+    const ser = (ann, ms) => {
+      const at = new Map(ann.map((r) => [+r.date.slice(0, 4), r.v]));
+      const rows = ann.filter((r) => at.get(+r.date.slice(0, 4) - 1) > 0).map((r) => ({ date: r.date, v: (r.v / at.get(+r.date.slice(0, 4) - 1) - 1) * 100 }));
       if (ms.length && rows.length) {
         const last = ms[ms.length - 1].date, Y = +last.slice(0, 4), M = +last.slice(5, 7);
         const sum = (y) => { const v = ms.filter((r) => +r.date.slice(0, 4) === y && +r.date.slice(5, 7) <= M); return v.length === M ? d3.sum(v, (r) => r.v) : null; };
         const a = sum(Y), b = sum(Y - 1);
-        if (!(B[ann] || []).some((r) => +r.date.slice(0, 4) === Y) && a != null && b > 0) {
+        if (!at.has(Y) && a != null && b > 0) {
           ytd = `Jan–${MON[M - 1]} ${Y}`;
           rows.push({ date: `${Y}-01-01`, v: (a / b - 1) * 100, h: true, t: ytd });
         }
       }
       return rows;
     };
-    const x = ser('exports_vol_annual', 'exports_total_vol'), m = ser('imports_vol_annual', 'imports_total_vol');
-    chart('e-vol', { unit: ytd ? `% y/y (open markers: ${ytd})` : '% y/y', zero: true, a: true, aria: 'Goods export and import volumes, annual growth', series: [
+    const x = ser(xa, xm), m = ser(ma, mm);
+    chart(id, { unit: ytd ? `% y/y (open markers: ${ytd})` : '% y/y', zero: true, a: true, aria, series: [
       { key: 'x', name: 'Exports', color: BLUE, suf: '%', rows: x },
       { key: 'm', name: 'Imports', color: RED, suf: '%', rows: m }] });
   }
