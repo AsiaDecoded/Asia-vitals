@@ -408,6 +408,14 @@
         if (h) open = h.t;
         return { ...s, suf: '%', rows };
       });
+      // non-oil and gas less coal: BPS publishes no monthly coal series, so this line is Bank Indonesia's own
+      // non-oil-and-gas total less its coal (with lignite), one source throughout; it ends a month before the BPS lines
+      const xc = Array.from((G.bi_total || new Map()).keys()).sort().filter((m) => G.bi_coal && G.bi_coal.has(m)).map((m) => ({ date: `${m}-01`, v: G.bi_total.get(m) - G.bi_coal.get(m) }));
+      if (xc.length) {
+        const at = new Map(xc.map((r) => [mi(r.date), r.v]));
+        const yoy = xc.filter((r) => at.get(mi(r.date) - 12) > 0).map((r) => ({ date: r.date, v: (r.v / at.get(mi(r.date) - 12) - 1) * 100 }));
+        series.push({ key: 'xcoal', name: 'Non-oil & gas ex-coal', color: '#FFC000', suf: '%', rows: A ? annualRows(years(xc), xc) : ma3(yoy) });
+      }
       chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3mma`, zero: true, a: A,
         aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
       return;
