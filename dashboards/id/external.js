@@ -402,7 +402,7 @@
         rows.other.push({ date: `${y}-01-01`, v: ((T - d3.sum(part, ([, v]) => v)) / T) * 100, ...extra });
       }
       chart('e-com', { off: 'e-com-s', unit: `% of non-oil and gas export ${w}${open ? ` (YTD: ${open})` : ''}`, zero: true, cap: 100, a: true,
-        aria: `Shares of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s) => ({ ...s, bar: true, z: s.key === 'other' ? 0 : 1, suf: '%', rows: rows[s.key] })) });
+        aria: `Shares of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s, i) => ({ ...s, bar: true, z: i, suf: '%', rows: rows[s.key] })) });      // stacked in legend order: coal at the bottom, others on top
       return;
     }
     const months = Array.from(tot.keys()).sort();
