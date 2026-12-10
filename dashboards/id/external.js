@@ -88,8 +88,8 @@
   J.state.eMa = J.state.eMa || {};      // view of the trade growth chart: m (monthly), 3 (3-month average), A (annual)
 
   J.state.extOff = J.state.extOff || {};
-  // tick-box legend; groups ([[label, [keys]]]) puts the items in labelled rows
-  function legend(id, series, off, draw, groups) {
+  // tick-box legend; groups ([[label, [keys]]]) puts the items in labelled rows; plain: a colour key with no tick boxes
+  function legend(id, series, off, draw, groups, plain) {
     const lg = document.getElementById(`${id}-legend`);
     if (!lg) return;
     lg.replaceChildren();
@@ -101,6 +101,13 @@
       keys.forEach((k) => { rowOf[k] = row; });
     });
     series.forEach((s) => {
+      if (plain) {      // a colour key only (the series are chosen elsewhere, in a dropdown): dot and name, no tick box
+        const k = document.createElement('span'); k.className = 'ad-lgi';
+        const d = document.createElement('span'); d.className = 'dot'; d.style.background = s.color; d.style.width = '10px'; d.style.height = '10px';
+        k.append(d, document.createTextNode(s.name));
+        (rowOf[s.key] || lg).appendChild(k);
+        return;
+      }
       const on = !off[s.key];
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
       b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
@@ -118,7 +125,7 @@
     const box = document.getElementById(`${id}-chart`);
     if (!box) return;
     const off = J.state.extOff[o.off || id] || (J.state.extOff[o.off || id] = {});
-    legend(id, o.series.filter((s) => !s.nolegend), off, `${id}-chart`, o.groups);
+    legend(id, o.series.filter((s) => !s.nolegend), off, `${id}-chart`, o.groups, o.plain);
     const periods = Array.from(new Set(o.series.flatMap((s) => s.rows.map((r) => r.date)))).sort().map((date) => ({ date }));
     const win = J.slice(periods, id);
     box.replaceChildren();
@@ -299,12 +306,10 @@
       return { ...s, suf: '%', rows };
     });
     const unit = A ? (ytd ? `% y/y (YTD: ${ytd})` : '% y/y') : '% y/y, 3-month moving average';
-    // the series are chosen in the "Series" dropdown (any combination); the legend lists the chosen ones, and
-    // unticking one there takes it off the chart and unticks it in the dropdown
+    // the series are chosen in the "Series" dropdown (any combination); the legend is a colour key of the chosen ones
     const off = J.state.extOff['e-val'];
     document.querySelectorAll('#e-val-dd input[data-k]').forEach((x) => { x.checked = !off[x.dataset.k]; });
-    chart('e-val', { unit, zero: true, a: A, aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series: series.filter((s) => !off[s.key]) });
-    if (!series.some((s) => !off[s.key])) { legend('e-val', [], off, 'e-val-chart'); const box = document.getElementById('e-val-chart'); if (box) box.replaceChildren(); }
+    chart('e-val', { unit, zero: true, a: A, plain: true, aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series: series.filter((s) => !off[s.key]) });
   }
   { const dd = document.getElementById('e-val-dd');
     if (dd) {
