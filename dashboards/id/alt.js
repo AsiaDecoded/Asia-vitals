@@ -34,7 +34,7 @@
 
   // How each monthly series becomes a quarter: sum (volumes), avg (indices), last (real credit growth, a stock),
   // one (unemployment: the quarter's survey month).
-  const AGG = { air: 'sum', rail: 'sum', sea: 'sum', tourists: 'sum', motorcycles: 'sum', cars: 'sum', layoffs: 'sum',
+  const AGG = { air: 'sum', rail: 'sum', sea: 'sum', tourists: 'sum', dom_tourists: 'sum', motorcycles: 'sum', cars: 'sum', layoffs: 'sum',
     retail: 'avg', confidence: 'avg', credit_real: 'last', unemployment: 'one', wages_real: 'one',
     ip: 'avg', imports_raw: 'sum', loans_real: 'last', m2: 'last',
     imports_cap: 'sum', cement: 'sum', cv: 'sum', trucks: 'sum', invest: 'one' };
