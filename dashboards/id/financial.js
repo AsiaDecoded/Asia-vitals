@@ -419,7 +419,7 @@
   })();
 
   // Foreign investors' net share purchases on the Indonesia Stock Exchange (Bank Indonesia SSKI Table 14, from
-  // Indonesia Stock Exchange and OJK data), US$ million: converted in the pipeline at each month's average rupiah rate
+  // Indonesia Stock Exchange and OJK data), US$ billion (the pipeline's US$ million / 1,000): converted in the pipeline at each month's average rupiah rate
   // (BIS). Monthly, or annual (months added up; before 2021 the annual total at the year's average rate; the year in
   // progress is YTD).
   J.state.xEqf = J.state.xEqf || 'M';
@@ -430,7 +430,7 @@
     if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
     const A = J.state.xEqf === 'A';
     let rows = D.data.filter((r) => (r.freq || 'M') === (A ? 'A' : 'M') && r.net_usd !== '' && r.net_usd != null && isFinite(Number(r.net_usd)))
-      .map((r) => ({ date: String(r.date).slice(0, 10), v: Number(r.net_usd), ytd: r.status === 'YTD' ? r.ytd || 'YTD' : '' }));
+      .map((r) => ({ date: String(r.date).slice(0, 10), v: Number(r.net_usd) / 1000, ytd: r.status === 'YTD' ? r.ytd || 'YTD' : '' }));
     (J.state.annual = J.state.annual || {})['x-eqf'] = A;   // the slider label names years in the annual view
     rows = slice(rows, 'x-eqf');
     if (!rows.length) { box.replaceChildren(); return; }
@@ -438,7 +438,7 @@
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
     const y = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.v)), Math.max(0, d3.max(rows, (r) => r.v))], [H - 24, 10]).nice();
-    const ticks = y.ticks(6), f0 = d3.format(',.0f');
+    const ticks = y.ticks(6), f0 = y.tickFormat(6);
     const ml = J.textWidth(svg, ticks.map(f0)) + 10;
     svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
       .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
@@ -458,7 +458,7 @@
       const sp = document.createElement('span'), mk = document.createElement('span');
       mk.className = 'sw'; mk.style.background = C; sp.append(mk, document.createTextNode(NAME)); lg.replaceChildren(sp);
     }
-    const card = document.getElementById('x-eqf'), tip = J.tip(card), f1 = d3.format('+,.0f');
+    const card = document.getElementById('x-eqf'), tip = J.tip(card), f1 = d3.format('+,.2f');
     svg.append('rect').attr('x', ml).attr('width', W - 8 - ml).attr('height', H).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
         const [mx] = d3.pointer(ev);
