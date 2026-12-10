@@ -325,13 +325,13 @@
     const card = document.getElementById('e-pie'), tip = J.tip(card);
     const pie = d3.pie().sort(null).value((d) => d.v);
     const labels = [];
-    [[rings[0], 0.42 * R, 0.68 * R], [rings[1], 0.72 * R, R]].forEach(([rg, r0, r1]) => {
+    // labels inside the slices: every share of 3% or more in the outer ring (the latest period), 7% or more in the inner
+    [[rings[0], 0.42 * R, 0.68 * R, 7], [rings[1], 0.72 * R, R, 3]].forEach(([rg, r0, r1, min]) => {
       const arc = d3.arc().innerRadius(r0).outerRadius(r1);
       g.append('g').selectAll('path').data(pie(rg.parts)).join('path').attr('d', arc).attr('fill', (d) => d.data.color).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1)
         .on('mousemove', (ev, d) => { const cr = card.getBoundingClientRect(); J.showTip(card, tip, rg.period, [[d.data.color, `${d.data.name}: `, `${d3.format('.1f')(d.data.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top); })
         .on('mouseleave', () => { tip.style.display = 'none'; });
-      // shares of 7% or more are labelled inside their slice
-      pie(rg.parts).filter((d) => d.data.v >= 7).forEach((d) => { const [x, y] = arc.centroid(d); labels.push({ x, y, t: d3.format('.0f')(d.data.v), dark: LIGHT.includes(d.data.color) }); });
+      pie(rg.parts).filter((d) => d.data.v >= min).forEach((d) => { const [x, y] = arc.centroid(d); labels.push({ x, y, t: d3.format('.0f')(d.data.v), dark: LIGHT.includes(d.data.color) }); });
     });
     const tx = g.append('g').attr('text-anchor', 'middle').attr('pointer-events', 'none');
     labels.forEach((l) => tx.append('text').attr('x', l.x).attr('y', l.y).attr('dy', '0.35em').attr('data-c', l.dark ? INK : '#FFFFFF').text(l.t));
