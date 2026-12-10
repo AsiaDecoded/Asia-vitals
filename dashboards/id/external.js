@@ -190,23 +190,23 @@
     const px = (d) => m.l + ((mi(d) - i0) / step) * bw + (bars.length ? bw / 2 : 0);
     const yearPx = (yy) => m.l + ((yy * 12 - i0) / step) * bw;
     const y0 = +d0.slice(0, 4) + (d0.slice(5, 7) === '01' ? 0 : 1), y1 = +d1.slice(0, 4);
-    const pxYear = (12 / step) * bw, every = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const pxYear = (12 / step) * bw;
+    let every = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
-    // annual views: a year shown as the year to date (rows with h) is labelled "YTD", always; a regular year label
-    // that would collide with it is dropped (never the first label)
+    // annual views: a year shown as the year to date (rows with h) is labelled "YTD", always. The label step is then
+    // the smallest one, of at least the usual gap, that lands on both the first year and YTD, so the labels are evenly
+    // spaced; where no step does (the span is a prime number of years), a regular label that would collide with YTD
+    // is dropped (never the first label)
     const part = new Set(o.a ? ser.flatMap((s) => s.rows.filter((r) => r.h).map((r) => +r.date.slice(0, 4))) : []);
+    if (part.has(y1) && (y1 - y0) % every !== 0) {
+      const even = d3.range(Math.max(1, Math.ceil(40 / pxYear)), 13).find((k) => (y1 - y0) % k === 0 && k < y1 - y0);
+      if (even) every = even;
+    }
     const ticks = d3.range(y0, y1 + 1).map((yy) => ({ yy, ytd: part.has(yy),
       // annual bars: the tick and label sit under the middle of the year's bar
       p: yearPx(yy) + (o.a && bars.length ? bw / 2 : 0), major: part.has(yy) || (yy - y0) % every === 0 })).filter((k) => k.p <= W - m.r + 0.5);
     ticks.filter((k) => k.ytd).forEach((k) => ticks.forEach((q) => { if (!q.ytd && q.major && q.yy !== y0 && Math.abs(q.p - k.p) < 40) q.major = false; }));
-    // the first position always carries a label: where the window opens after January, its year goes at the left
-    // edge and a regular label that would collide with it is dropped
-    if (!o.a && d0.slice(5, 7) !== '01') {
-      const p0 = m.l + (bars.length ? bw / 2 : 0);
-      ticks.forEach((q) => { if (q.major && !q.ytd && Math.abs(q.p - p0) < 40) q.major = false; });
-      ticks.unshift({ yy: +d0.slice(0, 4), p: p0, major: true });
-    }
     ticks.forEach((k) => {
       xa.append('line').attr('x1', k.p).attr('x2', k.p).attr('y2', k.major ? 5 : 2.5).attr('stroke', INK);
       if (k.major) xa.append('text').attr('x', k.p).attr('y', 17).attr('text-anchor', 'middle').text(k.ytd ? 'YTD' : k.yy);
