@@ -1,4 +1,1048 @@
 date,measure,group,label,unit,value
+2005-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,289.563
+2005-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,319.702
+2005-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,3749.755
+2005-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,4938.29
+2005-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,204.084
+2005-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,167.629
+2005-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4227.668
+2005-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5113.29
+2005-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,218.677
+2005-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,282.421
+2005-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4499.525
+2005-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5529.56
+2005-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,364.04
+2005-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,374.213
+2005-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,3915.477
+2005-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5304.715
+2005-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,185.154
+2005-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,416.679
+2005-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5042.81
+2005-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6010.716
+2005-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,481.883
+2005-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,409.851
+2005-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4016.211
+2005-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5694.923
+2005-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,361.576
+2005-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,239.694
+2005-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4296.906
+2005-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5529.229
+2005-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,384.592
+2005-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,499.07
+2005-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,3813.657
+2005-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5377.55
+2005-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,570.59
+2005-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,439.311
+2005-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4086.761
+2005-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5702.282
+2005-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,320.459
+2005-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,226.421
+2005-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4799.238
+2005-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6114.894
+2005-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,368.619
+2005-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,573.341
+2005-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,3724.908
+2005-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5265.409
+2005-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,429.41
+2005-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,468.646
+2005-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4539.881
+2005-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6171.613
+2006-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,547.745
+2006-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,400.519
+2006-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4324.719
+2006-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5978.869
+2006-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,402.251
+2006-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,359.683
+2006-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4686.457
+2006-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5914.949
+2006-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,368.882
+2006-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,304.048
+2006-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4650.359
+2006-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,5857.436
+2006-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,548.938
+2006-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,408.053
+2006-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4784.904
+2006-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6270.571
+2006-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,540.756
+2006-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,443.982
+2006-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4804.673
+2006-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6434.39
+2006-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,444.112
+2006-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,302.476
+2006-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5286.41
+2006-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6855.634
+2006-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,567.739
+2006-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,555.681
+2006-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5412.459
+2006-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6914.631
+2006-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,533.506
+2006-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,229.041
+2006-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5362.886
+2006-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7146.258
+2006-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,566.127
+2006-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,536.016
+2006-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5563.125
+2006-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7559.655
+2006-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,541.768
+2006-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,655.607
+2006-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4827.984
+2006-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6861.268
+2006-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,519.456
+2006-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,249.397
+2006-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5224.652
+2006-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6923.964
+2006-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,608.432
+2006-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,642.785
+2006-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5526.364
+2006-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7860.153
+2007-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,618.847
+2007-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,271.025
+2007-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5124.355
+2007-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6931.19
+2007-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,635.752
+2007-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,519.783
+2007-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5172.391
+2007-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6956.784
+2007-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,576.212
+2007-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,399.61
+2007-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5923.327
+2007-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7794.143
+2007-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,574.874
+2007-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,650.595
+2007-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5534.891
+2007-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7560.263
+2007-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,482.484
+2007-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,440.564
+2007-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6076.975
+2007-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8000.016
+2007-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,540.275
+2007-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,671.8
+2007-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5772.96
+2007-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7896.187
+2007-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,685.311
+2007-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,572.44
+2007-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5904.128
+2007-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8014.551
+2007-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,474.259
+2007-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,659.548
+2007-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6010.409
+2007-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7953.123
+2007-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,586.521
+2007-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,406.764
+2007-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5780.244
+2007-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7561.043
+2007-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,626.856
+2007-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1204.521
+2007-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5605.325
+2007-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8124.854
+2007-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,529.069
+2007-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,521.084
+2007-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6117.67
+2007-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7916.047
+2007-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,646.247
+2007-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1253.183
+2007-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5874.409
+2007-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8433.972
+2008-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,568.22
+2008-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1123.869
+2008-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6430.275
+2008-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8957.54
+2008-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,603.3
+2008-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,809.32
+2008-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6220.269
+2008-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8356.179
+2008-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,636.579
+2008-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1505.969
+2008-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6270.583
+2008-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9091.263
+2008-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,840.901
+2008-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,473.727
+2008-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6492.203
+2008-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8569.508
+2008-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,756.754
+2008-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1328.833
+2008-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6528.86
+2008-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9589.371
+2008-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,887.506
+2008-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1495.031
+2008-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6534.538
+2008-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9719.648
+2008-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1007.619
+2008-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,385.759
+2008-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7240.034
+2008-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9468.69
+2008-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,940.534
+2008-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,868.544
+2008-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6647.923
+2008-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9145.405
+2008-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,966.223
+2008-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,987.727
+2008-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7618.501
+2008-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10181.921
+2008-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1177.902
+2008-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1369.028
+2008-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6192.001
+2008-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9324.821
+2008-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,921.201
+2008-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,816.632
+2008-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5657.654
+2008-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8086.215
+2008-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,998.467
+2008-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,694.171
+2008-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5202.585
+2008-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7394.317
+2009-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,746.907
+2009-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,540.336
+2009-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4378.12
+2009-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6344.713
+2009-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,885.889
+2009-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,544.893
+2009-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4674.394
+2009-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,6712.829
+2009-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,898.752
+2009-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,601.414
+2009-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,4941.143
+2009-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7472.9
+2009-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,858.137
+2009-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,658.982
+2009-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5088.576
+2009-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7052.557
+2009-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1054.825
+2009-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1039.222
+2009-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5194.763
+2009-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8229.115
+2009-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1619.383
+2009-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,638.136
+2009-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5277.209
+2009-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8469.766
+2009-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1387.375
+2009-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,713.827
+2009-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5372.768
+2009-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8436.893
+2009-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1185.324
+2009-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1179.769
+2009-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5637.59
+2009-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8965.632
+2009-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1133.769
+2009-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,820.768
+2009-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5169.396
+2009-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8200.262
+2009-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1289.169
+2009-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1086.7
+2009-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6307.468
+2009-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9759.754
+2009-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1185.065
+2009-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,832.936
+2009-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5596.545
+2009-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8449.236
+2009-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1520.493
+2009-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1597.127
+2009-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6255.431
+2009-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10935.915
+2010-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1344.304
+2010-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,565.344
+2010-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5122.026
+2010-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,7839.476
+2010-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1348.624
+2010-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,805.257
+2010-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5330.741
+2010-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8417.847
+2010-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1520.672
+2010-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,928.524
+2010-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6556.196
+2010-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10334.993
+2010-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1399.697
+2010-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,600.508
+2010-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6217.918
+2010-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9089.752
+2010-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1277.285
+2010-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,788.746
+2010-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6180.511
+2010-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9500.573
+2010-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1510.298
+2010-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,864.754
+2010-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6327.915
+2010-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9724.497
+2010-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1505.434
+2010-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,804.863
+2010-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6384.1
+2010-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10078.726
+2010-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1529.803
+2010-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1708.549
+2010-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6715.325
+2010-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11120.49
+2010-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1391.289
+2010-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,950.138
+2010-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5752.666
+2010-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9464.553
+2010-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1469.003
+2010-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1535.021
+2010-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7204.994
+2010-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11270.796
+2010-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1650.791
+2010-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1693.153
+2010-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7121.043
+2010-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11721.897
+2010-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1854.03
+2010-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1645.284
+2010-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7582.88
+2010-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12743.78
+2011-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1711.717
+2011-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1341.98
+2011-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7344.884
+2011-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11390.146
+2011-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1676.696
+2011-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,953.27
+2011-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7143.917
+2011-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10942.209
+2011-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2018.013
+2011-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,507.532
+2011-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8350.126
+2011-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12183.85
+2011-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1901.51
+2011-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1290.349
+2011-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8082.176
+2011-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12338.761
+2011-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2217.298
+2011-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1983.945
+2011-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8290.712
+2011-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13771.777
+2011-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2350.072
+2011-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1845.042
+2011-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8203.053
+2011-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13838.779
+2011-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2427.956
+2011-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,712.656
+2011-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8276.344
+2011-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12931.174
+2011-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2422.578
+2011-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2014.525
+2011-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8317.238
+2011-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14071.254
+2011-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2314.138
+2011-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1382.72
+2011-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7830.766
+2011-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12724.804
+2011-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2644.778
+2011-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1224.379
+2011-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8007.54
+2011-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13187.378
+2011-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2581.107
+2011-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1945.134
+2011-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7283.83
+2011-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12878.488
+2011-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2658.72
+2011-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1508.324
+2011-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7620.579
+2011-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12783.408
+2012-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2160.292
+2012-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1612.618
+2012-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7487.021
+2012-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12323.543
+2012-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2113.861
+2012-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1315.213
+2012-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7819.805
+2012-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12503.939
+2012-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2528.415
+2012-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1744.548
+2012-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8277.923
+2012-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13460.537
+2012-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2383.555
+2012-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1422.9
+2012-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7639.61
+2012-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12602.28
+2012-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2476.586
+2012-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1090.736
+2012-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8473.056
+2012-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13212.279
+2012-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2154.897
+2012-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1085.994
+2012-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8152.815
+2012-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12333.07
+2012-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1967.418
+2012-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1934.079
+2012-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8081.059
+2012-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13075.101
+2012-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1861.682
+2012-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1325.681
+2012-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7094.58
+2012-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11145.023
+2012-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1900.216
+2012-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1734.703
+2012-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7884.982
+2012-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12909.045
+2012-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2143.704
+2012-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1223.33
+2012-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8087.599
+2012-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12625.975
+2012-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2279.84
+2012-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1798.28
+2012-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7801.66
+2012-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13078.28
+2012-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2277.805
+2012-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1397.046
+2012-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7686.231
+2012-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12505.975
+2013-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2129.747
+2013-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1703.248
+2013-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7570.244
+2013-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12465.493
+2013-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1913.804
+2013-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1418.481
+2013-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7479.607
+2013-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11801.469
+2013-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2263.08
+2013-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1084.755
+2013-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7772.169
+2013-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12205.118
+2013-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2195.959
+2013-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1187.749
+2013-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7643.978
+2013-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12241.06
+2013-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2266.109
+2013-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1480.382
+2013-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8207.241
+2013-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13090.475
+2013-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1945.091
+2013-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1485.717
+2013-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7737.425
+2013-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11998.949
+2013-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2053.24
+2013-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1022.69
+2013-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8388.807
+2013-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12681.235
+2013-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1784.859
+2013-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1108.911
+2013-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6232.555
+2013-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10293.062
+2013-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1748.05
+2013-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1393.88
+2013-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7581.868
+2013-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12312.107
+2013-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1848.143
+2013-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1302.825
+2013-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8277.021
+2013-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12974.239
+2013-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2106.097
+2013-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1934.893
+2013-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7595.257
+2013-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12931.425
+2013-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2104.987
+2013-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1394.995
+2013-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8316.514
+2013-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13506.171
+2014-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1740.929
+2014-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1194.37
+2014-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7932.093
+2014-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11919.535
+2014-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1790.218
+2014-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1476.014
+2014-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7983.396
+2014-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11903.144
+2014-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2032.365
+2014-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1720.442
+2014-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8140.441
+2014-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12522.429
+2014-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1844.946
+2014-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,840.846
+2014-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8423.989
+2014-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11744.289
+2014-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1866.588
+2014-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1645.223
+2014-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8345.248
+2014-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12517.759
+2014-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1730.54
+2014-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1583.415
+2014-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8684.598
+2014-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12728.089
+2014-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1730.73
+2014-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1635.43
+2014-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7658.962
+2014-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11695.305
+2014-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1587.339
+2014-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1292.305
+2014-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7981.483
+2014-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11916.981
+2014-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1687.049
+2014-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1365.799
+2014-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8391.497
+2014-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12731.835
+2014-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1490.779
+2014-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1833.142
+2014-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8677.468
+2014-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12969.593
+2014-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1680.702
+2014-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1482.679
+2014-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7497.229
+2014-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11584.546
+2014-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1635.844
+2014-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1391.881
+2014-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8259.983
+2014-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12307.221
+2015-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1515.38
+2015-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1253.825
+2015-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7710.172
+2015-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11319.242
+2015-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1371.797
+2015-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1162.221
+2015-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7175.556
+2015-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10461.015
+2015-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1692.069
+2015-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1264.163
+2015-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7802.543
+2015-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11664.628
+2015-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1491.764
+2015-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1519.535
+2015-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7936.923
+2015-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11641.603
+2015-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1339.719
+2015-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1281.912
+2015-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7605.588
+2015-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11335.743
+2015-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1255.049
+2015-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1536.525
+2015-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8201.428
+2015-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12063.659
+2015-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1296.745
+2015-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1211.775
+2015-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6563.432
+2015-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10068.791
+2015-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1270.354
+2015-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1158.187
+2015-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7591.976
+2015-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11205.737
+2015-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1190.975
+2015-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1216.133
+2015-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7637.747
+2015-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11120.952
+2015-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1205.609
+2015-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1307.427
+2015-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7486.379
+2015-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10729.061
+2015-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1155.977
+2015-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1135.897
+2015-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6636.472
+2015-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9646.574
+2015-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1218.597
+2015-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1354.951
+2015-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7023.723
+2015-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10683.831
+2016-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1093.157
+2016-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1053.634
+2016-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6488.314
+2016-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9389.698
+2016-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1038.244
+2016-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1051.452
+2016-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7334.564
+2016-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10230.601
+2016-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1145.578
+2016-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1005.132
+2016-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7628.923
+2016-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10567.413
+2016-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1016.283
+2016-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1131.038
+2016-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7743.564
+2016-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10590.523
+2016-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1082.577
+2016-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1042.853
+2016-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7758.717
+2016-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10626.153
+2016-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1106.658
+2016-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,957.748
+2016-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8635.272
+2016-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11840.543
+2016-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1062.026
+2016-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,940.987
+2016-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,5903.674
+2016-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,8559.105
+2016-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1223.488
+2016-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1116.23
+2016-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8081.182
+2016-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11565.967
+2016-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1252.319
+2016-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1125.548
+2016-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8017.675
+2016-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11504.106
+2016-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1368.879
+2016-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1449.047
+2016-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7837.534
+2016-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11660.885
+2016-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1533.793
+2016-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1737.708
+2016-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8074.411
+2016-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12416.745
+2016-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1640.338
+2016-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1746.29
+2016-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8063.776
+2016-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12601.903
+2017-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1644.235
+2017-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1965.103
+2017-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7799.924
+2017-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12146.363
+2017-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1336.142
+2017-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1741.132
+2017-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7903.51
+2017-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11441.782
+2017-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1771.189
+2017-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1797.846
+2017-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9028.099
+2017-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13215.604
+2017-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1714.625
+2017-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1573.983
+2017-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8187.79
+2017-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12270.351
+2017-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1660.761
+2017-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1653.448
+2017-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8942.146
+2017-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13090.717
+2017-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1392.417
+2017-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1388.739
+2017-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6968.151
+2017-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,10382.698
+2017-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1618.667
+2017-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1500.508
+2017-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8551.423
+2017-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12437.612
+2017-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1686.459
+2017-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1840.06
+2017-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9443.134
+2017-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13960.021
+2017-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1841.193
+2017-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1685.293
+2017-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8703.497
+2017-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13128.832
+2017-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1976.82
+2017-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1677.788
+2017-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9036.886
+2017-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13803.229
+2017-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1912.465
+2017-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1810.378
+2017-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9366.04
+2017-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14058.118
+2017-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1918.821
+2017-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1706.026
+2017-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8511.888
+2017-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13374.222
+2018-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1966.155
+2018-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1493.833
+2018-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8869.828
+2018-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13245.572
+2018-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1843.687
+2018-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1512.902
+2018-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8499.819
+2018-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12767.048
+2018-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2223.271
+2018-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1480.061
+2018-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9453.753
+2018-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14268.474
+2018-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1857.796
+2018-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1387.25
+2018-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9052.456
+2018-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13344.02
+2018-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1929.234
+2018-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1390.793
+2018-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,10131.098
+2018-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14618.078
+2018-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1992.491
+2018-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1342.361
+2018-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7093.759
+2018-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11332.057
+2018-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2268.562
+2018-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1591.522
+2018-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,10012.496
+2018-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14911.99
+2018-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1951.783
+2018-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1618.006
+2018-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9966.359
+2018-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14466.337
+2018-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1943.799
+2018-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1602.787
+2018-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9150.735
+2018-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13679.347
+2018-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2133.264
+2018-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1619.417
+2018-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9816.709
+2018-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14400.815
+2018-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1955.409
+2018-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1451.862
+2018-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9113.34
+2018-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13560.672
+2018-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1902.154
+2018-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1406.173
+2018-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8458.388
+2018-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12516.39
+2019-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1909.338
+2019-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1411.848
+2019-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8760.589
+2019-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12945.89
+2019-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1646.236
+2019-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1196.595
+2019-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8249.199
+2019-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11789.506
+2019-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2044.17
+2019-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1236.534
+2019-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9092.977
+2019-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13447.628
+2019-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1925.603
+2019-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1051.144
+2019-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8727.087
+2019-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12422.034
+2019-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2009.342
+2019-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1193.113
+2019-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9805.811
+2019-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13761.554
+2019-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1719.5
+2019-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1086.308
+2019-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7414.102
+2019-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11079.091
+2019-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1853.955
+2019-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1216.129
+2019-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9864.698
+2019-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13908.246
+2019-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1691.593
+2019-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1223.612
+2019-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9498.504
+2019-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13437.733
+2019-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1667.457
+2019-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1379.869
+2019-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9149.937
+2019-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13318.487
+2019-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1807.819
+2019-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1329.945
+2019-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9678.978
+2019-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14065.856
+2019-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1715.009
+2019-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1445.569
+2019-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8913.681
+2019-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12951.098
+2019-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1697.244
+2019-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1808.067
+2019-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8849.586
+2019-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13346.984
+2020-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1708.786
+2020-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1325.633
+2020-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9015.677
+2020-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12905.011
+2020-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1689.266
+2020-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1482.668
+2020-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8899.972
+2020-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13190.737
+2020-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1815.892
+2020-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1445.871
+2020-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8909.184
+2020-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13375.232
+2020-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1403.219
+2020-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1282.116
+2020-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7642.943
+2020-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11557.305
+2020-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1172.285
+2020-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1081.905
+2020-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,6777.272
+2020-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,9865.055
+2020-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1205.809
+2020-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1258.191
+2020-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,7957.272
+2020-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,11447.85
+2020-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1166.852
+2020-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1489.787
+2020-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8988.742
+2020-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13052.659
+2020-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1077.238
+2020-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1354.871
+2020-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,8917.286
+2020-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,12450.759
+2020-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1026.939
+2020-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1530.85
+2020-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9689.85
+2020-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13296.728
+2020-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1163.656
+2020-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1686.918
+2020-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9732.189
+2020-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,13773.756
+2020-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1424.356
+2020-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2102.032
+2020-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9844.09
+2020-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14497.626
+2020-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1585.174
+2020-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2349.408
+2020-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,10406.665
+2020-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,15508.707
+2021-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1759.985
+2021-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2139.646
+2021-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,9529.332
+2021-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14429.225
+2021-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1760.011
+2021-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1446.884
+2021-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,10328.859
+2021-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,14469.063
+2021-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1801.969
+2021-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2580.716
+2021-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,11905.351
+2021-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,17461.959
+2021-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1753.817
+2021-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2173.888
+2021-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,12411.529
+2021-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,17597.873
+2021-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2187.681
+2021-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2435.25
+2021-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,10447.806
+2021-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,15997.855
+2021-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2346.129
+2021-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1529.614
+2021-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,12188.754
+2021-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,17387.31
+2021-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2754.246
+2021-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2542.838
+2021-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,11781.249
+2021-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,18238.327
+2021-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2913.129
+2021-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,3657.914
+2021-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,12508.326
+2021-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20455.159
+2021-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3065.344
+2021-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2430.279
+2021-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,12849.449
+2021-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19773.214
+2021-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3877.714
+2021-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2988.494
+2021-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,12851.085
+2021-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21053.63
+2021-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,4062.065
+2021-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2072.583
+2021-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13965.859
+2021-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21501.476
+2021-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3223.13
+2021-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2476.792
+2021-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14377.926
+2021-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21269.607
+2022-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,1214.653
+2022-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2026.047
+2022-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13463.729
+2022-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,18341.678
+2022-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2931.294
+2022-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2026.07
+2022-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13270.275
+2022-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19510.908
+2022-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,4573.592
+2022-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2622.666
+2022-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,16276.532
+2022-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,25103.97
+2022-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,5228.157
+2022-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2471.184
+2022-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,16168.296
+2022-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,25741.421
+2022-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,4839.847
+2022-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,456.121
+2022-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13383.729
+2022-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19965.373
+2022-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,5151.802
+2022-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2890.051
+2022-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15060.799
+2022-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,24615.813
+2022-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,5460.341
+2022-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2940.995
+2022-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14284.835
+2022-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,24150.964
+2022-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,5092.302
+2022-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,3915.224
+2022-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15109.763
+2022-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,25697.1
+2022-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,5050.095
+2022-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2550.268
+2022-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14169.898
+2022-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,23592.464
+2022-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,5315.925
+2022-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,3012.375
+2022-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13812.859
+2022-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,23562.111
+2022-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,5096.203
+2022-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2482.537
+2022-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13791.861
+2022-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,22817.651
+2022-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,4563.96
+2022-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2235.454
+2022-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14045.958
+2022-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,22399.242
+2023-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,4209.984
+2023-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2049.134
+2023-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13351.919
+2023-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20820.818
+2023-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3930.459
+2023-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2068.715
+2023-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13129.42
+2023-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20116.732
+2023-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,4516.067
+2023-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1799.488
+2023-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14559.899
+2023-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,22206.335
+2023-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3946.21
+2023-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1461.498
+2023-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,11340.482
+2023-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,18057.211
+2023-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3753.514
+2023-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1559.244
+2023-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13749.566
+2023-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20375.289
+2023-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3306.391
+2023-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2390.791
+2023-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,12658.875
+2023-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19437.502
+2023-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3061.609
+2023-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2377.409
+2023-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13181.844
+2023-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19613.008
+2023-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2806.094
+2023-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2531.337
+2023-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13513.008
+2023-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20730.24
+2023-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2653.84
+2023-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1965.643
+2023-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13156.348
+2023-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19434.633
+2023-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3359.123
+2023-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2020.477
+2023-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13871.866
+2023-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20771.622
+2023-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3449.423
+2023-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2146.298
+2023-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13619.605
+2023-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20695.642
+2023-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3701.121
+2023-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1595.24
+2023-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13534.497
+2023-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20581.571
+2024-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3013.81
+2024-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1834.101
+2024-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13050.688
+2024-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19152.073
+2024-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3143.305
+2024-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1305.188
+2024-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,12165.087
+2024-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,18070.265
+2024-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3218.955
+2024-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1660.939
+2024-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14578.667
+2024-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21233.941
+2024-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3112.928
+2024-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1508.366
+2024-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,12288.574
+2024-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,18291.108
+2024-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3126.92
+2024-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1161.391
+2024-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14736.066
+2024-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20760.539
+2024-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3098.989
+2024-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2304.295
+2024-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,13274.845
+2024-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19350.354
+2024-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3015.777
+2024-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1469.393
+2024-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14716.017
+2024-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20752.167
+2024-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3014.293
+2024-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1885.964
+2024-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15469.374
+2024-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,22275.743
+2024-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3130.344
+2024-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1562.01
+2024-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14576.692
+2024-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20830.279
+2024-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3294.403
+2024-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2519.148
+2024-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15512.139
+2024-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,23007.421
+2024-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3310.882
+2024-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2233.522
+2024-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15436.922
+2024-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,22357.559
+2024-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3343.413
+2024-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2084.05
+2024-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15318.954
+2024-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21980.297
+2025-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2667.408
+2025-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1578.188
+2025-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15181.914
+2025-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20280.506
+2025-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2563.308
+2025-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2447.35
+2025-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14880.332
+2025-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,20773.655
+2025-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2426.663
+2025-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2478.101
+2025-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15343.04
+2025-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21742.884
+2025-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2301.556
+2025-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1335.907
+2025-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,14045.938
+2025-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,19525.655
+2025-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2459.249
+2025-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2009.058
+2025-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,16998.886
+2025-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,23249.232
+2025-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2018.589
+2025-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2792.811
+2025-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15598.734
+2025-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,22182.655
+2025-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2285.018
+2025-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2850.438
+2025-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,17066.236
+2025-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,23475.274
+2025-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2585.756
+2025-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2994.908
+2025-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,16372.392
+2025-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,23841.544
+2025-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2510.928
+2025-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1653.863
+2025-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,17763.95
+2025-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,23661.907
+2025-10-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2673.779
+2025-10-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2263.177
+2025-10-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,17187.116
+2025-10-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,23193.346
+2025-11-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2728.209
+2025-11-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1598.595
+2025-11-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15908.781
+2025-11-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21495.42
+2025-12-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2993.399
+2025-12-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,3051.418
+2025-12-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,17573.405
+2025-12-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,25019.645
+2026-01-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2247.612
+2026-01-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2506.063
+2026-01-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15695.385
+2026-01-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21243.183
+2026-02-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2090.175
+2026-02-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2701.024
+2026-02-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15627.519
+2026-02-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21092.96
+2026-03-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2420.812
+2026-03-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1601.524
+2026-03-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,15967.902
+2026-03-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,21201.275
+2026-04-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2522.328
+2026-04-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2294.971
+2026-04-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,17861.769
+2026-04-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,24017.341
+2026-05-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2817.513
+2026-05-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,1468.907
+2026-05-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,16732.514
+2026-05-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,22003.24
+2026-06-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2962.403
+2026-06-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2900.925
+2026-06-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,17600.303
+2026-06-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,24450.463
+2026-07-01,value,bi_coal,Coal (Bank Indonesia),US$ million,3027.133
+2026-07-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,2697.37
+2026-07-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,18576.809
+2026-07-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,25340.626
+2026-08-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2703.894
+2026-08-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,3177.971
+2026-08-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,18735.513
+2026-08-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,25692.911
+2026-09-01,value,bi_coal,Coal (Bank Indonesia),US$ million,2769.263
+2026-09-01,value,bi_palm,Palm oil (Bank Indonesia),US$ million,3634.172
+2026-09-01,value,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),US$ million,19054.123
+2026-09-01,value,bi_total,Non-oil and gas total (Bank Indonesia),US$ million,26579.103
 2005-01-01,value,coal,Coal,US$ million,289.563
 2005-01-01,value,palm,Palm oil,US$ million,319.702
 2005-01-01,value,manuf_other,Other manufactures,US$ million,3749.755
@@ -1943,6 +2987,1050 @@ date,measure,group,label,unit,value
 2026-09-01,value,oil_gas,Oil and gas,US$ million,951.7
 2026-09-01,value,other,Other,US$ million,614.666
 2026-09-01,value,total,Total,US$ million,27591.5
+2005-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,8570.54
+2005-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,828.64
+2005-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4585.51
+2005-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,15876.92
+2005-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,7102.48
+2005-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,432.21
+2005-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4180.55
+2005-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,12828.95
+2005-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,7268.58
+2005-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,738.15
+2005-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4028.56
+2005-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,14495.1
+2005-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,11407.72
+2005-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1017.61
+2005-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3788.85
+2005-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,17822.15
+2005-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,5840.56
+2005-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1144.67
+2005-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3773.22
+2005-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,11962.67
+2005-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,13979.82
+2005-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1060.74
+2005-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4559.52
+2005-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,21858.67
+2005-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,10605.31
+2005-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,604.76
+2005-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3701.04
+2005-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,16700.09
+2005-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,11180.14
+2005-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1296.85
+2005-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3538.43
+2005-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,17621.93
+2005-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,15385.64
+2005-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1145.23
+2005-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4583.51
+2005-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,22716.89
+2005-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,9994.21
+2005-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,591.89
+2005-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4467.01
+2005-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,17564.16
+2005-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,10840.34
+2005-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1541.66
+2005-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3724.61
+2005-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,17621.65
+2005-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,11833.3
+2005-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1234.85
+2005-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4542.39
+2005-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,19582.6
+2006-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,15801.0
+2006-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1098.0
+2006-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3549.0
+2006-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,22811.0
+2006-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,11922.0
+2006-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,991.0
+2006-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4199.0
+2006-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,19644.0
+2006-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,11753.0
+2006-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,819.0
+2006-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3718.0
+2006-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,18778.0
+2006-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16751.0
+2006-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1076.0
+2006-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3814.0
+2006-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,23996.0
+2006-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16920.0
+2006-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1157.0
+2006-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4269.0
+2006-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,24801.0
+2006-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,14352.0
+2006-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,784.0
+2006-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4101.0
+2006-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,23081.0
+2006-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,17255.0
+2006-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1407.0
+2006-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4763.0
+2006-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,26168.0
+2006-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16965.0
+2006-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,561.0
+2006-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4386.0
+2006-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,24969.0
+2006-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,17605.0
+2006-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1292.0
+2006-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4205.0
+2006-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,25906.0
+2006-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16999.0
+2006-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1568.0
+2006-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4544.0
+2006-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,25833.0
+2006-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16167.0
+2006-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,584.0
+2006-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4205.0
+2006-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,24270.0
+2006-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,18393.0
+2006-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1432.0
+2006-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4690.0
+2006-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,27955.0
+2007-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,19105.0
+2007-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,600.0
+2007-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4012.0
+2007-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,27035.0
+2007-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,19408.0
+2007-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1006.0
+2007-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4344.0
+2007-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,27944.0
+2007-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,17491.0
+2007-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,750.0
+2007-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4265.0
+2007-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,24013.0
+2007-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,17507.0
+2007-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1161.0
+2007-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4241.0
+2007-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,26814.0
+2007-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,14429.0
+2007-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,729.0
+2007-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4344.0
+2007-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,22475.0
+2007-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16724.0
+2007-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1049.0
+2007-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4345.0
+2007-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,25330.0
+2007-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,19725.0
+2007-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,871.0
+2007-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4429.0
+2007-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,28690.0
+2007-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,13908.0
+2007-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1074.0
+2007-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4608.0
+2007-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,22482.0
+2007-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16471.0
+2007-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,584.0
+2007-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4331.0
+2007-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,24455.0
+2007-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,18093.0
+2007-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1588.0
+2007-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4862.0
+2007-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,27529.0
+2007-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,15014.0
+2007-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,649.0
+2007-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4280.0
+2007-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,22410.0
+2007-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,18021.0
+2007-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1548.0
+2007-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4870.0
+2007-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,28193.0
+2008-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,15187.0
+2008-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1284.0
+2008-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4246.0
+2008-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,24748.0
+2008-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,14777.0
+2008-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,870.0
+2008-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4159.0
+2008-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,22799.0
+2008-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,15135.0
+2008-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1480.0
+2008-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4339.0
+2008-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,25696.0
+2008-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,20447.0
+2008-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,461.0
+2008-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4357.0
+2008-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,30085.0
+2008-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16130.0
+2008-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1303.0
+2008-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3995.0
+2008-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,26492.0
+2008-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,17551.0
+2008-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1390.0
+2008-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4320.0
+2008-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,26831.0
+2008-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,18045.0
+2008-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,346.0
+2008-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4066.0
+2008-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,26952.0
+2008-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,15351.0
+2008-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,817.0
+2008-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3817.0
+2008-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,23600.0
+2008-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,16193.0
+2008-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1098.0
+2008-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3974.0
+2008-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,24841.0
+2008-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,18134.0
+2008-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1632.0
+2008-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3435.0
+2008-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,26676.0
+2008-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,13946.0
+2008-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1604.0
+2008-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3326.0
+2008-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,21320.0
+2008-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,15377.0
+2008-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1534.0
+2008-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3257.0
+2008-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,23103.0
+2009-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,11117.0
+2009-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1156.0
+2009-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,2800.0
+2009-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,18009.0
+2009-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,13539.0
+2009-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1073.0
+2009-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,2997.0
+2009-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,19697.0
+2009-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,14047.0
+2009-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1159.0
+2009-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3309.0
+2009-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,21179.0
+2009-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,13407.0
+2009-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1156.0
+2009-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3177.0
+2009-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,20087.0
+2009-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,17566.0
+2009-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1567.0
+2009-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3703.0
+2009-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,25921.0
+2009-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27387.0
+2009-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,981.0
+2009-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3809.0
+2009-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,35947.0
+2009-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,22935.0
+2009-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1064.0
+2009-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3592.0
+2009-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,30873.0
+2009-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,20862.0
+2009-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1898.0
+2009-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3501.0
+2009-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,30486.0
+2009-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,20062.0
+2009-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1295.0
+2009-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3180.0
+2009-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,28022.0
+2009-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,23459.0
+2009-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1742.0
+2009-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4037.0
+2009-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,33902.0
+2009-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,20668.0
+2009-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1306.0
+2009-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3683.0
+2009-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,30301.0
+2009-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27072.0
+2009-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2321.0
+2009-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3961.0
+2009-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,38877.0
+2010-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,24234.56
+2010-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,789.93
+2010-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3096.21
+2010-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,32540.83
+2010-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,23674.04
+2010-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1130.23
+2010-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3374.39
+2010-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,33539.52
+2010-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,26184.65
+2010-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1247.93
+2010-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3587.78
+2010-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,36957.66
+2010-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,23118.97
+2010-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,788.79
+2010-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3737.43
+2010-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,32674.46
+2010-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,21070.48
+2010-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1032.36
+2010-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3596.92
+2010-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,31124.14
+2010-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,24604.52
+2010-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1136.13
+2010-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3360.6
+2010-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,34277.09
+2010-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,23056.36
+2010-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1066.32
+2010-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3598.73
+2010-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,33101.54
+2010-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,24125.64
+2010-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2170.03
+2010-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4141.14
+2010-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,36550.71
+2010-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,21344.19
+2010-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1171.35
+2010-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3579.38
+2010-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,31455.14
+2010-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,22943.99
+2010-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1723.51
+2010-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4256.09
+2010-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,35666.0
+2010-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,24934.64
+2010-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1730.09
+2010-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4168.28
+2010-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,37551.02
+2010-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27563.67
+2010-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1548.3
+2010-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4850.11
+2010-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40265.66
+2011-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,23588.37
+2011-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1201.45
+2011-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3761.31
+2011-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,34779.53
+2011-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,22659.52
+2011-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,805.67
+2011-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3353.58
+2011-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,33245.45
+2011-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27768.37
+2011-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,436.8
+2011-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3780.18
+2011-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40207.17
+2011-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,25369.64
+2011-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1164.07
+2011-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4037.6
+2011-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,38788.22
+2011-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29669.19
+2011-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1795.45
+2011-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3953.07
+2011-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44749.19
+2011-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29631.54
+2011-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1661.17
+2011-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3948.7
+2011-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43592.97
+2011-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31308.21
+2011-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,647.12
+2011-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4080.73
+2011-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44987.05
+2011-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30594.98
+2011-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1910.85
+2011-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4042.02
+2011-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,45262.11
+2011-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29008.38
+2011-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1330.62
+2011-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4136.82
+2011-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43542.15
+2011-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32608.49
+2011-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1236.81
+2011-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4096.77
+2011-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48658.56
+2011-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32660.29
+2011-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2055.9
+2011-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3893.85
+2011-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48637.92
+2011-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33189.44
+2011-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1576.9
+2011-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3795.38
+2011-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,47399.07
+2012-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27779.68
+2012-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1673.77
+2012-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3510.34
+2012-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41018.15
+2012-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27405.13
+2012-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1321.29
+2012-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3683.79
+2012-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43309.06
+2012-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33049.64
+2012-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1718.1
+2012-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4044.08
+2012-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,51175.79
+2012-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32875.06
+2012-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1346.68
+2012-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3658.5
+2012-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53029.47
+2012-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33693.22
+2012-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1014.66
+2012-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3775.85
+2012-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,45335.78
+2012-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30073.12
+2012-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1076.22
+2012-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3676.97
+2012-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,37606.14
+2012-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,28472.12
+2012-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2011.15
+2012-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3833.22
+2012-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,38397.89
+2012-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,28675.17
+2012-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1397.05
+2012-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3586.99
+2012-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,38627.11
+2012-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30659.27
+2012-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1852.84
+2012-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4061.41
+2012-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41755.95
+2012-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36142.46
+2012-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1443.91
+2012-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3860.08
+2012-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,49585.54
+2012-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37894.54
+2012-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2266.02
+2012-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4090.08
+2012-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,55797.12
+2012-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38701.52
+2012-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1844.91
+2012-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4033.85
+2012-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,56863.87
+2013-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35760.18
+2013-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2319.48
+2013-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3793.36
+2013-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52681.8
+2013-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31804.01
+2013-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1878.53
+2013-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3785.71
+2013-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48596.34
+2013-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37914.87
+2013-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1399.61
+2013-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3913.45
+2013-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,56038.17
+2013-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37127.25
+2013-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1518.89
+2013-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3994.1
+2013-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54313.84
+2013-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38300.96
+2013-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1911.09
+2013-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4284.7
+2013-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,55976.47
+2013-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33736.52
+2013-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1922.82
+2013-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3950.24
+2013-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50537.48
+2013-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35584.2
+2013-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1318.85
+2013-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4395.86
+2013-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52842.25
+2013-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31200.4
+2013-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1454.62
+2013-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3484.23
+2013-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48894.54
+2013-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30883.71
+2013-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1842.07
+2013-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4283.56
+2013-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52002.27
+2013-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33600.41
+2013-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1726.62
+2013-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4482.4
+2013-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54026.48
+2013-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38117.4
+2013-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2473.64
+2013-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4339.59
+2013-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,61187.32
+2013-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38607.05
+2013-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1750.89
+2013-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4594.97
+2013-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,63569.35
+2014-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31967.84
+2014-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1467.73
+2014-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4347.47
+2014-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,46027.66
+2014-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33154.82
+2014-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1849.99
+2014-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4256.2
+2014-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40057.55
+2014-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38374.46
+2014-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2075.92
+2014-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4160.31
+2014-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,45643.14
+2014-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35709.94
+2014-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,995.44
+2014-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4525.42
+2014-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,42327.62
+2014-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36485.05
+2014-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1964.35
+2014-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4436.37
+2014-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44098.33
+2014-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33926.22
+2014-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1925.06
+2014-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4343.95
+2014-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41330.52
+2014-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33100.79
+2014-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2069.18
+2014-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4182.2
+2014-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41178.83
+2014-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30734.1
+2014-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1682.56
+2014-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4559.39
+2014-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,38881.87
+2014-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33659.06
+2014-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1938.18
+2014-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4663.43
+2014-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,42324.85
+2014-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31207.95
+2014-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2735.38
+2014-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4632.0
+2014-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40164.72
+2014-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35345.74
+2014-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2144.4
+2014-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4024.82
+2014-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43015.32
+2014-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34679.41
+2014-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2041.06
+2014-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4422.19
+2014-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,42863.74
+2015-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32455.25
+2015-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1900.54
+2015-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3853.49
+2015-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,39753.23
+2015-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29538.45
+2015-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1810.06
+2015-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3818.62
+2015-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,36506.11
+2015-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36146.96
+2015-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1986.25
+2015-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4282.44
+2015-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44251.13
+2015-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32121.67
+2015-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2461.6
+2015-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4325.58
+2015-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40351.68
+2015-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29286.53
+2015-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2093.91
+2015-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4192.57
+2015-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,37052.23
+2015-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27842.43
+2015-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2511.18
+2015-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4698.68
+2015-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,36810.86
+2015-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29418.07
+2015-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1993.03
+2015-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4211.54
+2015-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,37283.39
+2015-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29521.38
+2015-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1992.8
+2015-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4565.64
+2015-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,37696.07
+2015-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,28762.96
+2015-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2331.83
+2015-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4412.84
+2015-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,37099.03
+2015-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30782.28
+2015-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2583.53
+2015-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4790.12
+2015-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,39740.73
+2015-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29586.87
+2015-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2204.51
+2015-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4144.27
+2015-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,37372.08
+2015-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31578.12
+2015-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2626.89
+2015-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4523.91
+2015-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40183.27
+2016-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,28591.16
+2016-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1989.08
+2016-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3788.9
+2016-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,35865.29
+2016-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27816.6
+2016-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1940.78
+2016-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3907.86
+2016-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,35018.06
+2016-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30934.73
+2016-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1758.17
+2016-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4465.7
+2016-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,38859.79
+2016-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,27842.55
+2016-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1808.55
+2016-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4264.51
+2016-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,35506.73
+2016-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30372.54
+2016-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1631.83
+2016-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4584.9
+2016-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,38359.01
+2016-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30664.67
+2016-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1466.11
+2016-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4825.86
+2016-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,38839.97
+2016-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,28934.58
+2016-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1485.82
+2016-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,3906.01
+2016-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,35575.34
+2016-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32856.13
+2016-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1775.25
+2016-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4845.11
+2016-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41468.33
+2016-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32247.25
+2016-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1671.05
+2016-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4599.5
+2016-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40293.04
+2016-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34124.4
+2016-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2140.6
+2016-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4956.87
+2016-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,42681.07
+2016-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33625.01
+2016-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2595.36
+2016-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5082.43
+2016-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43037.26
+2016-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32298.38
+2016-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2531.71
+2016-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5268.77
+2016-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41875.41
+2017-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31388.699
+2017-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2575.116
+2017-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4649.859
+2017-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40001.289
+2017-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,26305.242
+2017-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2221.004
+2017-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4514.325
+2017-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,34036.706
+2017-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35067.454
+2017-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2360.28
+2017-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5053.076
+2017-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43914.323
+2017-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33012.184
+2017-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2215.941
+2017-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4731.319
+2017-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41659.563
+2017-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31249.953
+2017-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2403.861
+2017-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5004.29
+2017-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40442.641
+2017-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,28454.396
+2017-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2045.531
+2017-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4559.533
+2017-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,36467.511
+2017-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32030.043
+2017-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2248.397
+2017-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5339.267
+2017-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41774.035
+2017-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32885.364
+2017-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2826.811
+2017-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5568.04
+2017-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43895.92
+2017-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34110.505
+2017-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2498.968
+2017-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5093.247
+2017-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44262.878
+2017-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36376.897
+2017-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2382.754
+2017-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5518.506
+2017-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,46732.906
+2017-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34083.957
+2017-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2519.797
+2017-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5391.407
+2017-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44474.406
+2017-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34372.876
+2017-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2471.06
+2017-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5184.958
+2017-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,45243.051
+2018-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34658.002
+2018-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2243.168
+2018-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5116.241
+2018-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44845.285
+2018-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32571.92
+2018-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2248.654
+2018-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4576.845
+2018-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,42546.334
+2018-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38025.874
+2018-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2162.313
+2018-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5397.615
+2018-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,49084.905
+2018-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33250.902
+2018-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2048.721
+2018-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5605.152
+2018-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44705.036
+2018-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35885.415
+2018-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2085.699
+2018-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6086.356
+2018-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48204.123
+2018-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35637.661
+2018-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2091.621
+2018-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,4905.212
+2018-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,46041.146
+2018-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38323.942
+2018-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2581.305
+2018-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6459.733
+2018-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,51426.716
+2018-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32678.452
+2018-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2725.659
+2018-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6330.039
+2018-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,45589.048
+2018-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35274.041
+2018-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2788.282
+2018-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5767.943
+2018-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,47820.397
+2018-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40416.48
+2018-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2872.759
+2018-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6049.207
+2018-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53706.459
+2018-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,35649.556
+2018-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2704.521
+2018-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5982.235
+2018-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48519.142
+2018-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36674.316
+2018-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2740.868
+2018-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5741.766
+2018-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,49160.824
+2019-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,39680.476
+2019-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2815.871
+2019-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5460.776
+2019-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52879.852
+2019-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34550.179
+2019-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2280.652
+2019-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5406.632
+2019-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,46550.921
+2019-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,42052.039
+2019-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2270.067
+2019-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5967.966
+2019-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,55213.701
+2019-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38518.392
+2019-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1976.287
+2019-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6104.304
+2019-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50904.213
+2019-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,41078.158
+2019-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2291.149
+2019-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6806.691
+2019-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,55091.99
+2019-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33671.178
+2019-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2154.721
+2019-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5280.127
+2019-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44922.724
+2019-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,39170.909
+2019-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2462.169
+2019-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6803.817
+2019-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53312.768
+2019-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36117.366
+2019-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2450.995
+2019-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6504.049
+2019-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50390.326
+2019-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37438.195
+2019-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2665.76
+2019-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6176.388
+2019-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52723.543
+2019-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40968.211
+2019-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2537.842
+2019-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6667.725
+2019-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,59256.132
+2019-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38676.046
+2019-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2657.76
+2019-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6468.564
+2019-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53659.711
+2019-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37206.233
+2019-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,3012.165
+2019-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6178.225
+2019-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53044.515
+2020-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38225.626
+2020-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1865.074
+2020-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5904.129
+2020-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48928.446
+2020-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36991.01
+2020-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2057.559
+2020-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,5653.357
+2020-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,47401.529
+2020-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,39959.626
+2020-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2182.803
+2020-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6306.179
+2020-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52175.041
+2020-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,31506.0
+2020-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2113.645
+2020-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6452.779
+2020-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43368.6
+2020-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29374.004
+2020-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1852.961
+2020-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6292.931
+2020-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,40193.098
+2020-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32093.905
+2020-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2225.695
+2020-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6623.796
+2020-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,44117.062
+2020-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30739.87
+2020-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2530.513
+2020-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6978.166
+2020-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,43205.216
+2020-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,29284.253
+2020-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2152.911
+2020-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6939.137
+2020-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41383.973
+2020-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,28231.715
+2020-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2243.184
+2020-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7938.695
+2020-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,41463.776
+2020-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,32119.371
+2020-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2368.594
+2020-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7355.066
+2020-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,45078.695
+2020-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36979.053
+2020-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2752.255
+2020-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7184.017
+2020-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50705.336
+2020-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40528.193
+2020-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2899.388
+2020-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7348.251
+2020-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53950.387
+2021-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38254.844
+2021-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2343.27
+2021-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6747.45
+2021-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50082.943
+2021-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33803.458
+2021-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1506.103
+2021-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7243.85
+2021-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,45213.688
+2021-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34358.49
+2021-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2613.917
+2021-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8506.332
+2021-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48455.308
+2021-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33145.082
+2021-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2124.93
+2021-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8594.295
+2021-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,46754.881
+2021-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37175.955
+2021-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2318.711
+2021-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7292.87
+2021-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,49825.82
+2021-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36725.333
+2021-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1433.028
+2021-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7913.679
+2021-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50003.11
+2021-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,39350.554
+2021-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2510.858
+2021-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7506.939
+2021-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52652.025
+2021-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37717.945
+2021-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,3527.66
+2021-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7417.642
+2021-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52313.151
+2021-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36260.359
+2021-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2262.821
+2021-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7553.041
+2021-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,49045.062
+2021-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,39317.912
+2021-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2585.888
+2021-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7923.192
+2021-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54624.799
+2021-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33735.988
+2021-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1690.9
+2021-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7471.916
+2021-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48018.281
+2021-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,33555.188
+2021-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1948.08
+2021-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7602.613
+2021-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48030.842
+2022-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,13276.47
+2022-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1586.721
+2022-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6984.25
+2022-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,25498.591
+2022-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,30872.561
+2022-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1543.348
+2022-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6506.851
+2022-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,42936.364
+2022-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,44329.492
+2022-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1831.284
+2022-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7813.88
+2022-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,58800.26
+2022-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,39744.506
+2022-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1585.574
+2022-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8141.852
+2022-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53429.205
+2022-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38939.727
+2022-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,257.533
+2022-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,6372.731
+2022-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48745.149
+2022-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40733.476
+2022-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1842.443
+2022-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7091.776
+2022-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52600.999
+2022-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,43476.697
+2022-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2245.351
+2022-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7419.101
+2022-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,56623.213
+2022-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,42892.929
+2022-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,3744.187
+2022-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7932.254
+2022-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,57138.864
+2022-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,45674.775
+2022-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2663.802
+2022-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8008.68
+2022-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,59089.781
+2022-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,44455.064
+2022-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,3525.825
+2022-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7867.065
+2022-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,58967.013
+2022-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,41732.026
+2022-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2883.853
+2022-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7669.373
+2022-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,55260.802
+2022-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,39306.961
+2022-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2511.94
+2022-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7770.125
+2022-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52388.501
+2023-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36589.961
+2023-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2298.468
+2023-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7752.835
+2023-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,48990.397
+2023-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38399.438
+2023-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2176.363
+2023-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8134.736
+2023-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,51176.059
+2023-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,49510.139
+2023-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1898.759
+2023-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8093.088
+2023-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,61624.726
+2023-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,43345.745
+2023-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1544.895
+2023-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,7543.594
+2023-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54004.811
+2023-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,43086.171
+2023-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1665.178
+2023-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8365.571
+2023-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,55032.137
+2023-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38715.733
+2023-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2847.985
+2023-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8549.221
+2023-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,51764.058
+2023-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,42691.793
+2023-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2855.639
+2023-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9110.148
+2023-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,56623.536
+2023-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,49551.188
+2023-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2919.425
+2023-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9073.755
+2023-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,63763.161
+2023-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40334.18
+2023-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2287.178
+2023-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8857.954
+2023-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53649.079
+2023-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,48731.263
+2023-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2441.73
+2023-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10062.069
+2023-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,63456.122
+2023-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,47124.92
+2023-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2647.428
+2023-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9588.021
+2023-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,61506.413
+2023-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,49219.614
+2023-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1908.211
+2023-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9358.643
+2023-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,62462.552
+2024-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40988.497
+2024-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2187.404
+2024-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8928.94
+2024-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53685.981
+2024-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,44009.305
+2024-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1534.228
+2024-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8656.303
+2024-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,55755.565
+2024-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,46102.272
+2024-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1904.042
+2024-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9309.542
+2024-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,59094.398
+2024-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,44537.955
+2024-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1620.561
+2024-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8426.693
+2024-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,56095.082
+2024-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,46260.129
+2024-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1309.178
+2024-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9200.212
+2024-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,58772.557
+2024-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,44650.982
+2024-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2755.421
+2024-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,8961.046
+2024-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,57905.451
+2024-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,45093.611
+2024-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1690.23
+2024-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9262.168
+2024-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,57765.924
+2024-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,45884.98
+2024-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2056.419
+2024-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9684.193
+2024-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,59833.285
+2024-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,47723.356
+2024-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1617.874
+2024-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9407.426
+2024-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,60825.734
+2024-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,51603.846
+2024-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2435.715
+2024-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9935.634
+2024-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,66247.577
+2024-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,50180.19
+2024-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2004.448
+2024-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9999.48
+2024-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,64100.057
+2024-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,50619.489
+2024-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1760.081
+2024-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9777.166
+2024-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,64367.113
+2025-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,41238.627
+2025-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1344.668
+2025-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9301.976
+2025-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53312.039
+2025-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,41450.286
+2025-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2162.648
+2025-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9322.841
+2025-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54547.767
+2025-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40938.841
+2025-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2181.478
+2025-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9851.467
+2025-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54982.049
+2025-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38705.144
+2025-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1170.402
+2025-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9239.708
+2025-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,51023.906
+2025-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,41927.049
+2025-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1972.197
+2025-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10344.351
+2025-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,56900.521
+2025-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,34938.443
+2025-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2858.37
+2025-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10146.533
+2025-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50096.279
+2025-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,41695.137
+2025-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2796.866
+2025-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10866.749
+2025-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,57559.047
+2025-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,49166.23
+2025-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2743.474
+2025-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10695.049
+2025-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,64935.077
+2025-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,45499.817
+2025-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1466.687
+2025-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,11130.372
+2025-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,60296.487
+2025-10-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,47821.181
+2025-10-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2015.734
+2025-10-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,11222.05
+2025-10-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,63151.486
+2025-11-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,49363.18
+2025-11-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1452.405
+2025-11-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10142.111
+2025-11-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,62973.629
+2025-12-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,51203.602
+2025-12-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2907.155
+2025-12-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,11712.197
+2025-12-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,68347.777
+2026-01-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,39563.219
+2026-01-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2363.143
+2026-01-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10258.0
+2026-01-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54282.695
+2026-02-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36583.517
+2026-02-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2458.519
+2026-02-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9678.809
+2026-02-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50397.772
+2026-03-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37603.023
+2026-03-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1399.786
+2026-03-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9986.445
+2026-03-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,50914.275
+2026-04-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,37332.219
+2026-04-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1960.777
+2026-04-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10800.924
+2026-04-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52131.556
+2026-05-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40493.139
+2026-05-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,1240.995
+2026-05-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,9846.492
+2026-05-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,53572.15
+2026-06-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,40071.318
+2026-06-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2472.325
+2026-06-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10347.037
+2026-06-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54933.08
+2026-07-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,38935.109
+2026-07-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2321.68
+2026-07-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10613.368
+2026-07-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,54020.267
+2026-08-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36468.102
+2026-08-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,2730.737
+2026-08-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,11292.922
+2026-08-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52876.596
+2026-09-01,volume,bi_coal,Coal (Bank Indonesia),thousand tonnes,36257.068
+2026-09-01,volume,bi_palm,Palm oil (Bank Indonesia),thousand tonnes,3030.373
+2026-09-01,volume,bi_manuf_other,Manufactures less palm oil (Bank Indonesia),thousand tonnes,10923.652
+2026-09-01,volume,bi_total,Non-oil and gas total (Bank Indonesia),thousand tonnes,52760.254
 2012-01-01,volume,coal,Coal,thousand tonnes,27779.68
 2012-01-01,volume,palm,Palm oil,thousand tonnes,1673.77
 2012-01-01,volume,manuf_other,Other manufactures,thousand tonnes,3510.34

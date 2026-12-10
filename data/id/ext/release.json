@@ -1,18 +1,18 @@
 {
- "code": "X2026-09-b179d4",
+ "code": "X2026-09-04b533",
  "label": "Trade by partner to 2026-09; balance of payments to 2026-Q3; reserves to 2026-11",
  "seki_v1": "Mon, 23 Nov 2026 11:33:14 GMT",
  "seki_v6": "Fri, 20 Nov 2026 03:52:00 GMT",
  "seki_v9": "Wed, 02 Dec 2026 03:48:13 GMT",
  "seki_v11": "Fri, 20 Nov 2026 03:52:00 GMT",
  "seki_v20": "Fri, 20 Nov 2026 03:52:00 GMT",
- "processed_at": "2026-12-10T06:01:02Z",
+ "processed_at": "2026-12-10T10:51:35Z",
  "rows": 8206,
  "warnings": [
   "exports by commodity (value): BI's non-oil-and-gas total differs from BPS's by more than 5% in 23 months, e.g. ['2005-06', '2006-04', '2009-02', '2009-06']",
   "exports by commodity (volume): BI's non-oil-and-gas total differs from BPS's by more than 5% in 1 months, e.g. ['2023-08']"
  ],
- "fingerprint": "b179d43651a9f701",
+ "fingerprint": "04b53304ad0d9daa",
  "long_rows": 1739,
  "trade": "2026-09",
  "bop": "2026-Q3",
@@ -33,6 +33,10 @@
   {
    "code": "X2026-09-b179d4",
    "processed_at": "2026-12-10T06:01:02Z"
+  },
+  {
+   "code": "X2026-09-04b533",
+   "processed_at": "2026-12-10T10:51:35Z"
   }
  ]
 }
