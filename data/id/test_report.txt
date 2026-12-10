@@ -1,3 +1,3 @@
-== id_ext_seki
+== id_trade_bps
    CHECKS FAILED (1); nothing written:
-   - exports 2024-01: parts exceed their total ({'us': 1956907.399, 'china': 950447.0, 'asean': 2306780.42, 'eu': 1102414.74, 'japan': 1505162.94, 'asia': 6953683.39, 'total': 9980623.15})
+   - published totals do not add up: ['2018-12-01 imports: oil-gas + non-oil 15365.0 vs 15364.0', '2025-01-01 imports: SITC total 17935.0 vs 17861.3', '2025-02-01 imports: SITC total 18849.0 vs 18778.9', '2025-03-01 imports: SITC total 18920.0 vs 18891.8', '2025-04-01 imports: SITC total 20585.0 vs 20528.4', '2025-05-01 imports: SITC total 20312.0 vs 20274.5', '2025-06-01 imports: SITC total 19333.0 vs 19295.9', '2025-07-01 imports: SITC total 20575.0 vs 20544.3']
