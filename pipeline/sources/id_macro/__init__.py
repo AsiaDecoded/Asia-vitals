@@ -13,6 +13,9 @@ Read from this repo's own files (their sources run first):
     insurance services, real estate, business services, public administration, education, human health and social
     work, other services) against the same sum a year earlier. Electricity and gas (14000) and water supply (15000)
     are in gross value added but in none of the five rows.
+  Goods exports (fob) and imports (cif), US$ (BPS customs data, monthly; data/id/trade/id_trade_dash.csv, series
+    exports_total and imports_total; asked for 10 Dec 2026): y/y CALCULATED from the published monthly values (value
+    against the same month a year earlier). id_trade_bps runs before this source.
   CPI y/y (BPS via SEKI; data/id/cpi/id_cpi.csv, series all) and core CPI y/y (BPS release;
     data/id/cpi_bps/id_cpi_bps.csv, series core, from Oct 2022), monthly, as published.
   Unemployment rate (BPS Sakernas; data/id/cons/id_cons_monthly.csv), survey months.
@@ -67,6 +70,8 @@ META = {
     "gva_mfg": ("Manufacturing", "% y/y", "yoy", "up", 1),
     "gva_cons": ("Construction", "% y/y", "yoy", "up", 1),
     "gva_serv": ("Services", "% y/y", "yoy", "up", 1),
+    "x_nom": ("Goods exports, US$", "% y/y", "yoy", "up", 1),
+    "m_nom": ("Goods imports, US$", "% y/y", "yoy", "none", 1),
     "cpi": ("CPI", "% y/y", "yoy", "none", 2),
     "core": ("Core CPI", "% y/y", "yoy", "none", 2),
     "unemp": ("Unemployment rate", "%", "pct", "down", 2),
@@ -215,6 +220,17 @@ def update(force=False, **_):
         kq = {p[2] for p in pts if p[0] == k}
         if vq and (not kq or max(kq) != max(vq)):
             errors.append(f"{k}: latest quarter {max(kq)[:7] if kq else 'none'}, gross value added {max(vq)[:7]}")
+
+    # customs trade values, monthly: y/y on the same month a year earlier (calculated)
+    tr = {"exports_total": {}, "imports_total": {}}
+    for r in rows_of(DATA / "id" / "trade" / "id_trade_dash.csv"):
+        if r["series"] in tr and num(r["value"]) is not None:
+            tr[r["series"]][r["date"]] = num(r["value"])
+    for k, sname in (("x_nom", "exports_total"), ("m_nom", "imports_total")):
+        for d, v in sorted(tr[sname].items()):
+            ago = tr[sname].get(f"{int(d[:4]) - 1}{d[4:]}")
+            if ago:
+                pts.append((k, "M", d, (v / ago - 1) * 100, "", "BPS", "calculated"))
 
     # prices, unemployment
     for r in rows_of(DATA / "id" / "cpi" / "id_cpi.csv"):
