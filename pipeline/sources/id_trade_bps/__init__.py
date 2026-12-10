@@ -15,6 +15,11 @@ table (static table 1009) for 2001-2007 and 2009-2011; for 2000 and 2008, where 
 higher), CEIC's months are scaled so that the year adds up to BPS's annual total (calculated; BPS has no monthly
 figures online for those years). Import volumes start with the WebAPI in January 2012.
 
+Annual volumes (series exports_vol_annual, imports_vol_annual, dated 1 January of the year), thousand tonnes, as
+published: exports from the total row of static table 1009 (by destination, from 2000); imports from the total row
+of variable 1493 (by SITC group, from 2010), and from variable 1837 (by use of goods) for earlier years where it
+agrees with 1493.
+
 Checks against the press release: the title of each monthly release states exports and imports in US$ billion
 (two decimals); the latest month must round to those. Releases: monthly, about the 1st to the 15th of the
 second month after the reference month (Aug 2026 on 1 Oct 2026), 11:00 Jakarta; price indices quarterly.
@@ -146,6 +151,61 @@ def manual_volumes(m):
     return n
 
 
+def _idn(s):
+    """A number as BPS's static tables print it (225.102,8)."""
+    s = (s or "").strip().replace(".", "").replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def annual_volumes():
+    """Annual export and import volumes, thousand tonnes, as published by BPS: ({year: value}, {year: value}, notes).
+    Exports: the total row of static table 1009 (export volume by destination, from 2000). Imports: the total row of
+    variable 1493 (import volume by SITC group), extended back with variable 1837 (import volume by use of goods)
+    for earlier years if that table has a total that agrees with 1493 where both exist (within 0.5%)."""
+    import html  # noqa: PLC0415
+    notes = []
+    d = bps.call("view/model/statictable/domain/0000/id/1009/lang/ind")
+    tab = html.unescape(d["data"]["table"])
+    rows = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tab, re.S):
+        cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
+        if any(cells):
+            rows.append(cells)
+    years = [int(c) for r in rows if r[0].lower().startswith("negara") for c in r[1:] if re.fullmatch(r"(19|20)\d\d", c)]
+    total = next((r for r in rows if r[0].strip().lower() == "jumlah"), None)
+    vals = [_idn(c) for c in (total or [])[1:]]
+    ex = {}
+    if total and len(vals) == len(years) and None not in vals and years == list(range(years[0], years[0] + len(years))):
+        ex = dict(zip(years, vals))
+    else:
+        notes.append(f"static table 1009: total row not read ({len(years)} years, {len(vals)} values)")
+
+    def totals(vid):
+        _meta, recs = bps.var_data(vid)
+        out, labels = {}, set()
+        for r in recs:
+            lab = (r.get("vervar_label") or "").strip()
+            labels.add(lab[:40])
+            if re.match(r"(?i)^(jumlah|total)\b", lab) and (r.get("unit") or "").lower().replace(" ", "") == "ributon" and r.get("value") is not None:
+                out[int(r["year"])] = float(r["value"])
+        return out, sorted(labels)
+    im, _ = totals(1493)
+    use, labels = totals(1837)
+    if use:
+        both = sorted(set(use) & set(im))
+        off = [y for y in both if abs(use[y] / im[y] - 1) > 0.005]
+        early = sorted(y for y in use if y < min(im)) if im else []
+        notes.append(f"variable 1837 (imports by use) total: {min(use)}-{max(use)}; differs from 1493 in {off or 'no year'}; years before 1493: {early or 'none'}")
+        if early and not off:
+            im.update({y: use[y] for y in early})
+    else:
+        notes.append(f"variable 1837 (imports by use): no total row; rows: {labels[:12]}")
+    return ex, im, notes
+
+
 def release_titles():
     """{YYYY-MM: (exports bn, imports bn, release date)} from the monthly trade release titles."""
     out = {}
@@ -252,10 +312,22 @@ def update(force=False, **_):
     m = monthly_series(raw)
     m.update(bec_totals(m))
     hand = manual_volumes(m)
+    ex_a, im_a, anotes = annual_volumes()
+    for series, label, vals in (("exports_vol_annual", "Exports: Total (volume), annual", ex_a), ("imports_vol_annual", "Imports: Total (volume), annual", im_a)):
+        for y, v in vals.items():
+            m[(series, f"{y}-01-01")] = (label, UNIT_T, v)
     p = price_series(raw)
     titles = release_titles()
     errors, warnings = checks(m, p, titles)
     warnings += [f"{s}: years left out, unit not US$ million / thousand tonnes: {sorted(y)}" for s, y in SKIPPED.items()]
+    warnings += anotes
+    if len(ex_a) < 20 or len(im_a) < 10:
+        errors.append(f"annual volumes: exports {len(ex_a)} years, imports {len(im_a)} years")
+    for flow, vals in (("exports", ex_a), ("imports", im_a)):      # annual tables against the sum of the monthly series
+        for y, v in sorted(vals.items()):
+            ms = [m[(f"{flow}_total_vol", f"{y}-{mm:02d}-01")][2] for mm in range(1, 13) if (f"{flow}_total_vol", f"{y}-{mm:02d}-01") in m]
+            if len(ms) == 12 and abs(sum(ms) / v - 1) > 0.01:
+                warnings.append(f"{flow} volume {y}: annual table {v:,.0f} vs sum of months {sum(ms):,.0f}")
     for s in ("exports_total_vol", "imports_total_vol"):       # the hand file must meet the WebAPI series with no gap
         ds = sorted(d for (ss, d) in m if ss == s)
         gaps = [b for a, b in zip(ds, ds[1:]) if (int(b[:4]) * 12 + int(b[5:7])) - (int(a[:4]) * 12 + int(a[5:7])) != 1]
@@ -303,7 +375,7 @@ def update(force=False, **_):
     def long_rows():
         for r in rows:
             yield {"country": "ID", "indicator": "trade", "series": r["series"], "label": r["label"], "measure": "value",
-                   "area": "national", "freq": "M", "date": r["date"], "value": r["value"], "unit": r["unit"],
+                   "area": "national", "freq": "A" if r["series"].endswith("_annual") else "M", "date": r["date"], "value": r["value"], "unit": r["unit"],
                    "source": SOURCE, "release": code}
         for r in prow:
             for f, unit in (("index", "index, 2023 = 100"), ("qoq", "% q/q"), ("yoy", "% y/y")):
@@ -321,4 +393,5 @@ def update(force=False, **_):
                                  "2356); export and import price indices (2487-2492)"},
                   warnings, len(rows), {"fingerprint": fp, "long_rows": nlong})
     return {"updated": True, "code": code, "summary": f"{label}: exports US$ {x:,.1f} mn, imports US$ {im:,.1f} mn; "
-            f"prices to {platest}; {hand} volume months from the hand file", "warnings": warnings}
+            f"prices to {platest}; annual volumes: exports {min(ex_a)}-{max(ex_a)}, imports {min(im_a)}-{max(im_a)}; "
+            f"{hand} volume months from the hand file", "warnings": warnings}
