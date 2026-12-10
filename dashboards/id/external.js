@@ -382,8 +382,8 @@
     const what = S.measure === 'volume' ? 'volume' : 'value';
     const unit = `% y/y and contributions in percentage points, export ${what}${S.A ? (ytd ? ` (outlined: ${ytd})` : '') : ', 3-month moving average'}`;
     chart('e-com', { off: 'e-com', unit, zero: true, a: S.A, aria: `Contributions to export ${what} growth by commodity group`,
-      series: COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))
-        .concat([{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) }]) });
+      series: [{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) }]
+        .concat(COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))) });
   }
   [['e-com-seg', 'measure'], ['e-com-fseg', 'A']].forEach(([sid, field]) => {
     const el = document.getElementById(sid); if (!el) return;
@@ -449,8 +449,8 @@
     const what = view === 'V' ? 'volume' : 'value';
     const unit = `% y/y and contributions in percentage points, import ${what}${A ? (ytd ? ` (outlined: ${ytd})` : '') : ', 3-month moving average'}`;
     chart('e-imp', { off: 'e-imp', unit, zero: true, a: A, aria: `Contributions to import ${what} growth by use of goods`,
-      series: USE.map((u, i) => ({ ...u, bar: true, z: i, suf: ' pp', rows: sm(rows[u.key]) }))
-        .concat([{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) }]) });
+      series: [{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) }]
+        .concat(USE.map((u, i) => ({ ...u, bar: true, z: i, suf: ' pp', rows: sm(rows[u.key]) }))) });
   }
   { const el = document.getElementById('e-imp-seg');
     if (el) el.addEventListener('click', (e) => {
