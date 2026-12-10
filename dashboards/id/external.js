@@ -317,15 +317,15 @@
   // the change in the group over the year / total exports a year earlier), stacked, with total growth as a line.
   // Volume (thousand tonnes) or value (US$) by toggle; 3-month moving average of the monthly contributions, or annual
   // (calendar-year sums; the current year to date against the same months a year earlier, outlined). Groups from
-  // Bank Indonesia's commodity tables (non-oil and gas); oil and gas and the total from BPS; "other" is the rest
-  // of BPS's total, with agriculture folded in (not shown on its own). Iron and steel is a separate group from 2017; before that it is inside other manufactures.
+  // Bank Indonesia's commodity tables (non-oil and gas): coal, palm oil and other manufactures (all manufactured
+  // products except palm oil, so iron and steel is inside); oil and gas and the total from BPS; "others" is the rest
+  // of BPS's total, with agriculture folded in.
   const COM = [
+    { key: 'oil_gas', name: 'Oil and gas', color: RED },
     { key: 'coal', name: 'Coal', color: '#495057' },
     { key: 'palm', name: 'Palm oil', color: '#92D050' },
-    { key: 'iron', name: 'Iron and steel', color: BLUE },
-    { key: 'manuf_other', name: 'Other manufactures', color: '#7030A0' },
-    { key: 'oil_gas', name: 'Oil and gas', color: RED },
-    { key: 'other', name: 'Other', color: '#ADB5BD' },
+    { key: 'manuf_other', name: 'Other mfg', tip: 'Other manufactures', color: '#7030A0' },
+    { key: 'other', name: 'Others', color: '#ADB5BD' },
   ];
   const commodity = () => memo('id_export_commodity', (rows) => {
     const M = { value: {}, volume: {} };
@@ -342,7 +342,7 @@
     if (!months.length) return;
     // period sums: per month, or per calendar year (full years, and the latest year to date with the same months a year earlier)
     const P = [];      // [{date, t, h, cur: {group: v}, prev: {group: v}}]
-    const keys = COM.map((c) => c.key).concat(['agri', 'total']);
+    const keys = COM.map((c) => c.key).concat(['iron', 'agri', 'total']);
     const at = (k, m) => (G[k] ? G[k].get(m) : undefined);
     if (S.A) {
       const last = months[months.length - 1], Y = +last.slice(0, 4), Mo = +last.slice(5, 7);
@@ -362,16 +362,15 @@
         P.push({ date: `${m}-01`, cur, prev });
       });
     }
-    // contributions; where iron and steel has no figure on either side, it stays inside other manufactures
+    // contributions; other manufactures include iron and steel (its own row in the data from 2017), others include agriculture
     const rows = {}; keys.forEach((k) => { rows[k] = []; });
     let ytd = '';
     P.forEach((p) => {
-      const iron = p.cur.iron != null && p.prev.iron != null, base = p.prev.total, extra = { h: p.h, t: p.t || undefined };
+      const base = p.prev.total, extra = { h: p.h, t: p.t || undefined };
       if (p.h) ytd = p.t;
       COM.forEach((c) => {
         let d;
-        if (c.key === 'iron') { if (!iron) return; d = p.cur.iron - p.prev.iron; }
-        else if (c.key === 'manuf_other' && !iron) d = (p.cur.manuf_other + (p.cur.iron || 0)) - (p.prev.manuf_other + (p.prev.iron || 0));
+        if (c.key === 'manuf_other') { if (p.cur.manuf_other == null || p.prev.manuf_other == null) return; d = (p.cur.manuf_other + (p.cur.iron || 0)) - (p.prev.manuf_other + (p.prev.iron || 0)); }
         else if (c.key === 'other') { if ([p.cur.other, p.prev.other, p.cur.agri, p.prev.agri].some((v) => v == null)) return; d = (p.cur.other + p.cur.agri) - (p.prev.other + p.prev.agri); }
         else { if (p.cur[c.key] == null || p.prev[c.key] == null) return; d = p.cur[c.key] - p.prev[c.key]; }
         rows[c.key].push({ date: p.date, v: (d / base) * 100, ...extra });
