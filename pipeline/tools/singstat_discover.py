@@ -16,19 +16,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core import singstat  # noqa: E402
 
-KEYWORDS = ["Unemployment Rate", "Unemployment", "Labour Force", "Interest Rates", "SORA", "Singapore Overnight Rate",
-            "Government Securities", "Yield", "Balance Of Payments", "Current Account", "Goods Balance",
-            "Official Foreign Reserves", "Foreign Reserves", "External Debt", "Gross External Debt",
-            "International Investment Position", "Exchange Rate", "Straits Times Index", "Money Supply"]
-WANT = ["unemploy", "labour force", "interest rate", "sora", "overnight", "government securities", "yield",
-        "balance of payments", "current account", "goods", "reserve", "external debt", "investment position",
-        "straits times"]
-IMF = {
-    "weo_ggxcnl": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/SGP.GGXCNL_NGDP.A?attributes=all",
-    "weo_ggxwdg": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/SGP.GGXWDG_NGDP.A?attributes=all",
-    "weo_bca": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/SGP.BCA_NGDPD.A?attributes=all",
-    "irfcl_sgp": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/IRFCL/+/SGP.IRFCLDT1_IRFCL65_USD.S1XS1311.M",
-}
+KEYWORDS = ["Retrenchment", "Retrenched", "Redundancy", "Layoff", "Job Vacancy", "Re-entry"]
+WANT = ["retrench", "redundan", "layoff", "vacanc", "re-entry"]
+IMF = {}
 
 
 def main(out):
