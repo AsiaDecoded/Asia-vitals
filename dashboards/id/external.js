@@ -417,7 +417,7 @@
         const yoy = xc.filter((r) => at.get(mi(r.date) - 12) > 0).map((r) => ({ date: r.date, v: (r.v / at.get(mi(r.date) - 12) - 1) * 100 }));
         series.push({ key: 'xcoal', name: 'Non-oil & gas ex-coal', color: '#FFC000', suf: '%', rows: A ? annualRows(years(xc), xc) : ma3(yoy) });
       }
-      chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3mma`, zero: true, a: A,
+      chart('e-com', { off: 'e-com-g', unit: A ? '% y/y' : '% y/y, 3mma', zero: true, a: A,
         aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
       return;
     }
@@ -477,7 +477,7 @@
     }
     const smooth = (r) => (A ? r : ma3(r));
     if (view === 'gb') {
-      chart('e-com', { off: 'e-com-gb', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3mma`, zero: true, a: A,
+      chart('e-com', { off: 'e-com-gb', unit: A ? '% y/y' : '% y/y, 3mma', zero: true, a: A,
         aria: `Growth of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s) => ({ ...s, suf: '%', rows: smooth(rows[s.key]) })) });
       return;
     }
