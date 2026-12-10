@@ -2,7 +2,7 @@
 //   e-val   goods exports (fob) and imports (cif), % y/y, monthly: BPS's US$ values (dataset id_trade_bps, series
 //           exports_total and imports_total); y/y calculated here.
 //   e-vol   export and import volumes, % y/y, monthly: BPS's volumes in thousand tonnes (same dataset, series
-//           exports_total_vol and imports_total_vol); y/y calculated here.
+//           exports_total_vol and imports_total_vol); y/y and its 3-month moving average (dashed) calculated here.
 //   e-dest  exports, imports or the trade balance by partner (toggle): y/y lines for exports and imports; for the
 //           balance, stacked bars of each partner's balance in US$ billion (RoW at the bottom) and the total as a
 //           line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's "Asia and Middle East" less ASEAN,
@@ -70,6 +70,14 @@
   });
   const reserves = () => memo('id_reserves', (rows) => rows.map((r) => ({ date: String(r.date).slice(0, 10), res: num(r.reserves_bn), cover: num(r.cover_months) })).sort(byDate));
   const pick = (rows, f) => rows.filter((r) => r[f] != null).map((r) => ({ date: r.date, v: r[f] }));
+  // simple 3-month moving average (calculated): the mean of a month and the two before it, where all three exist
+  const ma3 = (rows) => rows.map((r, i) => (i >= 2 && mi(r.date) - mi(rows[i - 2].date) === 2 ? { date: r.date, v: (r.v + rows[i - 1].v + rows[i - 2].v) / 3 } : null)).filter(Boolean);
+  // exports and imports y/y with their 3-month averages (dashed, drawn on top)
+  const growth = (x, m) => [
+    { key: 'x', name: 'Exports', color: BLUE, suf: '%', rows: x },
+    { key: 'x3', name: 'Exports 3mma', tip: 'Exports, 3-month average', color: BLUE, dash: '5 3', top: true, suf: '%', rows: ma3(x) },
+    { key: 'm', name: 'Imports', color: RED, suf: '%', rows: m },
+    { key: 'm3', name: 'Imports 3mma', tip: 'Imports, 3-month average', color: RED, dash: '5 3', top: true, suf: '%', rows: ma3(m) }];
 
   J.state.extOff = J.state.extOff || {};
   function legend(id, series, off, draw) {
@@ -173,7 +181,7 @@
       s.rows.forEach((r, i) => { if (i && mi(r.date) - mi(s.rows[i - 1].date) > step) runs.push([]); runs[runs.length - 1].push(r); });
       const line = d3.line().x((r) => px(r.date)).y((r) => y(r.v));
       runs.forEach((p) => {
-        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-dasharray', s.dash || null);
         else svg.append('circle').attr('cx', px(p[0].date)).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', s.color);
       });
       if (o.q && bw >= 14) svg.append('g').selectAll('circle').data(s.rows).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
@@ -215,17 +223,15 @@
   function valChart() {
     const B = bps();
     if (!ready('e-val', B)) return;
-    chart('e-val', { unit: '% y/y', zero: true, aria: 'Goods exports and imports, year-on-year growth', series: [
-      { key: 'x', name: 'Exports', color: BLUE, suf: '%', rows: pick(B.exports_total || [], 'yoy') },
-      { key: 'm', name: 'Imports', color: RED, suf: '%', rows: pick(B.imports_total || [], 'yoy') }] });
+    chart('e-val', { unit: '% y/y', zero: true, aria: 'Goods exports and imports, year-on-year growth and its 3-month average',
+      series: growth(pick(B.exports_total || [], 'yoy'), pick(B.imports_total || [], 'yoy')) });
   }
 
   function volChart() {
     const B = bps();
     if (!ready('e-vol', B)) return;
-    chart('e-vol', { unit: '% y/y', zero: true, aria: 'Goods export and import volumes, year-on-year growth', series: [
-      { key: 'x', name: 'Exports', color: BLUE, suf: '%', rows: pick(B.exports_total_vol || [], 'yoy') },
-      { key: 'm', name: 'Imports', color: RED, suf: '%', rows: pick(B.imports_total_vol || [], 'yoy') }] });
+    chart('e-vol', { unit: '% y/y', zero: true, aria: 'Goods export and import volumes, year-on-year growth and its 3-month average',
+      series: growth(pick(B.exports_total_vol || [], 'yoy'), pick(B.imports_total_vol || [], 'yoy')) });
   }
 
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
