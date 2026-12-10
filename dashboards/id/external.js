@@ -245,7 +245,7 @@
   const PARTNERS = [
     { key: 'us', name: 'US', color: RED },
     { key: 'china', name: 'China', color: '#F1A9A0' },
-    { key: 'asean', name: 'ASEAN', color: NAVY },
+    { key: 'asean', name: 'Intra-ASEAN', color: NAVY },
     { key: 'eu', name: 'EU', color: '#ADB5BD' },
     { key: 'japan', name: 'Japan', color: BLUE },
     { key: 'rest_asia', name: 'Rest of Asia', color: '#92D050' },
