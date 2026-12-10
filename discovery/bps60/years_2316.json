@@ -1,0 +1,51 @@
+{
+ "status": "OK",
+ "data-availability": "available",
+ "data": [
+  {
+   "page": 1,
+   "pages": 1,
+   "per_page": 10,
+   "count": 6,
+   "total": 6
+  },
+  [
+   {
+    "th_id": 126,
+    "th": "2026",
+    "var_id": 2316,
+    "var_name": "Berat Bersih Ekspor Bulanan Hasil Industri Menurut Komoditas"
+   },
+   {
+    "th_id": 125,
+    "th": "2025",
+    "var_id": 2316,
+    "var_name": "Berat Bersih Ekspor Bulanan Hasil Industri Menurut Komoditas"
+   },
+   {
+    "th_id": 124,
+    "th": "2024",
+    "var_id": 2316,
+    "var_name": "Berat Bersih Ekspor Bulanan Hasil Industri Menurut Komoditas"
+   },
+   {
+    "th_id": 123,
+    "th": "2023",
+    "var_id": 2316,
+    "var_name": "Berat Bersih Ekspor Bulanan Hasil Industri Menurut Komoditas"
+   },
+   {
+    "th_id": 122,
+    "th": "2022",
+    "var_id": 2316,
+    "var_name": "Berat Bersih Ekspor Bulanan Hasil Industri Menurut Komoditas"
+   },
+   {
+    "th_id": 121,
+    "th": "2021",
+    "var_id": 2316,
+    "var_name": "Berat Bersih Ekspor Bulanan Hasil Industri Menurut Komoditas"
+   }
+  ]
+ ]
+}

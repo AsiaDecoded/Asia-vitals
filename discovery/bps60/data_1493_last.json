@@ -1,0 +1,195 @@
+[
+ {
+  "var": {
+   "val": 1493,
+   "label": "Volume Impor Menurut Golongan SITC",
+   "unit": "Ribu Ton",
+   "subj": "Ekspor-Impor",
+   "def": "",
+   "decimal": 1,
+   "note": "<p>- Berdasarkan SITC Revisi 4\n<br />- Volume Merupakan Berat Bersih\n<br />- Sumber : Ditjen Bea dan Cukai (PEB dan PIB)<br /></p>"
+  },
+  "vervar": [
+   {
+    "val": 1,
+    "label": "0. Bahan makanan dan binatang hidup"
+   },
+   {
+    "val": 2,
+    "label": "1. Minuman dan tembakau"
+   },
+   {
+    "val": 3,
+    "label": "2. Bahan-bahan mentah, tidak untuk dimakan"
+   },
+   {
+    "val": 4,
+    "label": "3. Bahan bakar pelikan, bahan penyemir dan bahan-bahan yang berkenaan dengan itu"
+   },
+   {
+    "val": 5,
+    "label": "4. Lemak serta minyak hewan dan nabati"
+   },
+   {
+    "val": 6,
+    "label": "5. Bahan-bahan kimia"
+   },
+   {
+    "val": 7,
+    "label": "6. Barang-barang buatan pabrik dirinci menurut bahan"
+   },
+   {
+    "val": 8,
+    "label": "7. Mesin dan alat pengangkutan"
+   },
+   {
+    "val": 9,
+    "label": "8. Berbagai jenis barang buatan pabrik"
+   },
+   {
+    "val": 10,
+    "label": "9. Barang-barang transaksi tidak dirinci"
+   },
+   {
+    "val": 11,
+    "label": "Jumlah"
+   }
+  ],
+  "turvar": [
+   {
+    "val": "0",
+    "label": "Tidak ada"
+   }
+  ],
+  "turtahun": [
+   {
+    "val": 0,
+    "label": "Tahun"
+   }
+  ],
+  "last_update": "2026-07-27 12:31:39"
+ },
+ [
+  {
+   "vervar": 1,
+   "vervar_label": "0. Bahan makanan dan binatang hidup",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 30291.1,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 2,
+   "vervar_label": "1. Minuman dan tembakau",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 402.2,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 3,
+   "vervar_label": "2. Bahan-bahan mentah, tidak untuk dimakan",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 63101.6,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 4,
+   "vervar_label": "3. Bahan bakar pelikan, bahan penyemir dan bahan-bahan yang berkenaan dengan itu",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 81552.7,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 5,
+   "vervar_label": "4. Lemak serta minyak hewan dan nabati",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 121.3,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 6,
+   "vervar_label": "5. Bahan-bahan kimia",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 30252.8,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 7,
+   "vervar_label": "6. Barang-barang buatan pabrik dirinci menurut bahan",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 24561.5,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 8,
+   "vervar_label": "7. Mesin dan alat pengangkutan",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 9796.5,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 9,
+   "vervar_label": "8. Berbagai jenis barang buatan pabrik",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 2835.3,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 10,
+   "vervar_label": "9. Barang-barang transaksi tidak dirinci",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 0.1,
+   "unit": "Ribu Ton"
+  },
+  {
+   "vervar": 11,
+   "vervar_label": "Jumlah",
+   "turvar": "0",
+   "turvar_label": "Tidak ada",
+   "year": 2025,
+   "turtahun": 0,
+   "turtahun_label": "Tahun",
+   "value": 242915.1,
+   "unit": "Ribu Ton"
+  }
+ ]
+]
