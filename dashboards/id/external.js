@@ -3,8 +3,8 @@
 //           exports_total and imports_total); y/y calculated here.
 //   e-vol   export and import volumes, % y/y, monthly: BPS's volumes in thousand tonnes (same dataset, series
 //           exports_total_vol and imports_total_vol); y/y and its 3-month moving average (toggle) calculated here.
-//   e-vola  export and import volumes, % y/y, annual: BPS's annual tables (series exports_vol_annual and
-//           imports_vol_annual in id_trade_bps); the current year is the year to date from the monthly series.
+//           Annual view (toggle): BPS's annual tables (series exports_vol_annual and imports_vol_annual); the
+//           current year is the year to date from the monthly series (hollow marker).
 //   e-dest  exports, imports or the trade balance by partner (toggle), each a 3-month moving average (calculated):
 //           y/y lines for exports and imports; for the balance, stacked bars of each partner's balance in US$ billion
 //           (RoW at the bottom) and the total as a line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's
@@ -238,17 +238,18 @@
     growth('e-val', pick(B.exports_total || [], 'yoy'), pick(B.imports_total || [], 'yoy'), 'Goods exports and imports');
   }
 
+  J.state.annual = J.state.annual || {};      // cards showing an annual view: their slider label names years
   function volChart() {
     const B = bps();
     if (!ready('e-vol', B)) return;
+    J.state.annual['e-vol'] = J.state.eMa['e-vol'] === 'A';
+    if (J.state.annual['e-vol']) { annualVol(B); return; }
     growth('e-vol', pick(B.exports_total_vol || [], 'yoy'), pick(B.imports_total_vol || [], 'yoy'), 'Goods export and import volumes');
   }
 
-  // Annual volumes: BPS's annual tables (thousand tonnes), y/y calculated; the latest year, if BPS has not published
+  // Annual view of the volume chart (toggle): BPS's annual tables (thousand tonnes), y/y calculated; the latest year, if BPS has not published
   // it yet, is the year to date from the monthly series against the same months a year earlier (hollow marker).
-  function volaChart() {
-    const B = bps();
-    if (!ready('e-vola', B)) return;
+  function annualVol(B) {
     let ytd = '';
     const ser = (ann, mon) => {
       const rows = pick(B[ann] || [], 'yoy'), ms = B[mon] || [];
@@ -264,7 +265,7 @@
       return rows;
     };
     const x = ser('exports_vol_annual', 'exports_total_vol'), m = ser('imports_vol_annual', 'imports_total_vol');
-    chart('e-vola', { unit: ytd ? `% y/y (open markers: ${ytd})` : '% y/y', zero: true, a: true, aria: 'Goods export and import volumes, annual growth', series: [
+    chart('e-vol', { unit: ytd ? `% y/y (open markers: ${ytd})` : '% y/y', zero: true, a: true, aria: 'Goods export and import volumes, annual growth', series: [
       { key: 'x', name: 'Exports', color: BLUE, suf: '%', rows: x },
       { key: 'm', name: 'Imports', color: RED, suf: '%', rows: m }] });
   }
@@ -416,7 +417,6 @@
 
   J.drawing('e-val-chart', valChart);
   J.drawing('e-vol-chart', volChart);
-  J.drawing('e-vola-chart', volaChart);
   J.drawing('e-dest-chart', destChart);
   J.drawing('e-pie-chart', pieChart);
   J.drawing('e-bal-chart', balChart);
