@@ -287,12 +287,12 @@
     if (left.length) {
       const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yl).tickValues(tl).tickSize(0).tickPadding(8).tickFormat(fl));
       ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
-      svg.append('text').attr('x', 0).attr('y', m.t - 14).text('% share in total, 1-month moving average');
+      svg.append('text').attr('x', 0).attr('y', m.t - 14).text('% share in total, 1mma');
     }
     if (right.length) {
       const yb = svg.append('g').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yr).tickValues(tr).tickSize(0).tickPadding(8).tickFormat(fr));
       yb.attr('font-size', null).attr('font-family', null); yb.select('.domain').attr('stroke', '#495057');
-      svg.append('text').attr('x', W).attr('y', m.t - 14).attr('text-anchor', 'end').text('%, 1-month moving average');
+      svg.append('text').attr('x', W).attr('y', m.t - 14).attr('text-anchor', 'end').text('%, 1mma');
     }
     const x = d3.scaleUtc([t0, t1], [m.l, W - m.r]);
     const y0 = t0.getUTCFullYear() + (t0.getUTCMonth() === 0 && t0.getUTCDate() <= 7 ? 0 : 1), y1 = t1.getUTCFullYear();

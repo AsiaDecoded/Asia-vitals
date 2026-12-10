@@ -305,7 +305,7 @@
       if (open) ytd = open.t;
       return { ...s, suf: '%', rows };
     });
-    const unit = A ? '% y/y' : '% y/y, 3-month moving average';
+    const unit = A ? '% y/y' : '% y/y, 3mma';
     // the series are chosen in the "Series" dropdown (any combination); the legend is a colour key of the chosen ones
     const off = J.state.extOff['e-val'];
     document.querySelectorAll('#e-val-dd input[data-k]').forEach((x) => { x.checked = !off[x.dataset.k]; });
@@ -408,7 +408,7 @@
         if (h) open = h.t;
         return { ...s, suf: '%', rows };
       });
-      chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
+      chart('e-com', { off: 'e-com-g', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3mma`, zero: true, a: A,
         aria: `Growth of export ${w}: total, oil and gas, non-oil and gas`, series });
       return;
     }
@@ -468,7 +468,7 @@
     }
     const smooth = (r) => (A ? r : ma3(r));
     if (view === 'gb') {
-      chart('e-com', { off: 'e-com-gb', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
+      chart('e-com', { off: 'e-com-gb', unit: A ? `% y/y, export ${w}` : `% y/y, export ${w}, 3mma`, zero: true, a: A,
         aria: `Growth of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s) => ({ ...s, suf: '%', rows: smooth(rows[s.key]) })) });
       return;
     }
@@ -555,10 +555,10 @@
       chart('e-imp', { off: 'e-imp', unit: `% of total import ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of import ${what} by use of goods`,
         series: USE.map((u, i) => ({ ...u, bar: true, z: i, suf: '%', rows: rows[u.key] })) });
     } else if (mode === 'g') {
-      chart('e-imp', { off: 'e-imp', unit: `% y/y, import ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Growth of import ${what} by use of goods`,
+      chart('e-imp', { off: 'e-imp', unit: `% y/y, import ${what}${A ? out : ', 3mma'}`, zero: true, a: A, aria: `Growth of import ${what} by use of goods`,
         series: [total].concat(USE.map((u) => ({ ...u, suf: '%', rows: sm(rows[u.key]) }))) });
     } else {
-      chart('e-imp', { off: 'e-imp', unit: `% y/y and contributions in percentage points, import ${what}${A ? out : ', 3-month moving average'}`, zero: true, a: A, aria: `Contributions to import ${what} growth by use of goods`,
+      chart('e-imp', { off: 'e-imp', unit: `% y/y and contributions in percentage points, import ${what}${A ? out : ', 3mma'}`, zero: true, a: A, aria: `Contributions to import ${what} growth by use of goods`,
         series: [total].concat(USE.map((u, i) => ({ ...u, bar: true, z: i, suf: ' pp', rows: sm(rows[u.key]) }))) });
     }
   }
@@ -594,11 +594,11 @@
       const bn = (k) => ma3((F[k] || []).map((r) => ({ date: r.date, v: r.v / 1000 })));
       const parts = PARTNERS.map((p) => ({ ...p, bar: true, z: p.key === 'row' ? 0 : 1, dec: 2, rows: bn(p.key) }));
       const total = { key: 'total', name: 'Total', color: INK, top: true, dec: 2, rows: bn('total') };
-      chart('e-dest', { off: 'e-dest-bal', unit: 'US$ bn, 3-month moving average', zero: true, aria: 'Goods trade balance by partner, 3-month moving average', series: parts.concat([total]) });
+      chart('e-dest', { off: 'e-dest-bal', unit: 'US$ bn, 3mma', zero: true, aria: 'Goods trade balance by partner, 3-month moving average', series: parts.concat([total]) });
       return;
     }
     const g = (k) => ma3(pick(F[k] || [], 'yoy'));
-    chart('e-dest', { off: 'e-dest-yoy', unit: '% y/y, 3-month moving average', zero: true, aria: `Goods ${f} by partner, year-on-year growth, 3-month moving average`,
+    chart('e-dest', { off: 'e-dest-yoy', unit: '% y/y, 3mma', zero: true, aria: `Goods ${f} by partner, year-on-year growth, 3-month moving average`,
       series: PARTNERS.map((p) => ({ ...p, suf: '%', rows: g(p.key) })).concat([{ key: 'total', name: 'Total', color: INK, top: true, suf: '%', rows: g('total') }]) });
   }
   (() => {
