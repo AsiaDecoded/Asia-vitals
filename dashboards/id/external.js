@@ -9,6 +9,8 @@
 //           3-month moving average line, or annual bars (toggle).
 //   e-com   exports by commodity group: contributions to total export growth (stacked, pp) and total growth (line);
 //           toggles Volume / Value and 3mma / Annual. Dataset id_export_commodity (SEKI V.13, V.14 and BPS totals).
+//   e-imp   imports by use (consumer goods, raw materials, capital goods): contributions to total import growth
+//           (stacked, pp) and total growth (line); views 3mma, Annual, Annual volume. BPS (dataset id_trade_bps).
 //   e-dest  exports, imports or the trade balance by partner (toggle), each a 3-month moving average (calculated):
 //           y/y lines for exports and imports; for the balance, stacked bars of each partner's balance in US$ billion
 //           (RoW at the bottom) and the total as a line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's
@@ -393,6 +395,74 @@
     });
   });
 
+  // Imports by use: each group's contribution to total import growth (percentage points; calculated: the change in
+  // the group over the year / total imports a year earlier), stacked, with total growth as a line. Total imports are
+  // BPS's own total (the series of the first chart); "Unallocated" is that total less the three groups, which is not
+  // zero only where BPS revised a month's total after the bulletin last printed its split. Views: 3mma (3-month moving
+  // average of the monthly contributions, US$ values), Annual (US$ values: BPS's annual figures by use; the current
+  // year to date against the same months a year earlier, outlined) and Annual volume (thousand tonnes). All BPS
+  // (dataset id_trade_bps).
+  const USE = [
+    { key: 'raw', name: 'Raw materials', color: BLUE },
+    { key: 'capital', name: 'Capital goods', color: RED },
+    { key: 'consumer', name: 'Consumer goods', color: '#FFC000' },
+  ];
+  J.state.eImp = J.state.eImp || { view: '3' };
+  function impChart() {
+    const B = bps();
+    if (!ready('e-imp', B)) return;
+    const view = J.state.eImp.view, A = view !== '3';
+    J.state.annual['e-imp'] = A;
+    const rows = { total: [], rest: [] };
+    USE.forEach((u) => { rows[u.key] = []; });
+    let ytd = '';
+    // one period: the groups now and a year earlier (cur, prev) and total imports now and a year earlier (T, Tp)
+    const push = (date, cur, prev, T, Tp, extra) => {
+      if (!cur || !prev || !(Tp > 0) || T == null) return;
+      let s = 0, sp = 0;
+      USE.forEach((u) => { rows[u.key].push({ date, v: ((cur[u.key] - prev[u.key]) / Tp) * 100, ...extra }); s += cur[u.key]; sp += prev[u.key]; });
+      rows.rest.push({ date, v: (((T - s) - (Tp - sp)) / Tp) * 100, ...extra });
+      rows.total.push({ date, v: (T / Tp - 1) * 100, ...extra });
+    };
+    // all three groups at a key of the maps in at, or null
+    const all = (at, k) => { const o = {}; for (const u of USE) { const v = at[u.key].get(k); if (v == null) return null; o[u.key] = v; } return o; };
+    const sum3 = (o) => (o ? d3.sum(USE, (u) => o[u.key]) : null);
+    const mon = {};
+    USE.forEach((u) => { mon[u.key] = new Map((B[`imports_${u.key}`] || []).map((r) => [mi(r.date), r.v])); });
+    const tot = new Map((B.imports_total || []).map((r) => [mi(r.date), r.v]));
+    const ms = B.imports_raw || [];
+    if (!A) {
+      ms.forEach((r) => { const i = mi(r.date); push(r.date, all(mon, i), all(mon, i - 12), tot.get(i), tot.get(i - 12)); });
+    } else {
+      const V = view === 'V', lev = {};
+      USE.forEach((u) => { lev[u.key] = new Map((B[`imports_${u.key}${V ? '_vol_annual' : '_annual'}`] || []).map((r) => [+r.date.slice(0, 4), r.v])); });
+      // total imports of a year: BPS's annual volume, or the twelve months of the year summed; else the three groups
+      const ta = new Map((V ? B.imports_vol_annual || [] : years(B.imports_total || [])).map((r) => [+r.date.slice(0, 4), r.v]));
+      const T = (y, o) => (ta.has(y) ? ta.get(y) : sum3(o));
+      Array.from(lev.raw.keys()).sort().forEach((y) => { const cur = all(lev, y), prev = all(lev, y - 1); push(`${y}-01-01`, cur, prev, T(y, cur), T(y - 1, prev)); });
+      if (!V && ms.length) {      // the current year to date
+        const last = ms[ms.length - 1].date, Y = +last.slice(0, 4), M = +last.slice(5, 7);
+        const part = (at, y) => { let s = 0; for (let i = 0; i < M; i += 1) { const v = at.get(y * 12 + i); if (v == null) return null; s += v; } return s; };
+        const grp = (y) => { const o = {}; for (const u of USE) { const s = part(mon[u.key], y); if (s == null) return null; o[u.key] = s; } return o; };
+        if (!lev.raw.has(Y)) { ytd = `Jan–${MON[M - 1]} ${Y}`; push(`${Y}-01-01`, grp(Y), grp(Y - 1), part(tot, Y), part(tot, Y - 1), { h: true, t: ytd }); }
+      }
+    }
+    const sm = (r) => (A ? r : ma3(r));
+    const what = view === 'V' ? 'volume' : 'value';
+    const unit = `% y/y and contributions in percentage points, import ${what}${A ? (ytd ? ` (outlined: ${ytd})` : '') : ', 3-month moving average'}`;
+    chart('e-imp', { off: 'e-imp', unit, zero: true, a: A, aria: `Contributions to import ${what} growth by use of goods`,
+      series: USE.map((u, i) => ({ ...u, bar: true, z: i, suf: ' pp', rows: sm(rows[u.key]) }))
+        .concat([{ key: 'rest', name: 'Unallocated', color: '#ADB5BD', bar: true, z: 9, suf: ' pp', rows: sm(rows.rest) },
+          { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) }]) });
+  }
+  { const el = document.getElementById('e-imp-seg');
+    if (el) el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      J.state.eImp.view = b.dataset.f;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dash.draw('e-imp-chart');
+    }); }
+
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
   // colours: no orange (house style); neighbours in the rings alternate dark and light (red, light red, navy, light
   // grey, blue, green, yellow). Navy is a partner here, so the total line is dark grey.
@@ -550,6 +620,7 @@
   J.drawing('e-val-chart', tradeChart);
   J.drawing('e-tb-chart', tbChart);
   J.drawing('e-com-chart', comChart);
+  J.drawing('e-imp-chart', impChart);
   J.drawing('e-dest-chart', destChart);
   J.drawing('e-pie-chart', pieChart);
   J.drawing('e-bal-chart', balChart);
