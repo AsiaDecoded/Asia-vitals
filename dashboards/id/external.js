@@ -392,16 +392,14 @@
       const last = bm[bm.length - 1], Y = +last.slice(0, 4), Mo = +last.slice(5, 7);
       const sum = (k, y, n) => { let s = 0; for (let i = 1; i <= n; i += 1) { const v = G[k] ? G[k].get(`${y}-${String(i).padStart(2, '0')}`) : undefined; if (v == null) return null; s += v; } return s; };
       const rows = {}; SHARE.forEach((s) => { rows[s.key] = []; });
-      let open = '';
       for (let y = +bm[0].slice(0, 4); y <= Y; y += 1) {
         const n = y === Y ? Mo : 12, T = sum('bi_total', y, n), part = SHARE.filter((s) => s.from).map((s) => [s.key, sum(s.from, y, n)]);
         if (!(T > 0) || part.some(([, v]) => v == null)) continue;
         const extra = n < 12 ? { h: true, t: `Jan–${MON[n - 1]} ${y}` } : {};
-        if (n < 12) open = extra.t;
         part.forEach(([k, v]) => rows[k].push({ date: `${y}-01-01`, v: (v / T) * 100, ...extra }));
         rows.other.push({ date: `${y}-01-01`, v: ((T - d3.sum(part, ([, v]) => v)) / T) * 100, ...extra });
       }
-      chart('e-com', { off: 'e-com-s', unit: `% of non-oil and gas export ${w}${open ? ` (YTD: ${open})` : ''}`, zero: true, cap: 100, a: true,
+      chart('e-com', { off: 'e-com-s', unit: '% of non-oil and gas exports', zero: true, cap: 100, a: true,
         aria: `Shares of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s, i) => ({ ...s, bar: true, z: i, suf: '%', rows: rows[s.key] })) });      // stacked in legend order: coal at the bottom, others on top
       return;
     }
