@@ -509,6 +509,111 @@ dash.calc('cpi_ctab', {
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
+  // Monetary policy charts 11-13 (10 Dec 2026): real and nominal policy rate; BI rate, Fed rate and their differential;
+  // rupiah reserve requirement. One function; each chart builds rows on one date grid ({date, <series key>: value}).
+  // Asia Decoded house chart style. Series flagged brk break at cfg.brk (the 19 Aug 2016 switch of policy instrument;
+  // August 2016 as a whole on the monthly chart, whose month-end is already the new rate).
+  J.state.monOff = J.state.monOff || {};
+  const dayLabel = (d) => `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+  const iso = (t) => t.toISOString().slice(0, 10);
+  function monChart(cfg) {
+    const box = document.getElementById(cfg.id + '-chart');
+    const ds = ready(box, cfg.sources); if (!ds) return;
+    const rows = J.slice(cfg.build(...ds), cfg.id);
+    const off = (J.state.monOff[cfg.id] = J.state.monOff[cfg.id] || {});
+    const lg = document.getElementById(cfg.id + '-legend');
+    if (lg) {
+      lg.replaceChildren();
+      cfg.series.forEach((s) => {
+        const on = !off[s.key];
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
+        b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
+        b.append(document.createTextNode(s.name));
+        b.addEventListener('click', () => { off[s.key] = on; dash.draw(cfg.id + '-chart'); });
+        lg.appendChild(b);
+      });
+    }
+    const ser = cfg.series.filter((s) => !off[s.key] && rows.some((r) => r[s.key] != null));
+    box.replaceChildren();
+    if (!ser.length || rows.length < 2) return;
+    const W = box.clientWidth, H = J.H(box, 280), m = { t: 28, r: 18, b: 26, l: 40 };
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
+    const dt = (d) => new Date(d + 'T00:00:00Z');
+    const t0 = dt(rows[0].date), t1 = dt(rows[rows.length - 1].date);
+    const vals = ser.flatMap((s) => rows.map((r) => r[s.key]).filter((v) => v != null));
+    const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [H - m.b, m.t]).nice();
+    const x = d3.scaleUtc([t0, t1], [m.l, W - m.r]);
+    svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y)
+      .attr('stroke', (v) => (v === 0 ? '#495057' : 'var(--ad-grid)'));
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', '#495057');
+    svg.append('text').attr('x', 0).attr('y', m.t - 10).text(cfg.unit);
+    const y0 = t0.getUTCFullYear() + (t0.getUTCMonth() === 0 && t0.getUTCDate() === 1 ? 0 : 1), y1 = t1.getUTCFullYear();
+    const pxYear = (W - m.l - m.r) / Math.max(1, (t1 - t0) / 3.156e10), step = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
+    d3.range(y0, y1 + 1).forEach((yr) => {
+      const px = x(Date.UTC(yr, 0, 1)), major = (yr - y0) % step === 0;
+      xa.append('line').attr('x1', px).attr('x2', px).attr('y2', major ? 5 : 2.5).attr('stroke', '#495057');
+      if (major) xa.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').text(yr);
+    });
+    ser.slice().reverse().forEach((s) => {
+      const line = d3.line().defined((r) => r[s.key] != null).x((r) => x(dt(r.date))).y((r) => y(r[s.key])).curve(s.step ? d3.curveStepAfter : d3.curveLinear);
+      const parts = s.brk && cfg.brk ? [rows.filter((r) => r.date < cfg.brk), rows.filter((r) => r.date >= cfg.brk)] : [rows];
+      parts.filter((p) => p.length > 1).forEach((p) => svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2));
+    });
+    const card = document.getElementById(cfg.id), tip = J.tip(card);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none');
+    const bis = d3.bisector((r) => dt(r.date)).right;
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx, my] = d3.pointer(ev), r = rows[Math.max(0, bis(rows, x.invert(mx)) - 1)];
+        rule.attr('display', null).attr('x1', mx).attr('x2', mx);
+        const hit = ser.filter((s) => r[s.key] != null).sort((a, b) => Math.abs(y(r[a.key]) - my) - Math.abs(y(r[b.key]) - my))[0];
+        if (!hit) { tip.style.display = 'none'; return; }
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, cfg.daily ? dayLabel(r.date) : mLabel(r.date), [[hit.color, `${hit.tip || hit.name}: `, d3.format(`.${cfg.dec}f`)(r[hit.key])]], ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
+  }
+  // Chart 11 rows, monthly: nominal = the policy rate on the last day of the month (latest day for the month in progress);
+  // real = nominal less CPI inflation (% y/y) of the same month (calculated).
+  function realRows(R, C0) {
+    const last = new Map();
+    R.forEach((r) => { const v = Number(r.rate); if (isFinite(v)) last.set(r.date.slice(0, 7), v); });
+    const cpi = new Map(C0.filter((r) => r.series === 'all' && r.yoy !== '' && r.yoy != null && isFinite(Number(r.yoy))).map((r) => [r.date.slice(0, 7), Number(r.yoy)]));
+    return Array.from(last.keys()).sort().map((k) => ({ date: k + '-01', nom: last.get(k), real: cpi.has(k) ? last.get(k) - cpi.get(k) : null }));
+  }
+  // Chart 12 rows, daily from the first day of the Indonesian series: each rate as last published on or before the day;
+  // differential = BI rate less Fed rate (calculated).
+  function fedRows(R, F) {
+    const bi = new Map(), fed = new Map();
+    R.forEach((r) => { const v = Number(r.rate); if (isFinite(v)) bi.set(r.date, v); });
+    F.forEach((r) => { const v = Number(r.rate); if (r.rate !== '' && r.rate != null && isFinite(v)) fed.set(r.date, v); });
+    const start = Array.from(bi.keys()).sort()[0];
+    if (!start) return [];
+    let b = null, f = null;
+    Array.from(fed.keys()).sort().forEach((d) => { if (d < start) f = fed.get(d); });
+    return Array.from(new Set([...bi.keys(), ...fed.keys()])).filter((d) => d >= start).sort().map((d) => {
+      if (bi.has(d)) b = bi.get(d);
+      if (fed.has(d)) f = fed.get(d);
+      return { date: d, bi: b, fed: f, diff: b != null && f != null ? b - f : null };
+    });
+  }
+  // Chart 13 rows, daily from the first effective date to today: the requirement in force each day.
+  function rrrRows(Q) {
+    const today = iso(new Date());
+    const st = Q.map((r) => ({ date: String(r.date).slice(0, 10), v: Number(r.rrr) })).filter((r) => isFinite(r.v) && r.date <= today).sort((a, b) => (a.date < b.date ? -1 : 1));
+    if (!st.length) return [];
+    const out = []; let i = 0;
+    for (let t = new Date(st[0].date + 'T00:00:00Z'); iso(t) <= today; t = new Date(t.getTime() + 864e5)) {
+      const d = iso(t);
+      while (i + 1 < st.length && st[i + 1].date <= d) i += 1;
+      out.push({ date: d, rrr: st[i].v });
+    }
+    return out;
+  }
+
   const D = (name, fn) => J.drawing(name, () => { if (visible()) fn(); });
   D('ppi-cpi-chart', () => lineChart('ppi-cpi', ['cpi_series', 'ppi_series'], [{ key: 'wpi', name: 'WPI', color: C[0] }, { key: 'cpi', name: 'CPI', color: C[1] }],
       (cpi, ppi) => wide([['cpi', cpi, 'all', 'yoy'], ['wpi', ppi, 'wpi', 'yoy']], 'ppi-cpi')));
@@ -519,6 +624,13 @@ dash.calc('cpi_ctab', {
   D('cpi-long-chart', () => lineChart('cpi-long', ['cpi_series'], [{ key: 'cpi', name: 'CPI', color: C[1] }],
     (c) => wide([['cpi', c, 'all', 'yoy']], 'cpi-long')));
   D('cpi-pol-chart', polChart);
+  D('cpi-real-chart', () => monChart({ id: 'cpi-real', sources: ['id_policy_rate', 'cpi_series'], build: realRows, unit: '%', dec: 2, brk: '2016-08-01',
+    series: [{ key: 'nom', name: 'Nominal', tip: 'Nominal policy rate', color: '#1A2564', brk: true }, { key: 'real', name: 'Real', tip: 'Real policy rate', color: '#BD1B21', brk: true }] }));
+  D('cpi-fed-chart', () => monChart({ id: 'cpi-fed', sources: ['id_policy_rate', 'id_fed_rate'], build: fedRows, unit: '%, differential in ppt', dec: 2, daily: true, brk: '2016-08-19',
+    series: [{ key: 'bi', name: 'BI rate', color: '#1A2564', step: true, brk: true }, { key: 'fed', name: 'Fed rate', color: '#0C84FF', step: true },
+      { key: 'diff', name: 'Differential', color: '#BD1B21', step: true, brk: true }] }));
+  D('cpi-rrr-chart', () => monChart({ id: 'cpi-rrr', sources: ['id_rrr'], build: rrrRows, unit: '% of rupiah deposits', dec: 1, daily: true,
+    series: [{ key: 'rrr', name: 'Reserve requirement', color: '#1A2564', step: true }] }));
   D('cpi-ym-chart', () => barLine('cpi-ym', ['cpi_series'], { key: 'yoy', name: 'CPI, y/y (left)', color: C[1] }, { key: 'mom', name: 'CPI, m/m (right)', color: C[0] },
       (c) => wide([['yoy', c, 'all', 'yoy'], ['mom', c, 'all', 'mom']], 'cpi-ym')));
   D('cpi-comp-chart', () => barLine('cpi-comp', ['bps_series'], { key: 'yoy', name: `${NAMES[S.comp]}, y/y (left)`, color: C[1] }, { key: 'mom', name: `${NAMES[S.comp]}, m/m (right)`, color: C[0] },
