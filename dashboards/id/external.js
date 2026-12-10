@@ -200,8 +200,7 @@
 
     const gap = bw >= 4 ? 1 : 0;
     stack.forEach((t, date) => t.parts.forEach((p) => {
-      const bar = svg.append('rect').attr('x', px(date) - bw / 2).attr('width', Math.max(0.5, bw - gap)).attr('y', yl(Math.max(p.a, p.b))).attr('height', Math.abs(yl(p.a) - yl(p.b))).attr('fill', p.s.color);
-      if (p.h) bar.attr('fill', 'var(--color-panel)').attr('stroke', p.s.color).attr('stroke-width', 1.5);      // a part-year bar: outlined
+      svg.append('rect').attr('x', px(date) - bw / 2).attr('width', Math.max(0.5, bw - gap)).attr('y', yl(Math.max(p.a, p.b))).attr('height', Math.abs(yl(p.a) - yl(p.b))).attr('fill', p.s.color);
     }));
     if (yl.domain()[0] < 0 && yl.domain()[1] > 0 && !right.length) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(0)).attr('y2', yl(0)).attr('stroke', INK);
     // the first series in the legend is drawn last (on top); a total goes above them all
@@ -298,7 +297,7 @@
 
   // Goods trade balance, US$ bn (calculated: BPS monthly exports fob less imports cif, US$ million / 1,000), from 1993.
   // Monthly view: bars for each month and a line for the 3-month moving average. Annual view: the twelve months of
-  // each year summed; the current year is the year to date (outlined bar).
+  // each year summed; the current year is the year to date (labelled YTD).
   function tbChart() {
     const B = bps();
     if (!ready('e-tb', B)) return;
@@ -325,7 +324,7 @@
   // Exports by commodity group: each group's contribution to total export growth (percentage points; calculated:
   // the change in the group over the year / total exports a year earlier), stacked, with total growth as a line.
   // Volume (thousand tonnes) or value (US$) by toggle; 3-month moving average of the monthly contributions, or annual
-  // (calendar-year sums; the current year to date against the same months a year earlier, outlined). Groups from
+  // (calendar-year sums; the current year to date against the same months a year earlier, labelled YTD). Groups from
   // Bank Indonesia's commodity tables (non-oil and gas): coal, palm oil and other manufactures (all manufactured
   // products except palm oil, so iron and steel is inside); oil and gas and the total from BPS; "others" is the rest
   // of BPS's total, with agriculture folded in.
@@ -387,7 +386,7 @@
     }
     if (view === 's') {
       // shares: Bank Indonesia's figures only, each group as % of its non-oil-and-gas total for the calendar year;
-      // the current year to date is outlined
+      // the current year shows as the year to date (labelled YTD)
       const tb = G.bi_total || new Map(), bm = Array.from(tb.keys()).sort(), w = S.measure === 'volume' ? 'volume' : 'value';
       if (!bm.length) return;
       const last = bm[bm.length - 1], Y = +last.slice(0, 4), Mo = +last.slice(5, 7);
@@ -476,7 +475,7 @@
   // BPS's own total (the series of the first chart), so the bars fall short of the line where BPS revised a month's
   // total after the bulletin last printed its split (five months; see the note). Views: 3mma (3-month moving
   // average of the monthly contributions, US$ values), Annual (US$ values: BPS's annual figures by use; the current
-  // year to date against the same months a year earlier, outlined) and Annual volume (thousand tonnes). All BPS
+  // year to date against the same months a year earlier, labelled YTD) and Annual volume (thousand tonnes). All BPS
   // (dataset id_trade_bps).
   const USE = [
     { key: 'raw', name: 'Raw materials', color: BLUE },
