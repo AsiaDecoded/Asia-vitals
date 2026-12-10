@@ -6,11 +6,18 @@ Financial tab).
 
 The current Tabel_14.xls has one sheet: a year row (the row that starts "KOMPONEN") over a month row; annual columns
 from 2016 and monthly columns from Jan 2021. A column is monthly when the month row names a month, annual when only
-the year row is filled. Values as published, no calculation. Months that have dropped out of the current file are
-kept from the stored file (status "earlier file"). Months before 2021 are in older SSKI editions and are not read.
+the year row is filled. Rupiah values as published. Months that have dropped out of the current file are kept from
+the stored file (status "earlier file"). Months before 2021 are in older SSKI editions and are not read.
 
-Output data/id/flow/: id_equity_flow.csv (date, net, buy, sell, status), id_equity_flow_annual.csv (year, net, buy,
-sell), long.csv, release files. Raw workbook in raw/id/flow_sski/.
+US dollars (CALCULATED, asked for 10 Dec 2026): net_usd, US$ million = net purchases in Rp billion / the month's
+average rupiah per US$ (BIS, data/id/fx/id_fx_monthly.csv, column avg) x 1,000. Annual rows (freq A): the year's
+twelve monthly US$ figures added up where the table has the months (2021 on); for earlier years the published annual
+rupiah total / the average of that year's twelve monthly average rates. The year in progress is an annual row with
+status "YTD": the months published so far added up (rupiah and US$), with the months named in the ytd column.
+
+Output data/id/flow/: id_equity_flow.csv (freq M/A, date, net, buy, sell in Rp billion, rate, net_usd, status, ytd,
+method), id_equity_flow_annual.csv (year, net, buy, sell, as published), long.csv, release files. Raw workbook in
+raw/id/flow_sski/.
 """
 import csv
 import hashlib
@@ -127,18 +134,54 @@ def update(force=False, **_):
     old = {}
     try:
         with open(OUT / "id_equity_flow.csv", encoding="utf-8") as fh:
-            old = {r["date"][:7]: r for r in csv.DictReader(fh) if r["date"][:7] < ms[0]}
+            old = {r["date"][:7]: r for r in csv.DictReader(fh) if r.get("freq", "M") == "M" and r["date"][:7] < ms[0]}
     except FileNotFoundError:
         pass
+    fx = {}
+    try:
+        with open(DATA / "id" / "fx" / "id_fx_monthly.csv", encoding="utf-8") as fh:
+            fx = {r["date"][:7]: float(r["avg"]) for r in csv.DictReader(fh) if r.get("avg")}
+    except FileNotFoundError:
+        warnings.append("data/id/fx/id_fx_monthly.csv not found: no US$ figures")
     rnd = lambda v: "" if v is None else round(v, 1)
-    out = [{"date": f"{k}-01", "net": r["net"], "buy": r["buy"], "sell": r["sell"], "status": "earlier file"} for k, r in sorted(old.items())]
-    out += [{"date": f"{k}-01", "net": rnd(net[k]), "buy": rnd(mo["buy"].get(k)), "sell": rnd(mo["sell"].get(k)), "status": ""} for k in ms]
+    usd = lambda v, k: None if v in (None, "") or k not in fx else float(v) / fx[k] * 1000
+    out = [{"freq": "M", "date": f"{k}-01", "net": r["net"], "buy": r["buy"], "sell": r["sell"], "status": "earlier file"} for k, r in sorted(old.items())]
+    out += [{"freq": "M", "date": f"{k}-01", "net": rnd(net[k]), "buy": rnd(mo["buy"].get(k)), "sell": rnd(mo["sell"].get(k)), "status": ""} for k in ms]
+    mu = {}
+    for r in out:
+        k = r["date"][:7]
+        mu[k] = usd(r["net"], k)
+        r.update({"rate": fx.get(k, ""), "net_usd": rnd(mu[k]), "ytd": "", "method": "published; US$ calculated at the month's average rate"})
+    nofx = [k for k, v in mu.items() if v is None]
+    if nofx:
+        warnings.append(f"no monthly average rupiah rate for {nofx[:6]}: US$ figure left blank")
+    mnet = {r["date"][:7]: float(r["net"]) for r in out}
+    years = sorted(set(an["net"]) | {int(k[:4]) for k in mnet})
+    for y in years:
+        mk = [f"{y}-{m:02d}" for m in range(1, 13)]
+        have = [k for k in mk if k in mnet]
+        row = {"freq": "A", "date": f"{y}-01-01", "buy": rnd(an["buy"].get(y)), "sell": rnd(an["sell"].get(y)), "rate": "", "status": "", "ytd": ""}
+        if y in an["net"]:
+            row["net"] = rnd(an["net"][y])
+            if len(have) == 12 and all(mu[k] is not None for k in mk):
+                row.update({"net_usd": rnd(sum(mu[k] for k in mk)), "method": "published; US$: the twelve monthly figures added up"})
+            elif all(k in fx for k in mk):
+                avg = sum(fx[k] for k in mk) / 12
+                row.update({"rate": round(avg, 2), "net_usd": rnd(an["net"][y] / avg * 1000), "method": "published; US$: annual total at the average of the year's monthly average rates"})
+            else:
+                row.update({"net_usd": "", "method": "published"})
+        elif have and have == mk[:len(have)] and all(mu[k] is not None for k in have):
+            row.update({"net": rnd(sum(mnet[k] for k in have)), "buy": "", "sell": "", "net_usd": rnd(sum(mu[k] for k in have)), "status": "YTD",
+                        "ytd": f"{NAMES[0]}–{NAMES[len(have) - 1]}" if len(have) > 1 else NAMES[0], "method": "calculated: the months published so far added up"})
+        else:
+            continue
+        out.append(row)
     fp = hashlib.sha256(json.dumps([out, an], sort_keys=True, default=str).encode()).hexdigest()[:16]
     if state.get("fingerprint") == fp and not force:
         return {"updated": False, "code": state.get("code"), "summary": f"no change (latest {state.get('label')})"}
     (RAWDIR / "Tabel_14.xls").write_bytes(b)
     with open(OUT / "id_equity_flow.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=["date", "net", "buy", "sell", "status"], lineterminator="\n")
+        w = csv.DictWriter(fh, fieldnames=["freq", "date", "net", "buy", "sell", "rate", "net_usd", "status", "ytd", "method"], lineterminator="\n")
         w.writeheader()
         w.writerows(out)
     with open(OUT / "id_equity_flow_annual.csv", "w", newline="", encoding="utf-8") as fh:
@@ -150,9 +193,9 @@ def update(force=False, **_):
     label = f"foreign equity flows to {NAMES[int(ms[-1][5:]) - 1]} {ms[-1][:4]} (SSKI Table 14)"
     nlong = write_long(({"country": "ID", "indicator": "equity_flow", "series": k, "label": lab, "measure": "level", "area": "",
                          "freq": "M", "date": r["date"], "value": r[k], "unit": "Rp billion", "source": SOURCE, "release": code}
-                        for r in out for k, lab in (("net", "Foreign investors' net share purchases"), ("buy", "Foreign investors' share purchases"),
+                        for r in out if r["freq"] == "M" for k, lab in (("net", "Foreign investors' net share purchases"), ("buy", "Foreign investors' share purchases"),
                                                     ("sell", "Foreign investors' share sales")) if r[k] != ""), OUT / "long.csv")
     write_release(OUT, {"code": code, "label": label, "latest_month": ms[-1], "last_modified": lm, "table": "SSKI Table 14"},
-                  warnings, len(out), {"fingerprint": fp, "long_rows": nlong})
+                  warnings, len(ms) + len(old), {"fingerprint": fp, "long_rows": nlong})
     return {"updated": True, "code": code, "warnings": warnings,
-            "summary": f"{out[0]['date'][:7]}..{ms[-1]}; latest net Rp {net[ms[-1]]:,.0f} bn; annual {min(an['net'])}-{max(an['net'])}"}
+            "summary": f"{out[0]['date'][:7]}..{ms[-1]}; latest net Rp {net[ms[-1]]:,.0f} bn" + (f" (US$ {mu[ms[-1]]:,.0f} mn)" if mu.get(ms[-1]) is not None else "") + f"; annual {min(an['net'])}-{max(an['net'])}"}

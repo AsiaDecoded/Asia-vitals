@@ -21,8 +21,9 @@
 //   e-bal   goods, services, goods-and-services and current account balances, % of GDP, quarterly (dataset
 //           id_ext_bop: balance of payments, SEKI V.1; the current account ratio is BI's, the others calculated in
 //           the pipeline on GDP in US$).
-//   e-res   official reserve assets, US$ billion (SEKI V.9, left axis) and months of goods imports they cover
-//           (right axis; calculated in the pipeline: reserves / average monthly imports, cif, over 12 months).
+//   e-res   quarterly, from the balance of payments table (SEKI V.1), as published: reserve assets position, US$
+//           billion (left axis) and Bank Indonesia's import cover, months of imports and government external debt
+//           payments (right axis).
 //   e-fdi   foreign direct investment, US$ billion, quarterly: direct investment in Indonesia (balance of payments,
 //           SEKI V.6) and BKPM's realised foreign investment. Both as published (US$ million / 1,000).
 //   e-bop   balance of payments table in US$ billion: drawn by momentum.js (J.sparkTable), rows in the HTML.
@@ -728,11 +729,13 @@
   }
 
   function resChart() {
-    const R = reserves();
-    if (!ready('e-res', R)) return;
-    chart('e-res', { unit: 'US$ bn', unitR: 'Months of imports', aria: 'Official reserve assets and months of goods imports covered', series: [
-      { key: 'res', name: 'FX reserves', color: NAVY, rows: pick(R, 'res') },
-      { key: 'cover', name: 'Import cover (RHS)', color: RED, right: true, suf: ' months', rows: pick(R, 'cover') }] });
+    // quarterly, both from the balance of payments table (SEKI V.1), as published: reserve assets position at the
+    // quarter's end and Bank Indonesia's import cover (months of imports and government external debt payments)
+    const B = bop();
+    if (!ready('e-res', B)) return;
+    chart('e-res', { unit: 'US$ bn', unitR: 'Months', q: true, aria: 'Official reserve assets and Bank Indonesia’s import cover, quarterly', series: [
+      { key: 'res', name: 'FX reserves', color: NAVY, rows: B.reserves || [] },
+      { key: 'cover', name: 'Import cover (RHS)', color: RED, right: true, suf: ' months', rows: B.cover_bi || [] }] });
   }
 
   J.drawing('e-val-chart', tradeChart);
