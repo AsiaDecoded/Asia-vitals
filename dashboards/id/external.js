@@ -1,8 +1,7 @@
 // External tab.
 //   e-val   goods exports (fob) and imports (cif), nominal and volume, % y/y (dataset id_trade_bps): BPS's monthly
 //           US$ values (series exports_total, imports_total) and volumes in thousand tonnes (exports_total_vol,
-//           imports_total_vol). Four lines picked with the legend's tick boxes; Monthly and 3mma can be on together
-//           (thin monthly line under each average); Annual stands alone.
+//           imports_total_vol). Four lines picked with the legend's tick boxes; toggle 3mma / Annual (no monthly view).
 //           y/y and its 3-month moving average calculated here. Annual view: nominal = the twelve monthly values
 //           of each year summed; volume = BPS's annual tables (exports_vol_annual, imports_vol_annual); then y/y
 //           (calculated); the current year is the year to date (hollow marker).
@@ -264,32 +263,24 @@
     { key: 'mn', name: 'Imports nominal', tip: 'Imports, nominal', color: RED, mon: 'imports_total' },
     { key: 'mv', name: 'Imports volume', tip: 'Imports, volume', color: RED, dash: '5 3', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
   ];
-  // views of the trade growth chart: Monthly and 3mma can be on together (each ticked series then has a thin monthly
-  // line under its 3-month average); Annual stands alone
-  J.state.eTrade = J.state.eTrade || { m: true, 3: false, A: false };
+  // views of the trade growth chart: the 3-month moving average of the monthly y/y (default) or annual growth
+  J.state.eTrade = J.state.eTrade || { A: false };
   function tradeChart() {
     const B = bps();
     if (!ready('e-val', B)) return;
     if (!J.state.extOff['e-val']) J.state.extOff['e-val'] = { xv: true, mv: true };
-    const V = J.state.eTrade, both = V.m && V[3];
-    J.state.annual['e-val'] = V.A;
+    const A = !!J.state.eTrade.A;
+    J.state.annual['e-val'] = A;
     let ytd = '';
-    const series = [];
-    TRADE.forEach((s) => {
+    const series = TRADE.map((s) => {
       const ms = B[s.mon] || [];
-      if (V.A) {
-        // annual: BPS's annual volume tables, or the twelve monthly values of each year summed (nominal)
-        const rows = annualRows(s.ann ? B[s.ann] || [] : years(ms), ms), open = rows.find((r) => r.h);
-        if (open) ytd = open.t;
-        series.push({ ...s, suf: '%', rows });
-        return;
-      }
-      const mon = pick(ms, 'yoy');
-      if (V[3]) series.push({ ...s, tip: both ? `${s.tip}, 3mma` : s.tip, suf: '%', rows: ma3(mon) });
-      if (V.m) series.push({ ...s, suf: '%', rows: mon, ...(both ? { key: `${s.key}m`, ok: s.key, nolegend: true, tip: `${s.tip}, monthly`, w: 1, op: 0.55 } : {}) });
+      // annual: BPS's annual volume tables, or the twelve monthly values of each year summed (nominal)
+      const rows = A ? annualRows(s.ann ? B[s.ann] || [] : years(ms), ms) : ma3(pick(ms, 'yoy')), open = rows.find((r) => r.h);
+      if (open) ytd = open.t;
+      return { ...s, suf: '%', rows };
     });
-    const unit = V.A ? (ytd ? `% y/y (open markers: ${ytd})` : '% y/y') : both ? '% y/y: monthly (thin lines) and 3-month moving average' : V[3] ? '% y/y, 3-month moving average' : '% y/y';
-    chart('e-val', { unit, zero: true, a: V.A, aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series });
+    const unit = A ? (ytd ? `% y/y (open markers: ${ytd})` : '% y/y') : '% y/y, 3-month moving average';
+    chart('e-val', { unit, zero: true, a: A, aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series });
   }
 
   // Goods trade balance, US$ bn (calculated: BPS monthly exports fob less imports cif, US$ million / 1,000), from 1993.
@@ -358,15 +349,11 @@
   })();
 
   (() => {
-    // Monthly and 3mma switch on and off independently (one of them stays on); Annual replaces both
     const el = document.getElementById('e-val-seg'); if (!el) return;
     el.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      const V = J.state.eTrade, f = b.dataset.f;
-      if (f === 'A') { V.A = true; V.m = false; V[3] = false; }
-      else if (V.A) { V.A = false; V.m = f === 'm'; V[3] = f === '3'; }
-      else { V[f] = !V[f]; if (!V.m && !V[3]) V[f] = true; }
-      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(!!V[x.dataset.f])));
+      J.state.eTrade.A = b.dataset.f === 'A';
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       dash.draw('e-val-chart');
     });
   })();
