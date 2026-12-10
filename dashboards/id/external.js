@@ -446,7 +446,7 @@
     const smooth = (r) => (A ? r : ma3(r));
     chart('e-com', { off: 'e-com-c', unit: 'ppt', zero: true, a: A,
       aria: `Contributions to non-oil and gas export ${w} growth by commodity group`,
-      series: [{ key: 'total', name: 'Total', tip: 'Total non-oil and gas', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) }]
+      series: [{ key: 'total', name: 'Total non-oil & gas', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) }]
         .concat(SHARE.map((s, i) => ({ ...s, bar: true, z: i, suf: ' ppt', rows: smooth(rows[s.key]) }))) });
   }
   { const el = document.getElementById('e-com-view');
