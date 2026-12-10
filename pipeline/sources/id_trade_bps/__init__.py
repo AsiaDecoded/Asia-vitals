@@ -16,8 +16,9 @@ higher), CEIC's months are scaled so that the year adds up to BPS's annual total
 figures online for those years). Import volumes start with the WebAPI in January 2012.
 
 Annual volumes (series exports_vol_annual, imports_vol_annual, dated 1 January of the year), thousand tonnes, as
-published: exports from the total row of static table 1009 (by destination, from 2000); imports from the total row
-of variable 1837 (by use of goods, from 1989).
+published: exports from the total row of static table 1009 (by destination, from 2000) and, for 1986-1999, the
+same table's total as printed in BPS's statistical yearbooks (hand file data/id/trade/id_export_vol_yearbook.csv);
+imports from the total row of variable 1837 (by use of goods, from 1989).
 
 Checks against the press release: the title of each monthly release states exports and imports in US$ billion
 (two decimals); the latest month must round to those. Releases: monthly, about the 1st to the 15th of the
@@ -181,6 +182,18 @@ def annual_volumes():
         ex = dict(zip(years, vals))
     else:
         notes.append(f"static table 1009: total row not read ({len(years)} years, {len(vals)} values)")
+
+    # before 2000: the same table's total as printed in BPS's statistical yearbooks, entered by hand
+    book = OUT / "id_export_vol_yearbook.csv"
+    if book.exists():
+        with open(book, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                y, v = int(r["year"]), float(r["exports_vol"])
+                if y in ex:
+                    if abs(ex[y] - v) > 0.05:
+                        notes.append(f"export volume {y}: yearbook {v:,.1f} vs static table 1009 {ex[y]:,.1f}")
+                else:
+                    ex[y] = v
 
     def totals(vid):
         _meta, recs = bps.var_data(vid)
