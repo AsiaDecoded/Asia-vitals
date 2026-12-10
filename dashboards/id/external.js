@@ -1,7 +1,8 @@
 // External tab.
 //   e-val   goods exports (fob) and imports (cif), nominal and volume, % y/y (dataset id_trade_bps): BPS's monthly
 //           US$ values (series exports_total, imports_total) and volumes in thousand tonnes (exports_total_vol,
-//           imports_total_vol). Four lines picked with the legend's tick boxes; toggle Monthly / 3mma / Annual.
+//           imports_total_vol). Four lines picked with the legend's tick boxes; Monthly and 3mma can be on together
+//           (thin monthly line under each average); Annual stands alone.
 //           y/y and its 3-month moving average calculated here. Annual view: nominal = the twelve monthly values
 //           of each year summed; volume = BPS's annual tables (exports_vol_annual, imports_vol_annual); then y/y
 //           (calculated); the current year is the year to date (hollow marker).
@@ -107,19 +108,20 @@
   }
 
   // One chart. o.series: [{key, name, color, rows: [{date, v}], bar, z, right, dec, suf}] (bar: a part of the stacked
-  // bars, stacked in order of z; right: on the right axis; a row with h is drawn as a hollow marker and t is its hover
+  // bars, stacked in order of z; right: on the right axis; w, op: line width and opacity; nolegend with ok: a second line
+  // of the series whose key is ok, shown and hidden with it; a row with h is drawn as a hollow marker and t is its hover
   // title). o: {unit, unitR, q (quarterly), a (annual), zero (axis includes zero), aria}.
   function chart(id, o) {
     const box = document.getElementById(`${id}-chart`);
     if (!box) return;
     const off = J.state.extOff[o.off || id] || (J.state.extOff[o.off || id] = {});
-    legend(id, o.series, off, `${id}-chart`, o.groups);
+    legend(id, o.series.filter((s) => !s.nolegend), off, `${id}-chart`, o.groups);
     const periods = Array.from(new Set(o.series.flatMap((s) => s.rows.map((r) => r.date)))).sort().map((date) => ({ date }));
     const win = J.slice(periods, id);
     box.replaceChildren();
     if (!win.length) return;
     const d0 = win[0].date, d1 = win[win.length - 1].date;
-    const ser = o.series.filter((s) => !off[s.key]).map((s) => ({ ...s, rows: s.rows.filter((r) => r.date >= d0 && r.date <= d1) })).filter((s) => s.rows.length);
+    const ser = o.series.filter((s) => !off[s.ok || s.key]).map((s) => ({ ...s, rows: s.rows.filter((r) => r.date >= d0 && r.date <= d1) })).filter((s) => s.rows.length);
     if (!ser.length) return;
     const bars = ser.filter((s) => s.bar), left = ser.filter((s) => !s.right), right = ser.filter((s) => s.right);
     const W = box.clientWidth, H = J.H(box, 340);
@@ -196,7 +198,7 @@
       s.rows.forEach((r, i) => { if (i && mi(r.date) - mi(s.rows[i - 1].date) > step) runs.push([]); runs[runs.length - 1].push(r); });
       const line = d3.line().x((r) => px(r.date)).y((r) => y(r.v));
       runs.forEach((p) => {
-        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-dasharray', s.dash || null);
+        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.w || 2).attr('stroke-opacity', s.op || null).attr('stroke-linejoin', 'round').attr('stroke-dasharray', s.dash || null);
         else svg.append('circle').attr('cx', px(p[0].date)).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', s.color);
       });
       if ((o.q || o.a) && bw >= 14) svg.append('g').selectAll('circle').data(s.rows.filter((r) => !r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
@@ -262,24 +264,32 @@
     { key: 'mn', name: 'Imports nominal', tip: 'Imports, nominal', color: RED, mon: 'imports_total' },
     { key: 'mv', name: 'Imports volume', tip: 'Imports, volume', color: '#F1A9A0', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
   ];
+  // views of the trade growth chart: Monthly and 3mma can be on together (each ticked series then has a thin monthly
+  // line under its 3-month average); Annual stands alone
+  J.state.eTrade = J.state.eTrade || { m: true, 3: false, A: false };
   function tradeChart() {
     const B = bps();
     if (!ready('e-val', B)) return;
     if (!J.state.extOff['e-val']) J.state.extOff['e-val'] = { xv: true, mv: true };
-    const view = J.state.eMa['e-val'] || 'm';
-    J.state.annual['e-val'] = view === 'A';
+    const V = J.state.eTrade, both = V.m && V[3];
+    J.state.annual['e-val'] = V.A;
     let ytd = '';
-    const series = TRADE.map((s) => {
+    const series = [];
+    TRADE.forEach((s) => {
       const ms = B[s.mon] || [];
-      // annual: BPS's annual volume tables, or the twelve monthly values of each year summed (nominal)
-      let rows = view === 'A' ? annualRows(s.ann ? B[s.ann] || [] : years(ms), ms) : pick(ms, 'yoy');
-      if (view === '3') rows = ma3(rows);
-      const open = rows.find((r) => r.h);
-      if (open) ytd = open.t;
-      return { ...s, suf: '%', rows };
+      if (V.A) {
+        // annual: BPS's annual volume tables, or the twelve monthly values of each year summed (nominal)
+        const rows = annualRows(s.ann ? B[s.ann] || [] : years(ms), ms), open = rows.find((r) => r.h);
+        if (open) ytd = open.t;
+        series.push({ ...s, suf: '%', rows });
+        return;
+      }
+      const mon = pick(ms, 'yoy');
+      if (V[3]) series.push({ ...s, tip: both ? `${s.tip}, 3mma` : s.tip, suf: '%', rows: ma3(mon) });
+      if (V.m) series.push({ ...s, suf: '%', rows: mon, ...(both ? { key: `${s.key}m`, ok: s.key, nolegend: true, tip: `${s.tip}, monthly`, w: 1, op: 0.55 } : {}) });
     });
-    const unit = view === 'A' ? (ytd ? `% y/y (open markers: ${ytd})` : '% y/y') : view === '3' ? '% y/y, 3-month moving average' : '% y/y';
-    chart('e-val', { unit, zero: true, a: view === 'A', aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series });
+    const unit = V.A ? (ytd ? `% y/y (open markers: ${ytd})` : '% y/y') : both ? '% y/y: monthly (thin lines) and 3-month moving average' : V[3] ? '% y/y, 3-month moving average' : '% y/y';
+    chart('e-val', { unit, zero: true, a: V.A, aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series });
   }
 
   // Goods trade balance, US$ bn (calculated: BPS monthly exports fob less imports cif, US$ million / 1,000), from 1993.
@@ -347,7 +357,20 @@
     });
   })();
 
-  ['e-val', 'e-tb'].forEach((id) => {
+  (() => {
+    // Monthly and 3mma switch on and off independently (one of them stays on); Annual replaces both
+    const el = document.getElementById('e-val-seg'); if (!el) return;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const V = J.state.eTrade, f = b.dataset.f;
+      if (f === 'A') { V.A = true; V.m = false; V[3] = false; }
+      else if (V.A) { V.A = false; V.m = f === 'm'; V[3] = f === '3'; }
+      else { V[f] = !V[f]; if (!V.m && !V[3]) V[f] = true; }
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(!!V[x.dataset.f])));
+      dash.draw('e-val-chart');
+    });
+  })();
+  ['e-tb'].forEach((id) => {
     const el = document.getElementById(`${id}-seg`); if (!el) return;
     el.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
