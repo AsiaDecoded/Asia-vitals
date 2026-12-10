@@ -216,16 +216,16 @@
     const B = bps();
     if (!ready('e-val', B)) return;
     chart('e-val', { unit: '% y/y', zero: true, aria: 'Goods exports and imports, year-on-year growth', series: [
-      { key: 'x', name: 'Exports', color: NAVY, suf: '%', rows: pick(B.exports_total || [], 'yoy') },
-      { key: 'm', name: 'Imports', color: ORANGE, suf: '%', rows: pick(B.imports_total || [], 'yoy') }] });
+      { key: 'x', name: 'Exports', color: BLUE, suf: '%', rows: pick(B.exports_total || [], 'yoy') },
+      { key: 'm', name: 'Imports', color: RED, suf: '%', rows: pick(B.imports_total || [], 'yoy') }] });
   }
 
   function volChart() {
     const B = bps();
     if (!ready('e-vol', B)) return;
     chart('e-vol', { unit: '% y/y', zero: true, aria: 'Goods export and import volumes, year-on-year growth', series: [
-      { key: 'x', name: 'Exports', color: NAVY, suf: '%', rows: pick(B.exports_total_vol || [], 'yoy') },
-      { key: 'm', name: 'Imports', color: ORANGE, suf: '%', rows: pick(B.imports_total_vol || [], 'yoy') }] });
+      { key: 'x', name: 'Exports', color: BLUE, suf: '%', rows: pick(B.exports_total_vol || [], 'yoy') },
+      { key: 'm', name: 'Imports', color: RED, suf: '%', rows: pick(B.imports_total_vol || [], 'yoy') }] });
   }
 
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
