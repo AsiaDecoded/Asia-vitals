@@ -255,13 +255,13 @@
     return rows;
   }
   // Exports and imports, nominal (US$ value) and volume (tonnes), % y/y: four lines chosen with the legend's tick
-  // boxes (the two volume lines start unticked), in a monthly, 3-month-average or annual view. Colour = flow (blue
-  // for exports nominal, red for imports nominal; volumes: exports green, imports yellow, all solid).
+  // boxes (the two volume lines start unticked), in a monthly, 3-month-average or annual view. Colours: exports
+  // nominal red and volume yellow; imports nominal blue and volume green; all solid.
   const TRADE = [
-    { key: 'xn', name: 'Exports nominal', tip: 'Exports, nominal', color: BLUE, mon: 'exports_total' },
-    { key: 'xv', name: 'Exports volume', tip: 'Exports, volume', color: '#92D050', mon: 'exports_total_vol', ann: 'exports_vol_annual' },
-    { key: 'mn', name: 'Imports nominal', tip: 'Imports, nominal', color: RED, mon: 'imports_total' },
-    { key: 'mv', name: 'Imports volume', tip: 'Imports, volume', color: '#FFC000', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
+    { key: 'xn', name: 'Exports nominal', tip: 'Exports, nominal', color: RED, mon: 'exports_total' },
+    { key: 'xv', name: 'Exports volume', tip: 'Exports, volume', color: '#FFC000', mon: 'exports_total_vol', ann: 'exports_vol_annual' },
+    { key: 'mn', name: 'Imports nominal', tip: 'Imports, nominal', color: BLUE, mon: 'imports_total' },
+    { key: 'mv', name: 'Imports volume', tip: 'Imports, volume', color: '#92D050', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
   ];
   // views of the trade growth chart: the 3-month moving average of the monthly y/y (default) or annual growth
   J.state.eTrade = J.state.eTrade || { A: false };
