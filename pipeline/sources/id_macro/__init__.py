@@ -5,6 +5,14 @@ Read from this repo's own files (their sources run first):
   GDP (BPS, quarterly; data/id/gdp/id_gdp.csv): real y/y as published for GDP (code 800), household consumption
     (100), government consumption (300), gross fixed capital formation (400), exports and imports of goods and
     services (600, 700) and of goods (610, 710); nominal GDP y/y CALCULATED from the published nominal level.
+  Gross value added by industry (BPS, quarterly; data/id/gdp/id_gdp_industry.csv; asked for 10 Dec 2026): real y/y as
+    published for gross value added at basic prices (code 99001), agriculture, forestry and fishing (11000), mining
+    and quarrying (12000), manufacturing (13000) and construction (16000). Services y/y CALCULATED: the sum of the
+    2010-price levels of the eleven industries G to R,S,T,U (17000 to 27000: wholesale and retail trade,
+    transportation and storage, accommodation and food services, information and communication, financial and
+    insurance services, real estate, business services, public administration, education, human health and social
+    work, other services) against the same sum a year earlier. Electricity and gas (14000) and water supply (15000)
+    are in gross value added but in none of the five rows.
   CPI y/y (BPS via SEKI; data/id/cpi/id_cpi.csv, series all) and core CPI y/y (BPS release;
     data/id/cpi_bps/id_cpi_bps.csv, series core, from Oct 2022), monthly, as published.
   Unemployment rate (BPS Sakernas; data/id/cons/id_cons_monthly.csv), survey months.
@@ -53,6 +61,12 @@ META = {
     "mgs": ("Imports of goods and services", "% y/y", "yoy", "none", 1),
     "xg": ("Exports of goods", "% y/y", "yoy", "up", 1),
     "mg": ("Imports of goods", "% y/y", "yoy", "none", 1),
+    "gva": ("Real gross value added", "% y/y", "yoy", "up", 1),
+    "gva_agri": ("Agriculture, forestry and fishing", "% y/y", "yoy", "up", 1),
+    "gva_mining": ("Mining and quarrying", "% y/y", "yoy", "up", 1),
+    "gva_mfg": ("Manufacturing", "% y/y", "yoy", "up", 1),
+    "gva_cons": ("Construction", "% y/y", "yoy", "up", 1),
+    "gva_serv": ("Services", "% y/y", "yoy", "up", 1),
     "cpi": ("CPI", "% y/y", "yoy", "none", 2),
     "core": ("Core CPI", "% y/y", "yoy", "none", 2),
     "unemp": ("Unemployment rate", "%", "pct", "down", 2),
@@ -68,6 +82,8 @@ META = {
     "usdidr": ("Rupiah per US$", "Rp", "level", "none", 0),
 }
 GDP_CODES = {"gdp": 800, "hh": 100, "gov": 300, "gfcf": 400, "xgs": 600, "mgs": 700, "xg": 610, "mg": 710}
+GVA_CODES = {"gva": 99001, "gva_agri": 11000, "gva_mining": 12000, "gva_mfg": 13000, "gva_cons": 16000}
+SERVICE_CODES = tuple(range(17000, 28000, 1000))   # G to R,S,T,U: eleven industries
 
 
 def rows_of(path):
@@ -177,6 +193,28 @@ def update(force=False, **_):
         ago = nominal.get(f"{int(d[:4]) - 1}{d[4:]}")
         if ago:
             pts.append(("gdp_nom", "Q", d, (v / ago - 1) * 100, "", "BPS", "calculated"))
+
+    # gross value added by industry: published y/y; services = sum of eleven industries' real levels (calculated)
+    serv = {}
+    for r in rows_of(DATA / "id" / "gdp" / "id_gdp_industry.csv"):
+        code = int(r["code"])
+        for k, c in GVA_CODES.items():
+            if code == c and num(r["real_yoy"]) is not None:
+                pts.append((k, "Q", r["date"], num(r["real_yoy"]), "", "BPS", "published"))
+        if code in SERVICE_CODES and num(r["real_level"]) is not None:
+            serv.setdefault(r["date"], {})[code] = num(r["real_level"])
+    serv = {d: sum(v.values()) for d, v in serv.items() if len(v) == len(SERVICE_CODES)}
+    for d, v in sorted(serv.items()):
+        ago = serv.get(f"{int(d[:4]) - 1}{d[4:]}")
+        if ago:
+            pts.append(("gva_serv", "Q", d, (v / ago - 1) * 100, "", "BPS", "calculated"))
+    gq, vq = {p[2] for p in pts if p[0] == "gdp"}, {p[2] for p in pts if p[0] == "gva"}
+    if gq and vq and max(gq) != max(vq):
+        warnings.append(f"gross value added ends {max(vq)[:7]}, GDP {max(gq)[:7]}")
+    for k in ("gva_agri", "gva_mining", "gva_mfg", "gva_cons", "gva_serv"):
+        kq = {p[2] for p in pts if p[0] == k}
+        if vq and (not kq or max(kq) != max(vq)):
+            errors.append(f"{k}: latest quarter {max(kq)[:7] if kq else 'none'}, gross value added {max(vq)[:7]}")
 
     # prices, unemployment
     for r in rows_of(DATA / "id" / "cpi" / "id_cpi.csv"):
