@@ -1,0 +1,30 @@
+[
+ {
+  "var_id": 1837,
+  "title": "Volume Impor (Berat Bersih) Menurut Golongan Penggunaan Barang",
+  "sub_id": 8,
+  "sub_name": "Ekspor-Impor",
+  "subcsa_id": 535,
+  "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+  "def": "",
+  "notes": "<p><br /></p><p><br /></p><p><br /></p><p><br /></p><p><br /></p><p><br /></p><p><br /></p><p>- Mulai Tahun 2008 Termasuk Kawasan Berikat\n<br />- Diolah dari dokumen kepabeanan Ditjen Bea dan Cukai (PEB dan PIB)\n<br /><br /></p><p><br /></p><p><br /></p><p><br /></p><p><br /></p><p><br /></p><p><br /></p><p><br /></p>",
+  "vertical": 474,
+  "unit": "Ribu Ton",
+  "graph_id": 1,
+  "graph_name": "bar"
+ },
+ {
+  "var_id": 1838,
+  "title": "Nilai Impor (Nilai CIF) Menurut Golongan Penggunaan Barang",
+  "sub_id": 8,
+  "sub_name": "Ekspor-Impor",
+  "subcsa_id": 535,
+  "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+  "def": "",
+  "notes": "<p><br /></p><p>- Mulai Tahun 2008 Termasuk Kawasan Berikat\n<br />- Diolah dari dokumen kepabeanan Ditjen Bea dan Cukai (PEB dan PIB)<br /></p><p><br /></p>",
+  "vertical": 474,
+  "unit": "Juta US$",
+  "graph_id": 1,
+  "graph_name": "bar"
+ }
+]
