@@ -25,7 +25,7 @@
   const J = window.JG;
   const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const INK = '#495057', NAVY = '#1A2564', ORANGE = '#EE7008', BLUE = '#0C84FF', RED = '#BD1B21';
+  const INK = '#495057', NAVY = '#1A2564', BLUE = '#0C84FF', RED = '#BD1B21';
   const dt = (d) => new Date(d + 'T00:00:00Z');
   const mi = (d) => +d.slice(0, 4) * 12 + (+d.slice(5, 7) - 1);
   const num = (x) => (x !== '' && x != null && isFinite(+x) ? +x : null);
@@ -240,12 +240,14 @@
   }
 
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
+  // colours: no orange (house style); neighbours in the rings alternate dark and light (red, light grey, navy, light
+  // red, blue, green, yellow). Navy is a partner here, so the total line is dark grey.
   const PARTNERS = [
     { key: 'us', name: 'US', color: RED },
     { key: 'china', name: 'China', color: '#ADB5BD' },
-    { key: 'asean', name: 'ASEAN', color: BLUE },
-    { key: 'eu', name: 'EU', color: '#7030A0' },
-    { key: 'japan', name: 'Japan', color: ORANGE },
+    { key: 'asean', name: 'ASEAN', color: NAVY },
+    { key: 'eu', name: 'EU', color: '#F1A9A0' },
+    { key: 'japan', name: 'Japan', color: BLUE },
     { key: 'rest_asia', name: 'Rest of Asia', color: '#92D050' },
     { key: 'row', name: 'RoW', color: '#FFC000' },
   ];
@@ -258,13 +260,13 @@
     if (f === 'balance') {
       const bn = (k) => ma3((F[k] || []).map((r) => ({ date: r.date, v: r.v / 1000 })));
       const parts = PARTNERS.map((p) => ({ ...p, bar: true, z: p.key === 'row' ? 0 : 1, dec: 2, rows: bn(p.key) }));
-      const total = { key: 'total', name: 'Total', color: NAVY, top: true, dec: 2, rows: bn('total') };
+      const total = { key: 'total', name: 'Total', color: INK, top: true, dec: 2, rows: bn('total') };
       chart('e-dest', { off: 'e-dest-bal', unit: 'US$ bn, 3-month moving average', zero: true, aria: 'Goods trade balance by partner, 3-month moving average', series: parts.concat([total]) });
       return;
     }
     const g = (k) => ma3(pick(F[k] || [], 'yoy'));
     chart('e-dest', { off: 'e-dest-yoy', unit: '% y/y, 3-month moving average', zero: true, aria: `Goods ${f} by partner, year-on-year growth, 3-month moving average`,
-      series: PARTNERS.map((p) => ({ ...p, suf: '%', rows: g(p.key) })).concat([{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: g('total') }]) });
+      series: PARTNERS.map((p) => ({ ...p, suf: '%', rows: g(p.key) })).concat([{ key: 'total', name: 'Total', color: INK, top: true, suf: '%', rows: g('total') }]) });
   }
   (() => {
     const el = document.getElementById('e-dest-seg'); if (!el) return;
@@ -291,7 +293,7 @@
   // legend order, from 12 o'clock.
   const PIE_BASE = 2005;      // the first full year in the partner data (SEKI V.11 and V.20 start in January 2005)
   J.state.ePie = J.state.ePie || 'exports';
-  const LIGHT = ['#92D050', '#ADB5BD', '#FFC000'];      // slice colours that take dark labels
+  const LIGHT = ['#92D050', '#ADB5BD', '#FFC000', '#F1A9A0'];      // slice colours that take dark labels
   function pieChart() {
     const P = partners();
     if (!ready('e-pie', P)) return;
@@ -355,7 +357,7 @@
     if (!ready('e-bal', B)) return;
     const s = (key, name, color, k) => ({ key, name, color, suf: '%', rows: B[k] || [] });
     chart('e-bal', { unit: '% of GDP', zero: true, q: true, aria: 'Goods, services and current account balances, % of GDP', series: [
-      s('goods', 'Goods', BLUE, 'goods_gdp'), s('services', 'Services', ORANGE, 'services_gdp'),
+      s('goods', 'Goods', BLUE, 'goods_gdp'), s('services', 'Services', '#FFC000', 'services_gdp'),
       s('gs', 'Goods and services', NAVY, 'gs_gdp'), s('ca', 'Current account', RED, 'ca_gdp')] });
   }
 
@@ -371,7 +373,7 @@
     if (!ready('e-fdi', B, K)) return;
     chart('e-fdi', { unit: 'US$ bn', zero: true, q: true, aria: 'Foreign direct investment: balance of payments and BKPM investment realisation', series: [
       { key: 'bop', name: 'Balance of payments (BI)', color: NAVY, rows: B.fdi_in || [] },
-      { key: 'bkpm', name: 'Investment realisation (BKPM)', color: ORANGE, rows: K }] });
+      { key: 'bkpm', name: 'Investment realisation (BKPM)', color: RED, rows: K }] });
   }
 
   function resChart() {
