@@ -253,10 +253,10 @@
   // boxes (the two volume lines start unticked), in a monthly, 3-month-average or annual view. Colour = flow (blues
   // for exports, reds for imports); the darker or lighter shade is the volume line.
   const TRADE = [
-    { key: 'xn', name: 'Nominal', tip: 'Exports, nominal', color: BLUE, mon: 'exports_total' },
-    { key: 'xv', name: 'Volume', tip: 'Exports, volume', color: NAVY, mon: 'exports_total_vol', ann: 'exports_vol_annual' },
-    { key: 'mn', name: 'Nominal', tip: 'Imports, nominal', color: RED, mon: 'imports_total' },
-    { key: 'mv', name: 'Volume', tip: 'Imports, volume', color: '#F1A9A0', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
+    { key: 'xn', name: 'Exports nominal', tip: 'Exports, nominal', color: BLUE, mon: 'exports_total' },
+    { key: 'xv', name: 'Exports volume', tip: 'Exports, volume', color: NAVY, mon: 'exports_total_vol', ann: 'exports_vol_annual' },
+    { key: 'mn', name: 'Imports nominal', tip: 'Imports, nominal', color: RED, mon: 'imports_total' },
+    { key: 'mv', name: 'Imports volume', tip: 'Imports, volume', color: '#F1A9A0', mon: 'imports_total_vol', ann: 'imports_vol_annual' },
   ];
   function tradeChart() {
     const B = bps();
@@ -275,7 +275,7 @@
       return { ...s, suf: '%', rows };
     });
     const unit = view === 'A' ? (ytd ? `% y/y (open markers: ${ytd})` : '% y/y') : view === '3' ? '% y/y, 3-month moving average' : '% y/y';
-    chart('e-val', { unit, zero: true, a: view === 'A', aria: 'Goods exports and imports, nominal and volume, year-on-year growth', groups: [['Exports', ['xn', 'xv']], ['Imports', ['mn', 'mv']]], series });
+    chart('e-val', { unit, zero: true, a: view === 'A', aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series });
   }
 
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
