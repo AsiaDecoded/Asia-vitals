@@ -329,7 +329,8 @@
   }
 
   // Exports by commodity, three views chosen in a dropdown, none mixing sources:
-  //   Growth: BPS's own series (total, oil and gas, non-oil and gas), % y/y.
+  //   Growth BPS: BPS's own series (total, oil and gas, non-oil and gas), % y/y.
+  //   Growth BI: Bank Indonesia's commodity groups (coal, palm oil, other manufactures, others), % y/y.
   //   Share: Bank Indonesia's commodity tables, each group as % of its non-oil-and-gas total (annual).
   //   Share BPS: BPS's oil and gas and non-oil and gas exports as % of its total (annual).
   //   Contribution: Bank Indonesia's tables, each group's contribution to the growth of its non-oil-and-gas total
@@ -368,8 +369,8 @@
     const C = commodity(), B = bps();
     if (!ready('e-com', C, B)) return;
     const S = J.state.eCom, G = C[S.measure] || {};
-    // g growth (BPS), s shares (Bank Indonesia, annual only), sb shares of oil and gas and non-oil and gas (BPS, annual
-    // only), c contributions (Bank Indonesia)
+    // g growth (BPS), gb growth of each commodity group (Bank Indonesia), sb shares of oil and gas and non-oil and gas
+    // (BPS, annual only), s shares (Bank Indonesia, annual only), c contributions (Bank Indonesia)
     const view = S.view || 'g', shares = view === 's' || view === 'sb';
     const A = shares || S.A;
     J.state.annual['e-com'] = A;
@@ -435,6 +436,7 @@
       if (view === 's') { SHARE.forEach((s) => rows[s.key].push({ date: p.date, v: (p.cur[s.key] / p.cur.total) * 100, ...extra })); return; }
       if (!p.prev) return;
       if (p.h) ytd = p.t;
+      if (view === 'gb') { SHARE.forEach((s) => { if (p.cur[s.key] > 0 && p.prev[s.key] > 0) rows[s.key].push({ date: p.date, v: (p.cur[s.key] / p.prev[s.key] - 1) * 100, ...extra }); }); return; }
       SHARE.forEach((s) => rows[s.key].push({ date: p.date, v: ((p.cur[s.key] - p.prev[s.key]) / p.prev.total) * 100, ...extra }));
       rows.total.push({ date: p.date, v: (p.cur.total / p.prev.total - 1) * 100, ...extra });
     });
@@ -444,6 +446,11 @@
       return;
     }
     const smooth = (r) => (A ? r : ma3(r));
+    if (view === 'gb') {
+      chart('e-com', { off: 'e-com-gb', unit: A ? `% y/y, export ${w}${ytd ? ` (YTD: ${ytd})` : ''}` : `% y/y, export ${w}, 3-month moving average`, zero: true, a: A,
+        aria: `Growth of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s) => ({ ...s, suf: '%', rows: smooth(rows[s.key]) })) });
+      return;
+    }
     chart('e-com', { off: 'e-com-c', unit: 'ppt', zero: true, a: A,
       aria: `Contributions to non-oil and gas export ${w} growth by commodity group`,
       series: [{ key: 'total', name: 'Total non-oil & gas', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) }]
