@@ -154,7 +154,7 @@ dash.calc('sbn_latest', {
 
   // Chart 1, revenue, expenditure and balance. Rp: SEKI actuals and, for a year with no full-year actual yet, the
   // Ministry's announced year-to-date outturn. % of GDP: id_fiscal_gdp (calculated; the year-to-date balance is the
-  // Ministry's own ratio where it gives one). The year-to-date points are drawn apart from the lines, not joined.
+  // Ministry's own ratio where it gives one). The lines run on to the year-to-date markers.
   function balanceChart() {
     const id = 'f-balance', pct = J.state.fBal === 'pct';
     const ds = ready(id, [pct ? 'id_fiscal_gdp' : 'fiscal_years']); if (!ds) return;
@@ -174,8 +174,8 @@ dash.calc('sbn_latest', {
     const pt = (k, thru) => rows.filter((r) => r[k] != null).map((r) => ({ date: yd(r.year), v: r[k], h: r.ytd, t: r.ytd && thru(r) ? `Jan–${mo(thru(r))} ${r.year}` : null }));
     const suf = pct ? '%' : '';
     J.chart(id, { unit: pct ? '% of GDP' : 'Rp trn', a: true, zero: true, aria: title(id), series: [
-      { key: 'rev', name: 'Revenue and grants', color: BLUE, apart: true, suf, rows: pt('rev', (r) => r.through) },
-      { key: 'exp', name: 'Expenditure', color: YELLOW, apart: true, suf, rows: pt('exp', (r) => r.through) },
+      { key: 'rev', name: 'Revenue and grants', color: BLUE, suf, rows: pt('rev', (r) => r.through) },
+      { key: 'exp', name: 'Expenditure', color: YELLOW, suf, rows: pt('exp', (r) => r.through) },
       { key: 'bal', name: 'Fiscal balance', color: RED, bar: true, dec: pct ? 2 : 1, suf, rows: pt('bal', (r) => r.mof || r.through) }] });
   }
 
