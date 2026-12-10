@@ -9,7 +9,7 @@
 //           3-month moving average line, or annual bars (toggle).
 //   e-com   exports by commodity group: contributions to total export growth (stacked, pp) and total growth (line);
 //           toggles Volume / Value and 3mma / Annual. Dataset id_export_commodity (SEKI V.13, V.14 and BPS totals).
-//   e-imp   imports by use (consumer goods, raw materials, capital goods): contributions to total import growth
+//   e-imp   imports by use (consumption goods, intermediate goods, capital goods): contributions to total import growth
 //           (stacked, pp) and total growth (line); views 3mma, Annual, Annual volume. BPS (dataset id_trade_bps).
 //   e-dest  exports, imports or the trade balance by partner (toggle), each a 3-month moving average (calculated):
 //           y/y lines for exports and imports; for the balance, stacked bars of each partner's balance in US$ billion
@@ -507,9 +507,9 @@
   // year to date against the same months a year earlier, labelled YTD) and Annual volume (thousand tonnes). All BPS
   // (dataset id_trade_bps).
   const USE = [
-    { key: 'raw', name: 'Raw materials and auxiliary goods', color: BLUE },   // BPS: bahan baku/penolong
+    { key: 'raw', name: 'Intermediate goods', color: BLUE },   // BPS: bahan baku/penolong; "Intermediate Goods" in its English trade release
     { key: 'capital', name: 'Capital goods', color: RED },
-    { key: 'consumer', name: 'Consumer goods', color: '#FFC000' },
+    { key: 'consumer', name: 'Consumption goods', color: '#FFC000' },
   ];
   J.state.eImp = J.state.eImp || { view: '3' };
   function impChart() {
