@@ -418,14 +418,20 @@
     });
   })();
 
-  // Foreign investors' net share purchases on the Indonesia Stock Exchange, monthly, Rp trillion (Rp billion / 1,000;
-  // Bank Indonesia SSKI Table 14, from Indonesia Stock Exchange and OJK data). As published.
+  // Foreign investors' net share purchases on the Indonesia Stock Exchange (Bank Indonesia SSKI Table 14, from
+  // Indonesia Stock Exchange and OJK data), US$ million: converted in the pipeline at each month's average rupiah rate
+  // (BIS). Monthly, or annual (months added up; before 2021 the annual total at the year's average rate; the year in
+  // progress is YTD).
+  J.state.xEqf = J.state.xEqf || 'M';
   function eqfChart() {
     const box = document.getElementById('x-eqf-chart');
     const D = dash.data('id_equity_flow');
     if (bad(D)) { J.fail(box); return; }
     if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
-    let rows = D.data.filter((r) => r.net !== '' && r.net != null && isFinite(Number(r.net))).map((r) => ({ date: r.date, v: Number(r.net) / 1000 }));
+    const A = J.state.xEqf === 'A';
+    let rows = D.data.filter((r) => (r.freq || 'M') === (A ? 'A' : 'M') && r.net_usd !== '' && r.net_usd != null && isFinite(Number(r.net_usd)))
+      .map((r) => ({ date: String(r.date).slice(0, 10), v: Number(r.net_usd), ytd: r.status === 'YTD' ? r.ytd || 'YTD' : '' }));
+    (J.state.annual = J.state.annual || {})['x-eqf'] = A;   // the slider label names years in the annual view
     rows = slice(rows, 'x-eqf');
     if (!rows.length) { box.replaceChildren(); return; }
     const H = J.H(box, 320), W = box.clientWidth, C = '#0C84FF', NAME = 'Net foreign purchases';
@@ -437,13 +443,14 @@
     svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
       .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
     J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(f0)));
-    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - 8]).padding(0.15);
-    // labels every 1, 2 or 5 years, counted from the first month shown (a year when that month is January)
-    const every = [1, 2, 5, 10].find((n) => x.step() * 12 * n >= 40) || 10;
-    const jan = rows[0].date.slice(5, 7) === '01';
-    const lab = (d) => (jan ? d.slice(0, 4) : `${MON[+d.slice(5, 7) - 1]} ’${d.slice(2, 4)}`);
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`)
-      .call(d3.axisBottom(x).tickValues(rows.filter((r, i) => i % (12 * every) === 0).map((r) => r.date)).tickSize(0).tickFormat(lab)));
+    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - 8]).padding(A ? 0.3 : 0.15);
+    // labels every 1, 2, 5 or 10 years, counted from the first bar shown; the year in progress is "YTD"
+    const per = A ? 1 : 12, every = [1, 2, 5, 10].find((n) => x.step() * per * n >= 40) || 10;
+    const jan = A || rows[0].date.slice(5, 7) === '01', last = rows[rows.length - 1];
+    const lab = (d) => (A && last.ytd && d === last.date ? 'YTD' : jan ? d.slice(0, 4) : `${MON[+d.slice(5, 7) - 1]} ’${d.slice(2, 4)}`);
+    let tv = rows.filter((r, i) => i % (per * every) === 0).map((r) => r.date);
+    if (A && last.ytd && !tv.includes(last.date)) tv = tv.filter((d, i) => i === 0 || x(last.date) - x(d) >= 36).concat(last.date);
+    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(tv).tickSize(0).tickFormat(lab)));
     svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date)).attr('width', x.bandwidth())
       .attr('y', (r) => y(Math.max(0, r.v))).attr('height', (r) => Math.abs(y(r.v) - y(0))).attr('fill', C);
     const lg = document.getElementById('x-eqf-legend');
@@ -451,16 +458,26 @@
       const sp = document.createElement('span'), mk = document.createElement('span');
       mk.className = 'sw'; mk.style.background = C; sp.append(mk, document.createTextNode(NAME)); lg.replaceChildren(sp);
     }
-    const card = document.getElementById('x-eqf'), tip = J.tip(card), f1 = d3.format('+,.1f');
+    const card = document.getElementById('x-eqf'), tip = J.tip(card), f1 = d3.format('+,.0f');
     svg.append('rect').attr('x', ml).attr('width', W - 8 - ml).attr('height', H).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
         const [mx] = d3.pointer(ev);
         const r = rows[Math.max(0, Math.min(rows.length - 1, Math.floor((mx - ml) / x.step())))];
+        const t = A ? (r.ytd ? `${r.ytd} ${r.date.slice(0, 4)}` : r.date.slice(0, 4)) : `${MON[+r.date.slice(5, 7) - 1]} ${r.date.slice(0, 4)}`;
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, `${MON[+r.date.slice(5, 7) - 1]} ${r.date.slice(0, 4)}`, [[C, NAME, f1(r.v)]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, t, [[C, NAME, f1(r.v)]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { tip.style.display = 'none'; });
   }
+  (() => {
+    const el = document.getElementById('x-eqf-seg'); if (!el) return;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      J.state.xEqf = b.dataset.f;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dash.draw('x-eqf-chart');
+    });
+  })();
 
   J.drawing('x-eqf-chart', eqfChart);
   J.drawing('x-daily-chart', dailyChart);
