@@ -4,7 +4,7 @@
 //           imports_total_vol). Four lines picked with the legend's tick boxes; toggle 3mma / Annual (no monthly view).
 //           y/y and its 3-month moving average calculated here. Annual view: nominal = the twelve monthly values
 //           of each year summed; volume = BPS's annual tables (exports_vol_annual, imports_vol_annual); then y/y
-//           (calculated); the current year is the year to date (hollow marker).
+//           (calculated); the current year is the year to date (labelled YTD).
 //   e-tb    goods trade balance, US$ billion (calculated: BPS exports less imports), from 1993: monthly bars with a
 //           3-month moving average line, or annual bars (toggle).
 //   e-com   exports by commodity group: contributions to total export growth (stacked, pp) and total growth (line);
@@ -112,7 +112,7 @@
 
   // One chart. o.series: [{key, name, color, rows: [{date, v}], bar, z, right, dec, suf}] (bar: a part of the stacked
   // bars, stacked in order of z; right: on the right axis; w, op: line width and opacity; nolegend with ok: a second line
-  // of the series whose key is ok, shown and hidden with it; a row with h is drawn as a hollow marker and t is its hover
+  // of the series whose key is ok, shown and hidden with it; a row with h is a part-year point (labelled YTD on annual axes) and t is its hover
   // title). o: {unit, unitR, q (quarterly), a (annual), zero (axis includes zero), cap (top of the axis, for shares), aria}.
   function chart(id, o) {
     const box = document.getElementById(`${id}-chart`);
@@ -220,8 +220,8 @@
         else svg.append('circle').attr('cx', px(p[0].date)).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', s.color);
       });
       if ((o.q || o.a) && bw >= 14) svg.append('g').selectAll('circle').data(s.rows.filter((r) => !r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
-      // a part-year point (year to date): hollow marker
-      svg.append('g').selectAll('circle').data(s.rows.filter((r) => r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 3).attr('fill', 'var(--color-panel)').attr('stroke', s.color).attr('stroke-width', 1.5);
+      // a part-year point (year to date): a solid marker like the other years (hollow markers are for forecasts only)
+      svg.append('g').selectAll('circle').data(s.rows.filter((r) => r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
     });
     ink(svg);
 
@@ -261,7 +261,7 @@
   // full calendar years of a monthly series, summed (calculated): [{date: 'YYYY-01-01', v}]
   const years = (ms) => { const by = new Map(); ms.forEach((r) => { const y = r.date.slice(0, 4), a = by.get(y) || { n: 0, v: 0 }; a.n += 1; a.v += r.v; by.set(y, a); }); return Array.from(by).filter(([, a]) => a.n === 12).map(([y, a]) => ({ date: `${y}-01-01`, v: a.v })); };
   // y/y of annual levels ann ([{date, v}]); a year not yet in them is the year to date from the monthly series ms
-  // against the same months a year earlier (a hollow marker, h, with its period as hover title, t)
+  // against the same months a year earlier (a row with h, labelled YTD, with its period as hover title, t)
   function annualRows(ann, ms) {
     const at = new Map(ann.map((r) => [+r.date.slice(0, 4), r.v]));
     const rows = ann.filter((r) => at.get(+r.date.slice(0, 4) - 1) > 0).map((r) => ({ date: r.date, v: (r.v / at.get(+r.date.slice(0, 4) - 1) - 1) * 100 }));
