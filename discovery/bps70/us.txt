@@ -1,0 +1,33 @@
+treasury 2026: status 200, 19145 bytes, 236 lines
+   Date,"1 Mo","1.5 Month","2 Mo","3 Mo","4 Mo","6 Mo","1 Yr","2 Yr","3 Yr","5 Yr","7 Yr","10 Yr","20 Yr","30 Yr"
+   12/09/2026,4.30,4.33,4.35,4.38,4.48,4.54,4.70,4.78,4.74,4.78,4.84,4.92,5.35,5.31
+   12/08/2026,4.29,4.32,4.36,4.37,4.47,4.54,4.71,4.83,4.81,4.85,4.92,5.01,5.42,5.38
+   01/05/2026,3.71,3.68,3.64,3.64,3.61,3.57,3.47,3.46,3.53,3.71,3.92,4.17,4.79,4.85
+   01/02/2026,3.72,3.71,3.66,3.65,3.62,3.58,3.47,3.47,3.55,3.74,3.95,4.19,4.81,4.86
+treasury 2025: status 200, 20155 bytes, 250 lines
+   Date,"1 Mo","1.5 Month","2 Mo","3 Mo","4 Mo","6 Mo","1 Yr","2 Yr","3 Yr","5 Yr","7 Yr","10 Yr","20 Yr","30 Yr"
+   12/31/2025,3.74,3.75,3.67,3.67,3.63,3.59,3.48,3.47,3.55,3.73,3.94,4.18,4.79,4.84
+   12/30/2025,3.65,3.71,3.65,3.65,3.63,3.59,3.47,3.45,3.50,3.68,3.89,4.14,4.76,4.81
+   01/03/2025,4.44,,4.35,4.34,4.31,4.25,4.18,4.28,4.32,4.41,4.51,4.60,4.88,4.82
+   01/02/2025,4.45,,4.36,4.36,4.31,4.25,4.17,4.25,4.29,4.38,4.47,4.57,4.86,4.79
+treasury 2005: status 200, 15326 bytes, 251 lines
+   Date,"1 Mo","3 Mo","6 Mo","1 Yr","2 Yr","3 Yr","5 Yr","7 Yr","10 Yr","20 Yr"
+   12/30/2005,4.01,4.08,4.37,4.38,4.41,4.37,4.35,4.36,4.39,4.61
+   12/29/2005,3.67,4.01,4.34,4.35,4.38,4.35,4.33,4.34,4.37,4.60
+   01/04/2005,2.05,2.33,2.63,2.82,3.20,3.38,3.72,4.02,4.29,4.91
+   01/03/2005,1.99,2.32,2.63,2.79,3.10,3.28,3.64,3.94,4.23,4.84
+treasury 1990: status 200, 14069 bytes, 251 lines
+   Date,"3 Mo","6 Mo","1 Yr","2 Yr","3 Yr","5 Yr","7 Yr","10 Yr","30 Yr"
+   12/31/1990,6.63,6.73,6.82,7.15,7.40,7.68,8.00,8.08,8.26
+   12/28/1990,6.64,6.85,6.91,7.25,7.48,7.78,8.08,8.14,8.31
+   01/03/1990,7.89,7.94,7.85,7.94,7.96,7.92,8.04,7.99,8.04
+   01/02/1990,7.83,7.89,7.81,7.87,7.90,7.87,7.98,7.94,8.00
+nyfed_effr_json: status 200, 7075 bytes, 1 lines
+   { "refRates": [ { "effectiveDate": "2026-12-08", "type": "EFFR" ,"percentRate": 3.89 ,"percentPercentile1": 3.86 ,"percentPercentile25": 3.88 ,"percentPercentile75": 3.90 ,"percentPercentile99": 3.95 ,"targetRateFrom": 3.75 ,"targetRateTo": 4.00 ,"volumeInBillions": 93 ,"revisionIndicator": "" }, { "effectiveDate": "2026-12-07", "type": "EFFR" ,"percentRate": 3.89 ,"percentPercentile1": 3.86 ,"per
+   { "refRates": [ { "effectiveDate": "2026-12-08", "type": "EFFR" ,"percentRate": 3.89 ,"percentPercentile1": 3.86 ,"percentPercentile25": 3.88 ,"percentPercentile75": 3.90 ,"percentPercentile99": 3.95 ,"targetRateFrom": 3.75 ,"targetRateTo": 4.00 ,"volumeInBillions": 93 ,"revisionIndicator": "" }, { "effectiveDate": "2026-12-07", "type": "EFFR" ,"percentRate": 3.89 ,"percentPercentile1": 3.86 ,"per
+nyfed_effr_csv_long: status 200, 387347 bytes, 6644 lines
+   Effective Date,Rate Type,Rate (%),1st Percentile (%),25th Percentile (%),75th Percentile (%),99th Percentile (%),Volume ($Billions),Target Rate From (%),Target Rate To (%),Intra Day - Low (%),Intra Day - High (%),Standard Deviation (%),30-Day Average SOFR,90-Day Average SOFR,180-Day Average SOFR,SOFR Index,Revision Indicator (Y/N),Footnote ID
+   12/08/2026,EFFR,3.89,3.86,3.88,3.90,3.95,93,3.75,4.00,,,,,,,,,
+   12/07/2026,EFFR,3.89,3.86,3.88,3.90,3.95,85,3.75,4.00,,,,,,,,,
+   07/03/2000,EFFR,7.03,,,,,,6.50,,5.50,7.50,0.28,,,,,,
+   
