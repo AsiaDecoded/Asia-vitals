@@ -19,8 +19,8 @@ Downloaded here:
   Bank Indonesia SEKI VI.1 (external debt position, quarterly, US$ million): total, divided by the last four
     quarters' GDP in US$ (CALCULATED).
   Official reserve assets, monthly, US$ (Bank Indonesia's reserves template, via IMF IRFCL: IRFCLDT1_IRFCL65_USD).
-  10-year government bond yield (Bank Indonesia SSKI Table 15; data/id/sbn/id_sbn_holders.csv, source id_sbn_sski):
-    benchmark SUN, as published; BI's table stops at December 2024.
+  10-year government bond yield (Ministry of Finance, DJPPR daily benchmark quotations; data/id/djppr/
+    id_yield_daily.csv, source id_sbn_djppr): last quote of each month.
 
 Output data/id/macro/id_macro.csv: indicator, label, unit, measure (yoy, pct, level), better (up, down, none), dec
 (decimals shown), freq (M, Q, A), date (first month of the period for Q; December for A), value, status, source,
@@ -192,14 +192,10 @@ def update(force=False, **_):
     # month-end market series
     for k, path, col, src in [("policy", DATA / "id" / "rate" / "id_policy_rate.csv", "rate", "Bank Indonesia via BIS"),
                               ("jci", DATA / "id" / "jci" / "id_jci_daily.csv", "close", "Yahoo Finance (IDX)"),
-                              ("usdidr", DATA / "id" / "fx" / "id_fx_daily.csv", "usd_idr", "BIS")]:
+                              ("usdidr", DATA / "id" / "fx" / "id_fx_daily.csv", "usd_idr", "BIS"),
+                              ("y10", DATA / "id" / "djppr" / "id_yield_daily.csv", "y10", "Ministry of Finance (DJPPR)")]:
         for ym, (d, v) in sorted(month_end(path, col).items()):
             pts.append((k, "M", f"{ym}-01", v, f"as of {d}", src, "published"))
-
-    # 10-year government bond yield (Bank Indonesia SSKI Table 15, via id_sbn_sski): months, and year-ends before them
-    for r in rows_of(DATA / "id" / "sbn" / "id_sbn_holders.csv"):
-        if num(r["y10"]) is not None:
-            pts.append(("y10", "M", r["date"], num(r["y10"]), "", "Bank Indonesia SSKI", "published"))
 
     # fiscal
     for r in rows_of(DATA / "id" / "fiscal_imf" / "id_fiscal_imf.csv"):

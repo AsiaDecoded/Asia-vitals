@@ -296,7 +296,7 @@
    {"ref": "2027-W10", "date": "2027-03-12", "from": "2027-03-12", "to": "2027-03-12", "status": "expected"},
    {"ref": "2027-W11", "date": "2027-03-19", "from": "2027-03-19", "to": "2027-03-19", "status": "expected"},
    {"ref": "2027-W12", "date": "2027-03-26", "from": "2027-03-26", "to": "2027-03-26", "status": "expected"}]},
-  "id_cons": {"label": "Indonesia consumption indicators (BPS transport and tourism, AISI, Gaikindo, SEKI I.10): daily 1st-20th", "sources": ["id_cons_alt", "id_macro"], "time_sgt": "08:00", "dates": [
+  "id_cons": {"label": "Indonesia consumption indicators (BPS transport and tourism, AISI, Gaikindo, SEKI I.10): daily 1st-20th", "sources": ["id_cons_alt", "id_sbn_djppr", "id_macro"], "time_sgt": "08:00", "dates": [
    {"ref": "2026-12", "date": "2026-12-02", "from": "2026-12-01", "to": "2026-12-20", "status": "expected"},
    {"ref": "2027-01", "date": "2027-01-02", "from": "2027-01-01", "to": "2027-01-20", "status": "expected"},
    {"ref": "2027-02", "date": "2027-02-02", "from": "2027-02-01", "to": "2027-02-20", "status": "expected"},
