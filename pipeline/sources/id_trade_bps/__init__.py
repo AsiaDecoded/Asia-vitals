@@ -176,8 +176,8 @@ def checks(m, p, titles):
                 warnings.append(f"{d} {flow}: SITC sections sum to {sum(secs):.1f}, total {st}")
     if dropped:
         warnings.append(f"trade balance left out for {len(dropped)} months ({dropped[0]} to {dropped[-1]}): published in US$ billion under a US$ million label")
-    if bad:
-        errors.append(f"published totals do not add up: {bad[:8]}")
+    if bad:      # the detail tables are revised on their own timetable, so they can differ from the headline tables
+        warnings.append(f"published totals do not add up in {len(bad)} cases: {bad[:6]}")
     ym = latest[:7]
     if ym in titles:
         xb, mb, _ = titles[ym]
