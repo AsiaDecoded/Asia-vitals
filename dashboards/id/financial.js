@@ -437,8 +437,11 @@
     const H = J.H(box, 320), W = box.clientWidth, C = '#0C84FF', NAME = 'Net foreign purchases';
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const y = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.v)), Math.max(0, d3.max(rows, (r) => r.v))], [H - 24, 10]).nice(6);   // the axis ends on a labelled tick below the lowest bar
-    const ticks = y.ticks(6), f0 = d3.format(',.1f');
+    const y = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.v)), Math.max(0, d3.max(rows, (r) => r.v))], [H - 24, 10]);
+    // monthly view: gridlines every 0.5 (while that gives at most 12), the axis ending on one; otherwise d3's own steps
+    const d0 = y.domain(), lo = Math.floor(d0[0] / 0.5) * 0.5, hi = Math.ceil(d0[1] / 0.5) * 0.5, half = !A && (hi - lo) / 0.5 <= 12;
+    if (half) y.domain([lo, hi]); else y.nice(6);
+    const ticks = half ? d3.range(lo, hi + 0.25, 0.5) : y.ticks(6), f0 = d3.format(',.1f');
     const ml = J.textWidth(svg, ticks.map(f0)) + 10;
     svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
       .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
