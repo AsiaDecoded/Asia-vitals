@@ -1,28 +1,48 @@
-"""Probe SingStat's Table Builder API.
+"""Probe SingStat's Table Builder API (and the IMF API) from a GitHub runner.
 
   python -I pipeline/tools/singstat_discover.py OUTDIR
 
-Round 3 (Dec 2026): national accounts for a Singapore GDP page. Keyword searches for GDP tables, then the
-full data (all rows, all periods) of every quarterly or annual GDP / GNI / expenditure / industry / deflator /
-contribution table found, gzipped, with an index of ids, titles and periods.
+Round 4 (Dec 2026): series for a Singapore "State of the economy" table: unemployment, interest rates (SORA,
+SGS yields), balance of payments (current account, goods), official foreign reserves, external debt, plus IMF
+WEO general government balance and debt and IMF IRFCL reserves for Singapore. Keyword searches, then the full
+data of every matching table, gzipped, with an index of ids, titles, periods and row names.
 """
 import gzip
 import json
 import sys
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core import singstat  # noqa: E402
 
-KEYWORDS = ["Gross Domestic Product", "GDP", "Gross National Income", "Expenditure On Gross Domestic Product",
-            "Contribution To Growth", "Deflator", "Gross Value Added", "National Accounts", "Gross Fixed Capital Formation"]
-WANT = ["gross domestic product", "gdp", "gross national income", "deflator", "contribution", "gross value added",
-        "capital formation", "consumption expenditure", "net exports", "national income"]
+KEYWORDS = ["Unemployment Rate", "Unemployment", "Labour Force", "Interest Rates", "SORA", "Singapore Overnight Rate",
+            "Government Securities", "Yield", "Balance Of Payments", "Current Account", "Goods Balance",
+            "Official Foreign Reserves", "Foreign Reserves", "External Debt", "Gross External Debt",
+            "International Investment Position", "Exchange Rate", "Straits Times Index", "Money Supply"]
+WANT = ["unemploy", "labour force", "interest rate", "sora", "overnight", "government securities", "yield",
+        "balance of payments", "current account", "goods", "reserve", "external debt", "investment position",
+        "straits times"]
+IMF = {
+    "weo_ggxcnl": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/SGP.GGXCNL_NGDP.A?attributes=all",
+    "weo_ggxwdg": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/SGP.GGXWDG_NGDP.A?attributes=all",
+    "weo_bca": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/SGP.BCA_NGDPD.A?attributes=all",
+    "irfcl_sgp": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/IRFCL/+/SGP.IRFCLDT1_IRFCL65_USD.S1XS1311.M",
+}
 
 
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    for k, url in IMF.items():
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "asia-vitals", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                (out / f"imf_{k}.json").write_bytes(r.read())
+            print("IMF", k, "ok")
+        except Exception as e:  # noqa: BLE001
+            (out / f"imf_{k}.error.txt").write_text(repr(e))
+            print("IMF", k, "ERROR", e)
     found = {}
     for kw in KEYWORDS:
         try:
@@ -33,12 +53,14 @@ def main(out):
     (out / "search.json").write_text(json.dumps(found, indent=1, ensure_ascii=False))
     index = {}
     ids = [i for i, r in found.items() if isinstance(r, dict) and any(w in (r.get("title") or "").lower() for w in WANT)]
-    for t in sorted(ids)[:120]:
+    ids = [i for i in ids if i and i[0] == "M"]
+    for t in sorted(ids)[:150]:
         try:
             d = singstat.table(t)
             meta = d.get("meta", {})
             index[t] = {"title": meta.get("title"), "frequency": meta.get("frequency"), "start": meta.get("startPeriod"),
-                        "end": meta.get("endPeriod"), "rows": [[r.get("seriesNo"), r.get("rowText")] for r in d["rows"]]}
+                        "end": meta.get("endPeriod"), "updated": meta.get("dataLastUpdated"),
+                        "rows": [[r.get("seriesNo"), r.get("rowText"), r.get("uoM")] for r in d["rows"]]}
             with gzip.open(out / f"{t}.json.gz", "wt", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False)
             print(t, len(d["rows"]), "rows", meta.get("title"))
