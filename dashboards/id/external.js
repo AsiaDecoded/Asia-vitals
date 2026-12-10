@@ -5,6 +5,8 @@
 //           y/y and its 3-month moving average calculated here. Annual view: nominal = the twelve monthly values
 //           of each year summed; volume = BPS's annual tables (exports_vol_annual, imports_vol_annual); then y/y
 //           (calculated); the current year is the year to date (hollow marker).
+//   e-tb    goods trade balance, US$ billion (calculated: BPS exports less imports), from 1993: monthly bars with a
+//           3-month moving average line, or annual bars (toggle).
 //   e-dest  exports, imports or the trade balance by partner (toggle), each a 3-month moving average (calculated):
 //           y/y lines for exports and imports; for the balance, stacked bars of each partner's balance in US$ billion
 //           (RoW at the bottom) and the total as a line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's
@@ -130,7 +132,7 @@
       const t = stack.get(r.date) || { up: 0, dn: 0, parts: [] };
       const a = r.v >= 0 ? t.up : t.dn, b = a + r.v;
       if (r.v >= 0) t.up = b; else t.dn = b;
-      t.parts.push({ s, v: r.v, a, b });
+      t.parts.push({ s, v: r.v, a, b, h: r.h, t: r.t });
       stack.set(r.date, t);
     }));
     const lv = left.filter((s) => !s.bar).flatMap((s) => s.rows.map((r) => r.v)).concat(Array.from(stack.values()).flatMap((t) => [t.up, t.dn]));
@@ -175,7 +177,8 @@
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
     d3.range(y0, y1 + 1).forEach((yy) => {
-      const p = yearPx(yy), major = (yy - y0) % every === 0;
+      // annual bars: the tick and label sit under the middle of the year's bar
+      const p = yearPx(yy) + (o.a && bars.length ? bw / 2 : 0), major = (yy - y0) % every === 0;
       if (p > W - m.r + 0.5) return;
       xa.append('line').attr('x1', p).attr('x2', p).attr('y2', major ? 5 : 2.5).attr('stroke', INK);
       if (major) xa.append('text').attr('x', p).attr('y', 17).attr('text-anchor', 'middle').text(yy);
@@ -183,7 +186,8 @@
 
     const gap = bw >= 4 ? 1 : 0;
     stack.forEach((t, date) => t.parts.forEach((p) => {
-      svg.append('rect').attr('x', px(date) - bw / 2).attr('width', Math.max(0.5, bw - gap)).attr('y', yl(Math.max(p.a, p.b))).attr('height', Math.abs(yl(p.a) - yl(p.b))).attr('fill', p.s.color);
+      const bar = svg.append('rect').attr('x', px(date) - bw / 2).attr('width', Math.max(0.5, bw - gap)).attr('y', yl(Math.max(p.a, p.b))).attr('height', Math.abs(yl(p.a) - yl(p.b))).attr('fill', p.s.color);
+      if (p.h) bar.attr('fill', 'var(--color-panel)').attr('stroke', p.s.color).attr('stroke-width', 1.5);      // a part-year bar: outlined
     }));
     if (yl.domain()[0] < 0 && yl.domain()[1] > 0 && !right.length) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(0)).attr('y2', yl(0)).attr('stroke', INK);
     // the first series in the legend is drawn last (on top); a total goes above them all
@@ -210,7 +214,7 @@
         const k = dates.reduce((a, b) => (Math.abs(px(b) - mx) < Math.abs(px(a) - mx) ? b : a));
         // the bar part under the pointer, else the line nearest to it
         const t = stack.get(k), part = t && t.parts.find((p) => my >= yl(Math.max(p.a, p.b)) && my <= yl(Math.min(p.a, p.b)));
-        let hit = part ? { s: part.s, v: part.v } : null;
+        let hit = part ? { s: part.s, v: part.v, t: part.t } : null;
         if (!hit) {
           hit = ser.filter((s) => !s.bar).map((s) => ({ s, r: s.rows.find((r) => r.date === k) })).filter((h) => h.r)
             .map((h) => ({ s: h.s, v: h.r.v, t: h.r.t, d: Math.abs(yOf(h.s)(h.r.v) - my) })).sort((a, b) => a.d - b.d)[0];
@@ -278,6 +282,32 @@
     chart('e-val', { unit, zero: true, a: view === 'A', aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series });
   }
 
+  // Goods trade balance, US$ bn (calculated: BPS monthly exports fob less imports cif, US$ million / 1,000), from 1993.
+  // Monthly view: bars for each month and a line for the 3-month moving average. Annual view: the twelve months of
+  // each year summed; the current year is the year to date (outlined bar).
+  function tbChart() {
+    const B = bps();
+    if (!ready('e-tb', B)) return;
+    const im = new Map((B.imports_total || []).map((r) => [r.date, r.v]));
+    const bal = (B.exports_total || []).filter((r) => im.has(r.date)).map((r) => ({ date: r.date, v: (r.v - im.get(r.date)) / 1000 }));
+    const view = J.state.eMa['e-tb'] || 'm';
+    J.state.annual['e-tb'] = view === 'A';
+    if (view === 'A') {
+      const rows = years(bal);
+      let ytd = '';
+      if (bal.length) {
+        const last = bal[bal.length - 1].date, Y = last.slice(0, 4), M = +last.slice(5, 7);
+        if (!rows.some((r) => r.date.slice(0, 4) === Y)) { ytd = `Jan–${MON[M - 1]} ${Y}`; rows.push({ date: `${Y}-01-01`, v: d3.sum(bal.filter((r) => r.date.slice(0, 4) === Y), (r) => r.v), h: true, t: ytd }); }
+      }
+      chart('e-tb', { off: 'e-tb-a', unit: ytd ? `US$ bn (outlined bar: ${ytd})` : 'US$ bn', zero: true, a: true, aria: 'Goods trade balance, annual', series: [
+        { key: 'a', name: 'Annual', color: BLUE, bar: true, dec: 1, rows }] });
+      return;
+    }
+    chart('e-tb', { off: 'e-tb-m', unit: 'US$ bn', zero: true, aria: 'Goods trade balance, monthly and 3-month moving average', series: [
+      { key: 'm', name: 'Monthly', color: BLUE, bar: true, dec: 2, rows: bal },
+      { key: '3', name: '3mma', tip: '3-month average', color: NAVY, top: true, dec: 2, rows: ma3(bal) }] });
+  }
+
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
   // colours: no orange (house style); neighbours in the rings alternate dark and light (red, light red, navy, light
   // grey, blue, green, yellow). Navy is a partner here, so the total line is dark grey.
@@ -317,7 +347,7 @@
     });
   })();
 
-  ['e-val'].forEach((id) => {
+  ['e-val', 'e-tb'].forEach((id) => {
     const el = document.getElementById(`${id}-seg`); if (!el) return;
     el.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
@@ -424,6 +454,7 @@
   }
 
   J.drawing('e-val-chart', tradeChart);
+  J.drawing('e-tb-chart', tbChart);
   J.drawing('e-dest-chart', destChart);
   J.drawing('e-pie-chart', pieChart);
   J.drawing('e-bal-chart', balChart);
