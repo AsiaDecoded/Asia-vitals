@@ -1,14 +1,14 @@
 {
- "code": "P2026-09",
- "label": "Sep 2026",
- "latest_month": "2026-09-01",
+ "code": "P2026-10",
+ "label": "Oct 2026",
+ "latest_month": "2026-10-01",
  "table": "PSA OpenSTAT 0012M4CPPI2, 0022M4CPPI1 (PPI for manufacturing, 2018 = 100)",
- "processed_at": "2026-11-23T08:29:17Z",
- "rows": 2619,
+ "processed_at": "2026-12-10T12:14:33Z",
+ "rows": 310,
  "warnings": [],
- "long_rows": 4924,
+ "long_rows": 594,
  "stamps": {
-  "2M/PI/PPI/PPIM/0012M4CPPI2.px": "2026-11-19T13:15:51",
+  "2M/PI/PPI/PPIM/0012M4CPPI2.px": "2026-12-10T10:52:13",
   "2M/PI/PPI/PPIM/0022M4CPPI0.px": "2026-06-29T08:59:38",
   "2M/PI/PPI/PPIM/0022M4CPPI1.px": "2026-06-29T09:12:28"
  },
@@ -20,6 +20,10 @@
   {
    "code": "P2026-09",
    "processed_at": "2026-11-23T08:29:17Z"
+  },
+  {
+   "code": "P2026-10",
+   "processed_at": "2026-12-10T12:14:33Z"
   }
  ]
 }

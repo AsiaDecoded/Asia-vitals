@@ -848,9 +848,10 @@ JP,Japan,ppi,PPI (CGPI),2026-04-01,5.5,published,data/jp/ppi/jp_ppi.csv
 JP,Japan,ppi,PPI (CGPI),2026-05-01,6.8,published,data/jp/ppi/jp_ppi.csv
 JP,Japan,ppi,PPI (CGPI),2026-06-01,7.5,published,data/jp/ppi/jp_ppi.csv
 JP,Japan,ppi,PPI (CGPI),2026-07-01,7.7,published,data/jp/ppi/jp_ppi.csv
-JP,Japan,ppi,PPI (CGPI),2026-08-01,7.6,published,data/jp/ppi/jp_ppi.csv
-JP,Japan,ppi,PPI (CGPI),2026-09-01,6.8,published,data/jp/ppi/jp_ppi.csv
-JP,Japan,ppi,PPI (CGPI),2026-10-01,7.1,published,data/jp/ppi/jp_ppi.csv
+JP,Japan,ppi,PPI (CGPI),2026-08-01,7.7,published,data/jp/ppi/jp_ppi.csv
+JP,Japan,ppi,PPI (CGPI),2026-09-01,6.9,published,data/jp/ppi/jp_ppi.csv
+JP,Japan,ppi,PPI (CGPI),2026-10-01,7.4,published,data/jp/ppi/jp_ppi.csv
+JP,Japan,ppi,PPI (CGPI),2026-11-01,7.7,published,data/jp/ppi/jp_ppi.csv
 KR,South Korea,cpi,All items,2015-01-01,1.0,calculated,data/kr/cpi/kr_cpi.csv
 KR,South Korea,cpi,All items,2015-02-01,0.6,calculated,data/kr/cpi/kr_cpi.csv
 KR,South Korea,cpi,All items,2015-03-01,0.5,calculated,data/kr/cpi/kr_cpi.csv
@@ -2919,6 +2920,7 @@ CN,China,cpi,CPI,2026-07-01,0.5,published,data/cn/cpi/cn_cpi.csv
 CN,China,cpi,CPI,2026-08-01,0.8,published,data/cn/cpi/cn_cpi.csv
 CN,China,cpi,CPI,2026-09-01,0.9,published,data/cn/cpi/cn_cpi.csv
 CN,China,cpi,CPI,2026-10-01,0.7,published,data/cn/cpi/cn_cpi.csv
+CN,China,cpi,CPI,2026-11-01,0.6,published,data/cn/cpi/cn_cpi.csv
 CN,China,official_core,CPI excluding food and energy,2021-01-01,-0.3,published,data/cn/cpi/cn_cpi.csv
 CN,China,official_core,CPI excluding food and energy,2021-02-01,0.0,published,data/cn/cpi/cn_cpi.csv
 CN,China,official_core,CPI excluding food and energy,2021-03-01,0.3,published,data/cn/cpi/cn_cpi.csv
@@ -2989,6 +2991,7 @@ CN,China,official_core,CPI excluding food and energy,2026-07-01,0.9,published,da
 CN,China,official_core,CPI excluding food and energy,2026-08-01,1.0,published,data/cn/cpi/cn_cpi.csv
 CN,China,official_core,CPI excluding food and energy,2026-09-01,1.0,published,data/cn/cpi/cn_cpi.csv
 CN,China,official_core,CPI excluding food and energy,2026-10-01,0.8,published,data/cn/cpi/cn_cpi.csv
+CN,China,official_core,CPI excluding food and energy,2026-11-01,0.8,published,data/cn/cpi/cn_cpi.csv
 CN,China,ppi,PPI (ex-factory prices),2015-01-01,-4.3,published,data/cn/ppi/cn_ppi.csv
 CN,China,ppi,PPI (ex-factory prices),2015-02-01,-4.8,published,data/cn/ppi/cn_ppi.csv
 CN,China,ppi,PPI (ex-factory prices),2015-03-01,-4.6,published,data/cn/ppi/cn_ppi.csv
@@ -3131,6 +3134,7 @@ CN,China,ppi,PPI (ex-factory prices),2026-07-01,3.5,published,data/cn/ppi/cn_ppi
 CN,China,ppi,PPI (ex-factory prices),2026-08-01,3.8,published,data/cn/ppi/cn_ppi.csv
 CN,China,ppi,PPI (ex-factory prices),2026-09-01,5.0,published,data/cn/ppi/cn_ppi.csv
 CN,China,ppi,PPI (ex-factory prices),2026-10-01,5.7,published,data/cn/ppi/cn_ppi.csv
+CN,China,ppi,PPI (ex-factory prices),2026-11-01,5.3,published,data/cn/ppi/cn_ppi.csv
 IN,India,cpi,"CPI, combined",2015-01-01,5.19,published,data/in/cpi/in_cpi.csv
 IN,India,cpi,"CPI, combined",2015-02-01,5.37,published,data/in/cpi/in_cpi.csv
 IN,India,cpi,"CPI, combined",2015-03-01,5.25,published,data/in/cpi/in_cpi.csv
@@ -6630,15 +6634,16 @@ PH,Philippines,ppi,"PPI, manufacturing",2025-08-01,0.58,published,data/ph/ppi/ph
 PH,Philippines,ppi,"PPI, manufacturing",2025-09-01,0.78,published,data/ph/ppi/ph_ppi.csv
 PH,Philippines,ppi,"PPI, manufacturing",2025-10-01,0.49,published,data/ph/ppi/ph_ppi.csv
 PH,Philippines,ppi,"PPI, manufacturing",2025-12-01,0.86,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-01-01,1.28,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-02-01,1.25,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-03-01,2.88,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-04-01,3.09,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-05-01,3.48,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-06-01,3.15,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-07-01,3.12,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-08-01,3.16,published,data/ph/ppi/ph_ppi.csv
-PH,Philippines,ppi,"PPI, manufacturing",2026-09-01,3.38,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-01-01,1.26,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-02-01,1.4,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-03-01,3.04,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-04-01,3.25,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-05-01,3.64,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-06-01,3.32,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-07-01,3.28,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-08-01,3.33,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-09-01,3.57,published,data/ph/ppi/ph_ppi.csv
+PH,Philippines,ppi,"PPI, manufacturing",2026-10-01,3.14,published,data/ph/ppi/ph_ppi.csv
 VN,Vietnam,cpi,All items,2015-01-01,0.94,published,data/vn/cpi/vn_cpi.csv
 VN,Vietnam,cpi,All items,2015-02-01,0.34,published,data/vn/cpi/vn_cpi.csv
 VN,Vietnam,cpi,All items,2015-03-01,0.93,published,data/vn/cpi/vn_cpi.csv
