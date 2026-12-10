@@ -299,8 +299,24 @@
       return { ...s, suf: '%', rows };
     });
     const unit = A ? (ytd ? `% y/y (YTD: ${ytd})` : '% y/y') : '% y/y, 3-month moving average';
-    chart('e-val', { unit, zero: true, a: A, aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series });
+    // the series are chosen in the "Series" dropdown (any combination); the legend lists the chosen ones, and
+    // unticking one there takes it off the chart and unticks it in the dropdown
+    const off = J.state.extOff['e-val'];
+    document.querySelectorAll('#e-val-dd input[data-k]').forEach((x) => { x.checked = !off[x.dataset.k]; });
+    chart('e-val', { unit, zero: true, a: A, aria: 'Goods exports and imports, nominal and volume, year-on-year growth', series: series.filter((s) => !off[s.key]) });
+    if (!series.some((s) => !off[s.key])) { legend('e-val', [], off, 'e-val-chart'); const box = document.getElementById('e-val-chart'); if (box) box.replaceChildren(); }
   }
+  { const dd = document.getElementById('e-val-dd');
+    if (dd) {
+      dd.addEventListener('change', (e) => {
+        const x = e.target.closest('input[data-k]'); if (!x) return;
+        const off = J.state.extOff['e-val'] || (J.state.extOff['e-val'] = { xv: true, mv: true });
+        off[x.dataset.k] = !x.checked;
+        dash.draw('e-val-chart');
+      });
+      // a click outside the dropdown closes it
+      document.addEventListener('click', (e) => { if (dd.hasAttribute('open') && !dd.contains(e.target)) dd.removeAttribute('open'); });
+    } }
 
   // Goods trade balance, US$ bn (calculated: BPS monthly exports fob less imports cif, US$ million / 1,000), from 1993.
   // Monthly view: bars for each month and a line for the 3-month moving average. Annual view: the twelve months of

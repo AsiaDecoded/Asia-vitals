@@ -99,6 +99,12 @@
 .ad-pill { font: inherit; font-size: 0.75rem; background: transparent; border: 1px solid #ADB5BD; border-radius: 999px; color: #495057; padding: 1px 10px; cursor: pointer; white-space: nowrap; }
 .ad-pill[aria-pressed=true] { background: #1A2564; border-color: #1A2564; color: #fff; }
 .ad-sel { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) 2px; cursor: pointer; }
+.ad-dd { position: relative; font-size: var(--cds-font-size-caption); }
+.ad-dd > summary { list-style: none; cursor: pointer; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) 6px; white-space: nowrap; }
+.ad-dd > summary::-webkit-details-marker { display: none; }
+.ad-dd > summary::after { content: " \25BE"; }
+.ad-dd-menu { position: absolute; right: 0; top: calc(100% + 2px); z-index: 5; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+.ad-dd-menu label { display: flex; align-items: center; gap: 6px; white-space: nowrap; padding: 2px 0; cursor: pointer; color: var(--ad-ink, var(--color-fg)); }
 .ad-pop-bg { position: absolute; left: 0; top: 0; width: 100%; background: rgba(0,0,0,.45); z-index: 60; }
 .ad-pop { position: absolute; left: 50%; transform: translateX(-50%); width: min(96%, 980px); background: #fff; color: #495057; border-radius: 8px; padding: 14px 16px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.25); font-family: Arial, var(--font-anthropic-sans), sans-serif; font-size: 0.8125rem; }
 .ad-pop-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
@@ -1058,7 +1064,7 @@
 
     <div class="jg-grid">
       <section class="jg-card ad-hasx" id="e-val" data-start="2015-01-01">
-        <div class="jg-cardhead ad-titlerow"><h2>Indonesia goods trade</h2><div class="ad-tr"><div class="jg-seg" id="e-val-seg" role="group" aria-label="View"><button data-f="3" aria-pressed="true">3mma</button><button data-f="A" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+        <div class="jg-cardhead ad-titlerow"><h2>Indonesia goods trade</h2><div class="ad-tr"><details class="ad-dd" id="e-val-dd"><summary>Series</summary><div class="ad-dd-menu"><label><input type="checkbox" data-k="xn" checked> Exports nominal</label><label><input type="checkbox" data-k="xv"> Exports volume</label><label><input type="checkbox" data-k="mn" checked> Imports nominal</label><label><input type="checkbox" data-k="mv"> Imports volume</label></div></details><div class="jg-seg" id="e-val-seg" role="group" aria-label="View"><button data-f="3" aria-pressed="true">3mma</button><button data-f="A" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
         <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="e-val-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
         <div class="jg-chart" id="e-val-chart" data-source="id_trade_bps" data-draw="e-val-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
         <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
