@@ -327,8 +327,8 @@
     const card = document.getElementById('e-pie'), tip = J.tip(card);
     const pie = d3.pie().sort(null).value((d) => d.v);
     const labels = [];
-    // labels inside the slices: every share of 3% or more in the outer ring (the latest period), 7% or more in the inner
-    [[rings[0], 0.42 * R, 0.68 * R, 7], [rings[1], 0.72 * R, R, 3]].forEach(([rg, r0, r1, min]) => {
+    // labels inside the slices: every share of 3% or more, in both rings
+    [[rings[0], 0.42 * R, 0.68 * R, 3], [rings[1], 0.72 * R, R, 3]].forEach(([rg, r0, r1, min]) => {
       const arc = d3.arc().innerRadius(r0).outerRadius(r1);
       g.append('g').selectAll('path').data(pie(rg.parts)).join('path').attr('d', arc).attr('fill', (d) => d.data.color).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1)
         .on('mousemove', (ev, d) => { const cr = card.getBoundingClientRect(); J.showTip(card, tip, rg.period, [[d.data.color, `${d.data.name}: `, `${d3.format('.1f')(d.data.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top); })
