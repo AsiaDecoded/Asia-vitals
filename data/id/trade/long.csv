@@ -506,6 +506,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,1999-12-01,2155.1,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2000-01-01,3249.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2000-01-01,1144.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2000-01-01,4394.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2000-01-01,225102.8,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2000-01-01,1742.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2000-01-01,427.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2000-01-01,2169.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -578,6 +579,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2000-12-01,3331.7,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2001-01-01,3675.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2001-01-01,1215.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2001-01-01,4890.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2001-01-01,272456.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2001-01-01,2706.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2001-01-01,234.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2001-01-01,2941.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -650,6 +652,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2001-12-01,2085.4,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2002-01-01,3222.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2002-01-01,865.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2002-01-01,4087.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2002-01-01,223270.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2002-01-01,1680.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2002-01-01,407.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2002-01-01,2088.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -722,6 +725,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2002-12-01,2945.1,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2003-01-01,3799.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2003-01-01,1197.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2003-01-01,4997.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2003-01-01,219566.8,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2003-01-01,2036.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2003-01-01,702.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2003-01-01,2739.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -794,6 +798,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2003-12-01,2885.3,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2004-01-01,3842.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2004-01-01,1200.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2004-01-01,5043.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2004-01-01,232317.4,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2004-01-01,2624.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2004-01-01,718.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2004-01-01,3342.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -866,6 +871,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2004-12-01,4972.8,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2005-01-01,4907.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2005-01-01,1224.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2005-01-01,6132.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2005-01-01,258731.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2005-01-01,3062.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2005-01-01,1059.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2005-01-01,4121.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -938,6 +944,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2005-12-01,4889.5,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2006-01-01,5733.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2006-01-01,1824.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2006-01-01,7558.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2006-01-01,327172.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2006-01-01,3181.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2006-01-01,1207.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2006-01-01,4389.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1010,6 +1017,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2006-12-01,4968.5,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2007-01-01,6801.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2007-01-01,1521.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2007-01-01,8322.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2007-01-01,342773.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2007-01-01,3891.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2007-01-01,1392.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2007-01-01,5283.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1082,6 +1090,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2007-12-01,6837.8,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2008-01-01,8947.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2008-01-01,2243.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2008-01-01,11191.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2008-01-01,355054.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2008-01-01,7689.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2008-01-01,1918.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2008-01-01,9608.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1154,6 +1163,7 @@ ID,trade,imports_total,Imports: Total,value,national,M,2008-12-01,7695.6,US$ mil
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2009-01-01,6254.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2009-01-01,1025.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2009-01-01,7280.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2009-01-01,378999.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2009-01-01,5319.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2009-01-01,1281.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2009-01-01,6600.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1226,9 +1236,11 @@ ID,trade,imports_total,Imports: Total,value,national,M,2009-12-01,10299.9,US$ mi
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2010-01-01,9251.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2010-01-01,2344.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2010-01-01,11595.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2010-01-01,478846.8,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2010-01-01,7553.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2010-01-01,1936.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2010-01-01,9490.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2010-01-01,110701.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2010-02-01,8991.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2010-02-01,2175.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2010-02-01,11166.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1298,9 +1310,11 @@ ID,trade,imports_total,Imports: Total,value,national,M,2010-12-01,13146.7,US$ mi
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2011-01-01,11991.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2011-01-01,2615.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2011-01-01,14606.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2011-01-01,582219.8,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2011-01-01,9586.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2011-01-01,2971.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2011-01-01,12558.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2011-01-01,128221.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2011-02-01,11802.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2011-02-01,2612.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2011-02-01,14415.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1373,12 +1387,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2012-01-01,3142.6,
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2012-01-01,4187.4,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2012-01-01,15568.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2012-01-01,46110.9,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2012-01-01,600136.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2012-01-01,11535.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2012-01-01,6502.37,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2012-01-01,3019.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2012-01-01,3168.24,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2012-01-01,14554.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2012-01-01,9670.61,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2012-01-01,136283.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2012-02-01,12340.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2012-02-01,42572.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2012-02-01,3355.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1517,12 +1533,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2013-01-01,2653.7,
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2013-01-01,3524.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2013-01-01,15375.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2013-01-01,55662.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2013-01-01,700005.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2013-01-01,11484.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2013-01-01,7706.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2013-01-01,3966.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2013-01-01,4219.16,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2013-01-01,15450.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2013-01-01,11925.16,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2013-01-01,141109.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2013-02-01,12448.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2013-02-01,50427.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2013-02-01,2567.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1661,12 +1679,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2014-01-01,2501.7,
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2014-01-01,3247.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2014-01-01,14472.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2014-01-01,49154.4,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2014-01-01,549465.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2014-01-01,11365.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2014-01-01,7859.37,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2014-01-01,3550.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2014-01-01,3731.63,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2014-01-01,14916.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2014-01-01,11591.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2014-01-01,147734.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2014-02-01,11904.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2014-02-01,39950.9,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2014-02-01,2729.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1805,12 +1825,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2015-01-01,1959.0,
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2015-01-01,3553.8,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2015-01-01,13244.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2015-01-01,43443.2,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2015-01-01,508827.2,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2015-01-01,10497.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2015-01-01,8389.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2015-01-01,2115.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2015-01-01,3606.31,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2015-01-01,12612.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2015-01-01,11995.41,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2015-01-01,147093.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2015-02-01,10419.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2015-02-01,36401.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2015-02-01,1753.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -1949,12 +1971,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2016-01-01,1108.0,
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2016-01-01,3475.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2016-01-01,10581.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2016-01-01,39479.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2016-01-01,511728.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2016-01-01,9245.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2016-01-01,7722.02,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2016-01-01,1221.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2016-01-01,3448.34,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2016-01-01,10467.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2016-01-01,11170.36,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2016-01-01,152025.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2016-02-01,10203.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2016-02-01,35022.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2016-02-01,1113.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -2093,12 +2117,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2017-01-01,1278.6,
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2017-01-01,3499.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2017-01-01,13397.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2017-01-01,43566.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2017-01-01,545846.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2017-01-01,10145.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2017-01-01,7959.94,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2017-01-01,1828.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2017-01-01,3717.95,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2017-01-01,11973.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2017-01-01,11677.89,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2017-01-01,160749.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2017-02-01,11407.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2017-02-01,34138.2,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2017-02-01,1208.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -2237,12 +2263,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2018-01-01,1342.7,
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2018-01-01,3373.9,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2018-01-01,14576.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2018-01-01,48207.2,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2018-01-01,608907.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2018-01-01,13050.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2018-01-01,9482.89,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2018-01-01,2259.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2018-01-01,3744.2,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2018-01-01,15309.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2018-01-01,13227.09,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2018-01-01,171719.4,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2018-02-01,12743.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2018-02-01,42574.8,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2018-02-01,1388.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -2381,12 +2409,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2019-01-01,1131.3,
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2019-01-01,2284.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2019-01-01,14028.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2019-01-01,55153.7,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2019-01-01,654474.4,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2019-01-01,13348.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2019-01-01,10508.97,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2019-01-01,1656.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2019-01-01,3383.26,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2019-01-01,15005.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2019-01-01,13892.23,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2019-01-01,162628.7,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2019-02-01,11737.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2019-02-01,46576.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2019-02-01,1050.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -2525,12 +2555,14 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2020-01-01,815.3,U
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2020-01-01,2069.7,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2020-01-01,13636.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2020-01-01,50900.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2020-01-01,579678.2,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas,Imports: Non-oil and gas,value,national,M,2020-01-01,12281.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_nonoilgas_vol,Imports: Non-oil and gas (volume),value,national,M,2020-01-01,8700.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas,Imports: Oil and gas,value,national,M,2020-01-01,1987.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2020-01-01,3441.18,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2020-01-01,14268.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2020-01-01,12141.68,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2020-01-01,151880.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2020-02-01,13236.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2020-02-01,47504.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2020-02-01,805.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -2670,6 +2702,7 @@ ID,trade,exports_oilgas,Exports: Oil and gas,value,national,M,2021-01-01,883.8,U
 ID,trade,exports_oilgas_vol,Exports: Oil and gas (volume),value,national,M,2021-01-01,2502.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2021-01-01,15300.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2021-01-01,52594.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2021-01-01,621905.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec01,Imports by use: TOTAL IMPOR BARANG KONSUMSI,value,national,M,2021-01-01,1432.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec02,"Imports by use: Makanan & Minuman (Primary), Untuk Rumah Tangga",value,national,M,2021-01-01,229.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec03,"Imports by use: Makanan & Minuman (Processed), Untuk Rumah Tangga",value,national,M,2021-01-01,221.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -2704,6 +2737,7 @@ ID,trade,imports_oilgas_vol,Imports: Oil and gas (volume),value,national,M,2021-
 ID,trade,imports_raw,Imports: raw materials and auxiliary goods,value,national,M,2021-01-01,9924.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2021-01-01,13329.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2021-01-01,13078.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2021-01-01,193938.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,balance_total,Trade balance,value,national,M,2021-02-01,1990.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2021-02-01,14394.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2021-02-01,45219.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -3173,6 +3207,7 @@ ID,trade,exports_sitc9,Exports: SITC 9 Commodities and transactions not classifi
 ID,trade,exports_sitc_total,Exports: SITC total,value,national,M,2022-01-01,19195.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2022-01-01,19194.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2022-01-01,27253.7,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2022-01-01,647906.8,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec01,Imports by use: TOTAL IMPOR BARANG KONSUMSI,value,national,M,2022-01-01,1579.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec02,"Imports by use: Makanan & Minuman (Primary), Untuk Rumah Tangga",value,national,M,2022-01-01,198.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec03,"Imports by use: Makanan & Minuman (Processed), Untuk Rumah Tangga",value,national,M,2022-01-01,286.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -3218,6 +3253,7 @@ ID,trade,imports_sitc9,Imports: SITC 9 Commodities and transactions not classifi
 ID,trade,imports_sitc_total,Imports: SITC total,value,national,M,2022-01-01,18228.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2022-01-01,18227.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2022-01-01,12539.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2022-01-01,199448.6,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,balance_total,Trade balance,value,national,M,2022-02-01,3832.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2022-02-01,19485.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2022-02-01,42969.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -3929,6 +3965,7 @@ ID,trade,exports_sitc9,Exports: SITC 9 Commodities and transactions not classifi
 ID,trade,exports_sitc_total,Exports: SITC total,value,national,M,2023-01-01,22345.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2023-01-01,22344.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2023-01-01,51470.2,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2023-01-01,703740.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec01,Imports by use: TOTAL IMPOR BARANG KONSUMSI,value,national,M,2023-01-01,1596.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec02,"Imports by use: Makanan & Minuman (Primary), Untuk Rumah Tangga",value,national,M,2023-01-01,227.7,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec03,"Imports by use: Makanan & Minuman (Processed), Untuk Rumah Tangga",value,national,M,2023-01-01,441.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -3974,6 +4011,7 @@ ID,trade,imports_sitc9,Imports: SITC 9 Commodities and transactions not classifi
 ID,trade,imports_sitc_total,Imports: SITC total,value,national,M,2023-01-01,18538.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2023-01-01,18538.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2023-01-01,15364.5,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2023-01-01,198549.4,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,balance_total,Trade balance,value,national,M,2023-02-01,5376.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2023-02-01,20168.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2023-02-01,51292.7,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -4685,6 +4723,7 @@ ID,trade,exports_sitc9,Exports: SITC 9 Commodities and transactions not classifi
 ID,trade,exports_sitc_total,Exports: SITC total,value,national,M,2024-01-01,20570.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2024-01-01,20569.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2024-01-01,55952.7,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2024-01-01,741741.2,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec01,Imports by use: TOTAL IMPOR BARANG KONSUMSI,value,national,M,2024-01-01,1772.4,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec02,"Imports by use: Makanan & Minuman (Primary), Untuk Rumah Tangga",value,national,M,2024-01-01,195.1,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec03,"Imports by use: Makanan & Minuman (Processed), Untuk Rumah Tangga",value,national,M,2024-01-01,542.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -4730,6 +4769,7 @@ ID,trade,imports_sitc9,Imports: SITC 9 Commodities and transactions not classifi
 ID,trade,imports_sitc_total,Imports: SITC total,value,national,M,2024-01-01,18587.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2024-01-01,18587.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2024-01-01,17308.9,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2024-01-01,233047.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,balance_total,Trade balance,value,national,M,2024-02-01,840.9,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2024-02-01,18131.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2024-02-01,55746.3,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -5441,6 +5481,7 @@ ID,trade,exports_sitc9,Exports: SITC 9 Commodities and transactions not classifi
 ID,trade,exports_sitc_total,Exports: SITC total,value,national,M,2025-01-01,21402.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total,Exports: Total,value,national,M,2025-01-01,21401.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_total_vol,Exports: Total (volume),value,national,M,2025-01-01,55165.0,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,exports_vol_annual,"Exports: Total (volume), annual",value,national,A,2025-01-01,722160.8,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec01,Imports by use: TOTAL IMPOR BARANG KONSUMSI,value,national,M,2025-01-01,1644.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec02,"Imports by use: Makanan & Minuman (Primary), Untuk Rumah Tangga",value,national,M,2025-01-01,248.2,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_bec03,"Imports by use: Makanan & Minuman (Processed), Untuk Rumah Tangga",value,national,M,2025-01-01,374.8,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
@@ -5486,6 +5527,7 @@ ID,trade,imports_sitc9,Imports: SITC 9 Commodities and transactions not classifi
 ID,trade,imports_sitc_total,Imports: SITC total,value,national,M,2025-01-01,17935.0,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total,Imports: Total,value,national,M,2025-01-01,17861.3,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,imports_total_vol,Imports: Total (volume),value,national,M,2025-01-01,15656.4,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
+ID,trade,imports_vol_annual,"Imports: Total (volume), annual",value,national,A,2025-01-01,242915.1,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,balance_total,Trade balance,value,national,M,2025-02-01,3155.6,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas,Exports: Non-oil and gas,value,national,M,2025-02-01,20810.5,US$ million,BPS-Statistics Indonesia (WebAPI),T2026-10
 ID,trade,exports_nonoilgas_vol,Exports: Non-oil and gas (volume),value,national,M,2025-02-01,54505.4,thousand tonnes,BPS-Statistics Indonesia (WebAPI),T2026-10

@@ -6,8 +6,8 @@
  "last_update": "2026-12-01 12:42:44",
  "release_date": "2026-12-01",
  "table": "BPS WebAPI: exports and imports (196, 497, 498, 1753, 1754, 2172, 2173, 2309, 2359, 2356); export and import price indices (2487-2492)",
- "processed_at": "2026-12-10T04:26:28Z",
- "rows": 6508,
+ "processed_at": "2026-12-10T04:36:25Z",
+ "rows": 6550,
  "warnings": [
   "latest month 2026-10-01: not yet published: ['exports_sitc_total', 'imports_sitc_total']",
   "2022-03-01 imports: SITC sections sum to 22003.0, total 22001.0",
@@ -44,14 +44,17 @@
   "2025-10: WebAPI 24186.2/21812.4 differs from the release title 24.24/21.84 bn (revised since)",
   "2025-09: WebAPI 24665.0/20467.0 differs from the release title 24.68/20.34 bn (revised since)",
   "2025-08: WebAPI 24937.6/19364.3 differs from the release title 24.96/19.47 bn (revised since)",
-  "2025-07: WebAPI 24722.1/20544.3 differs from the release title 24.75/20.57 bn (revised since)"
+  "2025-07: WebAPI 24722.1/20544.3 differs from the release title 24.75/20.57 bn (revised since)",
+  "variable 1837 (imports by use) total: 1989-2025; differs from 1493 in [2021, 2022]; years before 1493: [1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009]",
+  "imports volume 2021: annual table 193,938 vs sum of months 177,819",
+  "imports volume 2022: annual table 199,449 vs sum of months 183,599"
  ],
- "fingerprint": "acba0ec5d3a8ff84",
- "long_rows": 6706,
+ "fingerprint": "cc2a4774548a6c6d",
+ "long_rows": 6748,
  "history": [
   {
    "code": "T2026-10",
-   "processed_at": "2026-12-10T04:26:28Z"
+   "processed_at": "2026-12-10T04:36:25Z"
   }
  ]
 }
