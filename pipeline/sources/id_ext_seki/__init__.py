@@ -15,6 +15,11 @@
 
 Months are dated from the sheets' own headers (see month_cols); BI's provisional marks (*, **) are kept as status.
 
+  V.13 and V.14 non-oil-and-gas exports by commodity: monthly, US$ thousand and thousand tonnes. Read: agriculture,
+    manufacturing, palm oil, iron and steel (a separate row from 2017), coal (with lignite) and the total.
+    CALCULATED: other manufactures, and "other" = BPS's total exports (from id_trade_bps, with its oil and gas
+    figure) less every named group. Written to id_export_commodity.csv (date, measure, group, label, unit, value).
+
 Output data/id/ext/: id_trade_partner.csv (date, flow, partner, label, value in US$ million, yoy, status), id_ext_bop.csv (the
 balance of payments rows in the macro-table layout: indicator, label, unit, measure, better, dec, freq, date,
 value, status, source, method), id_reserves.csv (date, reserves_bn, imports_avg_bn, cover_months).
@@ -118,6 +123,30 @@ def monthly(b, pattern):
             if isinstance(v, float):
                 out[m] = (v, st)
     return out
+
+
+COMMODITY = {      # group -> label pattern of its row in V.13 (values) and V.14 (volumes); labels differ between sheets
+    "agri": r"(?:A\.\s*)?Hasil pertanian",
+    "manuf": r"(?:B\.\s*)?Hasil (?:industri|manufaktur)",
+    "palm": r"Minyak (?:kelapa )?sawit",
+    "iron": r"Besi\s*/\s*baja",
+    "coal": r"Batubara",
+    "lignite": r"Lignit",
+    "total": r"(?:III\.\s*)?Jumlah(?:, fob)?",
+}
+CLABEL = {"coal": "Coal", "palm": "Palm oil", "iron": "Iron and steel", "manuf_other": "Other manufactures", "agri": "Agriculture",
+          "oil_gas": "Oil and gas", "other": "Other", "total": "Total"}
+
+
+def by_commodity(table):
+    """{group: {'YYYY-MM': value}} from a SEKI non-oil-and-gas export table by commodity (V.13 values, US$ thousand;
+    V.14 volumes, thousand tonnes): the rows in COMMODITY, read from every sheet (later sheets win). Lignite is a
+    separate row only in the current sheet (older sheets count it in coal), so coal here is coal plus lignite; iron
+    and steel is a separate row only in the current sheet (from 2017)."""
+    b, lm = seki.download(table)
+    got = {k: {m: v for m, (v, _) in monthly(b, p).items()} for k, p in COMMODITY.items()}
+    coal = {m: v + got["lignite"].get(m, 0.0) for m, v in got["coal"].items()}
+    return {"agri": got["agri"], "manuf": got["manuf"], "palm": got["palm"], "iron": got["iron"], "coal": coal, "total": got["total"]}, lm, b
 
 
 def by_partner(table, total):
@@ -230,6 +259,42 @@ def update(force=False, **_):
         if None not in parts and abs(sum(parts) - bop[1][q][0]) > 1.5:
             errors.append(f"{q}: goods + services + incomes {sum(parts):.1f} vs current account {bop[1][q][0]}")
 
+    # ---- exports by commodity group, monthly: values (V.13, US$ thousand -> million) and volumes (V.14, thousand
+    # tonnes), non-oil and gas; oil and gas and the total from BPS (data/id/trade/id_trade.csv). CALCULATED: other
+    # manufactures = manufacturing less palm oil and iron and steel; other = BPS total less every named group (other
+    # mining, other goods, and the difference between BI's and BPS's non-oil-and-gas totals).
+    bps_m = {}
+    with open(DATA / "id" / "trade" / "id_trade.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["series"] in ("exports_total", "exports_oilgas", "exports_total_vol", "exports_oilgas_vol"):
+                bps_m.setdefault(r["series"], {})[r["date"][:7]] = float(r["value"])
+    commodity, cstamp = [], {}
+    for measure, tbl, scale, tot, og, unit in (("value", "5_13", 1000.0, "exports_total", "exports_oilgas", "US$ million"),
+                                                ("volume", "5_14", 1.0, "exports_total_vol", "exports_oilgas_vol", "thousand tonnes")):
+        g, cstamp[measure], raws[tbl] = by_commodity(tbl)
+        short = [k for k in ("agri", "manuf", "palm", "coal", "total") if len(g[k]) < 60]
+        if short:
+            errors.append(f"V.{tbl[2:]} exports by commodity: rows not read or too short: {short}")
+            continue
+        off = [m for m in g["total"] if m in bps_m.get(tot, {}) and m in bps_m.get(og, {})
+               and abs(g["total"][m] / scale / (bps_m[tot][m] - bps_m[og][m]) - 1) > 0.05]
+        if off:
+            warnings.append(f"exports by commodity ({measure}): BI's non-oil-and-gas total differs from BPS's by more than 5% in {len(off)} months, e.g. {off[:4]}")
+        for m in sorted(g["total"]):
+            if m not in bps_m.get(tot, {}) or m not in bps_m.get(og, {}) or any(m not in g[k] for k in ("agri", "manuf", "palm", "coal")):
+                continue
+            v = {k: g[k][m] / scale for k in ("agri", "manuf", "palm", "coal")}
+            iron = g["iron"].get(m)
+            row = {"coal": v["coal"], "palm": v["palm"], "iron": None if iron is None else iron / scale,
+                   "manuf_other": v["manuf"] - v["palm"] - (0.0 if iron is None else iron / scale), "agri": v["agri"], "oil_gas": bps_m[og][m]}
+            row["other"] = bps_m[tot][m] - sum(x for x in row.values() if x is not None)
+            row["total"] = bps_m[tot][m]
+            for k, x in row.items():
+                if x is not None:
+                    commodity.append({"date": f"{m}-01", "measure": measure, "group": k, "label": CLABEL[k], "unit": unit, "value": round(x, 3)})
+    if errors:
+        raise CheckFailed(errors[:12])
+
     # ---- reserves, monthly (V.9), and months of imports (calculated)
     b9, lm9 = seki.download("5_9")
     res = {m: v for m, (v, _) in monthly(b9, r"total").items()}
@@ -254,10 +319,10 @@ def update(force=False, **_):
     if state.get("trade") and lt < state["trade"]:
         raise CheckFailed([f"trade: latest {lt} is before the stored {state['trade']}"])
     fp = hashlib.sha256(json.dumps([[r["date"], r["flow"], r["partner"], r["value"]] for r in trade[-2000:]] + [[r["indicator"], r["date"], r["value"], r["status"]] for r in table]
-                                   + [[r["date"], r["reserves_bn"]] for r in reserves]).encode()).hexdigest()[:16]
+                                   + [[r["date"], r["reserves_bn"]] for r in reserves] + [[r["date"], r["measure"], r["group"], r["value"]] for r in commodity[-1500:]]).encode()).hexdigest()[:16]
     if state.get("fingerprint") == fp and not force:
         return {"updated": False, "code": state.get("code"), "summary": f"no change ({state.get('label')})"}
-    for name, rows in (("id_trade_partner.csv", trade), ("id_ext_bop.csv", table), ("id_reserves.csv", reserves)):
+    for name, rows in (("id_trade_partner.csv", trade), ("id_ext_bop.csv", table), ("id_reserves.csv", reserves), ("id_export_commodity.csv", commodity)):
         with open(OUT / name, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
             w.writeheader()
