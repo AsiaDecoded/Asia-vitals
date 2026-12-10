@@ -7,6 +7,8 @@
 //           (calculated); the current year is the year to date (hollow marker).
 //   e-tb    goods trade balance, US$ billion (calculated: BPS exports less imports), from 1993: monthly bars with a
 //           3-month moving average line, or annual bars (toggle).
+//   e-com   exports by commodity group: contributions to total export growth (stacked, pp) and total growth (line);
+//           toggles Volume / Value and 3mma / Annual. Dataset id_export_commodity (SEKI V.13, V.14 and BPS totals).
 //   e-dest  exports, imports or the trade balance by partner (toggle), each a 3-month moving average (calculated):
 //           y/y lines for exports and imports; for the balance, stacked bars of each partner's balance in US$ billion
 //           (RoW at the bottom) and the total as a line. Partners: US, China, ASEAN, EU, Japan, rest of Asia (BI's
@@ -309,6 +311,88 @@
       { key: '3', name: '3mma', tip: '3-month average', color: NAVY, top: true, dec: 2, rows: ma3(bal) }] });
   }
 
+  // Exports by commodity group: each group's contribution to total export growth (percentage points; calculated:
+  // the change in the group over the year / total exports a year earlier), stacked, with total growth as a line.
+  // Volume (thousand tonnes) or value (US$) by toggle; 3-month moving average of the monthly contributions, or annual
+  // (calendar-year sums; the current year to date against the same months a year earlier, outlined). Groups from
+  // Bank Indonesia's commodity tables (non-oil and gas); oil and gas and the total from BPS; "other" is the rest
+  // of BPS's total. Iron and steel is a separate group from 2017; before that it is inside other manufactures.
+  const COM = [
+    { key: 'coal', name: 'Coal', color: '#495057' },
+    { key: 'palm', name: 'Palm oil', color: '#92D050' },
+    { key: 'iron', name: 'Iron and steel', color: BLUE },
+    { key: 'manuf_other', name: 'Other manufactures', color: '#7030A0' },
+    { key: 'agri', name: 'Agriculture', color: '#FFC000' },
+    { key: 'oil_gas', name: 'Oil and gas', color: RED },
+    { key: 'other', name: 'Other', color: '#ADB5BD' },
+  ];
+  const commodity = () => memo('id_export_commodity', (rows) => {
+    const M = { value: {}, volume: {} };
+    rows.forEach((r) => { const v = num(r.value); if (v != null && M[r.measure]) (M[r.measure][r.group] = M[r.measure][r.group] || new Map()).set(String(r.date).slice(0, 7), v); });
+    return M;
+  });
+  J.state.eCom = J.state.eCom || { measure: 'volume', A: false };
+  function comChart() {
+    const C = commodity();
+    if (!ready('e-com', C)) return;
+    const S = J.state.eCom, G = C[S.measure] || {}, tot = G.total || new Map();
+    J.state.annual['e-com'] = S.A;
+    const months = Array.from(tot.keys()).sort();
+    if (!months.length) return;
+    // period sums: per month, or per calendar year (full years, and the latest year to date with the same months a year earlier)
+    const P = [];      // [{date, t, h, cur: {group: v}, prev: {group: v}}]
+    const keys = COM.map((c) => c.key).concat(['total']);
+    const at = (k, m) => (G[k] ? G[k].get(m) : undefined);
+    if (S.A) {
+      const last = months[months.length - 1], Y = +last.slice(0, 4), Mo = +last.slice(5, 7);
+      const sum = (k, y, n) => { let s = 0; for (let i = 1; i <= n; i += 1) { const v = at(k, `${y}-${String(i).padStart(2, '0')}`); if (v == null) return null; s += v; } return s; };
+      for (let y = +months[0].slice(0, 4) + 1; y <= Y; y += 1) {
+        const n = y === Y ? Mo : 12, cur = {}, prev = {};
+        keys.forEach((k) => { cur[k] = sum(k, y, n); prev[k] = sum(k, y - 1, n); });
+        if (cur.total == null || !prev.total) continue;
+        P.push({ date: `${y}-01-01`, cur, prev, h: n < 12, t: n < 12 ? `Jan–${MON[n - 1]} ${y}` : '' });
+      }
+    } else {
+      months.forEach((m) => {
+        const p = `${+m.slice(0, 4) - 1}${m.slice(4)}`;
+        if (!tot.get(p)) return;
+        const cur = {}, prev = {};
+        keys.forEach((k) => { cur[k] = at(k, m) == null ? null : at(k, m); prev[k] = at(k, p) == null ? null : at(k, p); });
+        P.push({ date: `${m}-01`, cur, prev });
+      });
+    }
+    // contributions; where iron and steel has no figure on either side, it stays inside other manufactures
+    const rows = {}; keys.forEach((k) => { rows[k] = []; });
+    let ytd = '';
+    P.forEach((p) => {
+      const iron = p.cur.iron != null && p.prev.iron != null, base = p.prev.total, extra = { h: p.h, t: p.t || undefined };
+      if (p.h) ytd = p.t;
+      COM.forEach((c) => {
+        let d;
+        if (c.key === 'iron') { if (!iron) return; d = p.cur.iron - p.prev.iron; }
+        else if (c.key === 'manuf_other' && !iron) d = (p.cur.manuf_other + (p.cur.iron || 0)) - (p.prev.manuf_other + (p.prev.iron || 0));
+        else { if (p.cur[c.key] == null || p.prev[c.key] == null) return; d = p.cur[c.key] - p.prev[c.key]; }
+        rows[c.key].push({ date: p.date, v: (d / base) * 100, ...extra });
+      });
+      rows.total.push({ date: p.date, v: (p.cur.total / base - 1) * 100, ...extra });
+    });
+    const smooth = (r) => (S.A ? r : ma3(r));
+    const what = S.measure === 'volume' ? 'volume' : 'value';
+    const unit = `% y/y and contributions in percentage points, export ${what}${S.A ? (ytd ? ` (outlined: ${ytd})` : '') : ', 3-month moving average'}`;
+    chart('e-com', { off: 'e-com', unit, zero: true, a: S.A, aria: `Contributions to export ${what} growth by commodity group`,
+      series: COM.map((c) => ({ ...c, bar: true, z: c.key === 'other' ? 0 : 1, suf: ' pp', rows: smooth(rows[c.key]) }))
+        .concat([{ key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) }]) });
+  }
+  [['e-com-seg', 'measure'], ['e-com-fseg', 'A']].forEach(([sid, field]) => {
+    const el = document.getElementById(sid); if (!el) return;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      J.state.eCom[field] = field === 'A' ? b.dataset.f === 'A' : b.dataset.f;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dash.draw('e-com-chart');
+    });
+  });
+
   // partners in legend order; in the stacked bars RoW is drawn first, so it sits on the zero line
   // colours: no orange (house style); neighbours in the rings alternate dark and light (red, light red, navy, light
   // grey, blue, green, yellow). Navy is a partner here, so the total line is dark grey.
@@ -465,6 +549,7 @@
 
   J.drawing('e-val-chart', tradeChart);
   J.drawing('e-tb-chart', tbChart);
+  J.drawing('e-com-chart', comChart);
   J.drawing('e-dest-chart', destChart);
   J.drawing('e-pie-chart', pieChart);
   J.drawing('e-bal-chart', balChart);
