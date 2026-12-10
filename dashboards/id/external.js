@@ -382,8 +382,8 @@
   // growth view of the exports chart: BPS series
   const GROW = [
     { key: 'total', name: 'Total', color: NAVY, top: true, mon: 'exports_total' },
-    { key: 'oil_gas', name: 'Oil and gas', color: RED, mon: 'exports_oilgas' },
-    { key: 'nonoil', name: 'Non-oil and gas', color: BLUE, mon: 'exports_nonoilgas' },
+    { key: 'oil_gas', name: 'Oil & gas', color: RED, mon: 'exports_oilgas' },
+    { key: 'nonoil', name: 'Non-oil & gas', color: BLUE, mon: 'exports_nonoilgas' },
   ];
   J.state.eCom = J.state.eCom || { measure: 'volume', A: false };
   function comChart() {
@@ -470,7 +470,7 @@
       rows.total.push({ date: p.date, v: (p.cur.total / p.prev.total - 1) * 100, ...extra });
     });
     if (view === 's') {
-      chart('e-com', { off: 'e-com-s', unit: '% of non-oil and gas exports', zero: true, cap: 100, a: true,
+      chart('e-com', { off: 'e-com-s', unit: '% of non-oil & gas exports', zero: true, cap: 100, a: true,
         aria: `Shares of non-oil and gas export ${w} by commodity group`, series: SHARE.map((s, i) => ({ ...s, bar: true, z: i, suf: '%', rows: rows[s.key] })) });      // stacked in legend order: coal at the bottom, others on top
       return;
     }
