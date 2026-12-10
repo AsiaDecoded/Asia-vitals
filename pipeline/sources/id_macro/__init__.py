@@ -373,7 +373,7 @@ def update(force=False, **_):
         by.setdefault(p[0], []).append(p)
     for k in META:
         n = len(by.get(k, []))
-        need = 8 if k in ("gg_bal", "gg_debt") else 20
+        need = 8 if k in ("gg_bal", "gg_debt") else 12 if k == "layoffs" else 20   # layoffs: the series starts Jan 2025
         if n < need:
             errors.append(f"{k}: {n} observations")
     if errors:
