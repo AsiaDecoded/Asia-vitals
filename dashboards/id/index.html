@@ -990,6 +990,10 @@
     </section>
     <p class="jg-note">Budget outturns: actual for <span class="f-year" data-draw="f-year">—</span>. Securities outstanding: end of <span id="f-sbn-month" data-draw="f-sbn-month">—</span>.</p>
 
+    <section class="ad-sec" id="f-sec-bud" aria-labelledby="f-sec-bud-h">
+<h2 class="ad-sechead" id="f-sec-bud-h">Budget</h2>
+    </section>
+
     <div class="jg-grid">
 <section class="jg-card ad-hasx" id="f-balance">
 <div class="jg-cardhead ad-titlerow">
@@ -1002,20 +1006,6 @@
 <div class="jg-chart" id="f-balance-chart" data-source="fiscal_years id_fiscal_gdp" data-draw="f-balance-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span id="f-balance-src"><span data-m="pct">Source: Ministry of Finance, BPS, IMF</span><span data-m="rp" hidden="">Source: Ministry of Finance, Bank Indonesia</span></span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
-<section class="jg-card ad-hasx" id="f-debt">
-<div class="jg-cardhead ad-titlerow">
-<div><h2>Indonesia government debt</h2></div>
-          
-<div class="ad-tr"><div class="jg-seg" id="f-debt-seg" role="group" aria-label="Unit">
-<button data-m="pct" aria-pressed="true">% of GDP</button><button data-m="rp" aria-pressed="false">Rp</button><button data-m="usd" aria-pressed="false">US$</button>
-</div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="f-debt-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart" id="f-debt-chart" data-source="id_debt_gg id_debt_intl" data-draw="f-debt-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
-<div class="ad-foot"><span>Source: Bank Indonesia, Ministry of Finance, IMF, BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
-</section>
-    </div>
-
-    <div class="jg-grid">
 <section class="jg-card ad-hasx" id="f-bb">
 <div class="jg-cardhead ad-titlerow">
 <div><h2>Indonesia fiscal</h2></div>
@@ -1027,30 +1017,30 @@
 <div class="jg-chart" id="f-bb-chart" data-source="id_fiscal_gdp id_budget_law" data-draw="f-bb-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: Ministry of Finance, Bank Indonesia, BPS, IMF</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
+    </div>
+
+    <div class="jg-grid">
 <section class="jg-card ad-hasx" id="f-imf">
 <div class="jg-cardhead ad-titlerow"><h2>Indonesia general government fiscal balance</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
 <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="f-imf-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
 <div class="jg-chart" id="f-imf-chart" data-source="id_fiscal_imf" data-draw="f-imf-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: IMF</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
-    </div>
-
-    <div class="jg-grid">
 <section class="jg-card ad-hasx" id="f-prim">
 <div class="jg-cardhead ad-titlerow"><h2>Indonesia fiscal balance</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
 <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="f-prim-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
 <div class="jg-chart" id="f-prim-chart" data-source="id_fiscal_gdp" data-draw="f-prim-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: Ministry of Finance, Bank Indonesia, BPS, IMF</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
+    </div>
+
+    <div class="jg-grid">
 <section class="jg-card ad-hasx" id="f-budget">
 <div class="jg-cardhead ad-titlerow"><h2>Indonesia revenue and expenditure growth</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
 <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="f-budget-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
 <div class="jg-chart small" id="f-budget-chart" data-source="fiscal_years id_fiscal_hist id_budget_law" data-draw="f-budget-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: Ministry of Finance, Bank Indonesia</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
-    </div>
-
-    <div class="jg-grid">
 <section class="jg-card ad-hasx" id="f-mix">
 <div class="jg-cardhead ad-titlerow">
 <div><h2>Indonesia revenue and expenditure by type</h2></div>
@@ -1061,6 +1051,24 @@
 <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="f-mix-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
 <div class="jg-chart small" id="f-mix-chart" data-source="fiscal_years" data-draw="f-mix-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: Ministry of Finance, Bank Indonesia</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+
+    <section class="ad-sec" id="f-sec-debt" aria-labelledby="f-sec-debt-h">
+<h2 class="ad-sechead" id="f-sec-debt-h">Public debt</h2>
+    </section>
+
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="f-debt">
+<div class="jg-cardhead ad-titlerow">
+<div><h2>Indonesia government debt</h2></div>
+          
+<div class="ad-tr"><div class="jg-seg" id="f-debt-seg" role="group" aria-label="Unit">
+<button data-m="pct" aria-pressed="true">% of GDP</button><button data-m="rp" aria-pressed="false">Rp</button><button data-m="usd" aria-pressed="false">US$</button>
+</div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="f-debt-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="f-debt-chart" data-source="id_debt_gg id_debt_intl" data-draw="f-debt-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: Bank Indonesia, Ministry of Finance, IMF, BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
 <section class="jg-card ad-hasx" id="f-sbn" data-start="2015-01-01">
 <div class="jg-cardhead ad-titlerow"><h2>Indonesia government securities outstanding</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
@@ -1091,12 +1099,12 @@
 <ol>
 <li><b>Chart 1, revenue, expenditure and balance, Rp:</b> actual revenue and grants, expenditure (central government spending plus transfers to regions and villages), and the published surplus or deficit, from 2001. The current year is the Ministry of Finance’s outturn for the year to date, from its monthly APBN KiTa press-conference deck (the markers and bar labelled YTD): not a full year, so it is not joined to the lines, and it gives way to the full-year actual when SEKI publishes it.</li>
 <li><b>Chart 1, % of GDP toggle (calculated):</b> actual revenue and grants, expenditure and fiscal balance (surplus or deficit) divided by BPS’s annual nominal GDP (2010 series) from 2010; for 2001–2009, by the IMF’s nominal GDP (World Economic Outlook, NGDP), which equals BPS from 2010 and which the IMF has linked back to the 2010-base level (BPS’s own pre-2010 figures are on an older, lower base). YTD revenue and expenditure (markers, calculated): the Ministry of Finance’s outturn for the year to the end of the latest quarter for which BPS has published nominal GDP, divided by nominal GDP for the same quarters, so they can lag the Rp view by up to two months. YTD fiscal balance (bar): the Ministry’s own published year-to-date deficit as % of GDP for the latest month, which divides by its full-year GDP estimate; it is not on the same basis or period as the YTD revenue and expenditure markers.</li>
-<li><b>Chart 2, government debt:</b> general government gross debt (central plus local government) at the end of each year from 2000, and at the end of the latest quarter (last point), Rp trillion, US$ billion or % of GDP. From 2014: the Public Sector Debt Statistics of Indonesia (SUSPI, table 1), compiled by Bank Indonesia and the Ministry of Finance, as published (securities and loans at nominal value plus accrued interest; latest quarters provisional); % of GDP calculated, debt divided by nominal GDP of the four quarters to that date (BPS). 2000–2013: the IMF World Economic Outlook’s general government gross debt, Rp and % of GDP as published (no US$ figures; the IMF repeats the same level in 2007–2008 and 2010–2011). SUSPI’s general government equals its central government until 2018 (local government debt appears from 2019); the IMF has slightly higher figures for 2017–2018. Line, % of GDP view: the IMF Global Debt Database’s central government debt, from 1972, as published (the IMF’s sources: an academic dataset 1972–1985, IMF statistics 1986–1999, national data from 2000), extended after its last year (2024) with SUSPI’s central government debt (table 1.1) divided by BPS GDP (calculated).</li>
-<li><b>Chart 3, budget law and actual (calculated):</b> fiscal balance, revenue and grants, or expenditure, % of GDP, in the original budget law (APBN, dashed line) and as realised (solid line, SEKI). Budget: each year’s budget law as passed by parliament (2001–2025 from the law texts, e.g. UU 22/2011 for 2012; 2026–2027 from the Ministry of Finance’s APBN KiTa deck of 9 Oct 2026), not mid-year revisions (APBN-P or presidential regulations). Where a law’s revenue could not be read (2012, 2013, 2018, 2021) it is expenditure less the law’s deficit, which the law itself sets. Both divided by actual annual nominal GDP (BPS from 2010, IMF World Economic Outlook before; see chart 1), so the budget ratios differ from those in the budget laws, which use the budget’s own GDP assumption. 2026–2027, with no actual GDP yet: on the budget’s own GDP assumption, backed out from the Ministry’s deficit and its published ratio (Rp 689.1 trillion = 2.68% for 2026, Rp 671.2 trillion = 2.40% for 2027, implying GDP of about Rp 25,700 and 27,970 trillion; calculated, and only as precise as the two-decimal ratios). The balance there is the Ministry’s own ratio.</li>
-<li><b>Chart 4, general government fiscal balance:</b> the IMF’s general government net lending (+) or borrowing (−), % of GDP, from its World Economic Outlook, as published, from 1993. General government covers central and regional governments on the IMF’s definitions, so it differs from the central government budget in charts 1, 3 and 5 (2023: −1.64% against −1.61%). Calendar years. Dashed line, open markers: IMF projections (years after the latest central government actual).</li>
-<li><b>Chart 5, fiscal balance, primary balance and interest (calculated):</b> central government, actual, % of GDP, from 2001: interest payments (Pembayaran Bunga Utang, drawn below zero) and the primary balance (surplus or deficit plus interest payments, the Ministry’s definition of keseimbangan primer; SEKI does not publish it), which together make up the fiscal balance (line). GDP as in chart 1. Dashed line: the 3% of GDP deficit limit in the State Finance Law (Law 17/2003), suspended for 2020–2022.</li>
-<li><b>Chart 6, revenue and expenditure growth (calculated):</b> year-on-year change in revenue and grants and in expenditure. Actual (solid lines), from SEKI: 1991–1999 on April–March fiscal years (1991 = April 1991–March 1992 against the year before), 2002–2025 on calendar years. No growth for 2000 and 2001: fiscal year 2000 covered April–December only, as the budget moved to the calendar year, so the lines break there. Shaded: the Asian financial crisis (fiscal years 1997/98 and 1998/99). Budget (dashed lines, open markers): 2026 is the APBN 2026 against the 2025 actual; 2027 is the APBN 2027 (passed by parliament on 29 Sep 2026) against the APBN 2026, since no 2026 actual or outlook is in the data. Budget levels from the Ministry of Finance (APBN KiTa deck of 9 Oct 2026).</li>
-<li><b>Chart 7, revenue and expenditure by type:</b> actual revenue by tax and non-tax source, or actual expenditure by economic type plus transfers to regions and villages; the parts are the published items and add up to the published totals. Revenue from 2001; expenditure from 2005 (before 2005 SEKI splits spending into routine and development spending, with no capital or social-assistance items).</li>
+<li><b>Chart 2, budget law and actual (calculated):</b> fiscal balance, revenue and grants, or expenditure, % of GDP, in the original budget law (APBN, dashed line) and as realised (solid line, SEKI). Budget: each year’s budget law as passed by parliament (2001–2025 from the law texts, e.g. UU 22/2011 for 2012; 2026–2027 from the Ministry of Finance’s APBN KiTa deck of 9 Oct 2026), not mid-year revisions (APBN-P or presidential regulations). Where a law’s revenue could not be read (2012, 2013, 2018, 2021) it is expenditure less the law’s deficit, which the law itself sets. Both divided by actual annual nominal GDP (BPS from 2010, IMF World Economic Outlook before; see chart 1), so the budget ratios differ from those in the budget laws, which use the budget’s own GDP assumption. 2026–2027, with no actual GDP yet: on the budget’s own GDP assumption, backed out from the Ministry’s deficit and its published ratio (Rp 689.1 trillion = 2.68% for 2026, Rp 671.2 trillion = 2.40% for 2027, implying GDP of about Rp 25,700 and 27,970 trillion; calculated, and only as precise as the two-decimal ratios). The balance there is the Ministry’s own ratio.</li>
+<li><b>Chart 3, general government fiscal balance:</b> the IMF’s general government net lending (+) or borrowing (−), % of GDP, from its World Economic Outlook, as published, from 1993. General government covers central and regional governments on the IMF’s definitions, so it differs from the central government budget in charts 1, 3 and 5 (2023: −1.64% against −1.61%). Calendar years. Dashed line, open markers: IMF projections (years after the latest central government actual).</li>
+<li><b>Chart 4, fiscal balance, primary balance and interest (calculated):</b> central government, actual, % of GDP, from 2001: interest payments (Pembayaran Bunga Utang, drawn below zero) and the primary balance (surplus or deficit plus interest payments, the Ministry’s definition of keseimbangan primer; SEKI does not publish it), which together make up the fiscal balance (line). GDP as in chart 1. Dashed line: the 3% of GDP deficit limit in the State Finance Law (Law 17/2003), suspended for 2020–2022.</li>
+<li><b>Chart 5, revenue and expenditure growth (calculated):</b> year-on-year change in revenue and grants and in expenditure. Actual (solid lines), from SEKI: 1991–1999 on April–March fiscal years (1991 = April 1991–March 1992 against the year before), 2002–2025 on calendar years. No growth for 2000 and 2001: fiscal year 2000 covered April–December only, as the budget moved to the calendar year, so the lines break there. Shaded: the Asian financial crisis (fiscal years 1997/98 and 1998/99). Budget (dashed lines, open markers): 2026 is the APBN 2026 against the 2025 actual; 2027 is the APBN 2027 (passed by parliament on 29 Sep 2026) against the APBN 2026, since no 2026 actual or outlook is in the data. Budget levels from the Ministry of Finance (APBN KiTa deck of 9 Oct 2026).</li>
+<li><b>Chart 6, revenue and expenditure by type:</b> actual revenue by tax and non-tax source, or actual expenditure by economic type plus transfers to regions and villages; the parts are the published items and add up to the published totals. Revenue from 2001; expenditure from 2005 (before 2005 SEKI splits spending into routine and development spending, with no capital or social-assistance items).</li>
+<li><b>Chart 7, government debt:</b> general government gross debt (central plus local government) at the end of each year from 2000, and at the end of the latest quarter (last point), Rp trillion, US$ billion or % of GDP. From 2014: the Public Sector Debt Statistics of Indonesia (SUSPI, table 1), compiled by Bank Indonesia and the Ministry of Finance, as published (securities and loans at nominal value plus accrued interest; latest quarters provisional); % of GDP calculated, debt divided by nominal GDP of the four quarters to that date (BPS). 2000–2013: the IMF World Economic Outlook’s general government gross debt, Rp and % of GDP as published (no US$ figures; the IMF repeats the same level in 2007–2008 and 2010–2011). SUSPI’s general government equals its central government until 2018 (local government debt appears from 2019); the IMF has slightly higher figures for 2017–2018. Line, % of GDP view: the IMF Global Debt Database’s central government debt, from 1972, as published (the IMF’s sources: an academic dataset 1972–1985, IMF statistics 1986–1999, national data from 2000), extended after its last year (2024) with SUSPI’s central government debt (table 1.1) divided by BPS GDP (calculated).</li>
 <li><b>Chart 8, government securities outstanding:</b> tradable government debt securities: government bonds (Obligasi Negara) and treasury bills (SPN), which together make up SUN, and Islamic securities (SBSN), at the end of each month from January 2010 (December only for 2008 and 2009). Loans are not included, so this is not total government debt.</li>
 <li><b>Chart 9, government bonds by holder:</b> Obligasi Negara by holder. Bank Indonesia’s holdings include repo, reverse repo and FX-term securities. Non-bank holders (nasabah) include foreign investors, insurers, pension funds, mutual funds and individuals; SEKI does not split them.</li>
 <li><b>Indonesia government bonds:</b> Ministry of Finance, Directorate General of Budget Financing and Risk Management (DJPPR). Shares (calculated from the published holdings) of tradable rupiah government securities (SBN, conventional and sharia) held by Bank Indonesia (DJPPR’s “state institutions” row: net of securities used in monetary operations with banks) and by non-residents: monthly from January 2007, daily from 2 January 2014. The 10-year yield, right axis: DJPPR’s daily quotations from primary dealers for the 10-year benchmark government bond, from 20 March 2007; the benchmark series changes each year (FR0108 in 2026). Each line is a one-month moving average (calculated: the mean of the daily values in the 30 days to each date); monthly holdings before 2014 are plotted as they are. The chart opens in 2009; the slider goes back to 2007. One quotation in the source looks mistyped (5 January 2009: 9.19% between days above 11%) and is left as published.</li>
