@@ -6,6 +6,9 @@ Columns (all volumes or real, except consumer credit, which is deflated by CPI: 
 - rail: rail passengers (BPS var 2353, row "Penumpang (000)"), thousand persons
 - sea: domestic sea passengers at five main ports (BPS var 69; the five ports summed: calculated, BPS gives no total)
 - tourists: foreign tourist arrivals (BPS var 1150, row Total)
+- dom_tourists: domestic tourist trips (perjalanan wisatawan nusantara; BPS var 1189, trips by province of origin,
+  row INDONESIA), monthly from Jan 2019 (BPS counts them from mobile positioning data from 2019; the annual
+  survey figures for 2015-2018 in the same table are not used)
 - motorcycles: domestic distribution (AISI website table, from 2021)
 - cars: motor vehicle wholesales, total (Gaikindo; history from a CEIC export the user supplied,
   raw/id/cars/ceic_gaikindo_wholesales.xlsx, CEIC id 13839901; later months entered by hand from Gaikindo's
@@ -95,6 +98,7 @@ LABELS = {
     "rail": ("Rail passengers", "thousand persons", "BPS"),
     "sea": ("Sea passengers, domestic (5 main ports)", "persons", "BPS; five ports summed (calculated)"),
     "tourists": ("Foreign tourist arrivals", "visits", "BPS"),
+    "dom_tourists": ("Domestic tourist trips", "trips", "BPS"),
     "motorcycles": ("Motorcycle sales, domestic", "units", "AISI"),
     "cars": ("Motor vehicle wholesales", "units", "Gaikindo (CEIC export to Oct 2026, then Gaikindo by hand)"),
     "credit_real": ("Consumer credit, real", "Rp billion at CPI prices", "Bank Indonesia SEKI I.10 / CPI (calculated)"),
@@ -675,6 +679,7 @@ def update(force=False, **_):
         S["rail"] = bps_monthly(2353, lambda l: l.startswith("Penumpang"))
         S["sea"] = bps_monthly(69, lambda l: True, need=5)
         S["tourists"] = bps_monthly(1150, lambda l: l == "Total")
+        S["dom_tourists"] = bps_monthly(1189, lambda l: l.upper() == "INDONESIA")
         S["ip"] = bps_monthly(2077, lambda l: l.upper() == "JUMLAH")
         S["imports_raw"] = bps_monthly(2356, lambda l: l.lower().startswith("total impor") and "bahan baku" in l.lower())
         if S["imports_raw"]:
@@ -783,7 +788,7 @@ def update(force=False, **_):
     if errors:
         raise CheckFailed(errors)
     rows = []
-    for k in ["air", "rail", "sea", "tourists", "motorcycles", "cars", "ip", "imports_raw", "imports_cap"]:
+    for k in ["air", "rail", "sea", "tourists", "dom_tourists", "motorcycles", "cars", "ip", "imports_raw", "imports_cap"]:
         for d in sorted(S[k]):
             extra = car.get(d, {}) if k == "cars" else {}
             rows.append({"indicator": k, "date": f"{d}-01", "value": S[k][d], "yoy": yoy(S[k], d),
