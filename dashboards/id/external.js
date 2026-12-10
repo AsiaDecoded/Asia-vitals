@@ -444,10 +444,10 @@
       return;
     }
     const smooth = (r) => (A ? r : ma3(r));
-    chart('e-com', { off: 'e-com-c', unit: `% y/y and contributions (pp), non-oil and gas export ${w}${A ? (ytd ? ` (YTD: ${ytd})` : '') : ', 3mma'}`, zero: true, a: A,
+    chart('e-com', { off: 'e-com-c', unit: 'ppt', zero: true, a: A,
       aria: `Contributions to non-oil and gas export ${w} growth by commodity group`,
       series: [{ key: 'total', name: 'Total', tip: 'Total non-oil and gas', color: NAVY, top: true, suf: '%', rows: smooth(rows.total) }]
-        .concat(SHARE.map((s, i) => ({ ...s, bar: true, z: i, suf: ' pp', rows: smooth(rows[s.key]) }))) });
+        .concat(SHARE.map((s, i) => ({ ...s, bar: true, z: i, suf: ' ppt', rows: smooth(rows[s.key]) }))) });
   }
   { const el = document.getElementById('e-com-view');
     if (el) { el.value = J.state.eCom.view || 'g'; el.addEventListener('change', () => { J.state.eCom.view = el.value; dash.draw('e-com-chart'); }); } }
