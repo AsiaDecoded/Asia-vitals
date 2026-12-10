@@ -18,7 +18,9 @@ Months are dated from the sheets' own headers (see month_cols); BI's provisional
   V.13 and V.14 non-oil-and-gas exports by commodity: monthly, US$ thousand and thousand tonnes. Read: agriculture,
     manufacturing, palm oil, iron and steel (a separate row from 2017), coal (with lignite) and the total.
     CALCULATED: other manufactures, and "other" = BPS's total exports (from id_trade_bps, with its oil and gas
-    figure) less every named group. Written to id_export_commodity.csv (date, measure, group, label, unit, value).
+    figure) less every named group. Groups bi_coal, bi_palm, bi_manuf_other and bi_total are Bank Indonesia's own
+    figures for every month of its tables (from 2005), for shares of its non-oil-and-gas total with no BPS figure in
+    them. Written to id_export_commodity.csv (date, measure, group, label, unit, value).
 
 Output data/id/ext/: id_trade_partner.csv (date, flow, partner, label, value in US$ million, yoy, status), id_ext_bop.csv (the
 balance of payments rows in the macro-table layout: indicator, label, unit, measure, better, dec, freq, date,
@@ -135,7 +137,9 @@ COMMODITY = {      # group -> label pattern of its row in V.13 (values) and V.14
     "total": r"(?:III\.\s*)?Jumlah(?:, fob)?",
 }
 CLABEL = {"coal": "Coal", "palm": "Palm oil", "iron": "Iron and steel", "manuf_other": "Other manufactures", "agri": "Agriculture",
-          "oil_gas": "Oil and gas", "other": "Other", "total": "Total"}
+          "oil_gas": "Oil and gas", "other": "Other", "total": "Total",
+          "bi_coal": "Coal (Bank Indonesia)", "bi_palm": "Palm oil (Bank Indonesia)", "bi_manuf_other": "Manufactures less palm oil (Bank Indonesia)",
+          "bi_total": "Non-oil and gas total (Bank Indonesia)"}
 
 
 def by_commodity(table):
@@ -280,6 +284,13 @@ def update(force=False, **_):
                and abs(g["total"][m] / scale / (bps_m[tot][m] - bps_m[og][m]) - 1) > 0.05]
         if off:
             warnings.append(f"exports by commodity ({measure}): BI's non-oil-and-gas total differs from BPS's by more than 5% in {len(off)} months, e.g. {off[:4]}")
+        # Bank Indonesia only (groups bi_...), every month of its tables: coal (with lignite), palm oil, other
+        # manufactures (manufactures less palm oil) and its own non-oil-and-gas total
+        for m in sorted(g["total"]):
+            if any(m not in g[k] for k in ("manuf", "palm", "coal")):
+                continue
+            for k, x in (("bi_coal", g["coal"][m]), ("bi_palm", g["palm"][m]), ("bi_manuf_other", g["manuf"][m] - g["palm"][m]), ("bi_total", g["total"][m])):
+                commodity.append({"date": f"{m}-01", "measure": measure, "group": k, "label": CLABEL[k], "unit": unit, "value": round(x / scale, 3)})
         for m in sorted(g["total"]):
             if m not in bps_m.get(tot, {}) or m not in bps_m.get(og, {}) or any(m not in g[k] for k in ("agri", "manuf", "palm", "coal")):
                 continue
