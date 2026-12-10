@@ -86,8 +86,8 @@ dash.calc('sbn_latest', {
     const b = e.target.closest('button'); if (!b) return;
     J.state.fBal = b.dataset.m;
     segBal.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    // units and source: each wording is in the HTML; show the one for this unit
-    document.querySelectorAll('#f-balance-units [data-m], #f-balance-src [data-m]').forEach((n) => { n.hidden = n.dataset.m !== b.dataset.m; });
+    // source: each wording is in the HTML; show the one for this unit
+    document.querySelectorAll('#f-balance-src [data-m]').forEach((n) => { n.hidden = n.dataset.m !== b.dataset.m; });
     J.redrawFiscal();
   });
   J.state.fBal = 'pct';
@@ -96,7 +96,6 @@ dash.calc('sbn_latest', {
     const b = e.target.closest('button'); if (!b) return;
     J.state.fDebt = b.dataset.m;
     segD.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('#f-debt-units [data-m]').forEach((n) => { n.hidden = n.dataset.m !== b.dataset.m; });
     J.redrawFiscal();
   });
   J.state.fDebt = 'pct';
@@ -110,16 +109,18 @@ dash.calc('sbn_latest', {
   J.state.fBud = 'balance';
   const bad = (D) => D.status === 'error' || D.status === 'connect' || D.status === 'declined';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const trn = (v) => (v == null ? '—' : 'Rp' + d3.format(',.1f')(v / 1000) + 'trn');
-  const REV = [['pph', 'Income tax', '#1F4E79'], ['ppn', 'Value added tax', '#0C84FF'], ['cukai', 'Excise', '#954F72'],
-    ['pbb', 'Land and building tax', '#ADB5BD'], ['bphtb', 'Land acquisition duty', '#D9D9D9'], ['othtax', 'Other domestic taxes', '#A6A6A6'],
-    ['trade', 'International trade taxes', '#EE6631'], ['pnbp', 'Non-tax revenue', '#FFC000'], ['grant', 'Grants', '#92D050']];
-  const EXP = [['pers', 'Personnel', '#1F4E79'], ['goods', 'Goods and services', '#0C84FF'], ['capex', 'Capital', '#92D050'],
-    ['interest', 'Interest', '#BD1B21'], ['subsidy', 'Subsidies', '#EE6631'], ['social', 'Social assistance', '#FFC000'],
-    ['grantx', 'Grants', '#C9E3A6'], ['othx', 'Other', '#A6A6A6'], ['transfer', 'Transfers to regions and villages', '#954F72']];
-  const HOLD = [['h_bi', 'Bank Indonesia', '#BD1B21'], ['h_govbank', 'State banks', '#1F4E79'], ['h_privbank', 'Private domestic banks', '#0C84FF'],
-    ['h_foreignbank', 'Foreign banks', '#ADB5BD'], ['h_joint', 'Joint-venture banks', '#D9D9D9'], ['h_regional', 'Regional development banks', '#954F72'],
-    ['h_nonbank', 'Non-bank holders (nasabah)', '#FFC000'], ['h_other', 'Other institutions', '#A6A6A6']];
+  const BLUE = '#0C84FF', RED = '#BD1B21', NAVY = '#1A2564', YELLOW = '#FFC000', GREEN = '#92D050', GREY = '#495057', LGREY = '#ADB5BD', LRED = '#F1A9A0', PURPLE = '#7030A0';
+  // stacked from zero in this order
+  const REV = [['pph', 'Income tax', NAVY], ['ppn', 'Value added tax', BLUE], ['cukai', 'Excise', PURPLE],
+    ['pbb', 'Land and building tax', LGREY], ['bphtb', 'Land acquisition duty', LRED], ['othtax', 'Other domestic taxes', GREY],
+    ['trade', 'International trade taxes', RED], ['pnbp', 'Non-tax revenue', YELLOW], ['grant', 'Grants', GREEN]];
+  const EXP = [['pers', 'Personnel', NAVY], ['goods', 'Goods and services', BLUE], ['capex', 'Capital', GREEN],
+    ['interest', 'Interest', RED], ['subsidy', 'Subsidies', LRED], ['social', 'Social assistance', YELLOW],
+    ['grantx', 'Grants', LGREY], ['othx', 'Other', GREY], ['transfer', 'Transfers to regions and villages', PURPLE]];
+  const SBN = [['bonds', 'Government bonds (Obligasi Negara)', NAVY], ['spn', 'Treasury bills (SPN)', BLUE], ['sbsn', 'Islamic securities (SBSN)', GREEN]];
+  const HOLD = [['h_bi', 'Bank Indonesia', RED], ['h_govbank', 'State banks', NAVY], ['h_privbank', 'Private domestic banks', BLUE],
+    ['h_foreignbank', 'Foreign banks', LGREY], ['h_joint', 'Joint-venture banks', LRED], ['h_regional', 'Regional development banks', PURPLE],
+    ['h_nonbank', 'Non-bank holders (nasabah)', YELLOW], ['h_other', 'Other institutions', GREY]];
 
   // Tile figures, the outturn year and the securities month: each a drawing of its own.
   J.drawing('f-tile', (s) => {
@@ -134,317 +135,133 @@ dash.calc('sbn_latest', {
     m.textContent = S.status === 'ok' && S.data.length ? MON[Number(S.data[0].date.slice(5, 7)) - 1] + ' ' + S.data[0].date.slice(0, 4) : '—';
   });
 
-  function legend(id, items) {
-    const lg = document.getElementById(id); if (!lg) return;
-    lg.replaceChildren();
-    items.forEach(([cls, col, txt]) => {
-      const sp = document.createElement('span'), m = document.createElement('span'); m.className = cls; m.style.background = col;
-      if (cls === 'dot') { m.style.background = 'var(--color-panel)'; m.style.border = '2px solid var(--ad-ink, var(--color-fg-muted))'; m.style.boxSizing = 'border-box'; }
-      if (cls === 'lnd') { m.className = 'ln'; m.style.background = `repeating-linear-gradient(90deg, ${col} 0 5px, transparent 5px 8px)`; }
-      if (cls === 'ol') { m.className = 'sw'; m.style.background = 'transparent'; m.style.border = `1.5px solid ${col}`; m.style.boxSizing = 'border-box'; }
-      sp.append(m, document.createTextNode(txt)); lg.appendChild(sp);
-    });
+  // The charts are drawn by the house chart frame (J.chart, in external.js). Annual charts: rows dated 1 January of
+  // their year; the whole range shows until the slider is moved, and the slider label names years.
+  const n = (v) => (v === '' || v == null ? null : Number(v));
+  const mo = (d) => MON[Number(d.slice(5, 7)) - 1];
+  const yd = (y) => `${y}-01-01`;
+  const byDate = (a, b) => (a.date < b.date ? -1 : 1);
+  const title = (id) => document.querySelector(`#${id} h2`).textContent;
+  J.state.annual = J.state.annual || {};
+  const annual = (id) => { J.state.annual[id] = true; if (!J.startAt[id]) J.startAt[id] = '1900-01-01'; };
+  // the datasets a chart needs: null (the box cleared, or marked failed) until all are ready
+  function ready(id, ids) {
+    const box = document.getElementById(`${id}-chart`), ds = ids.map((i) => dash.data(i));
+    if (ds.some(bad)) { J.fail(box); return null; }
+    if (ds.some((d) => d.status !== 'ok')) { box.replaceChildren(); return null; }
+    return ds.map((d) => d.data);
   }
 
-  function frame(box, keys, H, lo, hi, band) {
-    const W = box.clientWidth;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const y = d3.scaleLinear([Math.min(0, lo), Math.max(0, hi)], [H - 24, 10]).nice();
-    const ticks = y.ticks(5);
-    const fmt = d3.format(',.0f');
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    const x = d3.scaleBand(keys, [ml, W - 8]).padding(band);
-    return { svg, x, y, W, ml };
-  }
-
-  function hover(f, rows, key, H, cardId, title, lines) {
-    const hl = f.svg.append('rect').attr('fill', 'var(--color-fg)').attr('opacity', 0.06).attr('display', 'none');
-    const card = document.getElementById(cardId), tip = J.tip(card);
-    f.svg.append('rect').attr('x', f.ml).attr('width', f.W - f.ml).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const [mx] = d3.pointer(ev);
-        const r = rows[Math.max(0, Math.min(rows.length - 1, Math.floor((mx - f.ml) / f.x.step())))];
-        hl.attr('display', null).attr('x', f.x(key(r)) - f.x.step() * f.x.paddingInner() / 2).attr('width', f.x.step()).attr('height', H - 22);
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, title(r), lines(r), ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { hl.attr('display', 'none'); tip.style.display = 'none'; });
-  }
-
-  function yearAxis(f, H, rows) {
-    const every = Math.max(1, Math.ceil(rows.length / Math.max(1, Math.floor((f.W - f.ml) / 40))));
-    J.axisStyle(f.svg.append('g').attr('transform', `translate(0,${H - 20})`)
-      .call(d3.axisBottom(f.x).tickValues(rows.map((r) => String(r.year)).filter((_, i) => (rows.length - 1 - i) % every === 0)).tickSize(0)
-        .tickFormat((y) => (rows.some((r) => String(r.year) === y && r.basis === 'ytd') ? 'YTD' : y))));
-  }
-
-  // range slider for the annual charts: rows keyed by year; the whole range shows until the slider is moved
-  function yslice(rows, id) {
-    if (!J.startAt[id]) J.startAt[id] = '1900-01-01';
-    const card = document.getElementById(id);
-    rows.forEach((r) => { r.date = `${r.year}-01-01`; });
-    const out = J.slice(rows, id);
-    const lbl = card && card.querySelector('.ad-slider-lbl');
-    if (lbl && out.length) lbl.textContent = `${out[0].year} to ${out[out.length - 1].year}`;
-    return out;
-  }
-
+  // Chart 1, revenue, expenditure and balance. Rp: SEKI actuals and, for a year with no full-year actual yet, the
+  // Ministry's announced year-to-date outturn. % of GDP: id_fiscal_gdp (calculated; the year-to-date balance is the
+  // Ministry's own ratio where it gives one). The year-to-date points are drawn apart from the lines, not joined.
   function balanceChart() {
-    const box = document.getElementById('f-balance-chart');
-    const D = dash.data('fiscal_years');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const act = D.data.filter((r) => r.basis === 'actual' && r.rev != null && r.exp != null);
-    const done = new Set(act.map((r) => r.year));
-    // The Ministry's announced year-to-date outturn for a year with no full-year actual yet: drawn apart, not joined.
-    const ytd = D.data.filter((r) => r.basis === 'ytd' && r.rev != null && r.exp != null && !done.has(r.year));
-    let rows = act.concat(ytd).sort((a, b) => a.year - b.year);
-    rows = yslice(rows, 'f-balance');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const H = J.H(box, 280), t = (v) => v / 1000;
-    const thru = (r) => (r.basis === 'ytd' && r.through ? `${r.year}, Jan–${MON[Number(r.through.slice(5, 7)) - 1]}` : `${r.year}, actual`);
-    const vals = rows.flatMap((r) => [t(r.rev), t(r.exp), t(r.balance || 0)]);
-    const f = frame(box, rows.map((r) => String(r.year)), H, d3.min(vals), d3.max(vals), 0.25);
-    yearAxis(f, H, rows);
-    const cx = (r) => f.x(String(r.year)) + f.x.bandwidth() / 2;
-    f.svg.append('g').selectAll('rect').data(rows.filter((r) => r.balance != null)).join('rect')
-      .attr('x', (r) => f.x(String(r.year))).attr('width', f.x.bandwidth())
-      .attr('y', (r) => f.y(Math.max(0, t(r.balance)))).attr('height', (r) => Math.abs(f.y(t(r.balance)) - f.y(0)))
-      .attr('fill', '#BD1B21');   // the year to date is filled like the other years
-    [['rev', '#0C84FF'], ['exp', '#FFC000']].forEach(([k, c]) => {
-      f.svg.append('path').attr('d', d3.line().x(cx).y((r) => f.y(t(r[k])))(act)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-      f.svg.append('g').selectAll('circle').data(ytd).join('circle').attr('cx', cx).attr('cy', (r) => f.y(t(r[k])))
-        .attr('r', 4).attr('fill', c);   // solid: hollow markers are for forecasts only
-    });
-    const items = [['ln', '#0C84FF', 'Revenue and grants'], ['ln', '#FFC000', 'Expenditure'], ['sw', '#BD1B21', 'Fiscal balance']];
-    legend('f-balance-legend', items);
-    hover(f, rows, (r) => String(r.year), H, 'f-balance', thru,
-      (r) => [['#0C84FF', 'Revenue and grants', trn(r.rev)], ['#FFC000', 'Expenditure', trn(r.exp)], ['#BD1B21', 'Fiscal balance', trn(r.balance)]]);
-  }
-
-  function gdpChart() {
-    const box = document.getElementById('f-balance-chart');
-    const D = dash.data('id_fiscal_gdp');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const n = (v) => (v === '' || v == null ? null : Number(v));
-    let rows = D.data.map((r) => ({ year: Number(r.year), basis: r.basis, through: r.through, rev: n(r.revenue_pct), exp: n(r.expenditure_pct), mof: r.mof_through,
-      bal: r.basis === 'ytd' && n(r.mof_balance_pct) != null ? n(r.mof_balance_pct) : n(r.balance_pct) }))
-      .filter((r) => r.bal != null).sort((a, b) => a.year - b.year);
-    rows = yslice(rows, 'f-balance');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const act = rows.filter((r) => r.basis === 'actual');
-    const ytd = rows.filter((r) => r.basis === 'ytd');
-    const H = J.H(box, 280);
-    const vals = rows.flatMap((r) => [r.rev, r.exp, r.bal].filter((v) => v != null));
-    const f = frame(box, rows.map((r) => String(r.year)), H, d3.min(vals), d3.max(vals), 0.25);
-    yearAxis(f, H, rows);
-    const cx = (r) => f.x(String(r.year)) + f.x.bandwidth() / 2;
-    f.svg.append('g').selectAll('rect').data(rows).join('rect')
-      .attr('x', (r) => f.x(String(r.year))).attr('width', f.x.bandwidth())
-      .attr('y', (r) => f.y(Math.max(0, r.bal))).attr('height', (r) => Math.abs(f.y(r.bal) - f.y(0)))
-      .attr('fill', '#BD1B21');   // the year to date is filled like the other years
-    [['rev', '#0C84FF'], ['exp', '#FFC000']].forEach(([k, c]) => {
-      f.svg.append('path').attr('d', d3.line().x(cx).y((r) => f.y(r[k]))(act.filter((r) => r[k] != null))).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-      f.svg.append('g').selectAll('circle').data(ytd.filter((r) => r[k] != null)).join('circle').attr('cx', cx).attr('cy', (r) => f.y(r[k]))
-        .attr('r', 4).attr('fill', c);   // solid: hollow markers are for forecasts only
-    });
-    legend('f-balance-legend', [['ln', '#0C84FF', 'Revenue and grants'], ['ln', '#FFC000', 'Expenditure'], ['sw', '#BD1B21', 'Fiscal balance']]);
-    const mo = (d) => MON[Number(d.slice(5, 7)) - 1];
-    const lab = (r) => `${r.year}`;
-    const pc = (v) => (v == null ? '—' : J.f1(v) + '%');
-    const pc2 = (v) => (v == null ? '—' : v.toFixed(2) + '%');
-    hover(f, rows, (r) => String(r.year), H, 'f-balance', lab, (r) => (r.basis === 'ytd'
-      ? [['#0C84FF', `Revenue, Jan–${mo(r.through)} (calc.)`, pc(r.rev)], ['#FFC000', `Expenditure, Jan–${mo(r.through)} (calc.)`, pc(r.exp)],
-         ['#BD1B21', `Fiscal balance, Jan–${mo(r.mof || r.through)} (MoF)`, pc2(r.bal)]]
-      : [['#0C84FF', 'Revenue and grants', pc(r.rev)], ['#FFC000', 'Expenditure', pc(r.exp)], ['#BD1B21', 'Fiscal balance', pc2(r.bal)]]));
-  }
-
-  function primaryChart() {
-    // fiscal balance = primary balance - interest payments, % of GDP (all calculated, id_fiscal_gdp), annual actuals;
-    // interest drawn below zero, primary balance stacked on the same side as its sign; dashed line at the 3% legal limit
-    const box = document.getElementById('f-prim-chart');
-    const D = dash.data('id_fiscal_gdp');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const n = (v) => (v === '' || v == null ? null : Number(v));
-    let rows = D.data.filter((r) => r.basis === 'actual' && n(r.interest_pct) != null && n(r.primary_pct) != null)
-      .map((r) => ({ year: Number(r.year), int: -n(r.interest_pct), prim: n(r.primary_pct), bal: n(r.balance_pct) }))
-      .sort((a, b) => a.year - b.year);
-    rows = yslice(rows, 'f-prim');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const H = J.H(box, 300);
-    const stack = d3.stack().keys(['int', 'prim']).offset(d3.stackOffsetDiverging)(rows);
-    const lo = Math.min(-3.5, d3.min(stack, (s) => d3.min(s, (d) => d[0]))), hi = d3.max(stack, (s) => d3.max(s, (d) => d[1]));
-    const f = frame(box, rows.map((r) => String(r.year)), H, lo, hi, 0.2);
-    yearAxis(f, H, rows);
-    const C = { int: '#0C84FF', prim: '#FFC000' };
-    f.svg.append('g').selectAll('g').data(stack).join('g').attr('fill', (s) => C[s.key])
-      .selectAll('rect').data((s) => s).join('rect')
-      .attr('x', (d) => f.x(String(d.data.year))).attr('width', f.x.bandwidth())
-      .attr('y', (d) => f.y(Math.max(d[0], d[1]))).attr('height', (d) => Math.abs(f.y(d[0]) - f.y(d[1])));
-    const x0 = f.ml, x1 = f.W - 8;
-    f.svg.append('line').attr('x1', x0).attr('x2', x1).attr('y1', f.y(-3)).attr('y2', f.y(-3))
-      .attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.2).attr('stroke-dasharray', '5 4');
-    f.svg.append('text').attr('x', x0 + 6).attr('y', f.y(-3) + 14).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text('Fiscal deficit limit');
-    const cx = (r) => f.x(String(r.year)) + f.x.bandwidth() / 2;
-    f.svg.append('path').attr('d', d3.line().x(cx).y((r) => f.y(r.bal))(rows)).attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-    f.svg.append('g').selectAll('path').data(rows).join('path').attr('d', d3.symbol(d3.symbolDiamond, 40))
-      .attr('transform', (r) => `translate(${cx(r)},${f.y(r.bal)})`).attr('fill', '#BD1B21');
-    legend('f-prim-legend', [['sw', '#0C84FF', 'Interest payments'], ['sw', '#FFC000', 'Primary balance'], ['ln', '#BD1B21', 'Fiscal balance']]);
-    const pc2 = (v) => (v == null ? '—' : v.toFixed(2) + '%');
-    hover(f, rows, (r) => String(r.year), H, 'f-prim', (r) => String(r.year),
-      (r) => [['#BD1B21', 'Fiscal balance', pc2(r.bal)], ['#FFC000', 'Primary balance', pc2(r.prim)], ['#0C84FF', 'Interest payments', pc2(r.int)]]);
-  }
-
-  function imfChart() {
-    // IMF WEO general government net lending/borrowing, % of GDP, as published; projections dashed with open markers
-    const box = document.getElementById('f-imf-chart');
-    const D = dash.data('id_fiscal_imf');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    let rows = D.data.filter((r) => r.value !== '').map((r) => ({ year: Number(r.year), v: Number(r.value), proj: r.imf_projection === 'y' }))
-      .sort((a, b) => a.year - b.year);
-    rows = yslice(rows, 'f-imf');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const H = J.H(box, 280);
-    const f = frame(box, rows.map((r) => String(r.year)), H, d3.min(rows, (r) => r.v), d3.max(rows, (r) => r.v), 0.2);
-    yearAxis(f, H, rows);
-    const cx = (r) => f.x(String(r.year)) + f.x.bandwidth() / 2;
-    const line = d3.line().x(cx).y((r) => f.y(r.v));
-    const act = rows.filter((r) => !r.proj);
-    const pr = rows.filter((r) => r.proj);
-    f.svg.append('path').attr('d', line(act)).attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-    if (pr.length) {
-      f.svg.append('path').attr('d', line(act.slice(-1).concat(pr))).attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 2.5).attr('stroke-dasharray', '5 4');
-      f.svg.append('g').selectAll('circle').data(pr).join('circle').attr('cx', cx).attr('cy', (r) => f.y(r.v)).attr('r', 3.5)
-        .attr('fill', 'var(--color-panel)').attr('stroke', '#BD1B21').attr('stroke-width', 2);
+    const id = 'f-balance', pct = J.state.fBal === 'pct';
+    const ds = ready(id, [pct ? 'id_fiscal_gdp' : 'fiscal_years']); if (!ds) return;
+    annual(id);
+    let rows;
+    if (pct) {
+      rows = ds[0].filter((r) => r.basis === 'actual' || r.basis === 'ytd').map((r) => ({ year: Number(r.year), ytd: r.basis === 'ytd', through: r.through, mof: r.mof_through,
+        rev: n(r.revenue_pct), exp: n(r.expenditure_pct), bal: r.basis === 'ytd' && n(r.mof_balance_pct) != null ? n(r.mof_balance_pct) : n(r.balance_pct) }))
+        .filter((r) => r.bal != null);
+    } else {
+      const act = ds[0].filter((r) => r.basis === 'actual' && r.rev != null && r.exp != null), done = new Set(act.map((r) => r.year));
+      rows = act.concat(ds[0].filter((r) => r.basis === 'ytd' && r.rev != null && r.exp != null && !done.has(r.year)))
+        .map((r) => ({ year: r.year, ytd: r.basis === 'ytd', through: r.through, rev: r.rev / 1000, exp: r.exp / 1000, bal: r.balance == null ? null : r.balance / 1000 }));
     }
-    legend('f-imf-legend', [['ln', '#BD1B21', 'General government net lending/borrowing']]);
-    hover(f, rows, (r) => String(r.year), H, 'f-imf', (r) => `${r.year}${r.proj ? ', IMF projection' : ''}`,
-      (r) => [['#BD1B21', 'Fiscal balance', r.v.toFixed(2) + '%']]);
+    rows.sort((a, b) => a.year - b.year);
+    // the hover on a year-to-date point names the months it covers
+    const pt = (k, thru) => rows.filter((r) => r[k] != null).map((r) => ({ date: yd(r.year), v: r[k], h: r.ytd, t: r.ytd && thru(r) ? `Jan–${mo(thru(r))} ${r.year}` : null }));
+    const suf = pct ? '%' : '';
+    J.chart(id, { unit: pct ? '% of GDP' : 'Rp trn', a: true, zero: true, aria: title(id), series: [
+      { key: 'rev', name: 'Revenue and grants', color: BLUE, apart: true, suf, rows: pt('rev', (r) => r.through) },
+      { key: 'exp', name: 'Expenditure', color: YELLOW, apart: true, suf, rows: pt('exp', (r) => r.through) },
+      { key: 'bal', name: 'Fiscal balance', color: RED, bar: true, dec: pct ? 2 : 1, suf, rows: pt('bal', (r) => r.mof || r.through) }] });
+  }
+
+  // Fiscal balance = primary balance less interest payments, % of GDP (all calculated, id_fiscal_gdp), annual actuals;
+  // interest drawn below zero, the primary balance stacked on the side of its sign; dashed line at the 3% legal limit.
+  function primaryChart() {
+    const id = 'f-prim';
+    const ds = ready(id, ['id_fiscal_gdp']); if (!ds) return;
+    annual(id);
+    const rows = ds[0].filter((r) => r.basis === 'actual' && n(r.interest_pct) != null && n(r.primary_pct) != null).sort((a, b) => Number(a.year) - Number(b.year));
+    const pt = (f) => rows.filter((r) => f(r) != null).map((r) => ({ date: yd(r.year), v: f(r) }));
+    J.chart(id, { unit: '% of GDP', a: true, zero: true, aria: title(id), refs: [{ v: -3, label: 'Fiscal deficit limit' }], series: [
+      { key: 'bal', name: 'Fiscal balance', color: RED, top: true, dec: 2, suf: '%', rows: pt((r) => n(r.balance_pct)) },
+      { key: 'prim', name: 'Primary balance', color: YELLOW, bar: true, z: 1, dec: 2, suf: '%', rows: pt((r) => n(r.primary_pct)) },
+      { key: 'int', name: 'Interest payments', color: BLUE, bar: true, z: 0, dec: 2, suf: '%', rows: pt((r) => -n(r.interest_pct)) }] });
+  }
+
+  // IMF WEO general government net lending/borrowing, % of GDP, as published; projections dashed with hollow markers.
+  function imfChart() {
+    const id = 'f-imf';
+    const ds = ready(id, ['id_fiscal_imf']); if (!ds) return;
+    annual(id);
+    const rows = ds[0].filter((r) => r.value !== '').map((r) => ({ date: yd(Number(r.year)), v: Number(r.value), f: r.imf_projection === 'y', t: r.imf_projection === 'y' ? `${r.year}F` : null })).sort(byDate);
+    J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id),
+      series: [{ key: 'v', name: 'General government net lending/borrowing', color: RED, dec: 2, suf: '%', rows }] });
   }
 
   function budgetChart() {
     // y/y growth of revenue and grants and of expenditure (calculated from published levels). Actual: SEKI older sheets
     // (id_fiscal_hist: 1990-1999 April-March fiscal years, 2000 April-December, 2001-2007, also in fiscal_years) and the current sheet (2008 on);
-    // budget law (id_budget_law): first budget year against the last actual, later ones against the previous budget.
-    // No growth for 2000 (nine months) or 2001 (against those nine months): the lines break there.
-    const box = document.getElementById('f-budget-chart');
-    const D = dash.data('fiscal_years');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
+    // budget law (id_budget_law): first budget year against the last actual, later ones against the previous budget
+    // (hollow markers, dashed). No growth for 2000 (nine months) or 2001 (against those nine months): the lines break there.
+    const id = 'f-budget';
+    const ds = ready(id, ['fiscal_years']); if (!ds) return;
+    annual(id);
     const lv = {};
     const Hs = dash.data('id_fiscal_hist');
     if (Hs.status === 'ok') Hs.data.filter((r) => r.basis === 'actual').forEach((r) => {
       lv[Number(r.year)] = { rev: Number(r.revenue), exp: Number(r.expenditure), basis: 'actual', period: r.period };
     });
-    D.data.filter((r) => r.basis === 'actual' && r.rev != null && r.exp != null).forEach((r) => { lv[r.year] = { rev: r.rev, exp: r.exp, basis: 'actual' }; });
+    ds[0].filter((r) => r.basis === 'actual' && r.rev != null && r.exp != null).forEach((r) => { lv[r.year] = { rev: r.rev, exp: r.exp, basis: 'actual' }; });
     const B = dash.data('id_budget_law');
     if (B.status === 'ok') B.data.forEach((r) => {
       const y = Number(r.year);
       if (!lv[y]) lv[y] = { rev: Number(r.revenue) * 1000, exp: Number(r.expenditure) * 1000, basis: 'budget' };
     });
-    const ys = Object.keys(lv).map(Number).sort((a, b) => a - b);
     const BREAK = new Set([2000, 2001]);
-    let rows = ys.filter((y) => lv[y - 1]).map((y) => {
-      const ok = !BREAK.has(y);
-      return { year: y, basis: lv[y].basis, base: lv[y - 1].basis, period: lv[y].period, prev: lv[y - 1].period,
-        rev: ok ? (lv[y].rev / lv[y - 1].rev - 1) * 100 : null, exp: ok ? (lv[y].exp / lv[y - 1].exp - 1) * 100 : null };
-    });
-    rows = yslice(rows, 'f-budget');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const H = J.H(box, 280);
-    const vals = rows.flatMap((r) => [r.rev, r.exp]).filter((v) => v != null);
-    const f = frame(box, rows.map((r) => String(r.year)), H, d3.min(vals), d3.max(vals), 0.2);
-    yearAxis(f, H, rows);
-    const cx = (r) => f.x(String(r.year)) + f.x.bandwidth() / 2;
-    const act = rows.filter((r) => r.basis === 'actual');
-    const lastAct = act[act.length - 1];
-    const bud = (lastAct ? [lastAct] : []).concat(rows.filter((r) => r.basis === 'budget'));
-    // Asian financial crisis: fiscal years 1997/98 and 1998/99 shaded
-    const afc = ['1997', '1998'].filter((y) => f.x(y) != null);
-    if (afc.length) {
-      const pad = f.x.step() * f.x.paddingInner() / 2;
-      const x0 = f.x(afc[0]) - pad, x1 = f.x(afc[afc.length - 1]) + f.x.bandwidth() + pad;
-      f.svg.insert('rect', ':first-child').attr('x', x0).attr('width', x1 - x0).attr('y', 10).attr('height', H - 34)
-        .attr('fill', '#FFC000').attr('opacity', 0.18);
-      f.svg.append('text').attr('x', (x0 + x1) / 2).attr('y', 22).attr('text-anchor', 'middle')
-        .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text('AFC');
-    }
-    [['rev', '#0C84FF'], ['exp', '#BD1B21']].forEach(([k, c]) => {
-      const line = d3.line().defined((r) => r[k] != null).x(cx).y((r) => f.y(r[k]));
-      f.svg.append('path').attr('d', line(act)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
-      if (bud.length > 1) f.svg.append('path').attr('d', line(bud)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
-      f.svg.append('g').selectAll('circle').data(rows.filter((r) => r.basis === 'budget')).join('circle').attr('cx', cx).attr('cy', (r) => f.y(r[k]))
-        .attr('r', 4).attr('fill', 'var(--color-panel)').attr('stroke', c).attr('stroke-width', 2);
-    });
-    legend('f-budget-legend', [['ln', '#0C84FF', 'Revenue and grants'], ['ln', '#BD1B21', 'Expenditure']]);
     const fy = (p) => (p && /^Apr \d{4}-Mar/.test(p) ? `FY${p.slice(4, 8)}/${p.slice(-2)}` : p);
-    const lab = (r) => {
-      if (r.basis === 'budget') return `${r.year}, budget vs ${r.year - 1} ${r.base === 'budget' ? 'budget' : 'actual'}`;
-      if (BREAK.has(r.year)) return `${r.year}: not comparable (2000 covers Apr–Dec only)`;
-      if (r.year === 1997 || r.year === 1998) return `${fy(r.period)}, actual (Asian financial crisis)`;
-      return r.period && r.period !== String(r.year) ? `${fy(r.period)}, actual` : `${r.year}, actual`;
-    };
-    const pc = (v) => (v == null ? '—' : J.f1(v) + '%');
-    hover(f, rows, (r) => String(r.year), H, 'f-budget', lab, (r) => [['#0C84FF', 'Revenue and grants', pc(r.rev)], ['#BD1B21', 'Expenditure', pc(r.exp)]]);
+    const rows = Object.keys(lv).map(Number).sort((a, b) => a - b).filter((y) => lv[y - 1] && !BREAK.has(y)).map((y) => {
+      const c = lv[y], p = lv[y - 1];
+      // hover title: the budget's base, or the fiscal year where it is not the calendar year
+      const t = c.basis === 'budget' ? `${y}, budget vs ${y - 1} ${p.basis === 'budget' ? 'budget' : 'actual'}`
+        : c.period && c.period !== String(y) ? fy(c.period) : null;
+      return { date: yd(y), f: c.basis === 'budget', t, rev: (c.rev / p.rev - 1) * 100, exp: (c.exp / p.exp - 1) * 100 };
+    });
+    const pt = (k) => rows.map((r) => ({ date: r.date, v: r[k], f: r.f, t: r.t }));
+    // Asian financial crisis: fiscal years 1997/98 and 1998/99 shaded
+    J.chart(id, { unit: '% y/y', a: true, zero: true, aria: title(id), bands: [{ from: '1997-01-01', to: '1998-01-01', label: 'AFC' }], series: [
+      { key: 'rev', name: 'Revenue and grants', color: BLUE, suf: '%', rows: pt('rev') },
+      { key: 'exp', name: 'Expenditure', color: RED, suf: '%', rows: pt('exp') }] });
   }
 
   function debtChart() {
     // general government gross debt (id_debt_gg): IMF World Economic Outlook 2000-2013, SUSPI (Bank Indonesia and
     // Ministry of Finance, table 1) from 2014 at year-ends plus the latest quarter; Rp and US$ as published (US$ from
     // 2014 only), % of GDP as published by the IMF before 2014 and calculated for SUSPI (four-quarter BPS GDP).
-    // Line, % of GDP view: IMF Global Debt Database central government debt from 1972, as published, extended with
+    // Central government, % of GDP view: IMF Global Debt Database from 1972, as published, extended with
     // SUSPI central government (calculated ratio) after the GDD's last year.
-    const box = document.getElementById('f-debt-chart');
-    const D = dash.data('id_debt_gg'), X = dash.data('id_debt_intl');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
-    const mode = J.state.fDebt || 'pct';
-    const n = (v) => (v === '' || v == null ? null : Number(v));
-    const gg = {};
-    D.data.forEach((r) => {
-      const y = Number(r.period.slice(0, 4));
-      gg[y] = { year: y, q: r.period.includes('Q') ? Number(r.period.slice(-1)) : 4, src: r.source,
-        rp: n(r.debt) / 1000, usd: n(r.debt_usd), pc: n(r.debt_pct_gdp) };
+    const id = 'f-debt', mode = J.state.fDebt || 'pct';
+    const ds = ready(id, ['id_debt_gg']); if (!ds || !ds[0].length) return;
+    annual(id);
+    const col = { pct: 'debt_pct_gdp', usd: 'debt_usd', rp: 'debt' }[mode];
+    const gg = new Map(), cg = new Map();      // one point a year (the latest row for the year)
+    ds[0].forEach((r) => {
+      const y = Number(r.period.slice(0, 4)), q = r.period.includes('Q') ? Number(r.period.slice(-1)) : 4, v = n(r[col]);
+      gg.set(y, { date: yd(y), v: v == null ? null : mode === 'rp' ? v / 1000 : v, t: q !== 4 ? `End-${MON[q * 3 - 1]} ${y}` : null,
+        n: r.source.startsWith('IMF') ? 'General government (IMF)' : 'General government (SUSPI)' });
     });
-    const gdd = {};
-    const gsrc = {};
-    if (X.status === 'ok') X.data.forEach((r) => {
-      if (r.series === 'cg_pct' && n(r.value) != null) { const y = Number(r.period.slice(0, 4)); gdd[y] = n(r.value); gsrc[y] = r.source; }
+    const X = dash.data('id_debt_intl');
+    if (mode === 'pct' && X.status === 'ok') X.data.forEach((r) => {
+      if (r.series === 'cg_pct' && n(r.value) != null) { const y = Number(r.period.slice(0, 4)); cg.set(y, { date: yd(y), v: n(r.value), n: r.source === 'SUSPI' ? 'Central government (SUSPI)' : 'Central government (IMF GDD)' }); }
     });
-    const key = { pct: 'pc', usd: 'usd', rp: 'rp' }[mode];
-    const years = new Set(Object.keys(gg).map(Number).filter((y) => gg[y][key] != null));
-    if (mode === 'pct') Object.keys(gdd).forEach((y) => years.add(Number(y)));
-    const ys = [...years].sort((a, b) => a - b);
-    let rows = ys.map((y) => ({ year: y, key: String(y), g: gg[y], gv: gg[y] ? gg[y][key] : null,
-      cv: mode === 'pct' && gdd[y] != null ? gdd[y] : null }));
-    rows = yslice(rows, 'f-debt');
-    const vals = rows.flatMap((r) => [r.gv, r.cv]).filter((v) => v != null);
-    const H = J.H(box, 280);
-    const f = frame(box, rows.map((r) => r.key), H, 0, d3.max(vals), 0.2);
-    yearAxis(f, H, rows);
-    const cx = (r) => f.x(r.key) + f.x.bandwidth() / 2;
-    f.svg.append('path').attr('d', d3.line().defined((r) => r.gv != null).x(cx).y((r) => f.y(r.gv))(rows))
-      .attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-    if (rows.some((r) => r.cv != null)) {
-      f.svg.append('path').attr('d', d3.line().defined((r) => r.cv != null).x(cx).y((r) => f.y(r.cv))(rows))
-        .attr('fill', 'none').attr('stroke', '#0C84FF').attr('stroke-width', 2.2).attr('stroke-linejoin', 'round');
-    }
-    const items = [['ln', '#BD1B21', 'General government']];
-    if (mode === 'pct') items.push(['ln', '#0C84FF', 'Central government']);
-    legend('f-debt-legend', items);
-    const fmt = (v) => (v == null ? '—' : mode === 'pct' ? v.toFixed(2) + '%' : mode === 'usd' ? 'US$' + d3.format(',.1f')(v) + 'bn' : 'Rp' + d3.format(',.1f')(v) + 'trn');
-    hover(f, rows, (r) => r.key, H, 'f-debt', (r) => (r.g && r.g.q !== 4 ? `End-${MON[r.g.q * 3 - 1]} ${r.year}` : `End of ${r.year}`), (r) => {
-      const out = [['#BD1B21', r.g ? (r.g.src.startsWith('IMF') ? 'General govt (IMF)' : 'General govt (SUSPI)') : 'General govt', fmt(r.gv)]];
-      if (mode === 'pct') out.push(['#0C84FF', gsrc[r.year] === 'SUSPI' ? 'Central govt (SUSPI)' : 'Central govt (IMF GDD)', fmt(r.cv)]);
-      return out;
-    });
+    const pct = mode === 'pct';
+    J.chart(id, { unit: { pct: '% of GDP', usd: 'US$ bn', rp: 'Rp trn' }[mode], a: true, zero: true, aria: title(id), series: [
+      { key: 'gg', name: 'General government', color: RED, dec: pct ? 2 : 1, suf: pct ? '%' : '', rows: [...gg.values()].filter((r) => r.v != null).sort(byDate) }]
+      .concat(cg.size ? [{ key: 'cg', name: 'Central government', color: BLUE, dec: 2, suf: '%', rows: [...cg.values()].sort(byDate) }] : []) });
   }
 
   function balBudgetChart() {
@@ -452,16 +269,14 @@ dash.calc('sbn_latest', {
     // id_fiscal_gdp); toggle: fiscal balance, revenue and grants, expenditure. For years with no actual GDP yet the
     // Ministry's own deficit ratio is used for the balance, and revenue and expenditure are divided by the GDP that
     // ratio implies (the budget's own GDP assumption).
-    const box = document.getElementById('f-bb-chart');
-    const G = dash.data('id_fiscal_gdp'), B = dash.data('id_budget_law');
-    if (bad(G) || bad(B)) { J.fail(box); return; }
-    if (G.status !== 'ok' || B.status !== 'ok') { box.replaceChildren(); return; }
+    const id = 'f-bb';
+    const ds = ready(id, ['id_fiscal_gdp', 'id_budget_law']); if (!ds) return;
+    annual(id);
     const m = J.state.fBud || 'balance';
     const col = { balance: ['balance_pct', 'balance'], revenue: ['revenue_pct', 'revenue'], expenditure: ['expenditure_pct', 'expenditure'] }[m];
-    const n = (v) => (v === '' || v == null ? null : Number(v));
     const by = {};
-    G.data.filter((r) => r.basis === 'actual').forEach((r) => { by[r.year] = { year: Number(r.year), actual: n(r[col[0]]), gdp: n(r.gdp) }; });
-    B.data.forEach((r) => {
+    ds[0].filter((r) => r.basis === 'actual').forEach((r) => { by[r.year] = { year: Number(r.year), actual: n(r[col[0]]), gdp: n(r.gdp) }; });
+    ds[1].forEach((r) => {
       const y = Number(r.year), v = n(r[col[1]]);
       const o = (by[y] = by[y] || { year: y, actual: null, gdp: null });
       if (v != null && o.gdp) o.budget = v * 1000 / o.gdp * 100;
@@ -469,81 +284,41 @@ dash.calc('sbn_latest', {
         // no actual GDP yet: the GDP the budget assumes, backed out from the Ministry's deficit and its ratio (calculated)
         const g = n(r.balance) / n(r.balance_pct_gdp) * 100;
         o.budget = m === 'balance' ? n(r.balance_pct_gdp) : v / g * 100;
-        o.mof = true;
       }
     });
-    let rows = Object.values(by).filter((r) => r.actual != null || r.budget != null).sort((a, b) => a.year - b.year);
-    rows = yslice(rows, 'f-bb');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const H = J.H(box, 280);
-    const vals = rows.flatMap((r) => [r.actual, r.budget]).filter((v) => v != null);
-    const f = frame(box, rows.map((r) => String(r.year)), H, Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals)), 0.2);
-    yearAxis(f, H, rows);
-    const cxb = (r) => f.x(String(r.year)) + f.x.bandwidth() / 2;
-    f.svg.append('path').attr('d', d3.line().defined((r) => r.budget != null).x(cxb).y((r) => f.y(r.budget))(rows))
-      .attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
-    f.svg.append('path').attr('d', d3.line().defined((r) => r.actual != null).x(cxb).y((r) => f.y(r.actual))(rows))
-      .attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
-    legend('f-bb-legend', [['lnd', '#BD1B21', 'Budgeted (APBN)'], ['ln', '#BD1B21', 'Actual']]);
-    const pc2 = (v) => (v == null ? '—' : v.toFixed(2) + '%');
-    hover(f, rows, (r) => String(r.year), H, 'f-bb', (r) => String(r.year),
-      (r) => [['#BD1B21', 'Budgeted', pc2(r.budget)], ['#BD1B21', 'Actual', pc2(r.actual)]]);
+    const rows = Object.values(by).sort((a, b) => a.year - b.year);
+    const pt = (k) => rows.filter((r) => r[k] != null).map((r) => ({ date: yd(r.year), v: r[k] }));
+    J.chart(id, { unit: '% of GDP', a: true, zero: true, aria: title(id), series: [
+      { key: 'budget', name: 'Budgeted (APBN)', color: NAVY, dash: '5 4', dec: 2, suf: '%', rows: pt('budget') },
+      { key: 'actual', name: 'Actual', color: RED, dec: 2, suf: '%', rows: pt('actual') }] });
   }
 
   function mixChart() {
-    const box = document.getElementById('f-mix-chart');
-    const D = dash.data('fiscal_years');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const parts = J.state.fMix === 'revenue' ? REV : EXP;
-    const total = J.state.fMix === 'revenue' ? 'rev' : 'exp';
+    const id = 'f-mix', rev = J.state.fMix === 'revenue', total = rev ? 'rev' : 'exp';
+    const ds = ready(id, ['fiscal_years']); if (!ds) return;
+    annual(id);
     // expenditure by type from 2005: before that SEKI splits spending into routine and development spending
-    let rows = D.data.filter((r) => r.basis === 'actual' && r[total] != null && (total === 'rev' || r.year >= 2005));
-    rows = yslice(rows, 'f-mix');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const H = J.H(box, 300);
-    const stack = d3.stack().keys(parts.map((p) => p[0])).value((d, k) => (d[k] || 0) / 1000).offset(d3.stackOffsetDiverging)(rows);
-    const lo = d3.min(stack, (s) => d3.min(s, (d) => d[0])), hi = d3.max(stack, (s) => d3.max(s, (d) => d[1]));
-    const f = frame(box, rows.map((r) => String(r.year)), H, lo, hi, 0.2);
-    yearAxis(f, H, rows);
-    f.svg.append('g').selectAll('g').data(stack).join('g').attr('fill', (s, i) => parts[i][2])
-      .selectAll('rect').data((s) => s).join('rect')
-      .attr('x', (d) => f.x(String(d.data.year))).attr('width', f.x.bandwidth())
-      .attr('y', (d) => f.y(Math.max(d[0], d[1]))).attr('height', (d) => Math.abs(f.y(d[0]) - f.y(d[1])));
-    legend('f-mix-legend', parts.slice().reverse().map((p) => ['sw', p[2], p[1]]));
-    hover(f, rows, (r) => String(r.year), H, 'f-mix', (r) => `${r.year}, actual`,
-      (r) => [[null, J.state.fMix === 'revenue' ? 'Revenue and grants' : 'Expenditure', trn(r[total])]].concat(parts.slice().reverse().map((p) => [p[2], p[1], trn(r[p[0]])])));
+    const rows = ds[0].filter((r) => r.basis === 'actual' && r[total] != null && (rev || r.year >= 2005));
+    J.chart(id, { unit: 'Rp trn', a: true, zero: true, aria: title(id), series: (rev ? REV : EXP).map(([k, name, color], i) => ({ key: k, name, color, bar: true, z: i, dec: 1,
+      rows: rows.filter((r) => r[k] != null).map((r) => ({ date: yd(r.year), v: r[k] / 1000 })) })).reverse() });
   }
 
-  function sbnStack(boxId, cardId, legendId, parts, filter) {
-    const box = document.getElementById(boxId);
-    const D = dash.data('sbn_wide');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    let rows = D.data.filter((r) => r[parts[0][0]] != null && (!filter || filter(r)));
-    rows = J.slice(rows, cardId);
-    if (!rows.length) { box.replaceChildren(); return; }
-    const H = J.H(box, 280);
-    const stack = d3.stack().keys(parts.map((p) => p[0])).value((d, k) => (d[k] || 0) / 1000)(rows);
-    const f = frame(box, rows.map((r) => r.date), H, 0, d3.max(stack[stack.length - 1], (d) => d[1]), 0.12);
-    J.axisStyle(f.svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(f.x).tickValues(J.yearTicks(rows.map((r) => r.date), f.W - f.ml)).tickSize(0).tickFormat((d) => d.slice(0, 4))));
-    f.svg.append('g').selectAll('g').data(stack).join('g').attr('fill', (s, i) => parts[i][2])
-      .selectAll('rect').data((s) => s).join('rect')
-      .attr('x', (d) => f.x(d.data.date)).attr('width', f.x.bandwidth())
-      .attr('y', (d) => f.y(d[1])).attr('height', (d) => Math.abs(f.y(d[0]) - f.y(d[1])));
-    legend(legendId, parts.slice().reverse().map((p) => ['sw', p[2], p[1]]));
-    hover(f, rows, (r) => r.date, H, cardId, (r) => MON[Number(r.date.slice(5, 7)) - 1] + ' ' + r.date.slice(0, 4),
-      (r) => parts.slice().reverse().map((p) => [p[2], p[1], trn(r[p[0]])]));
+  // Government securities outstanding, monthly, stacked.
+  function sbnStack(id, parts) {
+    const ds = ready(id, ['sbn_wide']); if (!ds) return;
+    const rows = ds[0].filter((r) => r[parts[0][0]] != null);
+    J.chart(id, { unit: 'Rp trn', zero: true, aria: title(id), series: parts.map(([k, name, color], i) => ({ key: k, name, color, bar: true, z: i, dec: 1,
+      rows: rows.filter((r) => r[k] != null).map((r) => ({ date: r.date, v: r[k] / 1000 })) })).reverse() });
   }
 
-  J.drawing('f-balance-chart', () => { if (J.state.fBal === 'pct') gdpChart(); else balanceChart(); });
+  J.drawing('f-balance-chart', balanceChart);
   J.drawing('f-debt-chart', debtChart);
   J.drawing('f-imf-chart', imfChart);
   J.drawing('f-prim-chart', primaryChart);
   J.drawing('f-budget-chart', budgetChart);
   J.drawing('f-mix-chart', mixChart);
   J.drawing('f-bb-chart', balBudgetChart);
-  J.drawing('f-sbn-chart', () => sbnStack('f-sbn-chart', 'f-sbn', 'f-sbn-legend', [['bonds', 'Government bonds (Obligasi Negara)', '#1F4E79'], ['spn', 'Treasury bills (SPN)', '#0C84FF'], ['sbsn', 'Islamic securities (SBSN)', '#92D050']]));
-  J.drawing('f-hold-chart', () => sbnStack('f-hold-chart', 'f-hold', 'f-hold-legend', HOLD));
+  J.drawing('f-sbn-chart', () => sbnStack('f-sbn', SBN));
+  J.drawing('f-hold-chart', () => sbnStack('f-hold', HOLD));
   J.redrawFiscal = () => J.redrawPage('fiscal');
 })();

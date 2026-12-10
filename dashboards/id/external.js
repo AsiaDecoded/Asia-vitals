@@ -146,11 +146,11 @@
       const t = stack.get(r.date) || { up: 0, dn: 0, parts: [] };
       const a = r.v >= 0 ? t.up : t.dn, b = a + r.v;
       if (r.v >= 0) t.up = b; else t.dn = b;
-      t.parts.push({ s, v: r.v, a, b, h: r.h, t: r.t });
+      t.parts.push({ s, v: r.v, a, b, h: r.h, t: r.t, n: r.n });
       stack.set(r.date, t);
     }));
     const sv = Array.from(stack.values()).flatMap((t) => [t.up, t.dn]);
-    const lv = left.filter((s) => !s.bar).flatMap((s) => s.rows.map((r) => r.v)).concat(barR ? [] : sv);
+    const lv = left.filter((s) => !s.bar).flatMap((s) => s.rows.map((r) => r.v)).concat(barR ? [] : sv).concat((o.refs || []).map((r) => r.v));
     const rv = right.filter((s) => !s.bar).flatMap((s) => s.rows.map((r) => r.v)).concat(barR ? sv : []);
     let yl, yr, tl, tr;
     if (right.length) {
@@ -210,6 +210,8 @@
     // spaced; where no step does (the span is a prime number of years), a regular label that would collide with YTD
     // is dropped (never the first label)
     const part = new Set(o.a ? ser.flatMap((s) => s.rows.filter((r) => r.h).map((r) => +r.date.slice(0, 4))) : []);
+    // forecast years (rows with f) are labelled "2027F" where the chart asks for it (o.fmark)
+    const fy = new Set(o.a && o.fmark ? ser.flatMap((s) => s.rows.filter((r) => r.f).map((r) => +r.date.slice(0, 4))) : []);
     if (part.has(y1) && (y1 - y0) % every !== 0) {
       const even = d3.range(Math.max(1, Math.ceil(40 / pxYear)), 13).find((k) => (y1 - y0) % k === 0 && k < y1 - y0);
       if (even) every = even;
@@ -227,24 +229,41 @@
     }
     ticks.forEach((k) => {
       xa.append('line').attr('x1', k.p).attr('x2', k.p).attr('y2', k.major ? 5 : 2.5).attr('stroke', INK);
-      if (k.major) xa.append('text').attr('x', k.p).attr('y', 17).attr('text-anchor', 'middle').text(k.ytd ? 'YTD' : k.yy);
+      if (k.major) xa.append('text').attr('x', k.p).attr('y', 17).attr('text-anchor', 'middle').text(k.ytd ? 'YTD' : fy.has(k.yy) ? `${k.yy}F` : k.yy);
     });
 
     const gap = bw >= 4 ? 1 : 0, yb = barR ? yr : yl;
+    // shaded periods (o.bands: from and to dates, label) behind the series; a labelled dashed line at a value (o.refs)
+    (o.bands || []).filter((b) => b.to >= d0 && b.from <= d1).forEach((b) => {
+      const x0 = Math.max(m.l, px(b.from < d0 ? d0 : b.from) - bw / 2), x1 = Math.min(W - m.r, px(b.to > d1 ? d1 : b.to) + bw / 2);
+      svg.append('rect').attr('x', x0).attr('width', Math.max(0, x1 - x0)).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', '#FFC000').attr('opacity', 0.18);
+      svg.append('text').attr('x', (x0 + x1) / 2).attr('y', m.t + 12).attr('text-anchor', 'middle').text(b.label);
+    });
     stack.forEach((t, date) => t.parts.forEach((p) => {
       svg.append('rect').attr('x', px(date) - bw / 2).attr('width', Math.max(0.5, bw - gap)).attr('y', yb(Math.max(p.a, p.b))).attr('height', Math.abs(yb(p.a) - yb(p.b))).attr('fill', p.s.color);
     }));
+    (o.refs || []).forEach((r) => {
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(r.v)).attr('y2', yl(r.v)).attr('stroke', INK).attr('stroke-dasharray', '5 4');
+      svg.append('text').attr('x', m.l + 6).attr('y', yl(r.v) + 13).text(r.label);
+    });
     if (yl.domain()[0] < 0 && yl.domain()[1] > 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(0)).attr('y2', yl(0)).attr('stroke', INK);
     // the first series in the legend is drawn last (on top); a total goes above them all
     ser.filter((s) => !s.bar).slice().reverse().sort((p, q) => (p.top ? 1 : 0) - (q.top ? 1 : 0)).forEach((s) => {
       const y = yOf(s), runs = [[]];
-      s.rows.forEach((r, i) => { if (i && mi(r.date) - mi(s.rows[i - 1].date) > step) runs.push([]); runs[runs.length - 1].push(r); });
+      // a year-to-date point of a series marked apart is not joined to the line
+      s.rows.forEach((r, i) => { if (i && (mi(r.date) - mi(s.rows[i - 1].date) > step || (s.apart && (r.h || s.rows[i - 1].h)))) runs.push([]); runs[runs.length - 1].push(r); });
       const line = d3.line().x((r) => px(r.date)).y((r) => y(r.v));
+      const path = (p, dash) => svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.w || 2).attr('stroke-opacity', s.op || null).attr('stroke-linejoin', 'round').attr('stroke-dasharray', dash || null);
       runs.forEach((p) => {
-        if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.w || 2).attr('stroke-opacity', s.op || null).attr('stroke-linejoin', 'round').attr('stroke-dasharray', s.dash || null);
-        else svg.append('circle').attr('cx', px(p[0].date)).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', s.color);
+        // forecast or budget points (rows with f): the line runs on to them dashed, and they get hollow markers
+        const nf = p.filter((r) => !r.f), ff = p.filter((r) => r.f);
+        if (nf.length > 1) path(nf, s.dash);
+        else if (nf.length === 1 && !nf[0].h) svg.append('circle').attr('cx', px(nf[0].date)).attr('cy', y(nf[0].v)).attr('r', 2.5).attr('fill', s.color);
+        if (ff.length && nf.length + ff.length > 1) path(nf.slice(-1).concat(ff), '5 4');
       });
-      if ((o.q || o.a) && bw >= 14) svg.append('g').selectAll('circle').data(s.rows.filter((r) => !r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
+      svg.append('g').selectAll('circle').data(s.rows.filter((r) => r.f)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 3)
+        .attr('fill', 'var(--color-panel, #fff)').attr('stroke', s.color).attr('stroke-width', 1.5);
+      if ((o.q || o.a) && bw >= 14) svg.append('g').selectAll('circle').data(s.rows.filter((r) => !r.h && !r.f)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
       // a part-year point (year to date): a solid marker like the other years (hollow markers are for forecasts only)
       svg.append('g').selectAll('circle').data(s.rows.filter((r) => r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
     });
@@ -259,16 +278,16 @@
         const k = dates.reduce((a, b) => (Math.abs(px(b) - mx) < Math.abs(px(a) - mx) ? b : a));
         // the bar part under the pointer, else the line nearest to it
         const t = stack.get(k), part = t && t.parts.find((p) => my >= yb(Math.max(p.a, p.b)) && my <= yb(Math.min(p.a, p.b)));
-        let hit = part ? { s: part.s, v: part.v, t: part.t } : null;
+        let hit = part ? { s: part.s, v: part.v, t: part.t, n: part.n } : null;
         if (!hit) {
           hit = ser.filter((s) => !s.bar).map((s) => ({ s, r: s.rows.find((r) => r.date === k) })).filter((h) => h.r)
-            .map((h) => ({ s: h.s, v: h.r.v, t: h.r.t, d: Math.abs(yOf(h.s)(h.r.v) - my) })).sort((a, b) => a.d - b.d)[0];
+            .map((h) => ({ s: h.s, v: h.r.v, t: h.r.t, n: h.r.n, d: Math.abs(yOf(h.s)(h.r.v) - my) })).sort((a, b) => a.d - b.d)[0];
         }
         if (!hit) { tip.style.display = 'none'; rule.attr('display', 'none'); return; }
         rule.attr('display', null).attr('x1', px(k)).attr('x2', px(k));
         const cr = card.getBoundingClientRect();
         const ttl = hit.t || (o.a ? k.slice(0, 4) : o.q ? `Q${Math.floor((+k.slice(5, 7) - 1) / 3) + 1} ${k.slice(0, 4)}` : `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`);
-        J.showTip(card, tip, ttl, [[hit.s.color, `${hit.s.tip || hit.s.name.replace(' (RHS)', '')}: `, d3.format(`,.${hit.s.dec == null ? 1 : hit.s.dec}f`)(hit.v) + (hit.s.suf || '')]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, ttl, [[hit.s.color, `${hit.n || hit.s.tip || hit.s.name.replace(' (RHS)', '')}: `, d3.format(`,.${hit.s.dec == null ? 1 : hit.s.dec}f`)(hit.v) + (hit.s.suf || '')]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
