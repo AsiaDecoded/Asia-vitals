@@ -152,10 +152,10 @@
 
   J.drawing('m-macro-table', () => table('m-macro', 'id_macro'));
   J.drawing('m-spark-table', () => table('m-spark', 'id_cons_monthly'));
-  // Collapsible sections in the macro table (10 Dec 2026): a click (or Enter/Space) on a group heading row hides or
+  // Collapsible sections in the macro and bottom-up tables (10 Dec 2026): a click (or Enter/Space) on a group heading row hides or
   // shows the rows down to the next heading. Only class, hidden, tabindex and aria-expanded are set; the headings
   // themselves stay in the page's HTML.
-  document.querySelectorAll('#m-macro-table tr.a-grp').forEach((g) => {
+  document.querySelectorAll('#m-macro-table tr.a-grp, #m-spark-table tr.a-grp').forEach((g) => {
     const cell = g.cells[0]; if (!cell) return;
     cell.tabIndex = 0; cell.setAttribute('aria-expanded', 'true');
     const toggle = () => {

@@ -197,8 +197,9 @@
 #m-macro-table td.a-ind.a-sub { padding-left: 20px; }
 #m-macro-table td.a-unit { color: var(--ad-ink, var(--color-fg-muted)); padding-right: 8px; }
 #m-macro-table tr.a-grp td { font-weight: 700; padding-top: 12px; color: var(--ad-ink, var(--color-fg-muted)); cursor: pointer; user-select: none; }
-#m-macro-table tr.a-grp td::before { content: "▾"; display: inline-block; width: 1.1em; }
-#m-macro-table tr.a-grp.a-closed td::before { content: "▸"; }
+#m-macro-table tr.a-grp td::before, #m-spark-table tr.a-grp td::before { content: "▾"; display: inline-block; width: 1.1em; }
+#m-macro-table tr.a-grp.a-closed td::before, #m-spark-table tr.a-grp.a-closed td::before { content: "▸"; }
+#m-spark-table tr.a-grp td { cursor: pointer; user-select: none; }
 #m-macro-table .m-sp { padding: 1px 8px; line-height: 0; }
 #m-macro-table thead .m-sp { line-height: normal; text-align: center; }
 #m-macro-table .m-sp svg { display: block; }
