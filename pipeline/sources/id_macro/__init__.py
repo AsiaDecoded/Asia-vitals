@@ -19,6 +19,8 @@ Read from this repo's own files (their sources run first):
   CPI y/y (BPS via SEKI; data/id/cpi/id_cpi.csv, series all) and core CPI y/y (BPS release;
     data/id/cpi_bps/id_cpi_bps.csv, series core, from Oct 2022), monthly, as published.
   Unemployment rate (BPS Sakernas; data/id/cons/id_cons_monthly.csv), survey months.
+  Layoffs, persons a month (Ministry of Manpower, JKP; same file, from Jan 2025), as published, with its provisional
+    mark; months marked very provisional are left out (asked for 10 Dec 2026).
   Policy rate (BIS; data/id/rate/id_policy_rate.csv): the rate on the last day of each month (latest month: latest day).
   General government balance, % of GDP (IMF WEO, annual; data/id/fiscal_imf/id_fiscal_imf.csv), actual years only.
   General government debt, % of GDP (data/id/debt/id_debt_gg.csv): year-ends and the latest quarter.
@@ -81,6 +83,7 @@ META = {
     "cpi": ("CPI", "% y/y", "yoy", "none", 2),
     "core": ("Core CPI", "% y/y", "yoy", "none", 2),
     "unemp": ("Unemployment rate", "%", "pct", "down", 2),
+    "layoffs": ("Layoffs", "Persons", "level", "down", 0),
     "policy": ("Policy rate", "%", "pct", "none", 2),
     "gg_bal": ("General government balance", "% of GDP", "pct", "up", 1),
     "gg_debt": ("General government debt", "% of GDP", "pct", "down", 1),
@@ -296,6 +299,9 @@ def update(force=False, **_):
     for r in rows_of(DATA / "id" / "cons" / "id_cons_monthly.csv"):
         if r["indicator"] == "unemployment" and num(r["value"]) is not None:
             pts.append(("unemp", "M", r["date"], num(r["value"]), "", "BPS", "published"))
+        # layoffs (Kemnaker, as in the bottom-up table): months the ministry marks very provisional are left out
+        if r["indicator"] == "layoffs" and num(r["value"]) is not None and (r.get("x_status") or "") != "very provisional":
+            pts.append(("layoffs", "M", r["date"], num(r["value"]), r.get("x_status") or "", "Ministry of Manpower (Kemnaker)", "published"))
 
     # month-end market series
     ust = ust10_daily(warnings)
