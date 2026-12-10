@@ -1,0 +1,5412 @@
+{
+ "M060171": {
+  "title": "Singapore's Balance Of Payments, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1986 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "D Overall Balance (A-B+C)",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "A Current Account Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Goods Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.1",
+    "Exports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2",
+    "Imports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Services Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.1",
+    "Manufacturing Services On Physical Inputs Owned By Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.2",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.3",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.3.1",
+    "Freight",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.3.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.4",
+    "Travel",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.5",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.6",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.7",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.8",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.9",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.10",
+    "Charges For The Use Of Intellectual Property",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.11",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.1",
+    "Accounting",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.2",
+    "Advertising And Market Research",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.3",
+    "Architectural",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.4",
+    "Business Management",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.5",
+    "Engineering And Technical",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.6",
+    "Legal",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.7",
+    "Research And Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.8",
+    "Operating Leasing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.9",
+    "Trade-Related",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.10",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2",
+    "Imports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.1",
+    "Manufacturing Services On Physical Inputs Owned By Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.2",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.3",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.3.1",
+    "Freight",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.3.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.4",
+    "Travel",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.5",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.6",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.7",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.8",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.9",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.10",
+    "Charges For The Use Of Intellectual Property",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.11",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.1",
+    "Accounting",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.2",
+    "Advertising And Market Research",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.3",
+    "Architectural",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.4",
+    "Business Management",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.5",
+    "Engineering And Technical",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.6",
+    "Legal",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.7",
+    "Research And Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.8",
+    "Operating Leasing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.9",
+    "Trade-Related",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.10",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Primary Income Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3.1",
+    "Primary Income Receipts",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3.2",
+    "Primary Income Payments",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Secondary Income Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.3",
+    "Secondary Income Receipts",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.4",
+    "Secondary Income Payments",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "B Capital & Financial Account Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Financial Account (Net)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Direct Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Portfolio Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1.2",
+    "Official",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1.3",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.2.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.2.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3",
+    "Financial Derivatives",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4",
+    "Other Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.1.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.1.2",
+    "Official",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.1.3",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.2.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.2.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "C Net Errors & Omissions",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "E Reserve Assets",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Special Drawing Rights",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Reserves Position In The IMF",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Foreign Exchange Assets",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M060181": {
+  "title": "Singapore's Balance Of Payments, Annual",
+  "frequency": "Annual",
+  "start": "1980",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "D Overall Balance (A-B+C)",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "A Current Account Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Goods Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.1",
+    "Exports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2",
+    "Imports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Services Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.1",
+    "Manufacturing Services On Physical Inputs Owned By Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.2",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.3",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.3.1",
+    "Freight",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.3.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.4",
+    "Travel",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.5",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.6",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.7",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.8",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.9",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.10",
+    "Charges For The Use Of Intellectual Property",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.11",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.1",
+    "Accounting",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.2",
+    "Advertising And Market Research",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.3",
+    "Architectural",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.4",
+    "Business Management",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.5",
+    "Engineering And Technical",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.6",
+    "Legal",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.7",
+    "Research And Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.8",
+    "Operating Leasing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.9",
+    "Trade-Related",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1.12.10",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2",
+    "Imports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.1",
+    "Manufacturing Services On Physical Inputs Owned By Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.2",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.3",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.3.1",
+    "Freight",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.3.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.4",
+    "Travel",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.5",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.6",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.7",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.8",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.9",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.10",
+    "Charges For The Use Of Intellectual Property",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.11",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.1",
+    "Accounting",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.2",
+    "Advertising And Market Research",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.3",
+    "Architectural",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.4",
+    "Business Management",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.5",
+    "Engineering And Technical",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.6",
+    "Legal",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.7",
+    "Research And Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.8",
+    "Operating Leasing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.9",
+    "Trade-Related",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2.12.10",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Primary Income Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3.1",
+    "Primary Income Receipts",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3.2",
+    "Primary Income Payments",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Secondary Income Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.3",
+    "Secondary Income Receipts",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.4",
+    "Secondary Income Payments",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "B Capital & Financial Account Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Financial Account (Net)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Direct Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Portfolio Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1.2",
+    "Official",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1.3",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.2.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.2.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3",
+    "Financial Derivatives",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4",
+    "Other Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.1.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.1.2",
+    "Official",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.1.3",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.2.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4.2.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "C Net Errors & Omissions",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "E Reserve Assets",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Special Drawing Rights",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Reserves Position In The IMF",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Foreign Exchange Assets",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M060191": {
+  "title": "Singapore's Balance Of Payments, Additional Details Of The Financial Account, Annual",
+  "frequency": "Annual",
+  "start": "1988",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Financial Account (Net)",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Direct Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.1",
+    "Equity Other Than Reinvestment Of Earnings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2",
+    "Reinvestment Of Earnings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.3",
+    "Debt Instruments",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1",
+    "Equity Other Than Reinvestment Of Earnings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2",
+    "Reinvestment Of Earnings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.3",
+    "Debt Instruments",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Portfolio Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Financial Derivatives",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Other Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.1",
+    "Trade Credits & Advances",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.2",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.2.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.2.1.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.2.1.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.2.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.2.2.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.2.2.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.3",
+    "Currency And Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.3.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.3.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.4",
+    "Insurance Technical Reserves",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5",
+    "Other Accounts Receivable - Other",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.1",
+    "Official",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.1.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.1.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.2",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.2.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.2.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.3",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.3.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1.5.3.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.1",
+    "Trade Credits & Advances",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.2",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.2.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.2.1.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.2.1.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.2.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.2.2.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.2.2.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.3",
+    "Currency And Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.3.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.3.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.4",
+    "Insurance Technical Reserves",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.5",
+    "Other Accounts Payable - Other",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.5.1",
+    "Deposit-Taking Corporations, Except The Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.5.1.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.5.1.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.5.2",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.5.2.1",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.5.2.2",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2.6",
+    "Special Drawing Rights",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M060221": {
+  "title": "Singapore's External Debt Statistics, (End Of Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "2003 2Q",
+  "end": "2026 2Q",
+  "updated": "30/09/2026",
+  "rows": [
+   [
+    "1",
+    "Gross External Debt",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Direct Investment: Intercompany Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Debt Liabilities Of DIE To Direct Investors",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Debt Liabilities Of Direct Investors To DIE",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Debt Liabilities Between Fellow Enterprises",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Other Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "General Government",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Central Bank",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1.1",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1.3",
+    "Currency And Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1.4",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.1",
+    "Special Drawing Rights (Allocations)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.2",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.3",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2.4",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Deposit-Taking Corporations",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1.1",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1.3",
+    "Currency And Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1.4",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2.1",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2.3",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Other Sector",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.1",
+    "Short-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.1.1",
+    "Trade Credits And Advances",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.1.2",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.1.3",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.1.4",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.2",
+    "Long-Term",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.2.1",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.2.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.2.3",
+    "Others",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M060231": {
+  "title": "Singapore's International Investment Position, (End Of Period), Annual",
+  "frequency": "Annual",
+  "start": "2001",
+  "end": "2025",
+  "updated": "31/03/2026",
+  "rows": [
+   [
+    "1",
+    "Net International Investment Position",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "External Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Direct Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2",
+    "Debt Instruments",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Portfolio Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Financial Derivatives",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.1",
+    "Trade Credits And Advances",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.2",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.3",
+    "Currency And Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.4",
+    "Insurance Technical Reserves",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.5",
+    "Other Accounts Receivable",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Reserve Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5.1",
+    "Special Drawing Rights",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5.2",
+    "Reserve Position In The IMF",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5.3",
+    "Foreign Exchange Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "External Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Direct Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Debt Instruments",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Portfolio Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Financial Derivatives",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Other Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.1",
+    "Trade Credits And Advances",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.2",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.3",
+    "Currency And Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.4",
+    "Insurance Technical Reserves",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.5",
+    "Special Drawing Rights Allocation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.6",
+    "Other Accounts Payable",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M060241": {
+  "title": "Singapore's International Investment Position, (End Of Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "2013 4Q",
+  "end": "2026 2Q",
+  "updated": "30/09/2026",
+  "rows": [
+   [
+    "1",
+    "Net International Investment Position",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "External Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Direct Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2",
+    "Debt Instruments",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Portfolio Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Financial Derivatives",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.1",
+    "Trade Credits And Advances",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.2",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.3",
+    "Currency And Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.4",
+    "Insurance Technical Reserves",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.5",
+    "Other Accounts Receivable",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Reserve Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5.1",
+    "Special Drawing Rights",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5.2",
+    "Reserve Position In The IMF",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5.3",
+    "Foreign Exchange Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "External Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Direct Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Debt Instruments",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Portfolio Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Equity And Investment Fund Shares",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Debt Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Financial Derivatives",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Other Investment",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.1",
+    "Trade Credits And Advances",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.2",
+    "Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.3",
+    "Currency And Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.4",
+    "Insurance Technical Reserves",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.5",
+    "Special Drawing Rights Allocation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4.6",
+    "Other Accounts Payable",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M060301": {
+  "title": "Singapore's Balance Of Payments, Additional Details Of The Current Account, Annual",
+  "frequency": "Annual",
+  "start": "2011",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Current Account Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Exports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Imports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Manufacturing Services On Physical Inputs Owned By Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.3",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.3.1",
+    "Sea Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.3.1.1",
+    "Freight",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.3.1.2",
+    "Passenger And Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.3.2",
+    "Air Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.3.3",
+    "Other Modes Of Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.3.4",
+    "Postal And Courier Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.4",
+    "Travel",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.5",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.6",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.7",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.8",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.8.1",
+    "Explicitly Charged And Other Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.8.2",
+    "Financial Intermediation Services Indirectly Measured (FISIM)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.9",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.9.1",
+    "Telecommunications Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.9.2",
+    "Computer Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.9.3",
+    "Information Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.10",
+    "Charges For The Use Of Intellectual Property",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.10.1",
+    "Franchises And Trademarks Licensing Fees",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.10.2",
+    "Licences For The Use Of Outcomes Of Research And Development",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.10.4",
+    "Licenses To Reproduce And/Or Distribute Audio-Visual And Related Products",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.10.5",
+    "Licenses To Reproduce And/Or Distribute Computer Software And Other IP Charges",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.11",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.11.1",
+    "Audio-Visual And Related Services And Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.11.2",
+    "Health Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.11.3",
+    "Education Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.1",
+    "Research And Development",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.2",
+    "Professional And Management Consulting",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.2.1",
+    "Legal",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.2.2",
+    "Accounting",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.2.3",
+    "Advertising And Market Research",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.2.4",
+    "Business Management",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.3",
+    "Technical, Trade-Related And Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.3.1",
+    "Architectural",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.3.2",
+    "Engineering And Technical",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.3.3",
+    "Operating Leasing",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.3.4",
+    "Trade-Related",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.12.3.5",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Imports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Manufacturing Services On Physical Inputs Owned By Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.1",
+    "Sea Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.1.1",
+    "Freight",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.1.2",
+    "Passenger And Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.2",
+    "Air Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.3",
+    "Other Modes Of Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3.4",
+    "Postal And Courier Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.4",
+    "Travel",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.5",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.6",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.7",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.8",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.8.1",
+    "Explicitly Charged And Other Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.8.2",
+    "Financial Intermediation Services Indirectly Measured (FISIM)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.9",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.9.1",
+    "Telecommunications Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.9.2",
+    "Computer Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.9.3",
+    "Information Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.10",
+    "Charges For The Use Of Intellectual Property",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.10.1",
+    "Franchises And Trademarks Licensing Fees",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.10.2",
+    "Licences For The Use Of Outcomes Of Research And Development",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.10.4",
+    "Licenses To Reproduce And/Or Distribute Audio-Visual And Related Products",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.10.5",
+    "Licenses To Reproduce And/Or Distribute Computer Software And Other IP Charges",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.11",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.11.1",
+    "Audio-Visual And Related Services And Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.11.2",
+    "Health Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.11.3",
+    "Education Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.1",
+    "Research And Development",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.2",
+    "Professional And Management Consulting",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.2.1",
+    "Legal",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.2.2",
+    "Accounting",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.2.3",
+    "Advertising And Market Research",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.2.4",
+    "Business Management",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.3",
+    "Technical, Trade-Related And Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.3.1",
+    "Architectural",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.3.2",
+    "Engineering And Technical",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.3.3",
+    "Operating Leasing",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.3.4",
+    "Trade-Related",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.12.3.5",
+    "Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Primary Income Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Primary Income Receipts",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Primary Income Payments",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Secondary Income Balance",
+    "Million Dollars"
+   ],
+   [
+    "1.4.3",
+    "Secondary Income Receipts",
+    "Million Dollars"
+   ],
+   [
+    "1.4.4",
+    "Secondary Income Payments",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M060391": {
+  "title": "Singapore's Balance Of Payments Services Trade By Modes Of Supply, Annual",
+  "frequency": "Annual",
+  "start": "2016",
+  "end": "2024",
+  "updated": "27/10/2026",
+  "rows": [
+   [
+    "1",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Cross-Border Supply",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "1.1.6",
+    "Charges For The Use Of Intellectual Property",
+    "Million Dollars"
+   ],
+   [
+    "1.1.7",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "1.1.8",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Consumption Abroad",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Manufacturing Services On Physical Inputs Owned By Others",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Travel",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Presence Of Natural Persons",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.3.3",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.3.4",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.3.5",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "1.3.6",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "1.3.7",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "1.3.8",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Imports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Cross-Border Supply",
+    "Million Dollars"
+   ],
+   [
+    "2.1.1",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "2.1.2",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "2.1.3",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "2.1.4",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "2.1.5",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "2.1.6",
+    "Charges For The Use Of Intellectual Property",
+    "Million Dollars"
+   ],
+   [
+    "2.1.7",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "2.1.8",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Consumption Abroad",
+    "Million Dollars"
+   ],
+   [
+    "2.2.1",
+    "Manufacturing Services On Physical Inputs Owned By Others",
+    "Million Dollars"
+   ],
+   [
+    "2.2.2",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "2.2.3",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "2.2.4",
+    "Travel",
+    "Million Dollars"
+   ],
+   [
+    "2.2.5",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "2.2.6",
+    "Other Business Services",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Presence Of Natural Persons",
+    "Million Dollars"
+   ],
+   [
+    "2.3.1",
+    "Maintenance And Repair Services",
+    "Million Dollars"
+   ],
+   [
+    "2.3.2",
+    "Insurance",
+    "Million Dollars"
+   ],
+   [
+    "2.3.3",
+    "Government Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "2.3.4",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "2.3.5",
+    "Financial",
+    "Million Dollars"
+   ],
+   [
+    "2.3.6",
+    "Telecommunications, Computer & Information",
+    "Million Dollars"
+   ],
+   [
+    "2.3.7",
+    "Personal, Cultural And Recreational",
+    "Million Dollars"
+   ],
+   [
+    "2.3.8",
+    "Other Business Services",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M182091": {
+  "title": "Total Residents Aged 15 Years And Over By Labour Force Status And Age Group, End June, Annual",
+  "frequency": "Annual",
+  "start": "1990",
+  "end": "2025",
+  "updated": "30/01/2026",
+  "rows": [
+   [
+    "1",
+    "Total Residents In The Labour Force",
+    "Thousand"
+   ],
+   [
+    "1.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "1.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "1.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "1.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "1.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "1.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "1.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "1.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "1.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "1.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "1.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "2",
+    "Total Employed Residents",
+    "Thousand"
+   ],
+   [
+    "2.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "2.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "2.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "2.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "2.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "2.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "2.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "2.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "2.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "2.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "2.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "3",
+    "Total Unemployed Residents",
+    "Thousand"
+   ],
+   [
+    "3.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "3.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "3.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "3.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "3.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "3.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "3.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "3.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "3.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "3.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "3.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "4",
+    "Total Residents Outside The Labour Force",
+    "Thousand"
+   ],
+   [
+    "4.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "4.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "4.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "4.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "4.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "4.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "4.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "4.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "4.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "4.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "4.11",
+    "65 Years & Over",
+    "Thousand"
+   ]
+  ]
+ },
+ "M182101": {
+  "title": "Male Residents Aged 15 Years And Over By Labour Force Status And Age Group, End June, Annual",
+  "frequency": "Annual",
+  "start": "1990",
+  "end": "2025",
+  "updated": "30/01/2026",
+  "rows": [
+   [
+    "1",
+    "Male Residents In The Labour Force",
+    "Thousand"
+   ],
+   [
+    "1.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "1.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "1.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "1.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "1.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "1.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "1.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "1.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "1.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "1.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "1.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "2",
+    "Male Employed Residents",
+    "Thousand"
+   ],
+   [
+    "2.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "2.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "2.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "2.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "2.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "2.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "2.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "2.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "2.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "2.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "2.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "3",
+    "Male Unemployed Residents",
+    "Thousand"
+   ],
+   [
+    "3.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "3.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "3.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "3.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "3.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "3.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "3.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "3.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "3.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "3.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "3.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "4",
+    "Male Residents Outside The Labour Force",
+    "Thousand"
+   ],
+   [
+    "4.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "4.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "4.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "4.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "4.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "4.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "4.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "4.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "4.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "4.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "4.11",
+    "65 Years & Over",
+    "Thousand"
+   ]
+  ]
+ },
+ "M182111": {
+  "title": "Female Residents Aged 15 Years And Over By Labour Force Status And Age Group, End June, Annual",
+  "frequency": "Annual",
+  "start": "1990",
+  "end": "2025",
+  "updated": "30/01/2026",
+  "rows": [
+   [
+    "1",
+    "Female Residents In The Labour Force",
+    "Thousand"
+   ],
+   [
+    "1.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "1.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "1.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "1.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "1.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "1.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "1.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "1.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "1.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "1.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "1.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "2",
+    "Female Employed Residents",
+    "Thousand"
+   ],
+   [
+    "2.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "2.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "2.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "2.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "2.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "2.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "2.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "2.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "2.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "2.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "2.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "3",
+    "Female Unemployed Residents",
+    "Thousand"
+   ],
+   [
+    "3.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "3.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "3.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "3.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "3.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "3.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "3.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "3.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "3.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "3.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "3.11",
+    "65 Years & Over",
+    "Thousand"
+   ],
+   [
+    "4",
+    "Female Residents Outside The Labour Force",
+    "Thousand"
+   ],
+   [
+    "4.1",
+    "15 - 19 Years",
+    "Thousand"
+   ],
+   [
+    "4.2",
+    "20 - 24 Years",
+    "Thousand"
+   ],
+   [
+    "4.3",
+    "25 - 29 Years",
+    "Thousand"
+   ],
+   [
+    "4.4",
+    "30 - 34 Years",
+    "Thousand"
+   ],
+   [
+    "4.5",
+    "35 - 39 Years",
+    "Thousand"
+   ],
+   [
+    "4.6",
+    "40 - 44 Years",
+    "Thousand"
+   ],
+   [
+    "4.7",
+    "45 - 49 Years",
+    "Thousand"
+   ],
+   [
+    "4.8",
+    "50 - 54 Years",
+    "Thousand"
+   ],
+   [
+    "4.9",
+    "55 - 59 Years",
+    "Thousand"
+   ],
+   [
+    "4.10",
+    "60 - 64 Years",
+    "Thousand"
+   ],
+   [
+    "4.11",
+    "65 Years & Over",
+    "Thousand"
+   ]
+  ]
+ },
+ "M182201": {
+  "title": "Resident Labour Force Participation Rate Aged 15 Years And Over By Age And Sex, End June, Annual",
+  "frequency": "Annual",
+  "start": "1990",
+  "end": "2026",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Resident Participation Rate",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "15 - 19 Years",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "20 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "25 - 29 Years",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "30 - 34 Years",
+    "Per Cent"
+   ],
+   [
+    "1.5",
+    "35 - 39 Years",
+    "Per Cent"
+   ],
+   [
+    "1.6",
+    "40 - 44 Years",
+    "Per Cent"
+   ],
+   [
+    "1.7",
+    "45 - 49 Years",
+    "Per Cent"
+   ],
+   [
+    "1.8",
+    "50 - 54 Years",
+    "Per Cent"
+   ],
+   [
+    "1.9",
+    "55 - 59 Years",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "60 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "1.11",
+    "65 - 69 Years",
+    "Per Cent"
+   ],
+   [
+    "1.12",
+    "70 - 74 Years",
+    "Per Cent"
+   ],
+   [
+    "1.13",
+    "75 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "1.999",
+    "65 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "1.1000",
+    "15 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "1.1001",
+    "25 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Male Resident Participation Rate",
+    "Per Cent"
+   ],
+   [
+    "2.1",
+    "15 - 19 Years",
+    "Per Cent"
+   ],
+   [
+    "2.2",
+    "20 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "2.3",
+    "25 - 29 Years",
+    "Per Cent"
+   ],
+   [
+    "2.4",
+    "30 - 34 Years",
+    "Per Cent"
+   ],
+   [
+    "2.5",
+    "35 - 39 Years",
+    "Per Cent"
+   ],
+   [
+    "2.6",
+    "40 - 44 Years",
+    "Per Cent"
+   ],
+   [
+    "2.7",
+    "45 - 49 Years",
+    "Per Cent"
+   ],
+   [
+    "2.8",
+    "50 - 54 Years",
+    "Per Cent"
+   ],
+   [
+    "2.9",
+    "55 - 59 Years",
+    "Per Cent"
+   ],
+   [
+    "2.10",
+    "60 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "2.11",
+    "65 - 69 Years",
+    "Per Cent"
+   ],
+   [
+    "2.12",
+    "70 - 74 Years",
+    "Per Cent"
+   ],
+   [
+    "2.13",
+    "75 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "2.999",
+    "65 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "2.1000",
+    "15 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "2.1001",
+    "25 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Female Resident Participation Rate",
+    "Per Cent"
+   ],
+   [
+    "3.1",
+    "15 - 19 Years",
+    "Per Cent"
+   ],
+   [
+    "3.2",
+    "20 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "3.3",
+    "25 - 29 Years",
+    "Per Cent"
+   ],
+   [
+    "3.4",
+    "30 - 34 Years",
+    "Per Cent"
+   ],
+   [
+    "3.5",
+    "35 - 39 Years",
+    "Per Cent"
+   ],
+   [
+    "3.6",
+    "40 - 44 Years",
+    "Per Cent"
+   ],
+   [
+    "3.7",
+    "45 - 49 Years",
+    "Per Cent"
+   ],
+   [
+    "3.8",
+    "50 - 54 Years",
+    "Per Cent"
+   ],
+   [
+    "3.9",
+    "55 - 59 Years",
+    "Per Cent"
+   ],
+   [
+    "3.10",
+    "60 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "3.11",
+    "65 - 69 Years",
+    "Per Cent"
+   ],
+   [
+    "3.12",
+    "70 - 74 Years",
+    "Per Cent"
+   ],
+   [
+    "3.13",
+    "75 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "3.999",
+    "65 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "3.1000",
+    "15 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "3.1001",
+    "25 - 64 Years",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M182271": {
+  "title": "Resident Labour Force Aged 15 Years And Over By Highest Qualification Attained (HQA) And Sex, End June, Annual",
+  "frequency": "Annual",
+  "start": "1997",
+  "end": "2025",
+  "updated": "30/01/2026",
+  "rows": [
+   [
+    "1",
+    "Total Residents In The Labour Force",
+    "Thousand"
+   ],
+   [
+    "1.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "1.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "1.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "1.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "1.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "2",
+    "Male Residents In The Labour Force",
+    "Thousand"
+   ],
+   [
+    "2.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "2.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "2.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "2.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "2.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "3",
+    "Female Residents In The Labour Force",
+    "Thousand"
+   ],
+   [
+    "3.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "3.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "3.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "3.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "3.5",
+    "Degree",
+    "Thousand"
+   ]
+  ]
+ },
+ "M182331": {
+  "title": "Labour Force Aged 15 Years And Over, End June, Annual",
+  "frequency": "Annual",
+  "start": "1970",
+  "end": "2026",
+  "updated": "22/09/2026",
+  "rows": [
+   [
+    "1",
+    "Total Labour Force",
+    "Thousand"
+   ],
+   [
+    "2",
+    "Total Employed Persons",
+    "Thousand"
+   ],
+   [
+    "3",
+    "Total Unemployed Persons",
+    "Thousand"
+   ],
+   [
+    "4",
+    "Total Unemployment Rate",
+    "Per Cent"
+   ],
+   [
+    "5",
+    "Resident Unemployment Rate",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M182332": {
+  "title": "Unemployment Rate Aged 15 Years And Over, End June, Annual, Seasonally Adjusted",
+  "frequency": "Annual",
+  "start": "1992",
+  "end": "2026",
+  "updated": "22/09/2026",
+  "rows": [
+   [
+    "4",
+    "Total Unemployment Rate, (SA)",
+    "Per Cent"
+   ],
+   [
+    "5",
+    "Resident Unemployment Rate, (SA)",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M182341": {
+  "title": "Unemployment Rate (End Of Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1992 1Q",
+  "end": "2026 3Q",
+  "updated": "30/10/2026",
+  "rows": [
+   [
+    "1",
+    "Total Unemployment Rate",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Resident Unemployment Rate",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Citizen Unemployment Rate",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M182342": {
+  "title": "Unemployment Rate (End Of Period), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1992 1Q",
+  "end": "2026 3Q",
+  "updated": "30/10/2026",
+  "rows": [
+   [
+    "1",
+    "Total Unemployment Rate, (SA)",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Resident Unemployment Rate, (SA)",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Citizen Unemployment Rate, (SA)",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M183401": {
+  "title": "Average Resident Unemployment Rate By Sex, Age And Highest Qualification Attained (HQA), Annual",
+  "frequency": "Annual",
+  "start": "1992",
+  "end": "2025",
+  "updated": "07/12/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Sex: Male",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Sex: Female",
+    "Per Cent"
+   ],
+   [
+    "4",
+    "Age Group (Years): Below 30",
+    "Per Cent"
+   ],
+   [
+    "6",
+    "Age Group (Years): 25 - 29",
+    "Per Cent"
+   ],
+   [
+    "7",
+    "Age Group (Years): 30 - 39",
+    "Per Cent"
+   ],
+   [
+    "8",
+    "Age Group (Years): 40 - 49",
+    "Per Cent"
+   ],
+   [
+    "9",
+    "Age Group (Years): 50 & Over",
+    "Per Cent"
+   ],
+   [
+    "9.1",
+    "Age Group (Years): 50 - 59",
+    "Per Cent"
+   ],
+   [
+    "9.2",
+    "Age Group (Years): 60 & Over",
+    "Per Cent"
+   ],
+   [
+    "10",
+    "Age Group (Years): 25 & Over",
+    "Per Cent"
+   ],
+   [
+    "11",
+    "Age Group (Years): 15 - 24",
+    "Per Cent"
+   ],
+   [
+    "11.1",
+    "Sex: Male",
+    "Per Cent"
+   ],
+   [
+    "11.2",
+    "Sex: Female",
+    "Per Cent"
+   ],
+   [
+    "21",
+    "Highest Qualification Attained: Below Secondary",
+    "Per Cent"
+   ],
+   [
+    "22",
+    "Highest Qualification Attained: Secondary",
+    "Per Cent"
+   ],
+   [
+    "23",
+    "Highest Qualification Attained: Post-Secondary (Non-Tertiary)",
+    "Per Cent"
+   ],
+   [
+    "24",
+    "Highest Qualification Attained: Diploma & Professional Qualification",
+    "Per Cent"
+   ],
+   [
+    "25",
+    "Highest Qualification Attained: Degree",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M183661": {
+  "title": "Total Residents Labour Force Aged 15 Years And Over By Age And Highest Qualification Attained (HQA), End June, Annual",
+  "frequency": "Annual",
+  "start": "2018",
+  "end": "2020",
+  "updated": "24/09/2021",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Thousand"
+   ],
+   [
+    "1.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "1.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "1.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "1.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "1.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "2",
+    "15-19 Years",
+    "Thousand"
+   ],
+   [
+    "2.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "2.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "2.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "2.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "2.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "3",
+    "20-24 Years",
+    "Thousand"
+   ],
+   [
+    "3.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "3.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "3.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "3.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "3.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "4",
+    "25-29 Years",
+    "Thousand"
+   ],
+   [
+    "4.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "4.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "4.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "4.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "4.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "5",
+    "30-34 Years",
+    "Thousand"
+   ],
+   [
+    "5.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "5.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "5.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "5.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "5.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "6",
+    "35-39 Years",
+    "Thousand"
+   ],
+   [
+    "6.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "6.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "6.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "6.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "6.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "7",
+    "40-44 Years",
+    "Thousand"
+   ],
+   [
+    "7.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "7.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "7.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "7.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "7.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "8",
+    "45-49 Years",
+    "Thousand"
+   ],
+   [
+    "8.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "8.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "8.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "8.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "8.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "9",
+    "50-54 Years",
+    "Thousand"
+   ],
+   [
+    "9.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "9.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "9.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "9.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "9.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "10",
+    "55-59 Years",
+    "Thousand"
+   ],
+   [
+    "10.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "10.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "10.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "10.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "10.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "11",
+    "60-64 Years",
+    "Thousand"
+   ],
+   [
+    "11.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "11.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "11.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "11.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "11.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "12",
+    "65-69 Years",
+    "Thousand"
+   ],
+   [
+    "12.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "12.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "12.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "12.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "12.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "13",
+    "70 & Over",
+    "Thousand"
+   ],
+   [
+    "13.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "13.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "13.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "13.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "13.5",
+    "Degree",
+    "Thousand"
+   ]
+  ]
+ },
+ "M183671": {
+  "title": "Male Residents Labour Force Aged 15 Years And Over By Age And Highest Qualification Attained (HQA), End June, Annual",
+  "frequency": "Annual",
+  "start": "2018",
+  "end": "2020",
+  "updated": "24/09/2021",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Thousand"
+   ],
+   [
+    "1.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "1.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "1.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "1.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "1.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "2",
+    "15-19 Years",
+    "Thousand"
+   ],
+   [
+    "2.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "2.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "2.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "2.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "2.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "3",
+    "20-24 Years",
+    "Thousand"
+   ],
+   [
+    "3.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "3.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "3.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "3.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "3.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "4",
+    "25-29 Years",
+    "Thousand"
+   ],
+   [
+    "4.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "4.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "4.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "4.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "4.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "5",
+    "30-34 Years",
+    "Thousand"
+   ],
+   [
+    "5.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "5.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "5.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "5.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "5.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "6",
+    "35-39 Years",
+    "Thousand"
+   ],
+   [
+    "6.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "6.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "6.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "6.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "6.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "7",
+    "40-44 Years",
+    "Thousand"
+   ],
+   [
+    "7.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "7.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "7.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "7.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "7.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "8",
+    "45-49 Years",
+    "Thousand"
+   ],
+   [
+    "8.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "8.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "8.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "8.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "8.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "9",
+    "50-54 Years",
+    "Thousand"
+   ],
+   [
+    "9.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "9.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "9.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "9.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "9.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "10",
+    "55-59 Years",
+    "Thousand"
+   ],
+   [
+    "10.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "10.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "10.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "10.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "10.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "11",
+    "60-64 Years",
+    "Thousand"
+   ],
+   [
+    "11.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "11.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "11.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "11.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "11.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "12",
+    "65-69 Years",
+    "Thousand"
+   ],
+   [
+    "12.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "12.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "12.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "12.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "12.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "13",
+    "70 & Over",
+    "Thousand"
+   ],
+   [
+    "13.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "13.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "13.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "13.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "13.5",
+    "Degree",
+    "Thousand"
+   ]
+  ]
+ },
+ "M183681": {
+  "title": "Female Residents Labour Force Aged 15 Years And Over By Age And Highest Qualification Attained (HQA), End June, Annual",
+  "frequency": "Annual",
+  "start": "2018",
+  "end": "2020",
+  "updated": "24/09/2021",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Thousand"
+   ],
+   [
+    "1.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "1.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "1.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "1.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "1.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "2",
+    "15-19 Years",
+    "Thousand"
+   ],
+   [
+    "2.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "2.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "2.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "2.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "2.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "3",
+    "20-24 Years",
+    "Thousand"
+   ],
+   [
+    "3.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "3.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "3.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "3.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "3.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "4",
+    "25-29 Years",
+    "Thousand"
+   ],
+   [
+    "4.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "4.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "4.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "4.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "4.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "5",
+    "30-34 Years",
+    "Thousand"
+   ],
+   [
+    "5.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "5.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "5.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "5.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "5.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "6",
+    "35-39 Years",
+    "Thousand"
+   ],
+   [
+    "6.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "6.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "6.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "6.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "6.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "7",
+    "40-44 Years",
+    "Thousand"
+   ],
+   [
+    "7.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "7.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "7.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "7.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "7.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "8",
+    "45-49 Years",
+    "Thousand"
+   ],
+   [
+    "8.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "8.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "8.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "8.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "8.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "9",
+    "50-54 Years",
+    "Thousand"
+   ],
+   [
+    "9.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "9.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "9.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "9.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "9.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "10",
+    "55-59 Years",
+    "Thousand"
+   ],
+   [
+    "10.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "10.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "10.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "10.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "10.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "11",
+    "60-64 Years",
+    "Thousand"
+   ],
+   [
+    "11.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "11.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "11.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "11.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "11.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "12",
+    "65-69 Years",
+    "Thousand"
+   ],
+   [
+    "12.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "12.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "12.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "12.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "12.5",
+    "Degree",
+    "Thousand"
+   ],
+   [
+    "13",
+    "70 & Over",
+    "Thousand"
+   ],
+   [
+    "13.1",
+    "Below Secondary",
+    "Thousand"
+   ],
+   [
+    "13.2",
+    "Secondary",
+    "Thousand"
+   ],
+   [
+    "13.3",
+    "Post-Secondary (Non-Tertiary)",
+    "Thousand"
+   ],
+   [
+    "13.4",
+    "Diploma & Professional Qualification",
+    "Thousand"
+   ],
+   [
+    "13.5",
+    "Degree",
+    "Thousand"
+   ]
+  ]
+ },
+ "M184121": {
+  "title": "Resident Unemployment Rate Of Persons With Disabilities Aged 15 - 64 Years, Annual",
+  "frequency": "Annual",
+  "start": "2019",
+  "end": "2025",
+  "updated": "11/05/2026",
+  "rows": [
+   [
+    "1",
+    "Resident Unemployment Rate Of Persons With Disabilities Aged 15 - 64 Years",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M184131": {
+  "title": "Proportion Of Residents Aged 15 - 24 Years Who Are Unemployed Or Outside The Labour Force Due To Reasons Other Than Education Or Training By Sex, Annual",
+  "frequency": "Annual",
+  "start": "2013",
+  "end": "2025",
+  "updated": "06/07/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Males",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Females",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M184141": {
+  "title": "Resident Long-Term Unemployment (At Least 25 Weeks) (Annual Average), Annual",
+  "frequency": "Annual",
+  "start": "1992",
+  "end": "2024",
+  "updated": "03/04/2025",
+  "rows": [
+   [
+    "1",
+    "Long-Term Unemployment Rate",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Long-Term Unemployed",
+    "Thousand"
+   ]
+  ]
+ },
+ "M184151": {
+  "title": "Average Resident Long-Term Unemployment Rate By Sex, Age And Highest Qualification Attained (HQA), Annual",
+  "frequency": "Annual",
+  "start": "1992",
+  "end": "2024",
+  "updated": "24/03/2025",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Male",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Female",
+    "Per Cent"
+   ],
+   [
+    "4",
+    "Below 30 Years",
+    "Per Cent"
+   ],
+   [
+    "4.1",
+    "15 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "6",
+    "30 - 39 Years",
+    "Per Cent"
+   ],
+   [
+    "7",
+    "40 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "7.1",
+    "40 - 49 Years",
+    "Per Cent"
+   ],
+   [
+    "7.2",
+    "50 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "7.2.1",
+    "50 - 59 Years",
+    "Per Cent"
+   ],
+   [
+    "7.2.2",
+    "60 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "8",
+    "Below Secondary",
+    "Per Cent"
+   ],
+   [
+    "9",
+    "Secondary",
+    "Per Cent"
+   ],
+   [
+    "10",
+    "Post-Secondary (Non-Tertiary)",
+    "Per Cent"
+   ],
+   [
+    "11",
+    "Diploma & Professional Qualification",
+    "Per Cent"
+   ],
+   [
+    "12",
+    "Degree",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M184221": {
+  "title": "Distribution Of Residents With Disabilities Aged 15 - 64 By Labour Force Status, Annual",
+  "frequency": "Annual",
+  "start": "2019",
+  "end": "2025",
+  "updated": "14/05/2026",
+  "rows": [
+   [
+    "1",
+    "Population",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Employed",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Unemployed",
+    "Per Cent"
+   ],
+   [
+    "4",
+    "Outside The Labour Force",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M700031": {
+  "title": "Official Foreign Reserves (End Of Period), Monthly",
+  "frequency": "Monthly",
+  "start": "1972 Jan",
+  "end": "2026 Nov",
+  "updated": "07/12/2026",
+  "rows": [
+   [
+    "1",
+    "Official Foreign Reserves",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Special Drawing Rights",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "International Monetary Fund Reserve Position",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Gold & Foreign Exchange",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M700071": {
+  "title": "Current Banks Interest Rates (End Of Period), Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "13/11/2026",
+  "rows": [
+   [
+    "10",
+    "Government Securities - 5-Year Bond Yield",
+    "Per Cent Per Annum"
+   ],
+   [
+    "13",
+    "Government Securities - 2-Year Bond Yield",
+    "Per Cent Per Annum"
+   ],
+   [
+    "15",
+    "Government Securities - 10-Year Bond Yield",
+    "Per Cent Per Annum"
+   ],
+   [
+    "18",
+    "Government Securities - 1-Year Treasury Bills Yield",
+    "Per Cent Per Annum"
+   ],
+   [
+    "19",
+    "Government Securities - 15-Year Bond Yield",
+    "Per Cent Per Annum"
+   ],
+   [
+    "20",
+    "Government Securities - 20-Year Bond Yield",
+    "Per Cent Per Annum"
+   ],
+   [
+    "21",
+    "Singapore Overnight Rate Average",
+    "Per Cent Per Annum"
+   ],
+   [
+    "23",
+    "Compounded Singapore Overnight Rate Average (SORA) - 3 Month",
+    "Per Cent Per Annum"
+   ]
+  ]
+ },
+ "M701211": {
+  "title": "Official Foreign Reserves In USD (End Of Period), Monthly",
+  "frequency": "Monthly",
+  "start": "1972 Jan",
+  "end": "2026 Nov",
+  "updated": "07/12/2026",
+  "rows": [
+   [
+    "1",
+    "Official Foreign Reserves",
+    "Million US Dollars"
+   ],
+   [
+    "1.1",
+    "Special Drawing Rights",
+    "Million US Dollars"
+   ],
+   [
+    "1.2",
+    "International Monetary Fund Reserve Position",
+    "Million US Dollars"
+   ],
+   [
+    "1.3",
+    "Gold",
+    "Million US Dollars"
+   ],
+   [
+    "1.4",
+    "Foreign Currency Reserves",
+    "Million US Dollars"
+   ],
+   [
+    "1.5",
+    "Other Reserve Assets",
+    "Million US Dollars"
+   ]
+  ]
+ },
+ "M920171": {
+  "title": "Number Of Married Residents In Labour Force Aged 15 Years And Over By Sex, End June, Annual",
+  "frequency": "Annual",
+  "start": "1991",
+  "end": "2024",
+  "updated": "19/05/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Thousands"
+   ],
+   [
+    "1.1",
+    "Male",
+    "Thousands"
+   ],
+   [
+    "1.2",
+    "Female",
+    "Thousands"
+   ]
+  ]
+ }
+}

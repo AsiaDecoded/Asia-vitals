@@ -1,0 +1,546 @@
+{
+ "M184151": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unemployment",
+  "id": "M184151",
+  "title": "Average Resident Long-Term Unemployment Rate By Sex, Age And Highest Qualification Attained (HQA), Annual",
+  "tableType": "time series"
+ },
+ "M183401": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unemployment",
+  "id": "M183401",
+  "title": "Average Resident Unemployment Rate By Sex, Age And Highest Qualification Attained (HQA), Annual",
+  "tableType": "time series"
+ },
+ "M182331": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M182331",
+  "title": "Labour Force Aged 15 Years And Over, End June, Annual",
+  "tableType": "time series"
+ },
+ "M184141": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unemployment",
+  "id": "M184141",
+  "title": "Resident Long-Term Unemployment (At Least 25 Weeks) (Annual Average), Annual",
+  "tableType": "time series"
+ },
+ "M184121": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Persons With Disabilities",
+  "id": "M184121",
+  "title": "Resident Unemployment Rate Of Persons With Disabilities Aged 15 - 64 Years, Annual",
+  "tableType": "time series"
+ },
+ "M182341": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unemployment",
+  "id": "M182341",
+  "title": "Unemployment Rate (End Of Period), Quarterly",
+  "tableType": "time series"
+ },
+ "M182342": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unemployment",
+  "id": "M182342",
+  "title": "Unemployment Rate (End Of Period), Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M182332": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unemployment",
+  "id": "M182332",
+  "title": "Unemployment Rate Aged 15 Years And Over, End June, Annual, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "8820": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8820",
+  "title": "Resident Unemployed Persons Aged 15 Years and Over by Duration of Unemployment and Age Group",
+  "tableType": "General Household Survey 2005"
+ },
+ "8824": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8824",
+  "title": "Resident Unemployed Persons Aged 15 Years and Over by Duration of Unemployment, Highest Qualification Attained and Sex",
+  "tableType": "General Household Survey 2005"
+ },
+ "8828": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8828",
+  "title": "Resident Unemployed Persons Aged 15 Years and Over Who Worked Before by Duration of Unemployment and Previous Industry",
+  "tableType": "General Household Survey 2005"
+ },
+ "8831": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8831",
+  "title": "Resident Unemployed Persons Aged 15 Years and Over Who Worked Before by Duration of Unemployment and Previous Occupation",
+  "tableType": "General Household Survey 2005"
+ },
+ "M184221": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Persons With Disabilities",
+  "id": "M184221",
+  "title": "Distribution Of Residents With Disabilities Aged 15 - 64 By Labour Force Status, Annual",
+  "tableType": "time series"
+ },
+ "M182111": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M182111",
+  "title": "Female Residents Aged 15 Years And Over By Labour Force Status And Age Group, End June, Annual",
+  "tableType": "time series"
+ },
+ "M183681": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M183681",
+  "title": "Female Residents Labour Force Aged 15 Years And Over By Age And Highest Qualification Attained (HQA), End June, Annual",
+  "tableType": "time series"
+ },
+ "M182101": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M182101",
+  "title": "Male Residents Aged 15 Years And Over By Labour Force Status And Age Group, End June, Annual",
+  "tableType": "time series"
+ },
+ "M183671": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M183671",
+  "title": "Male Residents Labour Force Aged 15 Years And Over By Age And Highest Qualification Attained (HQA), End June, Annual",
+  "tableType": "time series"
+ },
+ "M920171": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M920171",
+  "title": "Number Of Married Residents In Labour Force Aged 15 Years And Over By Sex, End June, Annual",
+  "tableType": "time series"
+ },
+ "M184131": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M184131",
+  "title": "Proportion Of Residents Aged 15 - 24 Years Who Are Unemployed Or Outside The Labour Force Due To Reasons Other Than Education Or Training By Sex, Annual",
+  "tableType": "time series"
+ },
+ "M182271": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M182271",
+  "title": "Resident Labour Force Aged 15 Years And Over By Highest Qualification Attained (HQA) And Sex, End June, Annual",
+  "tableType": "time series"
+ },
+ "M182201": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M182201",
+  "title": "Resident Labour Force Participation Rate Aged 15 Years And Over By Age And Sex, End June, Annual",
+  "tableType": "time series"
+ },
+ "M182091": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M182091",
+  "title": "Total Residents Aged 15 Years And Over By Labour Force Status And Age Group, End June, Annual",
+  "tableType": "time series"
+ },
+ "M183661": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M183661",
+  "title": "Total Residents Labour Force Aged 15 Years And Over By Age And Highest Qualification Attained (HQA), End June, Annual",
+  "tableType": "time series"
+ },
+ "C020132": {
+  "theme": "Population",
+  "subject": "Geographic Distribution",
+  "topic": "Census of Population and General Household Survey",
+  "id": "C020132",
+  "title": "Resident Population Aged 15 Years and Over by Planning Area of Residence, Labour Force Status and Sex",
+  "tableType": "General Household Survey 2025"
+ },
+ "17565": {
+  "theme": "Population",
+  "subject": "Geographic Distribution",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17565",
+  "title": "Resident Population Aged 15 Years and Over by Planning Area of Residence, Labour Force Status and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "C020013": {
+  "theme": "Population",
+  "subject": "Births and Fertility",
+  "topic": "Census of Population and General Household Survey",
+  "id": "C020013",
+  "title": "Resident Ever-Married Females Aged 15 Years and Over by Age Group, Number of Children Born and Labour Force Status",
+  "tableType": "General Household Survey 2025"
+ },
+ "17412": {
+  "theme": "Population",
+  "subject": "Births and Fertility",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17412",
+  "title": "Resident Ever-Married Females Aged 15 Years and Over by Age Group, Number of Children Born and Labour Force Status",
+  "tableType": "Census of Population 2020"
+ },
+ "C020014": {
+  "theme": "Population",
+  "subject": "Births and Fertility",
+  "topic": "Census of Population and General Household Survey",
+  "id": "C020014",
+  "title": "Resident Ever-Married Females Aged 15 Years and Over by Number of Children Born, Labour Force Status and Ethnic Group",
+  "tableType": "General Household Survey 2025"
+ },
+ "17413": {
+  "theme": "Population",
+  "subject": "Births and Fertility",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17413",
+  "title": "Resident Ever-Married Females Aged 15 Years and Over by Number of Children Born, Labour Force Status and Ethnic Group",
+  "tableType": "Census of Population 2020"
+ },
+ "17468": {
+  "theme": "Population",
+  "subject": "Education, Language Spoken and Literacy",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17468",
+  "title": "Resident Population Aged 15 Years and Over by Highest Qualification Attained, Labour Force Status and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "C020025": {
+  "theme": "Population",
+  "subject": "Education, Language Spoken and Literacy",
+  "topic": "Census of Population and General Household Survey",
+  "id": "C020025",
+  "title": "Resident Population Aged 15 Years and Over by Language Literate In, Labour Force Status and Sex",
+  "tableType": "General Household Survey 2025"
+ },
+ "17470": {
+  "theme": "Population",
+  "subject": "Education, Language Spoken and Literacy",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17470",
+  "title": "Resident Population Aged 15 Years and Over by Language Literate In, Labour Force Status and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "C020041": {
+  "theme": "Population",
+  "subject": "Education, Language Spoken and Literacy",
+  "topic": "Census of Population and General Household Survey",
+  "id": "C020041",
+  "title": "Resident Population Aged 15 Years and Over by Language Most / Second Most Frequently Spoken at Home, Labour Force Status and Sex",
+  "tableType": "General Household Survey 2025"
+ },
+ "17471": {
+  "theme": "Population",
+  "subject": "Education, Language Spoken and Literacy",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17471",
+  "title": "Resident Population Aged 15 Years and Over by Language Most / Second Most Frequently Spoken at Home, Labour Force Status and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "17624": {
+  "theme": "Population",
+  "subject": "Difficulty Performing Basic Activities ",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17624",
+  "title": "Resident Population Aged 15 Years and Over by Labour Force Status, Difficulty in Performing Basic Activities, Age Group and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "17625": {
+  "theme": "Population",
+  "subject": "Difficulty Performing Basic Activities ",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17625",
+  "title": "Resident Population Aged 15 Years and Over by Level of Difficulty in Performing Basic Activity in Specific Domain, Labour Force Status and Age Group",
+  "tableType": "Census of Population 2020"
+ },
+ "17542": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17542",
+  "title": "Resident Labour Force Aged 15 Years and Over by Age Group, Marital Status, Sex and Ethnic Group",
+  "tableType": "Census of Population 2020"
+ },
+ "17559": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17559",
+  "title": "Residents Outside the Labour Force Aged 15 Years and Over by Age Group, Marital Status, Sex and Ethnic Group",
+  "tableType": "Census of Population 2020"
+ },
+ "17557": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17557",
+  "title": "Residents Outside the Labour Force Aged 15 Years and Over by Highest Qualification Attained, Main Reason for Not Working and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "17558": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17558",
+  "title": "Residents Outside the Labour Force Aged 15 Years and Over by Marital Status, Main Reason for Not Working and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "M810611": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Elderly",
+  "id": "M810611",
+  "title": "Key Indicators On The Elderly, Annual",
+  "tableType": "time series"
+ },
+ "C020119": {
+  "theme": "Households",
+  "subject": "Resident Households",
+  "topic": "Census of Population and General Household Survey",
+  "id": "C020119",
+  "title": "Married Couples in Resident Households by Monthly Employment Income and Labour Force Status of Couple",
+  "tableType": "General Household Survey 2025"
+ },
+ "17538": {
+  "theme": "Households",
+  "subject": "Resident Households",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17538",
+  "title": "Married Couples in Resident Households by Monthly Income from Work and Labour Force Status of Couple",
+  "tableType": "Census of Population 2020"
+ },
+ "17529": {
+  "theme": "Households",
+  "subject": "Resident Households",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17529",
+  "title": "Resident Households by Age Group, Labour Force Status and Sex of Household Reference Person",
+  "tableType": "Census of Population 2020"
+ },
+ "17531": {
+  "theme": "Households",
+  "subject": "Resident Households",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17531",
+  "title": "Resident Households by Ethnic Group, Labour Force Status and Sex of Household Reference Person",
+  "tableType": "Census of Population 2020"
+ },
+ "M700071": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Interest Rates",
+  "id": "M700071",
+  "title": "Current Banks Interest Rates (End Of Period), Monthly",
+  "tableType": "time series"
+ },
+ "M130071": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Debt",
+  "id": "M130071",
+  "title": "Government Debt By Instrument (As At End Of Calendar Year), Annual",
+  "tableType": "time series"
+ },
+ "M130181": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Debt",
+  "id": "M130181",
+  "title": "Government Debt, (End Of Period), Quarterly",
+  "tableType": "time series"
+ },
+ "T010001": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Merchandise Trade by Commodity and Market",
+  "id": "T010001",
+  "title": "Merchandise Trade Value by Commodity and Market, Monthly",
+  "tableType": "Detailed Trade Dataset"
+ },
+ "T010002": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Merchandise Trade by Commodity and Market",
+  "id": "T010002",
+  "title": "Merchandise Trade Volume by Commodity and Market, Monthly",
+  "tableType": "Detailed Trade Dataset"
+ },
+ "M060391": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060391",
+  "title": "Singapore's Balance Of Payments Services Trade By Modes Of Supply, Annual",
+  "tableType": "time series"
+ },
+ "M060301": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060301",
+  "title": "Singapore's Balance Of Payments, Additional Details Of The Current Account, Annual",
+  "tableType": "time series"
+ },
+ "M060191": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060191",
+  "title": "Singapore's Balance Of Payments, Additional Details Of The Financial Account, Annual",
+  "tableType": "time series"
+ },
+ "M060181": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060181",
+  "title": "Singapore's Balance Of Payments, Annual",
+  "tableType": "time series"
+ },
+ "M060171": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060171",
+  "title": "Singapore's Balance Of Payments, Quarterly",
+  "tableType": "time series"
+ },
+ "M700031": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Reserves",
+  "id": "M700031",
+  "title": "Official Foreign Reserves (End Of Period), Monthly",
+  "tableType": "time series"
+ },
+ "M701211": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Reserves",
+  "id": "M701211",
+  "title": "Official Foreign Reserves In USD (End Of Period), Monthly",
+  "tableType": "time series"
+ },
+ "M060221": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "External Debt",
+  "id": "M060221",
+  "title": "Singapore's External Debt Statistics, (End Of Period), Quarterly",
+  "tableType": "time series"
+ },
+ "M130191": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Debt",
+  "id": "M130191",
+  "title": "Government Debt By Maturity (As At End Of Calendar Year), Annual",
+  "tableType": "time series"
+ },
+ "M060231": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "International Investment Position (IIP)",
+  "id": "M060231",
+  "title": "Singapore's International Investment Position, (End Of Period), Annual",
+  "tableType": "time series"
+ },
+ "M060241": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "International Investment Position (IIP)",
+  "id": "M060241",
+  "title": "Singapore's International Investment Position, (End Of Period), Quarterly",
+  "tableType": "time series"
+ },
+ "M015101": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross National Income, National Saving and Investment",
+  "id": "M015101",
+  "title": "Gross National Income, National Saving And Investment At Current Prices In USD, Annual",
+  "tableType": "time series"
+ },
+ "M700851": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Exchange Rates",
+  "id": "M700851",
+  "title": "Exchange Rates (Average For Period), Annual",
+  "tableType": "time series"
+ },
+ "M700051": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Exchange Rates",
+  "id": "M700051",
+  "title": "Exchange Rates (Average For Period), Monthly",
+  "tableType": "time series"
+ },
+ "M700041": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Exchange Rates",
+  "id": "M700041",
+  "title": "Exchange Rates, (As At End Of Period), Monthly",
+  "tableType": "time series"
+ },
+ "M701121": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Money and Banking",
+  "id": "M701121",
+  "title": "Monetary Survey (End Of Period), Monthly",
+  "tableType": "time series"
+ },
+ "M920281": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Money and Banking",
+  "id": "M920281",
+  "title": "Money Supply (End Of Period), Historical Series, Monthly",
+  "tableType": "time series"
+ },
+ "M701111": {
+  "theme": "Industry",
+  "subject": "Finance and Insurance",
+  "topic": "Money and Banking",
+  "id": "M701111",
+  "title": "Money Supply (End Of Period), Monthly",
+  "tableType": "time series"
+ }
+}
