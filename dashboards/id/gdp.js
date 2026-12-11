@@ -98,7 +98,8 @@ dash.calc('components_latest', {
     // contribution to GDP y/y likewise: mean of BPS's published contributions in the latest 4 quarters
     const ma4 = (code, f = 'share_nominal') => { const v = q4.map((d) => id_gdp.find((r) => r.date === d && r.code === code)).map((r) => (r ? n(r[f]) : null));
       return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0) / 4; };
-    return id_gdp.filter((r) => r.date === last).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
+    // BPS order, with GDP (code 800) moved to the bottom
+    return id_gdp.filter((r) => r.date === last).sort((x, y) => (x.code === '800') - (y.code === '800') || Number(x.order) - Number(y.order)).map((r) => ({
       component: r.component, code: Number(r.code), level: Number(r.level), date: r.date,
       real_level_trn: r.real_level === '' ? null : Math.round(Number(r.real_level) / 100) / 10,
       real_qoq: n(r.real_qoq), real_yoy: n(r.real_yoy), deflator_yoy: n(r.deflator_yoy),
