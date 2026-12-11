@@ -295,7 +295,22 @@ dash.calc('industry_latest', {
       series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec: 1, nolegend: true, nodots: true, rows: tr });
     }
     J.chart('g-level', { unit: real ? "Rp '000 trn, 2010 prices" : "Rp '000 trn", a: true, aria: 'GDP level, Rp thousand trillion a year', series });
-    const lbl = document.getElementById('g-level-trendlbl'); if (lbl) lbl.hidden = !(real && b0 && b1);  // its label shows with the trend
+    // its label: text from the page's #g-level-trendlbl (edit it with the pencil), drawn into the chart so the PNG export
+    // carries it: just above the dashed line, about halfway along it, turned to the line's direction
+    const lbl = document.getElementById('g-level-trendlbl');
+    if (lbl) {
+      lbl.style.visibility = 'hidden';
+      const svg = document.querySelector('#g-level-chart svg');
+      const tp = svg && [...svg.querySelectorAll('path')].find((p) => p.getAttribute('stroke-dasharray') === '5 4');
+      if (tp && real && b0 && b1) {
+        const L = tp.getTotalLength(), a = tp.getPointAtLength(L * 0.45), c = tp.getPointAtLength(L * 0.55);
+        const ang = Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI, m = tp.getPointAtLength(L * 0.5);
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${ang}) translate(0,-6)`);
+        t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#BD1B21'); t.setAttribute('class', 'g-lbl-svg');
+        t.textContent = lbl.textContent; svg.appendChild(t);
+      }
+    }
   }
 
   // Charts 3 and 4, quarterly: BPS's quarterly figures, from Q1 2015 on opening (the slider goes back to 2010).
