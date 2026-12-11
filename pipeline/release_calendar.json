@@ -15,6 +15,7 @@
   "hk_ppi": "C&SD schedule of regular press releases: PPI for manufacturing (quarterly) and volume and price statistics of external merchandise trade (monthly), to Dec 2027",
   "my_cpi": "DOSM: next date from OpenDOSM's catalogue (cpi_headline 'next update'); later dates expected from the pattern (around the 19th-23rd, 12:00-12:30 MYT)",
   "my_macro": "DOSM: next dates from OpenDOSM's catalogue 'next update' (lfs_month 11 Dec 2026 12:30, trade_headline 28 Dec 2026 13:00, gdp_qtr_real and bop_balance 17 Feb 2027 13:00); later dates expected from the pattern. BNM's reserves, external debt and MGS yield files carry no next-update date and are read on the same runs and the weekly Friday run",
+  "my_gdp": "DOSM: quarterly GDP dates from OpenDOSM's catalogue 'next update' (gdp_qtr_real: 17 Feb 2027 13:00); annual GDP and GNI 12 Feb 2027 12:00 (gdp_gni_annual_nominal) and annual accounts by sector and expenditure 31 May 2027 12:30 (gdp_annual_*), both from the catalogue; Q1 2027 expected mid-May from the pattern (Q3 2026 on 18 Nov, Q2 on 14 Aug). The advance estimate (month-end) is a press release only, not in the open data",
   "my_ppi": "DOSM: next date from OpenDOSM's catalogue (ppi 'next update'); later dates expected from the pattern (around the 26th-30th, 12:00 MYT)",
   "ph_cpi": "PSA: no calendar found; pattern: around the 5th, 09:00 Manila (Sep 2026 CPI released 6 Oct 2026)",
   "ph_ppi": "PSA PPI for manufacturing (MISSI): no calendar found; about two months after the month (Jul 2026 table updated 9 Sep 2026)",
@@ -128,6 +129,11 @@
    {"ref": "2027-01 trade", "date": "2027-02-26", "from": "2027-02-18", "to": "2027-03-02", "status": "expected"},
    {"ref": "2027-01 labour", "date": "2027-03-11", "from": "2027-03-08", "to": "2027-03-15", "status": "expected"},
    {"ref": "2027-02 trade", "date": "2027-03-26", "from": "2027-03-18", "to": "2027-03-31", "status": "expected"}]},
+  "my_gdp": {"label": "Malaysia GDP (DOSM national accounts, quarterly and annual)", "sources": ["my_gdp_dosm"], "time_sgt": "13:00", "dates": [
+   {"ref": "2025 annual GDP and GNI", "date": "2027-02-12", "status": "official"},
+   {"ref": "2026-Q4", "date": "2027-02-17", "status": "official"},
+   {"ref": "2027-Q1", "date": "2027-05-15", "from": "2027-05-12", "to": "2027-05-22", "status": "expected"},
+   {"ref": "2026 annual accounts", "date": "2027-05-31", "status": "official"}]},
   "my_ppi": {"label": "Malaysia producer prices", "sources": ["my_ppi_dosm"], "time_sgt": "12:00", "dates": [
    {"ref": "2026-09", "date": "2026-10-28", "status": "official"},
    {"ref": "2026-10", "date": "2026-11-27", "from": "2026-11-25", "to": "2026-12-03", "status": "expected"},
