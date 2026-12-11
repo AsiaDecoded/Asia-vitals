@@ -71,7 +71,7 @@ def warnings(day):
     for n, grp in g.items():
         if "follows" in grp:
             continue
-        last = max(_d(e["date"]) for e in grp["dates"])
+        last = max(max(_d(e["date"]), _d(e["to"]) if "to" in e else _d(e["date"])) for e in grp["dates"])
         if last - day < dt.timedelta(days=45):
             out.append(f"ACTION: release calendar for {grp['label']} ends {last}: add the next dates to pipeline/release_calendar.json")
     return out

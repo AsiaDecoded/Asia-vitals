@@ -84,4 +84,5 @@ if __name__ == "__main__":
     if "--streak" in sys.argv:
         i = sys.argv.index("--streak")
         lines += streak(sys.argv[i + 1], sys.argv[i + 2])[0]
-    print("\n".join(lines))
+    if lines:
+        print("\n".join(lines))

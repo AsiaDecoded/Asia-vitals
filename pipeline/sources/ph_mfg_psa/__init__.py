@@ -73,6 +73,9 @@ def _code(text):
         raise CheckFailed([f"no PSIC code in {text!r}"])
     code = re.sub(r"\s*(?:,|to|-)\s*", "-", m.group(1))
     name = m.group(2)
+    # level from the code, not the leading dots: PSA added a dot to every row in the Oct 2026 release
+    first = code.split("-")[0]
+    lvl = 0 if first == "C" else 1 if len(first) <= 3 else 2
     if code == "C":
         name, lvl = "Manufacturing", 0
     return code, lvl, name
