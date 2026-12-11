@@ -284,7 +284,7 @@ dash.calc('industry_latest', {
     const rows = annual('g-level', false); if (!rows) return;
     const real = J.state.gLevel === 'real';
     J.chart('g-level', { unit: real ? "Rp '000 trn, 2010 prices" : "Rp '000 trn", a: true, aria: 'GDP level, Rp thousand trillion a year', series: [
-      { key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: real ? BLUE : RED, dec: 1,
+      { key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: real ? BLUE : RED, dec: 1, nolegend: true,  // one line: the title says which
         rows: rows(800, real ? 'real_level' : 'nominal_level').map((r) => ({ date: r.date, v: r.v / 1e6 })) }] });
   }
 
@@ -555,6 +555,7 @@ dash.calc('industry_latest', {
   J.drawing('g-growth-chart', growthChart);
   J.drawing('g-comp-chart', expChart);
   J.drawing('g-level-chart', levelChart);
+  J.drawing('g-level-t', (el) => { el.textContent = J.state.gLevel === 'real' ? 'real' : 'nominal'; });  // the title follows the toggle
   J.drawing('g-gva-chart', gvaChart);
   J.drawing('g-ind-chart', indChart);
   J.drawing('g-pc-chart', pcChart);
