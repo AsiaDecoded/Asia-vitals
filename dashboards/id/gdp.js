@@ -70,6 +70,12 @@ dash.calc('gdp_latest', {
     const pb = p1 ? pc.find((r) => +r.year === +p1.year - 10) : null;
     row.pc_base_year = pb ? String(pb.year) : null; row.pc_usd_base = pb ? Number(pb.usd) : null;
     row.pc_cagr = pb && row.pc_usd ? (Math.pow(row.pc_usd / Number(pb.usd), 1 / 10) - 1) * 100 : null;
+    // Rp million at current prices (variable 288, Rp thousand / 1,000): latest year, 10 years earlier, CAGR as above
+    const pr = id_gdp_pc.filter((r) => r.rp_current !== '').sort((x, y) => (+x.year - +y.year));
+    const r1 = pr[pr.length - 1], rb = r1 ? pr.find((r) => +r.year === +r1.year - 10) : null;
+    row.pcr_year = r1 ? String(r1.year) : null; row.pcr = r1 ? Number(r1.rp_current) / 1000 : null;
+    row.pcr_base_year = rb ? String(rb.year) : null; row.pcr_base = rb ? Number(rb.rp_current) / 1000 : null;
+    row.pcr_cagr = rb && r1 ? (Math.pow(Number(r1.rp_current) / Number(rb.rp_current), 1 / 10) - 1) * 100 : null;
     // Nominal GDP, Rp trillion (BPS annual GDP at current prices, code 800, Rp billion / 1,000): latest full year, 10 years earlier, CAGR as above
     const ng = id_gdp_annual.filter((r) => r.code === '800' && r.nominal_level !== '').sort((x, y) => (x.date < y.date ? -1 : 1));
     const n1 = ng[ng.length - 1], nb = n1 ? ng.find((r) => +r.date.slice(0, 4) === +n1.date.slice(0, 4) - 10) : null;
