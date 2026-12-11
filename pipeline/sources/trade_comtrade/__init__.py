@@ -10,7 +10,7 @@ economy's statistical agency, US$. 11 reporters (no Taiwan: not a Comtrade repor
   values:   primaryValue (exports f.o.b., imports c.i.f. as reported), US$ million.
 Re-fetched for a reporter only when Comtrade's lastReleased for its annual data changes (getDA). Monthly data stays with
 the national sources (trade_<cc>). Needs the COMTRADE_KEY secret (free Comtrade subscription key).
-Output: data/trade/annual/trade_annual.csv.
+Output: data/asia/trade/annual/trade_annual.csv.
 """
 import csv
 import json
@@ -37,7 +37,7 @@ BELLUX = 58
 HS = ["85", "8419", "8470", "8471", "8472", "8473", "2709", "2710"]
 FLOWS = {"X": "exports", "M": "imports", "DX": "domestic_exports", "RX": "re_exports"}
 FIRST = 1988
-OUT = trade.OUT / "annual"
+OUT = trade.DATA / "asia" / "trade" / "annual"   # all economies: central
 COLS = ["economy", "flow", "partner", "product", "year", "usd_mn", "calculated", "classification", "series"]
 
 

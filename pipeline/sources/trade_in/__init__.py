@@ -98,7 +98,7 @@ def queries(ym):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "in"
+    folder = trade.folder("in")
     st = trade.Store("in")
     today = time.strftime("%Y-%m")
     last_avail = trade.shift(today, -2)

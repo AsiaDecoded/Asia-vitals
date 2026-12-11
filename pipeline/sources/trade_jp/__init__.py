@@ -82,7 +82,7 @@ def row(flow, partner, product, d, v, series):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "jp"
+    folder = trade.folder("jp")
     folder.mkdir(parents=True, exist_ok=True)
     state = read_json(folder / "release.json", {}) or {}
     texts = {n: fetch(n + ".csv") for n in ["d41ma"] + [f"d42ma{i:03d}" for i in range(1, 11)] + ["d61ma"]}

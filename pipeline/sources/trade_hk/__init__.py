@@ -85,7 +85,7 @@ def requests(y):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "hk"
+    folder = trade.folder("hk")
     state = read_json(folder / "release.json", {}) or {}
     st = trade.Store("hk")
     this = int(time.strftime("%Y"))

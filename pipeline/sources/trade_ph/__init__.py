@@ -163,7 +163,7 @@ def totals():
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "ph"
+    folder = trade.folder("ph")
     WARN.clear()
     rows = totals()
     if not rows:

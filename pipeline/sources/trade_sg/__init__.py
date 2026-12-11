@@ -84,7 +84,7 @@ def detail_month(ym):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "sg"
+    folder = trade.folder("sg")
     state = read_json(folder / "release.json", {}) or {}
     rows = []
     agg = series("M451001")

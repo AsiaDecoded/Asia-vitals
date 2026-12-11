@@ -1,6 +1,7 @@
 """Merchandise trade from national sources: shared definitions and writer for the trade_<cc> sources (9 Nov 2026).
 
-Every trade source writes data/trade/<cc>/trade_<cc>.csv in one long format:
+Every trade source writes data/<cc>/trade/trade_<cc>.csv (from 11 Dec 2026; Indonesia still data/trade/id/, whose
+data/id/trade/ belongs to id_trade_bps) in one long format:
 
   economy, flow, partner, product, date, value, unit, usd_mn, usd_calculated, series
 
@@ -21,7 +22,12 @@ from pathlib import Path
 
 from .common import DATA
 
-OUT = DATA / "trade"
+OUT = DATA / "trade"          # old common folder: now only Indonesia (see folder())
+
+
+def folder(cc):
+    """Output folder of trade_<cc>: data/<cc>/trade/, except Indonesia (data/trade/id/ until resolved)."""
+    return OUT / "id" if cc == "id" else DATA / cc / "trade"
 PARTNERS = ["WLD", "US", "CN", "HK", "JP", "EU", "TW", "KR", "IN", "ID", "MY", "PH", "SG", "TH", "VN"]
 EU27 = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
         "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]
@@ -79,7 +85,7 @@ def eu_sum(rows, members_present, series="sum of the 27 current EU members (calc
 
 
 def write(cc, rows):
-    folder = OUT / cc
+    folder = globals()["folder"](cc)
     folder.mkdir(parents=True, exist_ok=True)
     rows = sorted(rows, key=lambda r: (r["flow"], r["product"], PARTNERS.index(r["partner"]) if r["partner"] in PARTNERS else 99,
                                        r["partner"], r["date"]))
@@ -92,7 +98,7 @@ def write(cc, rows):
 
 
 def read(cc):
-    p = OUT / cc / f"trade_{cc}.csv"
+    p = folder(cc) / f"trade_{cc}.csv"
     if not p.exists():
         return []
     with open(p, newline="") as fh:

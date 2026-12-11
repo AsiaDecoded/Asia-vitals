@@ -103,7 +103,7 @@ def partner_year(flow, y):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "my"
+    folder = trade.folder("my")
     state = read_json(folder / "release.json", {}) or {}
     with urllib.request.urlopen(urllib.request.Request(URL, headers=UA), timeout=120) as r:
         text = r.read().decode("utf-8")

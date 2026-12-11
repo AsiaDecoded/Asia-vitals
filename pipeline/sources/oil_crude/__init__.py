@@ -53,7 +53,7 @@ def get(url):
 def from_trade():
     out = []
     for cc in ("jp", "kr", "cn", "vn"):
-        p = trade.OUT / cc / f"trade_{cc}.csv"
+        p = trade.folder(cc) / f"trade_{cc}.csv"
         if not p.exists():
             WARN.append(f"{cc}: no trade file")
             continue

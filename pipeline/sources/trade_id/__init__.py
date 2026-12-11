@@ -108,7 +108,7 @@ def hs_rows(st, this):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "id"
+    folder = trade.folder("id")
     state = read_json(folder / "release.json", {}) or {}
     rows = seki_rows(11, "exports") + seki_rows(20, "imports")
     if not rows:

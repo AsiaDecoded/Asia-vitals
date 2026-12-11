@@ -52,7 +52,7 @@ def row(flow, partner, product, d, usd, series):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "th"
+    folder = trade.folder("th")
     state = read_json(folder / "release.json", {}) or {}
     st = trade.Store("th")
     today = time.strftime("%Y-%m")

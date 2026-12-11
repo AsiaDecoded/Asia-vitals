@@ -91,7 +91,7 @@ def row(flow, partner, product, d, usd_mn, series):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "tw"
+    folder = trade.folder("tw")
     state = read_json(folder / "release.json", {}) or {}
     today = time.strftime("%Y-%m")
     texts = {"i9111": fetch("i9111", "1981-01", today), "i9121": fetch("i9121", "2001-01", today),

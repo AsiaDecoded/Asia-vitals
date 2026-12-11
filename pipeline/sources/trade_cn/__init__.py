@@ -94,7 +94,7 @@ def pick_cols(rows, month, labels):
 
 
 def update(force=False, **_):
-    folder = trade.OUT / "cn"
+    folder = trade.folder("cn")
     st = trade.Store("cn")
     DIAG.clear()
     current = int(time.strftime("%Y"))
