@@ -72,7 +72,7 @@ dash.calc('industry_latest', {
 
 (() => {
   const J = window.JG;
-  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gContrib = 'A'; J.state.gGva = 'Q'; J.state.gPc = 'nominal'; J.state.gIndV = 'G'; J.state.gIndF = 'A';
+  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gCompV = 'G'; J.state.gGva = 'Q'; J.state.gPc = 'nominal'; J.state.gIndV = 'G'; J.state.gIndF = 'A';
   const seg = (id, key, attr) => {
     const el = document.getElementById(id); if (!el) return;
     el.addEventListener('click', (e) => {
@@ -85,7 +85,7 @@ dash.calc('industry_latest', {
   seg('g-growth-seg', 'gGrowth', 'g');
   seg('g-level-seg', 'gLevel', 'b');
   seg('g-comp-seg', 'gComp', 'f');
-  seg('g-contrib-seg', 'gContrib', 'f');
+  seg('g-comp-vseg', 'gCompV', 'v');
   seg('g-gva-seg', 'gGva', 'f');
   seg('g-pc-seg', 'gPc', 'p');
   seg('g-ind-vseg', 'gIndV', 'v');
@@ -237,19 +237,19 @@ dash.calc('industry_latest', {
 
   // Chart 4, contributions: BPS's sources of growth, ppt, quarterly or annual; imports drawn with the sign reversed.
   function contribChart() {
-    if (!freq('g-contrib', 'gContrib')) {
-      const qr = quarterly('g-contrib'); if (!qr) return;
+    if (!freq('g-comp', 'gComp')) {
+      const qr = quarterly('g-comp'); if (!qr) return;
       const parts = PARTS.map((p) => ({ p, r: qr(p.code, 'contrib_yoy', p.sign || 1) }));
       const have = new Set(parts[0].r.map((r) => r.date));      // quarters with BPS's sources of growth
-      J.chart('g-contrib', { unit: 'ppt', zero: true, q: true, aria: 'Contributions to real GDP growth, quarterly', series: [
+      J.chart('g-comp', { unit: 'ppt', zero: true, q: true, aria: 'Contributions to real GDP growth, quarterly', series: [
         { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: qr(800, 'real_yoy').filter((r) => have.has(r.date)) }]
         .concat(parts.slice().reverse().map(({ p, r }) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: r }))) });
       return;
     }
-    const rows = annual('g-contrib', true); if (!rows) return;
+    const rows = annual('g-comp', true); if (!rows) return;
     const parts = PARTS.map((p) => ({ p, r: rows(p.code, 'contrib_yoy', 'contrib_ctc', p.sign || 1) }));
     const have = new Set(parts[0].r.map((r) => r.date));      // years with BPS's sources of growth
-    J.chart('g-contrib', { unit: 'ppt', zero: true, a: true, aria: 'Contributions to real GDP growth, annual', series: [
+    J.chart('g-comp', { unit: 'ppt', zero: true, a: true, aria: 'Contributions to real GDP growth, annual', series: [
       { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: rows(800, ['real_yoy', 'contrib_yoy'], 'real_ctc').filter((r) => have.has(r.date)) }]
       .concat(parts.slice().reverse().map(({ p, r }) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: r }))) });
   }
@@ -277,6 +277,27 @@ dash.calc('industry_latest', {
 
   // Chart 2, real GDP and real gross value added at basic prices, % y/y as published (BPS, production side), quarterly or
   // annual; annual YTD: BPS's year-to-date (c-to-c) figures.
+  // Shares view: BPS's published shares of nominal GDP (distribusi), % of GDP; imports drawn below zero, so the parts
+  // net to 100. YTD (calculated): the quarters published so far, each part's value at current prices summed, as % of
+  // nominal GDP summed over the same quarters.
+  function shareChart() {
+    const A = freq('g-comp', 'gComp');
+    const parts = [...PARTS.slice(0, 4), { code: 500, name: 'Change in inventories', color: '#F1A9A0' }, PARTS[4], PARTS[5], { code: 790, name: 'Statistical discrepancy', color: '#495057' }];
+    let rows;
+    if (!A) { const qr = quarterly('g-comp'); if (!qr) return; rows = (p) => qr(p.code, 'share_nominal', p.sign || 1); }
+    else {
+      const ar = annual('g-comp', true); if (!ar) return;
+      const Q = dash.data('id_gdp'), Y = dash.data('id_gdp_annual');
+      const last = Q.data.reduce((m, r) => (r.date > m ? r.date : m), ''), y = last.slice(0, 4);
+      const ds = Y.data.some((r) => r.date.startsWith(y)) ? [] : [...new Set(Q.data.filter((r) => r.date.startsWith(y)).map((r) => r.date))];
+      const tot = (code) => { let s = 0; for (const d of ds) { const r = Q.data.find((x) => x.date === d && +x.code === code), v = r && gnum(r.nominal_level); if (v == null) return null; s += v; } return s; };
+      const g = ds.length ? tot(800) : null;
+      rows = (p) => { const out = ar(p.code, 'share_nominal', null, p.sign || 1), v = g ? tot(p.code) : null; if (v != null) out.push({ date: `${y}-01-01`, v: (v / g) * 100 * (p.sign || 1), h: true, t: `Q1–Q${ds.length} ${y}` }); return out; };
+    }
+    J.chart('g-comp', { unit: '% of GDP', zero: true, q: !A, a: A, aria: `GDP by expenditure, shares of nominal GDP, ${A ? 'annual' : 'quarterly'}`,
+      series: parts.slice().reverse().map((p) => ({ key: `s${p.code}`, name: p.name, color: p.color, bar: true, z: parts.indexOf(p), suf: '%', rows: rows(p) })) });
+  }
+  function expChart() { const v = J.state.gCompV; if (v === 'C') contribChart(); else if (v === 'S') shareChart(); else compChart(); }
   function gvaChart() {
     const A = freq('g-gva', 'gGva');
     const S = [{ code: 99003, name: 'Real GDP', color: BLUE }, { code: 99001, name: 'Real GVA', color: RED }];
@@ -379,9 +400,8 @@ dash.calc('industry_latest', {
     (r) => (r.code === 99003 ? 'gdp' : '')));
 
   J.drawing('g-growth-chart', growthChart);
-  J.drawing('g-comp-chart', compChart);
+  J.drawing('g-comp-chart', expChart);
   J.drawing('g-level-chart', levelChart);
-  J.drawing('g-contrib-chart', contribChart);
   J.drawing('g-gva-chart', gvaChart);
   J.drawing('g-ind-chart', indChart);
   J.drawing('g-pc-chart', pcChart);
