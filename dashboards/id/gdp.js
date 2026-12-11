@@ -131,7 +131,7 @@ dash.calc('industry_latest', {
 
 (() => {
   const J = window.JG;
-  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gCompV = 'G'; J.state.gGva = 'Q'; J.state.gPc = 'nominal'; J.state.gIndV = 'G'; J.state.gIndF = 'A';
+  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gCompV = 'G'; J.state.gGva = 'Q'; J.state.gPc = 'real'; J.state.gIndV = 'G'; J.state.gIndF = 'A';
   const seg = (id, key, attr) => {
     const el = document.getElementById(id); if (!el) return;
     el.addEventListener('click', (e) => {
@@ -455,7 +455,7 @@ dash.calc('industry_latest', {
     const rows = D.data.filter((r) => gnum(r[f]) != null).map((r) => ({ date: `${r.year}-01-01`, v: m === 'usd' ? gnum(r[f]) : gnum(r[f]) / 1000 }));
     J.chart('g-pc', { unit: { nominal: 'Rp mn', real: 'Rp mn, 2010 prices', usd: 'US$' }[m], a: true, aria: 'GDP per capita, annual', series: [
       { key: 'pc', name: { nominal: 'GDP per capita', real: 'Real GDP per capita', usd: 'GDP per capita, US$' }[m], color: m === 'real' ? BLUE : m === 'usd' ? '#1A2564' : RED,
-        dec: m === 'usd' ? 0 : 1, rows }] });
+        dec: m === 'usd' ? 0 : 1, nolegend: true, rows }] });  // one line: the title says which
   }
 
   // A row's published real y/y (dataset id_gdp or id_gdp_industry): all quarters, and its typical range, as in the State
@@ -559,5 +559,6 @@ dash.calc('industry_latest', {
   J.drawing('g-gva-chart', gvaChart);
   J.drawing('g-ind-chart', indChart);
   J.drawing('g-pc-chart', pcChart);
+  J.drawing('g-pc-t', (el) => { el.textContent = J.state.gPc === 'real' ? 'real' : 'nominal'; });  // US$ is nominal too
   J.redrawGdp = () => J.redrawPage('gdp');
 })();
