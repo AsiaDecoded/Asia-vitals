@@ -96,9 +96,13 @@ jobs:
         if: always()
         run: |
           [ -f run_report.txt ] || echo "pipeline did not produce a report (crashed before the end)" > run_report.txt
-          mkdir -p /tmp/rr && cp run_report.txt /tmp/rr/ && cd /tmp/rr
+          # wiring checks and failure streaks (pipeline/tools/consistency.py): ACTION lines the daily refresh passes on
+          { git fetch -q origin run-reports && git show FETCH_HEAD:failures.json > /tmp/failures.json; } 2>/dev/null || echo '{}' > /tmp/failures.json
+          python -I pipeline/tools/consistency.py --streak /tmp/failures.json run_report.txt > /tmp/act.txt || echo "ACTION: consistency check crashed" > /tmp/act.txt
+          if [ -s /tmp/act.txt ]; then { echo "checks:"; sed 's/^/   /' /tmp/act.txt; } >> run_report.txt; fi
+          mkdir -p /tmp/rr && cp run_report.txt /tmp/failures.json /tmp/rr/ && cd /tmp/rr
           git init -q && git config user.name "asia-vitals bot" && git config user.email "actions@users.noreply.github.com"
-          git add run_report.txt && git commit -qm "Run report ${{ github.run_id }}"
+          git add run_report.txt failures.json && git commit -qm "Run report ${{ github.run_id }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/run-reports
 
       - name: Flag failed sources
