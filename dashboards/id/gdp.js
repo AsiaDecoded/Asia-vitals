@@ -236,22 +236,44 @@ dash.calc('industry_latest', {
   const freq = (id, key) => { const A = J.state[key] !== 'Q'; document.getElementById(id).dataset.start = A ? '2010-01-01' : '2015-01-01'; return A; };
 
   // Chart 4, contributions: BPS's sources of growth, ppt, quarterly or annual; imports drawn with the sign reversed.
+  // Contribution view: BPS's sources of growth (ppt) for household, NPISH and government consumption and fixed
+  // investment. Net exports (calculated) = BPS's exports contribution less its imports contribution. Statistical
+  // discrepancy (calculated; BPS publishes no contribution): its change at 2010 prices over a year divided by GDP a year
+  // earlier, the same definition BPS uses. Change in inventories has no contribution, so the bars miss that item.
   function contribChart() {
-    if (!freq('g-comp', 'gComp')) {
-      const qr = quarterly('g-comp'); if (!qr) return;
-      const parts = PARTS.map((p) => ({ p, r: qr(p.code, 'contrib_yoy', p.sign || 1) }));
-      const have = new Set(parts[0].r.map((r) => r.date));      // quarters with BPS's sources of growth
-      J.chart('g-comp', { unit: 'ppt', zero: true, q: true, aria: 'Contributions to real GDP growth, quarterly', series: [
-        { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: qr(800, 'real_yoy').filter((r) => have.has(r.date)) }]
-        .concat(parts.slice().reverse().map(({ p, r }) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: r }))) });
-      return;
-    }
-    const rows = annual('g-comp', true); if (!rows) return;
-    const parts = PARTS.map((p) => ({ p, r: rows(p.code, 'contrib_yoy', 'contrib_ctc', p.sign || 1) }));
-    const have = new Set(parts[0].r.map((r) => r.date));      // years with BPS's sources of growth
-    J.chart('g-comp', { unit: 'ppt', zero: true, a: true, aria: 'Contributions to real GDP growth, annual', series: [
-      { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: rows(800, ['real_yoy', 'contrib_yoy'], 'real_ctc').filter((r) => have.has(r.date)) }]
-      .concat(parts.slice().reverse().map(({ p, r }) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: r }))) });
+    const A = freq('g-comp', 'gComp');
+    const r = A ? annual('g-comp', true) : quarterly('g-comp'); if (!r) return;
+    const D = dash.data(A ? 'id_gdp_annual' : 'id_gdp'), Q = dash.data('id_gdp');
+    const lv = (Dx) => { const m = new Map(); Dx.data.forEach((x) => { const v = gnum(x.real_level); if (v != null) m.set(`${+x.code}|${x.date}`, v); }); return m; };
+    const back = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
+    const pub = (code) => (A ? r(code, 'contrib_yoy', 'contrib_ctc') : r(code, 'contrib_yoy'));
+    const disc = () => {
+      const m = lv(D), out = [];
+      [...new Set(D.data.map((x) => x.date))].sort().forEach((d) => {
+        const a = m.get(`790|${d}`), b = m.get(`790|${back(d)}`), g = m.get(`800|${back(d)}`);
+        if (a != null && b != null && g) out.push({ date: d, v: ((a - b) / g) * 100 });
+      });
+      if (A) {    // YTD: the quarters of the year in progress summed
+        const qm = lv(Q), last = Q.data.reduce((x, y) => (y.date > x ? y.date : x), ''), y = last.slice(0, 4);
+        if (!out.some((x) => x.date.startsWith(y))) {
+          const ds = [...new Set(Q.data.filter((x) => x.date.startsWith(y)).map((x) => x.date))];
+          const s = (c, f) => ds.reduce((t, d) => (t == null || qm.get(`${c}|${f(d)}`) == null ? null : t + qm.get(`${c}|${f(d)}`)), 0);
+          const a = s(790, (d) => d), b = s(790, back), g = s(800, back);
+          if (a != null && b != null && g) out.push({ date: `${y}-01-01`, v: ((a - b) / g) * 100, h: true, t: `Q1–Q${ds.length} ${y}` });
+        }
+      }
+      return out;
+    };
+    const ex = pub(600), im = new Map(pub(700).map((x) => [x.date, x.v]));
+    const nx = ex.filter((x) => im.has(x.date)).map((x) => ({ ...x, v: x.v - im.get(x.date) }));
+    const parts = [...PARTS.slice(0, 4).map((p) => ({ p, r: pub(p.code) })),
+      { p: { code: 'nx', name: 'Net exports', color: '#0C84FF' }, r: nx },
+      { p: { code: 790, name: 'Statistical discrepancy', color: '#495057' }, r: disc() }];
+    const have = new Set(parts[0].r.map((x) => x.date));      // periods with BPS's sources of growth
+    const gdp = A ? r(800, ['real_yoy', 'contrib_yoy'], 'real_ctc') : r(800, 'real_yoy');
+    J.chart('g-comp', { unit: 'ppt', zero: true, q: !A, a: A, aria: `Contributions to real GDP growth, ${A ? 'annual' : 'quarterly'}`, series: [
+      { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: gdp.filter((x) => have.has(x.date)) }]
+      .concat(parts.slice().reverse().map(({ p, r: rr }, i) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: parts.length - 1 - i, suf: ' ppt', rows: rr.filter((x) => have.has(x.date)) }))) });
   }
 
   // Chart 3, real growth of GDP and its main expenditure components, % y/y as published (laju pertumbuhan).
