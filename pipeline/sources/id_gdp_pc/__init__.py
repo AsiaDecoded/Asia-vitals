@@ -6,7 +6,7 @@
       thousand; the release: Rp83.7 million).
   US$: table 7 (PDB Per Kapita Indonesia) of BPS's annual GDP press release each February ("Ekonomi Indonesia Tahun ...
       Tumbuh ..." / "... Triwulan IV ..."): current-price GDP per capita in US$ for the latest three years; the newest
-      release gives each year's figure. Releases are found by keyword, and by release year for Feb 2016 to Feb 2021.
+      release gives each year's figure. Releases from Feb 2020 are found by keyword; Feb 2017 to Feb 2019 by release id. US$ from 2014.
       Release texts kept in raw/id/gdp_pc/ so later runs download only new releases.
 
 Writes data/id/gdp/id_gdp_pc.csv (year, rp_current, rp_constant, usd, usd_release) and data/id/gdp_pc/long.csv,
@@ -77,8 +77,6 @@ def usd_rows(warnings):
     rel = {}
     paths = [f"list/model/pressrelease/domain/0000/lang/ind/keyword/{kw.replace(' ', '%20')}"
              for kw in ("ekonomi indonesia tahun", "ekonomi indonesia", "pertumbuhan ekonomi indonesia", "produk domestik bruto")]
-    # releases Feb 2016 to Feb 2021 (US$ for 2013-2020), listed by release year; titles then were "Ekonomi Indonesia 2017 Tumbuh ..."
-    paths += [f"list/model/pressrelease/domain/0000/lang/ind/year/{y}/keyword/ekonomi%20indonesia" for y in range(2016, 2022)]
     for path in paths:
         try:
             found = bps.rows(path)
@@ -88,6 +86,18 @@ def usd_rows(warnings):
         for r in found:
             if TITLE.search(r.get("title") or "") and (r.get("rl_date") or "")[5:7] in ("01", "02", "03"):
                 rel[r.get("brs_id")] = r
+    # Feb 2017-Feb 2019 releases are not in the WebAPI lists; fetched by id (bps.go.id/pressrelease/2017/02/06/1363, 2018/02/05/1519, 2019/02/06/1619)
+    for bid in ("1363", "1519", "1619"):
+        if bid in rel:
+            continue
+        try:
+            d = bps.call(f"view/model/pressrelease/domain/0000/lang/ind/id/{bid}").get("data") or {}
+            if isinstance(d, dict) and d.get("pdf"):
+                rel[bid] = {"brs_id": bid, "rl_date": d.get("rl_date"), "title": d.get("title"), "pdf": d["pdf"]}
+            else:
+                warnings.append(f"release {bid}: view call gave no PDF link")
+        except RuntimeError as e:
+            warnings.append(f"release {bid}: view call failed: {str(e)[:160]}")
     warnings.append("annual GDP releases found: " + ", ".join(sorted((r.get("rl_date") or "")[:7] for r in rel.values())))
     out = {}
     for r in sorted(rel.values(), key=lambda r: r.get("rl_date") or ""):  # newest last: it replaces earlier figures
