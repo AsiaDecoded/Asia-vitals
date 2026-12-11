@@ -116,18 +116,6 @@ dash.calc('components_latest', {
   },
 });
 
-dash.calc('industry_latest', {
-  title: 'Industries, latest quarter',
-  description: 'GDP by industry in the latest quarter: the 17 categories, taxes less subsidies on products and GDP, with published real growth, share of nominal GDP and contribution to GDP y/y.',
-  inputs: ['id_gdp_industry'],
-  fn: (id_gdp_industry) => {
-    const last = id_gdp_industry.reduce((m, r) => (r.date > m ? r.date : m), '');
-    const n = (v) => (v === '' ? null : Number(v));
-    return id_gdp_industry.filter((r) => r.date === last && Number(r.level) <= 1).sort((x, y) => Number(x.order) - Number(y.order))
-      .map((r) => ({ component: r.component, code: Number(r.code), date: r.date, real_yoy: n(r.real_yoy), real_qoq: n(r.real_qoq),
-        share_nominal: n(r.share_nominal), contrib_yoy: n(r.contrib_yoy) }));
-  },
-});
 
 (() => {
   const J = window.JG;
@@ -591,7 +579,6 @@ dash.calc('industry_latest', {
 
   // Table titles' quarter and the tables' rows
   J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date).split(' ')[0] : ''; });
-  J.drawing('g-ind-q', (el) => { const I = dash.data('industry_latest'); el.textContent = I.status === 'ok' && I.data.length ? qlab(I.data[0].date) : 'latest quarter'; });
   J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'latest', 'rng', 'share_4q', 'contrib_4q'],
     (r) => (r.code === 800 ? 'gdp' : r.src === 'id_gdp_industry' ? '' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
 
