@@ -611,7 +611,7 @@
           if (d3.range(kmin, 13).some((k) => span % k === 0 && k < span)) { if (f > F) start = `${f}-01-01`; break; }
         }
       }
-      if (cardEl) cardEl.dataset.start = start; }
+      J.startOver['e-imp'] = start; }
     const total = { key: 'total', name: 'Total', color: NAVY, top: true, suf: '%', rows: sm(rows.total) };
     if (mode === 's') {
       chart('e-imp', { off: 'e-imp', unit: `% of total import ${what}${out}`, zero: true, cap: 100, a: A, aria: `Shares of import ${what} by use of goods`,

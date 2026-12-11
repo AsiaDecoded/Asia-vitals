@@ -233,7 +233,7 @@ dash.calc('industry_latest', {
     J.state.annual[id] = false;
     return (code, f, sign = 1) => D.data.filter((r) => +r.code === code && gnum(r[f]) != null).map((r) => ({ date: r.date, v: gnum(r[f]) * sign })).sort(byDate);
   }
-  const freq = (id, key) => { const A = J.state[key] !== 'Q'; document.getElementById(id).dataset.start = A ? '2010-01-01' : '2015-01-01'; return A; };
+  const freq = (id, key) => { const A = J.state[key] !== 'Q'; J.startOver[id] = A ? '2010-01-01' : '2015-01-01'; return A; };
 
   // Chart 4, contributions: BPS's sources of growth, ppt, quarterly or annual; imports drawn with the sign reversed.
   // Contribution view: BPS's sources of growth (ppt) for household, NPISH and government consumption and fixed

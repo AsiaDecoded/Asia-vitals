@@ -17,6 +17,7 @@ window.JG = {
   },
   // A start date set by a chart's code (annual charts start at the first year), kept here rather than on the card.
   startAt: {},
+  startOver: {},   // opening window set by a script (a toggle), in place of the card's data-start
   qLabel(d) {
     const m = Number(d.slice(5, 7));
     return ({ 1: 'Jan–Mar', 4: 'Apr–Jun', 7: 'Jul–Sep', 10: 'Oct–Dec' })[m] + ' ' + d.slice(0, 4);
@@ -41,7 +42,7 @@ window.JG = {
     let lo, hi;
     if (this.range[id]) [lo, hi] = this.range[id];
     else {
-      const cd = document.getElementById(id), st = (cd && cd.dataset.start) || this.startAt[id] || this.defStart;
+      const cd = document.getElementById(id), st = this.startOver[id] || (cd && cd.dataset.start) || this.startAt[id] || this.defStart;
       const k = rows.findIndex((r) => r.date >= st);
       lo = n > 0 && k > 0 ? k / n : 0; hi = 1;
       const card = document.getElementById(id), sl = card && card._slider;
