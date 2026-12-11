@@ -87,23 +87,30 @@ dash.calc('gdp_latest', {
 });
 
 dash.calc('components_latest', {
-  title: 'Expenditure components, latest quarter',
-  description: 'Every expenditure row in the latest quarter: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated).',
-  inputs: ['id_gdp'],
-  fn: (id_gdp) => {
+  title: 'GDP by industry and expenditure, latest quarter',
+  description: 'The industry rows (17 categories, gross value added, taxes less subsidies; src id_gdp_industry), then every expenditure row (src id_gdp), latest quarter: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated).',
+  inputs: ['id_gdp', 'id_gdp_industry'],
+  fn: (id_gdp, id_gdp_industry) => {
     const last = id_gdp.reduce((m, r) => (r.date > m ? r.date : m), '');
     const n = (v) => (v === '' ? null : Number(v));
     // share of nominal GDP as a 4-quarter moving average (calculated): mean of BPS's published shares in the latest 4 quarters
     const q4 = Array.from(new Set(id_gdp.map((r) => r.date))).sort().slice(-4);
     // contribution to GDP y/y likewise: mean of BPS's published contributions in the latest 4 quarters
-    const ma4 = (code, f = 'share_nominal') => { const v = q4.map((d) => id_gdp.find((r) => r.date === d && r.code === code)).map((r) => (r ? n(r[f]) : null));
+    const ma4 = (code, f = 'share_nominal', D = id_gdp) => { const v = q4.map((d) => D.find((r) => r.date === d && r.code === code)).map((r) => (r ? n(r[f]) : null));
       return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0) / 4; };
-    return id_gdp.filter((r) => r.date === last).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
-      component: r.component, code: Number(r.code), level: Number(r.level), date: r.date,
+    // GDP by industry first (the 17 categories, gross value added, taxes less subsidies on products; BPS order; its
+    // own GDP row left out), then GDP by expenditure
+    const ind = id_gdp_industry.filter((r) => r.date === last && Number(r.level) === 1).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
+      component: r.component, code: Number(r.code), level: 1, date: r.date, src: 'id_gdp_industry',
+      real_yoy: n(r.real_yoy), share_nominal: n(r.share_nominal), share_4q: ma4(r.code, 'share_nominal', id_gdp_industry),
+      contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy', id_gdp_industry),
+    }));
+    return ind.concat(id_gdp.filter((r) => r.date === last).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
+      component: r.component, code: Number(r.code), level: Number(r.level), date: r.date, src: 'id_gdp',
       real_level_trn: r.real_level === '' ? null : Math.round(Number(r.real_level) / 100) / 10,
       real_qoq: n(r.real_qoq), real_yoy: n(r.real_yoy), deflator_yoy: n(r.deflator_yoy),
       share_nominal: n(r.share_nominal), share_4q: ma4(r.code), contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy'),
-    }));
+    })));
   },
 });
 
@@ -449,10 +456,10 @@ dash.calc('industry_latest', {
         dec: m === 'usd' ? 0 : 1, rows }] });
   }
 
-  // Sparkline in a table row: the row's published real y/y over the latest 12 quarters (dataset id_gdp), own vertical
+  // Sparkline in a table row: the row's published real y/y over the latest 12 quarters (dataset id_gdp or id_gdp_industry), own vertical
   // scale, zero line where it falls inside, latest quarter as a red dot; hover gives the quarter and value.
   function spark(td, id, r) {
-    const G = dash.data('id_gdp'); if (G.status !== 'ok') return;
+    const G = dash.data(r.src || 'id_gdp'); if (G.status !== 'ok') return;
     const pts = G.data.filter((x) => Number(x.code) === r.code && x.real_yoy !== '').map((x) => ({ d: x.date, v: Number(x.real_yoy) }))
       .sort((a, b) => (a.d < b.d ? -1 : 1)).slice(-12);
     if (pts.length < 2) return;
@@ -503,9 +510,7 @@ dash.calc('industry_latest', {
   J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date).split(' ')[0] : ''; });
   J.drawing('g-ind-q', (el) => { const I = dash.data('industry_latest'); el.textContent = I.status === 'ok' && I.data.length ? qlab(I.data[0].date) : 'latest quarter'; });
   J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'real_yoy', 'share_4q', 'contrib_4q'],
-    (r) => (r.code === 800 ? 'gdp' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
-  J.drawing('g-ind-table', () => table('g-ind-table', 'industry_latest', ['component', 'real_qoq', 'real_yoy', 'share_nominal', 'contrib_yoy'],
-    (r) => (r.code === 99003 ? 'gdp' : '')));
+    (r) => (r.code === 800 ? 'gdp' : r.src === 'id_gdp_industry' ? '' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
 
   J.drawing('g-growth-chart', growthChart);
   J.drawing('g-comp-chart', expChart);
