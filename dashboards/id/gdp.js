@@ -456,18 +456,29 @@ dash.calc('industry_latest', {
         dec: m === 'usd' ? 0 : 1, rows }] });
   }
 
-  // Sparkline in a table row: the row's published real y/y over the latest 12 quarters (dataset id_gdp or id_gdp_industry), own vertical
-  // scale, zero line where it falls inside, latest quarter as a red dot; hover gives the quarter and value.
+  // A row's published real y/y (dataset id_gdp or id_gdp_industry): all quarters, and its typical range, as in the State
+  // of the economy tables: the 15th to 85th percentile of the prints in the 10 years (40 quarters) before the latest
+  // print, the latest left out; none with fewer than 8 prints.
+  function hist(r) {
+    const G = dash.data(r.src || 'id_gdp'); if (G.status !== 'ok') return null;
+    const all = G.data.filter((x) => Number(x.code) === r.code && x.real_yoy !== '').map((x) => ({ d: x.date, v: Number(x.real_yoy) }))
+      .sort((a, b) => (a.d < b.d ? -1 : 1));
+    const base = all.slice(Math.max(0, all.length - 41), -1).map((p) => p.v).sort(d3.ascending);
+    return { pts: all.slice(-12), band: base.length >= 8 ? [d3.quantileSorted(base, 0.15), d3.quantileSorted(base, 0.85)] : null };
+  }
+
+  // Sparkline in a table row: the latest 12 quarters, own vertical scale holding the line and the typical range (grey
+  // band), zero line where it falls inside, latest quarter as a red dot; hover gives the quarter and value.
   function spark(td, id, r) {
-    const G = dash.data(r.src || 'id_gdp'); if (G.status !== 'ok') return;
-    const pts = G.data.filter((x) => Number(x.code) === r.code && x.real_yoy !== '').map((x) => ({ d: x.date, v: Number(x.real_yoy) }))
-      .sort((a, b) => (a.d < b.d ? -1 : 1)).slice(-12);
+    const h = hist(r); if (!h) return;
+    const pts = h.pts, band = h.band;
     if (pts.length < 2) return;
     const W = 120, H = 24, P = 3, NS = 'http://www.w3.org/2000/svg';
     const mk = (t, a) => { const e = document.createElementNS(NS, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
-    let [lo, hi] = d3.extent(pts, (p) => p.v); if (hi === lo) { lo -= 1; hi += 1; }
+    let [lo, hi] = d3.extent(pts.map((p) => p.v).concat(band || [])); if (hi === lo) { lo -= 1; hi += 1; }
     const x = (i) => P + (i * (W - 2 * P)) / (pts.length - 1), y = d3.scaleLinear().domain([lo, hi]).range([H - P, P]);
     const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${r.component}, real y/y, last ${pts.length} quarters` });
+    if (band) svg.appendChild(mk('rect', { x: P, width: W - 2 * P, y: y(band[1]), height: Math.max(1, y(band[0]) - y(band[1])), fill: '#ADB5BD', 'fill-opacity': 0.35 }));
     if (lo < 0 && hi > 0) svg.appendChild(mk('line', { x1: P, x2: W - P, y1: y(0), y2: y(0), stroke: '#ADB5BD', 'stroke-width': 0.75 }));
     svg.appendChild(mk('path', { d: pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: '#0C84FF', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
     svg.appendChild(mk('circle', { cx: x(pts.length - 1), cy: y(pts[pts.length - 1].v), r: 2.5, fill: '#BD1B21' }));
@@ -518,6 +529,7 @@ dash.calc('industry_latest', {
         const td = tr.insertCell();
         if (c2 === 'component') { td.textContent = r.component; return; }
         if (c2 === 'spark') { td.className = 'm-sp'; if (r.real_yoy != null) spark(td, id, r); return; }  // no line where BPS gives no latest y/y (inventories, discrepancy)
+        if (c2 === 'rng') { const h = r.real_yoy != null ? hist(r) : null; td.textContent = h && h.band ? `${J.f1(h.band[0])} to ${J.f1(h.band[1])}` : ''; return; }
         const v = r[c2];
         const t = v == null ? '' : (c2 === 'real_level_trn' ? d3.format(',.1f')(v) : J.f1(v));
         td.textContent = t === '-0.0' ? '0.0' : t;
@@ -529,7 +541,7 @@ dash.calc('industry_latest', {
   // Table titles' quarter and the tables' rows
   J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date).split(' ')[0] : ''; });
   J.drawing('g-ind-q', (el) => { const I = dash.data('industry_latest'); el.textContent = I.status === 'ok' && I.data.length ? qlab(I.data[0].date) : 'latest quarter'; });
-  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'real_yoy', 'share_4q', 'contrib_4q'],
+  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'real_yoy', 'rng', 'share_4q', 'contrib_4q'],
     (r) => (r.code === 800 ? 'gdp' : r.src === 'id_gdp_industry' ? '' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
 
   J.drawing('g-growth-chart', growthChart);
