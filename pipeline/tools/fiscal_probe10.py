@@ -1,6 +1,7 @@
 """Probe (11 Dec 2026): every monthly APBN KiTa book (Kinerja dan Fakta), 2018-2025, text kept, for the monthly
 revenue and spending items chart (income tax, commodity taxes, indirect taxes, salaries, energy and non-energy
-subsidies). Newsletters, quarterly bulletins and press-conference decks are skipped.
+subsidies). Text kept twice: <name>.txt.gz (layout, for tables) and <name>.flow.txt.gz (reading order,
+for prose). Newsletters, quarterly bulletins and press-conference decks are skipped.
 
 Usage: python -I pipeline/tools/fiscal_probe10.py OUTDIR
 """
@@ -43,11 +44,13 @@ def get(url, data=None, timeout=180, tries=3):
     raise RuntimeError(f"{type(err).__name__}: {err}")
 
 
-def pdftext(b):
+def pdftext(b, mode="-layout"):
+    # -layout keeps table columns aligned; reading order (no flag) keeps two-column prose in sequence
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(b)
         f.flush()
-        return subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True).stdout.decode("utf-8", "replace")
+        args = ["pdftotext"] + ([mode] if mode else []) + [f.name, "-"]
+        return subprocess.run(args, capture_output=True).stdout.decode("utf-8", "replace")
 
 
 API = "https://media.kemenkeu.go.id/SinglePage/Filter"
@@ -84,6 +87,8 @@ for it in index:
         t = pdftext(b)
         with gzip.open(OUT / f"{name}.txt.gz", "wt") as fh:
             fh.write(t)
+        with gzip.open(OUT / f"{name}.flow.txt.gz", "wt") as fh:
+            fh.write(pdftext(b, None))
         it.update(name=name, bytes=len(b), lines=len(t.splitlines()))
         log(key, name, len(b), "lines", it["lines"], it["title"])
     except Exception as e:  # noqa: BLE001
