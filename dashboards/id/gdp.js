@@ -306,7 +306,7 @@ dash.calc('industry_latest', {
         const L = tp.getTotalLength(), a = tp.getPointAtLength(L * 0.45), c = tp.getPointAtLength(L * 0.55);
         const ang = Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI, m = tp.getPointAtLength(L * 0.5);
         const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${ang}) translate(0,-10)`);
+        t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${ang}) translate(0,-8)`);
         t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#BD1B21'); t.setAttribute('class', 'g-lbl-svg');
         t.textContent = lbl.textContent; svg.appendChild(t);
       }
