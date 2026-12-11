@@ -284,7 +284,7 @@ dash.calc('industry_latest', {
     const rows = annual('g-level', false); if (!rows) return;
     const real = J.state.gLevel === 'real';
     J.chart('g-level', { unit: real ? "Rp '000 trn, 2010 prices" : "Rp '000 trn", a: true, aria: 'GDP level, Rp thousand trillion a year', series: [
-      { key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: real ? BLUE : RED, dec: 1, nolegend: true,  // one line: the title says which
+      { key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: RED, dec: 1, nolegend: true,  // one line: the title says which
         rows: rows(800, real ? 'real_level' : 'nominal_level').map((r) => ({ date: r.date, v: r.v / 1e6 })) }] });
   }
 
@@ -454,7 +454,7 @@ dash.calc('industry_latest', {
     const m = J.state.gPc, f = { nominal: 'rp_current', real: 'rp_constant', usd: 'usd' }[m];
     const rows = D.data.filter((r) => gnum(r[f]) != null).map((r) => ({ date: `${r.year}-01-01`, v: m === 'usd' ? gnum(r[f]) : gnum(r[f]) / 1000 }));
     J.chart('g-pc', { unit: { nominal: 'Rp mn', real: 'Rp mn, 2010 prices', usd: 'US$' }[m], a: true, aria: 'GDP per capita, annual', series: [
-      { key: 'pc', name: { nominal: 'GDP per capita', real: 'Real GDP per capita', usd: 'GDP per capita, US$' }[m], color: m === 'real' ? BLUE : m === 'usd' ? '#1A2564' : RED,
+      { key: 'pc', name: { nominal: 'GDP per capita', real: 'Real GDP per capita', usd: 'GDP per capita, US$' }[m], color: RED,
         dec: m === 'usd' ? 0 : 1, nolegend: true, rows }] });  // one line: the title says which
   }
 
