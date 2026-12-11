@@ -1,7 +1,7 @@
 name: BPS (Indonesia) discovery
 
 # One-off helper: probes BPS, Bank Indonesia SEKI and Satu Data for Indonesian price data
-# and saves the raw responses to the "discovery" branch, under discovery/bps75 (APBN KiTa monthly books 2018-2025, every month; bps74 GDP per capita, second pass: PDRB table, static tables, annual GDP releases; bps72 rerun; bps73 GDP per capita; annual GDP growth 2013-2017; bps72 monthly budget outturn: DJPb I-Account statements, APBN KiTa monthly books; bps71 domestic tourist trips, variables 1189 and 2201; bps70 US Treasury 10-year and New York Fed target range, SSKI Table 14 equity flows, reserves releases for import cover; bps69 Federal Reserve target range: FRED and New York Fed; bps68 imports by use, page images for Nov-Dec 2006; bps67 imports by use, second pass; bps66 imports by use from Indikator Ekonomi bulletins; bps65 page images, 1991-92 yearbooks; bps64 yearbooks 1995-2004; bps63 yearbooks, export volumes before 2000; bps62 annual import volume tables; bps61 bulletins and annual tables to check CEIC volumes; bps60 trade volumes before 2012; bps59 trade by partner before 2005, BPS tables; bps58 External tab: SEKI V workbooks; bps57 10-year yield and monthly reserves; bps51 macro table: BoP, reserves, external debt, yields; bps50 WPI and PPI by sector and stage; bps49 BPS trade releases, imports by use; bps48 SEKI imports by use; bps47 SEKI money and loans; bps46 production and activity; bps45 unemployment history; bps44 Sakernas wages; bps43 Kemnaker layoffs; bps42 BI survey reports by month, Kemnaker API; bps41 BI consumer and retail sales surveys; bps40 SEKI I.10 layout; bps39 consumption indicators round 2; bps38 consumption indicators; bps37 policy rates; bps36 foreign portfolio flows; bps35 Yahoo ^JKSE; bps34 SEKI III stock market; 10-year yield round 2; 10-year yield; USD/IDR; QPSD and early SUSPI; long-run debt; DJPPR web API; DJPPR SUSPI page; SUSPI files; official government debt; government debt; original budget laws; WDI metadata and GDP, IMF fiscal series; bps14 fiscal round 8, APBN KiTa list and PDFs; bps7-13 fiscal, bps6 GDP and trade).
+# and saves the raw responses to the "discovery" branch, under discovery/bps76 (OCR of quarter-end APBN KiTa books 2018-2024; bps75 monthly books; bps74 GDP per capita, second pass: PDRB table, static tables, annual GDP releases; bps72 rerun; bps73 GDP per capita; annual GDP growth 2013-2017; bps72 monthly budget outturn: DJPb I-Account statements, APBN KiTa monthly books; bps71 domestic tourist trips, variables 1189 and 2201; bps70 US Treasury 10-year and New York Fed target range, SSKI Table 14 equity flows, reserves releases for import cover; bps69 Federal Reserve target range: FRED and New York Fed; bps68 imports by use, page images for Nov-Dec 2006; bps67 imports by use, second pass; bps66 imports by use from Indikator Ekonomi bulletins; bps65 page images, 1991-92 yearbooks; bps64 yearbooks 1995-2004; bps63 yearbooks, export volumes before 2000; bps62 annual import volume tables; bps61 bulletins and annual tables to check CEIC volumes; bps60 trade volumes before 2012; bps59 trade by partner before 2005, BPS tables; bps58 External tab: SEKI V workbooks; bps57 10-year yield and monthly reserves; bps51 macro table: BoP, reserves, external debt, yields; bps50 WPI and PPI by sector and stage; bps49 BPS trade releases, imports by use; bps48 SEKI imports by use; bps47 SEKI money and loans; bps46 production and activity; bps45 unemployment history; bps44 Sakernas wages; bps43 Kemnaker layoffs; bps42 BI survey reports by month, Kemnaker API; bps41 BI consumer and retail sales surveys; bps40 SEKI I.10 layout; bps39 consumption indicators round 2; bps38 consumption indicators; bps37 policy rates; bps36 foreign portfolio flows; bps35 Yahoo ^JKSE; bps34 SEKI III stock market; 10-year yield round 2; 10-year yield; USD/IDR; QPSD and early SUSPI; long-run debt; DJPPR web API; DJPPR SUSPI page; SUSPI files; official government debt; government debt; original budget laws; WDI metadata and GDP, IMF fiscal series; bps14 fiscal round 8, APBN KiTa list and PDFs; bps7-13 fiscal, bps6 GDP and trade).
 on:
   workflow_dispatch:
   push:
@@ -53,17 +53,17 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install tools
-        run: sudo apt-get install -y -qq poppler-utils && pip install -q xlrd openpyxl yfinance
+        run: sudo apt-get install -y -qq poppler-utils tesseract-ocr && pip install -q xlrd openpyxl yfinance
       - name: Probe the sources
         run: |
-          timeout 45m python -I -u pipeline/tools/fiscal_probe10.py discovery/bps75 || true
+          timeout 50m python -I -u pipeline/tools/fiscal_probe11.py discovery/bps76 || true
         env:
           BPS_KEY: ${{ secrets.BPS_KEY }}
       - name: Push results to the discovery branch
@@ -77,7 +77,7 @@ jobs:
           else
             git checkout --orphan discovery && git rm -rf --quiet --cached .
           fi
-          mkdir -p discovery && for d in bps75; do rm -rf discovery/$d && cp -r /tmp/discovery/$d discovery/; done
-          git add discovery/bps75
+          mkdir -p discovery && for d in bps76; do rm -rf discovery/$d && cp -r /tmp/discovery/$d discovery/; done
+          git add discovery/bps76
           git commit -m "BPS discovery"
           git push origin discovery
