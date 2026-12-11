@@ -1,5 +1,8 @@
 == id_gdp_pc
    2010..2025: 2025 Rp83747.73 thousand (current), Rp47744.98 thousand (2010 prices), US$5083.4; US$ from 2017
+   warning: release 1363: view call failed: BPS WebAPI view/model/pressrelease/domain/0000/lang/ind/id/1363: HTTP Error 404: Not Found
+   warning: release 1519: view call failed: BPS WebAPI view/model/pressrelease/domain/0000/lang/ind/id/1519: HTTP Error 404: Not Found
+   warning: release 1619: view call failed: BPS WebAPI view/model/pressrelease/domain/0000/lang/ind/id/1619: HTTP Error 404: Not Found
    warning: annual GDP releases found: 2020-02, 2021-02, 2022-02, 2023-02, 2024-02, 2025-02, 2026-02
    warning: US$ 2018: 3927.2 (2020-02-05) revised to 3927.3 (2021-02-05)
    warning: US$ 2019: 4174.9 (2020-02-05) revised to 4174.5 (2021-02-05)
