@@ -490,24 +490,28 @@ dash.calc('industry_latest', {
     if (bad(C)) { tb.replaceChildren(); const td = tb.insertRow().insertCell(); td.colSpan = cols.length; J.fail(td); return; }
     if (C.status !== 'ok') return;
     tb.replaceChildren();
-    // the industry rows sit under a collapsible "Industry" heading row (open by default; the state survives redraws)
-    const indRows = [];
-    let grp = null;
+    // collapsible heading rows: "Industry" over the industry rows (to taxes less subsidies) and "Expenditure" over the
+    // expenditure rows after GDP; open by default, the state survives redraws
+    const open = (J.gGrpOpen = J.gGrpOpen || { ind: true, exp: true });
+    const grpOf = (r) => (r.src === 'id_gdp_industry' ? 'ind' : r.code === 800 ? null : 'exp');
+    const rowsOf = { ind: [], exp: [] }, made = {};
     C.data.forEach((r) => {
-      if (r.src === 'id_gdp_industry' && !grp) {
-        grp = tb.insertRow(); grp.className = 'g-grp';
-        const td = grp.insertCell(); td.colSpan = cols.length;
+      const g = grpOf(r);
+      if (g && !made[g]) {
+        made[g] = true;
+        const hr = tb.insertRow(); hr.className = 'g-grp';
+        const td = hr.insertCell(); td.colSpan = cols.length;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'g-grp-btn';
-        b.setAttribute('aria-expanded', String(J.gIndOpen !== false));
-        b.innerHTML = '<span class="g-grp-arr" aria-hidden="true"></span>Industry';
+        b.setAttribute('aria-expanded', String(open[g]));
+        b.innerHTML = `<span class="g-grp-arr" aria-hidden="true"></span>${g === 'ind' ? 'Industry' : 'Expenditure'}`;
         b.addEventListener('click', () => {
-          J.gIndOpen = J.gIndOpen === false; b.setAttribute('aria-expanded', String(J.gIndOpen));
-          indRows.forEach((x) => { x.style.visibility = J.gIndOpen ? '' : 'collapse'; });  // collapse keeps the column widths
+          open[g] = !open[g]; b.setAttribute('aria-expanded', String(open[g]));
+          rowsOf[g].forEach((x) => { x.style.visibility = open[g] ? '' : 'collapse'; });  // collapse keeps the column widths
         });
         td.appendChild(b);
       }
       const tr = tb.insertRow();
-      if (r.src === 'id_gdp_industry') { indRows.push(tr); if (J.gIndOpen === false) tr.style.visibility = 'collapse'; }
+      if (g) { rowsOf[g].push(tr); if (!open[g]) tr.style.visibility = 'collapse'; }
       tr.dataset.key = String(r.code);
       const c = cls(r); if (c) tr.className = c;
       cols.forEach((c2) => {
