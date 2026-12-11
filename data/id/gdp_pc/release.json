@@ -1,0 +1,24 @@
+{
+ "code": "P2025-9e7a71",
+ "label": "2025",
+ "latest": "2025",
+ "processed_at": "2026-12-11T00:52:52Z",
+ "rows": 16,
+ "warnings": [
+  "US$ 2020: 3934.5 (2022-02-07) revised to 3935.8 (2023-02-06)",
+  "US$ 2021: 4349.5 (2022-02-07) revised to 4351.0 (2023-02-06)",
+  "US$ 2021: 4351.0 (2023-02-06) revised to 4351.1 (2024-02-05)",
+  "US$ 2022: 4783.9 (2023-02-06) revised to 4784.9 (2024-02-05)",
+  "US$ 2022: 4784.9 (2024-02-05) revised to 4785.0 (2025-02-05)",
+  "2021: release says Rp62.2 million, variable 288 Rp62259.1 thousand (revised since)"
+ ],
+ "fingerprint": "9e7a71ccb2cef329",
+ "long_rows": 39,
+ "var_updated": "2026-02-19 10:24:55",
+ "history": [
+  {
+   "code": "P2025-9e7a71",
+   "processed_at": "2026-12-11T00:52:52Z"
+  }
+ ]
+}
