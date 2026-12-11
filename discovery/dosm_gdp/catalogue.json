@@ -1,0 +1,1002 @@
+{
+ "population_malaysia": {
+  "title": "Population Table: Malaysia",
+  "category": ""
+ },
+ "population_state": {
+  "title": "Population Table: States",
+  "category": ""
+ },
+ "population_district": {
+  "title": "Population Table: Administrative Districts",
+  "category": ""
+ },
+ "population_parlimen": {
+  "title": "Population Table: Parliamentary Constituencies",
+  "category": ""
+ },
+ "population_dun": {
+  "title": "Population Table: State Legislative Assemblies (DUNs)",
+  "category": ""
+ },
+ "births_annual": {
+  "title": "Annual Live Births",
+  "category": ""
+ },
+ "births_annual_state": {
+  "title": "Annual Live Births by State",
+  "category": ""
+ },
+ "births_annual_sex_ethnic": {
+  "title": "Annual Live Births by Sex & Ethnic Group",
+  "category": ""
+ },
+ "births_annual_sex_ethnic_state": {
+  "title": "Annual Live Births by State, Sex, & Ethnic Group",
+  "category": ""
+ },
+ "births_district_sex": {
+  "title": "Annual Live Births by District & Sex",
+  "category": ""
+ },
+ "stillbirths": {
+  "title": "Annual Stillbirths",
+  "category": ""
+ },
+ "stillbirths_state": {
+  "title": "Annual Stillbirths by State",
+  "category": ""
+ },
+ "deaths": {
+  "title": "Annual Deaths",
+  "category": ""
+ },
+ "deaths_state": {
+  "title": "Annual Deaths by State",
+  "category": ""
+ },
+ "deaths_sex_ethnic": {
+  "title": "Annual Deaths by Sex & Ethnic Group",
+  "category": ""
+ },
+ "deaths_sex_ethnic_state": {
+  "title": "Annual Deaths by State, Sex, & Ethnic Group",
+  "category": ""
+ },
+ "deaths_district_sex": {
+  "title": "Annual Deaths by District & Sex",
+  "category": ""
+ },
+ "deaths_early_childhood": {
+  "title": "Annual Early Childhood Deaths",
+  "category": ""
+ },
+ "deaths_early_childhood_sex": {
+  "title": "Annual Early Childhood Deaths by Sex",
+  "category": ""
+ },
+ "deaths_early_childhood_state": {
+  "title": "Annual Early Childhood Deaths by State",
+  "category": ""
+ },
+ "deaths_early_childhood_state_sex": {
+  "title": "Annual Early Childhood Deaths by State & Sex",
+  "category": ""
+ },
+ "deaths_maternal": {
+  "title": "Annual Maternal Deaths",
+  "category": ""
+ },
+ "deaths_maternal_state": {
+  "title": "Annual Maternal Deaths by State",
+  "category": ""
+ },
+ "marriages": {
+  "title": "Annual Marriages",
+  "category": ""
+ },
+ "marriages_age": {
+  "title": "Annual Marriage by Age Group",
+  "category": ""
+ },
+ "marriages_state": {
+  "title": "Annual Marriages by State",
+  "category": ""
+ },
+ "marriages_state_age": {
+  "title": "Annual Marriage by State & Age Group",
+  "category": ""
+ },
+ "life_expectancy": {
+  "title": "Life Expectancy by Sex & Ethnic Group",
+  "category": ""
+ },
+ "life_expectancy_state": {
+  "title": "Life Expectancy by State & Sex",
+  "category": ""
+ },
+ "life_expectancy_state_ethnic": {
+  "title": "Life Expectancy by State, Sex, & Ethnic Group",
+  "category": ""
+ },
+ "life_expectancy_district": {
+  "title": "Life Expectancy by District & Sex",
+  "category": ""
+ },
+ "lifetables": {
+  "title": "Life Tables by Sex & Ethnic Group",
+  "category": ""
+ },
+ "lifetables_state": {
+  "title": "Life Tables by State & Sex",
+  "category": ""
+ },
+ "lifetables_district": {
+  "title": "Life Tables by District & Sex",
+  "category": ""
+ },
+ "fertility": {
+  "title": "TFR and ASFR",
+  "category": ""
+ },
+ "fertility_state": {
+  "title": "TFR and ASFR by State",
+  "category": ""
+ },
+ "hh_profile": {
+  "title": "Number of Households and Living Quarters",
+  "category": ""
+ },
+ "hh_profile_state": {
+  "title": "Number of Households and Living Quarters by State",
+  "category": ""
+ },
+ "hh_income": {
+  "title": "Household Income",
+  "category": ""
+ },
+ "hies_malaysia_percentile": {
+  "title": "Household Income by Percentile",
+  "category": ""
+ },
+ "hh_income_state": {
+  "title": "Household Income by State",
+  "category": ""
+ },
+ "hies_state_percentile": {
+  "title": "Household Income by State & Percentile",
+  "category": ""
+ },
+ "hh_income_district": {
+  "title": "Household Income by Administrative District",
+  "category": ""
+ },
+ "hh_income_parlimen": {
+  "title": "Household Income by Parliament",
+  "category": ""
+ },
+ "hh_income_dun": {
+  "title": "Household Income by DUN",
+  "category": ""
+ },
+ "hh_poverty": {
+  "title": "Poverty",
+  "category": ""
+ },
+ "hh_poverty_state": {
+  "title": "Poverty by State",
+  "category": ""
+ },
+ "hh_poverty_district": {
+  "title": "Poverty by Administrative District",
+  "category": ""
+ },
+ "hh_poverty_parlimen": {
+  "title": "Poverty by Parliament",
+  "category": ""
+ },
+ "hh_poverty_dun": {
+  "title": "Poverty by DUN",
+  "category": ""
+ },
+ "hh_inequality": {
+  "title": "Income Inequality",
+  "category": ""
+ },
+ "hh_inequality_state": {
+  "title": "Income Inequality by State",
+  "category": ""
+ },
+ "hh_inequality_district": {
+  "title": "Income Inequality by District",
+  "category": ""
+ },
+ "hh_inequality_parlimen": {
+  "title": "Income Inequality by Parliament",
+  "category": ""
+ },
+ "hh_inequality_dun": {
+  "title": "Income Inequality by DUN",
+  "category": ""
+ },
+ "hies_state": {
+  "title": "Household Income and Expenditure: States",
+  "category": ""
+ },
+ "hies_district": {
+  "title": "Household Income and Expenditure: Administrative Districts",
+  "category": ""
+ },
+ "hh_expenditure_parlimen": {
+  "title": "Household Expenditure by Parliament",
+  "category": ""
+ },
+ "hh_expenditure_dun": {
+  "title": "Household Expenditure by DUN",
+  "category": ""
+ },
+ "hh_access_amenities": {
+  "title": "Access to Basic Amenities by State & District",
+  "category": ""
+ },
+ "hh_access_internet": {
+  "title": "Household Access to Internet by State & Strata",
+  "category": ""
+ },
+ "icths_internet_sex": {
+  "title": "Internet Use by State & Sex",
+  "category": ""
+ },
+ "icths_internet_strata": {
+  "title": "Internet Use by State & Strata",
+  "category": ""
+ },
+ "icths_internet_device": {
+  "title": "Internet Use by Type of Portable Device",
+  "category": ""
+ },
+ "icths_mobile_sex": {
+  "title": "Mobile Phone Ownership by State & Sex",
+  "category": ""
+ },
+ "gdp_gni_annual_nominal": {
+  "title": "Annual Nominal GDP & GNI: 1947 to Present",
+  "category": ""
+ },
+ "gdp_gni_annual_real": {
+  "title": "Annual Real GDP & GNI: 1970 to Present",
+  "category": ""
+ },
+ "gdp_annual_nominal_supply": {
+  "title": "Annual Nominal GDP by Economic Sector",
+  "category": ""
+ },
+ "gdp_annual_nominal_supply_granular": {
+  "title": "Annual Nominal GDP by Economic Subsector",
+  "category": ""
+ },
+ "gdp_annual_nominal_demand": {
+  "title": "Annual Nominal GDP by Expenditure Type",
+  "category": ""
+ },
+ "gdp_annual_nominal_demand_granular": {
+  "title": "Annual Nominal GDP by Expenditure Subtype",
+  "category": ""
+ },
+ "gdp_annual_nominal_income": {
+  "title": "Annual Nominal GDP by Income Component",
+  "category": ""
+ },
+ "gdp_annual_real_supply": {
+  "title": "Annual Real GDP by Economic Sector",
+  "category": ""
+ },
+ "gdp_annual_real_supply_granular": {
+  "title": "Annual Real GDP by Economic Subsector",
+  "category": ""
+ },
+ "gdp_annual_real_demand": {
+  "title": "Annual Real GDP by Expenditure Type",
+  "category": ""
+ },
+ "gdp_annual_real_demand_granular": {
+  "title": "Annual Real GDP by Expenditure Subtype",
+  "category": ""
+ },
+ "gdp_qtr_nominal": {
+  "title": "Quarterly Nominal GDP",
+  "category": ""
+ },
+ "gdp_qtr_nominal_supply": {
+  "title": "Quarterly Nominal GDP by Economic Sector",
+  "category": ""
+ },
+ "gdp_qtr_nominal_supply_granular": {
+  "title": "Quarterly Nominal GDP by Economic Subsector",
+  "category": ""
+ },
+ "gdp_qtr_nominal_demand": {
+  "title": "Quarterly Nominal GDP by Expenditure Type",
+  "category": ""
+ },
+ "gdp_qtr_nominal_demand_granular": {
+  "title": "Quarterly Nominal GDP by Expenditure Subtype",
+  "category": ""
+ },
+ "gdp_qtr_real": {
+  "title": "Quarterly Real GDP",
+  "category": ""
+ },
+ "gdp_qtr_real_supply": {
+  "title": "Quarterly Real GDP by Economic Sector",
+  "category": ""
+ },
+ "gdp_qtr_real_supply_granular": {
+  "title": "Quarterly Real GDP by Economic Subsector",
+  "category": ""
+ },
+ "gdp_qtr_real_demand": {
+  "title": "Quarterly Real GDP by Expenditure Type",
+  "category": ""
+ },
+ "gdp_qtr_real_demand_granular": {
+  "title": "Quarterly Real GDP by Expenditure Subtype",
+  "category": ""
+ },
+ "gdp_qtr_real_sa": {
+  "title": "Quarterly Real GDP (Seasonally Adjusted)",
+  "category": ""
+ },
+ "gdp_qtr_real_sa_supply": {
+  "title": "Quarterly Real GDP (Seasonally Adjusted) by Economic Sector",
+  "category": ""
+ },
+ "gdp_qtr_real_sa_demand": {
+  "title": "Quarterly Real GDP (Seasonally Adjusted) by Expenditure Type",
+  "category": ""
+ },
+ "gdp_state_real_supply": {
+  "title": "Annual Real GDP by State & Economic Sector",
+  "category": ""
+ },
+ "gdp_district_real_supply": {
+  "title": "Annual Real GDP by District & Economic Sector",
+  "category": ""
+ },
+ "gdp_lookup": {
+  "title": "Lookup Table: GDP",
+  "category": ""
+ },
+ "bop_balance": {
+  "title": "Balance of Key BOP Components",
+  "category": ""
+ },
+ "fdi_flows": {
+  "title": "Foreign Direct Investment (FDI) Flows",
+  "category": ""
+ },
+ "schools_district": {
+  "title": "Public Education Institutions by District",
+  "category": ""
+ },
+ "teachers_district": {
+  "title": "Teachers in Government Schools by District",
+  "category": ""
+ },
+ "lecturers_uni": {
+  "title": "Lecturers in Public Universities by Citizenship & Sex",
+  "category": ""
+ },
+ "enrolment_school_district": {
+  "title": "Enrolment in Government Schools by District",
+  "category": ""
+ },
+ "completion_school_state": {
+  "title": "School Completion Rates by State",
+  "category": ""
+ },
+ "completion_school_district": {
+  "title": "School Completion Rates by District",
+  "category": ""
+ },
+ "crime_district": {
+  "title": "Crimes by District & Crime Type",
+  "category": ""
+ },
+ "prisoners_state": {
+  "title": "Prisoners by State and Sex",
+  "category": ""
+ },
+ "prisoners_prison": {
+  "title": "Prisoners by Prison Centre and Sex",
+  "category": ""
+ },
+ "lfs_month": {
+  "title": "Monthly Principal Labour Force Statistics",
+  "category": ""
+ },
+ "lfs_month_sa": {
+  "title": "Monthly Principal Labour Force Statistics, Seasonally Adjusted",
+  "category": ""
+ },
+ "lfs_month_status": {
+  "title": "Monthly Employment by Status in Employment",
+  "category": ""
+ },
+ "lfs_month_duration": {
+  "title": "Monthly Unemployment by Duration",
+  "category": ""
+ },
+ "lfs_month_youth": {
+  "title": "Monthly Youth Unemployment",
+  "category": ""
+ },
+ "lfs_qtr": {
+  "title": "Quarterly Principal Labour Force Statistics",
+  "category": ""
+ },
+ "lfs_qtr_sru_age": {
+  "title": "Quarterly Skills-Related Underemployment by Age",
+  "category": ""
+ },
+ "lfs_qtr_sru_sex": {
+  "title": "Quarterly Skills-Related Underemployment by Sex",
+  "category": ""
+ },
+ "lfs_qtr_tru_age": {
+  "title": "Quarterly Time-Related Underemployment by Age",
+  "category": ""
+ },
+ "lfs_qtr_tru_sex": {
+  "title": "Quarterly Time-Related Underemployment by Sex",
+  "category": ""
+ },
+ "lfs_qtr_state": {
+  "title": "Quarterly Principal Labour Force Statistics by State",
+  "category": ""
+ },
+ "lfs_year": {
+  "title": "Annual Principal Labour Force Statistics",
+  "category": ""
+ },
+ "lfs_year_sex": {
+  "title": "Annual Principal Labour Force Statistics by Sex",
+  "category": ""
+ },
+ "lfs_state_sex": {
+  "title": "Annual Principal Labour Force Statistics by State & Sex",
+  "category": ""
+ },
+ "lfs_district": {
+  "title": "Annual Principal Labour Force Statistics by District",
+  "category": ""
+ },
+ "lfs_parlimen": {
+  "title": "Annual Principal Labour Force Statistics by Parliament",
+  "category": ""
+ },
+ "lfs_dun": {
+  "title": "Annual Principal Labour Force Statistics by DUN",
+  "category": ""
+ },
+ "employment_sector": {
+  "title": "Employment by MSIC Sector and Sex",
+  "category": ""
+ },
+ "wages_age": {
+  "title": "Annual Salaries & Wages by Age Group & Sex",
+  "category": ""
+ },
+ "wages_education": {
+  "title": "Annual Salaries & Wages by Educational Attainment & Sex",
+  "category": ""
+ },
+ "wages_certificate": {
+  "title": "Annual Salaries & Wages by Highest Certificate & Sex",
+  "category": ""
+ },
+ "wages_strata": {
+  "title": "Annual Salaries & Wages by Strata & Sex",
+  "category": ""
+ },
+ "wages_state": {
+  "title": "Annual Salaries & Wages by State & Sex",
+  "category": ""
+ },
+ "wages_occupation": {
+  "title": "Annual Salaries & Wages by Occupation & Sex",
+  "category": ""
+ },
+ "wages_skill": {
+  "title": "Annual Salaries & Wages by Skill Category & Sex",
+  "category": ""
+ },
+ "wages_industry": {
+  "title": "Annual Salaries & Wages by Industry & Sex",
+  "category": ""
+ },
+ "wages_sector": {
+  "title": "Annual Salaries & Wages by Sector & Sex",
+  "category": ""
+ },
+ "wages_ethnicity": {
+  "title": "Annual Salaries & Wages by Ethnic Group & Sex",
+  "category": ""
+ },
+ "wages_noncitizen": {
+  "title": "Annual Salaries & Wages of Non-Citizens by Sex & Strata",
+  "category": ""
+ },
+ "wages_noncitizen_education": {
+  "title": "Annual Salaries & Wages of Non-Citizens by Educational Attainment",
+  "category": ""
+ },
+ "wages_real_state": {
+  "title": "Annual Real Salaries & Wages by State",
+  "category": ""
+ },
+ "wages_real_state_citizen": {
+  "title": "Annual Real Salaries & Wages of Citizens by State",
+  "category": ""
+ },
+ "formal_wages": {
+  "title": "Monthly Formal Sector Wages by Sex, Ethnic Group & Age",
+  "category": ""
+ },
+ "formal_wages_msic": {
+  "title": "Monthly Formal Sector Wages by Economic Activity",
+  "category": ""
+ },
+ "formal_wages_msic_age": {
+  "title": "Monthly Formal Sector Wages by Economic Activity & Age",
+  "category": ""
+ },
+ "formal_wages_state": {
+  "title": "Monthly Formal Sector Wages by State",
+  "category": ""
+ },
+ "formal_wages_band": {
+  "title": "Monthly Formal Sector Employees by Wage Band",
+  "category": ""
+ },
+ "formal_wages_percentile": {
+  "title": "Monthly Formal Sector Wage Percentiles",
+  "category": ""
+ },
+ "productivity_annual": {
+  "title": "Annual Productivity by Economic Sector",
+  "category": ""
+ },
+ "productivity_annual_priority": {
+  "title": "Annual Productivity for Priority Subsectors",
+  "category": ""
+ },
+ "productivity_qtr": {
+  "title": "Quarterly Productivity by Economic Sector",
+  "category": ""
+ },
+ "productivity_state": {
+  "title": "Annual Productivity by State",
+  "category": ""
+ },
+ "productivity_lookup": {
+  "title": "Lookup Table: Labour Productivity",
+  "category": ""
+ },
+ "cpi_annual": {
+  "title": "Annual CPI by Division (2-digit)",
+  "category": ""
+ },
+ "cpi_annual_inflation": {
+  "title": "Annual CPI Inflation by Division (2-digit)",
+  "category": ""
+ },
+ "cpi_headline": {
+  "title": "Monthly CPI by Division (2-digit)",
+  "category": ""
+ },
+ "cpi_headline_inflation": {
+  "title": "Monthly CPI Inflation by Division (2-digit)",
+  "category": ""
+ },
+ "cpi_core": {
+  "title": "Monthly Core CPI by Division (2-digit)",
+  "category": ""
+ },
+ "cpi_core_inflation": {
+  "title": "Monthly Core CPI Inflation by Division (2-digit)",
+  "category": ""
+ },
+ "cpi_state": {
+  "title": "Monthly CPI by State & Division (2-digit)",
+  "category": ""
+ },
+ "cpi_state_inflation": {
+  "title": "Monthly CPI Inflation by State & Division (2-digit)",
+  "category": ""
+ },
+ "cpi_3d": {
+  "title": "Monthly CPI by Group (3-digit)",
+  "category": ""
+ },
+ "cpi_4d": {
+  "title": "Monthly CPI by Class (4-digit)",
+  "category": ""
+ },
+ "cpi_5d": {
+  "title": "Monthly CPI by Subclass (5-digit)",
+  "category": ""
+ },
+ "cpi_strata": {
+  "title": "Monthly CPI by Strata & Division (2-digit)",
+  "category": ""
+ },
+ "cpi_lowincome": {
+  "title": "Monthly CPI for Low-Income Households",
+  "category": ""
+ },
+ "pricecatcher": {
+  "title": "PriceCatcher: Transactional Records",
+  "category": ""
+ },
+ "lookup_premise": {
+  "title": "PriceCatcher: Premise Lookup",
+  "category": ""
+ },
+ "lookup_item": {
+  "title": "PriceCatcher: Item Lookup",
+  "category": ""
+ },
+ "ppi": {
+  "title": "Monthly Producer Price Index (PPI)",
+  "category": ""
+ },
+ "ppi_1d": {
+  "title": "Monthly PPI by Section (1 digit)",
+  "category": ""
+ },
+ "ppi_2d": {
+  "title": "Monthly PPI by Division (2 digit)",
+  "category": ""
+ },
+ "ppi_3d": {
+  "title": "Monthly PPI by Group (3 digit)",
+  "category": ""
+ },
+ "ppi_sitc": {
+  "title": "Monthly PPI by SITC Section (1 digit)",
+  "category": ""
+ },
+ "ppi_sop": {
+  "title": "Monthly PPI by Stage of Processing",
+  "category": ""
+ },
+ "sppi": {
+  "title": "Headline Services Producer Price Index (SPPI)",
+  "category": ""
+ },
+ "sppi_1d": {
+  "title": "SPPI by Section (1 digit)",
+  "category": ""
+ },
+ "sppi_2d": {
+  "title": "SPPI by Division (2 digits)",
+  "category": ""
+ },
+ "sppi_3d": {
+  "title": "SPPI by Group (3 digits)",
+  "category": ""
+ },
+ "fuelprice": {
+  "title": "Price of Petroleum & Diesel",
+  "category": ""
+ },
+ "bci_building_peninsular": {
+  "title": "Building Materials Cost Index: Peninsular Malaysia",
+  "category": ""
+ },
+ "bci_building_sabah_sarawak": {
+  "title": "Building Materials Cost Index: Sabah & Sarawak",
+  "category": ""
+ },
+ "bci_materials_peninsular": {
+  "title": "Building Materials Unit Price Index: Peninsular Malaysia",
+  "category": ""
+ },
+ "bci_materials_sabah_sarawak": {
+  "title": "Building Materials Unit Price Index: Sabah & Sarawak",
+  "category": ""
+ },
+ "bci_civil_peninsular": {
+  "title": "Civil Engineering Materials Prices: Peninsular Malaysia",
+  "category": ""
+ },
+ "bci_civil_sabah_sarawak": {
+  "title": "Civil Engineering Materials Prices: Sabah & Sarawak",
+  "category": ""
+ },
+ "bci_mechelec_peninsular": {
+  "title": "Mechanical & Electrical Unit Price Index: Peninsular Malaysia",
+  "category": ""
+ },
+ "bci_mechelec_sabah_sarawak": {
+  "title": "Mechanical & Electrical Unit Price Index: Sabah & Sarawak",
+  "category": ""
+ },
+ "iowrt": {
+  "title": "Headline Wholesale & Retail Trade",
+  "category": ""
+ },
+ "iowrt_2d": {
+  "title": "Wholesale & Retail Trade by Division (2 digit)",
+  "category": ""
+ },
+ "iowrt_3d": {
+  "title": "Wholesale & Retail Trade by Group (3 digit)",
+  "category": ""
+ },
+ "services_headline": {
+  "title": "Quarterly Services Statistics",
+  "category": ""
+ },
+ "services_subsector": {
+  "title": "Quarterly Services Statistics by Sub-Sector",
+  "category": ""
+ },
+ "services_division": {
+  "title": "Quarterly Services Statistics by Division (2 digit)",
+  "category": ""
+ },
+ "services_group": {
+  "title": "Quarterly Services Statistics by Group (3 digit)",
+  "category": ""
+ },
+ "services_ecommerce": {
+  "title": "Quarterly E-commerce Income",
+  "category": ""
+ },
+ "services_volume_headline": {
+  "title": "Quarterly Volume Index of Services",
+  "category": ""
+ },
+ "services_volume_segment": {
+  "title": "Quarterly Volume Index of Services by Segment",
+  "category": ""
+ },
+ "services_volume_subsector": {
+  "title": "Quarterly Volume Index of Services by Sub-Sector",
+  "category": ""
+ },
+ "services_volume_activity": {
+  "title": "Quarterly Volume Index of Services by Activity",
+  "category": ""
+ },
+ "ipi": {
+  "title": "Industrial Production Index (IPI)",
+  "category": ""
+ },
+ "ipi_1d": {
+  "title": "IPI by Section (1 digit)",
+  "category": ""
+ },
+ "ipi_2d": {
+  "title": "IPI by Division (2 digit)",
+  "category": ""
+ },
+ "ipi_3d": {
+  "title": "IPI by Group (3 digit)",
+  "category": ""
+ },
+ "ipi_5d": {
+  "title": "IPI by Item (5 digit)",
+  "category": ""
+ },
+ "ipi_export": {
+  "title": "IPI for Export-Oriented Divisions (2 digit)",
+  "category": ""
+ },
+ "ipi_domestic": {
+  "title": "IPI for Domestic-Oriented Divisions (2 digit)",
+  "category": ""
+ },
+ "crops_state": {
+  "title": "Crop Area and Production by State",
+  "category": ""
+ },
+ "crops_district_area": {
+  "title": "Crop Area by District",
+  "category": ""
+ },
+ "crops_district_production": {
+  "title": "Crop Production by District",
+  "category": ""
+ },
+ "timber_production": {
+  "title": "Production of Major Timber Products by State",
+  "category": ""
+ },
+ "fish_landings": {
+  "title": "Monthly Landings of Marine Fish by State",
+  "category": ""
+ },
+ "fish_landings_gear": {
+  "title": "Annual Landings of Marine Fish by State & Fishing Gear",
+  "category": ""
+ },
+ "fish_landings_species": {
+  "title": "Annual Landings of Marine Fish by State & Species",
+  "category": ""
+ },
+ "fish_landings_value": {
+  "title": "Annual Value of Marine Fish Landings by State & Grade",
+  "category": ""
+ },
+ "fish_landings_inland": {
+  "title": "Annual Landings & Value of Freshwater Fish from Inland Fisheries by State & Waterbody",
+  "category": ""
+ },
+ "fish_prices": {
+  "title": "Monthly Prices of Marine Fish by Market Level & Species",
+  "category": ""
+ },
+ "fishers": {
+  "title": "Annual Number of Fishers by State & Fishing Gear",
+  "category": ""
+ },
+ "fishing_vessels": {
+  "title": "Annual Number of Licensed Fishing Vessels by State, Engine Type & Horsepower",
+  "category": ""
+ },
+ "aquaculture_production": {
+  "title": "Annual Aquaculture Production by State & Culture System",
+  "category": ""
+ },
+ "aquaculture_production_species": {
+  "title": "Annual Aquaculture Production by Species",
+  "category": ""
+ },
+ "seaweed_production": {
+  "title": "Monthly Seaweed Production by State",
+  "category": ""
+ },
+ "mineral_extraction": {
+  "title": "Extraction of Minerals by State and Commodity",
+  "category": ""
+ },
+ "trade_headline": {
+  "title": "Headline Monthly Trade in Goods",
+  "category": ""
+ },
+ "trade_sitc_1d": {
+  "title": "Monthly Trade by SITC Section (1 digit)",
+  "category": ""
+ },
+ "trade_enduse_bec": {
+  "title": "Monthly Retained Imports by End Use and BEC",
+  "category": ""
+ },
+ "tradeidx": {
+  "title": "Monthly Trade Indices by SITC Section",
+  "category": ""
+ },
+ "tradeidx_annual": {
+  "title": "Annual Trade Indices by SITC Section",
+  "category": ""
+ },
+ "tradeidx_sa": {
+  "title": "Monthly Trade Volume Indices (Seasonally Adjusted)",
+  "category": ""
+ },
+ "forest_reserve": {
+  "title": "Area of Permanent Forest Reserves",
+  "category": ""
+ },
+ "forest_reserve_state": {
+  "title": "Area of Permanent Forest Reserves by State",
+  "category": ""
+ },
+ "electricity_consumption": {
+  "title": "Monthly Electricity Consumption",
+  "category": ""
+ },
+ "electricity_supply": {
+  "title": "Monthly Electricity Supply",
+  "category": ""
+ },
+ "energy_supply_commodity": {
+  "title": "Primary Energy Supply by Commodity",
+  "category": ""
+ },
+ "energy_consumption_commodity": {
+  "title": "Final Energy Consumption by Commodity",
+  "category": ""
+ },
+ "energy_consumption_sector": {
+  "title": "Final Energy Consumption by Sector",
+  "category": ""
+ },
+ "water_consumption": {
+  "title": "Water Consumption by State and Sector",
+  "category": ""
+ },
+ "water_production": {
+  "title": "Water Production by State",
+  "category": ""
+ },
+ "water_access": {
+  "title": "Access to Treated Water by State & Strata",
+  "category": ""
+ },
+ "air_pollution": {
+  "title": "Monthly Air Pollution",
+  "category": ""
+ },
+ "ghg_emissions": {
+  "title": "Greenhouse Gas Emissions",
+  "category": ""
+ },
+ "water_pollution_basin": {
+  "title": "River Basin Pollution Monitoring",
+  "category": ""
+ },
+ "economic_indicators": {
+  "title": "Malaysian Economic Indicators",
+  "category": ""
+ },
+ "msic": {
+  "title": "MSIC",
+  "category": ""
+ },
+ "mcoicop": {
+  "title": "MCOICOP",
+  "category": ""
+ },
+ "sitc": {
+  "title": "SITC",
+  "category": ""
+ },
+ "sitc_sop": {
+  "title": "SITC: Stage of Processing",
+  "category": ""
+ },
+ "bec": {
+  "title": "Broad Economic Categories (BEC)",
+  "category": ""
+ },
+ "usage_metrics": {
+  "title": "Daily Usage Metrics for data.gov.my",
+  "category": ""
+ },
+ "usage_metrics_openapi": {
+  "title": "Daily OpenAPI Hits by Endpoint",
+  "category": ""
+ },
+ "usage_metrics_openapi_cumul": {
+  "title": "Cumulative OpenAPI Hits by Endpoint",
+  "category": ""
+ },
+ "arc_dosm": {
+  "title": "DOSM's Advance Release Calendar",
+  "category": ""
+ },
+ "sdg_03": {
+  "title": "",
+  "category": ""
+ },
+ "sdg_04": {
+  "title": "",
+  "category": ""
+ },
+ "sdg_10": {
+  "title": "",
+  "category": ""
+ },
+ "sdg_12": {
+  "title": "",
+  "category": ""
+ },
+ "sdg_16": {
+  "title": "",
+  "category": ""
+ }
+}
