@@ -26,9 +26,9 @@ dash.calc('gdp_series', {
 
 dash.calc('gdp_latest', {
   title: 'Latest quarter and the one before',
-  description: 'Published GDP and component growth rates in the latest quarter and the quarter before, for the headline figures.',
-  inputs: ['id_gdp'],
-  fn: (id_gdp) => {
+  description: 'Published GDP and component growth rates in the latest quarter and the quarter before, and real GDP growth in the last full year, for the headline figures. Manufacturing: BPS real growth (industry C). Services (calculated): the 2010-price value added of industries G to R,S,T,U summed, against the same period a year earlier. Prior year: the last full year, as published (services calculated). Year to date: BPS c-to-c (services calculated from the quarters summed). GDP per capita: US$, BPS annual GDP release, latest year and the year before.',
+  inputs: ['id_gdp', 'id_gdp_annual', 'id_gdp_industry', 'id_gdp_industry_annual', 'id_gdp_pc'],
+  fn: (id_gdp, id_gdp_annual, id_gdp_industry, id_gdp_industry_annual, id_gdp_pc) => {
     const dates = Array.from(new Set(id_gdp.filter((r) => r.code === '800' && r.real_yoy !== '').map((r) => r.date))).sort();
     const a = dates[dates.length - 1], b = dates[dates.length - 2];
     const get = (date, code, f) => { const r = id_gdp.find((x) => x.date === date && x.code === code); return r && r[f] !== '' ? Number(r[f]) : null; };
@@ -37,6 +37,35 @@ dash.calc('gdp_latest', {
       ['hh_yoy', '100', 'real_yoy'], ['gfcf_yoy', '400', 'real_yoy']].forEach(([k, c, f]) => {
       row[k] = get(a, c, f); row[k + '_prev'] = get(b, c, f);
     });
+    const yr = id_gdp_annual.filter((r) => r.code === '800' && r.real_yoy !== '').sort((x, y) => (x.date < y.date ? -1 : 1)).pop();
+    row.gdp_year = yr ? yr.date.slice(0, 4) : null; row.gdp_annual = yr ? Number(yr.real_yoy) : null;
+    const ind = (date, code) => { const r = id_gdp_industry.find((x) => x.date === date && x.code === code); return r && r.real_yoy !== '' ? Number(r.real_yoy) : null; };
+    const svc = (date) => {
+      const back = `${+date.slice(0, 4) - 1}${date.slice(4)}`;
+      let now = 0, was = 0;
+      for (let c = 17000; c <= 27000; c += 1000) {
+        const a1 = id_gdp_industry.find((x) => x.date === date && +x.code === c), b1 = id_gdp_industry.find((x) => x.date === back && +x.code === c);
+        if (!a1 || !b1 || a1.real_level === '' || b1.real_level === '') return null;
+        now += Number(a1.real_level); was += Number(b1.real_level);
+      }
+      return (now / was - 1) * 100;
+    };
+    row.mfg_yoy = ind(a, '13000'); row.mfg_yoy_prev = ind(b, '13000'); row.svc_yoy = svc(a); row.svc_yoy_prev = svc(b);
+    // prior (last full) year and year to date for the other boxes
+    const Y = row.gdp_year, yd = `${Y}-01-01`, qs = Array.from(new Set(id_gdp.filter((r) => r.date.startsWith(a.slice(0, 4))).map((r) => r.date)));
+    const pick = (D, date, code, f) => { const r = D.find((x) => x.date === date && x.code === code); return r && r[f] !== '' ? Number(r[f]) : null; };
+    const back = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
+    const sum = (D, ds, codes, f) => { let s = 0; for (const d of ds) for (const c of codes) { const v = pick(D, d, c, f); if (v == null) return null; s += v; } return s; };
+    const gr = (D, ds, codes) => { const n = sum(D, ds, codes, 'real_level'), w = sum(D, ds.map(back), codes, 'real_level'); return n != null && w ? (n / w - 1) * 100 : null; };
+    const SV = Array.from({ length: 11 }, (_, i) => String(17000 + 1000 * i));
+    row.hh_annual = pick(id_gdp_annual, yd, '100', 'real_yoy'); row.hh_ctc = pick(id_gdp, a, '100', 'real_ctc');
+    row.gfcf_annual = pick(id_gdp_annual, yd, '400', 'real_yoy'); row.gfcf_ctc = pick(id_gdp, a, '400', 'real_ctc');
+    row.mfg_annual = pick(id_gdp_industry_annual, yd, '13000', 'real_yoy'); row.mfg_ctc = pick(id_gdp_industry, a, '13000', 'real_ctc');
+    row.svc_annual = gr(id_gdp_industry_annual, [yd], SV); row.svc_ctc = gr(id_gdp_industry, qs, SV);
+    // GDP per capita, US$ (BPS annual GDP release): latest year and the year before
+    const pc = id_gdp_pc.filter((r) => r.usd !== '').sort((x, y) => (+x.year - +y.year));
+    const p1 = pc[pc.length - 1], p0 = pc[pc.length - 2];
+    row.pc_year = p1 ? String(p1.year) : null; row.pc_usd = p1 ? Number(p1.usd) : null; row.pc_usd_prev = p0 ? Number(p0.usd) : null;
     return [row];
   },
 });
@@ -113,6 +142,9 @@ dash.calc('industry_latest', {
     else if (L.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
     else s.textContent = '—';
   });
+  // GDP per capita box: whole US dollars; years as text
+  J.drawing('g-tile-n', (s) => { const L = dash.data('gdp_latest'), v = L.status === 'ok' && L.data.length ? L.data[0][s.dataset.field] : null; s.classList.remove('dash-skeleton'); s.textContent = v == null ? '—' : d3.format(',.0f')(v); });
+  J.drawing('g-tile-y', (s) => { const L = dash.data('gdp_latest'), v = L.status === 'ok' && L.data.length ? L.data[0][s.dataset.field] : null; s.textContent = v || '—'; });
   // Takeaway: the sentence is in the HTML; these draw its quarter, verb and figures.
   const gLatest = () => { const L = dash.data('gdp_latest'); return L.status === 'ok' && L.data.length ? L.data[0] : null; };
   const gComp = (code) => { const C = dash.data('components_latest'); return C.status === 'ok' ? C.data.find((r) => r.code === code) : null; };

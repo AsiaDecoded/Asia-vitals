@@ -287,3 +287,7 @@
 .ad-notes { font-family: Arial, Helvetica, sans-serif; }
 .ad-notes ol { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: 0.8125rem; line-height: 1.5; color: var(--ad-ink, var(--color-fg-muted)); max-width: 60rem; }
 .ad-notes ol b { color: var(--ad-ink, var(--color-fg)); }
+#g-headline { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 520px) { #g-headline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#g-headline .jg-tile { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+#g-headline .sub { line-height: 1.5; }
