@@ -237,7 +237,7 @@ dash.calc('industry_latest', {
 
   // Chart 4, contributions: BPS's sources of growth, ppt, quarterly or annual; imports drawn with the sign reversed.
   // Contribution view: BPS's sources of growth (ppt) for household, NPISH and government consumption and fixed
-  // investment. Net exports (calculated) = BPS's exports contribution less its imports contribution. Statistical
+  // investment; household and NPISH consumption added together (calculated). Net exports (calculated) = BPS's exports contribution less its imports contribution. Statistical
   // discrepancy (calculated; BPS publishes no contribution): its change at 2010 prices over a year divided by GDP a year
   // earlier, the same definition BPS uses. Change in inventories has no contribution, so the bars miss that item.
   function contribChart() {
@@ -266,7 +266,10 @@ dash.calc('industry_latest', {
     };
     const ex = pub(600), im = new Map(pub(700).map((x) => [x.date, x.v]));
     const nx = ex.filter((x) => im.has(x.date)).map((x) => ({ ...x, v: x.v - im.get(x.date) }));
-    const parts = [...PARTS.slice(0, 4).map((p) => ({ p, r: pub(p.code) })),
+    const np = new Map(pub(200).map((x) => [x.date, x.v]));     // household + NPISH consumption (calculated: sum)
+    const hh = pub(100).filter((x) => np.has(x.date)).map((x) => ({ ...x, v: x.v + np.get(x.date) }));
+    const parts = [{ p: { code: 'hh', name: 'Household and NPISH consumption', color: '#FFC000' }, r: hh },
+      ...PARTS.slice(2, 4).map((p) => ({ p, r: pub(p.code) })),
       { p: { code: 'nx', name: 'Net exports', color: '#0C84FF' }, r: nx },
       { p: { code: 790, name: 'Statistical discrepancy', color: '#495057' }, r: disc() }];
     const have = new Set(parts[0].r.map((x) => x.date));      // periods with BPS's sources of growth
