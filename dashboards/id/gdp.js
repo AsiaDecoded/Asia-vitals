@@ -72,7 +72,7 @@ dash.calc('industry_latest', {
 
 (() => {
   const J = window.JG;
-  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gContrib = 'A'; J.state.gGva = 'Q'; J.state.gPc = 'nominal';
+  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gContrib = 'A'; J.state.gGva = 'Q'; J.state.gPc = 'nominal'; J.state.gIndV = 'G'; J.state.gIndF = 'A';
   const seg = (id, key, attr) => {
     const el = document.getElementById(id); if (!el) return;
     el.addEventListener('click', (e) => {
@@ -88,6 +88,8 @@ dash.calc('industry_latest', {
   seg('g-contrib-seg', 'gContrib', 'f');
   seg('g-gva-seg', 'gGva', 'f');
   seg('g-pc-seg', 'gPc', 'p');
+  seg('g-ind-vseg', 'gIndV', 'v');
+  seg('g-ind-fseg', 'gIndF', 'f');
 
   // Contribution stack: BPS's sources of growth by expenditure. Imports are published as their own
   // contribution (positive when imports grow); GDP subtracts them, so they are drawn below zero when positive.
@@ -224,13 +226,6 @@ dash.calc('industry_latest', {
         rows: rows(800, real ? 'real_level' : 'nominal_level').map((r) => ({ date: r.date, v: r.v / 1e6 })) }] });
   }
 
-  function deflatorChart() {
-    const D = dash.data('gdp_series');
-    if (!gReady('g-deflator', D)) return;
-    J.chart('g-deflator', { unit: '% y/y', zero: true, q: true, aria: 'GDP deflator, % y/y', series: [
-      { key: 'd', name: 'GDP deflator', color: BLUE, suf: '%', rows: pts(D.data, 'deflator_yoy') }] });
-  }
-
   // Charts 3 and 4, quarterly: BPS's quarterly figures, from Q1 2015 on opening (the slider goes back to 2010).
   function quarterly(id, qn = 'id_gdp') {
     const D = dash.data(qn);
@@ -293,6 +288,54 @@ dash.calc('industry_latest', {
   }
 
   // Chart 7, GDP per capita, annual, as published by BPS: Rp million (Rp thousand ÷ 1,000) at current or 2010 prices, or US$.
+  // Chart 3, real GVA by industry: the macro indicators' five groups plus electricity, gas and water (D, E), which
+  // together make up GVA. Services = G to R,S,T,U (eleven industries). BPS's 2010-price values add up exactly to GVA.
+  // Growth: BPS's published % y/y for single industries and GVA (YTD: its c-to-c); services and electricity, gas and
+  // water calculated from the summed values. Contribution (calculated): the group's change in value added over a year
+  // divided by GVA a year earlier, ppt, so the bars add up to GVA growth.
+  const IND = [
+    { k: 'agr', name: 'Agriculture', codes: [11000], color: '#92D050' },
+    { k: 'min', name: 'Mining', codes: [12000], color: '#495057' },
+    { k: 'mfg', name: 'Manufacturing', codes: [13000], color: '#1A2564' },
+    { k: 'con', name: 'Construction', codes: [16000], color: '#FFC000' },
+    { k: 'svc', name: 'Services', codes: [17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000], color: '#0C84FF' },
+    { k: 'utl', name: 'Electricity, gas and water', codes: [14000, 15000], color: '#ADB5BD' },
+  ];
+  function indChart() {
+    const A = freq('g-ind', 'gIndF'), C = J.state.gIndV === 'C';
+    const Q = dash.data('id_gdp_industry'); if (!gReady('g-ind', Q)) return;
+    const Y = A ? dash.data('id_gdp_industry_annual') : null; if (A && !gReady('g-ind', Y)) return;
+    J.state.annual['g-ind'] = A;
+    const maps = (D) => { const lv = new Map(), pr = new Map(); D.data.forEach((r) => { const key = `${+r.code}|${r.date}`; pr.set(key, r); const v = gnum(r.real_level); if (v != null) lv.set(key, v); }); return { lv, pr }; };
+    const sum = (lv, codes, ds) => { let s = 0; for (const d of ds) for (const c of codes) { const v = lv.get(`${c}|${d}`); if (v == null) return null; s += v; } return s; };
+    const back = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
+    const GVA = [99001];
+    const qm = maps(Q), qd = [...new Set(Q.data.map((r) => r.date))].sort();
+    // one point: ds = the periods summed (one period, or the quarters of the year to date); pubF = BPS's published field
+    const point = (m, codes, ds, pubF) => {
+      const now = sum(m.lv, codes, ds), was = sum(m.lv, codes, ds.map(back)), g0 = sum(m.lv, GVA, ds.map(back));
+      if (now == null || was == null) return null;
+      if (C) return g0 ? ((now - was) / g0) * 100 : null;
+      if (codes.length === 1 && pubF) { const r = m.pr.get(`${codes[0]}|${ds[ds.length - 1]}`), v = r && gnum(r[pubF]); if (v != null) return v; }
+      return (now / was - 1) * 100;
+    };
+    const rows = (codes) => {
+      const out = [];
+      if (!A) { qd.forEach((d) => { const v = point(qm, codes, [d], 'real_yoy'); if (v != null) out.push({ date: d, v }); }); return out; }
+      const ym = maps(Y), yd = [...new Set(Y.data.map((r) => r.date))].sort();
+      yd.forEach((d) => { const v = point(ym, codes, [d], 'real_yoy'); if (v != null) out.push({ date: d, v }); });
+      const last = qd[qd.length - 1], y = last.slice(0, 4);
+      if (!yd.some((d) => d.startsWith(y))) {
+        const ds = qd.filter((d) => d.startsWith(y)), v = point(qm, codes, ds, 'real_ctc');
+        if (v != null) out.push({ date: `${y}-01-01`, v, h: true, t: `Q1–Q${ds.length} ${y}` });
+      }
+      return out;
+    };
+    const gva = { key: 'gva', name: 'Real GVA', color: RED, top: true, suf: '%', rows: rows(GVA) };
+    const aria = `Real GVA ${C ? 'contributions' : 'growth'} by industry, ${A ? 'annual' : 'quarterly'}`;
+    if (C) J.chart('g-ind', { unit: 'ppt', zero: true, q: !A, a: A, aria, series: [gva].concat(IND.slice().reverse().map((g) => ({ key: g.k, name: g.name, color: g.color, bar: true, z: IND.indexOf(g), suf: ' ppt', rows: rows(g.codes) }))) });
+    else J.chart('g-ind', { unit: '% y/y', zero: true, q: !A, a: A, aria, series: [gva].concat(IND.map((g) => ({ key: g.k, name: g.name, color: g.color, suf: '%', rows: rows(g.codes) }))) });
+  }
   function pcChart() {
     const D = dash.data('id_gdp_pc');
     if (!gReady('g-pc', D)) return;
@@ -335,9 +378,9 @@ dash.calc('industry_latest', {
   J.drawing('g-growth-chart', growthChart);
   J.drawing('g-comp-chart', compChart);
   J.drawing('g-level-chart', levelChart);
-  J.drawing('g-deflator-chart', deflatorChart);
   J.drawing('g-contrib-chart', contribChart);
   J.drawing('g-gva-chart', gvaChart);
+  J.drawing('g-ind-chart', indChart);
   J.drawing('g-pc-chart', pcChart);
   J.redrawGdp = () => J.redrawPage('gdp');
 })();

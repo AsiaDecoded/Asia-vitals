@@ -1,296 +1,6 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
-<style>
-#dash-root .jg { font-family: var(--font-anthropic-sans); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
-.jg-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
-.jg-take { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 60rem; line-height: 1.5; }
-.jg-take b, .jg b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
-.jg-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--cds-gap-md); }
-.jg-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); position: relative; min-width: 0; }
-.jg-tile .lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.jg-tile .val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
-.jg-tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); font-variant-numeric: tabular-nums; }
-.jg-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; }
-.jg-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
-.jg-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: transparent; color: var(--color-fg-muted); border: 0; padding: var(--cds-pad-xs) var(--cds-pad-sm); cursor: pointer; }
-.jg-seg button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-.jg-seg button[disabled] { opacity: 0.4; cursor: default; }
-.jg-seg-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.jg-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
-.jg-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-md); line-height: 1.45; }
-.jg-cardhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--cds-gap-sm); align-items: flex-start; }
-.jg-cardhead .jg-seg button { padding-left: 6px; padding-right: 6px; }
-.jg-cardhead > .jg-seg { margin: -1px 0; }
-.jg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
-.jg-chart { min-height: 280px; position: relative; }
-.jg-chart.small { min-height: 280px; }
-.jg-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
-.jg-legend span.sw { display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
-.jg-legend span.ln { display: inline-block; width: 0.9rem; height: 2px; margin-right: 0.35rem; vertical-align: 3px; }
-.jg-legend span.dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: 0; background: var(--color-fg); }
-.jg-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; display: none; font-variant-numeric: tabular-nums; }
-.jg-tip .t { color: var(--cds-text-secondary); margin-bottom: 2px; }
-.jg-tip .r { display: flex; gap: 0.4rem; align-items: center; justify-content: space-between; }
-.jg-tip .r .k { display: flex; gap: 0.35rem; align-items: center; }
-.jg-tip .r i { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 2px; }
-.jg svg text { font-family: var(--font-anthropic-sans); }
-.jg-tablewrap { overflow-x: auto; }
-.jg table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-.jg th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: bottom; }
-.jg th:first-child, .jg td:first-child { text-align: left; }
-.jg td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
-.jg tr.gdp td { font-weight: var(--cds-font-weight-medium); }
-.jg tr.agg td:first-child { color: var(--color-fg-muted); }
-.jg tr.sep td { border-top: 2px solid var(--color-border-line); }
-.jg td.neg { color: var(--color-bad); }
-#cpi-table th:not(:first-child), #cpi-table td:not(:first-child), #cpi-movers-table th:not(:first-child), #cpi-movers-table td:not(:first-child) { text-align: center; }
-.jg tr.grp td { font-weight: 700; color: var(--ad-ink, var(--color-fg)); text-align: left !important; padding-top: var(--cds-pad-sm); }
-.jg-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
-.jg-fail { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: inherit; height: 100%; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.jg-fail::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--color-bad); }
-[data-dash-source-state=empty] { color: transparent; }
-[data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
-@media (max-width: 640px) { .jg .hide-narrow { display: none; } }
-.jg-tabs { display: flex; gap: var(--cds-gap-md); border-bottom: 1px solid var(--color-border-line); margin-top: calc(-1 * var(--cds-gap-sm)); }
-.jg-tabs button { font: inherit; font-size: var(--cds-font-size-body); background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--color-fg-muted); padding: var(--cds-pad-sm) 0; margin-bottom: -1px; cursor: pointer; }
-.jg-tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-.jg-page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
-.jg-page[hidden] { display: none; }
-.jg-pagehead .jg-take { margin-top: var(--cds-gap-xs); }
-.jg-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: var(--cds-gap-lg) 0; }
-
-/* Asia Decoded chart style */
-.jg-card { font-family: Arial, Helvetica, sans-serif; }
-.jg-card h2 { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ad-ink, var(--color-fg)); }
-.jg svg text { font-family: Arial, Helvetica, sans-serif; }
-.ad-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cds-gap-xs) var(--cds-gap-lg); margin-top: var(--cds-gap-sm); }
-.ad-top .ad-units.r { margin-left: auto; }
-.ad-top.ad-top2 { height: auto; }
-.ad-lgrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) var(--cds-gap-md); flex-basis: 100%; }
-.ad-lglab { color: var(--ad-ink, var(--color-fg-muted)); }
-.ad-top { position: relative; z-index: 1; height: auto; min-height: 1.4rem; flex-wrap: nowrap; align-items: flex-start; }
-.ad-top .jg-legend { background: transparent; }
-/* Asia Decoded house chart style (new charts): one rule for chart text */
-.ad-chart text { font-family: Arial, var(--font-anthropic-sans), sans-serif; font-size: var(--cds-font-size-caption); fill: #495057; }
-.jg-legend button.ad-chk { display: inline-flex; align-items: center; gap: 0.35rem; border: 0; background: none; padding: 0; font: inherit; font-family: Arial, var(--font-anthropic-sans), sans-serif; color: #495057; cursor: pointer; }
-.jg-legend .ad-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.ad-units { font-size: 0.8125rem; color: var(--ad-ink, var(--color-fg-muted)); }
-.ad-units.r { text-align: right; }
-.ad-top .jg-legend { margin-top: 0; justify-content: flex-start; flex: 1 1 0; min-width: 10rem; color: var(--ad-ink, var(--color-fg-muted)); font-size: 0.8125rem; }
-.jg-legend span.ln { width: 1.6rem; height: 3px; vertical-align: 3px; }
-.ad-foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-md); margin-top: var(--cds-gap-xs); font-size: 0.8125rem; color: var(--ad-ink, var(--color-fg-muted)); line-height: 1.4; }
-.ad-brand { color: #EE6600; font-weight: 700; white-space: nowrap; }
-.ad-foot > span:first-child { font-size: 0.6875rem; }
-.ad-foot .ad-brand { font-size: 0.6875rem; }
-.ad-foot .ad-right { display: flex; align-items: baseline; gap: var(--cds-gap-md); }
-.ad-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
-.ad-png { font: inherit; font-size: 0.75rem; background: transparent; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); color: var(--color-fg-muted); padding: 1px 8px; cursor: pointer; white-space: nowrap; }
-.ad-png:hover { color: var(--color-fg); }
-.ad-x { font: inherit; font-size: 0.875rem; line-height: 1; background: transparent; border: 0; color: #495057; cursor: pointer; padding: 0 0 0 2px; }
-.ad-x:hover, .ad-x:focus-visible { color: var(--color-fg); }
-.ad-x .ad-xc, .jg-card.ad-expanded .ad-x .ad-xo { display: none; }
-.jg-card.ad-expanded .ad-x .ad-xc { display: inline; }
-.jg-tiphost { position: absolute; inset: 0; pointer-events: none; }
-.jg-grid > .ad-expanded, .jg-grid:has(.ad-expanded) > * { grid-column: 1 / -1; }
-.jg-grid > .ad-expanded, .jg-grid > .ad-stack:has(.ad-expanded) { order: -1; }
-.ad-titlerow { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-md); }
-.ad-titlerow > h2 { margin: 0; }
-.ad-titlerow .ad-tr { display: flex; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; justify-content: flex-end; }
-.ad-pill { font: inherit; font-size: 0.75rem; background: transparent; border: 1px solid #ADB5BD; border-radius: 999px; color: #495057; padding: 1px 10px; cursor: pointer; white-space: nowrap; }
-.ad-pill[aria-pressed=true] { background: #1A2564; border-color: #1A2564; color: #fff; }
-.ad-sel { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) 2px; cursor: pointer; }
-.jg-legend > span.ad-lgi { font-family: Arial, var(--font-anthropic-sans), sans-serif; color: #495057; white-space: nowrap; }
-.ad-dd { position: relative; font-size: var(--cds-font-size-caption); }
-.ad-dd > summary { list-style: none; cursor: pointer; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) 6px; white-space: nowrap; }
-.ad-dd > summary::-webkit-details-marker { display: none; }
-.ad-dd > summary::after { content: " \25BE"; }
-.ad-dd-menu { position: absolute; right: 0; top: calc(100% + 2px); z-index: 5; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 4px 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
-.ad-dd-menu label { display: flex; align-items: center; gap: 6px; white-space: nowrap; padding: 2px 0; cursor: pointer; color: var(--ad-ink, var(--color-fg)); }
-.ad-pop-bg { position: absolute; left: 0; top: 0; width: 100%; background: rgba(0,0,0,.45); z-index: 60; }
-.ad-pop { position: absolute; left: 50%; transform: translateX(-50%); width: min(96%, 980px); background: #fff; color: #495057; border-radius: 8px; padding: 14px 16px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.25); font-family: Arial, var(--font-anthropic-sans), sans-serif; font-size: 0.8125rem; }
-.ad-pop-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-.ad-pop-head b { color: #495057; }
-.ad-pop-ctl { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-bottom: 10px; }
-.ad-pop-ctl .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.ad-pop-ctl .lab { margin-right: 2px; }
-.ad-pop img { display: block; width: 100%; height: auto; border: 1px solid #DEE2E6; background: #fff; }
-.ad-pop .ad-x2 { font: inherit; font-size: 1.1rem; background: none; border: 0; cursor: pointer; color: #495057; padding: 0 4px; }
-.ad-pop .ad-dim { color: #868E96; }
-.ad-stack { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
-.ad-duo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-lg); margin-top: var(--cds-gap-sm); }
-.jg-card.ad-panel { border: 0; padding: 0; background: none; border-radius: 0; }
-.jg-card.ad-panel > h2 { font-size: 1rem; }
-.jg-card.ad-panel > .ad-x { display: none; }
-.jg-card.ad-panel.ad-hasx > h2, .jg-card.ad-panel.ad-hasx > .jg-cardhead { padding-right: 0; }
-.ad-stack table { font-size: 0.8125rem; line-height: 1.25; }
-.ad-stack table th, .ad-stack table td { padding: 3px 6px; }
-.ad-stack table thead th { font-size: 0.75rem; vertical-align: bottom; }
-.ad-stack .jg-card { padding-bottom: var(--cds-pad-md, 14px); }
-.ad-stack .jg-note { font-size: 0.75rem; }
-#cpi-movers-table { table-layout: fixed; width: 100%; }
-#cpi-movers-table th:nth-child(n+2) { width: 15%; }
-#cpi-movers-table { font-size: 0.8125rem; line-height: 1.25; }
-#cpi-movers-table th, #cpi-movers-table td { padding: 3px 6px; }
-#cpi-movers-table thead th { font-size: 0.75rem; vertical-align: bottom; }
-.jg-card.ad-full > .ad-x { display: none; }
-.jg-card.ad-full.ad-hasx > h2, .jg-card.ad-full.ad-hasx > .jg-cardhead { padding-right: 0; }
-
-.ad-shot { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
-.ad-shot-box { margin-top: var(--cds-gap-md); padding-top: var(--cds-gap-md); border-top: 1px solid var(--color-border-line); display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
-.ad-shot-box img { width: 100%; height: auto; border: 1px solid var(--color-border-line); }
-.ad-shot-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.ad-shot-bar a, .ad-shot-bar button { font: inherit; color: var(--color-fg); background: transparent; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px 10px; cursor: pointer; text-decoration: none; }
-
-.ad-method { font-family: Arial, Helvetica, sans-serif; max-width: 52rem; line-height: 1.55; font-size: 0.9375rem; color: var(--color-fg); }
-.ad-method h3 { font-size: 1rem; margin: var(--cds-gap-lg) 0 var(--cds-gap-xs); color: var(--ad-ink, var(--color-fg)); }
-.ad-method p { margin: var(--cds-gap-xs) 0; }
-.ad-method ul { margin: var(--cds-gap-xs) 0; padding-left: 1.2rem; }
-.ad-method li { margin: 2px 0; }
-.ad-method .ad-foot { margin-top: var(--cds-gap-lg); }
-.ad-slider { position: relative; height: 22px; margin: 2px 8px 0; }
-.ad-slider-track { position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: var(--color-border-line); }
-.ad-slider-sel { position: absolute; top: 0; bottom: 0; background: var(--ad-c1); border-radius: 2px; opacity: 0.6; }
-.ad-slider input[type=range] { position: absolute; left: -8px; right: -8px; width: calc(100% + 16px); top: 0; height: 22px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
-.ad-slider input[type=range]::-webkit-slider-runnable-track { background: none; height: 22px; }
-.ad-slider input[type=range]::-moz-range-track { background: none; }
-.ad-slider input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--ad-c1); cursor: ew-resize; }
-.ad-slider input[type=range]::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--ad-c1); cursor: ew-resize; }
-.ad-slider input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ad-c1); outline-offset: 2px; }
-.ad-slider-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-align: right; margin: 0 8px 4px; font-variant-numeric: tabular-nums; }
-#a-conf .ad-top, #a-exp .ad-top, #a-cind .ad-top { height: auto; min-height: 1.4rem; }
-#a-car-chart { margin-top: -10px; }
-.jg-head { position: relative; }
-.ad-sec { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
-.ad-sechead { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); color: #1A2564; margin: 0; padding-bottom: 6px; border-bottom: 1px solid #ADB5BD; }
-.ad-assess { max-width: 62rem; font-size: var(--cds-font-size-body); line-height: 1.5; color: var(--ad-ink, var(--color-fg)); }
-.ad-assess p { margin: 0 0 var(--cds-gap-xs); }
-.ad-assess ul { margin: 0 0 var(--cds-gap-sm); padding-left: 1.2rem; }
-.ad-assess li { margin: 2px 0; }
-.ad-assess .ad-asof { font-size: 0.8125rem; color: var(--color-fg-muted); }
-#a-cons-table { font-size: 0.8125rem; border-collapse: separate; border-spacing: 0; }
-#a-ov-table { font-size: 0.8125rem; border-collapse: separate; border-spacing: 0; }
-#a-ov-table th, #a-ov-table td { padding: 3px 4px; border-bottom: 0; text-align: center; white-space: nowrap; }
-#a-ov-table thead th { vertical-align: bottom; }
-#a-ov-table td.a-ind { text-align: left; padding-right: 10px; }
-#a-ov-table td.a-unit { text-align: left; color: var(--ad-ink, var(--color-fg-muted)); padding-right: 8px; }
-#a-ov-table tr.a-grp td { text-align: left; font-weight: 700; padding-top: 10px; color: var(--ad-ink, var(--color-fg-muted)); }
-#a-ov-table td.heat { font-variant-numeric: tabular-nums; border: 2px solid var(--color-panel); min-width: 48px; }
-#m-spark-table { font-size: 0.8125rem; border-collapse: collapse; width: auto; }
-#m-spark-table th, #m-spark-table td { padding: 2px 6px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; vertical-align: middle; }
-#m-spark-table thead th { vertical-align: bottom; font-weight: 400; color: var(--ad-ink, var(--color-fg-muted)); text-align: left; }
-#m-spark-table td.a-ind { text-align: left; padding-right: 10px; }
-#m-spark-table td.a-unit { color: var(--ad-ink, var(--color-fg-muted)); padding-right: 8px; }
-#m-spark-table tr.a-grp td { font-weight: 700; padding-top: 12px; color: var(--ad-ink, var(--color-fg-muted)); }
-#m-spark-table .m-sp { padding: 1px 8px; line-height: 0; }
-#m-spark-table thead .m-sp { line-height: normal; text-align: center; }
-#m-spark-table .m-sp svg { display: block; }
-#m-spark-table .m-num { text-align: right; font-variant-numeric: tabular-nums; }
-#m-spark-table .m-val { font-weight: 700; }
-#m-spark-table .m-q, #m-spark-table .m-rng { color: var(--ad-ink, var(--color-fg-muted)); }
-#m-spark-table .m-arr { font-size: 0.85em; }
-#m-spark-table .m-from { font-size: 0.85em; }
-@media (max-width: 700px) { #m-spark-table td.a-ind { white-space: normal; min-width: 130px; } }
-#m-macro-table { font-size: 0.8125rem; border-collapse: collapse; width: auto; }
-#m-macro-table th, #m-macro-table td { padding: 2px 6px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; vertical-align: middle; }
-#m-macro-table thead th { vertical-align: bottom; font-weight: 400; color: var(--ad-ink, var(--color-fg-muted)); text-align: left; }
-#m-macro-table td.a-ind { text-align: left; padding-right: 10px; }
-#m-macro-table td.a-ind.a-sub { padding-left: 20px; }
-#m-macro-table td.a-unit { color: var(--ad-ink, var(--color-fg-muted)); padding-right: 8px; }
-#m-macro-table tr.a-grp td { font-weight: 700; padding-top: 12px; color: var(--ad-ink, var(--color-fg-muted)); cursor: pointer; user-select: none; }
-#m-macro-table tr.a-grp td::before, #m-spark-table tr.a-grp td::before { content: "▾"; display: inline-block; width: 1.1em; }
-#m-macro-table tr.a-grp.a-closed td::before, #m-spark-table tr.a-grp.a-closed td::before { content: "▸"; }
-#m-spark-table tr.a-grp td { cursor: pointer; user-select: none; }
-#m-macro-table .m-sp { padding: 1px 8px; line-height: 0; }
-#m-macro-table thead .m-sp { line-height: normal; text-align: center; }
-#m-macro-table .m-sp svg { display: block; }
-#m-macro-table .m-num { text-align: right; font-variant-numeric: tabular-nums; }
-#m-macro-table .m-val { font-weight: 700; }
-#m-macro-table .m-q, #m-macro-table .m-rng { color: var(--ad-ink, var(--color-fg-muted)); }
-#m-macro-table .m-arr { font-size: 0.85em; }
-#m-macro-table .m-from { font-size: 0.85em; }
-@media (max-width: 700px) { #m-macro-table td.a-ind { white-space: normal; min-width: 130px; } }
-#e-bop-table { font-size: 0.8125rem; border-collapse: collapse; width: auto; }
-#e-bop-table th, #e-bop-table td { padding: 2px 6px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; vertical-align: middle; }
-#e-bop-table thead th { vertical-align: bottom; font-weight: 400; color: var(--ad-ink, var(--color-fg-muted)); text-align: left; }
-#e-bop-table td.a-ind { text-align: left; padding-right: 10px; }
-#e-bop-table td.a-ind.a-sub { padding-left: 20px; }
-#e-bop-table td.a-unit { color: var(--ad-ink, var(--color-fg-muted)); padding-right: 8px; }
-#e-bop-table tr.a-grp td { font-weight: 700; padding-top: 12px; color: var(--ad-ink, var(--color-fg-muted)); }
-#e-bop-table .m-sp { padding: 1px 8px; line-height: 0; }
-#e-bop-table thead .m-sp { line-height: normal; text-align: center; }
-#e-bop-table .m-sp svg { display: block; }
-#e-bop-table .m-num { text-align: right; font-variant-numeric: tabular-nums; }
-#e-bop-table .m-val { font-weight: 700; }
-#e-bop-table .m-q, #e-bop-table .m-rng { color: var(--ad-ink, var(--color-fg-muted)); }
-#e-bop-table .m-arr { font-size: 0.85em; }
-#e-bop-table .m-from { font-size: 0.85em; }
-@media (max-width: 700px) { #e-bop-table td.a-ind { white-space: normal; min-width: 130px; } }
-#e-bop-table td.a-ind.a-sub2 { padding-left: 34px; }
-#a-ov-table td.na { color: var(--ad-ink, var(--color-fg-muted)) !important; }
-#a-cons-table th, #a-cons-table td { padding: 3px 4px; border-bottom: 0; text-align: center; white-space: nowrap; }
-#a-cons-table thead th { white-space: normal; max-width: 6.5rem; line-height: 1.25; vertical-align: bottom; }
-#a-cons-table th:first-child, #a-cons-table td:first-child { text-align: left; }
-#a-cons-table thead tr.a-sub th { font-weight: 400; color: var(--ad-ink, var(--color-fg-muted)); }
-#a-cons-table td.heat { font-variant-numeric: tabular-nums; border: 2px solid var(--color-panel); min-width: 48px; }
-#a-cons-table td.na { color: var(--ad-ink, var(--color-fg-muted)) !important; }
-.a-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.75rem; color: var(--ad-ink, var(--color-fg-muted)); margin-top: 6px; }
-.a-key { display: inline-flex; align-items: center; gap: 6px; }
-.a-key i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
-#cpi-heat-table { font-size: 0.8125rem; }
-#cpi-heat-table th, #cpi-heat-table td { padding: 3px 6px; }
-#cpi-heat-table th:nth-child(n+2), #cpi-heat-table td:nth-child(n+2) { text-align: center; }
-#cpi-heat-table td.heat { font-variant-numeric: tabular-nums; border: 2px solid var(--color-bg); }
-#cpi-heat-table th:first-child, #cpi-heat-table td:first-child { text-align: left; white-space: nowrap; }
-#cpi-heat-table td, #cpi-heat-table th { border-bottom: 0; }
-#cpi-heat-table tr.lead td { font-weight: 700; }
-#cpi-heat-table td.wt { color: var(--ad-ink, var(--color-fg-muted)); font-weight: 400; padding-right: 12px; }
-#cpi-heat > h2 { padding-bottom: var(--cds-gap-sm); border-bottom: 1px solid var(--ad-ink, var(--color-fg-muted)); }
-#cpi-heat-table thead th:first-child { font-weight: 400; font-size: 0.8125rem; color: var(--ad-ink, var(--color-fg-muted)); }
-#cpi-heat-table tr.sub td:first-child { padding-left: 1.1rem; }
-#cpi-heat-table tr.spacer td { height: 10px; padding: 0; border: 0; background: none; }
-#cpi-heat-table .heat-tog { font: inherit; font-weight: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-#cpi-heat-table .heat-arrow { color: var(--ad-ink, var(--color-fg-muted)); font-size: 0.85em; }
-#cpi-heat .jg-tablewrap { overflow-x: auto; scrollbar-width: none; }
-#cpi-heat .jg-tablewrap::-webkit-scrollbar { display: none; }
-#cpi-heat .heat-barwrap { padding-bottom: var(--cds-gap-sm); border-bottom: 1px solid var(--ad-ink, var(--color-fg-muted)); }
-#cpi-heat .heat-track { position: relative; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--color-border-line); cursor: pointer; touch-action: none; }
-#cpi-heat .heat-track[hidden] { display: none; }
-#cpi-heat .heat-thumb { position: absolute; top: 0; left: 0; height: 8px; border-radius: 4px; background: var(--ad-axis, #A6A6A6); cursor: grab; touch-action: none; }
-#cpi-heat .heat-thumb:active { cursor: grabbing; background: var(--ad-ink, var(--color-fg-muted)); }
-#cpi-heat-table th:nth-child(-n+2), #cpi-heat-table td:nth-child(-n+2) { position: sticky; left: 0; background: var(--color-panel); z-index: 1; }
-#cpi-heat-table th:nth-child(2), #cpi-heat-table td:nth-child(2) { left: var(--heat-c1, 0px); }
-#cpi-ctab-table { font-size: 0.8125rem; }
-#cpi-ctab-table th, #cpi-ctab-table td { padding: 3px 6px; }
-#cpi-ctab-table th:nth-child(n+2), #cpi-ctab-table td:nth-child(n+2) { text-align: center; }
-#cpi-ctab-table td.heat { font-variant-numeric: tabular-nums; border: 2px solid var(--color-bg); }
-#cpi-ctab-table th:first-child, #cpi-ctab-table td:first-child { text-align: left; white-space: nowrap; }
-#cpi-ctab-table td, #cpi-ctab-table th { border-bottom: 0; }
-#cpi-ctab-table tr.lead td { font-weight: 700; }
-#cpi-ctab-table td.wt { color: var(--ad-ink, var(--color-fg-muted)); font-weight: 400; padding-right: 12px; }
-#cpi-ctab > h2 { padding-bottom: var(--cds-gap-sm); border-bottom: 1px solid var(--ad-ink, var(--color-fg-muted)); }
-#cpi-ctab-table thead th:first-child { font-weight: 400; font-size: 0.8125rem; color: var(--ad-ink, var(--color-fg-muted)); }
-#cpi-ctab-table tr.sub td:first-child { padding-left: 1.1rem; }
-#cpi-ctab-table tr.spacer td { height: 10px; padding: 0; border: 0; background: none; }
-#cpi-ctab-table .heat-tog { font: inherit; font-weight: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-#cpi-ctab-table .heat-arrow { color: var(--ad-ink, var(--color-fg-muted)); font-size: 0.85em; }
-#cpi-ctab .jg-tablewrap { overflow-x: auto; scrollbar-width: none; }
-#cpi-ctab .jg-tablewrap::-webkit-scrollbar { display: none; }
-#cpi-ctab .heat-barwrap { padding-bottom: var(--cds-gap-sm); border-bottom: 1px solid var(--ad-ink, var(--color-fg-muted)); }
-#cpi-ctab .heat-track { position: relative; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--color-border-line); cursor: pointer; touch-action: none; }
-#cpi-ctab .heat-track[hidden] { display: none; }
-#cpi-ctab .heat-thumb { position: absolute; top: 0; left: 0; height: 8px; border-radius: 4px; background: var(--ad-axis, #A6A6A6); cursor: grab; touch-action: none; }
-#cpi-ctab .heat-thumb:active { cursor: grabbing; background: var(--ad-ink, var(--color-fg-muted)); }
-#cpi-ctab-table th:nth-child(-n+2), #cpi-ctab-table td:nth-child(-n+2) { position: sticky; left: 0; background: var(--color-panel); z-index: 1; }
-#cpi-ctab-table th:nth-child(2), #cpi-ctab-table td:nth-child(2) { left: var(--heat-c1, 0px); }
-#g-comp-table tr.sub td:first-child, #g-ind-table tr.sub td:first-child { padding-left: 1.1rem; }
-#g-comp-table tr.sub2 td:first-child { padding-left: 2.2rem; }
-#g-comp-table th:not(:first-child), #g-comp-table td:not(:first-child), #g-ind-table th:not(:first-child), #g-ind-table td:not(:first-child) { text-align: right; }
-#g-comp-table, #g-ind-table { font-size: 0.8125rem; }
-#g-comp-table th, #g-comp-table td, #g-ind-table th, #g-ind-table td { padding: 3px 6px; }
-.ad-notes { font-family: Arial, Helvetica, sans-serif; }
-.ad-notes ol { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: 0.8125rem; line-height: 1.5; color: var(--ad-ink, var(--color-fg-muted)); max-width: 60rem; }
-.ad-notes ol b { color: var(--ad-ink, var(--color-fg)); }
-</style>
+<link rel="stylesheet" href="style.css">
 
 <div class="jg">
   <header class="jg-head" id="top">
@@ -406,12 +116,9 @@
     </div>
 
     <section class="jg-card ad-notes" id="m-notes">
-<h2>Notes</h2>
-<ol>
-<li><b>Indonesia macro indicators:</b> each row at the frequency its series is published, laid out as the table below it (last 36 months, typical range, latest print, change on the print before). GDP, household consumption (HH), government consumption, gross fixed capital formation (GFCF) and exports (X) and imports (M) of goods and services and of goods: BPS quarterly national accounts, real growth on a year earlier as published; nominal GDP growth is calculated from BPS’s published nominal level. Real GVA (gross value added at basic prices), agriculture (agriculture, forestry and fishing), mining (mining and quarrying), manufacturing and construction: BPS quarterly national accounts by industry, real growth on a year earlier as published. Services is calculated: the 2010-price value added of eleven industries added up (wholesale and retail trade, transportation and storage, accommodation and food services, information and communication, financial and insurance services, real estate, business services, public administration, education, human health and social work, other services) against the same sum a year earlier. Electricity and gas and water supply are in GVA but in none of the five rows. CPI and core CPI: BPS, % y/y as published (core from October 2022, so its range starts there). Unemployment: BPS labour force survey. Layoffs: Ministry of Manpower (Kemnaker), workers laid off, persons a month, from January 2025; months it marks very provisional are not shown. Policy rate: Bank Indonesia’s BI-Rate at the end of each month (BIS). General government budget balance: IMF World Economic Outlook, annual, actual years only. General government debt: year-ends and the latest quarter (IMF to 2013; Bank Indonesia and Ministry of Finance public sector debt statistics from 2014, % of GDP calculated). Nominal export and import growth: goods exports (fob) and imports (cif) in US dollars, BPS monthly customs data, against the same month a year earlier (calculated). Trade balance: the goods balance in the balance of payments (Bank Indonesia), divided by GDP in US dollars (calculated: BPS nominal GDP at the quarter’s average exchange rate). Current account: % of GDP as published by Bank Indonesia. FX reserves: official reserve assets at month-end, US$ billion (Bank Indonesia, via the IMF reserves template). External debt: Bank Indonesia’s external debt position divided by the last four quarters’ GDP in US dollars (calculated). JCI and USD/IDR: the last close of each month, and the latest close for the month in progress (Yahoo Finance; BIS). 10-year bond yield: the 10-year benchmark government bond, last quote of each month and the latest quote for the month in progress (Ministry of Finance, DJPPR, daily quotations from primary dealers). 10-year UST yield: the 10-year rate on the US Treasury’s daily par yield curve, last quote of each month and the latest for the month in progress. Balance-of-payments quarters marked provisional or very provisional by Bank Indonesia carry the provisional mark.</li>
-<li><b>Indonesia bottom-up indicators: momentum:</b> the indicators on the Bottom-up indicators tab, one row each, at the frequency each is published: monthly, except investment realisation (quarterly), unemployment (labour force survey: February and August until August 2025, quarterly from November 2025) and real wages (the same survey; growth needs the same month a year earlier, so twice a year). Growth rates are on the same month, or quarter, a year earlier (calculated; retail sales as published); consumer confidence, the unemployment rate and layoffs are levels. The overview table on the Bottom-up indicators tab shows the same indicators by quarter. The line shows the last 36 months, the same months in every row, each row on its own vertical scale; the line joins the prints of series not published monthly. 10-year range (calculated): the 15th to 85th percentile of the prints in the 10 years ending one print before the latest, so the lowest 15% and the highest 15% of prints are left out and one-off extremes (the pandemic and the rebound from it) do not set the range; the latest print can fall outside it. No years are left out. Where a series is shorter than 10 years the range says the year it starts from (imports and motorcycle sales growth from 2022, air and rail passengers from 2018, layoffs from 2025). The dashed line is the middle of the band, halfway between its two edges. The red dot is the latest print. Change on previous print: the latest print less the one before, in percentage points for growth rates and the unemployment rate, index points for consumer confidence and persons for layoffs. Layoffs: months Kemnaker still marks very provisional (the latest five or so, as reports keep arriving) are not shown; ** marks a provisional month. Sources and definitions for each indicator are in the notes on the Bottom-up indicators tab.</li>
-</ol>
-    </section>
+<h2>Chart notes</h2>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section State of the economy.</p>
+</section>
 
     <p class="jg-foot">Source: as for the Bottom-up indicators tab (<span data-source="cons_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
@@ -464,12 +171,15 @@
     </div>
 
     <div class="jg-grid">
-<section class="jg-card ad-hasx" id="g-deflator" data-start="2011-01-01">
-<div class="jg-cardhead ad-titlerow"><h2>Indonesia GDP deflator</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-deflator-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart small" id="g-deflator-chart" data-source="gdp_series" data-draw="g-deflator-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<section class="jg-card ad-hasx" id="g-ind" data-start="2010-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia real GVA growth by industry</h2><div class="ad-tr"><div class="jg-seg" id="g-ind-vseg" role="group" aria-label="View"><button data-v="G" aria-pressed="true">Growth</button><button data-v="C" aria-pressed="false">Contribution</button></div><div class="jg-seg" id="g-ind-fseg" role="group" aria-label="Frequency"><button data-f="Q" aria-pressed="false">Quarterly</button><button data-f="A" aria-pressed="true">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-ind-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="g-ind-chart" data-source="id_gdp_industry id_gdp_industry_annual" data-draw="g-ind-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
+    </div>
+
+    <div class="jg-grid">
 <section class="jg-card ad-hasx" id="g-comp" data-start="2010-01-01">
 <div class="jg-cardhead ad-titlerow">
 <div><h2>Indonesia GDP components, real growth</h2></div>
@@ -478,9 +188,6 @@
 <div class="jg-chart" id="g-comp-chart" data-source="id_gdp_annual id_gdp" data-draw="g-comp-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
-    </div>
-
-    <div class="jg-grid">
     <section class="jg-card ad-hasx" id="g-contrib" data-start="2010-01-01">
 <div class="jg-cardhead ad-titlerow">
 <div><h2>Indonesia contributions to real GDP growth</h2></div>
@@ -490,6 +197,9 @@
 <div class="jg-chart" id="g-contrib-chart" data-source="id_gdp_annual id_gdp" data-draw="g-contrib-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
     </section>
+    </div>
+
+    <div class="jg-grid">
 <section class="jg-card ad-hasx" id="g-level" data-start="2010-01-01">
 <div class="jg-cardhead ad-titlerow">
 <div><h2>Indonesia GDP level</h2></div>
@@ -501,9 +211,6 @@
 <div class="jg-chart small" id="g-level-chart" data-source="id_gdp_annual" data-draw="g-level-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
-    </div>
-
-    <div class="jg-grid">
 <section class="jg-card ad-hasx" id="g-pc" data-start="2010-01-01">
 <div class="jg-cardhead ad-titlerow"><h2>Indonesia GDP per capita</h2><div class="ad-tr"><div class="jg-seg" id="g-pc-seg" role="group" aria-label="Measure"><button data-p="nominal" aria-pressed="true">Nominal</button><button data-p="real" aria-pressed="false">Real</button><button data-p="usd" aria-pressed="false">US$</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
 <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-pc-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
@@ -552,19 +259,8 @@
 
     <section class="jg-card ad-notes" id="g-notes">
 <h2>Chart notes</h2>
-<p class="jg-foot">All figures are BPS’s, as published, except nominal GDP growth in chart 1 and the gaps filled in charts 1 and 4 (calculated); nothing is linked or seasonally adjusted. GDP is the 2010 series (2010 constant prices), from Q1 2010 (quarterly) and 2010 (annual). BPS publishes no seasonally adjusted GDP. The latest three years are preliminary and BPS revises them. Annual charts: the year in progress, labelled YTD, is BPS’s year-to-date figure (c-to-c: the quarters published so far against the same quarters a year earlier).</p>
-<ol>
-<li><b>Chart 1, Indonesia GDP growth:</b> % y/y, quarterly or annual. Real GDP: BPS’s growth at 2010 prices, as published (annual 2013–2017: BPS’s sources-of-growth total, which is GDP growth). Nominal GDP (calculated): GDP at current prices against the same period a year earlier; YTD: the quarters published so far against the same quarters a year earlier. GDP deflator: BPS’s implicit deflator growth (laju implisit), quarterly from 2011, annual as published from 2018; annual 2011–2017 calculated from BPS’s annual GDP at current and 2010 prices (nominal ÷ real, against the year before); none for the year in progress.</li>
-<li><b>Chart 2, Indonesia real GDP and GVA growth:</b> % y/y at 2010 prices, quarterly or annual, as published by BPS from its GDP by industry: GDP and gross value added at basic prices (GDP less taxes less subsidies on products).</li>
-<li><b>Chart 3, Indonesia GDP deflator:</b> BPS’s implicit GDP deflator growth (laju implisit), quarterly, % y/y.</li>
-<li><b>Chart 4, Indonesia GDP components, real growth:</b> quarterly or annual, % y/y at 2010 prices, as published by BPS (laju pertumbuhan), for GDP, household consumption, government consumption, gross fixed capital formation (fixed investment), and exports and imports of goods and services. BPS publishes no annual growth rates for 2013–2017 (its quarterly rates cover every quarter); for GDP those years show BPS’s published sources-of-growth total, which is GDP growth; for the components they are calculated from BPS’s annual levels at 2010 prices (each year against the year before). Change in inventories and the statistical discrepancy have no published growth rate.</li>
-<li><b>Chart 5, Indonesia contributions to real GDP growth:</b> quarterly or annual, % y/y basis, BPS’s sources of growth (sumber pertumbuhan) by expenditure, ppt, and real GDP growth (line). BPS publishes imports’ contribution as a positive number when imports grow; GDP subtracts imports, so the chart draws it with the sign reversed. Exports and imports are not netted. BPS publishes no contribution for change in inventories or the statistical discrepancy, so the bars do not add up to GDP growth; the gap is those two items.</li>
-<li><b>Chart 6, Indonesia GDP level:</b> annual GDP, Rp thousand trillion (Rp trillion ÷ 1,000), at 2010 prices (real) or current prices (nominal), for years BPS has published in full.</li>
-<li><b>Chart 7, Indonesia GDP per capita:</b> annual, as published by BPS: nominal (current prices) and real (2010 prices), Rp million (BPS’s Rp thousand ÷ 1,000), from WebAPI table 288, row Indonesia, from 2010; US$ at current prices from table 7 of BPS’s annual GDP release each February, from 2019 (BPS revises the US$ figures; the newest release’s figure for each year is used).</li>
-<li><b>Table 1, Indonesia GDP by expenditure:</b> latest quarter: level at 2010 prices, real growth, deflator growth, share of nominal GDP and contribution to GDP y/y, as published. Imports’ contribution is BPS’s figure (subtract it). Components do not add up to GDP at 2010 prices only through the statistical discrepancy.</li>
-<li><b>Table 2, Indonesia GDP by industry:</b> the 17 industry categories (KBLI 2009), taxes less subsidies on products and GDP: real growth, share of nominal GDP and contribution to GDP y/y.</li>
-</ol>
-    </section>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section GDP.</p>
+</section>
 
     <p class="jg-foot">Source: BPS-Statistics Indonesia, Quarterly Gross Domestic Product, 2010 series, from the BPS WebAPI (<span data-source="gdp_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
@@ -768,28 +464,9 @@
     </div>
 
     <section class="jg-card ad-notes" id="a-notes">
-<h2>Table and chart notes</h2>
-<ol>
-<li><b>Overview table, bottom-up indicators by quarter:</b> one table for the production and activity, consumption and investment indicators, indicators down and quarters across (latest 12 quarters; the quarter in progress is QTD). Consumption rows: built from the monthly data (calculated): tourist trips and arrivals, vehicle sales and layoffs summed over the quarter; the retail sales index and consumer confidence averaged; real consumer credit growth at the quarter’s last month; real wage growth and the unemployment rate from the quarter’s survey (February, May, August, November). Growth columns: growth on the same quarter a year earlier. Level columns: consumer confidence, unemployment rate and layoffs (persons in the quarter). Colours compare each quarter with the previous quarter and with the same quarter a year earlier (growth for growth columns, the level for level columns; for unemployment and layoffs lower is better): green, better than both; light green, better than the previous quarter but worse than a year ago; light amber, worse than the previous quarter but better than a year ago; light red, worse than both. QTD marks the quarter in progress: each indicator covers the months released so far and is compared with the same months a year earlier (hover lists the months). * marks layoffs that include very provisional months, which are not coloured. – means not yet released; a blank means no data for that quarter. Not seasonally adjusted: the moving Eid al-Fitr (Lebaran) holiday shifts travel and spending between the first and second quarters (Eid fell on 31 March in 2025 and 20 March in 2026).</li>
-<li><b>Domestic tourists:</b> BPS, trips by residents within Indonesia (perjalanan wisatawan nusantara), national total; trips, not persons. Monthly from January 2019, when the count moved to mobile positioning data. Released about a month after the month ends.</li>
-<li><b>Foreign tourists:</b> BPS, foreign visitor arrivals through all entry points.</li>
-<li><b>Motorcycle sales:</b> Indonesian Motorcycle Industry Association (AISI), domestic sales by members, units; published on its website a few days after the month.</li>
-<li><b>Motor vehicle sales:</b> Gaikindo wholesales (factory to dealer), all vehicles, units; history from CEIC (series 13839901), later months read from Gaikindo’s monthly release. Hover shows the split by fuel (gasoline, diesel, hybrid, plug-in hybrid, battery electric; from 2021, CEIC) or Gaikindo’s split into conventional cars excluding LCGC, electrified and low-cost green cars (LCGC) where read from its release. Before 2026 the parts do not sum to the total.</li>
-<li><b>Chart 1, consumer confidence:</b> Bank Indonesia Consumer Survey, as published: consumer confidence index (IKK), the average of the current economic conditions index (IKE: current income, job availability and timeliness of buying durable goods, against six months earlier) and the consumer expectations index (IEK, below). Above 100 (dashed line) means more respondents are optimistic than pessimistic. IKK monthly from January 2010 (to July 2019 from CEIC, series 277372502, Bank Indonesia; later months from BI’s report PDFs); IKE and IEK from August 2019, read from the reports. The chart opens in August 2019.</li>
-<li><b>Chart 2, consumer expectations:</b> Bank Indonesia Consumer Survey, as published, from August 2019: consumer expectations index (IEK), the average of three indices of expectations six months ahead: income, job availability and business activity. Read from the reports’ tables, or their text where tables are printed as images; each month’s three components must average to the published IEK.</li>
-<li><b>Chart 3, consumer indicators:</b> % y/y: real retail sales (Bank Indonesia Retail Sales Survey, real sales index growth as published, from January 2016; earlier reports print their tables as images) and real consumer credit (calculated, see the credit note below, from January 2011). The chart opens in 2016; the slider goes back to 2011.</li>
-<li><b>Chart 4, motor vehicle sales:</b> Level / Annual change toggle. Level: Gaikindo wholesales (factory to dealer), all vehicles, million units: the sum of the monthly figures for each year (calculated), from 1990 (the chart opens in 2005). Annual change: % (calculated); for the latest year, which is year to date (YTD: January to the latest month of 2026), the change is against the same months a year earlier, shown in the hover. See the motor vehicle note below for sources.</li>
-<li><b>Chart 5, unemployment rate:</b> BPS labour force survey (Sakernas), open unemployment rate, % of the labour force, as published, from 1986: one reading a year to 2004 (plotted at August), February and August from 2005, also May and November from 2025. BPS changed the survey in 1994 (the jump from 2.8% to 4.4%) and widened the definition of unemployment in 2001 (counting discouraged workers and those preparing a business), so levels across those years are not comparable. Not seasonally adjusted: February readings tend to be lower than August ones, so compare like months.</li>
-<li><b>Production and activity table and charts:</b> quarters built on the page (calculated) as for the consumption table: industrial production averaged, intermediate goods imports summed, real loans and M2 growth at the quarter’s last month; y/y on the same months a year earlier. <b>Industrial production:</b> BPS monthly production index of large and medium manufacturing (2010 = 100, KBLI 2020), from 2010; y/y calculated. <b>Quarterly chart:</b> industrial production is the average of the monthly index over each complete quarter (calculated); manufacturing is real value added from the GDP accounts (2010 prices; y/y equals BPS’s published rate); manufacturing ex-F&amp;B is manufacturing less the food and beverages industry, both real value added (calculated). All y/y on the same quarter a year earlier; the chart shows a simple 4-quarter moving average of each y/y rate (calculated), plotted at the start of each quarter. <b>Bank loan growth by use:</b> Bank Indonesia SEKI, outstanding bank loans in rupiah and foreign currency, all banks including rural banks: total (table I.4), investment (I.6), working capital (I.8) and consumption (I.10), nominal y/y (calculated). The three uses add up to the total in every month checked (2010–2026). Older sheets have no total row, so the five bank groups are summed. The rural-bank line dips in January 2025 (Rp121 trillion against Rp170 trillion in December 2024 and Rp168 trillion in February 2025), which lowers total loans that month by about 0.6% (spread across the three uses) and affects y/y in January 2025 and January 2026. <b>Investment table and charts:</b> quarters built on the page as for the other tables: capital goods imports, cement and vehicle sales summed (y/y on the same months a year earlier), investment realisation from the quarter’s figure. <b>Capital goods imports:</b> BPS imports of capital goods, US$ million CIF, nominal: the WebAPI table for 2021–2025, then BPS’s monthly trade releases (table 9). <b>Cement consumption:</b> Indonesia Cement Association (ASI), domestic consumption, thousand tonnes, monthly from 2010, read from CEIC’s copy of ASI’s series; CEIC notes that its figures from January 2016 come from sources other than ASI directly. <b>Commercial vehicles:</b> Gaikindo wholesales, units: pick-ups under 5 tonnes, trucks of 5–24 and over 24 tonnes, buses of 5–24 and over 24 tonnes, summed (calculated); trucks are the two truck classes. Read from CEIC’s copies of Gaikindo’s series. <b>Investment realisation:</b> BKPM/Ministry of Investment, quarterly: domestic (Rp) and foreign (US$) as published, read from CEIC’s copies; total in rupiah (calculated) = domestic + foreign at the quarter’s average rupiah rate (BIS); nominal. Heavy equipment sales are not included: the only monthly figures are United Tractors’ own Komatsu sales. <b>Palm oil production:</b> GAPKI (Indonesian Palm Oil Association), crude palm oil plus palm kernel oil, thousand tonnes, monthly from January 2020 (history from CEIC’s copy of GAPKI’s series, later months from GAPKI’s releases); y/y calculated. Not an official statistic. GAPKI’s crude palm oil figures for April–June 2026 are identical to April–June 2025 (and April 2024 to April 2023), so palm oil growth for those months is close to zero as published and may be wrong. The chart adds, for each series, a simple 6-month moving average of the y/y rates (calculated; shown only where six consecutive months exist). Micro and small manufacturing is published only quarterly and is not included. <b>Producer prices, manufacturing:</b> BPS producer price index (2016 = 100), manufacturing (section C), % y/y as published, quarterly from Q1 2023 (the WebAPI’s span), plotted at the start of each quarter. BPS’s wholesale price index for the industrial sector (2018 = 100) stopped in December 2024; the 2023-based WPI is by product section and has no manufacturing total. <b>Intermediate goods imports:</b> BPS imports of intermediate goods (bahan baku/penolong, literally raw materials and auxiliary goods), US$ million CIF, nominal: the WebAPI table for 2021–2025, then BPS’s monthly trade press releases (table 9), each of which also revises the month before; y/y calculated. <b>Bank loans:</b> Bank Indonesia SEKI I.1, loans to the private sector (within claims on the private sector), rupiah and foreign currency, from 2001; nominal y/y calculated; real y/y (the table) deflated by published CPI inflation: (1 + nominal y/y) ÷ (1 + CPI y/y) − 1 (calculated). The credit chart shows both. <b>Broad money (M2):</b> SEKI I.1, from 1989; nominal y/y calculated. Electricity sales (PLN) are left out: BPS publishes them annually only, latest 2024. The manufacturing PMI is not used (S&amp;P Global data, not freely available).</li>
-<li><b>Chart 6, real wage growth:</b> BPS labour force survey (Sakernas), average net monthly wage of employees, growth on the same survey month a year earlier, deflated by CPI inflation that month (calculated): (1 + wage growth) ÷ (1 + CPI inflation) − 1. One reading per survey: February and August from 2016 (the wage table starts in 2015). The May and November surveys added in 2025 have no year-earlier reading yet, so they are not shown. Not seasonally adjusted, so February and August readings differ; compare like months. Wage levels in 2016–2017 swing sharply (August 2016 +20% real y/y), probably sampling changes in the survey; treat those years with caution.</li>
-<li><b>Retail sales, real:</b> Bank Indonesia Retail Sales Survey, real sales index (IPR, 2010 = 100) and its y/y growth, as published in the appendix tables of the monthly report (about 600 retailers in 10 cities). Each report also gives BI’s projection for the following month; projections are not shown. Released around the 10th of the second month after the reference month.</li>
-<li><b>Consumer confidence:</b> Bank Indonesia Consumer Survey, consumer confidence index (IKK), as published (to July 2019 via CEIC); above 100 means more respondents are optimistic than pessimistic. Released early in the following month.</li>
-<li><b>Unemployment rate:</b> BPS labour force survey (Sakernas), open unemployment rate, % of the labour force, as published: February and August each year, and also May and November from 2025. Compared with the previous survey and the same month a year earlier; not seasonally adjusted.</li>
-<li><b>Wages, real:</b> BPS labour force survey (Sakernas), average net monthly wage of employees (Rp, as published: February and August from 2015, also May and November from 2025; 2026 on the new KBLI 2025 industry classification, whose total is comparable). Real growth is calculated: (1 + wage growth on the same survey month a year earlier) ÷ (1 + CPI inflation that month, as published by BPS) − 1. Shown in the quarter of the survey; blank where the same month a year earlier was not surveyed (May 2025). Hover gives the nominal wage.</li>
-<li><b>Layoffs:</b> Ministry of Manpower (Kemnaker) Satu Data, workers who reported a layoff in the job-loss insurance system (Jaminan Kehilangan Pekerjaan, JKP), by month of layoff, persons, as published, from January 2025 (earlier years were compiled on another basis and are not joined). Resignations, retirement, disability and death are excluded. Workers have six months to report, so recent months are revised up: Kemnaker marks the current year’s months provisional (*) and the latest months very provisional (**). Past years come from the full-year workbook, fixed at a cut-off date; the current year from the latest year-to-date workbook.</li>
-<li><b>Consumer credit, real:</b> Bank Indonesia, SEKI table I.10, commercial and rural bank loans for consumption, rupiah and foreign currency (Rp billion), deflated by CPI: (1 + nominal loan growth) ÷ (1 + CPI inflation, % y/y as published by BPS) − 1 (calculated). Released about six weeks after the month.</li>
-</ol>
-    </section>
+<h2>Chart notes</h2>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section Bottom-up indicators.</p>
+</section>
 
     <p class="jg-foot">Source: BPS-Statistics Indonesia (tourists, CPI, and unemployment and wages from Sakernas), AISI (motorcycles), Gaikindo via CEIC and its monthly release (motor vehicles), Bank Indonesia (credit from SEKI table I.10, Retail Sales Survey, Consumer Survey), Ministry of Manpower (layoffs) (<span data-source="cons_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
@@ -957,27 +634,9 @@
 
     <section class="jg-card ad-notes" id="chart-notes">
 <h2>Chart notes</h2>
-<p class="jg-foot">All figures are BPS’s, as published: nothing is calculated or seasonally adjusted. CPI on a 2022 = 100 base (150 cities) from January 2024, 2018 = 100 (90 cities) before. Core is BPS’s own measure. BPS publishes no weights through its API, so the tables carry none.</p>
-<ol>
-<li><b>Table 1, Indonesia consumer inflation:</b> BPS’s published y/y for CPI, its components and the 11 expenditure groups (COICOP 2018), from January 2025. Core excludes administered prices and volatile food. Energy and food (bahan makanan) are BPS’s other groupings of the CPI basket, shown under the components; they overlap with them. Each row is coloured on its own range, from green at its lowest to red at its highest.</li>
-<li><b>Table 2, Indonesia CPI contributions:</b> BPS’s published contributions (andil), in percentage points, to CPI y/y; the CPI row is CPI y/y. Core, administered prices and volatile food add up to CPI, as do the 11 groups, up to rounding. Values BPS publishes as “~0” (close to zero) are shown as 0.00.</li>
-<li><b>Chart 1, Indonesia inflation:</b> wholesale price index (WPI, IHPB, 2023 = 100) and CPI, % y/y. WPI y/y is published from January 2025, the first year on the 2023 base.</li>
-<li><b>Chart 2, Indonesia consumer inflation:</b> CPI, core, administered prices and volatile food, % y/y, from January 2020.</li>
-<li><b>Chart 3, Indonesia consumer inflation, monthly:</b> CPI, % y/y (line, left axis) and % m/m (bars, right axis), not seasonally adjusted: BPS and Bank Indonesia publish no seasonally adjusted CPI, so monthly changes move with Ramadan and Eid, the school year and harvests.</li>
-<li><b>Chart 4, Indonesia CPI components:</b> one component per tab: % y/y from January 2020 (line, left axis) and % m/m (bars, right axis), the m/m from January 2009.</li>
-<li><b>Chart 5, Indonesia consumer inflation contribution:</b> contributions of core, administered prices and volatile food to CPI y/y, ppt, as published.</li>
-<li><b>Chart 6, Indonesia food and energy CPI:</b> BPS’s food (bahan makanan) and energy groupings, % y/y.</li>
-<li><b>Chart 7, Indonesia CPI by expenditure group:</b> one group per tab: % y/y (line, left axis) and % m/m (bars, right axis). Personal care and other services carries gold jewellery.</li>
-<li><b>Chart 8, Indonesia wholesale prices by section:</b> WPI and its five sections, % y/y, from January 2025.</li>
-<li><b>Chart 9, Indonesia consumer inflation, long run:</b> CPI, % y/y, from 1967, on the base in use at the time, from Bank Indonesia’s SEKI. SEKI has no y/y for March 1979–February 1980 and April 1990–February 1991.</li>
-<li><b>Chart 10, Indonesia policy rate and inflation:</b> Bank Indonesia’s policy rate, % a year, daily, as compiled by the BIS from Bank Indonesia (central bank policy rates): the BI Rate from 5 July 2005 to 18 August 2016, then the BI 7-day (reverse) repo rate, renamed BI-Rate in 2024. The line breaks at the switch on 19 August 2016, when the new rate started at 5.25% against a BI Rate of 6.50%; the two are not comparable across the break. Inflation: CPI, % y/y, monthly, from Bank Indonesia’s SEKI (chart 9). The deposit and lending facility rates around the policy rate are not shown.</li>
-<li><b>Chart 11, Indonesia real and nominal policy rate:</b> monthly. Nominal: the policy rate of chart 10 on the last day of each month (the latest day for the month in progress). Real (calculated): the nominal rate less CPI inflation, % y/y, of the same month (chart 9); the latest month has no real rate until its CPI is published. Both lines break at August 2016, when the policy instrument changed.</li>
-<li><b>Chart 12, Indonesia and US policy rates:</b> daily. BI rate: as in chart 10. Fed rate: the upper bound of the federal funds target range, as published by the Federal Reserve Bank of New York (4.00% for a range of 3.75% to 4.00%); the single target before 16 December 2008. Differential (calculated): the BI rate less the Fed rate, in percentage points (ppt), each day, using each rate as last published on or before that day. The BI rate and the differential break at the switch of 19 August 2016.</li>
-<li><b>Chart 13, Indonesia reserve requirement ratio:</b> Bank Indonesia’s rupiah reserve requirement (Giro Wajib Minimum, GWM) for conventional commercial banks, % of rupiah third-party funds (deposits), in force each day, entered by hand from Bank Indonesia’s regulations and Board of Governors decisions by effective date: 5% from 24 October 2008, 8% from 1 November 2010, 7.5% from 1 December 2015, 6.5% from 16 March 2016, 6% from 1 July 2019, 5.5% from 2 January 2020, 3.5% from 1 May 2020, 5% from 1 March 2022, 6% from 1 June 2022, 7.5% from 1 July 2022, 9% from 1 September 2022, 8% from 1 November 2026 and 7% from 1 December 2026. To 2018 this is the primary requirement; it has been met partly on average since 2017 and fully on average since 2022. Not shown: the secondary reserve and macroprudential buffers, the requirement for sharia banks and for foreign-currency funds, and the reductions banks earn under the macroprudential liquidity incentive (KLM).</li>
-</ol>
-    </section>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section Inflation and monetary policy.</p>
+</section>
 
-    <p class="jg-foot">Source: BPS-Statistics Indonesia, Consumer Price Index (2022 = 100) and Wholesale Price Index (IHPB, 2023 = 100), from the BPS WebAPI: CPI and WPI press releases and static table 908 (CPI <span data-source="bps_release" data-field="label" data-row="0" data-draw="rel">—</span>, WPI <span data-source="ppi_release" data-field="label" data-row="0" data-draw="rel">—</span>). Long-run CPI and CPI m/m from BPS data as republished by Bank Indonesia in SEKI table VIII.1 (<span data-source="cpi_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
 
   <section class="jg-page" id="fiscal" role="tabpanel" hidden="">
@@ -1107,21 +766,8 @@
 
     <section class="jg-card ad-notes" id="f-notes">
 <h2>Chart notes</h2>
-<p class="jg-foot">Figures are the Ministry of Finance’s, as republished by Bank Indonesia in SEKI tables IV.1–IV.4 or from its APBN KiTa press-conference decks; calculated figures (% of GDP, growth rates) are marked in the notes below. Central government only (the APBN), Rp trillion (Rp billion as published, divided by 1,000). Fiscal year = calendar year from 2001; April–March before 2000, and April–December in 2000. The latest year’s actual is the Ministry’s preliminary outturn until the audited accounts (LKPP) replace it.</p>
-<ol>
-<li><b>Chart 1, revenue, expenditure and balance, Rp:</b> actual revenue and grants, expenditure (central government spending plus transfers to regions and villages), and the published surplus or deficit, from 2001. The current year is the Ministry of Finance’s outturn for the year to date, from its monthly APBN KiTa press-conference deck (the markers and bar labelled YTD): not a full year; it gives way to the full-year actual when SEKI publishes it.</li>
-<li><b>Chart 1, % of GDP toggle (calculated):</b> actual revenue and grants, expenditure and fiscal balance (surplus or deficit) divided by BPS’s annual nominal GDP (2010 series) from 2010; for 2001–2009, by the IMF’s nominal GDP (World Economic Outlook, NGDP), which equals BPS from 2010 and which the IMF has linked back to the 2010-base level (BPS’s own pre-2010 figures are on an older, lower base). YTD revenue and expenditure (markers, calculated): the Ministry of Finance’s outturn for the year to the end of the latest quarter for which BPS has published nominal GDP, divided by nominal GDP for the same quarters, so they can lag the Rp view by up to two months. YTD fiscal balance (bar): the Ministry’s own published year-to-date deficit as % of GDP for the latest month, which divides by its full-year GDP estimate; it is not on the same basis or period as the YTD revenue and expenditure markers.</li>
-<li><b>Chart 2, budget law and actual (calculated):</b> fiscal balance, revenue and grants, or expenditure, % of GDP, in the original budget law (APBN, dashed line) and as realised (solid line, SEKI). Budget: each year’s budget law as passed by parliament (2001–2025 from the law texts, e.g. UU 22/2011 for 2012; 2026–2027 from the Ministry of Finance’s APBN KiTa deck of 9 Oct 2026), not mid-year revisions (APBN-P or presidential regulations). Where a law’s revenue could not be read (2012, 2013, 2018, 2021) it is expenditure less the law’s deficit, which the law itself sets. Both divided by actual annual nominal GDP (BPS from 2010, IMF World Economic Outlook before; see chart 1), so the budget ratios differ from those in the budget laws, which use the budget’s own GDP assumption. 2026–2027, with no actual GDP yet: on the budget’s own GDP assumption, backed out from the Ministry’s deficit and its published ratio (Rp 689.1 trillion = 2.68% for 2026, Rp 671.2 trillion = 2.40% for 2027, implying GDP of about Rp 25,700 and 27,970 trillion; calculated, and only as precise as the two-decimal ratios). The balance there is the Ministry’s own ratio.</li>
-<li><b>Chart 3, general government fiscal balance:</b> the IMF’s general government net lending (+) or borrowing (−), % of GDP, from its World Economic Outlook, as published, from 1993. General government covers central and regional governments on the IMF’s definitions, so it differs from the central government budget in charts 1, 3 and 5 (2023: −1.64% against −1.61%). Calendar years. Dashed line, open markers: IMF projections (years after the latest central government actual).</li>
-<li><b>Chart 4, fiscal balance, primary balance and interest (calculated):</b> central government, actual, % of GDP, from 2001: interest payments (Pembayaran Bunga Utang, drawn below zero) and the primary balance (surplus or deficit plus interest payments, the Ministry’s definition of keseimbangan primer; SEKI does not publish it), which together make up the fiscal balance (line). GDP as in chart 1. Dashed line: the 3% of GDP deficit limit in the State Finance Law (Law 17/2003), suspended for 2020–2022.</li>
-<li><b>Chart 5, revenue and expenditure growth (calculated):</b> year-on-year change in revenue and grants and in expenditure. Actual (solid lines), from SEKI: 1991–1999 on April–March fiscal years (1991 = April 1991–March 1992 against the year before), 2002–2025 on calendar years. No growth for 2000 and 2001: fiscal year 2000 covered April–December only, as the budget moved to the calendar year, so the lines break there. Shaded: the Asian financial crisis (fiscal years 1997/98 and 1998/99). Budget (dashed lines, open markers): 2026 is the APBN 2026 against the 2025 actual; 2027 is the APBN 2027 (passed by parliament on 29 Sep 2026) against the APBN 2026, since no 2026 actual or outlook is in the data. Budget levels from the Ministry of Finance (APBN KiTa deck of 9 Oct 2026).</li>
-<li><b>Chart 6, revenue and expenditure by type:</b> actual revenue by tax and non-tax source, or actual expenditure by economic type plus transfers to regions and villages; the parts are the published items and add up to the published totals. Revenue from 2001; expenditure from 2005 (before 2005 SEKI splits spending into routine and development spending, with no capital or social-assistance items).</li>
-<li><b>Chart 7, government debt:</b> general government gross debt (central plus local government) at the end of each year from 2000, and at the end of the latest quarter (last point), Rp trillion, US$ billion or % of GDP. From 2014: the Public Sector Debt Statistics of Indonesia (SUSPI, table 1), compiled by Bank Indonesia and the Ministry of Finance, as published (securities and loans at nominal value plus accrued interest; latest quarters provisional); % of GDP calculated, debt divided by nominal GDP of the four quarters to that date (BPS). 2000–2013: the IMF World Economic Outlook’s general government gross debt, Rp and % of GDP as published (no US$ figures; the IMF repeats the same level in 2007–2008 and 2010–2011). SUSPI’s general government equals its central government until 2018 (local government debt appears from 2019); the IMF has slightly higher figures for 2017–2018. Line, % of GDP view: the IMF Global Debt Database’s central government debt, from 1972, as published (the IMF’s sources: an academic dataset 1972–1985, IMF statistics 1986–1999, national data from 2000), extended after its last year (2024) with SUSPI’s central government debt (table 1.1) divided by BPS GDP (calculated).</li>
-<li><b>Chart 8, government securities outstanding:</b> tradable government debt securities: government bonds (Obligasi Negara) and treasury bills (SPN), which together make up SUN, and Islamic securities (SBSN), at the end of each month from January 2010 (December only for 2008 and 2009). Loans are not included, so this is not total government debt.</li>
-<li><b>Chart 9, government bonds by holder:</b> Obligasi Negara by holder. Bank Indonesia’s holdings include repo, reverse repo and FX-term securities. Non-bank holders (nasabah) include foreign investors, insurers, pension funds, mutual funds and individuals; SEKI does not split them.</li>
-<li><b>Indonesia government bonds:</b> Ministry of Finance, Directorate General of Budget Financing and Risk Management (DJPPR). Shares (calculated from the published holdings) of tradable rupiah government securities (SBN, conventional and sharia) held by Bank Indonesia (DJPPR’s “state institutions” row: net of securities used in monetary operations with banks) and by non-residents: monthly from January 2007, daily from 2 January 2014. The 10-year yield, right axis: DJPPR’s daily quotations from primary dealers for the 10-year benchmark government bond, from 20 March 2007; the benchmark series changes each year (FR0108 in 2026). Each line is a one-month moving average (calculated: the mean of the daily values in the 30 days to each date); monthly holdings before 2014 are plotted as they are. The chart opens in 2009; the slider goes back to 2007. One quotation in the source looks mistyped (5 January 2009: 9.19% between days above 11%) and is left as published.</li>
-</ol>
-    </section>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section Fiscal.</p>
+</section>
 
     <p class="jg-foot">Source: Ministry of Finance of the Republic of Indonesia, as republished by Bank Indonesia, Indonesian Economic and Financial Statistics (SEKI), tables IV.1–IV.4 (<span data-source="fiscal_release" data-field="label" data-row="0" data-draw="rel">—</span>), and year-to-date outturn from the Ministry’s APBN KiTa (<span data-source="fiscal_monthly_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
@@ -1259,21 +905,8 @@
 
     <section class="jg-card ad-notes" id="e-notes">
 <h2>Chart notes</h2>
-<ol>
-<li><b>Chart 1, goods exports and imports, nominal and volume:</b> four lines, chosen with the tick boxes: exports and imports, each in nominal terms (US$ value) and in volume (tonnes). The two volume lines start unticked. <b>Nominal:</b> year-on-year change (calculated) in the monthly US$ value of goods exports (fob) and imports (cif), BPS customs data (oil and gas plus non-oil and gas), monthly from January 1993, so growth starts in January 1994. 3mma view: the simple 3-month moving average of the monthly year-on-year rates (calculated); the monthly rates themselves are not shown. Annual view (calculated): the twelve monthly values of each calendar year summed, then the year-on-year change, 1994 onwards; the last point, labelled YTD, is the current year to date, the months published so far against the same months a year earlier. Recent months are revised by BPS. <b>Volume:</b> year-on-year change (calculated) in BPS’s monthly export and import volumes, in thousand tonnes (oil and gas plus non-oil and gas), from January 2012, so growth starts in January 2013. 3mma view: the simple 3-month moving average of the year-on-year rates (calculated). Tonnage adds up goods of very different value per tonne, so it follows bulk goods such as coal, ores, palm oil and crude oil; it is not a price-adjusted (real) measure of trade. Annual view: year-on-year change (calculated) in BPS’s annual volumes, as published in its annual tables: exports from the total of the table of export volume by destination, from BPS’s online table for 2000 onwards and from the same table in its statistical yearbooks (Statistik Indonesia, editions 1990, 1991, 1995 and 1998 to 2000) for 1986–1999, so growth starts in 1987; imports from the total of the table of import volume by use of goods (from 1989, so growth starts in 1990). The 1991–1994 editions are page images; the final 1990 figure was read from the 1991 edition’s tables. Both equal the sum of the monthly figures in the years where months exist. BPS’s table of import volume by SITC group gives higher totals for 2021 and 2022 (193.9 and 199.4 million tonnes against 177.8 and 183.6); it is not used. Open markers in the annual view: the current year to date, the months published so far against the same months a year earlier (calculated).</li>
-<li><b>Chart 2, goods trade balance (calculated):</b> BPS’s monthly goods exports (fob) less imports (cif), US$ billion (US$ million ÷ 1,000), from January 1993. Monthly view: bars for each month and a line for the simple 3-month moving average. Annual view: the twelve monthly balances of each calendar year summed, 1993 onwards; the last bar, labelled YTD, is the current year to date (the months published so far). Because imports include insurance and freight, this balance is lower than the balance of payments goods balance in chart 7.</li>
-<li><b>Chart 3, exports by commodity (calculated):</b> five views, none mixing sources. Volume setting: thousand tonnes; value setting: US$. 3mma setting: the simple 3-month moving average of the monthly rates; annual setting: calendar-year sums, with the current year shown as the year to date against the same months a year earlier (labelled YTD). Growth BPS: total, oil and gas and non-oil and gas exports from BPS, % change on a year earlier, calculated as in chart 1; it runs to the latest BPS month, values from 1994 and volumes from 2013. The fourth line, non-oil and gas excluding coal, mixes the two sources: BPS’s non-oil and gas exports less Bank Indonesia’s coal (with lignite), because BPS publishes no monthly coal series in the tables used here. It covers the months both have, so it ends a month before the BPS lines. In August 2023 Bank Indonesia’s coal tonnage looks too high against BPS’s non-oil-and-gas volume, which pulls this line down in the volume setting in August to October 2023 and pushes it up a year later. Share BPS (BPS only): oil and gas and non-oil and gas exports as % of total exports in the calendar year (annual only; the twelve months summed), values from 1993 and volumes from 2012. Growth BI, Share BI and Contribution (Bank Indonesia only, non-oil and gas; oil and gas is not in these views): Bank Indonesia’s tables of non-oil-and-gas exports by commodity (SEKI V.13 values and V.14 volumes; customs data as compiled by Bank Indonesia; latest months provisional), monthly from 2005. Groups: coal (with lignite), palm oil, other manufactures (manufactured products less palm oil) and others (the rest of Bank Indonesia’s non-oil-and-gas total: agriculture, other mining, other goods). Growth BI: each group’s own % change on a year earlier, from 2006. Share BI: each group as % of non-oil-and-gas exports in the calendar year (annual only). Contribution: each group’s contribution to the growth of non-oil-and-gas exports, in percentage points: the change in the group over a year divided by non-oil-and-gas exports a year earlier, so the bars add up to the growth of the total (the line); growth starts in 2006. Others falls from 24.2% of non-oil-and-gas export volume in 2013 to 4.7% in 2014 (10.0% to 7.0% by value): Indonesia’s ban on exports of unprocessed mineral ore, under the 2009 Mining Law (No. 4/2009), took effect on 12 January 2014 and applied in full to nickel ore and bauxite. Bank Indonesia’s table shows 64.2 million tonnes of nickel ore and 55.6 million tonnes of bauxite exported in 2013, then no nickel ore and 2.1 million tonnes of bauxite in 2014. The definition of Others is the same throughout. August 2023, volume: Bank Indonesia’s coal and lignite tonnage puts its non-oil-and-gas volume 15% above BPS’s for that month, while the two agree on value; it is left as published, and lifts coal’s contribution in August to October 2023 and lowers it a year later. Bank Indonesia’s non-oil-and-gas total otherwise differs from BPS’s by 0.5% or less in a typical month (about 6% lower in 2010–11), so growth of the total here is close to, not the same as, the non-oil-and-gas line in the Growth view.</li>
-<li><b>Chart 4, imports by use (calculated):</b> three views. Contribution: each group’s contribution to the growth of total goods imports, in percentage points: the change in the group over a year divided by total imports a year earlier. Growth: each group’s own % change on a year earlier. In both, the line is total import growth, the same BPS series as in chart 1. Share: each group as % of the three groups’ sum in the year (annual only, values or volumes; the current year shows as the year to date, labelled YTD). Groups are BPS’s broad economic categories (cif): consumption goods, intermediate goods (the name in BPS’s English trade release; bahan baku/penolong, literally raw materials and auxiliary goods: inputs to production, processed as well as unprocessed, about three-quarters of imports) and capital goods. 3mma view: US$ values, the simple 3-month moving average of the monthly contributions; monthly values start in April 1997, so growth starts in April 1998. Annual view: US$ values, BPS’s annual figures by use from 1988 (growth from 1989); the current year is the year to date against the same months a year earlier (labelled YTD). Annual volume view: thousand tonnes, 1989–2025 (growth from 1990); intermediate goods are about 95% of the tonnage in 2025. Sources, all BPS: monthly values to December 2020 and the annual values are from the monthly bulletin Indikator Ekonomi (table 6.14, import values by broad economic category), each month taken from the latest of the March, June, September and December issues that prints it; January 2021 to December 2025 are from BPS’s online table of imports by broad economic category; later months are from the monthly trade press release. The three groups add up to BPS’s total imports apart from rounding, except in five months where BPS revised the month’s total after the bulletin last printed the split: April 2012 (the groups are 2.8% below the total), January 2017 (0.05%), January 2019 (0.1%), February 2019 (1.9%) and March 2019 (2.1%). In those months, and a year later, the bars do not add up exactly to the line. November and December 2006 were read from a scanned issue. For August 2013 the bulletin prints July’s capital goods figure in the August row and August’s in the July row; the figures that add up to the row totals and the quarter are used.</li>
-<li><b>Chart 5, goods trade shares by partner (calculated):</b> each partner’s share of goods exports, imports or trade (exports plus imports), from the same data and partner groups as chart 6: the partner’s US$ total over the period divided by the total for all partners. Inner ring: 2005, the first full year in Bank Indonesia’s partner tables; outer ring: the latest year to date (January to the latest month published, which is provisional). Labels: shares of 3% or more, rounded to whole numbers.</li>
-<li><b>Chart 6, goods trade by partner:</b> Bank Indonesia’s SEKI tables V.11 (exports by country of destination, fob) and V.20 (imports by country of origin, cif), monthly from January 2005, US$; the latest months are provisional. Bank Indonesia’s totals differ a little from BPS’s in chart 1 (they include goods procured in ports by carriers) and run a month behind them. Every view is a simple 3-month moving average (calculated). Exports and imports: year-on-year change (calculated), averaged over three months. Trade balance (calculated): exports (fob) less imports (cif) with each partner, US$ billion, averaged over three months, stacked (positive balances above zero, negative below), with the total as a line; because imports include insurance and freight, this balance is lower than the balance of payments goods balance in chart 7. Intra-ASEAN: Indonesia’s trade with the other nine ASEAN members. EU: the European Union as Bank Indonesia defines it at each date (Bulgaria and Romania from January 2007, Croatia from July 2013; the United Kingdom is left out from January 2020, which lowers EU growth during 2020). Rest of Asia (calculated): Bank Indonesia’s “Asia and Middle East” group less ASEAN, Japan and China, so it includes India, South Korea, Taiwan, Hong Kong and the Middle East. RoW (calculated): rest of world, the total less all of the above (the rest of the Americas and of Europe, Australia and Oceania, Africa, and goods not classified by country).</li>
-<li><b>Chart 7, trade and current account balances:</b> balance of payments (SEKI V.1), quarterly from Q1 2010; the latest quarters are provisional. Current account: Bank Indonesia’s published ratio to GDP. Goods, services, and goods and services (calculated): each quarter’s balance in US$ divided by that quarter’s nominal GDP (BPS) converted to US$ at the quarter’s average exchange rate (BIS). Quarterly ratios, not four-quarter sums.</li>
-<li><b>Chart 8, FX reserves:</b> quarterly, both as published by Bank Indonesia in its balance of payments table (SEKI V.1). Reserves: reserve assets position at the end of the quarter, US$ billion, from Q1 2010. Import cover, right axis: Bank Indonesia’s own measure, months of imports and government external debt payments the reserves cover, from Q4 2010. Bank Indonesia also states the cover each month in its reserves press release; no complete monthly series is published.</li>
-<li><b>Chart 9, foreign direct investment:</b> two measures, quarterly from Q1 2010, US$ billion, each as published (US$ million ÷ 1,000). Balance of payments (Bank Indonesia, SEKI V.6): direct investment in Indonesia, by direction of investment: net flows of equity capital and debt between foreign direct investors and their Indonesian affiliates; the latest quarters are provisional. Investment realisation (Ministry of Investment/BKPM): foreign investment (PMA) realised in the quarter, as reported by companies. BKPM counts project spending by foreign-owned companies however it is financed and leaves out upstream oil and gas, banking and other financial sectors, so it is not a cross-border flow and runs well above the balance of payments figure. The BKPM series is entered by hand from BKPM’s quarterly figures (read through CEIC).</li>
-<li><b>Chart 10, foreign portfolio flows:</b> portfolio investment liabilities in Indonesia’s balance of payments, as published by Bank Indonesia (SEKI table V.7): non-residents’ net purchases (positive) or net sales (negative) of Indonesian securities, quarterly and annual from 2004, US$ billion (US$ million ÷ 1,000). Bars by type: equity (private sector, mainly listed shares), government bonds in rupiah (SBN) and in foreign currency (global bonds and sukuk, mostly new issuance), Bank Indonesia securities (SBI, SRBI) and corporate debt securities; the line is total portfolio liabilities. The annual view uses BI’s published annual totals. Lighter bars are provisional (*) or very provisional (**) quarters. Released with the balance of payments, about seven weeks after the quarter. Residents’ purchases abroad (portfolio assets) are not shown. Monthly equity flows are in chart 11. Daily and weekly flows are not available to the pipeline: the stock exchange’s daily foreign net buy/sell is blocked to automated access, and Bank Indonesia stopped its weekly release of non-resident flows in stocks, SBN and SRBI in March 2026.</li>
-<li><b>Chart 11, foreign equity flows:</b> foreign investors’ net purchases (positive) or net sales (negative) of shares on the Indonesia Stock Exchange, US$ billion. Bank Indonesia publishes the figures in rupiah (SSKI Table 14, from Indonesia Stock Exchange and OJK data), monthly from January 2021 and annual from 2016. US dollars are calculated: each month’s rupiah figure divided by that month’s average rupiah rate (BIS). Annual view: the twelve monthly US$ figures added up; for 2016–2020, which have no monthly figures, the annual rupiah total at the average of the year’s monthly average rates; YTD is the months published so far (hover names them). A different measure from the equity bars of chart 10 (balance of payments, US$).</li>
-<li><b>Balance of payments table:</b> SEKI V.1, quarterly, US$ billion (US$ million as published, divided by 1,000), with Bank Indonesia’s signs: imports and other payments are negative; in the financial account a positive figure is a net inflow. Reserve assets position: the stock at the end of the quarter. Each row shows the last 12 quarters, the latest quarter, the change on the quarter before and the typical range, as in the tables on the State of the economy page.</li>
-</ol>
-    </section>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section External.</p>
+</section>
   </section>
 
   <section class="jg-page" id="financial" role="tabpanel" hidden="">
@@ -1340,17 +973,8 @@
 
     <section class="jg-card ad-notes" id="x-notes">
 <h2>Chart notes</h2>
-<ol>
-<li><b>Chart 1, rupiah per US dollar, daily:</b> the BIS’s daily series of the rupiah’s exchange rate against the US dollar, from national sources (Bank Indonesia), from January 1988, as published. A higher number means a weaker rupiah. Shaded: the Asian financial crisis, July 1997 to December 1998 (the rupiah went from about 2,400 per dollar in June 1997 to over 15,000 in June 1998).</li>
-<li><b>Chart 2, Jakarta Composite Index, daily:</b> daily close from 6 April 1990, from Yahoo Finance (^JKSE), as downloaded. Not an official source: against Bank Indonesia’s month-end figures (chart 4), 339 of 352 months agree within 0.5%, but 13 months between 1999 and 2009 differ by 0.5–4% (January 2002 by 15%), so the older daily history should be read with care. Runs past the latest SEKI month. Shaded: the Asian financial crisis.</li>
-<li><b>Chart 3, rupiah per US dollar, monthly:</b> the BIS’s monthly average from January 1967, as published; the hover label also gives the end-of-month rate. Earlier devaluations (1971, 1978, 1983, 1986) show as steps.</li>
-<li><b>Chart 4, Jakarta Composite Index (JCI, IHSG), monthly:</b> end-of-month closing level, from July 1995 to the latest month in Bank Indonesia’s SEKI table III.3 (data from the Indonesia Stock Exchange), as published; months marked * are provisional. SEKI III.3 has no months between December 2003 and January 2006 except December 2004 and December 2005, so the line breaks there (those two months are dots). Shaded: the Asian financial crisis, July 1997 to December 1998.</li>
-<li><b>Chart 5, AFC and the August 2025 protests (calculated):</b> the daily rupiah per US dollar rate indexed to 100 on the first trading day of each episode, from 12 months before to three years after: the Asian financial crisis from 2 July 1997 (the day Thailand floated the baht; Rp 2,451), and the August 2025 protests from 25 August 2025, the first day of the protests against parliamentary allowances that spread nationwide after 28 August (Rp 16,244.8). The horizontal axis is months from the start (dashed line); the 2025 line ends at the latest data. A reading of 150 means the dollar costs 50% more rupiah than at the start.</li>
-<li><b>Chart 6, JCI in the AFC and the August 2025 protests (calculated):</b> the daily JCI close from Yahoo Finance (chart 2) indexed to 100 on the first trading day of each episode, from 12 months before to three years after: the Asian financial crisis from 2 July 1997 (the day Thailand floated the baht; 730.16) and the August 2025 protests from 25 August 2025 (7,926.91). The horizontal axis is months from the start (dashed line); the 2025 line ends at the latest data. Below 100 means the index is lower than at the start. Not an official source; see note 2.</li>
-<li><b>Tiles:</b> the latest daily rate, and its change against the same date a year earlier and against the last rate of the previous year (calculated).</li>
-        
-</ol>
-    </section>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section Financial.</p>
+</section>
 
     <p class="jg-foot">Source: Bank for International Settlements, bilateral exchange rates (WS_XRU), compiled from national sources (<span data-source="fx_release" data-field="label" data-row="0" data-draw="rel">—</span>). Bank Indonesia’s own reference rate (JISDOR) starts in 2013. Jakarta Composite Index: Bank Indonesia, SEKI table III.3, from Indonesia Stock Exchange data (<span data-source="jci_release" data-field="label" data-row="0" data-draw="rel">—</span>). Daily index: Yahoo Finance (<span data-source="jci_daily_latest" data-field="label" data-row="0" data-draw="rel">—</span>). Foreign portfolio flows: Bank Indonesia, SEKI table V.7, balance of payments (<span data-source="bop_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
   </section>
@@ -1367,10 +991,8 @@
 
     <section class="jg-card ad-notes" id="s-notes">
 <h2>Chart notes</h2>
-<ol>
-<li><b>Chart 1, Indonesia poverty line:</b> BPS poverty line (garis kemiskinan), rupiah per person per month, as published, nominal, shown in Rp thousand on a log scale: the cost of 2,100 kcal a day from a 52-item food list plus a non-food allowance. BPS sets lines by province, separately for urban and rural areas; Urban and Rural are its all-Indonesia figures, from 1976. National is the urban and rural line combined, which BPS states only in its poverty press releases; it is shown from September 2019. BPS re-estimates the line at each survey from the spending of a reference group just above the previous line, so it moves with living standards as well as prices. Surveys were every two to three years to 1996 and yearly from 1999 (February; December in 1998; March from 2006), then in March and September from 2011, with no September 2023 reading. Readings for 1976 to 1996 use the old standard; BPS adopted a revised standard in December 1998 and recalculated 1996, so 1996 has two readings and each line restarts there. Released in January (September reading) and July (March reading).</li>
-</ol>
-    </section>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section Socioeconomic.</p>
+</section>
 
     <p class="jg-foot">Source: BPS-Statistics Indonesia (WebAPI: static table 1494, dynamic table 195, poverty press releases).</p>
   </section>
