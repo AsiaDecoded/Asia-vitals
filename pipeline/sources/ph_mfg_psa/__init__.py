@@ -136,6 +136,10 @@ def build(t):
     # capacity utilisation, by division name -> code
     name_code = {nm.lower(): c for c, (nm, lvl) in names.items() if lvl <= 1}
     name_code["manufacturing"] = "C"
+    # PSA's capacity utilisation table names divisions by their PSIC titles since the Oct 2026 release
+    # ("..Manufacture of food products"); the GVA map holds the same titles
+    for k, c in GVA_CODE.items():
+        name_code.setdefault(k, c)
     name_code["manufacture of transport equipment"] = "C29-C30"
     name_code["other manufacturing and repair and installation of machinery and equipment"] = "C32-C33"
     crows = []
