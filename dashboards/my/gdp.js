@@ -18,6 +18,8 @@ const gIndex = (rows) => {
   return m;
 };
 const gv = (m, code, date, f) => { const r = m.get(`${code}|${date}`); return r ? gn(r[f]) : null; };
+// a code in a group, '-e6' for one that is subtracted: [code, sign]
+const gcs = (c) => (c[0] === '-' ? [c.slice(1), -1] : [c, 1]);
 
 dash.calc('gdp_latest', {
   title: 'Headline GDP figures',
@@ -127,7 +129,7 @@ dash.calc('gdp_table_4q', {
     const last = q.dates[q.dates.length - 1], Y = last.slice(0, 4);
     if (a && a.dates.some((d) => d.startsWith(Y))) return null;
     const ds = q.dates.filter((d) => d.startsWith(Y));
-    const sum = (codes, f, back) => { let s = 0; for (const d of ds) for (const c of codes) { const v = gv(q.m, c, back ? gBack(d) : d, f); if (v == null) return null; s += v; } return s; };
+    const sum = (codes, f, back) => { let s = 0; for (const d of ds) for (const c of codes) { const [k, g] = gcs(c), v = gv(q.m, k, back ? gBack(d) : d, f); if (v == null) return null; s += g * v; } return s; };
     const v = fn(sum);
     return v == null ? null : { date: `${Y}-01-01`, v, h: true, t: `Q1–Q${ds.length} ${Y}` };
   };
@@ -263,14 +265,14 @@ dash.calc('gdp_table_4q', {
   // levels), Shares (% of nominal GDP, calculated) and Contribution (change in the real level over a year / real GDP a
   // year earlier, calculated; imports subtracted), quarterly or annual (annual accounts from 2015; the year in progress
   // from the quarters summed, YTD).
-  function partsChart(id, groups, growthOnly) {
+  function partsChart(id, groups, growthOnly, contribOnly) {
     const view = J.state[`${id}V`] || 'G', An = J.state[id] === 'A', q = Q(), a = A();
     if (!J.ready(id, q, a)) return;
     J.state.annual[id] = An;
     const src = An ? a : q;
     const back = gBack;
     const point = (codes, sign, d, m) => {
-      const sum = (f, dd) => { let s = 0; for (const c of codes) { const v = gv(m, c, dd, f); if (v == null) return null; s += v; } return s; };
+      const sum = (f, dd) => { let s = 0; for (const c of codes) { const [k, g] = gcs(c), v = gv(m, k, dd, f); if (v == null) return null; s += g * v; } return s; };
       if (view === 'S') { const n = sum('nominal_level', d), g = gv(m, 'e0', d, 'nominal_level'); return n != null && g ? sign * (n / g) * 100 : null; }
       const now = sum('real_level', d), was = sum('real_level', back(d)), g0 = gv(m, 'e0', back(d), 'real_level');
       if (now == null || was == null) return null;
@@ -297,8 +299,9 @@ dash.calc('gdp_table_4q', {
       J.chart(id, { unit: '% of GDP', zero: true, cap: groups.every((g) => !g.sign) ? 100 : null, q: !An, a: An, aria,
         series: groups.slice().reverse().map((g) => ({ key: g.k, name: g.name, tip: g.tip, color: g.color, bar: true, z: groups.indexOf(g), suf: '%', rows: rows(g.codes, g.sign || 1) })) });
     } else if (view === 'C') {
+      const gc = contribOnly || groups;
       J.chart(id, { unit: 'ppt', zero: true, q: !An, a: An, aria,
-        series: [gdp].concat(groups.slice().reverse().map((g) => ({ key: g.k, name: g.name, tip: g.tip, color: g.color, bar: true, z: groups.indexOf(g), suf: ' ppt', rows: rows(g.codes, g.sign || 1) }))) });
+        series: [gdp].concat(gc.slice().reverse().map((g) => ({ key: g.k, name: g.name, tip: g.tip, color: g.color, bar: true, z: gc.indexOf(g), suf: ' ppt', rows: rows(g.codes, g.sign || 1) }))) });
     } else {
       const gs = growthOnly || groups;
       J.chart(id, { unit: '% y/y', zero: true, q: !An, a: An, aria,
@@ -332,7 +335,9 @@ dash.calc('gdp_table_4q', {
     { k: 'm', name: 'Imports', codes: ['e6'], color: PURPLE, sign: -1 },
   ];
   const EXP_G = [EXP[0], EXP[1], EXP[2], EXP[4], { ...EXP[5], sign: 1 }];
-  J.drawing('g-comp-chart', () => partsChart('g-comp', EXP, EXP_G));
+  // contributions: net exports (exports less imports, Pri 11 Dec 2026) in place of the two
+  const EXP_C = [EXP[0], EXP[1], EXP[2], EXP[3], { k: 'nx', name: 'Net exports', codes: ['e5', '-e6'], color: BLUE }];
+  J.drawing('g-comp-chart', () => partsChart('g-comp', EXP, EXP_G, EXP_C));
 
   // Table: rows and labels in index.html (<tr data-k="DOSM code">); J.sparkTable fills the sparkline, latest value and
   // typical range; this fills the share and contribution cells (data-c="share", "contrib").
