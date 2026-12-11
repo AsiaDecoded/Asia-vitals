@@ -115,9 +115,12 @@ def update(force=False, **_):
     for y in years:
         if set(rp[y]) != {"rp_current", "rp_constant"}:
             errors.append(f"{y}: {sorted(rp[y])} only")
-    for y, v in rp_check.items():  # Rp million in the release, rounded to one decimal
+    # Rp million in each release, one decimal: the latest release must match variable 288; earlier releases gave
+    # first estimates that BPS has since revised (2021: Rp62.2 million in Feb 2022, Rp62,259.1 thousand now)
+    for y, v in rp_check.items():
         if y in rp and abs(rp[y].get("rp_current", 0) / 1000 - v) > 0.051:
-            errors.append(f"{y}: release says Rp{v} million, variable {VAR} Rp{rp[y].get('rp_current')} thousand")
+            msg = f"{y}: release says Rp{v} million, variable {VAR} Rp{rp[y].get('rp_current')} thousand"
+            (errors if y == max(rp_check) else warnings).append(msg if y == max(rp_check) else msg + " (revised since)")
     if not usd or min(usd) > 2019:
         errors.append(f"US$ series: years {sorted(usd)}")
     if state.get("latest") and years and years[-1] < int(state["latest"]):
