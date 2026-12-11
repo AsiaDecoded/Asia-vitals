@@ -10,7 +10,7 @@
       entered by hand from the Feb 2016 release (HAND_USD).
       Release texts kept in raw/id/gdp_pc/ so later runs download only new releases.
 
-Writes data/id/gdp/id_gdp_pc.csv (year, rp_current, rp_constant, usd, usd_release) and data/id/gdp_pc/long.csv,
+Writes data/id/gdp_pc/id_gdp_pc.csv (year, rp_current, rp_constant, usd, usd_release) and data/id/gdp_pc/long.csv,
 release.json, release_row.json (code P<latest year>-<hash>).
 Discovery: discovery/bps73 and bps74 (11 Dec 2026). Released with the annual GDP release in early February.
 """
@@ -27,7 +27,7 @@ from core.common import DATA, RAW, CheckFailed, read_json, write_long, write_rel
 NAME = "id_gdp_pc"
 DESCRIPTION = "Indonesia GDP per capita, annual (BPS): Rp thousand at current and 2010 prices, US$ from the annual GDP release"
 OUT = DATA / "id" / "gdp_pc"
-CSV = DATA / "id" / "gdp" / "id_gdp_pc.csv"
+CSV = OUT / "id_gdp_pc.csv"
 RAWDIR = RAW / "id" / "gdp_pc"
 SOURCE = "BPS-Statistics Indonesia (WebAPI variable 288; annual GDP press release, table 7)"
 VAR = 288
