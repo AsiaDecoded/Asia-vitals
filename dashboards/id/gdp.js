@@ -72,7 +72,7 @@ dash.calc('industry_latest', {
 
 (() => {
   const J = window.JG;
-  J.state.gGrowth = 'Q'; J.state.gLevel = 'real';
+  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gContrib = 'A';
   const seg = (id, key, attr) => {
     const el = document.getElementById(id); if (!el) return;
     el.addEventListener('click', (e) => {
@@ -84,6 +84,8 @@ dash.calc('industry_latest', {
   };
   seg('g-growth-seg', 'gGrowth', 'g');
   seg('g-level-seg', 'gLevel', 'b');
+  seg('g-comp-seg', 'gComp', 'f');
+  seg('g-contrib-seg', 'gContrib', 'f');
 
   // Contribution stack: BPS's sources of growth by expenditure. Imports are published as their own
   // contribution (positive when imports grow); GDP subtracts them, so they are drawn below zero when positive.
@@ -214,8 +216,26 @@ dash.calc('industry_latest', {
       { key: 'd', name: 'GDP deflator', color: BLUE, suf: '%', rows: pts(D.data, 'deflator_yoy') }] });
   }
 
-  // Chart 4, annual contributions: BPS's sources of growth, ppt; imports drawn with the sign reversed.
+  // Charts 3 and 4, quarterly: BPS's quarterly figures, from Q1 2015 on opening (the slider goes back to 2010).
+  function quarterly(id) {
+    const D = dash.data('id_gdp');
+    if (!gReady(id, D)) return null;
+    J.state.annual[id] = false;
+    return (code, f, sign = 1) => D.data.filter((r) => +r.code === code && gnum(r[f]) != null).map((r) => ({ date: r.date, v: gnum(r[f]) * sign })).sort(byDate);
+  }
+  const freq = (id, key) => { const A = J.state[key] !== 'Q'; document.getElementById(id).dataset.start = A ? '2010-01-01' : '2015-01-01'; return A; };
+
+  // Chart 4, contributions: BPS's sources of growth, ppt, quarterly or annual; imports drawn with the sign reversed.
   function contribChart() {
+    if (!freq('g-contrib', 'gContrib')) {
+      const qr = quarterly('g-contrib'); if (!qr) return;
+      const parts = PARTS.map((p) => ({ p, r: qr(p.code, 'contrib_yoy', p.sign || 1) }));
+      const have = new Set(parts[0].r.map((r) => r.date));      // quarters with BPS's sources of growth
+      J.chart('g-contrib', { unit: 'ppt', zero: true, q: true, aria: 'Contributions to real GDP growth, quarterly', series: [
+        { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: qr(800, 'real_yoy').filter((r) => have.has(r.date)) }]
+        .concat(parts.slice().reverse().map(({ p, r }) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: r }))) });
+      return;
+    }
     const rows = annual('g-contrib', true); if (!rows) return;
     const parts = PARTS.map((p) => ({ p, r: rows(p.code, 'contrib_yoy', 'contrib_ctc', p.sign || 1) }));
     const have = new Set(parts[0].r.map((r) => r.date));      // years with BPS's sources of growth
@@ -224,7 +244,7 @@ dash.calc('industry_latest', {
       .concat(parts.slice().reverse().map(({ p, r }) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: r }))) });
   }
 
-  // Chart 3, annual real growth of GDP and its main expenditure components, % y/y as published (laju pertumbuhan).
+  // Chart 3, real growth of GDP and its main expenditure components, % y/y as published (laju pertumbuhan).
   const COMP = [
     { code: 800, name: 'GDP', color: '#1A2564' },
     { code: 100, name: 'Household consumption', color: '#FFC000' },
@@ -234,6 +254,12 @@ dash.calc('industry_latest', {
     { code: 700, name: 'Imports', color: '#7030A0' },
   ];
   function compChart() {
+    if (!freq('g-comp', 'gComp')) {
+      const qr = quarterly('g-comp'); if (!qr) return;
+      J.chart('g-comp', { unit: '% y/y', zero: true, q: true, aria: 'GDP components, real growth, quarterly',
+        series: COMP.map((c) => ({ key: `c${c.code}`, name: c.name, color: c.color, top: c.code === 800, suf: '%', rows: qr(c.code, 'real_yoy') })) });
+      return;
+    }
     const rows = annual('g-comp', true); if (!rows) return;
     J.chart('g-comp', { unit: '% y/y', zero: true, a: true, aria: 'GDP components, real growth, annual',
       series: COMP.map((c) => ({ key: `c${c.code}`, name: c.name, color: c.color, top: c.code === 800, suf: '%', rows: rows(c.code, c.code === 800 ? ['real_yoy', 'contrib_yoy'] : 'real_yoy', 'real_ctc') })) });
