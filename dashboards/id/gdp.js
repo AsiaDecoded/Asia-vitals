@@ -292,7 +292,8 @@ dash.calc('industry_latest', {
   // together make up GVA. Services = G to R,S,T,U (eleven industries). BPS's 2010-price values add up exactly to GVA.
   // Growth: BPS's published % y/y for single industries and GVA (YTD: its c-to-c); services and electricity, gas and
   // water calculated from the summed values. Contribution (calculated): the group's change in value added over a year
-  // divided by GVA a year earlier, ppt, so the bars add up to GVA growth.
+  // divided by GVA a year earlier, ppt, so the bars add up to GVA growth. Shares (calculated): the group's value added
+  // at current prices as % of GVA at current prices (YTD: the quarters so far summed), adding up to 100.
   const IND = [
     { k: 'agr', name: 'Agriculture', codes: [11000], color: '#92D050' },
     { k: 'min', name: 'Mining', codes: [12000], color: '#495057' },
@@ -302,17 +303,18 @@ dash.calc('industry_latest', {
     { k: 'utl', name: 'Electricity, gas and water', codes: [14000, 15000], color: '#ADB5BD' },
   ];
   function indChart() {
-    const A = freq('g-ind', 'gIndF'), C = J.state.gIndV === 'C';
+    const A = freq('g-ind', 'gIndF'), C = J.state.gIndV === 'C', S = J.state.gIndV === 'S';
     const Q = dash.data('id_gdp_industry'); if (!gReady('g-ind', Q)) return;
     const Y = A ? dash.data('id_gdp_industry_annual') : null; if (A && !gReady('g-ind', Y)) return;
     J.state.annual['g-ind'] = A;
-    const maps = (D) => { const lv = new Map(), pr = new Map(); D.data.forEach((r) => { const key = `${+r.code}|${r.date}`; pr.set(key, r); const v = gnum(r.real_level); if (v != null) lv.set(key, v); }); return { lv, pr }; };
+    const maps = (D) => { const lv = new Map(), nl = new Map(), pr = new Map(); D.data.forEach((r) => { const key = `${+r.code}|${r.date}`; pr.set(key, r); const v = gnum(r.real_level), n = gnum(r.nominal_level); if (v != null) lv.set(key, v); if (n != null) nl.set(key, n); }); return { lv, nl, pr }; };
     const sum = (lv, codes, ds) => { let s = 0; for (const d of ds) for (const c of codes) { const v = lv.get(`${c}|${d}`); if (v == null) return null; s += v; } return s; };
     const back = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
     const GVA = [99001];
     const qm = maps(Q), qd = [...new Set(Q.data.map((r) => r.date))].sort();
     // one point: ds = the periods summed (one period, or the quarters of the year to date); pubF = BPS's published field
     const point = (m, codes, ds, pubF) => {
+      if (S) { const n = sum(m.nl, codes, ds), g = sum(m.nl, GVA, ds); return n != null && g ? (n / g) * 100 : null; }
       const now = sum(m.lv, codes, ds), was = sum(m.lv, codes, ds.map(back)), g0 = sum(m.lv, GVA, ds.map(back));
       if (now == null || was == null) return null;
       if (C) return g0 ? ((now - was) / g0) * 100 : null;
@@ -332,7 +334,8 @@ dash.calc('industry_latest', {
       return out;
     };
     const gva = { key: 'gva', name: 'Real GVA', color: RED, top: true, suf: '%', rows: rows(GVA) };
-    const aria = `Real GVA ${C ? 'contributions' : 'growth'} by industry, ${A ? 'annual' : 'quarterly'}`;
+    const aria = `${S ? 'Shares of GVA' : `Real GVA ${C ? 'contributions' : 'growth'}`} by industry, ${A ? 'annual' : 'quarterly'}`;
+    if (S) { J.chart('g-ind', { unit: '% of GVA', cap: 100, q: !A, a: A, aria, series: IND.slice().reverse().map((g) => ({ key: g.k, name: g.name, color: g.color, bar: true, z: IND.indexOf(g), suf: '%', rows: rows(g.codes) })) }); return; }
     if (C) J.chart('g-ind', { unit: 'ppt', zero: true, q: !A, a: A, aria, series: [gva].concat(IND.slice().reverse().map((g) => ({ key: g.k, name: g.name, color: g.color, bar: true, z: IND.indexOf(g), suf: ' ppt', rows: rows(g.codes) }))) });
     else J.chart('g-ind', { unit: '% y/y', zero: true, q: !A, a: A, aria, series: [gva].concat(IND.map((g) => ({ key: g.k, name: g.name, color: g.color, suf: '%', rows: rows(g.codes) }))) });
   }
