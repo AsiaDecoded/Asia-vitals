@@ -2207,31 +2207,31 @@ date,code,name,rate
 2025-12-01,C29-C30,Manufacture of transport equipment,73.36
 2025-12-01,C31,Manufacture of furniture,79.19
 2025-12-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,80.95
-2026-01-01,C,Manufacturing,77.26
-2026-01-01,C10,Manufacture of food products,79.87
+2026-01-01,C,Manufacturing,77.29
+2026-01-01,C10,Manufacture of food products,79.49
 2026-01-01,C11,Manufacture of beverages,76.25
-2026-01-01,C12,Manufacture of tobacco products,78.09
+2026-01-01,C12,Manufacture of tobacco products,78.25
 2026-01-01,C13,Manufacture of textiles,74.67
 2026-01-01,C14,Manufacture of wearing apparel,72.28
 2026-01-01,C15,"Manufacture of leather and related products, including footwear",80.92
 2026-01-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",76.31
 2026-01-01,C17,Manufacture of paper and paper products,73.28
 2026-01-01,C18,Printing and reproduction of recorded media,77.42
-2026-01-01,C19,Manufacture of coke and refined petroleum products,78.15
+2026-01-01,C19,Manufacture of coke and refined petroleum products,79.69
 2026-01-01,C20,Manufacture of chemical and chemical products,67.82
 2026-01-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,61.26
 2026-01-01,C22,Manufacture of rubber and plastic products,76.17
 2026-01-01,C23,Manufacture of other non-metallic mineral products,76.91
 2026-01-01,C24,Manufacture of basic metals,76.91
-2026-01-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",70.83
-2026-01-01,C26,"Manufacture of computer, electronic and optical products",79.39
-2026-01-01,C27,Manufacture of electrical equipment,73.29
+2026-01-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",70.98
+2026-01-01,C26,"Manufacture of computer, electronic and optical products",79.32
+2026-01-01,C27,Manufacture of electrical equipment,73.05
 2026-01-01,C28,Manufacture of machinery and equipment except electrical,79.3
 2026-01-01,C29-C30,Manufacture of transport equipment,75.67
 2026-01-01,C31,Manufacture of furniture,78.77
 2026-01-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,80.9
 2026-02-01,C,Manufacturing,77.51
-2026-02-01,C10,Manufacture of food products,79.34
+2026-02-01,C10,Manufacture of food products,79.0
 2026-02-01,C11,Manufacture of beverages,75.63
 2026-02-01,C12,Manufacture of tobacco products,80.42
 2026-02-01,C13,Manufacture of textiles,76.81
@@ -2240,177 +2240,200 @@ date,code,name,rate
 2026-02-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",79.37
 2026-02-01,C17,Manufacture of paper and paper products,74.14
 2026-02-01,C18,Printing and reproduction of recorded media,75.96
-2026-02-01,C19,Manufacture of coke and refined petroleum products,79.62
+2026-02-01,C19,Manufacture of coke and refined petroleum products,80.38
 2026-02-01,C20,Manufacture of chemical and chemical products,66.82
 2026-02-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,66.18
 2026-02-01,C22,Manufacture of rubber and plastic products,76.14
 2026-02-01,C23,Manufacture of other non-metallic mineral products,76.58
-2026-02-01,C24,Manufacture of basic metals,76.25
-2026-02-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.02
-2026-02-01,C26,"Manufacture of computer, electronic and optical products",80.66
-2026-02-01,C27,Manufacture of electrical equipment,73.43
+2026-02-01,C24,Manufacture of basic metals,76.47
+2026-02-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.24
+2026-02-01,C26,"Manufacture of computer, electronic and optical products",80.65
+2026-02-01,C27,Manufacture of electrical equipment,73.28
 2026-02-01,C28,Manufacture of machinery and equipment except electrical,79.63
 2026-02-01,C29-C30,Manufacture of transport equipment,75.6
 2026-02-01,C31,Manufacture of furniture,79.18
 2026-02-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,82.71
 2026-03-01,C,Manufacturing,78.81
-2026-03-01,C10,Manufacture of food products,80.59
+2026-03-01,C10,Manufacture of food products,80.17
 2026-03-01,C11,Manufacture of beverages,77.75
 2026-03-01,C12,Manufacture of tobacco products,78.46
 2026-03-01,C13,Manufacture of textiles,77.57
-2026-03-01,C14,Manufacture of wearing apparel,72.77
+2026-03-01,C14,Manufacture of wearing apparel,72.82
 2026-03-01,C15,"Manufacture of leather and related products, including footwear",82.08
 2026-03-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",80.53
-2026-03-01,C17,Manufacture of paper and paper products,74.72
+2026-03-01,C17,Manufacture of paper and paper products,74.31
 2026-03-01,C18,Printing and reproduction of recorded media,77.19
-2026-03-01,C19,Manufacture of coke and refined petroleum products,81.17
+2026-03-01,C19,Manufacture of coke and refined petroleum products,82.69
 2026-03-01,C20,Manufacture of chemical and chemical products,71.18
 2026-03-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,67.68
 2026-03-01,C22,Manufacture of rubber and plastic products,77.32
 2026-03-01,C23,Manufacture of other non-metallic mineral products,76.76
 2026-03-01,C24,Manufacture of basic metals,75.89
-2026-03-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",70.82
-2026-03-01,C26,"Manufacture of computer, electronic and optical products",82.51
-2026-03-01,C27,Manufacture of electrical equipment,70.72
+2026-03-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.0
+2026-03-01,C26,"Manufacture of computer, electronic and optical products",82.43
+2026-03-01,C27,Manufacture of electrical equipment,70.55
 2026-03-01,C28,Manufacture of machinery and equipment except electrical,76.94
 2026-03-01,C29-C30,Manufacture of transport equipment,78.82
 2026-03-01,C31,Manufacture of furniture,76.77
 2026-03-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,81.5
-2026-04-01,C,Manufacturing,78.59
-2026-04-01,C10,Manufacture of food products,79.77
-2026-04-01,C11,Manufacture of beverages,76.07
+2026-04-01,C,Manufacturing,78.55
+2026-04-01,C10,Manufacture of food products,79.18
+2026-04-01,C11,Manufacture of beverages,76.0
 2026-04-01,C12,Manufacture of tobacco products,79.23
 2026-04-01,C13,Manufacture of textiles,72.67
-2026-04-01,C14,Manufacture of wearing apparel,72.44
+2026-04-01,C14,Manufacture of wearing apparel,72.5
 2026-04-01,C15,"Manufacture of leather and related products, including footwear",82.4
 2026-04-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",81.07
-2026-04-01,C17,Manufacture of paper and paper products,71.89
+2026-04-01,C17,Manufacture of paper and paper products,75.71
 2026-04-01,C18,Printing and reproduction of recorded media,76.69
-2026-04-01,C19,Manufacture of coke and refined petroleum products,85.5
-2026-04-01,C20,Manufacture of chemical and chemical products,69.61
+2026-04-01,C19,Manufacture of coke and refined petroleum products,85.77
+2026-04-01,C20,Manufacture of chemical and chemical products,69.7
 2026-04-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,65.76
-2026-04-01,C22,Manufacture of rubber and plastic products,76.92
+2026-04-01,C22,Manufacture of rubber and plastic products,77.23
 2026-04-01,C23,Manufacture of other non-metallic mineral products,74.44
 2026-04-01,C24,Manufacture of basic metals,78.15
-2026-04-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.55
-2026-04-01,C26,"Manufacture of computer, electronic and optical products",81.87
-2026-04-01,C27,Manufacture of electrical equipment,69.91
+2026-04-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.58
+2026-04-01,C26,"Manufacture of computer, electronic and optical products",82.0
+2026-04-01,C27,Manufacture of electrical equipment,69.79
 2026-04-01,C28,Manufacture of machinery and equipment except electrical,79.01
 2026-04-01,C29-C30,Manufacture of transport equipment,77.55
 2026-04-01,C31,Manufacture of furniture,75.1
 2026-04-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,79.86
-2026-05-01,C,Manufacturing,79.03
-2026-05-01,C10,Manufacture of food products,79.97
-2026-05-01,C11,Manufacture of beverages,77.07
+2026-05-01,C,Manufacturing,78.99
+2026-05-01,C10,Manufacture of food products,79.23
+2026-05-01,C11,Manufacture of beverages,77.94
 2026-05-01,C12,Manufacture of tobacco products,83.55
 2026-05-01,C13,Manufacture of textiles,74.14
-2026-05-01,C14,Manufacture of wearing apparel,73.21
+2026-05-01,C14,Manufacture of wearing apparel,73.25
 2026-05-01,C15,"Manufacture of leather and related products, including footwear",83.6
 2026-05-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",81.74
-2026-05-01,C17,Manufacture of paper and paper products,74.93
+2026-05-01,C17,Manufacture of paper and paper products,76.79
 2026-05-01,C18,Printing and reproduction of recorded media,77.38
-2026-05-01,C19,Manufacture of coke and refined petroleum products,85.5
-2026-05-01,C20,Manufacture of chemical and chemical products,70.6
+2026-05-01,C19,Manufacture of coke and refined petroleum products,85.77
+2026-05-01,C20,Manufacture of chemical and chemical products,70.71
 2026-05-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,66.67
-2026-05-01,C22,Manufacture of rubber and plastic products,77.24
-2026-05-01,C23,Manufacture of other non-metallic mineral products,75.4
+2026-05-01,C22,Manufacture of rubber and plastic products,77.59
+2026-05-01,C23,Manufacture of other non-metallic mineral products,75.41
 2026-05-01,C24,Manufacture of basic metals,78.74
-2026-05-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.91
-2026-05-01,C26,"Manufacture of computer, electronic and optical products",81.93
-2026-05-01,C27,Manufacture of electrical equipment,70.17
-2026-05-01,C28,Manufacture of machinery and equipment except electrical,79.25
+2026-05-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.99
+2026-05-01,C26,"Manufacture of computer, electronic and optical products",82.05
+2026-05-01,C27,Manufacture of electrical equipment,70.23
+2026-05-01,C28,Manufacture of machinery and equipment except electrical,79.41
 2026-05-01,C29-C30,Manufacture of transport equipment,77.8
 2026-05-01,C31,Manufacture of furniture,75.43
 2026-05-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,80.4
-2026-06-01,C,Manufacturing,79.07
-2026-06-01,C10,Manufacture of food products,78.52
-2026-06-01,C11,Manufacture of beverages,77.33
+2026-06-01,C,Manufacturing,79.12
+2026-06-01,C10,Manufacture of food products,78.65
+2026-06-01,C11,Manufacture of beverages,78.31
 2026-06-01,C12,Manufacture of tobacco products,85.18
 2026-06-01,C13,Manufacture of textiles,70.38
-2026-06-01,C14,Manufacture of wearing apparel,72.85
+2026-06-01,C14,Manufacture of wearing apparel,72.9
 2026-06-01,C15,"Manufacture of leather and related products, including footwear",82.6
 2026-06-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",81.16
 2026-06-01,C17,Manufacture of paper and paper products,74.86
 2026-06-01,C18,Printing and reproduction of recorded media,76.46
-2026-06-01,C19,Manufacture of coke and refined petroleum products,85.42
-2026-06-01,C20,Manufacture of chemical and chemical products,70.69
+2026-06-01,C19,Manufacture of coke and refined petroleum products,85.69
+2026-06-01,C20,Manufacture of chemical and chemical products,70.79
 2026-06-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,67.05
-2026-06-01,C22,Manufacture of rubber and plastic products,77.39
-2026-06-01,C23,Manufacture of other non-metallic mineral products,74.96
+2026-06-01,C22,Manufacture of rubber and plastic products,77.72
+2026-06-01,C23,Manufacture of other non-metallic mineral products,74.97
 2026-06-01,C24,Manufacture of basic metals,79.85
-2026-06-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.21
-2026-06-01,C26,"Manufacture of computer, electronic and optical products",83.03
-2026-06-01,C27,Manufacture of electrical equipment,71.26
-2026-06-01,C28,Manufacture of machinery and equipment except electrical,80.02
-2026-06-01,C29-C30,Manufacture of transport equipment,78.53
+2026-06-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.24
+2026-06-01,C26,"Manufacture of computer, electronic and optical products",82.97
+2026-06-01,C27,Manufacture of electrical equipment,71.06
+2026-06-01,C28,Manufacture of machinery and equipment except electrical,80.28
+2026-06-01,C29-C30,Manufacture of transport equipment,77.95
 2026-06-01,C31,Manufacture of furniture,75.52
 2026-06-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,80.52
 2026-07-01,C,Manufacturing,78.86
-2026-07-01,C10,Manufacture of food products,77.6
-2026-07-01,C11,Manufacture of beverages,75.0
-2026-07-01,C12,Manufacture of tobacco products,87.5
+2026-07-01,C10,Manufacture of food products,77.34
+2026-07-01,C11,Manufacture of beverages,75.75
+2026-07-01,C12,Manufacture of tobacco products,86.82
 2026-07-01,C13,Manufacture of textiles,74.4
-2026-07-01,C14,Manufacture of wearing apparel,75.65
-2026-07-01,C15,"Manufacture of leather and related products, including footwear",84.45
-2026-07-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",82.81
+2026-07-01,C14,Manufacture of wearing apparel,75.63
+2026-07-01,C15,"Manufacture of leather and related products, including footwear",83.88
+2026-07-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",82.77
 2026-07-01,C17,Manufacture of paper and paper products,75.89
 2026-07-01,C18,Printing and reproduction of recorded media,74.72
-2026-07-01,C19,Manufacture of coke and refined petroleum products,84.5
-2026-07-01,C20,Manufacture of chemical and chemical products,71.02
-2026-07-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,65.21
-2026-07-01,C22,Manufacture of rubber and plastic products,77.64
-2026-07-01,C23,Manufacture of other non-metallic mineral products,75.22
-2026-07-01,C24,Manufacture of basic metals,79.79
-2026-07-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.73
-2026-07-01,C26,"Manufacture of computer, electronic and optical products",83.09
-2026-07-01,C27,Manufacture of electrical equipment,70.89
-2026-07-01,C28,Manufacture of machinery and equipment except electrical,81.72
-2026-07-01,C29-C30,Manufacture of transport equipment,79.0
+2026-07-01,C19,Manufacture of coke and refined petroleum products,85.62
+2026-07-01,C20,Manufacture of chemical and chemical products,71.0
+2026-07-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,65.45
+2026-07-01,C22,Manufacture of rubber and plastic products,78.33
+2026-07-01,C23,Manufacture of other non-metallic mineral products,75.15
+2026-07-01,C24,Manufacture of basic metals,79.68
+2026-07-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.75
+2026-07-01,C26,"Manufacture of computer, electronic and optical products",83.29
+2026-07-01,C27,Manufacture of electrical equipment,70.81
+2026-07-01,C28,Manufacture of machinery and equipment except electrical,80.42
+2026-07-01,C29-C30,Manufacture of transport equipment,78.49
 2026-07-01,C31,Manufacture of furniture,73.95
-2026-07-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,80.19
-2026-08-01,C,Manufacturing,78.73
-2026-08-01,C10,Manufacture of food products,77.65
-2026-08-01,C11,Manufacture of beverages,74.8
-2026-08-01,C12,Manufacture of tobacco products,88.33
+2026-07-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,79.67
+2026-08-01,C,Manufacturing,78.66
+2026-08-01,C10,Manufacture of food products,76.78
+2026-08-01,C11,Manufacture of beverages,75.56
+2026-08-01,C12,Manufacture of tobacco products,87.5
 2026-08-01,C13,Manufacture of textiles,73.63
-2026-08-01,C14,Manufacture of wearing apparel,74.75
-2026-08-01,C15,"Manufacture of leather and related products, including footwear",82.6
-2026-08-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",81.49
-2026-08-01,C17,Manufacture of paper and paper products,72.7
+2026-08-01,C14,Manufacture of wearing apparel,73.18
+2026-08-01,C15,"Manufacture of leather and related products, including footwear",81.17
+2026-08-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",81.46
+2026-08-01,C17,Manufacture of paper and paper products,74.56
 2026-08-01,C18,Printing and reproduction of recorded media,74.52
-2026-08-01,C19,Manufacture of coke and refined petroleum products,83.67
-2026-08-01,C20,Manufacture of chemical and chemical products,70.96
-2026-08-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,68.53
-2026-08-01,C22,Manufacture of rubber and plastic products,76.67
-2026-08-01,C23,Manufacture of other non-metallic mineral products,74.69
-2026-08-01,C24,Manufacture of basic metals,79.5
-2026-08-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.57
-2026-08-01,C26,"Manufacture of computer, electronic and optical products",83.89
-2026-08-01,C27,Manufacture of electrical equipment,70.4
-2026-08-01,C28,Manufacture of machinery and equipment except electrical,80.28
-2026-08-01,C29-C30,Manufacture of transport equipment,78.48
+2026-08-01,C19,Manufacture of coke and refined petroleum products,85.3
+2026-08-01,C20,Manufacture of chemical and chemical products,70.9
+2026-08-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,68.61
+2026-08-01,C22,Manufacture of rubber and plastic products,75.98
+2026-08-01,C23,Manufacture of other non-metallic mineral products,73.85
+2026-08-01,C24,Manufacture of basic metals,79.36
+2026-08-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.67
+2026-08-01,C26,"Manufacture of computer, electronic and optical products",84.3
+2026-08-01,C27,Manufacture of electrical equipment,70.26
+2026-08-01,C28,Manufacture of machinery and equipment except electrical,79.97
+2026-08-01,C29-C30,Manufacture of transport equipment,78.21
 2026-08-01,C31,Manufacture of furniture,73.94
-2026-08-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,79.97
-2026-09-01,C,Manufacturing,78.4
-2026-09-01,C10,Manufacture of food products,76.87
-2026-09-01,C11,Manufacture of beverages,75.36
-2026-09-01,C12,Manufacture of tobacco products,99.5
-2026-09-01,C13,Manufacture of textiles,73.55
-2026-09-01,C14,Manufacture of wearing apparel,75.2
-2026-09-01,C15,"Manufacture of leather and related products, including footwear",78.0
-2026-09-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",81.65
-2026-09-01,C17,Manufacture of paper and paper products,76.09
-2026-09-01,C18,Printing and reproduction of recorded media,76.76
-2026-09-01,C19,Manufacture of coke and refined petroleum products,85.63
-2026-09-01,C20,Manufacture of chemical and chemical products,70.0
-2026-09-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,68.69
-2026-09-01,C22,Manufacture of rubber and plastic products,79.14
-2026-09-01,C23,Manufacture of other non-metallic mineral products,74.74
-2026-09-01,C24,Manufacture of basic metals,72.32
-2026-09-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",72.82
-2026-09-01,C26,"Manufacture of computer, electronic and optical products",80.89
-2026-09-01,C27,Manufacture of electrical equipment,72.27
-2026-09-01,C28,Manufacture of machinery and equipment except electrical,81.01
-2026-09-01,C29-C30,Manufacture of transport equipment,82.65
-2026-09-01,C31,Manufacture of furniture,73.0
-2026-09-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,83.32
+2026-08-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,79.42
+2026-09-01,C,Manufacturing,78.49
+2026-09-01,C10,Manufacture of food products,76.17
+2026-09-01,C11,Manufacture of beverages,77.56
+2026-09-01,C12,Manufacture of tobacco products,89.0
+2026-09-01,C13,Manufacture of textiles,74.11
+2026-09-01,C14,Manufacture of wearing apparel,73.0
+2026-09-01,C15,"Manufacture of leather and related products, including footwear",79.77
+2026-09-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",82.93
+2026-09-01,C17,Manufacture of paper and paper products,75.22
+2026-09-01,C18,Printing and reproduction of recorded media,76.23
+2026-09-01,C19,Manufacture of coke and refined petroleum products,85.64
+2026-09-01,C20,Manufacture of chemical and chemical products,70.11
+2026-09-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,69.0
+2026-09-01,C22,Manufacture of rubber and plastic products,77.63
+2026-09-01,C23,Manufacture of other non-metallic mineral products,75.12
+2026-09-01,C24,Manufacture of basic metals,77.21
+2026-09-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",71.96
+2026-09-01,C26,"Manufacture of computer, electronic and optical products",82.3
+2026-09-01,C27,Manufacture of electrical equipment,71.97
+2026-09-01,C28,Manufacture of machinery and equipment except electrical,80.28
+2026-09-01,C29-C30,Manufacture of transport equipment,80.3
+2026-09-01,C31,Manufacture of furniture,72.5
+2026-09-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,80.32
+2026-10-01,C,Manufacturing,79.04
+2026-10-01,C10,Manufacture of food products,77.52
+2026-10-01,C11,Manufacture of beverages,77.79
+2026-10-01,C12,Manufacture of tobacco products,97.0
+2026-10-01,C13,Manufacture of textiles,68.88
+2026-10-01,C14,Manufacture of wearing apparel,67.11
+2026-10-01,C15,"Manufacture of leather and related products, including footwear",80.36
+2026-10-01,C16,"Manufacture of wood, bamboo, cane, rattan articles and related products",78.92
+2026-10-01,C17,Manufacture of paper and paper products,76.88
+2026-10-01,C18,Printing and reproduction of recorded media,76.1
+2026-10-01,C19,Manufacture of coke and refined petroleum products,86.33
+2026-10-01,C20,Manufacture of chemical and chemical products,70.22
+2026-10-01,C21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,69.38
+2026-10-01,C22,Manufacture of rubber and plastic products,75.08
+2026-10-01,C23,Manufacture of other non-metallic mineral products,75.53
+2026-10-01,C24,Manufacture of basic metals,77.49
+2026-10-01,C25,"Manufacture of fabricated metal products, except machinery and equipment",73.78
+2026-10-01,C26,"Manufacture of computer, electronic and optical products",82.58
+2026-10-01,C27,Manufacture of electrical equipment,71.74
+2026-10-01,C28,Manufacture of machinery and equipment except electrical,77.75
+2026-10-01,C29-C30,Manufacture of transport equipment,81.5
+2026-10-01,C31,Manufacture of furniture,73.0
+2026-10-01,C32-C33,Other Manufacturing and Repair and installation of machinery and equipment,80.59
