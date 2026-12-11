@@ -295,6 +295,7 @@ dash.calc('industry_latest', {
       series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec: 1, nolegend: true, nodots: true, rows: tr });
     }
     J.chart('g-level', { unit: real ? "Rp '000 trn, 2010 prices" : "Rp '000 trn", a: true, aria: 'GDP level, Rp thousand trillion a year', series });
+    const lbl = document.getElementById('g-level-trendlbl'); if (lbl) lbl.hidden = !(real && b0 && b1);  // its label shows with the trend
   }
 
   // Charts 3 and 4, quarterly: BPS's quarterly figures, from Q1 2015 on opening (the slider goes back to 2010).
