@@ -113,7 +113,7 @@ def update(force=False, **_):
     rows = seki_rows(11, "exports") + seki_rows(20, "imports")
     if not rows:
         raise CheckFailed(["SEKI V.11/V.20: nothing read"])
-    seki_last = trade.latest(rows)
+    seki_last = max(r["date"] for r in rows if r["partner"] == "US")      # latest month of BI's partner tables
     rows += bps_totals()
     st = trade.Store("id")
     warnings = []
