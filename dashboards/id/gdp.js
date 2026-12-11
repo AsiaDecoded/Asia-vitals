@@ -135,7 +135,7 @@ dash.calc('industry_latest', {
     const yoy = J.state.gGrowth === 'yoy';
     J.chart('g-growth', { unit: yoy ? '% y/y' : '% q/q', zero: true, q: true, aria: 'Real GDP growth', series: [
       { key: 'g', name: yoy ? 'GDP y/y' : 'GDP q/q, not seasonally adjusted', color: BLUE, bar: true, suf: '%', rows: pts(D.data, 'real_' + J.state.gGrowth) }]
-      .concat(yoy ? [{ key: 'ctc', name: 'GDP year to date (c-to-c)', color: RED, top: true, suf: '%', rows: pts(D.data, 'real_ctc') }] : []) });
+      .concat(yoy ? [{ key: 'ctc', name: 'GDP year to date', color: RED, top: true, suf: '%', rows: pts(D.data, 'real_ctc') }] : []) });
   }
 
   // Charts on the house frame (J.chart, defined in external.js): tick-box legend, unit label above the y-axis, axis
