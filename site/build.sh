@@ -3,7 +3,7 @@
 # Cloudflare Pages: build command "bash site/build.sh", output directory "public".
 set -euo pipefail
 rm -rf public && mkdir -p public/sg/data
-cp site/sg/index.html site/sg/cpi.js site/sg/export.js site/sg/shim.js public/sg/
+cp site/sg/*.html site/sg/*.js site/sg/*.css public/sg/ && rm -f public/sg/wrapper_*.html
 cp data/sg/cpi/sg_cpi.csv data/sg/cpi/sg_cpi_series_weights.csv data/sg/cpi/sg_cpi_contrib.csv data/sg/cpi/sg_cpi_diffusion.csv data/sg/cpi/sg_cpi_items.csv public/sg/data/
 cp data/sg/ppi/sg_ppi.csv public/sg/data/
 cp data/sg/cpi/release_row.json public/sg/data/cpi_release.json

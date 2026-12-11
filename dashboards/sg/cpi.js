@@ -1,4 +1,5 @@
-// Inflation tab: Singapore CPI (SingStat, 2024 base) and producer prices (SMPPI and DSPI, 2023 base).
+// Singapore inflation and financial tabs: SingStat CPI (2024 base) and producer prices (SMPPI and DSPI, 2023 base), MAS core,
+// BIS exchange rate. Rebuilt on the shared template (11 Dec 2026) with the same charts, tables and calcs as before.
 
 dash.calc('cpi_series', {
   title: 'CPI series',
@@ -34,27 +35,6 @@ dash.calc('cpi_latest', {
   },
 });
 
-dash.calc('cpi_table', {
-  title: 'Annualised rates, latest month',
-  description: 'For the series SingStat seasonally adjusts: 1-, 3- and 6-month changes in the SA index, annualised, and the published 12-month change of the unadjusted series.',
-  inputs: ['cpi_series'],
-  fn: (cpi_series) => {
-    const SA = [['all', 'CPI'], ['accommodation', 'Accommodation'], ['private_transport', 'Private transport'], ['less_imputed', 'CPI less imputed rentals'], ['food_ex_fbss', 'Food excl. FBSS'], ['fbss', 'FBSS'], ['health', 'Health']];
-    const nat = cpi_series.filter((r) => r.area === 'national' && r.series === 'all_sa' && r.index != null)
-      .reduce((m, r) => (r.date > m ? r.date : m), '');
-    const back = (d, k) => { const y = +d.slice(0, 4), m = +d.slice(5, 7) - 1 - k; const t = new Date(Date.UTC(y, m, 1)); return t.toISOString().slice(0, 10); };
-    const at = (series, date) => cpi_series.find((r) => r.area === 'national' && r.series === series && r.date === date);
-    const ann = (series, k) => {
-      const a = at(series, nat), b = at(series, back(nat, k));
-      return a && b && a.index != null && b.index ? Math.round((Math.pow(a.index / b.index, 12 / k) - 1) * 1000) / 10 : null;
-    };
-    return SA.map(([k, label]) => {
-      const y = at(k, nat);
-      return { label, series: k, date: nat, ann1: ann(k + '_sa', 1), ann2: ann(k + '_sa', 2), ann3: ann(k + '_sa', 3),
-        ann6: ann(k + '_sa', 6), yoy12: y ? y.yoy : null };
-    });
-  },
-});
 
 dash.calc('cpi_movers', {
   title: 'Item contributions, 3- and 6-month averages',
@@ -143,507 +123,264 @@ dash.calc('cpi_ctab', {
 
 (() => {
   const J = window.JG;
-  const S = { months: 120, sa: 'all_sa', movers: 3, svc: 'svc_health', fe: 'food', hh: 'all' };
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const mLabel = (d) => (d ? MONTHS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '');
-  const visible = () => !document.getElementById('inflation').hidden;
-  const pct = (v) => (v == null ? '—' : J.f1(v) + '%');
-
-  const seg = (id, key, attr, parse) => {
-    const el = document.getElementById(id);
-    el.addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return;
-      S[key] = parse(b.dataset[attr]);
-      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      J.redrawCpi();
-    });
-  };
-  const mseg = document.getElementById('cpi-movers-seg');
-  mseg.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    S.movers = Number(b.dataset.n);
-    mseg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    moversTable();
-  });
-  seg('cpi-sa-seg', 'sa', 's', String);
-  seg('cpi-svc-seg', 'svc', 's', String);
-  seg('cpi-fe-seg', 'fe', 's', String);
-  seg('cpi-hh-seg', 'hh', 's', String);
-
+  const { NAVY, BLUE, RED } = J.COL;
+  const YELLOW = '#FFC000', GREEN = '#92D050', GREY = '#495057', LGREY = '#ADB5BD', DBLUE = '#1F4E79', MGREY = '#A6A6A6';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const mLabel = (d) => (d ? MON[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '');
+  const one = (id) => { const D = dash.data(id); return D.status === 'ok' && D.data.length ? D.data[0] : null; };
   const failed = (st) => st === 'error' || st === 'connect' || st === 'declined';
 
-  // Wide rows by date for one area and a set of series.
-  const M = (id) => J.periodOf(id, 120);
-  function wide(rows, area, keys, meas, id) {
-    const by = new Map();
-    rows.forEach((r) => {
-      if (r.area !== area || !keys.includes(r.series) || r[meas] == null) return;
-      if (!by.has(r.date)) by.set(r.date, { date: r.date });
-      by.get(r.date)[r.series] = r[meas];
-    });
-    const out = Array.from(by.values()).sort((a, b) => (a.date < b.date ? -1 : 1));
-    return J.slice(out, id);
-  }
-
-  function legend(id, series) {
-    const el = document.getElementById(id);
-    el.replaceChildren();
-    series.forEach((s) => {
-      const span = document.createElement('span'); const ln = document.createElement('span');
-      ln.className = s.bar ? 'sw' : 'ln'; ln.style.background = s.dash ? `repeating-linear-gradient(to right, ${s.color} 0 6px, transparent 6px 9px)` : s.color;
-      if (s.dash) { ln.dataset.dash = '1'; ln.dataset.color = s.color; }
-      span.append(ln, document.createTextNode(s.name)); el.appendChild(span);
-    });
-  }
-
-  function lineChart(boxId, cardId, legendId, area, series, H, build) {
-    const box = document.getElementById(boxId);
-    const ids = build ? build.ids : ['cpi_series'];
-    const sts = ids.map((id) => dash.data(id));
-    if (sts.some((d) => failed(d.status))) { J.fail(box); return; }
-    if (sts.some((d) => d.status !== 'ok')) { box.replaceChildren(); return; }
-    const keys = series.map((s) => s.key);
-    const rows = build ? build.rows(...sts.map((d) => d.data)) : wide(sts[0].data, area, keys, 'yoy', cardId);
-    if (!rows.length) { box.replaceChildren(); return; }
-    const W = box.clientWidth;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const vals = rows.flatMap((r) => keys.map((k) => r[k])).filter((v) => v != null);
-    const cardEl = document.getElementById(cardId), room = cardEl && cardEl.dataset.headroom ? Number(cardEl.dataset.headroom) : 1;
-    const vmin = Math.min(0, d3.min(vals)), vmax = Math.max(0, d3.max(vals));
-    const y = d3.scaleLinear([vmin, vmin + (vmax - vmin) * room], [H - 24, 10]).nice(8);
-    const ticks = y.ticks(5);
-    const ml = J.textWidth(svg, ticks.map((v) => d3.format('.0f')(v))) + 10;
-    const x = d3.scaleUtc([J.date(rows[0].date), J.date(rows[rows.length - 1].date)], [ml, W - 8]);
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(d3.format('.0f'))));
-    const short = !(build && build.yearly) && rows.length <= 36;
-    const xax = d3.axisBottom(x).tickSize(0);
-    if (short) xax.ticks(d3.utcMonth.every(rows.length > 18 ? 3 : rows.length > 9 ? 2 : 1)).tickFormat(d3.utcFormat('%b %y'));
-    else xax.ticks(Math.max(2, Math.round((W - ml) / 70))).tickFormat(d3.utcFormat('%Y'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(xax));
-    series.forEach((s) => {
-      svg.append('path').attr('d', d3.line().defined((r) => r[s.key] != null).x((r) => x(J.date(r.date))).y((r) => y(r[s.key]))(rows))
-        .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.width || 2.5).attr('stroke-dasharray', s.dash ? '6 4' : null).attr('stroke-linecap', s.dash ? 'butt' : 'round').attr('stroke-linejoin', 'round');
-    });
-    legend(legendId, series);
-    const card = document.getElementById(cardId), tip = J.tip(card);
-    const rule = svg.append('line').attr('y1', 8).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-reference)').attr('display', 'none');
-    const dots = series.map((s) => svg.append('circle').attr('r', 3.5).attr('fill', s.color).attr('display', 'none'));
-    const bis = d3.bisector((r) => J.date(r.date)).center;
-    svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const r = rows[bis(rows, x.invert(d3.pointer(ev)[0]))];
-        const px = x(J.date(r.date));
-        rule.attr('display', null).attr('x1', px).attr('x2', px);
-        dots.forEach((d, i) => (r[series[i].key] == null ? d.attr('display', 'none') : d.attr('display', null).attr('cx', px).attr('cy', y(r[series[i].key]))));
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, build && build.label ? build.label(r.date) : mLabel(r.date), series.map((s) => [s.color, s.name, pct(r[s.key])]), ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { rule.attr('display', 'none'); dots.forEach((d) => d.attr('display', 'none')); tip.style.display = 'none'; });
-  }
-
-  // CPI all items: y/y (line, as published) and m/m seasonally adjusted (bars, as published).
-  function ymChart() {
-    const box = document.getElementById('cpi-ym-chart');
-    if (!box) return;
-    const D = dash.data('cpi_series');
-    if (failed(D.status)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const by = new Map();
-    const put = (d, k, v) => { if (v == null) return; if (!by.has(d)) by.set(d, { date: d }); by.get(d)[k] = v; };
-    D.data.forEach((r) => {
+  // national CPI rows by series: {series: {yoy: [{date, v}], index: [...], mom: [...]}}
+  const CS = () => J.memo('sg_cpi', (d) => {
+    const by = {};
+    d.forEach((r) => {
       if (r.area !== 'national') return;
-      if (r.series === 'all') put(r.date, 'yoy', r.yoy);
-      if (r.series === 'all_sa') put(r.date, 'mom', r.mom);
+      const s = by[r.series] || (by[r.series] = { yoy: [], index: [], mom: [] });
+      ['yoy', 'index', 'mom'].forEach((f) => { const v = J.num(r[f]); if (v != null) s[f].push({ date: r.date, v }); });
     });
-    let rows = Array.from(by.values()).sort((a, b) => (a.date < b.date ? -1 : 1));
-    rows = J.slice(rows, 'cpi-ym');
-    if (!rows.length) { box.replaceChildren(); return; }
-    const series = [
-      { key: 'yoy', name: 'y/y', color: J.PAL[0] },
-      { key: 'mom', name: 'm/m, seasonally adjusted', color: J.PAL[1], bar: true },
-    ];
-    const W = box.clientWidth, H = 280;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    // Two axes with the zero lines aligned: m/m is drawn on y scaled by k.
-    const yv = rows.map((r) => r.yoy).filter((v) => v != null), mv = rows.map((r) => r.mom).filter((v) => v != null);
-    const ext = (v) => [Math.min(0, d3.min(v) ?? 0), Math.max(0, d3.max(v) ?? 0)];
-    const [ylo, yhi] = ext(yv), [mlo, mhi] = ext(mv);
-    const k = mv.length ? Math.max(Math.abs(ylo), yhi, 0.1) / Math.max(Math.abs(mlo), mhi, 0.05) : 1;
-    const y = d3.scaleLinear([Math.min(ylo, mlo * k), Math.max(yhi, mhi * k)], [H - 24, 10]).nice();
-    const yR = d3.scaleLinear(y.domain().map((v) => v / k), y.range());
-    const ticks = y.ticks(5), rticks = yR.ticks(5);
-    const fmt = d3.format('.0f'), rfmt = d3.format(rticks.some((v) => !Number.isInteger(v)) ? '.1f' : '.0f');
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    const mr = mv.length ? J.textWidth(svg, rticks.map(rfmt)) + 10 : 8;
-    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - mr]).padding(0.2);
-    const cx = (d) => x(d) + x.bandwidth() / 2;
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    if (mv.length) J.axisStyle(svg.append('g').attr('transform', `translate(${W - mr + 4},0)`).call(d3.axisRight(yR).tickValues(rticks).tickSize(0).tickFormat(rfmt)));
-    const years = Array.from(new Set(rows.map((r) => r.date.slice(0, 4))));
-    const step = [1, 2, 5, 10].find((n) => years.length / n <= Math.max(1, (W - ml) / 56)) || 10;
-    const xt = rows.map((r) => r.date).filter((d) => d.slice(5, 7) === '01' && +d.slice(0, 4) % step === 0);
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(xt).tickSize(0).tickFormat((d) => d.slice(0, 4))));
-    const br = rows.filter((r) => r.mom != null);
-    svg.append('g').selectAll('rect').data(br).join('rect')
-      .attr('x', (r) => x(r.date)).attr('width', x.bandwidth())
-      .attr('y', (r) => yR(Math.max(0, r.mom))).attr('height', (r) => Math.max(0.5, Math.abs(yR(r.mom) - yR(0))))
-      .attr('fill', series[1].color);
-    svg.append('path').attr('d', d3.line().defined((r) => r.yoy != null).x((r) => cx(r.date)).y((r) => y(r.yoy))(rows))
-      .attr('fill', 'none').attr('stroke', series[0].color).attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
-    legend('cpi-ym-legend', series);
-    const card = document.getElementById('cpi-ym'), tip = J.tip(card);
-    const rule = svg.append('line').attr('y1', 8).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-reference)').attr('display', 'none');
-    const dot = svg.append('circle').attr('r', 3.5).attr('fill', series[0].color).attr('display', 'none');
-    svg.append('rect').attr('x', ml).attr('width', W - ml - mr).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((d3.pointer(ev)[0] - ml) / x.step())));
-        const r = rows[i], px = cx(r.date);
-        rule.attr('display', null).attr('x1', px).attr('x2', px);
-        if (r.yoy == null) dot.attr('display', 'none'); else dot.attr('display', null).attr('cx', px).attr('cy', y(r.yoy));
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, mLabel(r.date), series.map((s) => [s.color, s.name, pct(r[s.key])]), ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { rule.attr('display', 'none'); dot.attr('display', 'none'); tip.style.display = 'none'; });
-  }
+    Object.values(by).forEach((s) => Object.values(s).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
+    return by;
+  });
+  const PS = () => J.memo('sg_ppi', (d) => {
+    const by = {};
+    d.forEach((r) => { const v = J.num(r.yoy); if (v == null) return; (by[r.series] = by[r.series] || []).push({ date: r.date, v }); });
+    Object.values(by).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1)));
+    return by;
+  });
+  const yoy = (c, k) => (c[k] ? c[k].yoy : []);
 
-  // Contributions to the y/y change in all items (calculated from the published indices; see Methodology).
-  function contribChart(opt) {
-    opt = opt || { id: 'cpi-contrib', pre: '', line: 'CPI, y/y', keys: ['core', 'accommodation', 'private_transport'] };
-    const box = document.getElementById(opt.id + '-chart');
-    const D = dash.data('sg_cpi_contrib');
-    if (failed(D.status)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const ALL = [
-      { key: 'core', name: 'MAS core', color: J.PAL[0], bar: true },
-      { key: 'exfe', name: 'CPI less food and energy', color: J.PAL[0], bar: true },
-      { key: 'groc', name: 'Food ex-FBSS', color: J.PAL[4], bar: true },
-      { key: 'energy', name: 'Energy', color: J.PAL[5], bar: true },
-      { key: 'acco', name: 'Accommodation', color: '#A6A6A6', bar: true },
-      { key: 'ptx', name: 'Private transport ex-fuel', color: J.PAL[0], bar: true },
-      { key: 'services', name: 'Services', color: J.PAL[4], bar: true },
-      { key: 'retail_goods', name: 'Retail and other goods', color: '#1F4E79', bar: true },
-      { key: 'goods', name: 'Goods', color: J.PAL[0], bar: true },
-      { key: 'food', name: 'Food', color: J.PAL[5], bar: true },
-      { key: 'food_ex_fbss', name: 'Food excl. FBSS', color: '#A6A6A6', bar: true },
-      { key: 'fbss', name: 'FBSS', color: J.PAL[5], bar: true },
-      { key: 'elec_gas', name: 'Electricity and gas', color: J.PAL[0], bar: true },
-      { key: 'accommodation', name: 'Accommodation', color: J.PAL[4], bar: true },
-      { key: 'private_transport', name: 'Private transport', color: J.PAL[5], bar: true },
-    ];
-    // stacked in the order of opt.keys: the first sits next to zero
-    const PARTS = opt.keys ? opt.keys.map((k) => ALL.find((p) => p.key === k)).filter(Boolean) : ALL;
-    const by = new Map();
-    D.data.forEach((r) => {
-      const v = r.contrib_yoy === '' || r.contrib_yoy == null ? null : Number(r.contrib_yoy);
-      if (opt.pre ? !r.series.startsWith(opt.pre) : /^(core|fe|xf|gs)_/.test(r.series)) return;
-      if (!by.has(r.date)) by.set(r.date, { date: r.date });
-      by.get(r.date)[r.series.slice(opt.pre.length)] = v;
-    });
-    let rows = Array.from(by.values()).filter((r) => r.all != null).sort((a, b) => (a.date < b.date ? -1 : 1));
-    rows = J.slice(rows, opt.id);
-    if (!rows.length) { box.replaceChildren(); return; }
-    const keys = PARTS.map((p) => p.key);
-    const W = box.clientWidth, H = 280;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const stack = d3.stack().keys(keys).value((d, k) => d[k] || 0).offset(d3.stackOffsetDiverging)(rows);
-    const lo = Math.min(0, d3.min(stack, (s) => d3.min(s, (d) => d[0])), d3.min(rows, (r) => r.all));
-    const hi = Math.max(0, d3.max(stack, (s) => d3.max(s, (d) => d[1])), d3.max(rows, (r) => r.all));
-    const y = d3.scaleLinear([lo, hi], [H - 24, 10]).nice();
-    const ticks = y.ticks(5);
-    const fmt = d3.format('.0f');
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - 8]).padding(0.15);
-    const cx = (d) => x(d) + x.bandwidth() / 2;
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    const years = Array.from(new Set(rows.map((r) => r.date.slice(0, 4))));
-    const step = [1, 2, 5, 10].find((n) => years.length / n <= Math.max(1, (W - ml) / 56)) || 10;
-    const xt = rows.map((r) => r.date).filter((d) => d.slice(5, 7) === '01' && +d.slice(0, 4) % step === 0);
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(xt).tickSize(0).tickFormat((d) => d.slice(0, 4))));
-    svg.append('g').selectAll('g').data(stack).join('g').attr('fill', (s, i) => PARTS[i].color)
-      .selectAll('rect').data((s) => s).join('rect')
-      .attr('x', (d) => x(d.data.date)).attr('width', x.bandwidth())
-      .attr('y', (d) => y(Math.max(d[0], d[1]))).attr('height', (d) => Math.abs(y(d[0]) - y(d[1])));
-    const lineColor = J.PAL[1];
-    svg.append('path').attr('d', d3.line().x((r) => cx(r.date)).y((r) => y(r.all))(rows))
-      .attr('fill', 'none').attr('stroke', lineColor).attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
-    legend(opt.id + '-legend', [{ key: 'all', name: opt.line, color: lineColor }].concat(PARTS.slice().reverse()));  // top of the stack first
-    const card = document.getElementById(opt.id), tip = J.tip(card);
-    const hl = svg.append('rect').attr('fill', 'var(--color-fg)').attr('opacity', 0.06).attr('display', 'none');
-    const sg = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + J.f1(v) + 'ppt');
-    svg.append('rect').attr('x', ml).attr('width', W - ml - 8).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((d3.pointer(ev)[0] - ml) / x.step())));
-        const r = rows[i];
-        hl.attr('display', null).attr('x', x(r.date) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', 0).attr('height', H - 22);
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, mLabel(r.date), [[lineColor, opt.line, pct(r.all)]].concat(PARTS.map((p) => [p.color, p.name, sg(r[p.key])])),
-          ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { hl.attr('display', 'none'); tip.style.display = 'none'; });
-  }
+  // tiles, month line and takeaway: each figure is a drawing; the words are in index.html
+  J.drawing('c-tile', (s) => { const a = one(s.dataset.source); s.classList.remove('dash-skeleton'); const v = a ? a[s.dataset.field] : null; s.textContent = v == null ? '—' : J.f1(v); });
+  J.drawing('c-tk-m', (s) => { const a = one(s.dataset.source); s.textContent = a && a.date ? mLabel(a.date) : '—'; });
+  J.drawing('c-month', (s) => {
+    const L = one('cpi_latest'), P = one('ppi_latest');
+    s.classList.remove('dash-skeleton');
+    s.textContent = [L && L.date ? `${mLabel(L.date)} CPI` : '', P && P.date ? `${mLabel(P.date)} SMPPI` : ''].filter(Boolean).join(', ') || '—';
+  });
+  // MAS's forecasts for the year (mas_forecast, read from the latest MAS-MTI release): shown only when that release is for
+  // one of the latest three CPI months, for the calendar year in which it was published
+  const fc = () => {
+    const L = one('cpi_latest'), F = dash.data('mas_forecast');
+    if (!L || !L.date || F.status !== 'ok' || !F.data.length) return null;
+    const fm = F.data[0].cpi_month;
+    const gap = (+L.date.slice(0, 4) - +fm.slice(0, 4)) * 12 + (+L.date.slice(5, 7) - +fm.slice(5, 7));
+    const year = String(+fm.slice(5, 7) === 12 ? +fm.slice(0, 4) + 1 : +fm.slice(0, 4));
+    const get = (m) => (F.data.find((r) => r.year === year && r.measure === m) || {}).forecast;
+    const headline = get('headline'), core = get('core');
+    return gap >= 0 && gap <= 2 && headline && core ? { headline, core, year, url: F.data[0].release_url, month: mLabel(fm) } : null;
+  };
+  J.drawing('c-fc', (el) => { const f = fc(); el.textContent = f ? f[el.dataset.k] : '—'; });
+  J.drawing('c-fc-link', (el) => {
+    const f = fc(); el.replaceChildren();
+    if (!f) { el.textContent = '—'; return; }
+    if (/^https?:\/\//.test(f.url || '')) {
+      const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.style.color = 'inherit';
+      a.textContent = `MAS–MTI, ${f.month} CPI release`; el.appendChild(a);
+    } else el.textContent = `MAS–MTI, ${f.month} CPI release`;
+  });
+  dash.onData(() => {      // sentences the data rules out are hidden (not rewritten)
+    const f = document.getElementById('cpi-tk-fc'), p = document.getElementById('cpi-tk-ppi'), P = one('ppi_latest');
+    if (f) f.hidden = !fc();
+    if (p) p.hidden = !(P && P.ppi_yoy != null);
+  });
 
-  // Services, broadly (MAS services + accommodation + FBSS + private transport services), one series per tab; y/y.
-  function svcChart() {
-    if (!document.getElementById('cpi-svc-chart')) return;
-    const btn = document.querySelector(`#cpi-svc-seg [data-s="${S.svc}"]`);
-    const series = S.svc === 'rent'
-      ? [{ key: 'svc_rent', name: 'Actual rentals', color: C[0] }, { key: 'svc_imputed', name: 'Imputed rentals', color: C[1] }]
-      : [{ key: S.svc, name: btn ? btn.dataset.name : '', color: C[0] }];
-    lineChart('cpi-svc-chart', 'cpi-svc', 'cpi-svc-legend', 'national', series, 280);
-  }
-
-  // Goods and services CPI (services incl. FBSS; goods = all items less services); y/y.
-  function gsChart() {
-    if (!document.getElementById('gs-yoy-chart')) return;
-    lineChart('gs-yoy-chart', 'gs-yoy', 'gs-yoy-legend', 'national', [
-      { key: 'gs_goods', name: 'Goods', color: J.PAL[1] },
-      { key: 'gs_services', name: 'Services', color: J.PAL[0] },
-      { key: 'services', name: 'MAS services', color: J.PAL[4] },
-    ], 280);
-  }
-
-  // CPI by household income group: SingStat's half-yearly y/y for the lowest 20%, middle 60% and highest 20%.
-  function hhChart() {
-    if (!document.getElementById('cpi-hh-chart')) return;
-    lineChart('cpi-hh-chart', 'cpi-hh', 'cpi-hh-legend', 'national', [
-      { key: 'l20', name: 'Lowest 20%', color: C[0] },
-      { key: 'm60', name: 'Middle 60%', color: C[4] },
-      { key: 'h20', name: 'Highest 20%', color: C[1] },
-    ], 280, {
-      ids: ['sg_cpi_hh'],
-      yearly: true,
-      label: (d) => `${d.slice(5, 7) === '06' ? '1H' : '2H'} ${d.slice(0, 4)}`,
-      rows: (hh) => {
-        const by = new Map();
-        hh.forEach((r) => {
-          if (r.series !== S.hh || r.yoy === '' || r.yoy == null) return;
-          if (!by.has(r.date)) by.set(r.date, { date: r.date });
-          by.get(r.date)[r.group] = Number(r.yoy);
-        });
-        return J.slice(Array.from(by.values()).sort((p, q) => (p.date < q.date ? -1 : 1)), 'cpi-hh');
-      },
-    });
-  }
-
-  function saChart() {
-    const box = document.getElementById('cpi-sa-chart');
-    const D = dash.data('cpi_series');
-    if (failed(D.status)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const k = S.sa;
-    // 3m/3m annualised: average of the seasonally adjusted index over the latest three months against the three before, % change at an annual rate
-    const m3 = (key) => {
-      const lv = D.data.filter((r) => r.area === 'national' && r.series === key && r.index != null)
-        .sort((p, q) => (p.date < q.date ? -1 : 1)).map((r) => [r.date, Number(r.index)]);
-      const out = new Map();
-      for (let i = 5; i < lv.length; i++) {
-        const a3 = (lv[i][1] + lv[i - 1][1] + lv[i - 2][1]) / 3, b3 = (lv[i - 3][1] + lv[i - 4][1] + lv[i - 5][1]) / 3;
-        out.set(lv[i][0], (Math.pow(a3 / b3, 4) - 1) * 100);
-      }
-      return out;
-    };
-    const sb = document.querySelector(`#cpi-sa-seg [data-s="${k}"]`); const name = sb.dataset.name || sb.textContent;
-    // bars: the tab's series; lines: CPI y/y on the CPI tab, or the two food series on the food tab
-    const BAR = k === 'food' ? null : { key: k, name: name + ', 3m/3m annualised, sa', color: J.PAL[4], vals: m3(k) };
-    const LINES = k === 'food'
-      ? [{ key: 'food_ex_fbss_sa', name: 'Food excl. FBSS, 3m/3m annualised, sa', color: J.PAL[0], vals: m3('food_ex_fbss_sa') },
-        { key: 'fbss_sa', name: 'FBSS, 3m/3m annualised, sa', color: J.PAL[1], vals: m3('fbss_sa') }]
-      : k === 'all_sa'
-        ? [{ key: 'yoy', name: 'CPI, y/y', color: J.PAL[1], vals: new Map(D.data.filter((r) => r.area === 'national' && r.series === 'all' && r.yoy != null).map((r) => [r.date, Number(r.yoy)])) }]
-        : [];
-    const base = BAR ? BAR.vals : LINES[0].vals;
-    const all = Array.from(base.keys()).sort().map((d) => {
-      const r = { date: d };
-      [BAR].concat(LINES).filter(Boolean).forEach((s) => { r[s.key] = s.vals.has(d) ? s.vals.get(d) : null; });
-      return r;
-    });
-    const rows = J.slice(all, 'cpi-momentum');
-    if (!rows.length) { box.replaceChildren(); return; }
-    legend('cpi-sa-legend', LINES.map((s) => ({ name: s.name, color: s.color })).concat(BAR ? [{ name: BAR.name, color: BAR.color, bar: true }] : []));
-    const W = box.clientWidth, H = 280;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const vals = [];
-    rows.forEach((r) => [BAR].concat(LINES).filter(Boolean).forEach((s) => { if (r[s.key] != null) vals.push(r[s.key]); }));
-    const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [H - 24, 10]).nice();
-    const ticks = y.ticks(5);
-    const fmt = d3.format('.1f');
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    const x = d3.scaleBand(rows.map((r) => r.date), [ml, W - 8]).padding(0.2);
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    const years = Array.from(new Set(rows.map((r) => r.date.slice(0, 4))));
-    const step = [1, 2, 5, 10].find((s) => years.length / s <= Math.max(1, (W - ml) / 56)) || 10;
-    const xt = rows.map((r) => r.date).filter((d) => d.slice(5, 7) === '01' && +d.slice(0, 4) % step === 0);
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(xt).tickSize(0).tickFormat((d) => d.slice(0, 4))));
-    if (BAR) {
-      svg.append('g').selectAll('rect').data(rows.filter((r) => r[BAR.key] != null)).join('rect')
-        .attr('x', (r) => x(r.date)).attr('width', x.bandwidth())
-        .attr('y', (r) => y(Math.max(0, r[BAR.key]))).attr('height', (r) => Math.abs(y(r[BAR.key]) - y(0)))
-        .attr('fill', BAR.color);
+  // Chart 1: SMPPI, DSPI and CPI, % y/y
+  J.drawing('ppi-cpi-chart', () => {
+    const c = CS(), p = PS(); if (!J.ready('ppi-cpi', c, p)) return;
+    J.chart('ppi-cpi', { unit: '% y/y', zero: true, aria: 'SMPPI, DSPI and CPI, % y/y', series: [
+      { key: 'ppi', name: 'SMPPI', color: BLUE, suf: '%', rows: p.ppi || [] },
+      { key: 'dspi', name: 'DSPI', color: YELLOW, suf: '%', rows: p.dspi || [] },
+      { key: 'cpi', name: 'CPI', color: RED, suf: '%', rows: yoy(c, 'all') }] });
+  });
+  // Chart 2: CPI and its measures, % y/y
+  J.drawing('cpi-measures-chart', () => {
+    const c = CS(); if (!J.ready('cpi-measures', c)) return;
+    J.chart('cpi-measures', { unit: '% y/y', zero: true, aria: 'CPI, MAS core and other measures, % y/y', series: [
+      { key: 'all', name: 'CPI', color: RED, suf: '%', rows: yoy(c, 'all') },
+      { key: 'core', name: 'MAS core', color: GREEN, suf: '%', rows: yoy(c, 'core') },
+      { key: 'exfe', name: 'CPI less food and energy', color: YELLOW, suf: '%', rows: yoy(c, 'ex_food_energy') },
+      { key: 'limp', name: 'CPI less imputed rentals', color: BLUE, suf: '%', rows: yoy(c, 'less_imputed') }] });
+  });
+  // Chart 3: 3m/3m annualised from SingStat's seasonally adjusted indices (calculated), bars; CPI y/y as published, line
+  const m3 = (lv) => {
+    const out = [];
+    for (let i = 5; i < lv.length; i++) {
+      const a3 = (lv[i].v + lv[i - 1].v + lv[i - 2].v) / 3, b3 = (lv[i - 3].v + lv[i - 4].v + lv[i - 5].v) / 3;
+      out.push({ date: lv[i].date, v: (Math.pow(a3 / b3, 4) - 1) * 100 });
     }
-    LINES.forEach((s) => {
-      svg.append('path').datum(rows.filter((r) => r[s.key] != null)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2)
-        .attr('d', d3.line().x((r) => x(r.date) + x.bandwidth() / 2).y((r) => y(r[s.key])));
+    return out;
+  };
+  const MNAME = { all_sa: 'CPI', less_imputed_sa: 'CPI less imputed rentals', private_transport_sa: 'Private transport' };
+  J.seg('cpi-momentum', 'cpi-momentum');
+  J.drawing('cpi-momentum-chart', () => {
+    const c = CS(); if (!J.ready('cpi-momentum', c)) return;
+    const k = J.state['cpi-momentum'];
+    const idx = (s) => (c[s] ? c[s].index : []);
+    const series = k === 'food'
+      ? [{ key: 'fx', name: 'Food excl. FBSS, 3m/3m ann.', color: BLUE, suf: '%', rows: m3(idx('food_ex_fbss_sa')) },
+        { key: 'fb', name: 'FBSS, 3m/3m ann.', color: RED, suf: '%', rows: m3(idx('fbss_sa')) }]
+      : (k === 'all_sa' ? [{ key: 'yoy', name: 'CPI, y/y', color: RED, suf: '%', rows: yoy(c, 'all').filter((r) => r.date >= ((m3(idx(k))[0] || {}).date || '9999')) }] : [])
+        .concat([{ key: 'm3', name: `${MNAME[k]}, 3m/3m ann., SA`, color: YELLOW, bar: true, suf: '%', rows: m3(idx(k)) }]);
+    J.chart('cpi-momentum', { unit: '%', zero: true, aria: 'Consumer inflation momentum', series });
+  });
+  // Chart 4: goods and services CPI (calculated) and MAS services, % y/y
+  J.drawing('gs-yoy-chart', () => {
+    const c = CS(); if (!J.ready('gs-yoy', c)) return;
+    J.chart('gs-yoy', { unit: '% y/y', zero: true, aria: 'Goods and services CPI, % y/y', series: [
+      { key: 'g', name: 'Goods', color: RED, suf: '%', rows: yoy(c, 'gs_goods') },
+      { key: 's', name: 'Services', color: BLUE, suf: '%', rows: yoy(c, 'gs_services') },
+      { key: 'ms', name: 'MAS services', color: YELLOW, suf: '%', rows: yoy(c, 'services') }] });
+  });
+  // Chart 5: diffusion index
+  J.drawing('cpi-diffusion-chart', () => {
+    const d = J.memo('sg_cpi_diffusion', (rows) => {
+      const s = { diffusion: [], share_rising: [], share_falling: [] };
+      rows.slice().sort((a, b) => (a.date < b.date ? -1 : 1)).forEach((r) => Object.keys(s).forEach((k) => { const v = J.num(r[k]); if (v != null) s[k].push({ date: r.date, v }); }));
+      return s;
     });
-    const card = document.getElementById('cpi-momentum'), tip = J.tip(card);
-    svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+    if (!J.ready('cpi-diffusion', d)) return;
+    J.chart('cpi-diffusion', { unit: '% of items', zero: true, aria: 'CPI diffusion index', series: [
+      { key: 'd', name: 'Diffusion index', tip: 'Diffusion index (rising minus falling)', color: RED, rows: d.diffusion },
+      { key: 'r', name: 'Rising', color: GREEN, rows: d.share_rising },
+      { key: 'f', name: 'Falling', color: BLUE, rows: d.share_falling }] });
+  });
+  // Charts 6 and 7: contributions to CPI y/y and to MAS core y/y (calculated; see Methodology), stacked, with the y/y line
+  const CT = () => J.memo('sg_cpi_contrib', (d) => {
+    const by = {};
+    d.forEach((r) => { const v = J.num(r.contrib_yoy); if (v == null) return; (by[r.series] = by[r.series] || []).push({ date: r.date, v }); });
+    Object.values(by).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1)));
+    return by;
+  });
+  const contrib = (id, pre, line, parts) => J.drawing(`${id}-chart`, () => {
+    const c = CT(); if (!J.ready(id, c)) return;
+    const total = c[`${pre}all`] || [];
+    J.chart(id, { unit: 'ppt', zero: true, aria: `Contributions to ${line}`, series: [{ key: 'all', name: line, color: RED, suf: '%', top: true, rows: total }]
+      .concat(parts.slice().reverse().map(([k, n, col], i) => ({ key: k, name: n, color: col, bar: true, z: parts.length - i, dec: 2, suf: 'ppt', rows: c[`${pre}${k}`] || [] }))) });
+  });
+  // stacked from zero up, in the order listed
+  contrib('cpi-contrib', '', 'CPI, y/y', [['core', 'MAS core', BLUE], ['accommodation', 'Accommodation', YELLOW], ['private_transport', 'Private transport', GREEN]]);
+  contrib('core-contrib', 'core_', 'MAS core, y/y', [['services', 'Services', YELLOW], ['retail_goods', 'Retail and other goods', DBLUE], ['fbss', 'FBSS', GREEN],
+    ['food_ex_fbss', 'Food ex-FBSS', MGREY], ['elec_gas', 'Electricity and gas', BLUE]]);
+  // Chart 8: food and energy, % y/y
+  J.seg('cpi-drivers', 'cpi-drivers');
+  J.drawing('cpi-drivers-chart', () => {
+    const c = CS(); if (!J.ready('cpi-drivers', c)) return;
+    const s = J.state['cpi-drivers'] === 'energy'
+      ? [{ key: 'el', name: 'Electricity', color: RED, suf: '%', rows: yoy(c, 'electricity') }, { key: 'pe', name: 'Petrol', color: BLUE, suf: '%', rows: yoy(c, 'petrol') }]
+      : [{ key: 'fx', name: 'Food excl. FBSS', color: BLUE, suf: '%', rows: yoy(c, 'food_ex_fbss') }, { key: 'fb', name: 'FBSS', color: RED, suf: '%', rows: yoy(c, 'fbss') }];
+    J.chart('cpi-drivers', { unit: '% y/y', zero: true, aria: 'Food and energy CPI, % y/y', series: s });
+  });
+  // Chart 9: services CPI, one series per tab, % y/y
+  const SVC = { svc_health: 'Health', svc_land: 'Land transport', svc_air: 'Airfares', svc_other: 'Other services' };
+  J.seg('cpi-svc', 'cpi-svc');
+  J.drawing('cpi-svc-chart', () => {
+    const c = CS(); if (!J.ready('cpi-svc', c)) return;
+    const k = J.state['cpi-svc'];
+    const s = k === 'rent'
+      ? [{ key: 'ar', name: 'Actual rentals', color: BLUE, suf: '%', rows: yoy(c, 'svc_rent') }, { key: 'ir', name: 'Imputed rentals', color: RED, suf: '%', rows: yoy(c, 'svc_imputed') }]
+      : [{ key: k, name: SVC[k] || k, color: BLUE, suf: '%', rows: yoy(c, k) }];
+    J.chart('cpi-svc', { unit: '% y/y', zero: true, aria: 'Services CPI, % y/y', series: s });
+  });
+
+  // Chart 10: CPI by household income group, half-yearly (each point six months apart, so drawn here rather than on the
+  // monthly frame, in the same style): SingStat's published y/y, January-June shown at June, July-December at December
+  const HH = [['l20', 'Lowest 20%', BLUE], ['m60', 'Middle 60%', YELLOW], ['h20', 'Highest 20%', RED]];
+  J.state.hhOff = J.state.hhOff || {};
+  J.seg('cpi-hh', 'cpi-hh');
+  J.drawing('cpi-hh-chart', (box) => {
+    const all = J.memo('sg_cpi_hh', (d) => d.map((r) => ({ date: r.date, series: r.series, group: r.group, v: J.num(r.yoy) })).filter((r) => r.v != null));
+    if (!J.ready('cpi-hh', all)) return;
+    const k = J.state['cpi-hh'];
+    const periods = Array.from(new Set(all.filter((r) => r.series === k).map((r) => r.date))).sort().map((date) => ({ date }));
+    const win = J.slice(periods, 'cpi-hh');
+    const off = J.state.hhOff;
+    J.legend('cpi-hh', HH.map(([key, name, color]) => ({ key, name, color })), off, 'cpi-hh-chart');
+    box.replaceChildren();
+    if (!win.length) return;
+    const d0 = win[0].date, d1 = win[win.length - 1].date;
+    const ser = HH.filter(([key]) => !off[key]).map(([key, name, color]) => ({ key, name, color,
+      rows: all.filter((r) => r.series === k && r.group === key && r.date >= d0 && r.date <= d1).sort((a, b) => (a.date < b.date ? -1 : 1)) }));
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
+    if (W < 120) return;
+    const INK = '#495057', t = (s) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, 1));
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart').attr('role', 'img').attr('aria-label', 'CPI by household income group, % y/y');
+    const vs = ser.flatMap((s) => s.rows.map((r) => r.v)).concat([0]);
+    const y = d3.scaleLinear([d3.min(vs), d3.max(vs)], [H - m.b, m.t]).nice(6), ticks = y.ticks(6);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
+    if (y.domain()[0] < 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', INK);
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', INK);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text('% y/y');
+    const x = d3.scaleUtc([t(d0), t(d1)], [m.l, W - m.r]);
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
+    const y0 = +d0.slice(0, 4) + 1, y1 = +d1.slice(0, 4);
+    const pxYear = (W - m.l - m.r) / Math.max(1, (t(d1) - t(d0)) / (365.25 * 864e5)), every = [1, 2, 5, 10].find((q) => q * pxYear >= 40) || 10;
+    xa.append('line').attr('x1', m.l).attr('x2', m.l).attr('y2', 5).attr('stroke', INK);
+    xa.append('text').attr('x', m.l).attr('y', 17).attr('text-anchor', 'middle').text(`${d0.slice(5, 7) === '06' ? '1H' : '2H'} ${d0.slice(2, 4)}`);
+    d3.range(y0, y1 + 1).forEach((yy) => {
+      const p = x(new Date(Date.UTC(yy, 0, 1))), major = (yy - y0) % every === 0 && p - m.l >= 40;
+      xa.append('line').attr('x1', p).attr('x2', p).attr('y2', major ? 5 : 2.5).attr('stroke', INK);
+      if (major) xa.append('text').attr('x', p).attr('y', 17).attr('text-anchor', 'middle').text(yy);
+    });
+    ser.slice().reverse().forEach((s) => {
+      svg.append('path').attr('d', d3.line().x((r) => x(t(r.date))).y((r) => y(r.v))(s.rows)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+      svg.append('g').selectAll('circle').data(s.rows).join('circle').attr('cx', (r) => x(t(r.date))).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
+    });
+    svg.selectAll('text').style('fill', INK).style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'Arial, var(--font-anthropic-sans), sans-serif');
+    const card = document.getElementById('cpi-hh'), tip = J.tip(card);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', INK).attr('stroke-dasharray', '3 3').attr('display', 'none');
+    const dates = win.map((w) => w.date);
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
-        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((d3.pointer(ev)[0] - ml) / x.step())));
+        const [mx, my] = d3.pointer(ev);
+        const kd = dates.reduce((a, b) => (Math.abs(x(t(b)) - mx) < Math.abs(x(t(a)) - mx) ? b : a));
+        const hit = ser.map((s) => ({ s, r: s.rows.find((r) => r.date === kd) })).filter((h) => h.r).sort((a, b) => Math.abs(y(a.r.v) - my) - Math.abs(y(b.r.v) - my))[0];
+        if (!hit) { tip.style.display = 'none'; return; }
+        rule.attr('display', null).attr('x1', x(t(kd))).attr('x2', x(t(kd)));
         const cr = card.getBoundingClientRect();
-        const items = LINES.concat(BAR ? [BAR] : []).map((s) => [s.color, s.name.replace('annualised', 'ann.'), pct(rows[i][s.key])]);
-        J.showTip(card, tip, mLabel(rows[i].date), items, ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, `${kd.slice(5, 7) === '06' ? '1H' : '2H'} ${kd.slice(0, 4)}`, [[hit.s.color, `${hit.s.name}: `, J.f1(hit.r.v) + '%']], ev.clientX - cr.left, ev.clientY - cr.top);
       })
-      .on('mouseleave', () => { tip.style.display = 'none'; });
-  }
+      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
+  });
 
-  function tiles() {
-    const L = dash.data('cpi_latest');
-    document.querySelectorAll('#cpi-headline [data-source="cpi_latest"]').forEach((s) => {
-      if (L.status === 'ok' && L.data.length) { s.classList.remove('dash-skeleton'); s.textContent = J.f1(L.data[0][s.dataset.field]); }
-      else if (L.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
-    });
-    const P = dash.data('ppi_latest');
-    const hm = document.getElementById('cpi-month');
-    if (L.status !== 'loading' && P.status !== 'loading') {
-      hm.classList.remove('dash-skeleton');
-      const parts = [];
-      if (L.status === 'ok' && L.data.length) parts.push(`${mLabel(L.data[0].date)} CPI`);
-      if (P.status === 'ok' && P.data.length) parts.push(`${mLabel(P.data[0].date)} SMPPI`);
-      hm.textContent = parts.join(', ');
-    }
-    document.querySelectorAll('#cpi-headline [data-source="ppi_latest"]').forEach((s) => {
-      if (P.status === 'ok' && P.data.length) { s.classList.remove('dash-skeleton'); s.textContent = J.f1(P.data[0][s.dataset.field]); }
-      else if (P.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
-    });
-    const PR = dash.data('ppi_release');
-    document.querySelectorAll('[data-source="ppi_release"][data-field="label"]').forEach((s) => {
-      if (PR.status === 'ok' && PR.data.length) { s.classList.remove('dash-skeleton'); s.textContent = PR.data[0].label; }
-      else if (PR.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = ''; }
-    });
-    const R = dash.data('cpi_release');
-    document.querySelectorAll('[data-source="cpi_release"][data-field="label"]').forEach((s) => {
-      if (R.status === 'ok' && R.data.length) { s.classList.remove('dash-skeleton'); s.textContent = R.data[0].label; }
-      else if (R.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = ''; }
-    });
-  }
-
-  function moversTable() {
-    const tb = document.querySelector('#cpi-movers-table tbody');
-    const M = dash.data('cpi_movers');
-    if (failed(M.status)) { tb.replaceChildren(); const td = tb.insertRow().insertCell(); td.colSpan = 4; J.fail(td); return; }
-    if (M.status !== 'ok') return;
-    const k = S.movers === 6 ? 'avg6' : 'avg3';
-    const rows = M.data.filter((r) => r[k] != null);
-    const up = rows.slice().sort((a, b) => b[k] - a[k] || b.yoy - a.yoy).slice(0, 5);
-    const down = rows.slice().sort((a, b) => a[k] - b[k] || a.yoy - b.yoy).slice(0, 5);
-    const date = M.data.length ? M.data[0].date : null;
-    document.getElementById('cpi-movers-units').textContent = date ? `%, ppt, ${S.movers}-month average to ${mLabel(date)}` : '%, ppt';
-    document.getElementById('cpi-movers-avg').textContent = `Contribution, ${S.movers}m avg.`;
-    tb.replaceChildren();
-    [['Largest positive contributions', up], ['Largest negative contributions', down]].forEach(([g, list], gi) => {
-      const gr = tb.insertRow(); gr.className = 'grp' + (gi ? ' sep' : '');
-      const gtd = gr.insertCell(); gtd.colSpan = 4; gtd.textContent = g;
-      list.forEach((r) => {
-        const tr = tb.insertRow(); tr.dataset.key = r.name;
-        [['name', r.name], ['weight', r.weight], ['yoy', r.yoy], [k, r[k]]].forEach(([f, v]) => {
-          const td = tr.insertCell();
-          if (f === 'name') { td.textContent = v; return; }
-          td.textContent = v == null ? '' : (f === 'weight' ? String(Math.round(v)) : (f === k ? d3.format('.2f')(v) : J.f1(v)));
-          if (v != null && v < 0 && f !== 'weight') td.classList.add('neg');
-        });
+  // Table 3: biggest contributors. Rows (five up, five down) are in index.html; this fills the item names and figures.
+  J.seg('cpi-movers', 'cpi-movers');
+  const moversSeg = document.getElementById('cpi-movers-seg');
+  if (moversSeg) moversSeg.addEventListener('click', () => { dash.draw('cpi-movers-table'); dash.draw('c-mov-n'); });
+  J.drawing('c-mov-n', (el) => { el.textContent = J.state['cpi-movers'] === '6' ? '6' : '3'; });
+  J.drawing('c-mov-m', (el) => { const D = dash.data('cpi_movers'); el.textContent = D.status === 'ok' && D.data.length ? mLabel(D.data[0].date) : '—'; });
+  J.drawing('cpi-movers-table', () => {
+    const tbl = document.getElementById('cpi-movers-table'); if (!tbl) return;
+    const D = dash.data('cpi_movers'), k = J.state['cpi-movers'] === '6' ? 'avg6' : 'avg3';
+    const rows = D.status === 'ok' ? D.data.filter((r) => r[k] != null) : [];
+    const up = rows.slice().sort((a, b) => b[k] - a[k] || b.yoy - a.yoy), down = rows.slice().sort((a, b) => a[k] - b[k] || a.yoy - b.yoy);
+    tbl.querySelectorAll('tbody tr[data-k]').forEach((tr) => {
+      const m = tr.dataset.k.match(/^(up|down)(\d+)$/); const r = m ? (m[1] === 'up' ? up : down)[+m[2]] : null;
+      tr.querySelectorAll('td[data-c]').forEach((td) => {
+        const c = td.dataset.c, v = r ? (c === 'avg' ? r[k] : r[c]) : null;
+        td.textContent = v == null ? '' : c === 'name' ? v : c === 'weight' ? String(Math.round(v)) : c === 'avg' ? d3.format('.2f')(v) : J.f1(v);
+        td.classList.toggle('neg', typeof v === 'number' && v < 0 && c !== 'weight');
       });
     });
-  }
+  });
 
-
-  // Division heat table: published y/y by month, each row coloured on its own range (green low, amber middle, red high).
-  function heat() {
-    const tbl = document.getElementById('cpi-heat-table');
-    const D = dash.data('cpi_heat');
-    if (failed(D.status)) { tbl.replaceChildren(); return; }
-    if (D.status !== 'ok') return;
-    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const dates = Array.from(new Set(D.data.map((r) => r.date))).sort();
-    const keys = Array.from(new Set(D.data.map((r) => r.series)))
-      .sort((p, q) => D.data.find((r) => r.series === p).order - D.data.find((r) => r.series === q).order);
-    const val = new Map(D.data.map((r) => [`${r.series}|${r.date}`, r]));
-    const STOPS = [[0, [99, 190, 123]], [0.5, [255, 235, 132]], [1, [248, 105, 107]]];
-    const color = (t) => {
-      const i = t > 0.5 ? 1 : 0; const [t0, c0] = STOPS[i], [t1, c1] = STOPS[i + 1], f = (t - t0) / (t1 - t0);
-      return `rgb(${c0.map((c, k) => Math.round(c + (c1[k] - c) * f)).join(',')})`;
-    };
-    const NAMES = { all: 'CPI', less_imputed: 'CPI less imputed rentals for housing', less_accom: 'CPI less accommodation', core: 'MAS core', fuel: 'Energy', ex_food_energy: 'CPI less food and energy', other_fuels: 'Other fuel and lubricants', food_ex_fbss: 'Food excl. FBSS', fbss: 'FBSS', gs_goods: 'Goods', gs_services: 'Services', services: 'MAS services' };
-    tbl.replaceChildren();
-    const head = tbl.createTHead().insertRow();
-    ['', 'Weight'].concat(dates.map((d) => `${MON[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`)).forEach((t) => {
-      const th = document.createElement('th'); th.textContent = t; head.appendChild(th);
-    });
-    const tb = tbl.createTBody();
-    const CHILDREN = { fuel: ['electricity', 'gas', 'petrol', 'other_fuels'], accommodation: ['imputed_rentals', 'actual_rentals'], private_transport: ['motor_cars'] };
-    const PARENT = {}; Object.entries(CHILDREN).forEach(([p, cs]) => cs.forEach((c) => { PARENT[c] = p; }));
-    const OPEN = (J.state.heatOpen = J.state.heatOpen || {});
-    keys.forEach((k) => {
-      if (k === 'food' || k === 'gs_goods') { const sp = tb.insertRow(); sp.className = 'spacer'; sp.insertCell().colSpan = dates.length + 2; }
-      const tr = tb.insertRow();
-      const label = NAMES[k] || D.data.find((r) => r.series === k).name;
-      const nc = tr.insertCell(); nc.dataset.label = label;
-      if (CHILDREN[k]) {
-        const open = !!OPEN[k];
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'heat-tog';
-        b.setAttribute('aria-expanded', String(open));
-        const ar = document.createElement('span'); ar.className = 'heat-arrow'; ar.textContent = open ? '\u25BE' : '\u25B8';
-        b.append(document.createTextNode(label + ' '), ar);
-        b.addEventListener('click', () => { OPEN[k] = !OPEN[k]; heat(); });
-        nc.appendChild(b);
-      } else nc.textContent = label;
-      if (PARENT[k] && !OPEN[PARENT[k]]) tr.hidden = true;
-      const wt = D.data.find((r) => r.series === k).weight;
-      const wc = tr.insertCell(); wc.className = 'wt'; wc.textContent = wt == null ? '' : d3.format('.1f')(wt / 100);
-      if (['all', 'less_imputed', 'less_accom', 'accommodation', 'private_transport', 'core', 'ex_food_energy', 'food_ex_fbss', 'fuel'].includes(k)) tr.className = 'lead';
-      if (['fbss', 'electricity', 'gas', 'petrol', 'other_fuels', 'imputed_rentals', 'actual_rentals', 'motor_cars'].includes(k)) tr.className = 'sub';
-      if (k === 'food') tr.className = 'gap';
-      const vs = dates.map((d) => (val.get(`${k}|${d}`) || {}).yoy).filter((v) => v != null);
-      const lo = Math.min(...vs), hi = Math.max(...vs);
-      dates.forEach((d) => {
-        const td = tr.insertCell(); const r = val.get(`${k}|${d}`);
-        if (!r) return;
-        td.textContent = J.f1(r.yoy) === '-0.0' ? '0.0' : J.f1(r.yoy);
-        td.className = 'heat';
-        td.style.background = color(hi > lo ? (r.yoy - lo) / (hi - lo) : 0.5);
-        td.style.color = '#1a1a1a';
-      });
-    });
-    heatScroll();
-  }
-
-  // Table 1 scrolls sideways under the month columns only: the label and weight columns stay put (sticky) and a
-  // scroll bar drawn beneath the heatmap drives the table (and follows it when the table is swiped).
+  // Tables 1 and 2: heat tables by month (the table is the drawing: rows follow the data), each row coloured on its own
+  // range (green low, yellow middle, red high); a row with parts opens and closes them
+  const STOPS = [[0, [99, 190, 123]], [0.5, [255, 235, 132]], [1, [248, 105, 107]]];
+  const color = (t) => { const i = t > 0.5 ? 1 : 0; const [t0, c0] = STOPS[i], [t1, c1] = STOPS[i + 1], f = (t - t0) / (t1 - t0); return `rgb(${c0.map((c, q) => Math.round(c + (c1[q] - c) * f)).join(',')})`; };
   const heatRO = {};
-  function heatScroll(id = 'cpi-heat-table', sk = 'heatScrolled') {
-    const tbl = document.getElementById(id);
-    const wrap = tbl && tbl.closest('.jg-tablewrap');
+  function heatScroll(id, sk) {
+    const tbl = document.getElementById(id), wrap = tbl && tbl.closest('.jg-tablewrap');
     if (!wrap) return;
-    let bw = wrap.nextElementSibling;
-    if (!bw || !bw.classList.contains('heat-barwrap')) {
-      bw = document.createElement('div'); bw.className = 'heat-barwrap';
-      const track = document.createElement('div'); track.className = 'heat-track';
-      const thumb = document.createElement('div'); thumb.className = 'heat-thumb';
-      track.appendChild(thumb); bw.appendChild(track); wrap.after(bw);
-      const max = () => wrap.scrollWidth - wrap.clientWidth;
-      const room = () => track.clientWidth - thumb.offsetWidth;
+    const bw = wrap.nextElementSibling;      // the scroll bar is in the HTML, under the table's box; its listeners are added once
+    if (!bw || !bw.classList.contains('heat-barwrap')) return;
+    const track = bw.querySelector('.heat-track'), thumb = bw.querySelector('.heat-thumb');
+    const place = () => { const m = wrap.scrollWidth - wrap.clientWidth, r = track.clientWidth - thumb.offsetWidth; thumb.style.transform = `translateX(${m > 0 ? (wrap.scrollLeft / m) * r : 0}px)`; };
+    if (!bw._bound) {
+      bw._bound = true;
+      const max = () => wrap.scrollWidth - wrap.clientWidth, room = () => track.clientWidth - thumb.offsetWidth;
       let drag = null;
-      // starts at the latest months (right); once the reader scrolls, their position is kept
       const touched = () => { J.state[sk] = true; };
       ['wheel', 'touchstart', 'keydown'].forEach((ev) => wrap.addEventListener(ev, touched, { passive: true }));
       thumb.addEventListener('pointerdown', (e) => { touched(); drag = { x: e.clientX, s: wrap.scrollLeft }; thumb.setPointerCapture(e.pointerId); e.preventDefault(); });
@@ -652,16 +389,10 @@ dash.calc('cpi_ctab', {
       thumb.addEventListener('pointercancel', () => { drag = null; });
       track.addEventListener('pointerdown', (e) => {
         if (e.target !== track) return;
-        touched();
-        const r = track.getBoundingClientRect();
+        touched(); const r = track.getBoundingClientRect();
         wrap.scrollLeft = ((e.clientX - r.left - thumb.offsetWidth / 2) / Math.max(1, room())) * max();
       });
-      wrap.addEventListener('scroll', () => place());
-    }
-    const track = bw.firstChild, thumb = track.firstChild;
-    function place() {
-      const m = wrap.scrollWidth - wrap.clientWidth, r = track.clientWidth - thumb.offsetWidth;
-      thumb.style.transform = `translateX(${m > 0 ? (wrap.scrollLeft / m) * r : 0}px)`;
+      wrap.addEventListener('scroll', place);
     }
     const fit = () => {
       const row = tbl.tHead && tbl.tHead.rows[0];
@@ -672,257 +403,131 @@ dash.calc('cpi_ctab', {
       track.style.marginLeft = `${fixed}px`;
       track.hidden = wrap.scrollWidth - wrap.clientWidth <= 1;
       thumb.style.width = `${Math.max(24, (view / Math.max(1, full)) * track.clientWidth)}px`;
-      if (!J.state[sk]) {
-        // start at the latest months, with the first visible month column whole (not cut by the sticky columns)
+      if (!J.state[sk]) {      // start at the latest months, with the first visible month column whole
         tbl.style.marginRight = '0px';
         wrap.scrollLeft = wrap.scrollWidth;
-        const cells = Array.from(row.cells).slice(2);
-        const first = cells.find((cell) => cell.offsetLeft - fixed >= wrap.scrollLeft - 1);
-        if (first && first.offsetLeft - fixed > wrap.scrollLeft + 0.5) {
-          tbl.style.marginRight = `${first.offsetLeft - fixed - wrap.scrollLeft}px`;
-          wrap.scrollLeft = first.offsetLeft - fixed;
-        }
+        const first = Array.from(row.cells).slice(2).find((cell) => cell.offsetLeft - fixed >= wrap.scrollLeft - 1);
+        if (first && first.offsetLeft - fixed > wrap.scrollLeft + 0.5) { tbl.style.marginRight = `${first.offsetLeft - fixed - wrap.scrollLeft}px`; wrap.scrollLeft = first.offsetLeft - fixed; }
       }
       place();
     };
     fit();
     if (!heatRO[id] && window.ResizeObserver) { heatRO[id] = new ResizeObserver(() => fit()); heatRO[id].observe(wrap); }
   }
-
-  // Contribution table: contributions (ppt) to CPI y/y by month. Only the divisions block is coloured, each row on its
-  // own range as in Table 1.
-  function ctab() {
-    const tbl = document.getElementById('cpi-ctab-table');
-    if (!tbl) return;
-    const D = dash.data('cpi_ctab');
+  function heatTable(o) {
+    const tbl = document.getElementById(o.id);
+    const D = dash.data(o.calc);
     if (failed(D.status)) { tbl.replaceChildren(); return; }
-    if (D.status !== 'ok') return;
-    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    if (D.status !== 'ok') { tbl.replaceChildren(); return; }
     const dates = Array.from(new Set(D.data.map((r) => r.date))).sort();
-    const keys = Array.from(new Set(D.data.map((r) => r.series)))
-      .sort((p, q) => D.data.find((r) => r.series === p).order - D.data.find((r) => r.series === q).order);
+    const first = new Map(); D.data.forEach((r) => { if (!first.has(r.series)) first.set(r.series, r); });
+    const keys = Array.from(first.keys()).sort((p, q) => first.get(p).order - first.get(q).order);
     const val = new Map(D.data.map((r) => [`${r.series}|${r.date}`, r]));
-    const mix = (c0, c1, f) => `rgb(${c0.map((c, k) => Math.round(c + (c1[k] - c) * f)).join(',')})`;
-    const G = [99, 190, 123], Y = [255, 235, 132], R = [248, 105, 107], Wh = [255, 255, 255];
-    const CHILDREN = { energy: ['electricity', 'petrol_e'],
-      accommodation: ['imputed_rentals'], private_transport: ['motor_cars'] };
-    const PARENT = {}; Object.entries(CHILDREN).forEach(([p, cs]) => cs.forEach((c) => { PARENT[c] = p; }));
-    const OWN = ['all', 'core', 'exfe'];  // coloured on their own range
-    // one colour scale per block: the top block's parts, the divisions, and goods and services
-    const block = (k) => (['d_goods', 'd_services', 'd_mas_services'].includes(k) ? 'gs' : k.startsWith('d_') ? 'div' : 'top');
-    const AMAX = {};
-    D.data.filter((r) => !OWN.includes(r.series) && !PARENT[r.series]).forEach((r) => {
-      const b = block(r.series); AMAX[b] = Math.max(AMAX[b] || 1e-9, Math.abs(r.contrib));
-    });
-    const OPEN = (J.state.ctabOpen = J.state.ctabOpen || {});
+    const PARENT = {}; Object.entries(o.children).forEach(([p, cs]) => cs.forEach((c) => { PARENT[c] = p; }));
+    const OPEN = (J.state[o.open] = J.state[o.open] || {});
     tbl.replaceChildren();
     const head = tbl.createTHead().insertRow();
-    ['', 'Weight'].concat(dates.map((d) => `${MON[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`)).forEach((t) => {
-      const th = document.createElement('th'); th.textContent = t; head.appendChild(th);
-    });
+    ['', 'Weight'].concat(dates.map((d) => `${MON[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`)).forEach((t) => { const th = document.createElement('th'); th.textContent = t; head.appendChild(th); });
     const tb = tbl.createTBody();
     keys.forEach((k) => {
-      if (k === 'd_food' || k === 'd_goods') { const sp = tb.insertRow(); sp.className = 'spacer'; sp.insertCell().colSpan = dates.length + 2; }
-      const tr = tb.insertRow();
-      const label = D.data.find((r) => r.series === k).name;
+      if (o.spacers.includes(k)) { const sp = tb.insertRow(); sp.className = 'spacer'; sp.insertCell().colSpan = dates.length + 2; }
+      const tr = tb.insertRow(), r0 = first.get(k), label = (o.names && o.names[k]) || r0.name;
       const nc = tr.insertCell();
-      if (CHILDREN[k]) {
+      if (o.children[k]) {
         const open = !!OPEN[k];
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'heat-tog';
-        b.setAttribute('aria-expanded', String(open));
-        const ar = document.createElement('span'); ar.className = 'heat-arrow'; ar.textContent = open ? '\u25BE' : '\u25B8';
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'heat-tog'; b.setAttribute('aria-expanded', String(open));
+        const ar = document.createElement('span'); ar.className = 'heat-arrow'; ar.textContent = open ? '▾' : '▸';
         b.append(document.createTextNode(label + ' '), ar);
-        b.addEventListener('click', () => { OPEN[k] = !OPEN[k]; ctab(); });
+        b.addEventListener('click', () => { OPEN[k] = !OPEN[k]; dash.draw(o.id); });
         nc.appendChild(b);
       } else nc.textContent = label;
       if (PARENT[k] && !OPEN[PARENT[k]]) tr.hidden = true;
-      if (['all', 'core', 'accommodation', 'private_transport', 'food_x', 'energy', 'exfe'].includes(k)) tr.className = 'lead';
-      if (PARENT[k] || k === 'd_fbss') tr.className = 'sub';
-      const wt = D.data.find((r) => r.series === k).weight;
-      const wc = tr.insertCell(); wc.className = 'wt'; wc.textContent = wt == null ? '' : d3.format('.1f')(wt / 100);
-      const vs = dates.map((d) => (val.get(`${k}|${d}`) || {}).contrib).filter((v) => v != null);
-      const lo = Math.min(...vs), hi = Math.max(...vs);
+      if (o.lead.includes(k)) tr.className = 'lead';
+      if (o.sub(k, PARENT)) tr.className = 'sub';
+      const wc = tr.insertCell(); wc.className = 'wt'; wc.textContent = r0.weight == null ? '' : d3.format('.1f')(r0.weight / 100);
+      const vs = dates.map((d) => (val.get(`${k}|${d}`) || {})[o.field]).filter((v) => v != null), lo = Math.min(...vs), hi = Math.max(...vs);
       dates.forEach((d) => {
-        const td = tr.insertCell(); const r = val.get(`${k}|${d}`);
-        if (!r) return;
-        const f2 = d3.format('.2f')(r.contrib);
-        td.textContent = f2 === '-0.00' ? '0.00' : f2;
+        const td = tr.insertCell(), r = val.get(`${k}|${d}`);
+        if (!r || r[o.field] == null) return;
+        const s = o.fmt(r[o.field]); td.textContent = /^-0\.0+$/.test(s) ? s.slice(1) : s;
         td.className = 'heat';
-        if (OWN.includes(k) || block(PARENT[k] || k) !== 'div') return;  // only the divisions block is coloured
-        // as Table 1: each row on its own range, green at its lowest, yellow in the middle, red at its highest
-        const t = hi > lo ? (r.contrib - lo) / (hi - lo) : 0.5;
-        td.style.background = t > 0.5 ? mix(Y, R, (t - 0.5) / 0.5) : mix(G, Y, t / 0.5);
+        if (!o.colour(k, PARENT)) return;
+        td.style.background = color(hi > lo ? (r[o.field] - lo) / (hi - lo) : 0.5);
         td.style.color = '#1a1a1a';
       });
     });
-    heatScroll('cpi-ctab-table', 'ctabScrolled');
+    heatScroll(o.id, o.scrolled);
   }
-
-  function takeaway() {
-    const p = document.getElementById('cpi-takeaway');
-    const L = dash.data('cpi_latest');
-    if (L.status !== 'ok' || !L.data.length) { if (failed(L.status)) p.replaceChildren(); return; }
-    const a = L.data[0];
-    const mk = (field) => { const b = document.createElement('b'); b.dataset.source = 'cpi_latest'; b.dataset.field = field; b.dataset.row = '0'; b.textContent = J.f1(a[field]); return b; };
-    const t = (x) => p.append(document.createTextNode(x));
-    p.replaceChildren();
-    const pc = () => { const b = document.createElement('b'); b.textContent = '%'; p.append(b); };
-    const mb = (d) => t(mLabel(d));
-    t('In '); mb(a.date); t(', CPI inflation was '); p.append(mk('all_yoy')); pc(); t(' y/y. MAS core inflation was ');
-    p.append(mk('core_yoy')); pc(); t('.');
-    // MAS's forecasts for the year, read by the pipeline from the latest MAS-MTI release (mas_forecast); shown only
-    // when that release is for one of the latest three CPI months, for the calendar year in which it was published
-    const F = dash.data('mas_forecast');
-    if (F.status === 'ok' && F.data.length && a.date) {
-      const fm = F.data[0].cpi_month;
-      const gap = (+a.date.slice(0, 4) - +fm.slice(0, 4)) * 12 + (+a.date.slice(5, 7) - +fm.slice(5, 7));
-      const pubYear = String(+fm.slice(5, 7) === 12 ? +fm.slice(0, 4) + 1 : +fm.slice(0, 4));
-      const get = (m) => (F.data.find((r) => r.year === pubYear && r.measure === m) || {}).forecast;
-      const hl = get('headline'), co = get('core');
-      if (gap >= 0 && gap <= 2 && hl && co) {
-        t(` MAS forecasts CPI inflation at ${hl} and MAS core inflation at ${co} in ${pubYear} (`);
-        const ln = document.createElement('a'); ln.href = F.data[0].release_url; ln.target = '_blank'; ln.rel = 'noopener'; ln.style.color = 'inherit';
-        ln.textContent = `MAS\u2013MTI, ${mLabel(fm)} CPI release`; p.append(ln); t(').');
-      }
-    }
-    const P = dash.data('ppi_latest');
-    if (P.status === 'ok' && P.data.length && P.data[0].ppi_yoy != null) {
-      const q = P.data[0];
-      const b = document.createElement('b'); b.dataset.source = 'ppi_latest'; b.dataset.field = 'ppi_yoy'; b.dataset.row = '0'; b.textContent = J.f1(q.ppi_yoy);
-      t(' SMPPI inflation was '); p.append(b); pc(); t(' y/y in '); mb(q.date); t('.');
-    }
-  }
-
-  function table() {
-    const tb = document.querySelector('#cpi-table tbody');
-    if (!tb) return;
-    const C = dash.data('cpi_table');
-    if (failed(C.status)) { tb.replaceChildren(); const td = tb.insertRow().insertCell(); td.colSpan = 6; J.fail(td); return; }
-    if (C.status !== 'ok') return;
-    document.getElementById('cpi-table-units').textContent = C.data.length && C.data[0].date ? `%, ${mLabel(C.data[0].date)}` : '%';
-    const cols = ['label', 'ann1', 'ann3', 'ann6', 'yoy12'];
-    tb.replaceChildren();
-    C.data.forEach((r) => {
-      const tr = tb.insertRow();
-      if (r.series === 'all') tr.className = 'gdp';
-      cols.forEach((col) => {
-        const td = tr.insertCell();
-        if (col === 'label') { td.textContent = r.label; return; }
-        const v = r[col];
-        td.textContent = v == null ? '' : J.f1(v);
-        if (v != null && v < 0) td.classList.add('neg');
-      });
-    });
-  }
-
-
-  const C = J.PAL;
-  J.redrawCpi = () => {
-    if (!visible()) return;
-    lineChart('cpi-measures-chart', 'cpi-measures', 'cpi-measures-legend', 'national', [
-      { key: 'all', name: 'CPI', color: C[1] },
-      { key: 'core', name: 'MAS core', color: C[5] },
-      { key: 'ex_food_energy', name: 'CPI less food and energy', color: C[4] },
-      { key: 'less_imputed', name: 'CPI less imputed rentals', color: C[0] },
-    ], 280);
-    lineChart('ppi-cpi-chart', 'ppi-cpi', 'ppi-cpi-legend', 'national', [
-      { key: 'ppi', name: 'SMPPI', color: C[0] },
-      { key: 'dspi', name: 'DSPI', color: C[4] },
-      { key: 'cpi', name: 'CPI', color: C[1] },
-    ], 280, {
-      ids: ['cpi_series', 'ppi_series'],
-      rows: (cpi, ppi) => {
-        const by = new Map();
-        const put = (d, k, v) => { if (v == null) return; if (!by.has(d)) by.set(d, { date: d }); by.get(d)[k] = v; };
-        cpi.forEach((r) => { if (r.area === 'national' && r.series === 'all') put(r.date, 'cpi', r.yoy); });
-        ppi.forEach((r) => { if (r.series === 'ppi' || r.series === 'dspi') put(r.date, r.series, r.yoy); });
-        const out = Array.from(by.values()).sort((a, b) => (a.date < b.date ? -1 : 1));
-        return J.slice(out, 'ppi-cpi');
-      },
-    });
-    lineChart('cpi-drivers-chart', 'cpi-drivers', 'cpi-drivers-legend', 'national', S.fe === 'energy'
-      ? [{ key: 'electricity', name: 'Electricity', color: C[1] }, { key: 'petrol', name: 'Petrol', color: C[0] }]
-      : [{ key: 'food_ex_fbss', name: 'Food excl. FBSS', color: C[0] }, { key: 'fbss', name: 'FBSS', color: C[1] }], 280);
-    saChart();
-    lineChart('cpi-diffusion-chart', 'cpi-diffusion', 'cpi-diffusion-legend', 'national', [
-      { key: 'diffusion', name: 'Diffusion index (rising minus falling)', color: C[1] },
-      { key: 'share_rising', name: 'Rising', color: C[5] },
-      { key: 'share_falling', name: 'Falling', color: C[0] },
-    ], 280, {
-      ids: ['sg_cpi_diffusion'],
-      rows: (d) => {
-        const out = d.map((r) => ({ date: r.date, diffusion: Number(r.diffusion), share_rising: Number(r.share_rising), share_falling: Number(r.share_falling) }))
-          .sort((a, b) => (a.date < b.date ? -1 : 1));
-        return J.slice(out, 'cpi-diffusion');
-      },
-    });
-    ymChart();
-    contribChart();
-    contribChart({ id: 'core-contrib', pre: 'core_', line: 'MAS core, y/y', keys: ['services', 'retail_goods', 'fbss', 'food_ex_fbss', 'elec_gas'] });
-    gsChart();
-    svcChart();
-    hhChart();
-  };
-
-  dash.onData(() => { tiles(); takeaway(); heat(); ctab(); table(); moversTable(); J.redrawCpi(); });
-  J.redrawCpi();
+  J.drawing('cpi-heat-table', () => heatTable({ id: 'cpi-heat-table', calc: 'cpi_heat', field: 'yoy', fmt: (v) => J.f1(v), scrolled: 'heatScrolled', open: 'heatOpen',
+    names: { all: 'CPI', less_imputed: 'CPI less imputed rentals for housing', less_accom: 'CPI less accommodation', core: 'MAS core', fuel: 'Energy', ex_food_energy: 'CPI less food and energy',
+      other_fuels: 'Other fuel and lubricants', food_ex_fbss: 'Food excl. FBSS', fbss: 'FBSS', gs_goods: 'Goods', gs_services: 'Services', services: 'MAS services' },
+    children: { fuel: ['electricity', 'gas', 'petrol', 'other_fuels'], accommodation: ['imputed_rentals', 'actual_rentals'], private_transport: ['motor_cars'] },
+    spacers: ['food', 'gs_goods'],
+    lead: ['all', 'less_imputed', 'less_accom', 'accommodation', 'private_transport', 'core', 'ex_food_energy', 'food_ex_fbss', 'fuel'],
+    sub: (k) => ['fbss', 'electricity', 'gas', 'petrol', 'other_fuels', 'imputed_rentals', 'actual_rentals', 'motor_cars'].includes(k),
+    colour: () => true }));
+  // contributions: only the divisions block is coloured
+  const block = (k) => (['d_goods', 'd_services', 'd_mas_services'].includes(k) ? 'gs' : k.startsWith('d_') ? 'div' : 'top');
+  J.drawing('cpi-ctab-table', () => heatTable({ id: 'cpi-ctab-table', calc: 'cpi_ctab', field: 'contrib', fmt: (v) => d3.format('.2f')(v), scrolled: 'ctabScrolled', open: 'ctabOpen',
+    children: { energy: ['electricity', 'petrol_e'], accommodation: ['imputed_rentals'], private_transport: ['motor_cars'] },
+    spacers: ['d_food', 'd_goods'],
+    lead: ['all', 'core', 'accommodation', 'private_transport', 'food_x', 'energy', 'exfe'],
+    sub: (k, P) => !!P[k] || k === 'd_fbss',
+    colour: (k, P) => !['all', 'core', 'exfe'].includes(k) && block(P[k] || k) === 'div' }));
 })();
 
-// Financial tab: Singapore dollar per US dollar, daily, BIS bilateral exchange rate series (WS_XRU), from national sources,
-// as published; full history. Nothing calculated.
+// Financial tab: Singapore dollar per US$ (BIS bilateral exchange rates WS_XRU, from national sources), daily, as
+// published. Daily points, so drawn here rather than on the monthly house frame, in the same style.
 (() => {
   const J = window.JG;
+  const INK = '#495057', RED = '#BD1B21';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const failed = (st) => st === 'error' || st === 'connect' || st === 'declined';
-  const dt = (s) => new Date(Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)) || 1));
-  const dLabel = (s) => `${Number(s.slice(8, 10))} ${MON[Number(s.slice(5, 7)) - 1]} ${s.slice(0, 4)}`;
-  const visible = () => { const p = document.getElementById('financial'); return p && !p.hidden; };
-  const ID = 'fx-daily', RED = '#BD1B21', H = 300;
-  const vfmt = d3.format(',.4f');
-
-  function fxChart() {
-    const box = document.getElementById(ID + '-chart');
-    if (!box) return;
-    const D = dash.data('sg_fx_daily');
-    if (failed(D.status)) { J.fail(box); return; }
-    if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
-    const all = D.data.map((r) => ({ date: String(r.date).slice(0, 10), v: Number(r.rate) }))
-      .filter((r) => r.date && r.v > 0).sort((a, b) => (a.date < b.date ? -1 : 1));
-    if (!J.range[ID]) J.range[ID] = [0, 1]; // full history by default
-    const rows = J.slice(all, ID);
-    if (!rows.length) { box.replaceChildren(); return; }
-    rows.forEach((r) => { r.t = dt(r.date); });
-    const W = box.clientWidth;
+  const dt = (s) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) || 1));
+  const dLabel = (s) => `${+s.slice(8, 10)} ${MON[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
+  J.drawing('fx-daily-chart', (box) => {
+    const all = J.memo('sg_fx_daily', (d) => d.map((r) => ({ date: String(r.date).slice(0, 10), v: Number(r.rate) })).filter((r) => r.v > 0 && r.date).sort((a, b) => (a.date < b.date ? -1 : 1)));
+    if (!J.ready('fx-daily', all)) return;
+    const rows = J.slice(all, 'fx-daily');
     box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const y = d3.scaleLinear([0, d3.max(rows, (r) => r.v)], [H - 24, 10]).nice();
-    const ticks = y.ticks(5);
-    const fmt = d3.format(`,.${d3.precisionFixed(ticks.length > 1 ? ticks[1] - ticks[0] : 1)}f`);
-    const ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    const x = d3.scaleUtc([rows[0].t, rows[rows.length - 1].t], [ml, W - 8]);
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.round((W - ml) / 70))).tickSize(0).tickFormat(d3.utcFormat('%Y'))));
-    svg.append('path').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v))(rows))
-      .attr('fill', 'none').attr('stroke', RED).attr('stroke-width', 1.4).attr('stroke-linejoin', 'round');
-    const card = document.getElementById(ID), tip = J.tip(card);
-    const rule = svg.append('line').attr('y1', 8).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-reference)').attr('display', 'none');
-    const dot = svg.append('circle').attr('r', 3.5).attr('fill', RED).attr('display', 'none');
+    if (!rows.length) return;
+    rows.forEach((r) => { r.t = dt(r.date); });
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
+    if (W < 120) return;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart').attr('role', 'img').attr('aria-label', 'Singapore dollar per US dollar, daily');
+    const y = d3.scaleLinear([d3.min(rows, (r) => r.v), d3.max(rows, (r) => r.v)], [H - m.b, m.t]).nice(6), ticks = y.ticks(6);
+    const fmt = d3.format((ticks[1] - ticks[0]) < 0.095 ? '.2f' : (ticks[1] - ticks[0]) < 1 ? '.1f' : ',.0f');
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickPadding(8).tickFormat(fmt));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', INK);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text('S$ per US$');
+    const x = d3.scaleUtc([rows[0].t, rows[rows.length - 1].t], [m.l, W - m.r]);
+    const y0 = rows[0].t.getUTCFullYear() + (rows[0].date.slice(5) === '01-01' ? 0 : 1), y1 = rows[rows.length - 1].t.getUTCFullYear();
+    const pxYear = (W - m.l - m.r) / Math.max(1, (rows[rows.length - 1].t - rows[0].t) / (365.25 * 864e5));
+    const every = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
+    if (rows[0].date.slice(5) !== '01-01') {
+      xa.append('line').attr('x1', m.l).attr('x2', m.l).attr('y2', 5).attr('stroke', INK);
+      xa.append('text').attr('x', m.l).attr('y', 17).attr('text-anchor', 'middle').text(`${MON[+rows[0].date.slice(5, 7) - 1]} ${rows[0].date.slice(2, 4)}`);
+    }
+    d3.range(y0, y1 + 1).forEach((yy) => {
+      const p = x(new Date(Date.UTC(yy, 0, 1))), major = (yy - y0) % every === 0 && !(rows[0].date.slice(5) !== '01-01' && p - m.l < 40);
+      xa.append('line').attr('x1', p).attr('x2', p).attr('y2', major ? 5 : 2.5).attr('stroke', INK);
+      if (major) xa.append('text').attr('x', p).attr('y', 17).attr('text-anchor', 'middle').text(yy);
+    });
+    svg.append('path').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v))(rows)).attr('fill', 'none').attr('stroke', RED).attr('stroke-width', 1.5).attr('stroke-linejoin', 'round');
+    svg.selectAll('text').style('fill', INK).style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'Arial, var(--font-anthropic-sans), sans-serif');
+    const card = document.getElementById('fx-daily'), tip = J.tip(card);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', INK).attr('stroke-dasharray', '3 3').attr('display', 'none');
+    const dot = svg.append('circle').attr('r', 2.5).attr('fill', RED).attr('display', 'none');
     const bis = d3.bisector((r) => r.t).center;
-    svg.append('rect').attr('x', ml).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
         const r = rows[bis(rows, x.invert(d3.pointer(ev)[0]))]; if (!r) return;
-        const px = x(r.t);
-        rule.attr('display', null).attr('x1', px).attr('x2', px);
-        dot.attr('display', null).attr('cx', px).attr('cy', y(r.v));
+        rule.attr('display', null).attr('x1', x(r.t)).attr('x2', x(r.t)); dot.attr('display', null).attr('cx', x(r.t)).attr('cy', y(r.v));
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, dLabel(r.date), [[RED, 'Singapore dollar per US$', vfmt(r.v)]], ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, dLabel(r.date), [[RED, 'S$ per US$: ', d3.format('.4f')(r.v)]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); dot.attr('display', 'none'); tip.style.display = 'none'; });
-  }
-
-  J.redrawFx = () => { if (visible()) fxChart(); };
-  dash.onData(() => J.redrawFx());
-  J.redrawFx();
+  });
 })();

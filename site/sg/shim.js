@@ -11,8 +11,25 @@
   let queued = false;
   const notify = () => {
     if (queued) return; queued = true;
-    requestAnimationFrame(() => { queued = false; subs.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); });
+    requestAnimationFrame(() => { queued = false; subs.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); runDraws(); });
   };
+  // drawings (dash.draw): each name's function runs on every shown element marked data-draw="name", after the data
+  // callbacks, whenever data or the width changes, and when the page calls dash.draw(name)
+  const draws = {};
+  const shown = (el) => !el.closest('[hidden]');
+  function runDraw(name) {
+    const d = draws[name]; if (!d) return;
+    document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => {
+      if (!shown(el)) return;
+      try {
+        if (typeof d === 'function') d(el);
+        else { if (!el._made) el._made = { v: d.mount ? d.mount(el) : undefined }; if (d.update) d.update(el, el._made.v); }
+      } catch (e) { console.error(name, e); }
+    });
+  }
+  const runDraws = () => Object.keys(draws).forEach(runDraw);
+  // a page shown after being hidden draws then
+  new MutationObserver(() => notify()).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const reset = () => Object.values(calcs).forEach((c) => { c.cache = null; });
   function load(id) {
     if (store[id]) return;
@@ -44,6 +61,7 @@
     data,
     calc(id, def) { calcs[id] = { inputs: def.inputs, fn: def.fn, cache: null }; },
     onData(fn) { subs.push(fn); try { fn(); } catch (e) { console.error(e); } },
+    draw(name, fn) { if (fn) { draws[name] = fn; notify(); } else runDraw(name); },
     setLink(name) { try { history.replaceState(null, '', '#' + name); } catch (e) { /* ignore */ } },
     params: () => ({}), setParams() {}, resetParams() {}, refresh() {},
     colors: ['#0C84FF', '#BD1B21', '#EE6631', '#495057', '#FFC000', '#92D050', '#954F72', '#44546A'],
