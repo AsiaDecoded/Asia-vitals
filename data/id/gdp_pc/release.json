@@ -1,12 +1,15 @@
 {
- "code": "P2025-9e7a71",
+ "code": "P2025-b62254",
  "label": "2025",
  "latest": "2025",
- "processed_at": "2026-12-11T01:54:38Z",
+ "processed_at": "2026-12-11T01:57:07Z",
  "rows": 16,
  "warnings": [
-  "release 2020-02-05 (900): table 7 US$ row not read",
-  "release 2021-02-05 (936): table 7 US$ row not read",
+  "annual GDP releases found: 2020-02, 2021-02, 2022-02, 2023-02, 2024-02, 2025-02, 2026-02",
+  "US$ 2018: 3927.2 (2020-02-05) revised to 3927.3 (2021-02-05)",
+  "US$ 2019: 4174.9 (2020-02-05) revised to 4174.5 (2021-02-05)",
+  "US$ 2019: 4174.5 (2021-02-05) revised to 4192.8 (2022-02-07)",
+  "US$ 2020: 3911.7 (2021-02-05) revised to 3934.5 (2022-02-07)",
   "US$ 2020: 3934.5 (2022-02-07) revised to 3935.8 (2023-02-06)",
   "US$ 2021: 4349.5 (2022-02-07) revised to 4351.0 (2023-02-06)",
   "US$ 2021: 4351.0 (2023-02-06) revised to 4351.1 (2024-02-05)",
@@ -14,13 +17,17 @@
   "US$ 2022: 4784.9 (2024-02-05) revised to 4785.0 (2025-02-05)",
   "2021: release says Rp62.2 million, variable 288 Rp62259.1 thousand (revised since)"
  ],
- "fingerprint": "9e7a71ccb2cef329",
- "long_rows": 39,
+ "fingerprint": "b62254838d0740ff",
+ "long_rows": 41,
  "var_updated": "2026-02-19 10:24:55",
  "history": [
   {
    "code": "P2025-9e7a71",
    "processed_at": "2026-12-11T01:54:38Z"
+  },
+  {
+   "code": "P2025-b62254",
+   "processed_at": "2026-12-11T01:57:07Z"
   }
  ]
 }
