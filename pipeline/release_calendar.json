@@ -255,7 +255,7 @@
    {"ref": "2026-12", "date": "2027-01-03", "from": "2027-01-02", "to": "2027-01-07", "status": "expected"},
    {"ref": "2027-01", "date": "2027-02-03", "from": "2027-02-02", "to": "2027-02-08", "status": "expected"},
    {"ref": "2027-02", "date": "2027-03-03", "from": "2027-03-02", "to": "2027-03-07", "status": "expected"}]},
-  "id_gdp": {"label": "Indonesia GDP (BPS WebAPI)", "sources": ["id_gdp_bps", "id_fiscal_gdp", "id_macro"], "time_sgt": "12:00", "dates": [
+  "id_gdp": {"label": "Indonesia GDP (BPS WebAPI)", "sources": ["id_gdp_bps", "id_gdp_pc", "id_fiscal_gdp", "id_macro"], "time_sgt": "12:00", "dates": [
    {"ref": "2026-Q3", "date": "2026-11-05", "from": "2026-11-02", "to": "2026-11-08", "status": "expected"},
    {"ref": "2026-Q4", "date": "2027-02-05", "from": "2027-02-02", "to": "2027-02-08", "status": "expected"},
    {"ref": "2027-Q1", "date": "2027-05-05", "from": "2027-05-02", "to": "2027-05-08", "status": "expected"}]},

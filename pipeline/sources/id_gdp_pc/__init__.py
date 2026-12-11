@@ -1,0 +1,149 @@
+"""Indonesia GDP per capita, annual, BPS-Statistics Indonesia, as published (nothing calculated).
+
+  Rp: WebAPI variable 288, "[Seri 2010] Produk Domestik Regional Bruto Per Kapita", row INDONESIA (the national total
+      the table carries beside the provinces), Rp thousand, at current prices (Harga Berlaku) and 2010 prices (Harga
+      Konstan 2010), from 2010. BPS's annual GDP press release states the same figure in Rp million (2025: Rp83,747.73
+      thousand; the release: Rp83.7 million).
+  US$: table 7 (PDB Per Kapita Indonesia) of BPS's annual GDP press release each February ("Ekonomi Indonesia Tahun ...
+      Tumbuh ..." / "... Triwulan IV ..."): current-price GDP per capita in US$ for the latest three years; the newest
+      release gives each year's figure. Releases from Feb 2022 on are found by keyword; the US$ series starts in 2019.
+      Release texts kept in raw/id/gdp_pc/ so later runs download only new releases.
+
+Writes data/id/gdp/id_gdp_pc.csv (year, rp_current, rp_constant, usd, usd_release) and data/id/gdp_pc/long.csv,
+release.json, release_row.json (code P<latest year>-<hash>).
+Discovery: discovery/bps73 and bps74 (11 Dec 2026). Released with the annual GDP release in early February.
+"""
+import csv
+import gzip
+import hashlib
+import html
+import json
+import re
+
+from core import bps
+from core.common import DATA, RAW, CheckFailed, read_json, write_long, write_release
+
+NAME = "id_gdp_pc"
+DESCRIPTION = "Indonesia GDP per capita, annual (BPS): Rp thousand at current and 2010 prices, US$ from the annual GDP release"
+OUT = DATA / "id" / "gdp_pc"
+CSV = DATA / "id" / "gdp" / "id_gdp_pc.csv"
+RAWDIR = RAW / "id" / "gdp_pc"
+SOURCE = "BPS-Statistics Indonesia (WebAPI variable 288; annual GDP press release, table 7)"
+VAR = 288
+TITLE = re.compile(r"(?i)ekonomi indonesia (tahun|triwulan iv)|pertumbuhan ekonomi indonesia tahun")
+
+
+def _num(tok):
+    return float(tok.replace(".", "").replace(",", "."))
+
+
+def rp_rows():
+    """{year: {'rp_current': v, 'rp_constant': v}} from variable 288, row INDONESIA."""
+    meta, recs = bps.var_data(VAR)
+    out = {}
+    for x in recs:
+        if x["vervar_label"].strip().upper() != "INDONESIA" or x["turtahun_label"].strip().lower() not in ("tahun", "tahunan"):
+            continue
+        k = "rp_current" if "berlaku" in x["turvar_label"].lower() else "rp_constant" if "konstan" in x["turvar_label"].lower() else None
+        if k:
+            out.setdefault(x["year"], {})[k] = x["value"]
+    return out, meta
+
+
+def usd_table(text):
+    """{year: usd} from table 7 of a release: the header row of years, then the 'Nilai (US$)' or 'Nilai (USD)' row."""
+    lines = text.splitlines()
+    i = next((k for k, l in enumerate(lines) if re.search(r"Tabel\s+\d+\s+PDB Per\s*Kapita Indonesia", l)), None)
+    if i is None:
+        return {}
+    years, out = None, {}
+    for l in lines[i + 1:i + 25]:
+        ys = re.findall(r"\b(20\d\d)\b", l)
+        if years is None and len(ys) >= 2:
+            years = [int(y) for y in ys]
+        m = re.search(r"Nilai\s*\((?:US\$|USD)\)\s+(.*)", l)
+        if m and years:
+            vals = re.findall(r"\d{1,3}(?:\.\d{3})*,\d+", m.group(1))
+            if len(vals) == len(years):
+                out = {y: _num(v) for y, v in zip(years, vals)}
+            break
+    return out
+
+
+def usd_rows(warnings):
+    RAWDIR.mkdir(parents=True, exist_ok=True)
+    rel = {}
+    for kw in ("ekonomi indonesia tahun", "pertumbuhan ekonomi indonesia", "produk domestik bruto"):
+        for r in bps.rows(f"list/model/pressrelease/domain/0000/lang/ind/keyword/{kw.replace(' ', '%20')}"):
+            if TITLE.search(r.get("title") or "") and (r.get("rl_date") or "")[5:7] in ("01", "02", "03"):
+                rel[r.get("brs_id")] = r
+    out = {}
+    for r in sorted(rel.values(), key=lambda r: r.get("rl_date") or ""):  # newest last: it replaces earlier figures
+        p = RAWDIR / f"brs_{r.get('brs_id')}.txt.gz"
+        if p.exists():
+            text = gzip.open(p, "rt", encoding="utf-8").read()
+        elif r.get("pdf"):
+            text = bps.pdf_text(bps.download(r["pdf"]))
+            with gzip.open(p, "wt", encoding="utf-8") as fh:
+                fh.write(text)
+        else:
+            continue
+        t = usd_table(text)
+        if not t:
+            warnings.append(f"release {r.get('rl_date')} ({r.get('brs_id')}): table 7 US$ row not read")
+        for y, v in t.items():
+            if y in out and abs(out[y][0] - v) > 0.05:
+                warnings.append(f"US$ {y}: {out[y][0]} ({out[y][1]}) revised to {v} ({r.get('rl_date')})")
+            out[y] = (v, r.get("rl_date"))
+        # the release text also states the latest year's Rp figure, which must match variable 288 (checked in update)
+        m = re.search(r"PDB per kapita mencapai Rp\s?([\d.,]+) juta", re.sub(r"\s+", " ", html.unescape(text)))
+        if m and t:
+            out.setdefault("_rp", {})[max(t)] = _num(m.group(1))
+    return out
+
+
+def update(force=False, **_):
+    OUT.mkdir(parents=True, exist_ok=True)
+    state = read_json(OUT / "release.json", {}) or {}
+    errors, warnings = [], []
+    rp, meta = rp_rows()
+    usd = usd_rows(warnings)
+    rp_check = usd.pop("_rp", {})
+    years = sorted(rp)
+    if not years or years[0] > 2010 or len(years) < 15:
+        errors.append(f"variable {VAR}: INDONESIA row has {len(years)} years ({years[:1]}..{years[-1:]})")
+    for y in years:
+        if set(rp[y]) != {"rp_current", "rp_constant"}:
+            errors.append(f"{y}: {sorted(rp[y])} only")
+    for y, v in rp_check.items():  # Rp million in the release, rounded to one decimal
+        if y in rp and abs(rp[y].get("rp_current", 0) / 1000 - v) > 0.051:
+            errors.append(f"{y}: release says Rp{v} million, variable {VAR} Rp{rp[y].get('rp_current')} thousand")
+    if not usd or min(usd) > 2019:
+        errors.append(f"US$ series: years {sorted(usd)}")
+    if state.get("latest") and years and years[-1] < int(state["latest"]):
+        errors.append(f"latest year {years[-1]} before the stored {state['latest']}")
+    if errors:
+        raise CheckFailed(errors)
+    out = [{"year": y, "rp_current": rp[y]["rp_current"], "rp_constant": rp[y]["rp_constant"],
+            "usd": usd[y][0] if y in usd else "", "usd_release": usd[y][1] if y in usd else ""} for y in years]
+    fp = hashlib.sha256(json.dumps(out, sort_keys=True).encode()).hexdigest()[:16]
+    if state.get("fingerprint") == fp and not force:
+        return {"updated": False, "code": state.get("code"), "summary": f"no change (latest {state.get('label')})"}
+    CSV.parent.mkdir(parents=True, exist_ok=True)
+    with open(CSV, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["year", "rp_current", "rp_constant", "usd", "usd_release"])
+        for r in out:
+            w.writerow([r[k] for k in ("year", "rp_current", "rp_constant", "usd", "usd_release")])
+    last = out[-1]
+    code = f"P{last['year']}-{fp[:6]}"
+    names = {"rp_current": ("GDP per capita, current prices", "Rp thousand"), "rp_constant": ("GDP per capita, 2010 prices", "Rp thousand"),
+             "usd": ("GDP per capita, current prices, US$", "US$")}
+    nlong = write_long(({"country": "ID", "indicator": "gdp_pc", "series": k, "label": names[k][0], "measure": "level", "area": "national",
+                         "freq": "A", "date": f"{r['year']}-01-01", "value": r[k] if r[k] != "" else None, "unit": names[k][1],
+                         "source": SOURCE, "release": code} for r in out for k in names), OUT / "long.csv")
+    write_release(OUT, {"code": code, "label": str(last["year"]), "latest": str(last["year"])}, warnings, len(out),
+                  {"fingerprint": fp, "long_rows": nlong, "var_updated": (meta or {}).get("last_update")})
+    return {"updated": True, "code": code, "warnings": warnings,
+            "summary": f"{out[0]['year']}..{last['year']}: {last['year']} Rp{last['rp_current']} thousand (current), "
+                       f"Rp{last['rp_constant']} thousand (2010 prices), US${last['usd']}; US$ from {min(usd)}"}

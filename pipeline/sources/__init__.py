@@ -45,6 +45,7 @@ SOURCES = [
     "id_cons_alt",
     "id_wpi_bps",
     "id_gdp_bps",
+    "id_gdp_pc",
     "id_gdp_imf",
     "id_fiscal_imf",
     "id_debt_imf",
