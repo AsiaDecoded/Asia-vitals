@@ -302,6 +302,8 @@ dash.calc('industry_latest', {
     const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${ang}) translate(0,-8)`);
     t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'g-lbl-svg'); t.style.fill = '#BD1B21';
+    // a white outline under the letters so gridlines don't run through them (a tilted label is taller than the gridline gap)
+    t.style.stroke = 'var(--color-panel, #fff)'; t.style.strokeWidth = '4px'; t.style.paintOrder = 'stroke'; t.style.strokeLinejoin = 'round';
     t.textContent = lbl.textContent; svg.appendChild(t);
   }
 
