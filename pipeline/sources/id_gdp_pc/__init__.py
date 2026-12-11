@@ -34,7 +34,7 @@ TITLE = re.compile(r"(?i)ekonomi indonesia (tahun|triwulan iv|20\d\d )|pertumbuh
 
 
 def _num(tok):
-    return float(tok.replace(".", "").replace(",", "."))
+    return float(re.sub(r"[.\s]", "", tok).replace(",", "."))
 
 
 def rp_rows():
@@ -53,17 +53,19 @@ def rp_rows():
 def usd_table(text):
     """{year: usd} from table 7 of a release: the header row of years, then the 'Nilai (US$)' or 'Nilai (USD)' row."""
     lines = text.splitlines()
-    i = next((k for k, l in enumerate(lines) if re.search(r"Tabel\s+\d+\s+PDB Per\s*Kapita Indonesia", l)), None)
+    # the title is on the "Tabel 7" line or the line after it (releases to Feb 2021); "Per Kapita" or "Perkapita"
+    i = next((k for k in range(len(lines)) if re.search(r"Tabel\s+\d+", lines[k])
+              and re.search(r"(?i)PDB Per\s*Kapita Indonesia", " ".join(lines[k:k + 2]))), None)
     if i is None:
         return {}
     years, out = None, {}
     for l in lines[i + 1:i + 25]:
         ys = re.findall(r"\b(20\d\d)\b", l)
-        if years is None and len(ys) >= 2:
+        if years is None and len(ys) >= 2 and not re.search(r"(?i)kapita", l):  # not the title ("Tahun 2017–2019")
             years = [int(y) for y in ys]
         m = re.search(r"Nilai\s*\((?:US\$|USD)\)\s+(.*)", l)
         if m and years:
-            vals = re.findall(r"\d{1,3}(?:\.\d{3})*,\d+", m.group(1))
+            vals = re.findall(r"\d{1,3}(?:[. ]\d{3})*,\d+", m.group(1))  # thousands by "." or, to Feb 2021, a space
             if len(vals) == len(years):
                 out = {y: _num(v) for y, v in zip(years, vals)}
             break
@@ -86,6 +88,7 @@ def usd_rows(warnings):
         for r in found:
             if TITLE.search(r.get("title") or "") and (r.get("rl_date") or "")[5:7] in ("01", "02", "03"):
                 rel[r.get("brs_id")] = r
+    warnings.append("annual GDP releases found: " + ", ".join(sorted((r.get("rl_date") or "")[:7] for r in rel.values())))
     out = {}
     for r in sorted(rel.values(), key=lambda r: r.get("rl_date") or ""):  # newest last: it replaces earlier figures
         p = RAWDIR / f"brs_{r.get('brs_id')}.txt.gz"
@@ -96,6 +99,7 @@ def usd_rows(warnings):
             with gzip.open(p, "wt", encoding="utf-8") as fh:
                 fh.write(text)
         else:
+            warnings.append(f"release {r.get('rl_date')} ({r.get('brs_id')}): no PDF link in the list")
             continue
         t = usd_table(text)
         if not t:
