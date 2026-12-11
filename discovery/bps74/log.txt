@@ -1,0 +1,74 @@
+== 1. var 288
+records 1138 years [2010, 2011] [2024, 2025] unit Ribu Rupiah
+row labels 39 ['ACEH', 'BALI', 'BANTEN', 'BENGKULU', 'DI YOGYAKARTA', 'DKI JAKARTA'] ['SULAWESI TENGAH', 'SULAWESI TENGGARA', 'SULAWESI UTARA', 'SUMATERA BARAT', 'SUMATERA SELATAN', 'SUMATERA UTARA']
+turvar ['Harga Berlaku', 'Harga Konstan 2010'] periods ['Tahun']
+   INDONESIA 2010 Harga Berlaku Tahun 28778.17
+   INDONESIA 2010 Harga Konstan 2010 Tahun 28778.17
+   INDONESIA 2011 Harga Berlaku Tahun 32336.26
+   INDONESIA 2011 Harga Konstan 2010 Tahun 30112.37
+   INDONESIA 2012 Harga Berlaku Tahun 35338.48
+   INDONESIA 2012 Harga Konstan 2010 Tahun 31519.93
+   INDONESIA 2013 Harga Berlaku Tahun 38632.67
+   INDONESIA 2013 Harga Konstan 2010 Tahun 32874.76
+   INDONESIA 2014 Harga Berlaku Tahun 42432.08
+   INDONESIA 2014 Harga Konstan 2010 Tahun 34127.72
+   INDONESIA 2015 Harga Berlaku Tahun 45119.61
+   INDONESIA 2015 Harga Konstan 2010 Tahun 35161.89
+   INDONESIA 2016 Harga Berlaku Tahun 47937.72
+   INDONESIA 2016 Harga Konstan 2010 Tahun 36468.62
+   INDONESIA 2017 Harga Berlaku Tahun 51891.18
+   INDONESIA 2017 Harga Konstan 2010 Tahun 37851.37
+   INDONESIA 2018 Harga Berlaku Tahun 55992.07
+   INDONESIA 2018 Harga Konstan 2010 Tahun 39340.56
+   INDONESIA 2019 Harga Berlaku Tahun 59317.91
+   INDONESIA 2019 Harga Konstan 2010 Tahun 41021.61
+   INDONESIA 2020 Harga Berlaku Tahun 57154.4
+   INDONESIA 2020 Harga Konstan 2010 Tahun 39684.8
+   INDONESIA 2021 Harga Berlaku Tahun 62259.1
+   INDONESIA 2021 Harga Konstan 2010 Tahun 40780.75
+   INDONESIA 2022 Harga Berlaku Tahun 71044.78
+   INDONESIA 2022 Harga Konstan 2010 Tahun 42471.45
+   INDONESIA 2023 Harga Berlaku Tahun 74964.47
+   INDONESIA 2023 Harga Konstan 2010 Tahun 44139.29
+   INDONESIA 2024 Harga Berlaku Tahun 78617.51
+   INDONESIA 2024 Harga Konstan 2010 Tahun 45881.95
+   INDONESIA 2025 Harga Berlaku Tahun 83747.73
+   INDONESIA 2025 Harga Konstan 2010 Tahun 47744.98
+== 2. static tables
+1865 Perkembangan Beberapa Agregat Pendapatan dan Pendapatan per Kapita Atas Dasar Harga Berlaku, 2010-2016 updated 2017-11-17 00:00:00
+     | | | | | | | | | | | | | | | | | Perkembangan Beberapa Agregat Pendapatan dan Pendapatan per Kapita Atas Dasar Harga Berlaku, 2010-2016 | | | | | | | | | | | | | | | | | | | | | | | | | | Rincian | | 2010 | | 2011 | | 2012 | | 2013 | | 2014 | | 2015* | | 2016** | | | | | | Produk Domestik Bruto (miliar rupiah) | | 6 864 133,1 | | 7 831 726,0 | | 8 615 704,5 | | 9 546 134,0 | | 10 569 705,3 | | 11 531 716,9 | | 12 406 809,8 | | | | | | Produk Domestik Bruto per kapita (ribu rupiah) | | | | 28 778,2 | | | | 32 363,7 | | | | 35 105,2 | | | | 38 365,9 | | | | 41 915,9 | | | | 45 140,7 | | | | 47 957,4 | | | | | | Produk Nasional Bruto (miliar rupiah) | | 6 681 362,2 | | 7 614 833,3 | | 8 372 511,5 | | 9 260 807,8 | | 10 215 312,2 | | 11 153 394,9 | | 11 986 721,6 | | | | | | Produk Nasional Bruto per kapita (ribu rupiah) | | | | 28 011,9 | | | | 31 467,5 | | | | 34 114,3 | | | | 37 219,2 | | | | 40 510,5 | | | | 43 659,8 | | | | 46 333,6 | | | | | | Pendapatan Nasional (miliar rupiah) | | 5 172 926,0 | | 5 967 173,9 | | 6 510 395,3 | | 7 188 558,5 | | 7 911 932,2 | | 8 428 985,8 | | 9 411 096,0 | | | | | | Pendapatan Nasional per kapita (ribu rupiah) | | | | 21 687,7 | | | | 24 658,7 | | | | 26 527,0 | | | | 28 890,8 | | | | 31 376,0 | | | | 32 995,1 | | | | 36 377,7 | | | | | | Jumlah penduduk pertengahan tahun | | 1 | | | (juta orang) | | | | | 238,5 | | | | 242,0 | | | | 245,4 | | | | 248,8 | | | | 252,2 | | | | 255,5 | | | | 258,7 | | | | | | | | | | | | | | | | | | | | | |
+1866 Perkembangan Produk Domestik Bruto dan Produk Domestik Bruto per Kapita Atas Dasar Harga Konstan 2010, 2010-2016 updated 2017-11-23 00:00:00
+     | | | | | | | | | | | | | | Perkembangan Produk Domestik Bruto dan Produk Domestik Bruto per Kapita Atas Dasar Harga Konstan 2010, 2010-2016 | | | | | | | | | | | | | | | | | | | | | | | | | | | | Rincian | | 2010 | | 2011 | | 2012 | | 2013 | | 2014 | | 2015* | | 2016** | | | | | | Produk Domestik Bruto (miliar rupiah) | | 6 864 133,1 | | 7 287 635,3 | | 7 727 083,4 | | 8 156 497,8 | | 8 564 866,6 | | 8 982 511,3 | | 9 433 034,4 | | | | | | Produk Domestik Bruto per kapita (ribu rupiah) | | | | 28 778,2 | | | | 30 115,4 | | | | 31 484,5 | | | | 32 781,0 | | | | 33 965,4 | | | | 35 161,9 | | | | 36 462,5 | | | | | | Jumlah penduduk pertengahan tahun | | 1) | | | (juta orang) | | | | | 238,5 | | | | 242,0 | | | | 245,4 | | | | 248,8 | | | | 252,2 | | | | 255,5 | | | | 258,7 | | | | | | | | | | | | | | | | | | | | | | | | | | Catatan: | | | | | | | | | | | | | | | | | | | | *) Angka sementara | | | | | | | | | | | | **) Angka sangat sementara | | | | | | | | | | | | | | 1) | | | | | Sumber: Sensus Penduduk 2010 | | | | | | | | | | | | | Diolah dari Hasil Sensus, Survei, dan Berbagai Sumber Lainnya | | | | | | | | | | | | | | Data dikutip dari Publikasi Statistik Indonesia | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | 
+== 3. annual GDP press releases
+releases found 5
+-- 2022-02-07 88 | Ekonomi Indonesia Triwulan IV 2021 Tumbuh 5,02 Persen (y-on-y)
+   abstract: 970,8 triliun dan PDB per kapita mencapai Rp62,2 juta atau US$4.
+   pdf: Perekonomian Indonesia 2021 yang diukur berdasarkan Produk Domestik Bruto (PDB) atas / dasar harga berlaku mencapai Rp16.970,8 triliun dan PDB per kapita mencapai Rp62,2 juta atau / US$4.349,5.
+   pdf:  / Tabel 7       PDB Per Kapita Indonesia / 
+   pdf: (1)                                          (2)                            (3)                      (4) / PDB Per Kapita Atas Dasar Harga Berlaku / -   Nilai (Juta Rupiah)                                                     59,3                            57,3                    62,2
+   pdf: 1,06%                      5,02%                       3,69%                     Rp16.970,8 Triliun / PDB PER KAPITA 2021 / 
+-- 2023-02-06 63086 | Ekonomi Indonesia Tahun 2022 Tumbuh 5,31 Persen
+   abstract: 588,4 triliun dan PDB per kapita mencapai Rp71,0 juta atau US$4.
+   pdf:     Perekonomian Indonesia tahun 2022 yang dihitung berdasarkan Produk Domestik Bruto (PDB) / atas dasar harga berlaku mencapai Rp19.588,4 triliun dan PDB per kapita mencapai Rp71,0 juta / atau US$4.783,9.
+   pdf:  / Tabel 7       PDB Per Kapita Indonesia / 
+   pdf: (1)                                     (2)                               (3)                          (4) / PDB Per Kapita Atas Dasar Harga Berlaku / -   Nilai (Juta Rupiah)                                             57,3                              62,3                         71,0
+   pdf: 0,36%                   5,01%                   5,31%                    Rp19.588,4 Triliun / PDB PER KAPITA 2022 / 
+-- 2024-02-05 67718 | Ekonomi Indonesia Triwulan IV-2023 Tumbuh 5,04 Persen (y-on-y)
+   abstract: 892,4 triliun dan PDB per kapita mencapai Rp75,0 juta atau US$4.
+   pdf:     Perekonomian Indonesia 2023 yang diukur berdasarkan Produk Domestik Bruto (PDB) atas / dasar harga berlaku mencapai Rp20.892,4 triliun dan PDB per kapita mencapai Rp75,0 juta atau / US$4.919,7.
+   pdf:  / Tabel 7       PDB Per Kapita Indonesia / 
+   pdf: (1)                                     (2)                               (3)                           (4) / PDB Per Kapita Atas Dasar Harga Berlaku / -   Nilai (Juta Rupiah)                                             62,3                             71,0                           75,0
+   pdf: 0,45%                      5,04% 5,05%                                       Rp20.892,4 Triliun / PDB PER KAPITA 2023 / 
+-- 2025-02-05 150703 | Ekonomi Indonesia Tahun 2024 Tumbuh 5,03 Persen (C-to-C). Ekonomi Indonesia Triwulan IV-2024 Tumbuh 5,02 Persen (Y-on-Y)
+   abstract: 139,0 triliun dan PDB per kapita mencapai Rp78,6 juta atau USD4.
+   pdf:     Perekonomian Indonesia 2024 yang diukur berdasarkan Produk Domestik Bruto (PDB) atas / dasar harga berlaku mencapai Rp22.139,0 triliun dan PDB per kapita mencapai Rp78,6 juta atau / USD4.960,3.
+   pdf:  / Tabel 7        PDB Per Kapita Indonesia / 
+   pdf: (1)                                       (2)                    (3)                   (4) / PDB Per Kapita Atas Dasar Harga Berlaku / -   Nilai (Juta Rupiah)                                               71,0                  75,0                   78,6
+   pdf: 0,53% 5,02% 5,03% Rp22.139,0 Triliun / PDB PERKAPITA 2024 / 
+-- 2026-02-05 169697 | Ekonomi Indonesia Tahun 2025 Tumbuh 5,11 Persen
+   abstract: 821,1 triliun dan PDB per kapita mencapai Rp83,7 juta atau USD 5.
+   pdf:     Perekonomian Indonesia tahun 2025 berdasarkan besaran Produk Domestik Bruto (PDB) atas / dasar harga berlaku mencapai Rp23.821,1 triliun dan PDB per kapita mencapai Rp83,7 juta / atau USD 5.083,4.
+   pdf:  / Tabel 7       PDB Per Kapita Indonesia / 
+   pdf:  / PDB Per Kapita Atas Dasar Harga Berlaku / 
+   pdf: 0,86 persen 5,39 persen 5,11 persen Rp23.821,1 triliun / PDB PERKAPITA 2025 / 
+done

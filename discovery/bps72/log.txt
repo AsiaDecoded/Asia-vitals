@@ -1,19 +1,759 @@
-== A. DJPb I-Account
-2017 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2017/i-account/ FAIL URLError: <urlopen error timed out>
-2017 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2017/i-account/ FAIL URLError: <urlopen error timed out>
-2018 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2018/i-account/ FAIL URLError: <urlopen error timed out>
-2018 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2018/i-account/ FAIL URLError: <urlopen error timed out>
+== B. APBN KiTa list
+2016 items 0 categories []
+2017 items 0 categories []
+2018 items 12 categories ['']
+2019 items 12 categories ['']
+2020 items 12 categories ['']
+2021 items 12 categories ['']
+2022 items 13 categories ['']
+2023 items 12 categories ['']
+2024 items 12 categories ['']
+2025 items 12 categories ['', 'Buku', 'Newsletter', 'Paparan']
+2026 items 24 categories ['Buku', 'Newsletter', 'Paparan']
+== B. books
+2016 book-like items 0 []
+2017 book-like items 0 []
+2018 book-like items 12 ['APBN KiTa Edisi Januari 2018', 'APBN KiTa edisi Februari 2018', 'APBN KiTa Edisi Maret 2018', 'APBN KiTa edisi April 2018', 'APBN KiTa edisi Mei 2018', 'APBN KiTa Juni 2018', 'APBN KiTa Edisi Juli 2018', 'APBN Kita Edisi Agustus 2018', 'APBN KITA Edisi September 2018', 'APBN KiTa Edisi Oktober 2018', 'APBN KiTa Edisi November 2018_rev', 'APBN KiTa Edisi Desember 2018']
+  book APBN KiTa Edisi Januari 2018 7007069 lines 2202 outturn-table headings at []
+201: Indonesia (Ease of Doing Business/       Rp31,4 triliun. Untuk PNBP Lainnya
+215: Bukan Pajak (PNBP) mampu                 93,8 persen dari pagu APBNP.
+222: komponen PNBP. Penerimaan dari           dari realisasi tahun 2016. Relatif
+238: target dan PNBP Lainnya mencapai         masyarakat, diantaranya: (1)
+596: Penerimaan Pajak Tumbuh 15,5
+615: Penerimaan pajak di tahun 2017            Pengampunan Pajak dan PPh Final atas Revaluasi Aktiva
+626: Pertumbuhan penerimaan pajak               PPh Final            -                   18.7
+630: Rp 122,7 triliun penerimaan pajak
+643:                                                                                   pertumbuhan penerimaan pajak di tahun 2017        PPh Badan          21.79%      -7.35%
+678:                                                                                   penerimaan pajak berkontribusi 76 persen dari                 Konstruksi
+728: Peningkatan penerimaan pajak            tumbuh 46,1 persen y-o-y. Dari sisi
+1038: Penerimaan kepabeanan dan cukai di tahun 2017 adalah Rp192,3 triliun atau
+1226:                                                                                     Pelaksanaan     2017 realisasi PNBP mencapai          Realisasi penerimaan SDA Non
+1228:                                                                                      Belanja K/L    dari APBNP 2017. Realisasi tersebut   atau 122,0 persen terhadap APBNP
+1271: c. PNBP Lainnya                         85.057,56     108.762,40       127,85           (7,82)
+1312:                                                                                      Belanja K/L            pemerintah pusat sebesar       awal TA 2017, Menteri Keuangan
+1314:                                                                                    Ketercapaian      anggaran untuk belanja K/L sebesar    MK.05/2017 tanggal 27 Februari
+1315:                                                                                          Output,     Rp798,6 triliun, belanja non K/L      2017 hal Langkah-Langkah Strategis
+2118:                                                                                                2.   PENERIMAAN NEGARA BUKAN PAJAK
+2123:                                                                                                1.   Belanja K/L
+2124:                                                                                                2.   Belanja Non K/L
+2126:                                                                                                1.   Transfer ke Daerah
+  book APBN KiTa Edisi Juli 2018 5157544 lines 1817 outturn-table headings at []
+61:                                                                                          Perkembangan Penerimaan Perpajakan          Realisasi Penerimaan Negara Bukan Pajak     Konsumsi rumah tangga juga              dari target APBN tahun 
+63:                                                                                          Rincian realisasi penerimaan perpaja-       PNBP sampai dengan 30 Juni 2018
+70:                                                                                                                                                                                  pokok. Faktor kebijakan moneter,        Rp653,49 triliun, PNBP 
+71:                                                                                          kepabeanan dan cukai sebesar Rp71,95        tahun 2017.                                 fiskal, dan perdagangan Amerika         Rp176,83 triliun, dan h
+104:                                                                                                                                      tercatat sebesar USD 66,6 per barel         mengendalikan defisit fiskal pada       berasal dari kepabeanan
+125:                                                                              PPh nonmigas, PPh migas, dan           meskipun kenaikan ICP sebagai            menjadi pendorong peningkatan           PNBP sampai dengan 30 Juni
+128:                                                                              oleh penerimaan pajak yang             pertumbuhannya negatif namun             kepabeanan dan cukai hingga akhir       2018) atau tumbuh sebesar
+131:                                                                              kepabeanan dan cukai juga masih        tahun 2017                               tembakau (CHT) yang mencapai 14,84      Peningkatan harga komoditas
+133:                                                                              2018 mencapai 16,66 persen (yoy).      Sementara itu, untuk penerimaan          didorong oleh efek peningkatan tarif    meningkatnya PNBP di sektor SDA.
+151:                                                                              (yoy). Pertumbuhan penerimaan          kepabeanan dan cukai hingga              yang berasal dari impor Bahan           Mei 2018 mendorong tumbuhnya
+155:                                                                              pasal 21, ketiganya masing-masing      persen (yoy), penerimaan bea             ( yoy) terhadap pertumbuhan devisa      PNBP selain dari sektor SDA
+161:              6                                                               sebesar 9,13 persen (yoy) dan telah    penerimaan kepabeanan dan cukai          aktivitas ekspor komoditas mineral      dan tumbuh sebesar 12,95 persen
+168:                                                                              PNBP Lainnya telah mencapai 54,30     Semester I tahun 2018 yang tumbuh        2018 terutama disebabkan oleh:          Keberlanjutan fiskal di tahun 2018
+196:                                                                              dibandingkan realisasi pada           meliputi Transfer ke Daerah (TKD)        Tahap I dalam bulan Juli untuk          rencana Pemerintah di tahun 2018.
+201:                                                                              triliun dan Transfer ke Daerah dan    Dana Insentif Daerah (DID) Rp4,25        sampai dengan akhir Juni 2018, lebih    pinjaman lebih besar dari penarikan
+226:                                                                                                                                                                          mencapai 44,00 persen dari targetnya    •    Penerimaan Pajak yang tumb
+410:                                                                                                                                                            II.Transfer ke Daerah dan Dana Desa      766,34         741,99      96,82       710,2
+430:                                                                              Rp1.343,53 triliun, PNBP sebesar       Berdasarkan realisasi Pendapatan dan Belanja pada tahun           3.         Neraca
+476:                                                                              nasional, pembangunan jalan desa,      (SAL) selama tahun 2017. Dalam LPSAL dilaporkan bahwa SAL         Selama tahun 2017 terdapat kenaikan aset sebesar          
+638:                                                                                                                                 yang mencapai 14,85 persen serta                                      penerimaan pajak.                         
+698:                                                                                                 Kinerja positif penerimaan pajak juga   pelaporannya jatuh pada tanggal 30       yang bergerak di sektor Industri
+798:                                                                              kepabeanan dan cukai seperti           Impor, PPn BM Impor, dan PPh Pasal 22 Impor. Hingga        penerimaan BM. Pertumbuhan impor tersebut didominasi          ter
+893:                                                                                                  C. PNBP Lainnya               83.753,12      45.479,30     54,30%        8,53%
+905:                                                                                                        2018, realisasi PNBP mencapai          mencapai Rp58,75 triliun atau 73,12     periode Januari s.d. Juni 2018 yang       yang sama tahun 
+940:                                                                                                  Belanja K/L                    847,44          295,99     34,93%           12,14%
+948:                                                                                                  Belanja Non K/L                607,06          262,45     43,23%           11,86%     dalam perencanaan, penganggaran,         (2) pelaksanaan 
+954:                                                                                                   Belanja Lain-lain             212,22           67,90     31,99%            -1,66%    REALISASI BELANJA K/L PADA               ketepatan waktu 
+975:                                                                                               APBN 2018. Komposisi BPP tersebut             anggaran tersebut tidak terlepas dari      Fiskal untuk Mengakselarasi              Realisasi Belanj
+976:                                                                                               terdiri dari : (1) belanja K/L sebesar        berbagai upaya yang dilakukan oleh         Pertumbuhan Ekonomi yang                 I Tahun 2018 men
+980:                                                                                               Belanja NonK/L sebesar Rp262,45               berjalan, percepatan kegiatan, dan         lebih produktif terutama belanja         dibandingkan den
+981:                                                                                               triliun atau 43,23 persen dari pagu           monitoring program/kegiatan yang           priotitas seperti pendidikan,            Belanja K/L pada
+1056:                                                                                                                                                                                             Realisasi Belanja NonK/L pada        tahun 2018. Men
+1059:                                                                              Prioritas/Utama          2018 mencapai Rp255,92 triliun atau         Kepolisian RI, (3) Kementerian            Realisasi belanja NonK/L pada        nilai tukar rup
+1063:                                                                              Dan Perumahan            2017 mencapai Rp233,64 triliun              Keuangan, (7) Kementerian Riset           Realisasi belanja NonK/L tersebut    dampak menguatn
+1110:                                                                                    Transfer Ke Daerah Dan Dana Desa         triliun. Sampai dengan tanggal 30 Juni   yang sama tahun 2017 sebesar                   pada bulan Februari; dan
+1119:                                                                                    Transfer ke Daerah dan Dana Desa         APBNP tahun 2017.                        dasar publik antardaerah.                      menjadi sebesar 20% dari pag
+1231:                                                                                                                                                                  Transfer ke Daerah                    706.339,32       360.363,70    51,02   70
+1757:                                                                              Realisasi APBN s.d. 30 Juni 2017 dan 2018
+1773:                                                                                                                  2. PENERIMAAN NEGARA BUKAN PAJAK           260.242,1       146.119,8         56,1%    275.428,0       176.832,7       64,2%
+1778:                                                                                                                  1. Belanja K/L                             798.585,3       263.934,9         33,1%    847.435,2       295.989,2       34,9%
+1780:                                                                                                           II. TRANSFER KE DAERAH DAN DANA DESA              766.339,3       394.758,2         51,5%    766.162,6       385.573,6       50,3%
+1781:                                                                                                                  1. Transfer ke Daerah                      706.339,3       360.363,8         51,0%    706.162,6       349.712,9       49,5%
+  book APBN KiTa Edisi Desember 2018 7573612 lines 1939 outturn-table headings at []
+92:                                                                                  penerimaan Perpajakan dan PNBP        PPh nonmigas sebesar 15,01 persen       sebesar 8,60 persen (yoy), sedangkan    tinggi dibandingkan kenaikan rata-rata
+98:                                                                                  atas penerimaan pajak sebesar         sebesar 27,28 persen (yoy), 22,05                                               mampu tumbuh mencapai 15,37
+104:                                                                                  target APBN tahun 2018. Komponen      Indonesia dan kinerja positif yang      Kepabeanan dan Cukai. Realisasi         Aktivitas impor yang masih tumbuh
+110:                                                                                  maka realisasi penerimaan pajak       langsung terhadap pertumbuhan           76,24 persen (yoy). Pertumbuhan         periode sebelumnya. Masih terus
+115:                                                                                  Impor, PPh 25/29 Badan dan orang      pertumbuhan utamanya dipengaruhi        kebijakan Kepabeanan dan Cukai          terjaganya pertumbuhan industri
+141:                                                                                                                        PPnBM impor, realisasi capaiannya       rokok illegal. Kenaikan tarif efektif   2018. Realisasi PNBP bulan ini
+150:                                                                                  PNBP pada November 2017.                 mencapai Rp45,04 triliun hingga        Belanja Bantuan Sosial (bansos)         dengan tetap memperhatikan
+154:                                                                                  terus berlanjut menjadi faktor utama     persen (yoy). Di sisi komponen PNBP    (tumbuh 39,79 persen). Perbaikan
+155:                                                                                  yang menyebabkan peningkatan             Lainnya hingga November 2018           kinerja belanja bansos tersebut         Realisasi Transfer ke Daerah dan
+157:                                                                                  realisasi PNBP. Realisasi PNBP SDA       telah mencapai Rp105,71 triliun atau   antara lain dipengaruhi adanya          Dana Desa (TKDD) sampai dengan
+165:                                                                                  Realisasi PNBP SDA ini terutama          Di sisi lain, Pendapatan BLU hingga    Bantuan Iuran (PBI) Program JKN.        ke Daerah (TKD) sebesar Rp662,64
+189:                                                                                  lain, realisasi PNBP SDA Non Migas       tahun sebelumnya. Realisasi            besar Rp52,00 triliun atau 39,79        Rp17,88 triliun atau sekitar 2,77
+291:                                                                                  Realisasi APBN             apaian positif tercermin             •   Penerimaan Pajak tumbuh         Selanjutnya, untuk kinerja penyerapan              Rp662,64
+326:                                                                                                                                                  127,39 persen dari target APBN           •   belanja Non K/L naik 23,10       termasuk untuk pe
+605:                                                                                                    Nawacita ke-3 yaitu “membangun          di luar Dana Transfer ke Daerah
+926:                                                                                                                     Akhir November, Penerimaan Pajak Mencapai 79,82
+963:                                                                                                                                  penerimaan pajak telah                 November) tahun 2017, penerimaan
+995:                                                                                    30 November        penerimaan pajak mencapai 16,77                                                      hingga 20,86 persen (yoy). PPh Pasal      mengalami p
+1066:                                                                                                                  Rp164,82 triliun, capaian         kebijakan kepabeanan dan cukai
+1092:                                                                                  2       Cukai                 155.40     123.27       79.32       108.91      14.36       13.18      5.98                          penerimaan pajak dalam rangk
+1144:                                                                                                   melebihi target BK pada APBN tahun       kepabeanan dan cukai, dimana          November 2018. Namun demikian             program PCBT dalam me
+1196:                                                                                                                                                                                           50,35 per barel atau periode bulan        Realisasi pe
+1205:                                                                                                       C. PNBP Lainnya                   83.753,12   105.709,20    126,22       20,25
+1225:                                                                                                                 realisasi PNBP mencapai             November 2018.
+1284:                                                                                                                         Belanja K/L                      847,44          666,43        78,64             7,90
+1298:                                                                                                                         Belanja Non K/L                  607,06          559,42        92,15        29,47
+1327:                                                                                                       belanja K/L yang realisasinya sebesar   belanja subsidi mencapai Rp182,69
+1335:                                                                                                       belanja Non-K/L yang realisasinya       dari tahun 2017 sebesar 77,39             lebih produktif, Pemerintah terus
+1346:                                                                                  REALIASI BELANJA K/L TAHUN 2018
+1349:                                                                                  Realisasi Belanja K/L sampai dengan       beberapa agenda strategis seperti                                tahun 2017. Dari 15 K/L dengan pagu    sampai dengan
+1354:                                                                                  dengan realisasi belanja K/L pada                                                                          Kepolisan RI, (2) Kementerian Agama,   jembatan suda
+1358:                                                                                  tingkat penyerapan belanja K/L antara     sampai dengan 30 November 2018                                   (5) Kementerian Pendidikan dan         adalah pemban
+1399:                                                                                                     akan dilelangkan; (2) keterlambatan    tingkat penyerapan belanja Non-K/L,      pelaksanaan reformasi kebijakan           oleh kebijakan Pem
+1591:                                                                                  laporan realisasi penyerapan dana                                                  Transfer ke Daerah                   706.339,33    644.759,44     91,28   70
+1871:                                                                                  Realisasi APBN s.d. 30 November 2017 dan 2018
+1890:                                                                                                                      2. PENERIMAAN NEGARA BUKAN PAJAK           260.242,1       266.739,9     102,5%    275.428,0       350.863,9     127,4%
+1894:                                                                                                                      1. Belanja K/L                             798.585,3       595.255,9      74,5%    847.435,2       666.432,4      78,6%
+1896:                                                                                                               II. TRANSFER KE DAERAH DAN DANA DESA              766.339,3       699.730,3      91,3%    766.162,6       717.069,5      93,6%
+1897:                                                                                                                      1. Transfer ke Daerah                      706.339,3       644.759,4      91,3%    706.162,6       662.641,5      93,8%
+2019 book-like items 12 ['APBN KiTa Januari 2019', 'APBN KiTa Februari 2019', 'APBN KiTa Maret 2019', 'APBN KiTa APRIL 2019', 'APBN KiTa Mei 2019', 'APBN KiTa Juni 2019', 'APBN KiTa Juli 2019', 'APBN KiTa Agustus_2019', 'APBN KiTa September 2019', 'APBN KiTa Oktober 2019', 'APBN KiTa November 2019', 'APBN KiTa Edisi Desember 2019']
+  book APBN KiTa Januari 2019 7034654 lines 1837 outturn-table headings at []
+63:                                                                                      pajak tersebut         Pertumbuhan            PNBP tahun 2018        2017.                                                                                 
+109:                                                                                      ketidakpastian situasi ekonomi dan        golongan menengah ke bawah dan         tumbuh sebesar 16,6 persen, lebih      kepabeanan dan cukai mencapai
+118:                                                                                      Dalam empat tahun terakhir,               Agustus 2018. Hal ini ditopang oleh    terhadap PDB menjadi 11,5 persen,      kepabeanan dan cukai.
+120:                                                                                      pertumbuhan ekonomi yang                  menjaga tingkat pertumbuhan            tahun 2017 yang sebesar 10,7 persen.   Penerimaan Negara Bukan Pajak
+121:                                                                                      berkualitas. Tingkat kemiskinan           ekonomi serta berbagai program         Sepanjang tahun 2018, penerimaan       (PNBP) selama tahun 2018 mencapai
+128:                                                                                      pada tahun 2018 ini antara lain                                                  penerimaan pajak ini selain didukung   harga komoditas (minyak mentah dan
+262:                                                                                                       diperkirakan mencapai 1,76% PDB           2.   Kepabeanan dan Cukai tahun                Pusat mencapai Rp1.444,44          dengan realisa
+266:                                                                                                       sejak tahun 2012. Sejalan dengan               di tahun 2017. Pertumbuhan                tersebut meliputi Belanja K/L      disampaikan da
+272:                                                                                                       Realisasi pendapatan negara mencapai      3.   Realisasi PNBP tercatat sebesar           triliun (100,19% dari APBN tahun   dihasilkan dal
+276:                                                                                                       2017, realisasi pendapatan negara              Pertumbuhan PNBP tahun 2018               sebesar Rp216,77 triliun.          stabilitas eko
+279:                                                                                                       % yang dapat dirinci sebagai berikut :         tertinggi sejak tahun 2009.          2.   Realisasi Transfer ke Daerah dan
+286:                                                                                                       1.   Penerimaan pajak sebesar Rp          Sementara itu, realisasi belanja negara        Rp757,79 triliun (98,91% dari
+428:                                                                                                                       Penerimaan Pajak 2018 Mencapai 92,41
+517:                                                                                                    dari pemberian fasilitas perpajakan,      pertumbuhan tertinggi dalam 7 tahun      penerimaan pajak di tahun 2018            pelaksanaan prog
+531:                                                                                                    pembayaran pajak).                        penerimaan pajak mencapai 15,53          Pemeriksaan, Penagihan, Penyidikan        yakni PPh Pasal 
+538:                                                                                                    double digits, sebesar 14,33 persen       (outlook pertumbuhan ekonomi 2018        umumnya mengalami pertumbuhan             pertumbuhan pene
+566:                                                                                          Penerimaan      yoy, Perdagangan tumbuh 23,72               penerimaan pajak dan tax ratio,
+856:                                                                                                                                            impor, dan PPh pasal 22 impor juga       atas pertumbuhan penerimaan BK.            kepabeanan dan cu
+1013:                                                                                       Realisasi PNBP                                    APBN            s.d 31 Des    % thd APBN   Growth         realisasi ICP bulan bulan Januari s.d.    tahu
+1022:                                                                                                                                                                                                   mencapai 37,80 triliun atau 162,04        pene
+1037:                                                                                                            C. PNBP Lainnya               83.753,12       127.215,00     151,89           16,89    2018 yang mencapai USD 98,96 per          Rp7,
+1048:                                                                                                         2018, realisasi PNBP mencapai
+1139:                                                                                                          bahwa anggaran pembangunan                realisasi belanja K/L pada periode         Indonesia Pintar untuk 19,8 juta siswa,   kegiatan
+1142:                                                                                                          dapat dilihat dari pendekatan seluruh     penyerapan belanja K/L antara lain         penyaluran bidik misi kepada 392,0        beberapa
+1147:                                                                                                                                                                                               kepada 92,3 juta jiwa penerima            B.   REA
+1242:                                                                                                       Transfer Ke Daerah Dan Dana Desa            Khusus (DTK) sebesar Rp185,89 triliun.    sebelumnya yang hanya mencapai            Keuangan D
+1249:                                                                                                               lokasi Transfer ke Daerah           2018 mencapai Rp668,64 triliun atau       pagu alokasi.                             pemerintah
+1413:                                                                                      dikarenakan adanya optimalisasi sisa      penyerapan dana tahap I yang               Transfer ke Daerah                   706.339,33     682.225,80     96,
+1785:                                                                                      Realisasi APBN s.d. 31 Desember tahun 2017 dan 2018
+1799:                                                                                                                          2. PENERIMAAN NEGARA BUKAN PAJAK          260,242.1         311.216,3      119,59%    275,428.0         407.060,9      
+1803:                                                                                                                          1. Belanja K/L                            798,585.3         765.134,0       95,81%    847,435.2         836.215,3      
+1805:                                                                                                                   II. TRANSFER KE DAERAH DAN DANA DESA             766,339.3         741.992,4       96,82%    766,162.6         757.792,9      
+1806:                                                                                                                          1. Transfer ke Daerah                     706,339.3         682.225,8       96,59%    706,162.6         697.933,5      
+  book APBN KiTa Juli 2019 5800705 lines 1860 outturn-table headings at []
+52:                                                                              Penerimaan           Penerimaan Pajak       realisasi sebesar   Pusat mencapai       Rp403,95 triliun                             perekonomian global tahun        
+101:                                                                              penerimaan perpajakan sebesar          positif penerimaan pajak juga          cukai, 74,55 persen ditopang oleh         penerimaan pada bulan Mei 2019.
+102:                                                                              Rp688,94 triliun, PNBP sebesar         didorong oleh pertumbuhan signifikan   penerimaan cukai hasil tembakau           Kinerja penerimaan bea keluar
+103:                                                                              Rp209,08 triliun, dan penerimaan       dari penerimaan Pajak Bumi dan         (CHT). Sementara itu, dilihat dari        sampai dengan akhir Juni 2019 masih
+105:                                                                              masing-masing telah mencapai 38,57     pertumbuhan penerimaan pajak           kepabeanan dan cukai tumbuh               akibat penurunan ekspor konsentrat
+110:                                                                              perpajakan mampu tumbuh sebesar        22 didorong oleh kinerja sektor        didorong oleh penerimaan cukai            Bukan Pajak (PNBP) sampai dengan
+112:                                                                              5,42 persen, PNBP mengalami            usaha industri bahan bakar dan         terutama cukai hasil tembakau             30 Juni 2019 mencapai Rp209,08
+118:                                                                              hibah tumbuh negatif 76,46 persen.     tingginya konsumsi BBM selama arus     (yoy) dan 17,75 persen (yoy). Kondisi     Realisasi PNBP ini mengalami
+122:                                                                              penerimaan pajak telah mencapai        PPh 25/29 OP didorong oleh tren        cukai di awal tahun 2019, serta           yang sama pada tahun 2018. Realisasi
+123:                                                                              Rp 603,34 triliun atau 38,25 persen    positif peningkatan kepatuhan          adanya kenaikan tarif cukai MMEA dan      Penerimaan PNBP Sumber Daya Alam
+126:                                                                              Realisasi penerimaan pajak masih       Sementara itu, penerimaan dari         MMEA ilegal. Realisasi penerimaan         dalam APBN 2019. Sementara itu,
+127:                                                                              ditopang oleh penerimaan pajak         PPN/PPnBM tumbuh negatif 2,66          bea masuk mulai menunjukkan               realisasi penerimaan SDA Non Migas
+140:                                                                              pertumbuhan penerimaan PPh 21,                                                                                          PNBP Lainnya, sampai dengan bulan
+150:                                                                              (yoy), 13,82 persen (yoy), dan 11,09   Penerimaan kepabeanan dan cukai        2019. Sementara itu, penerimaan bea       BLU hingga Juni 2019 telah mencapai
+153:                                                                              kinerjanya mengalami perbaikan         persen dari target APBN 2019,          target APBN 2019. Lebih lanjut, secara    PNBP Semester I-2019 cukup positif,
+164:                                                                              PNBP.                                     Rp15,68 triliun. Realisasi belanja          persen bila dibandingkan realisasi         Semester I tahun 2019 karena telah
+394:                                                                                                               di tahun 2019. Perlambatan                bea cukai, dan PNBP, kebijakan
+420:                                                                                                               tahun 2019 memberi dampak                 penyerapan transfer ke daerah
+439:                                                                              Penerimaan Negara Bukan Pajak juga        penyehatan fiskal dapat terlihat         tahun terakhir RPJMN 2015-2019,           sumber-sumber pendanaan serta
+480:                                                                                               Tahun 2018 tentang PNBP.
+543:                                                                                                                                           adalah Rp40,7 triliun, dengan capaian      pengaturan terkait tarif. Berdasarkan    PNBP yang berasal 
+544:                                                                                                                                           realisasi kontribusi PNBP setiap tahun     Pasal 9 ayat (1) Undang-Undang           Lembaga Penjaminan
+545:                                                                                                                                           cenderung mengalami peningkatan            Nomor 9 Tahun 2018 tentang PNBP,         terdapat dalam Und
+546:                                                                                                                                           dengan persentase yang cukup               besaran tarif PNBP yang berasal          Nomor 24 Tahun 200
+549:                                                                                                                                           Di tahun 2018, realisasi PNBP              dari lembaga seperti BI, OJK, dan LPS    Undang-Undang Nomo
+555:                                                                                                                                           PNBP di tahun 2018. Pada tahun             Dalam Undang-Undang lembaga atau
+598:                                                                              PNBP yang berasal dari pengelolaan       Undang-Undang Nomor 9 Tahun
+600:                                                                              Kekayaan Negara Dipisahkan ini harus     2018 tentang PNBP setidaknya
+610:                                                                              Undang-Undang Nomor 9 tahun              PNBP tidak cukup lengkap diatur
+611:                                                                              2018 tentang PNBP juga memberi           dalam, penguatan tersebut berupa
+647:                                                                                              Semester I 2019 : Penerimaan Pajak Terkumpul
+689:                                                                                                                  I 2018, penerimaan pajak mengalami            digits 10,35 persen (yoy) terhadap Juni
+714:                                                                                              - PPnBM Impor                               2,04        -1,90 %                                                                                 * p
+879:                                                                                                 merupakan 40,99 persen dari target              Penerimaan Pajak Dalam Rangka Impor         pada APBN tahun 2019. Persentase      APBN tahun 201
+884:                                                                                                 tahun 2018, bahkan merupakan                    total penerimaan kepabeanan dan cukai       pertumbuhan negatif sebesar           (CHT), dan kem
+1012:                                                                                                PNBP Juni 2019                                                                            realisasi penerimaan Sumber               ini menyumban
+1046:                                                                                                    B. Pendapatan dari KND      45.589,30        68.678,2          150,65        93,33    Realisasi Penerimaan Migas mencapai       PNBP Lainnya 
+1047:                                                                                                    C. PNBP Lainnya             94.069,33        48.426,0           51,48         6,48    Rp54,57 triliun atau 34,16 persen dari    Layanan Umum 
+1048:                                                                                                    D. Pendapatan BLU           47.884,45        21.250,9           44,38         2,55    targetnya dalam APBN tahun 2019dan        penerimaan PN
+1069:                                                                                                PNBP mencapai Rp209,08 triliun atau          pada semester I tahun 2019 tercatat                                                    dari target A
+1070:                                                                                                                                             sebesar USD87,83/ton, lebih rendah           Salah satu objek PNBP yang
+1126:                                                                                                     2019      Belanja K/L                          855,45       342,34        40,02        15,66
+1131:                                                                                                               Belanja Non K/L                      778,89       288,23        37,01         9,82
+1149:                                                                              serta belanja barang sebesar 12,12         menjadi 52,54 persen dari pagu           Realisasi belanja modal sampai                                        Realisasi
+1160:                                                                              mencapai 72,63 persen terhadap pagu        dengan 30 Juni 2019 mengalami            menjelang hari Raya Idul Fitri Juni 2019                              belanja K
+1263:                                                                                                    Juni 2019 menunjukan capaian                 Realisasi belanja non K/L sampai          37,01 persen terhadap APBN 2019.                      
+1264:                                                                                                    yang positif diantaranya penyaluran          dengan 30 Juni 2019 mencapai              Penurunan realisasi belanja non K/L                   
+1280:                                                                                 Tabel Realisasi                 Belanja NonK/L                                                            mencapai 50,55 persen terhadap APBN                   
+1283:                                                                                Belanja non-K/L                                                       Juni 2019    APBN
+1408:                                                                              Transfer ke Daerah dan Dana Desa        766.162,58   385.573,61    50,33   826.772,53   403.946,92     48,86
+  book APBN KiTa Edisi Desember 2019 4518369 lines 1834 outturn-table headings at []
+113:                                                                                      inti tercatat sebesar 3,08 persen (yoy)                                            dilaksanakan dalam pembangunan            hanya penerimaan Pajak Bumi da
+131:                                                                                      termasuk Indonesia. Nilai tukar           persen dari jumlah kunjungan tahun       sebesar Rp1.312,40 triliun, PNBP          kumulatif maupun bulanan.
+140:                                                                                      terjaganya momentum pertumbuhan.          perlu dilaksanakan. Prioritas penting    negatif 3,27 persen (yoy) , PNBP juga     utama berasal dari pertumbuhan
+155:                                                                                      pemerintah, serta berada di atas          makro dengan menjaga tingkat harga       penerimaan pajak didorong oleh            mencapai 86,35 persen dari tar
+171:                                                                                      mencapai 71,95 persen dari target         barrel. Demikian juga dengan HBA          tahun 2018 PNBP Lainnya mencapai         dengan akhir November 2019
+181:                                                                                      konsentrat tembaga sebagai penopang       sama terjadi pada PNBP komponen           tahun 2018 perlu diwaspadai, agar        Rp123,58 triliun (77,2 persen 
+183:                                                                                      utama penerimaan BK, meskipun             Pendapatan dari Badan Layanan             realisasi PNBP hingga akhir tahun 2019   APBN 2019) dan subsidi nonener
+193:                                                                                      Bukan Pajak (PNBP) hingga akhir           baru mencapai 87,7 persen dari target     tercapai.                                yang disalurkan dari Januari h
+196:                                                                                      dari target APBN 2019. Capaian            Sebaliknya, kinerja PNBP pada             akhir November 2019 mencapai             mencapai Rp78,58 triliun atau 
+197:                                                                                      Realisasi PNBP ini mengalami              komponen PNBP dari pendapatan             Rp2.046,0 triliun (83,1 persen           persen dari pagu APBN, dengan
+199:                                                                                      (yoy), dibandingkan dengan periode        dan PNBP Lainnya membantu upaya           persen (yoy) jika dibandingkan           kuota untuk jenis BBM dan 81,6
+200:                                                                                      yang sama pada tahun 2018. Kenaikan       tercapainya target PNBP 2019.             realisasi pada periode yang sama         persen kuota untuk LPG tabung 
+201:                                                                                      ini disumbang dari pendapatan dari        Peningkatan PNBP dari Pendapatan          pada tahun 2018. Realisasi Belanja       Sementara itu, realisasi belan
+204:                                                                                      dialami oleh jenis-jenis PNBP lainnya     sekitar 168,1 persen dari target APBN     Rp1.293,2 triliun (79,1 persen dari      umum, persentase realisasi sub
+205:                                                                                      (Penerimaan SDA). PNBP yang               2019, sangat membantu peningkatan         pagu APBN) dan Transfer ke Daerah        energi terhadap pagu anggaran
+211:                                                                                      bersumber dari sumber daya alam           untuk mencapai target PNBP                dan Dana Desa sebesar Rp752,8            2019 dapat dikatakan lebih ren
+215:                                                                                      PNBP SDA hingga akhir Nopember            bagian Pemerintah atas surplus Bank       2019 tumbuh 1,8 persen (yoy) jika        dibandingkan dengan asumsi dal
+222:                                                                                      rendahnya capaian ini salah satunya       PNBP tahun 2019 juga disumbangkan         ini menunjukkan komitmen nyata           Dolar Amerika).
+243:                                                                                      Realisasi Transfer ke Daerah dan           meningkat 4,87 persen terutama
+284:                                                                                      Realisasi APBN            ealisasi APBN sampai              2.   PNBP mencatat realisasi sebesar
+329:                                                                                                            •     Realisasi Penerimaan Pajak      2019 sampai dengan 30 November
+348:                                                                                                                  Kepabeanan dan Cukai            Rp22,40 triliun, terdapat kelebihan
+577:                                                                                                                                     November 2019 mencapai             Penerimaan pajak sampai dengan
+605:                                                                                                      - PPnBM Impor                       4,37           13,96 %                                                                       * penerima
+610:                                                                                                    pertumbuhan -0,04 persen (yoy).              setoran tersebut, penerimaan pajak                        mengalami perlambatan di triwulan     
+839:                                                                                                                                                                                                        mencapai Rp176,23 triliun atau 84,39     
+860:                                                                                                                    dari kepabeanan dan cukai               dipengaruhi oleh kondisi eksternal          Penerimaan cukai per 30 November         
+1067:                                                                                            PNBP s.d.                                                                                y-o-y (%)   8,65 persen (yoy) dibandingkan          dan pend
+1091:                                                                                                              C. PNBP Lainnya             94.069,33    104.962,1        111,58       (1,01)                                              panas bu
+1107:                                                                                                                  PNBP mencapai Rp362,77               sampai dengan November 2019
+1137:                                                                                      Realisasi penerimaan PNBP Lainnya         periode yang sama tahun 2018
+1179:                                                                                                                                   ealisasi BPP sampai dengan 30            REALISASI BELANJA K/L TAHUN 2019
+1215:                                                                                                        November 2019       Belanja K/L                              855,45       717,84       83,91       7,72
+1216:                                                                                                           (dalam triliun   Belanja Non K/L                          778,89       575,36       73,87       2,91
+1255:                                                                                      pekerjaan di Provinsi Papua dan                                                                      kinerja belanja K/L yang tinggi (83,9      pembangunan
+1359:                                                                                                          B. REALISASI BELANJA NON K/L            97,0 persen terhadap APBN 2019.                             79,2 persen dari pagu APBN tahun   
+1362:                                                                                                          Realisasi belanja non-K/L sampai        sama tahun 2018 (Rp251,1 triliun),                          sebelumnya (Rp182,7 triliun atau   
+1367:                                                                                                          belanja non K/L tumbuh positif          Sementara itu, realisasi belanja                            5,3 persen (yoy). Namun, subsidi   
+1436:                                                                                                                  ealisasi Transfer ke Daerah dan      Per 30 November 2019, Dana Alokasi      atau 87,06 persen dari pagu alokasi.       oleh in
+1480:                                                                                      realisasi penyaluran DAK Nonfisik.      tahap III masih terus berjalan. Untuk    Transfer ke Daerah dan Dana Desa      766.162,58    717.069,49       826.7
+1482:                                                                                                                                                                       Transfer ke Daerah                    706.162,58    662.641,46       756.7
+1770:                                                                                      Realisasi APBN s.d. 30 November 2018 dan 2019
+1787:                                                                                                                            2. PENERIMAAN NEGARA BUKAN PAJAK            275,43        350,72      127,33    378,30        362,77        95,89
+1791:                                                                                                                            1. Belanja K/L                              847,44        666,39       78,64    855,45        717,84        83,91
+1793:                                                                                                                      II. TRANSFER KE DAERAH DAN DANA DESA              766,16        717,07       93,59    826,77        752,85        91,06
+1794:                                                                                                                            1. Transfer ke Daerah                       706,16        662,64       93,84    756,77        689,21        91,07
+2020 book-like items 12 ['APBN KiTa Januari 2020', 'APBN KiTA Februari 2020', 'APBN KiTa Maret 2020', 'APBN KiTa April 2020', 'APBN KiTa Mei 2020', 'APBN KiTa Juni 2020', 'APBN KiTa Juli 2020', 'APBN KiTa Agustus 2020', 'APBN KiTa September 2020', 'APBN KiTa Oktober 2020', 'APBN KiTa November 2020', 'APBN KiTa Desember 2020']
+  book APBN KiTa Januari 2020 14664902 lines 2183 outturn-table headings at []
+76: Penerimaan Pajak                31   Strategi dan Portofolio
+202:             Negara Bukan Pajak (PNBP) dari             tahun 2019 pemerintah telah
+232:             menyumbang PNBP sebesar Rp0,6                                                           pengalokasian DID, serta (iv) sinergi
+450:                                 penerimaan pajak utamanya            tumbuh positif sebesar 3,80            perusahaan pertambangan besar          Pemerintah Pusat sebesar
+454:                                 berhasil tumbuh 8,54 persen (yoy).   pertumbuhan penerimaan Cukai           Negara Bukan Pajak (PNBP)              Rp811,3 triliun (98,1 persen dari
+462:                                 PPh 25/29 Orang Pribadi (OP)         I 2019 sebagai efek positif dari       sementara PNBP tersebut                dipengaruhi oleh realisasi
+464:                                 dan PPh 21 tumbuh 10,2 persen        ilegal. Selain itu, pergeseran pola    sementara PNBP SDA dari Rp180,6        yang mencapai Rp113,1 triliun
+722:                    2. Penerimaan Negara Bukan Pajak             378,3        405,0      107,1   pada Maret 2018 dan Koefisien         dan hibah sebesar Rp6,79 triliun.
+727:                    1. Belanja K/L                               855,4        876,4      102,4   tahun 2019 tersebut akan menjadi      seiring dengan ruang pemberian
+728:                    2. Belanja Non K/L                           778,9        622,6       79,9   dasar untuk menopang langkah          insentif pajak antara lain melalui
+729:               II. TRANSFER KE DAERAH DAN DANA DESA             826,8         811,3      98,1    pembangunan di tahun 2020.            kebijakan restitusi pada dunia usaha
+730:                    1. Transfer ke Daerah                        756,8        741,5       98,0                                         untuk mendorong daya saing ekonomi
+732:          C. KESEIMBANGAN PRIMER                                 (20,1)       (77,5)    385,3                                          dari kepabeanan dan cukai mencapai
+739:                                                                                                 laju perekonomian pada saat           Realisasi PNBP mencapai Rp405,04
+745:                                                                                                 menjadi 2,20 persen. Kebijakan        PNBP Lainnya. Sementara itu,
+787:                                 realisasinya di tahun 2018.          Transfer ke Daerah dan Dana             Berdasarkan realisasi pendapatan       defisit dan pembiayaan anggaran
+789:                                 tersebut meliputi Belanja K/L        triliun (98,13 persen dari target       defisit anggaran sementara             terdapat Sisa Lebih Pembiayaan
+837:                                 kinerja penerimaan pajak masih        menjadi 68,06 persen di tahun
+848:                                 penerimaan pajak di tahun 2019
+948:       - PPnBM Impor                 4,73             15,04 %      76,65 %        6,36 persen (yoy) dibanding           penerimaan pajak dari sektor ini
+1051:                                                                                                                                                       dengan Pertumbuhan ekonomi         penerimaan pajak Rp1.642,57
+1145:                                 kepabeanan dan cukai yang terdiri      cukai per tanggal 31 Desember
+1353: mencapai 107,07                 Realisasi PNBP sementara sampai      mengalami pertumbuhan negatif
+1391: Realisasi Penerimaan Negara Bukan Pajak                                                       Desember 2019 mencapai               disebabkan adanya setoran Sisa
+1400: 1    Penerimaan SDA              190.754,77   180.592,65 154.087,63        80,78     -14,68   Kehutanan, dan Panas Bumi            target PNBP pada APBN tahun
+1406: 3    PNBP Lainnya                 94.096,33   128.574,01 122.122,10       129,82      -5,02   realisasi penerimaannya mencapai     audit Laporan Keuangan Bank
+1412:                                                                                               Nonmigas tersebut mengalami          PNBP dalam RAPBN tahun 2019,
+1633:                                                                                                di pertengahan tahun 2019, dan        belanja K/L dan belanja non-
+1685:                                 tol sepanjang 18,8 km, serta          (yoy). Realisasi belanja non-K/L
+1802:  Transfer ke Daerah dan Dana Desa          766.162,58     757.792,94      826.772,53   811.298,64    98,13
+1804:  Transfer ke Daerah                        706.162,58     697.933,53      756.772,53   741.484,49    97,98
+2138:                                       2. PENERIMAAN NEGARA BUKAN PAJAK           275,4           409,3     148,6     378,3           405,0       107,1
+2142:                                       1. Belanja K/L                             847,4           846,6      99,9     855,4           876,4       102,4
+2144:                                 II. TRANSFER KE DAERAH DAN DANA DESA             766,2           757,8      98,9     826,8           811,3        98,1
+2145:                                       1. Transfer ke Daerah                      706,2           697,9      98,8     756,8           741,5        98,0
+  book APBN KiTa Juli 2020 15136890 lines 2119 outturn-table headings at []
+68: Penerimaan Pajak                38   Pembiayaan, Kepala Pusat
+161:                                 target pada APBN-Perpres            utamanya dari penerimaan PPh          cukai di bulan Februari 2020.          triliun. Sementara PNBP dari
+168:                                 Penerimaan Negara Bukan Pajak       masing-masing 4,54 persen (yoy)       Perpres 72/2020, atau tumbuh           PNBP Semester I 2020
+169:                                 (PNBP) mencapai Rp184,52 triliun,   dan 3,70 persen (yoy). Disisi lain,   negatif 4,62 persen (yoy) di           dibandingkan periode yang sama
+173:                                 APBN-Perpres 72/2020 masing-        PPN/PPnBM. Berdasarkan                penerimaan Bea Keluar (BK) telah       PNBP KND masing-masing
+178:                                 PNBP hingga Juni 2020, berturut-                                          Kontraksi pada pertumbuhan             rata-rata HBA sebagai akibat
+185:                                 Penerimaan Pajak mencapai           Kepabeanan dan Cukai didukung         PENERIMAAN NEGARA BUKAN                sebelumnya sebesar USD62,1
+188:                                 nominal realisasi dari Pajak        Bea Masuk (BM). Penerimaan            Realisasi PNBP sampai dengan           USD63,3 per ton atau turun 27,9
+192:                                 (PPN/PPnBM) masih menjadi           terhadap APBN-Perpres 72/2020,        Tahun 2020, namun capaian              rendahnya realisasi PNBP KND
+197:                                 pertumbuhan seiring dengan          205,17 persen (yoy). Pertumbuhan      Realisasi PNBP tersebut terutama       adanya penurunan setoran sisa
+208:                                 Berbeda dengan PNBP SDA               yang mencapai Rp99,43 triliun         asumsi ekonomi makro yang             percepatan penyaluran subsidi
+210:                                 penurunan, realisasi PNBP             Pertumbuhan realisasi bantuan         subsidi (ICP), termasuk realisasi     (24,88 persen) serta percepatan
+218:                                 PNBP lainnya antara lain berasal      Juni 2020 mengalami kontraksi         persen terutama dipengaruhi oleh      TRANSFER KE DAERAH DAN
+552:                                 Indonesia dan adanya kebutuhan       pembiayaan korporasi.                mencapai Rp624,9 triliun (tumbuh     pada PNBP Lainnya, pendapatan
+559:                                 terhadap PDB menjadi 5,07 persen     2,97 persen (y-o-y). Sementara       kepabeanan dan cukai dalam           mencapai Rp668,5 triliun atau 33,8
+563:                                 dengan pelebaran defisit dari 5,07   pasokan dan kepanikan pasar          didorong oleh penerimaan             belanja K/L, namun sebaliknya
+564:                                 persen terhadap PDB menjadi          menghadapi ketidakpastian            cukai yang tumbuh 13,0 persen        kinerja realisasi belanja non-K/L
+567:                                 Pemerintah melakukan penajaman       utama yaitu minyak mentah            penerimaan tahun 2019 (PMK           belanja K/L telah terserap Rp350,4
+1057: Realisasi Penerimaan Pajak                               dalam jumlah yang material pada      1 – 9 Juni 2019 sedangkan jatuh
+1089:                                                          Penerimaan Pajak pada bulan          Final UMKM (PP23/2018) juga
+1333:                                 berat pada kinerja PNBP periode     periode yang sama tahun 2019
+1356: RealisasiPenerimaan Negara Bukan Pajak   dan 3) penurunan rata-rata lifting   juta ton) juga berkontribusi pada
+1409:                                 33,19 persen (yoy) dari tahun       disebabkan besaran setoran PNBP        sebesar 43,82 persen (yoy) dengan       0 Rupiah). Adapun pendapatan
+1426:                                 Rp46.210,2 miliar atau mengalami    adanya penerimaan PNBP dari
+1434:                                 2018. Penurunan tersebut            realisasi penerimaan PNBP K/L
+1436:                                 pandemi Covid-19 sehingga           PNBP terutama pada beberapa
+1498:                                 Realisasi Belanja K/L hingga 30     Jabodetabek dan bantuan sosial
+1543:                                                                      dengan 30 Juni 2020 mencapai         realisasi belanja K/L sampai
+  book APBN KiTa Desember 2020 985939 lines 10 outturn-table headings at []
+
+2021 book-like items 12 ['APBN KiTa Agustus 2021', 'APBN KiTa Desember 2021', 'APBN KiTa Januari 2021', 'APBN KiTa Februari 2021', 'APBN KiTa Maret 2021', 'APBN KiTa April 2021', 'APBN KiTa Mei 2021', 'APBN KiTa Juni 2021', 'APBN KiTa Juli 2021', 'APBN KiTa November 2021', 'APBN KiTa Oktober 2021', 'APBN KiTa September 2021']
+  book APBN KiTa Agustus 2021 19394551 lines 3070 outturn-table headings at []
+196:                                 PNBP tumbuh 15,83 persen (yoy).     komponen penerimaan Pajak
+269: (yoy), Bea Masuk (BM) 9,24           realisasi PNBP sampai dengan
+278: produksi rokok yang mengalami        Rp27,24 triliun, PNBP Lainnya
+409: Covid-19 (Rp5,63 triliun). Jika       Realisasi Transfer ke Daerah
+603: Realisasi APBN s.d 31 Juli 2021 (triliun Rupiah)
+1715:              lalu, penerimaan pajak periode                           Sampai dengan akhir Juli 2021,
+1728:              Kinerja penerimaan pajak                                 sebesar 0,68 persen (yoy), sudah
+1739: Realisasi Penerimaan Pajak Tahun 2021
+1775: besar terhadap penerimaan pajak           Impor (PDRI). Pada bulan Juli 2021,
+1828: dalam lagi, PPh Pasal 22 Impor tumbuh           Kinerja Penerimaan Pajak Sektoral
+2180:               vaksinasi Covid-19 di   triliun. Pertumbuhan PNBP sampai
+2190: Negara Bukan Pajak (PNBP).            2021. Realisasi tersebut terdiri atas
+2199: besar kepada PNBP. PNBP sampai        bulan sebelumnya tahun 2021
+2337: tahun 2020. Penurunan tersebut       Pendapatan PNBP Kementerian/Lembaga
+2356: PNBP Lainnya hingga 31 Juli
+2368: persen dan Pendapatan PNBP           sebesar Rp6,5 triliun atau tumbuh 15,8
+2370: 25,79 persen. Realisasi PNBP dari    penyelenggaraan telekomunikasi sebesar
+2548: belanja K/L juga didorong oleh        dari tahun 2020. Peningkatan
+2567: Kinerja belanja K/L yang positif     7.275,5 ribu KL, minyak tanah
+2579: Realisasi Belanja Non-K/L hingga 31 yang telah dimanfaatkan oleh
+2806:                                 per 31 Juli 2021 adalah sebesar      Pengelolaan Transfer Ke Daerah
+  book APBN KiTa Mei 2021 204546 lines 3 outturn-table headings at []
+
+  book APBN KiTa September 2021 26070362 lines 2923 outturn-table headings at []
+129: Kepabeanan dan Cukai            lebih rendah dari          yang sama tahun 2020
+132: tumbuh 30,40 persen             sebesar Rp4,00 triliun.    Belanja Non-K/L sebesar
+202:                                 Bukan Pajak (PNBP) mencapai          Pasal 21 dan PPh Final, kecuali
+209:                                 PNBP tumbuh 19,59 persen (yoy).      sektor. Sementara itu, kinerja
+266: hingga akhir Agustus 2021           realisasi PNBP tersebut terdiri dari
+270: dan produksi rokok yang tumbuh      sebesar Rp28,85 triliun, PNBP
+296:                                 Pertumbuhan positif dari PNBP       sebagai imbas pandemi Covid-19,
+302:                                 positif PNBP Lainnya bersumber      sebesar Rp1.560,82 triliun (56,76
+401:                                 Realisasi Transfer ke Daerah            atau 61,89 persen dibandingkan
+527: sebesar Rp1.034,27 triliun. Di        •   Penerimaan Negara Bukan Pajak
+554:     2020 sebesar Rp4,00 triliun.           •   Transfer ke Daerah dan
+570:     Belanja Non-K/L sebesar                dengan 31 Agustus 2021 terdapat
+575: Realisasi APBN s.d 31 Agustus 2021 (triliun Rupiah)
+846: (PNBP) sebesar Rp333,16 triliun,      PBPU/BP kelas III.
+1557: target APBN 2021 yaitu sebesar     penerimaan pajak, pada periode ini
+1584: Realisasi Penerimaan Pajak Tahun 2021
+1931:                                 kepabeanan dan cukai dengan           di awal tahun 2021 turun lebih dari
+2027: (PNBP). Pendapatan PNBP SDA          dengan 31 Agustus 2021 sebesar
+2033: Realisasi PNBP sampai dengan 31      Nonmigas sebesar Rp28,64 triliun.
+2182:                                 realisasi PNBP SDA Nonmigas           dari target APBN 2021. Namun,
+2201:                                 hingga bulan Agustus 2021             PNBP Lainnya hingga 31 Agustus
+2243: Kenaikan Pendapatan PNBP           target APBN 2021. Realisasi
+2307: pertumbuhan Belanja K/L, baik       Rp255,16 triliun atau mengalami
+2415: Peningkatan kinerja belanja K/L      Non-K/L sampai dengan 31
+2428: Kinerja belanja K/L sampai dengan    terhadap pagunya), tumbuh 25,63
+2437: Kinerja belanja K/L yang positif     8.565,1 ribu KL, minyak tanah
+2022 book-like items 13 ['APBN KiTa Agustus 2022', 'APBN KiTa Januari 2022', 'APBN KiTa Februari 2022', 'Ringkasan Eksekutif APBN KiTa Februari 2022', 'APBN KiTa Maret 2022', 'APBN KiTa April 2022', 'APBN KiTa Mei 2022', 'APBN KiTa Juni 2022', 'APBN KiTa Juli 2022', 'APBN KiTa September 2022', 'APBN KiTa Oktober 2022', 'APBN KiTa November 2022', 'APBN KiTa Desember 2022']
+  book APBN KiTa Agustus 2022 1198863 lines 3275 outturn-table headings at []
+69:  Penerimaan Pajak               45
+76:  Transfer ke Daerah dan Dana    77
+138:      sebesarRp1.028,46 triliun       Penerimaan Hibah          realisasi Belanja K/L        pada periode yang
+142:      Kepabeanan dan Cukai            yang sama tahun 2021      realisasi pada periode
+213:                                 Rp519,30 triliun dibandingkan    berasal dari penerimaan Pajak
+225:                                 Pajak (PNBP) Rp337,10            serta berturut-turut tumbuh
+317:                                 (SDA), PNBP Kekayaan Negara       Juli 2022 capaian realisasinya
+318:                                 Dipisahkan (KND), dan PNBP        sebesar Rp 52,32 triliun atau
+435:                                 Realisasi Transfer ke Daerah       yang sebesar Rp25,39 triliun.
+601: Realisasi APBN s.d 31 Juli 2022
+606: Realisasi APBN s.d 31 Juli 2022
+628: realisasi Belanja K/L sebesar     surplus sebesar Rp106,12
+1632: Realisasi Penerimaan Pajak Tahun 2022
+1637: Tabel 1: Realisasi Penerimaan Pajak Tahun 2022
+1675: detail, penerimaan pajak pada                           pada triwulan sebelumnya.[1]
+1690: penerimaan pajak pada periode                           92,08 persen (yoy). Mengikuti
+2267:                                 2022, realisasi PNBP SDA          komoditas saat ini. Selain itu,
+2301: ini tumbuh 9,0 persen (yoy)      Realisasi Pendapatan PNBP
+2311: Power semula 45 MW               realisasi PNBP Lainnya
+2354:                         Tahun 2022. Realisasi PNBP
+2422: Perpres Nomor 98 Tahun 2022.    2022. Realisasi Belanja K/L
+2600:                                 serta (5) penyaluran bantuan     Belanja Non-K/L
+2621:                                 realisasi belanja K/L. Serapan   sebesar Rp98,75 triliun atau
+2863: Transfer ke Daerah dan Dana          795.479,48*   415.528,64   804.780,47   413.599,85   51,39
+2866: Transfer ke Daerah                   723.479,48    380.294,82   736.780,47   371.944,08   50,48
+  book APBN KiTa Mei 2022 1534785 lines 3616 outturn-table headings at []
+72:  Penerimaan Pajak               51
+80:  Transfer ke Daerah dan Dana    85
+170:      (44,24 persen dari target                                 Belanja Non-K/L yang
+232:                                 dari perpajakan dan PNBP          PPh 21 tumbuh 26,28 persen
+303: tumbuh 37,66 persen (yoy).       penerimaan pajak perdagangan
+349:                                 PNBP SDA mencapai Rp74,44         dari pendapatan BLU masih
+352:                                 Tumbuh positifnya PNBP            April 2022 capaian realisasinya
+383: dan Transfer ke Daerah dan       mencapai Rp56,63 triliun
+477: dari Transfer ke Daerah (TKD)       terkontraksi 47,44 persen
+608: triliun atau meningkat 45,94     · PNBP sampai dengan 30 April
+635: Realisasi APBN s.d 30 April 2022
+1936: dari penerimaan pajak           Rp2.818,6 triliun.
+1952: Realisasi Penerimaan Pajak Tahun 2022
+2576: Pajak, Bea Cukai, dan PNBP        sampai dengan 30 April 2022
+2697: Januari 2022 sampai dengan        piutang PNBP Penggunaan
+2737: kenaikan PNBP pada bulan          periode yang sama tahun 2021.
+2799:                                 2022. Realisasi PNBP BLU
+2866: 2022. Realisasi Belanja K/L
+  book APBN KiTa Desember 2022 15653383 lines 3518 outturn-table headings at []
+72:  Penerimaan Pajak               53
+79:  Transfer ke Daerah dan Dana    81
+141:      dari Penerimaan Pajak           dari target) dan tumbuh   dan meningkat 17,72          alokasi APBN Perpres
+234:                                 Pajak (PNBP) Rp527,25
+293: capaian penerimaan pajak dari      67,25 persen terhadap total
+333:                                 realisasi PNBP Sumber Daya        sebesar 27,17 persen (yoy).
+600: Negara mencapai Rp2.377,50          Realisasi PNBP yang telah
+629: Realisasi APBN s.d 30 November 2022
+634: Realisasi APBN s.d 30 November 2022
+665: Transfer ke Daerah sebesar       anggaran sebesar Rp203,03
+1293:                                 2023. Target penerimaan pajak     mempersiapkan penyerapan
+1838: sampai dengan 30 November                        triliun. Adapun PNBP meningkat
+1888:                                 dan PNBP Rp568,5 triliun.         mendorong peningkatan
+1895:                                 Cukai Rp637,2 triliun, PNBP       3 indikator: kontribusi nominal,
+2021: Tabel 1: Realisasi Penerimaan Pajak Tahun 2022
+2032: Realisasi Penerimaan Pajak Tahun 2022
+2331: turun 1,89 persen (yoy) baik     dari kepabeanan dan cukai
+2653: Realisasi Pendapatan PNBP         Rp30,22 triliun atau turun 48,4
+2720: Realisasi Belanja K/L ini       pembayaran Gaji ke-13
+2746: Belanja K/L                         945,75        877,82        92,82       (6,35)
+2751: Belanja Non-K/L                    1.355,89      1.004,82       74,11       51,78
+3159: Transfer ke Daerah dan Dana            795.479,48*    711.039,07   804.780,47   731.721,82   90,92
+3162: Transfer ke Daerah                     723.479,48     646.528,26   736.780,47   668.414,27   90,72
+2023 book-like items 12 ['APBN KiTa September 2023', 'APBN KiTa Oktober 2023', 'APBN KiTa Januari 2023', 'APBN KiTa Februari 2023', 'APBN KiTa Juni 2023', 'APBN KiTA Agustus 2023', 'APBN KiTa Desember 2023', 'APBN KiTa November 2023', 'APBN KiTa Maret 2023', 'APBN KiTa April 2023', 'APBN KiTa Mei 2023', 'APBN KiTa Juli 2023']
+  book APBN KiTa September 2023 8436035 lines 3662 outturn-table headings at []
+66:  Penerimaan Pajak               55
+71:  Transfer ke Daerah             83
+135:        atas Penerimaan Pajak         Penerimaan Hibah        triliun (58,12 persen
+191: 2023, realisasi Pendapatan                  Kepabeanan dan Cukai
+211: Pajak (PNBP) mencapai                       56,59 persen terhadap target,
+229: PNBP 91,26 persen.
+233: Penerimaan Pajak serta                      PPnBM) Rp477,58 triliun.
+286: realisasi Penerimaan Pajak      kontribusi mencapai 73,92
+315: Kepabeanan dan Cukai hingga      masing-masing sebesar 14,46
+366: (yoy). Capaian positif PNBP       triliun (54,71 persen) dari
+373: Sedangkan dari PNBP Lainnya,      triliun atau 52,12 persen dari
+375: terealisasi mencapai Rp109,01     (yoy) dan Transfer ke Daerah
+385: Untuk Pendapatan PNBP             Raya (THR) dan gaji ke-13 bagi
+738: Realisasi PNBP telah mencapai         tumbuh 1,02 persen (yoy) dan
+739: Rp402,79 triliun (91,26 persen        realisasi Belanja non-K/L sebesar
+744: terealisasi sebesar Rp569,56          Realisasi Transfer ke Daerah telah
+768: Realisasi APBN s.d. 31 Agustus 2023
+911: PNBP sebesar Rp473,0 triliun,      Barang Milik Negara (BMN)
+989: Transfer ke Daerah tahun 2024
+2211: Realisasi Penerimaan Pajak Tahun 2023
+2523: Kepabeanan dan Cukai                       mencapai Rp389,83 triliun atau
+2674:            apaian PNBP hingga 31    utama yang mendongkrak
+2675:            Agustus 2023 masih       realisasi PNBP. Meski harga
+2685: Realisasi PNBP hingga 31            triliun atau tumbuh 7,31 persen
+2765: batubara hingga Agustus 2023          membayar PNBP pada saat
+2767: tumbuh 108,26 persen (yoy).           perkiraan PNBP 1 Tahun menjadi
+2834: Capaian realisasi PNBP             Pada tahun 2022, terdapat
+2907:          atau 52,12 persen dari   Realisasi Belanja K/L mencapai
+3038: total realisasi Belanja K/L.     triliun atau 46,77 persen dari
+  book APBN KiTa Desember 2023 4716061 lines 3501 outturn-table headings at []
+81:  Penerimaan Pajak               51
+86:  Transfer ke Daerah             77
+148:                                      3,22 persen (yoy).        realisasi Belanja K/L
+150:        atas Penerimaan Pajak         Penerimaan Hibah          (88,94 persen dari pagu),
+224: Pajak (PNBP) Rp544,21             moderasi harga komoditas,
+242: 94,81 persen dan PNBP 123,29
+248: penerimaan Pajak serta            Pajak masing-masing 54,09
+249: Kepabeanan dan Cukai.             persen dan 39,95 persen.
+660: meningkat 3,57 persen (yoy).      Penerimaan Pajak Rp1.671,37
+715: Realisasi APBN s.d. 30 November 2023
+815: Transfer ke Daerah Rp857,6        triliun yang akan dikelola
+1360: pemangku kepentingan                  triliun penerimaan pajak (97,28
+2007: Realisasi Penerimaan Pajak 2023
+2396: kinerja PNBP November 2023.       melalui penyempurnaan
+2416: Realisasi PNBP sampai dengan 30 November 2023
+2463: 26/2022 yang mulai berlaku        kontributor utama PNBP. Nikel
+2510: Wajib Bayar membayar PNBP               166,08 persen dari target atau
+2512: untuk perkiraan PNBP 1 tahun            Perekonomian nasional yang
+2513: menjadi pembayaran PNBP                 pulih pada 2022 paskapandemi
+2557: buku 2022.                          PNBP di bidang Pengusahaan
+2563: Komponen Pendapatan PNBP            target atau tumbuh 6,80
+2648: Belanja K/L                           1.000,84          890,18          88,94      1,41
+2653: Belanja Non-K/L                       1.245,61          884,25          70,99    (11,96)
+2804: dari total realisasi Belanja K/L.                          Pemilu telah terealisasi Rp23,4
+2996:  Transfer ke Daerah                          804,78      731,72      814,72     736,10      90,35
+  book APBN KiTa Juli 2023 3342572 lines 3402 outturn-table headings at []
+70:  Penerimaan Pajak               49
+75:  Transfer ke Daerah             79
+211:                                 5,37 persen (yoy). Secara              realisasi Penerimaan Pajak
+224:                                 sebesar 5,36 persen (yoy) dan          dari Penerimaan Pajak
+230:                                 PNBP 68,45 persen.                     PPnBM) Rp356,77 triliun.
+262: berturut-turut tumbuh 25,64     Kepabeanan dan Cukai
+276: realisasi penerimaan pajak      Cukai. Hingga akhir Juni 2023,
+362: hasil tambang sebesar 16,53       triliun dan Transfer ke Daerah
+363: persen. Pendapatan PNBP           (TKD) sebesar Rp364,07
+470: Realisasi Transfer ke Daerah      triliun atau lebih rendah Rp1,52
+729: triliun atau meningkat 5,37     Penerimaan Pajak sebesar
+733: atau meningkat 0,87 persen      Kepabeanan dan Cukai sebesar
+756: sebesar Rp302,13 triliun (68,45       dan realisasi Belanja non-K/L
+776: realisasi Belanja K/L sebesar         telah mencapai Rp135,10 triliun
+778: Realisasi APBN s.d. Semester I 2023
+887:                                 2023 sebesar 5,03 persen (yoy)      penerimaan perpajakan, PNBP,
+907:                                 suku bunga SBN menurun dan          PNBP yang mencapai Rp302,13
+1848: Realisasi Penerimaan Pajak Tahun 2023
+2430:          apaian pendapatan        Realisasi PNBP hingga 30 Juni
+2436: (yoy) atau 57,17 persen           dari Target. Kinerja PNBP SDA
+2440: yang tumbuh 5,36 persen           realisasi PNBP. Meski harga
+2441: (yoy) dan PNBP tumbuh 5,50        komoditas energi termoderasi,
+2461: Perkembangan PNBP dari Royalti Batubara dan HBA Tahun 2023
+2514: yang ditetapkan Rp64,80 triliun.        Namun, penerimaan PNBP dari
+2525:                         dan tumbuh 158,74 persen         membayar PNBP nya pada
+2559:                         PNBP Perikanan. Sebelumnya       Rp42,37 triliun atau 86,30
+2561:                         perhitungan PNBP Pungutan        ini tumbuh 19,44 persen (yoy).
+2565:                         Wajib Bayar membayar PNBP        untuk tahun buku 2022 sebesar
+2753: itu realisasi belanja K/L juga   pada KemenPUPR; dan (3)
+2024 book-like items 12 ['APBN KiTa Oktober 2024', 'APBN KiTa Juli 2024', 'APBN KiTa Januari 2024', 'APBN KiTa Februari 2024', 'APBN KiTa April 2024', 'APBN KiTa Juni', 'APBN KiTa Agustus 2024', 'APBN KiTa September 2024', 'APBN KiTa November 2024', 'APBN KiTa Desember 2024', 'APBN KiTa Maret 2024', 'APBN KiTa Mei 2024']
+  book APBN KiTa Oktober 2024 26543260 lines 3635 outturn-table headings at []
+113: Transfer ke Daerah         49
+288:  Perpajakan telah mencapai Rp1.561,52                  total penerimaan Pajak masing-masing
+289:  triliun, Penerimaan Negara Bukan Pajak                54,38 persen dan 40,35 persen. Secara
+290:  (PNBP) mencapai Rp430,06 triliun, dan                 lebih detil, PPh Nonmigas berdasarkan
+293:  penerimaan Perpajakan dan PNBP                        yang bersumber dari PPh Pasal 25/29
+299:  persen dan PNBP 87,41 persen.                         2024 masih terkontraksi 4,53 persen
+305:  Kepabeanan dan Cukai Rp206,70                         cukup signifikan 23,74 persen (yoy) dan
+376: masih terkontraksi 0,05 persen (yoy),         Realisasi PNBP sampai dengan
+380: kembali tumbuh 6,78 persen (yoy),         (yoy). Kinerja PNBP melambat terutama
+392:  PNBP KND dan PNBP BLU meningkat.           Rp73,88 triliun, lebih tinggi 12,49 persen
+403:       PNBP yang berasal dari KND di         September 2024 mencapai Rp109,71
+406:  dari target atau tumbuh 8,02 persen        disebabkan oleh penurunan PNBP
+407:  (yoy). Peningkatan PNBP KND terutama       PHT yang terkontraksi 21,93 persen
+409:  perbankan TB 2023. Kenaikan deviden        Sementara itu, PNBP K/L terkontraksi
+411:  kredit dan pembiayaan perbankan 2023.      oleh penurunan PNBP Non Layanan dari
+485: dengan akhir September 2024 tercatat                Realisasi Transfer ke Daerah (TKD)
+709: atas Penerimaan Pajak Rp1.354,82
+712: Penerimaan Kepabeanan dan Cukai           71,67 persen dari target
+756: Belanja K/L Rp803,35 triliun, 73,65
+765: Realisasi APBN s.d. 30 September 2023 -2024
+802: penerimaan pajak tercatat 2,38 persen
+806: penerimaan pajak mencapai Rp1.354,82
+828:  Realisasi Penerimaan Pajak 2024
+1310: capaian PNBP periode Januari sampai      triliun, 89,80 persen
+1312: PNBP tercatat Rp430,06 triliun, 87,41    dari target. Realisasi
+1317: PNBP, masing-masing 8,02 persen
+  book APBN KiTa Agustus 2024 4782707 lines 2980 outturn-table headings at []
+115: Transfer ke Daerah         49
+286:      Hingga akhir Juli 2024, realisasi                  terutama berasal dari penerimaan Pajak
+293:  4,49 persen (yoy). Realisasi komponen                  total penerimaan Pajak masing-masing
+307:  51,94 persen dan PNBP 68,70 persen.                    (yoy).    Meskipun     PPh     Nonmigas
+310:  Kepabeanan dan Cukai, yang hingga                      Pasal 21 dan PPh Final masing-masing
+313:  Kepabeanan dan Cukai Rp154,38                          kinerja PPh Pasal 25/29 Badan tercatat
+317:  penerimaan Pajak yang juga terkontraksi                34,52 persen (yoy). Kinerja PPh Pasal
+319:  Kepabeanan dan Cukai tumbuh 3,07                       faktor utama yang menyebabkan kinerja
+379: 11,02 persen (yoy). Sementara itu, kinerja          Realisasi PNBP sampai dengan
+383: yang tercatat tumbuh 1,75 persen              persen (yoy). Kinerja PNBP yang
+399:  15,02 persen (yoy). Kinerja PNBP         Bulan Juli 2024 dengan capaian
+404:  kinerja PNBP SDA Non-Migas 21,80         perbankan Tahun Buku 2023 yang
+419:                                           2024 realisasi PNBP Lainnya mencapai
+423:                                           PNBP PHT yang terkontraksi 26,87
+762: Belanja K/L Rp588,70 triliun (53,97         Rp217,01 triliun (41,51 persen dari
+807: Penerimaan pajak terkontraksi 5,75         penerimaan pajak yang
+858:                                                   penerimaan pajak pada Juli 2024 yang
+873:  Kinerja PPh Migas ini dipengaruhi                penerimaan pajak di sisa 2024
+991: 2024. Penerimaan pajak dari Sektor
+1268: Realisasi PNBP tercatat Rp338,01 triliun,
+1293:  Realisasi PNBP sampai dengan 31 Juli      tahun 2023. Bahkan sektor Perikanan
+1362: kinerja PNBP. Melalui                     mencapai Rp68,30 triliun, 79,56 persen
+1384: 486,01 persen (yoy) sebagai dampak            Capaian realisasi PNBP Lainnya
+1391: sejak 2024, seluruh kapal perikanan       PNBP K/L terkontraksi 5,12 persen (yoy).
+1413:  PNBP K/L hingga Juli 2024 mengalami          tumbuh 29,45 persen (yoy) dan
+1419:  Pendapatan PNBP pada Kejaksaan               Jasa Transportasi tumbuh 25,01 persen
+1431:       Pendapatan       PNBP        pada       pelayaran tumbuh 38,02 persen (yoy).
+1442: mendorong kenaikan kinerja PNBP.             mencapai Rp50,66 triliun, 60,78 persen
+1620: bidang lantas oleh Polri; serta (5)         realisasi belanja K/L. Realisasi tersebut
+1625: Rp109,30 triliun, 44,16 persen dari pagu    Belanja Non-K/L
+2313: pada 1983 penerimaan pajak “hanya”        dan Dokumentasi (PPID) Tingkat I
+  book APBN KiTa Mei 2024 4155953 lines 2951 outturn-table headings at []
+97: Transfer ke Daerah                           49
+252: (PNBP) mencapai Rp203,33 triliun,                      penurunan pembayaran
+274:  serta Kepabeanan dan Cukai. Hingga          cukup dalam 35,54 persen (yoy), yang
+277:  Kepabeanan dan Cukai Rp95,72 triliun.       penerimaan PPh Pasal 21 dipengaruhi
+281:  penerimaan Pajak yang terkontraksi 9,29     oleh peningkatan penerimaan dari
+355: Kepabeanan dan Cukai terdiri atas         Pendapatan SDA mencapai Rp75,84
+359: Penerimaan Kepabeanan dan Cukai           kinerja SDA Migas 10,37 persen
+382:  Nonmigas 31,94 persen (yoy) terutama        PNBP pada sektor Panas Bumi
+387:  57,39 persen (yoy). Begitu pula harga       peningkatan PNBP pada sektor Panas
+391:  kenaikan PNBP pada sektor kehutanan         yang terjadi pada Maret 2024 dari
+394:  613.971 m3. Lebih lanjut peningkatan        Penerimaan Negara Bukan Pajak yang
+432: 2024 realisasi PNBP Lainnya mencapai
+437: 36,24 persen (yoy) akibat moderasi         Transfer ke Daerah yang
+745: Penerimaan Pajak 9,29 persen (yoy),
+771:                                                     • Transfer ke Daerah mencapai Rp257,52
+789: atas realisasi Belanja K/L Rp304,17                 pembiayaan anggaran telah mencapai
+791: realisasi Belanja nonK/L Rp287,56
+839: penerimaan pajak terkontraksi 9,29
+859:  Realisasi Penerimaan Pajak s.d. 30 April 2024
+935: mencapai Rp81,63 triliun dan PPh Pasal      positif pertumbuhan penerimaan pajak
+945: Impor sampai dengan 30 April 2024           terhadap penerimaan pajak, sedangkan
+949: ditopang oleh penerimaan pajak sektor       melambat. Pada April 2024, Sektor
+989: 16,3 persen terhadap penerimaan pajak       pajak tumbuh konsisten
+1121:     Pada April 2024, ekspor mencapai          dikumpulkan dari Kepabeanan dan Cukai
+1248: PNBP tercatat Rp203,33 triliun, 41,33
+1253: PNBP hingga April 2024 masing-              PNBP hingga April
+1265:  Realisasi PNBP sampai dengan 30 April 2024
+1312: PNBP K/L yang tumbuh                     Himbara tahun buku 2023. Peningkatan
+1327: 8,20 persen dari target. Kinerja             Capaian realisasi PNBP Lainnya
+1338: April 2024 mencapai 345,32 ribu ton           Pendapatan PNBP K/L mencapai
+1394:  PNBP oleh orang asing (OA) dari luar             atau terkoreksi 22,33 persen (yoy).
+1557:      Realisasi Belanja Non-K/L mencapai     dan (b) Subsidi Nonenergi Rp9,41
+1560:  Realisasi Belanja Non-K/L tersebut         Kredit Program Rp7,02 triliun, dan
+2025 book-like items 4 ['Buku APBN Kita 2025 Triwulan III', 'APBN KiTa Desember 2025', 'APBN KiTa Oktober 2025', 'APBN KiTa November 2025']
+  book Buku APBN Kita 2025 Triwulan III 2405031 lines 2795 outturn-table headings at []
+75: Penerimaan Pajak                                                     26
+76: Penerimaan Kepabeanan dan Cukai                                      29
+77: Penerimaan Negara Bukan Pajak                                        32
+79: Transfer ke Daerah                                                   43
+213:        ingga triwulan III 2025, APBN       Kepabeanan dan Cukai berturut-turut
+255: Penerimaan Pajak Bruto hingga akhir          Alam (SDA) tercatat Rp159,6 triliun atau
+257: bahwa Penerimaan Pajak masih tangguh         Kinerja tersebut terkontraksi 6,2 persen
+320: atau tumbuh 84,4 persen (yoy). PNBP
+1083:                                              Kepabeanan dan Cukai Rp77,5 triliun
+1091:                                              Rp413,2 triliun, terdiri atas Belanja K/L
+1095:                                              Transfer ke Daerah mencapai Rp207,1
+1130: Di sisi pembiayaan anggaran, telah           itu, realisasi PNBP Rp108,3 triliun
+1131: terealisasi Rp458,0 triliun (69,2 persen     serta Kepabeanan dan Cukai Rp70,0
+1138: REALISASI APBN s.d. 30 SEPTEMBER 2025
+1153: Transfer ke Daerah mencapai Rp193,5           (Juli: Rp218,5 triliun, September: Rp
+1159: nominal dari triwulan I. Keseimbangan         Penerimaan Pajak Rp457,5 triliun (lebih
+1160: primer mencatat surplus yang lebih            rendah Rp57,7 triliun), PNBP Rp120,7
+1162: itu, realisasi Pembiayaan Anggaran pada       Kepabeanan dan Cukai Rp73,8 triliun
+1170: penerimaan pajak. Di sisi lain, Belanja       K/L Rp326,0 triliun (meningkat 16,9
+1172: melalui Belanja K/L dan Transfer ke           Daerah Rp244,3 triliun (meningkat 26,2
+1192: mencapai Rp174,5 triliun, lebih rendah        Belanja K/L dan Transfer ke Daerah.
+1329: Penerimaan Pajak s.d Triwulan III 2025
+1464: kepabeanan dan cukai sebagai penopang       ekspor CPO juga meningkat 8,0 persen,
+1479: Realisasi Triwulanan Penerimaan Kepabeanan dan Cukai 2025
+1523:                                             PNBP terkontraksi 26,2 persen (yoy).
+1553:                                             triwulan I dan II 2025. Realisasi PNBP
+1554:        ealisasi PNBP hingga triwulan        triwulan III naik 13,6 persen (qtq).
+1566: 2025. Penyebab utama kontraksi PNBP
+1573: realisasi PNBP. Di samping itu, dengan      III 2025 tercatat
+1584: Realisasi PNBP s.d September 2025            Realisasi PNBP Secara Triwulanan 2025
+1600: layanan PNBP K/L ke depan diarahkan          III Rp29,8 triliun atau tumbuh 28,3
+1680:                                            realisasi belanja K/L Rp278,9 triliun
+1682:                                            dan belanja Non K/L Rp314,4 triliun.
+1707: serta pembayaran Subsidi.                     2025). Realisasi belanja K/L tersebut
+1711: 2025), terdiri atas realisasi belanja K/L     Pegawai K/L hingga akhir triwulan III
+1712: Rp326,0 triliun dan belanja Non K/L           mencapai Rp237,2 triliun (77,8 persen
+1733: realisasi belanja K/L Rp800,9 triliun dan     beasiswa LPDP; (2) Bantuan Subsidi Upah
+1734: belanja Non K/L Rp789,0 triliun, lebih        (BSU) dan Makan Bergizi Gratis (MBG);
+1744: Progres Realisasi Belanja K/L s.d Triwulan III 2025 (% Terhadap Outlook Lapsem)
+1754: 2024 terdapat percepatan penyelesaian       Realisasi Belanja K/L hingga triwulan III
+1776: PIP bagi 11,5 juta siswa dan KIP Kuliah     Akselerasi belanja K/L tersebut
+1787:     Realisasi Belanja Non-K/L hingga         BPP Rp35,5 triliun dan melalui TKD
+2594:                                            dan cukai Rp336,0 triliun, dan PNBP
+2623: Transfer ke Daerah Rp693,0 triliun.          minyak mentah global, harga minyak ICP
+  book APBN KiTa Oktober 2025 24067689 lines 459 outturn-table headings at []
+53: REALISASI APBN S.D. 30 SEPTEMBER 2025
+64:   Penerimaan Pajak                         2.076,9      1.295,3       62,4    dari tahun lalu dampak             Rp458,0 triliun (69,2% dari
+65:   Penerimaan Kepabeanan dan Cukai            310,4        221,3        71,3   normalisasi harga komoditas        outlook). Pembiayaan dikelola
+66:  PENERIMAAN NEGARA BUKAN PAJAK              477,2       344,9         72,3    dan perlambatan basis              secara hati-hati dan adaptif
+69:   Belanja K/L                              1.275,6       800,9        62,8    Rp2.234,8 triliun atau 63,4%       memerhatikan kondisi pasar
+70:   Belanja non-K/L                          1.387,8       789,0        56,8    dari outlook. Belanja Negara       keuangan.
+71:  TRANSFER KE DAERAH                         864,1       644,9         74,6    terus dioptimalkan untuk           Pengelolaan fiskal yang sehat,
+204:                                                                          Penerimaan Pajak                    2.076,9       1.295,3               62,4
+206:                                                                          Penerimaan Kepabeanan dan Cukai       310,4          221,3               71,3
+208:                                                                       PENERIMAAN NEGARA BUKAN PAJAK           477,2         344,9                72,3
+215: Rp1.863,3 triliun, atau 65,0% dari outlook Lapsem 2025.               (63,5% dari outlook). Sementara PNBP mencapai Rp344,9
+226: Sampai dengan September 2025, realisasi bruto penerimaan              Realisasi penerimaan pajak secara neto tercatat Rp1.295,3
+254: sebesar Rp221,3 triliun (71,3%       ekspor tembaga yang              Realisasi PNBP mencapai          PNBP SDA Migas mencapai
+268: menurun 2,9% (yoy),                  stabilitas harga dalam negeri.   PNBP BLU sebesar Rp70,2          produksi batubara.
+291:  Belanja K/L                             1.275,6        800,9     62,8   Rp2.234,8 triliun atau 63,4% dari outlook Laporan Semester
+293:  Belanja non-K/L                         1.387,8        789,0     56,8   dan memberi manfaat nyata bagi masyarakat. Berbagai
+295: TRANSFER KE DAERAH                        864,1         644,9     74,6
+311: sementara realisasi Belanja non-K/L                     Bansos     PBI JKN Rp34,7 T untuk 96,8 jt         Modal      Peralatan      dan    Mesin
+  book APBN KiTa November 2025 3889070 lines 445 outturn-table headings at []
+229: Penerimaan Pajak bruto s.d. Oktober 2025 positif         optimalisasi pemanfaatan perjanjian perdagangan
+243:                                                          Realisasi PNBP mencapai Rp402,4 triliun, atau 84,3%
+260: Penerimaan kepabeanan dan cukai mencapai Rp249,3         menjadi 10%.
+262: Rp184,2 triliun, Bea Keluar Rp24,0 triliun, dan Bea      Sementara itu, beberapa komponen PNBP mengalami
+263: Masuk Rp41,0 triliun. Secara umum, penerimaan            tekanan. PNBP SDA Migas menurun akibat pelemahan
+272: penundaan pelunasan pita cukai pada 2024, meski          Kinerja PNBP masih memiliki ruang untuk tetap
+321: Belanja K/L terealisasi Rp961,2           realisasi belanja APBD di sisa tahun   daya manusia, meningkatkan
+2026 book-like items 13 ['APBN KITA Publikasi TW II 2026', 'Newsletter Juni 2026', 'Newsletter Juli 2026', 'Newsletter Agustus 2026', 'Newsletter September 2026', 'Newsletter Januari 2026', 'Newsletter Februari 2026', 'APBN KITA Publikasi TW IV 2025', 'Newsletter Maret 2026', 'Newsletter April 2026 ', 'Newsletter Mei 2026', 'APBN KITA Publikasi TW I 2026', 'Newsletter Oktober 2026']
+  book APBN KITA Publikasi TW II 2026 26424059 lines 2717 outturn-table headings at []
+42:                                8 Perkembangan            25 Transfer ke Daerah     36 Coaching Clinic
+58:                                15 Penerimaan Pajak       31 Pembiayaan Utang       40 Subsidi Non-Energi
+166: Sepanjang Triwulan II 2026,             stabilisasi sekaligus pendukung         komponen, penerimaan pajak yang
+185: mendukung program prioritas             triliun. Capaian pendapatan             Pajak (PNBP) mencapai Rp271,0
+195: (KL) dan PNBP Badan Layanan             pemerintahan dan aparatur               Utang Rp477,5 triliun dan
+197: PNBP SDA, terutama dipengaruhi          triliun tumbuh 100,7% (yoy) untuk       serta penyaluran Pembiayaan
+208: Oil (CPO) Sawit. Komposisi PNBP         Sosial (Bansos) terealisasi Rp78,3         Kinerja APBN hingga 30 Juni
+711: dan Pembangunan Nasional                                                                                   Belanja K/L Rp658,9 triliun atau
+726:       kinerja yang tetap solid dan                  Kepabeanan dan Cukai Rp152,0                           pertumbuhan ekonomi.
+744: dari Penerimaan Pajak Rp1.035,7                     atau 43,1% APBN, tumbuh 17,8%                          terkendali.
+758:                                    1. Penerimaan Pajak              2.189,3         831,3       38,0       (7,0)    2.357,7          1.035,7      43,9       24,6
+759:                                    2. Kepabeanan & Cukai             301,6          147,0       48,7        9,6       336,0           152,0       45,2          3,4
+760:                                 II. PNBP                             513,6          222,9       43,4      (22,7)      459,2           271,0       59,0       21,6
+764:                                    1. Belanja K/L                   1.160,1         470,5       40,6       (3,5)    1.510,5           658,9       43,6       40,0
+765:                                    2. Belanja non-K/L               1.541,4         533,0       34,6        4,4     1.639,2           639,7       39,0       20,0
+767:                                 II. Transfer Ke Daerah               919,9          402,5       43,8        0,6       693,0           357,4       51,6      (11,2)
+781: Penerimaan Pajak Tumbuh,                                                                                             Pertumbuhan tercatat sekitar 30%
+805: mencapai Rp1.035,7 triliun atau                        ekstensifikasi perpajakan.                                    pertumbuhan penerimaan pajak
+810: 22,9% (yoy) untuk mencapai target                      2026, penerimaan pajak neto pada                              18,0% terhadap total penerimaan
+816:     Penerimaan Pajak Triwulan II 2026 Tumbuh Kuat 24,6% (yoy)
+883: Semester I 2026, serta didorong       struktur penerimaan pajak              yang akuntabel dan berkeadilan.
+946: Kepabeanan dan Cukai                   (MMEA) Rp4,8 triliun dan Cukai Etil                            tumbuh 25,0% (yoy). Kinerja
+971:                                        Penerimaan Kepabeanan dan Cukai                                                                      2025
+1106: Kepabeanan dan Cukai juga            3,37 ton yang diduga melibatkan       mencerminkan dampak tingginya
+1269: Juni 2026, realisasi PNBP mencapai   Nonmigas yang mencatatkan                                                           terkontraksi 66,9% (yoy), namun
+1271: APBN. Capaian ini mencatatkan        56,7%, tumbuh 21,4% (yoy). PNBP                                                     milliar yang disetorkan pada akhir
+1279: PNBP tumbuh 27,7% (yoy).             (HPM) terutama komoditas nikel.                                                     Ijen yang berproduksi sejak
+1280:     Realisasi Pendapatan SDA Migas      Secara rinci, realisasi PNBP SDA                                                 pertengahan 2025.
+1287: meningkat 0,4% (yoy) sedangkan       minerba, PNBP SDA Kehutanan                                                         setoran dividen BUMN Perbankan.
+1290: lifting minyak bumi 0,5% (yoy).      yang cukup signifikan dari PNBP                                                     BRI Rp10,9 triliun.
+1374: dengan pendapatan PNBP K/L yang               dari pendapatan penggunaan                  penerapan PMK 30/2025 tentang
+1383: pendapatan atas penegakan hukum,                 Realisasi PNBP BLU Rp48,6 triliun        berpotensi memberikan dampak
+1395: sumber PNBP K/L lainnya terutama              pelayanan pendidikan di bawah               PNBP pada Semester II 2026.
+1449: belanja K/L Rp658,9 triliun               oleh penyaluran MBG. Belanja ini        perbaikan gedung, rumah susun,
+1478: perekonomian, serta memperkuat         II 2026, realisasi Belanja Non-K/L     Triwulan II 2026 mencapai Rp233,0
+1489: Triwulan II 2026 mencapai Rp78,3       melengkapi Belanja K/L, terutama       3 kg Rp30,3 triliun, dan Subsidi
+1753: K/L Rp23,1 triliun, Belanja Non K/L     infrastruktur dan sarana prasarana       Tematik pada Triwulan II 2026
+2340:                                                        bea masuk dan 31% dari total penerimaan Pajak
+  book Newsletter Februari 2026 7090445 lines 620 outturn-table headings at []
+299: PNBP yang mulai menunjukkan             Rp116,2 triliun atau 4,9% dari        penyesuaian akibat pembayaran
+359: bukti yang diamankan mencapai            PNBP mineral sesuai implementasi    APBN), tumbuh 25,7% (yoy). Belanja
+362: hingga 95 kali, dengan peningkatan          Kinerja PNBP K/L tumbuh          Rp131,9 triliun dan Transfer ke
+368: Dinamika Harga Komoditas                 Umum (BLU) melonjak 96,3% (yoy),    melalui komponen belanja K/L
+372: (PNBP) mencapai Rp33,9 triliun                                               penyaluran program prioritas
+  book Newsletter Oktober 2026 18887153 lines 876 outturn-table headings at []
+273: dan transfer ke daerah, APBN hadir       itu, defisit APBN mencapai Rp319,0    Pengelolaan APBN tetap dilakukan
+332: Pribadi meningkat 14,4% (yoy), turut   Penerimaan Kepabeanan dan Cukai          Penerimaan cukai tumbuh positif
+399: PNBP mencapai Rp492,3 triliun,
+== A. DJPb I-Account (after B)
 2019 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2019/i-account/ FAIL URLError: <urlopen error timed out>
-2019 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2019/i-account/ FAIL URLError: <urlopen error timed out>
-2020 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2020/i-account/ FAIL URLError: <urlopen error timed out>
-2020 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2020/i-account/ FAIL URLError: <urlopen error timed out>
-2021 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2021/i-account/ FAIL URLError: <urlopen error timed out>
-2021 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2021/i-account/ FAIL URLError: <urlopen error timed out>
-2022 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2022/i-account/ FAIL URLError: <urlopen error timed out>
-2022 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2022/i-account/ FAIL URLError: <urlopen error timed out>
-2023 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2023/i-account/ FAIL URLError: <urlopen error timed out>
-2023 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2023/i-account/ FAIL URLError: <urlopen error timed out>
 2024 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2024/i-account/ FAIL URLError: <urlopen error timed out>
-2024 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2024/i-account/ FAIL URLError: <urlopen error timed out>
-2025 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2025/i-account/ FAIL URLError: <urlopen error timed out>
-2025 https://ftp1.djpb.kemenkeu.go.id/pengumuman/2025/i-account/ FAIL URLError: <urlopen error timed out>
+2026 ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2026/i-account/ FAIL URLError: <urlopen error timed out>
+guess FAIL ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2024/i-account/I-Account_APBN_20240131.pdf URLError: <urlopen error timed out>
+guess FAIL ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/2026/i-account/I-Account_APBN_20260131.pdf URLError: <urlopen error timed out>
+page FAIL https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data/153-berita/pengumuman/apbn.html URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>
+page FAIL https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data/153-berita/pengumuman/apbn/2979-realisasi-apbn-per-31-januari-2019.html URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>
+page FAIL https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data.html URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>
+done
