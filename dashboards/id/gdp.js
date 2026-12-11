@@ -72,7 +72,7 @@ dash.calc('industry_latest', {
 
 (() => {
   const J = window.JG;
-  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gContrib = 'A';
+  J.state.gGrowth = 'Q'; J.state.gLevel = 'real'; J.state.gComp = 'A'; J.state.gContrib = 'A'; J.state.gGva = 'Q'; J.state.gPc = 'nominal';
   const seg = (id, key, attr) => {
     const el = document.getElementById(id); if (!el) return;
     el.addEventListener('click', (e) => {
@@ -86,6 +86,8 @@ dash.calc('industry_latest', {
   seg('g-level-seg', 'gLevel', 'b');
   seg('g-comp-seg', 'gComp', 'f');
   seg('g-contrib-seg', 'gContrib', 'f');
+  seg('g-gva-seg', 'gGva', 'f');
+  seg('g-pc-seg', 'gPc', 'p');
 
   // Contribution stack: BPS's sources of growth by expenditure. Imports are published as their own
   // contribution (positive when imports grow); GDP subtracts them, so they are drawn below zero when positive.
@@ -183,8 +185,8 @@ dash.calc('industry_latest', {
   J.state.annual = J.state.annual || {};
   // Annual charts: BPS's annual figures, plus the year in progress from the latest quarter's year-to-date (c-to-c)
   // figure, labelled YTD (hover: the quarters it covers). Returns { rows(code, annualField, ytdField, sign) } or null.
-  function annual(id, needYtd) {
-    const A = dash.data('id_gdp_annual'), Q = dash.data('id_gdp');
+  function annual(id, needYtd, an = 'id_gdp_annual', qn = 'id_gdp') {
+    const A = dash.data(an), Q = dash.data(qn);
     if (!gReady(id, A) || (needYtd && !gReady(id, Q))) return null;
     J.state.annual[id] = true;
     const years = new Set(A.data.map((r) => r.date.slice(0, 4)));
@@ -230,8 +232,8 @@ dash.calc('industry_latest', {
   }
 
   // Charts 3 and 4, quarterly: BPS's quarterly figures, from Q1 2015 on opening (the slider goes back to 2010).
-  function quarterly(id) {
-    const D = dash.data('id_gdp');
+  function quarterly(id, qn = 'id_gdp') {
+    const D = dash.data(qn);
     if (!gReady(id, D)) return null;
     J.state.annual[id] = false;
     return (code, f, sign = 1) => D.data.filter((r) => +r.code === code && gnum(r[f]) != null).map((r) => ({ date: r.date, v: gnum(r[f]) * sign })).sort(byDate);
@@ -278,6 +280,30 @@ dash.calc('industry_latest', {
       series: COMP.map((c) => ({ key: `c${c.code}`, name: c.name, color: c.color, top: c.code === 800, suf: '%', rows: rows(c.code, c.code === 800 ? ['real_yoy', 'contrib_yoy', 'real_yoy_calc'] : ['real_yoy', 'real_yoy_calc'], 'real_ctc') })) });
   }
 
+  // Chart 2, real GDP and real gross value added at basic prices, % y/y as published (BPS, production side), quarterly or
+  // annual; annual YTD: BPS's year-to-date (c-to-c) figures.
+  function gvaChart() {
+    const A = freq('g-gva', 'gGva');
+    const S = [{ code: 99003, name: 'Real GDP', color: BLUE }, { code: 99001, name: 'Real GVA', color: RED }];
+    let rows;
+    if (A) { const r = annual('g-gva', true, 'id_gdp_industry_annual', 'id_gdp_industry'); if (!r) return; rows = (c) => r(c, 'real_yoy', 'real_ctc'); }
+    else { const q = quarterly('g-gva', 'id_gdp_industry'); if (!q) return; rows = (c) => q(c, 'real_yoy'); }
+    J.chart('g-gva', { unit: '% y/y', zero: true, q: !A, a: A, aria: `Real GDP and real GVA growth, ${A ? 'annual' : 'quarterly'}`,
+      series: S.map((x) => ({ key: `v${x.code}`, name: x.name, color: x.color, suf: '%', rows: rows(x.code) })) });
+  }
+
+  // Chart 7, GDP per capita, annual, as published by BPS: Rp million (Rp thousand ÷ 1,000) at current or 2010 prices, or US$.
+  function pcChart() {
+    const D = dash.data('id_gdp_pc');
+    if (!gReady('g-pc', D)) return;
+    J.state.annual['g-pc'] = true;
+    const m = J.state.gPc, f = { nominal: 'rp_current', real: 'rp_constant', usd: 'usd' }[m];
+    const rows = D.data.filter((r) => gnum(r[f]) != null).map((r) => ({ date: `${r.year}-01-01`, v: m === 'usd' ? gnum(r[f]) : gnum(r[f]) / 1000 }));
+    J.chart('g-pc', { unit: { nominal: 'Rp mn', real: 'Rp mn, 2010 prices', usd: 'US$' }[m], a: true, aria: 'GDP per capita, annual', series: [
+      { key: 'pc', name: { nominal: 'GDP per capita', real: 'Real GDP per capita', usd: 'GDP per capita, US$' }[m], color: m === 'real' ? BLUE : m === 'usd' ? '#1A2564' : RED,
+        dec: m === 'usd' ? 0 : 1, rows }] });
+  }
+
   function table(id, src, cols, cls) {
     const tb = document.querySelector(`#${id} tbody`);
     const C = dash.data(src);
@@ -311,5 +337,7 @@ dash.calc('industry_latest', {
   J.drawing('g-level-chart', levelChart);
   J.drawing('g-deflator-chart', deflatorChart);
   J.drawing('g-contrib-chart', contribChart);
+  J.drawing('g-gva-chart', gvaChart);
+  J.drawing('g-pc-chart', pcChart);
   J.redrawGdp = () => J.redrawPage('gdp');
 })();
