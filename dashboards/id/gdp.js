@@ -459,9 +459,14 @@ dash.calc('industry_latest', {
   // A row's published real y/y (dataset id_gdp or id_gdp_industry): all quarters, and its typical range, as in the State
   // of the economy tables: the 15th to 85th percentile of the prints in the 10 years (40 quarters) before the latest
   // print, the latest left out; none with fewer than 8 prints.
+  // Change in inventories (500) and the statistical discrepancy (790) have no meaningful y/y (they swing around zero and
+  // inventories changes sign), so for them the series is BPS's published share of nominal GDP, % (label says so).
+  const ALT = new Set([500, 790]);
+  const fieldOf = (r) => (r.src !== 'id_gdp_industry' && ALT.has(r.code) ? 'share_nominal' : 'real_yoy');
   function hist(r) {
     const G = dash.data(r.src || 'id_gdp'); if (G.status !== 'ok') return null;
-    const all = G.data.filter((x) => Number(x.code) === r.code && x.real_yoy !== '').map((x) => ({ d: x.date, v: Number(x.real_yoy) }))
+    const f = fieldOf(r);
+    const all = G.data.filter((x) => Number(x.code) === r.code && x[f] !== '').map((x) => ({ d: x.date, v: Number(x[f]) }))
       .sort((a, b) => (a.d < b.d ? -1 : 1));
     const base = all.slice(Math.max(0, all.length - 41), -1).map((p) => p.v).sort(d3.ascending);
     return { pts: all.slice(-12), band: base.length >= 8 ? [d3.quantileSorted(base, 0.15), d3.quantileSorted(base, 0.85)] : null };
@@ -527,10 +532,11 @@ dash.calc('industry_latest', {
       const c = cls(r); if (c) tr.className = c;
       cols.forEach((c2) => {
         const td = tr.insertCell();
-        if (c2 === 'component') { td.textContent = r.component; return; }
-        if (c2 === 'spark') { td.className = 'm-sp'; if (r.real_yoy != null) spark(td, id, r); return; }  // no line where BPS gives no latest y/y (inventories, discrepancy)
-        if (c2 === 'rng') { const h = r.real_yoy != null ? hist(r) : null; td.textContent = h && h.band ? `${J.f1(h.band[0])} to ${J.f1(h.band[1])}` : ''; return; }
-        const v = r[c2];
+        const alt = fieldOf(r) === 'share_nominal';
+        if (c2 === 'component') { td.textContent = r.component + (alt ? ' (% of GDP)' : ''); return; }
+        if (c2 === 'spark') { td.className = 'm-sp'; if (r[fieldOf(r)] != null) spark(td, id, r); return; }
+        if (c2 === 'rng') { const h = r[fieldOf(r)] != null ? hist(r) : null; td.textContent = h && h.band ? `${J.f1(h.band[0])} to ${J.f1(h.band[1])}` : ''; return; }
+        const v = c2 === 'real_yoy' && alt ? r.share_nominal : r[c2];
         const t = v == null ? '' : (c2 === 'real_level_trn' ? d3.format(',.1f')(v) : J.f1(v));
         td.textContent = t === '-0.0' ? '0.0' : t;
         if (v != null && v < 0 && t !== '-0.0' && c2 !== 'real_level_trn') td.classList.add('neg');
