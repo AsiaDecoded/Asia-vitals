@@ -4,7 +4,7 @@ energy and non-energy subsidies). From mid-2020 to 2023 the books print these ta
 
 For each quarter-end month (Mar, Jun, Sep, Dec) the book of the following month is used: the media.kemenkeu.go.id copy,
 or the djpk.kemenkeu.go.id copy when the first is a short image version. Pages whose text or OCR mentions the items are
-OCR'd (tesseract, 300 dpi) and kept as ocr_<yyyy-mm>.txt.gz (reference month), with "=== page N" markers, plus the
+OCR'd (tesseract, 200 dpi) and kept as ocr_<yyyy-mm>.txt.gz (reference month), with "=== page N" markers, plus the
 layout text of the whole book (layout_<yyyy-mm>.txt.gz).
 
 Usage: python -I pipeline/tools/fiscal_probe11.py OUTDIR
@@ -29,6 +29,11 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 LOG = open(OUT / "log.txt", "w")
 MONTHS = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"]
 KEY = re.compile(r"(?i)PPh|PPN|Kepabeanan|Bea Masuk|Bea Keluar|Cukai|Belanja Pegawai|Subsidi")
+# captions of the tables wanted: tax by type, customs and excise, central spending, subsidies
+CAP = re.compile(r"(?i)Realisasi Penerimaan Pajak|Penerimaan Kepabeanan|Kepabeanan dan Cukai|Belanja Pemerintah Pusat|"
+                 r"Belanja Pegawai|Subsidi Energi|Subsidi Non ?-?[Ee]nergi|Pajak Penghasilan")
+DJPK = {(2020, 10): "https://djpk.kemenkeu.go.id/wp-content/uploads/2020/10/APBN-KiTa-Oktober-2020.pdf",
+        (2021, 4): "https://djpk.kemenkeu.go.id/wp-content/uploads/2021/04/APBN-KiTa-April-2021.pdf"}
 
 
 def log(*a):
@@ -82,36 +87,7 @@ for year in range(2018, 2026):
         log(year, "media list FAIL", str(e)[:200])
 log("media editions", len(media))
 
-# B. djpk.kemenkeu.go.id copies (listing pages, then post pages)
-djpk = {}
-pages = [f"https://djpk.kemenkeu.go.id/?cat=451&paged={i}" for i in range(1, 9)] + ["https://djpk.kemenkeu.go.id/?page_id=10084"]
-posts = set()
-for p in pages:
-    try:
-        h = get(p, timeout=60, tries=2).decode("utf-8", "replace")
-    except Exception as e:  # noqa: BLE001
-        log("djpk page FAIL", p, str(e)[:120])
-        continue
-    for href in re.findall(r'href="([^"]+)"', h):
-        href = html.unescape(href)
-        if href.lower().endswith(".pdf") and re.search(r"(?i)apbn.?kita", href):
-            ym = month_of(href.replace("-", " "))
-            if ym and ym in want:
-                djpk.setdefault(ym, href)
-        elif re.search(r"djpk\.kemenkeu\.go\.id/\?p=\d+$", href):
-            posts.add(href)
-log("djpk direct", len(djpk), "posts", len(posts))
-for p in sorted(posts)[:200]:
-    try:
-        h = get(p, timeout=60, tries=1).decode("utf-8", "replace")
-    except Exception:  # noqa: BLE001
-        continue
-    title = re.sub(r"<[^>]+>", " ", (re.search(r"(?s)<title>(.*?)</title>", h) or [None, ""])[1])
-    for href in re.findall(r'href="([^"]+\.pdf)"', h, re.I):
-        ym = month_of(title + " " + href.replace("-", " "))
-        if ym and ym in want and re.search(r"(?i)apbn|kita", href + title):
-            djpk.setdefault(ym, html.unescape(href))
-log("djpk editions", len(djpk), sorted(f"{a}-{b:02d}" for a, b in djpk))
+djpk = dict(DJPK)
 
 
 def pdftext(path, *args):
@@ -120,7 +96,7 @@ def pdftext(path, *args):
 
 def ocr_page(pdf, n):
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["pdftoppm", "-r", "300", "-gray", "-f", str(n), "-l", str(n), "-png", str(pdf), f"{d}/p"], capture_output=True)
+        subprocess.run(["pdftoppm", "-r", "200", "-gray", "-f", str(n), "-l", str(n), "-png", str(pdf), f"{d}/p"], capture_output=True)
         png = sorted(Path(d).glob("p*.png"))
         if not png:
             return ""
@@ -129,8 +105,7 @@ def ocr_page(pdf, n):
 
 def do(ym):
     ref = want[ym]
-    tries = [("media", media.get(ym)), ("djpk", djpk.get(ym))]
-    for src, url in tries:
+    for src, url in (("media", media.get(ym)), ("djpk", djpk.get(ym))):
         if not url:
             continue
         try:
@@ -147,30 +122,29 @@ def do(ym):
         npg = int((re.search(r"Pages:\s+(\d+)", info) or [0, 0])[1])
         if npg < 30:
             log(ref, src, "short version", npg, "pages")
+            pdf.unlink()
             continue
         lay = pdftext(pdf, "-layout")
-        sel = []
-        for n in range(1, npg + 1):
-            t = pdftext(pdf, "-f", str(n), "-l", str(n))
-            if KEY.search(t) or len(t.strip()) < 200:      # pages that mention the items, and image-only pages
-                sel.append(n)
-        sel = sel[:70]
-        parts = []
-        for n in sel:
-            o = ocr_page(pdf, n)
-            if KEY.search(o):
-                parts.append(f"=== page {n}\n{o}")
         with gzip.open(OUT / f"layout_{ref}.txt.gz", "wt") as fh:
             fh.write(lay)
+        pages = lay.split("\f")
+        sel = []
+        for n, t in enumerate(pages, 1):
+            if CAP.search(t):
+                sel += [n, n + 1]
+        sel = sorted({n for n in sel if n <= npg})[:24]
+        with cf.ThreadPoolExecutor(4) as ex:
+            ocr = list(ex.map(lambda n: (n, ocr_page(pdf, n)), sel))
         with gzip.open(OUT / f"ocr_{ref}.txt.gz", "wt") as fh:
-            fh.write("\n".join(parts))
+            fh.write("\n".join(f"=== page {n}\n{o}" for n, o in ocr if KEY.search(o)))
         pdf.unlink()
-        log(ref, src, "pages", npg, "ocr'd", len(sel), "kept", len(parts), url)
-        return {"ref": ref, "src": src, "url": url, "pages": npg, "ocr": len(sel), "kept": len(parts)}
+        log(ref, src, "pages", npg, "ocr'd", len(sel), url)
+        return {"ref": ref, "src": src, "url": url, "pages": npg, "ocr": sel}
     log(ref, "NO BOOK")
     return {"ref": ref, "src": None}
 
 
-with cf.ThreadPoolExecutor(4) as ex:
-    res = list(ex.map(do, sorted(want)))
-(OUT / "index.json").write_text(json.dumps(res, indent=1))
+res = []
+for ym in sorted(want):
+    res.append(do(ym))
+    (OUT / "index.json").write_text(json.dumps(res, indent=1))
