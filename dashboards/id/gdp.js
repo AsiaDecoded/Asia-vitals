@@ -66,6 +66,16 @@ dash.calc('gdp_latest', {
     const pc = id_gdp_pc.filter((r) => r.usd !== '').sort((x, y) => (+x.year - +y.year));
     const p1 = pc[pc.length - 1], p0 = pc[pc.length - 2];
     row.pc_year = p1 ? String(p1.year) : null; row.pc_usd = p1 ? Number(p1.usd) : null; row.pc_usd_prev = p0 ? Number(p0.usd) : null;
+    // 10 years earlier, and the compound annual growth rate over those 10 years (calculated): ((latest / base) ^ (1/10) - 1) x 100
+    const pb = p1 ? pc.find((r) => +r.year === +p1.year - 10) : null;
+    row.pc_base_year = pb ? String(pb.year) : null; row.pc_usd_base = pb ? Number(pb.usd) : null;
+    row.pc_cagr = pb && row.pc_usd ? (Math.pow(row.pc_usd / Number(pb.usd), 1 / 10) - 1) * 100 : null;
+    // Nominal GDP, Rp trillion (BPS annual GDP at current prices, code 800, Rp billion / 1,000): latest full year, 10 years earlier, CAGR as above
+    const ng = id_gdp_annual.filter((r) => r.code === '800' && r.nominal_level !== '').sort((x, y) => (x.date < y.date ? -1 : 1));
+    const n1 = ng[ng.length - 1], nb = n1 ? ng.find((r) => +r.date.slice(0, 4) === +n1.date.slice(0, 4) - 10) : null;
+    row.ngdp_year = n1 ? n1.date.slice(0, 4) : null; row.ngdp = n1 ? Number(n1.nominal_level) / 1000 : null;
+    row.ngdp_base_year = nb ? nb.date.slice(0, 4) : null; row.ngdp_base = nb ? Number(nb.nominal_level) / 1000 : null;
+    row.ngdp_cagr = nb && n1 ? (Math.pow(Number(n1.nominal_level) / Number(nb.nominal_level), 1 / 10) - 1) * 100 : null;
     return [row];
   },
 });
@@ -451,7 +461,7 @@ dash.calc('industry_latest', {
   // Table titles' quarter and the tables' rows
   J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date) : 'latest quarter'; });
   J.drawing('g-ind-q', (el) => { const I = dash.data('industry_latest'); el.textContent = I.status === 'ok' && I.data.length ? qlab(I.data[0].date) : 'latest quarter'; });
-  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'real_level_trn', 'real_qoq', 'real_yoy', 'deflator_yoy', 'share_nominal', 'contrib_yoy'],
+  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'real_yoy', 'share_nominal', 'contrib_yoy'],
     (r) => (r.code === 800 ? 'gdp' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
   J.drawing('g-ind-table', () => table('g-ind-table', 'industry_latest', ['component', 'real_qoq', 'real_yoy', 'share_nominal', 'contrib_yoy'],
     (r) => (r.code === 99003 ? 'gdp' : '')));

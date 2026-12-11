@@ -125,6 +125,9 @@
 
   <section class="jg-page" id="gdp" role="tabpanel" hidden="">
     <section class="jg-tiles" id="g-headline" aria-label="Headline GDP figures">
+<div class="jg-card jg-tile"><div class="lbl">Nominal GDP<br>Rp trn, <span data-source="gdp_latest" data-field="ngdp_year" data-row="0" data-draw="g-tile-y">—</span></div>
+<div class="val"><span data-source="gdp_latest" data-field="ngdp" data-row="0" class="dash-skeleton" data-draw="g-tile-n">—</span></div>
+<div class="sub"><span data-source="gdp_latest" data-field="ngdp_base_year" data-row="0" data-draw="g-tile-y">—</span>: <span data-source="gdp_latest" data-field="ngdp_base" data-row="0" data-draw="g-tile-n">—</span><br>10-year CAGR <span data-source="gdp_latest" data-field="ngdp_cagr" data-row="0" data-draw="g-tile">—</span>%</div></div>
 <div class="jg-card jg-tile"><div class="lbl">Nominal GDP per capita<br>US$, <span data-source="gdp_latest" data-field="pc_year" data-row="0" data-draw="g-tile-y">—</span></div>
 <div class="val"><span data-source="gdp_latest" data-field="pc_usd" data-row="0" class="dash-skeleton" data-draw="g-tile-n">—</span></div>
 <div class="sub">last year <span data-source="gdp_latest" data-field="pc_usd_prev" data-row="0" data-draw="g-tile-n">—</span></div></div>
@@ -209,10 +212,7 @@
 <table id="g-comp-table" data-source="components_latest" data-row-key="code">
 <thead><tr>
 <th data-field="component">Component</th>
-<th data-field="real_level_trn">Real level, Rp trn</th>
-<th data-field="real_qoq" class="hide-narrow">Real q/q</th>
 <th data-field="real_yoy">Real y/y</th>
-<th data-field="deflator_yoy" class="hide-narrow">Deflator y/y</th>
 <th data-field="share_nominal" class="hide-narrow">Share of nominal GDP</th>
 <th data-field="contrib_yoy">Contrib. y/y</th>
 </tr></thead>
