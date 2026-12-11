@@ -263,7 +263,7 @@
       });
       svg.append('g').selectAll('circle').data(s.rows.filter((r) => r.f)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 3)
         .attr('fill', 'var(--color-panel, #fff)').attr('stroke', s.color).attr('stroke-width', 1.5);
-      if ((o.q || o.a) && bw >= 14) svg.append('g').selectAll('circle').data(s.rows.filter((r) => !r.h && !r.f)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
+      if ((o.q || o.a) && bw >= 14 && !s.nodots) svg.append('g').selectAll('circle').data(s.rows.filter((r) => !r.h && !r.f)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
       // a part-year point (year to date): a solid marker like the other years (hollow markers are for forecasts only)
       svg.append('g').selectAll('circle').data(s.rows.filter((r) => r.h)).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
     });

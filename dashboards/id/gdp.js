@@ -280,12 +280,21 @@ dash.calc('industry_latest', {
   }
 
   // Chart 5, annual GDP level: years BPS has published in full (the year in progress is left out).
+  // Real view: a pre-Covid trend (calculated), dashed: the 2019 level carried forward at the average annual growth of
+  // 2014-2019 (compound: (level 2019 / level 2014)^(1/5) - 1, 5.0%), to the last year shown.
   function levelChart() {
     const rows = annual('g-level', false); if (!rows) return;
     const real = J.state.gLevel === 'real';
-    J.chart('g-level', { unit: real ? "Rp '000 trn, 2010 prices" : "Rp '000 trn", a: true, aria: 'GDP level, Rp thousand trillion a year', series: [
-      { key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: RED, dec: 1, nolegend: true,  // one line: the title says which
-        rows: rows(800, real ? 'real_level' : 'nominal_level').map((r) => ({ date: r.date, v: r.v / 1e6 })) }] });
+    const main = rows(800, real ? 'real_level' : 'nominal_level').map((r) => ({ date: r.date, v: r.v / 1e6 }));
+    const series = [{ key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: RED, dec: 1, nolegend: true, rows: main }];  // the title says which
+    const at = (y) => main.find((r) => r.date.startsWith(String(y)) && !r.h);
+    const b0 = at(2014), b1 = at(2019);
+    if (real && b0 && b1) {
+      const g = Math.pow(b1.v / b0.v, 1 / 5), last = +main.filter((r) => !r.h).slice(-1)[0].date.slice(0, 4);
+      const tr = []; for (let y = 2019; y <= last; y++) tr.push({ date: `${y}-01-01`, v: b1.v * Math.pow(g, y - 2019) });
+      series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec: 1, nolegend: true, nodots: true, rows: tr });
+    }
+    J.chart('g-level', { unit: real ? "Rp '000 trn, 2010 prices" : "Rp '000 trn", a: true, aria: 'GDP level, Rp thousand trillion a year', series });
   }
 
   // Charts 3 and 4, quarterly: BPS's quarterly figures, from Q1 2015 on opening (the slider goes back to 2010).
