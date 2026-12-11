@@ -6,7 +6,7 @@
       thousand; the release: Rp83.7 million).
   US$: table 7 (PDB Per Kapita Indonesia) of BPS's annual GDP press release each February ("Ekonomi Indonesia Tahun ...
       Tumbuh ..." / "... Triwulan IV ..."): current-price GDP per capita in US$ for the latest three years; the newest
-      release gives each year's figure. Releases from Feb 2022 on are found by keyword; the US$ series starts in 2019.
+      release gives each year's figure. Releases are found by keyword, and by release year for Feb 2016 to Feb 2021.
       Release texts kept in raw/id/gdp_pc/ so later runs download only new releases.
 
 Writes data/id/gdp/id_gdp_pc.csv (year, rp_current, rp_constant, usd, usd_release) and data/id/gdp_pc/long.csv,
@@ -30,7 +30,7 @@ CSV = DATA / "id" / "gdp" / "id_gdp_pc.csv"
 RAWDIR = RAW / "id" / "gdp_pc"
 SOURCE = "BPS-Statistics Indonesia (WebAPI variable 288; annual GDP press release, table 7)"
 VAR = 288
-TITLE = re.compile(r"(?i)ekonomi indonesia (tahun|triwulan iv)|pertumbuhan ekonomi indonesia tahun")
+TITLE = re.compile(r"(?i)ekonomi indonesia (tahun|triwulan iv|20\d\d )|pertumbuhan ekonomi indonesia (tahun|triwulan iv)")
 
 
 def _num(tok):
@@ -73,8 +73,17 @@ def usd_table(text):
 def usd_rows(warnings):
     RAWDIR.mkdir(parents=True, exist_ok=True)
     rel = {}
-    for kw in ("ekonomi indonesia tahun", "pertumbuhan ekonomi indonesia", "produk domestik bruto"):
-        for r in bps.rows(f"list/model/pressrelease/domain/0000/lang/ind/keyword/{kw.replace(' ', '%20')}"):
+    paths = [f"list/model/pressrelease/domain/0000/lang/ind/keyword/{kw.replace(' ', '%20')}"
+             for kw in ("ekonomi indonesia tahun", "ekonomi indonesia", "pertumbuhan ekonomi indonesia", "produk domestik bruto")]
+    # releases Feb 2016 to Feb 2021 (US$ for 2013-2020), listed by release year; titles then were "Ekonomi Indonesia 2017 Tumbuh ..."
+    paths += [f"list/model/pressrelease/domain/0000/lang/ind/year/{y}/keyword/ekonomi%20indonesia" for y in range(2016, 2022)]
+    for path in paths:
+        try:
+            found = bps.rows(path)
+        except RuntimeError as e:
+            warnings.append(f"press-release list not read: {str(e)[:160]}")
+            continue
+        for r in found:
             if TITLE.search(r.get("title") or "") and (r.get("rl_date") or "")[5:7] in ("01", "02", "03"):
                 rel[r.get("brs_id")] = r
     out = {}
