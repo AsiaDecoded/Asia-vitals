@@ -802,6 +802,7 @@ unemp,Unemployment rate,%,pct,down,1,M,2026-06-01,3.0,,DOSM,published
 unemp,Unemployment rate,%,pct,down,1,M,2026-07-01,3.0,,DOSM,published
 unemp,Unemployment rate,%,pct,down,1,M,2026-08-01,2.9,,DOSM,published
 unemp,Unemployment rate,%,pct,down,1,M,2026-09-01,2.9,,DOSM,published
+unemp,Unemployment rate,%,pct,down,1,M,2026-10-01,3.0,,DOSM,published
 cpi,CPI,% y/y,yoy,none,1,M,1981-01-01,8.2,,DOSM,published
 cpi,CPI,% y/y,yoy,none,1,M,1981-02-01,8.9,,DOSM,published
 cpi,CPI,% y/y,yoy,none,1,M,1981-03-01,9.9,,DOSM,published
@@ -3579,7 +3580,7 @@ klci,FBM KLCI,Index,level,up,0,M,2026-08-01,1725.88,as of 2026-08-28,CNBC,publis
 klci,FBM KLCI,Index,level,up,0,M,2026-09-01,1651.17,as of 2026-09-30,CNBC,published
 klci,FBM KLCI,Index,level,up,0,M,2026-10-01,1615.6,as of 2026-10-30,CNBC,published
 klci,FBM KLCI,Index,level,up,0,M,2026-11-01,1609.4,as of 2026-11-30,CNBC,published
-klci,FBM KLCI,Index,level,up,0,M,2026-12-01,1582.41,as of 2026-12-04,CNBC,published
+klci,FBM KLCI,Index,level,up,0,M,2026-12-01,1536.48,as of 2026-12-10,CNBC,published
 y10,10-year government bond yield,%,pct,none,2,M,2006-09-01,4.17,as of 2006-09-29,BNM,published
 y10,10-year government bond yield,%,pct,none,2,M,2006-10-01,3.95,as of 2006-10-31,BNM,published
 y10,10-year government bond yield,%,pct,none,2,M,2006-11-01,3.78,as of 2006-11-30,BNM,published
@@ -4267,7 +4268,7 @@ ust10,10-year US Treasury yield,%,pct,none,2,M,2026-08-01,4.75,as of 2026-08-31,
 ust10,10-year US Treasury yield,%,pct,none,2,M,2026-09-01,5.29,as of 2026-09-30,US Treasury,published
 ust10,10-year US Treasury yield,%,pct,none,2,M,2026-10-01,4.94,as of 2026-10-30,US Treasury,published
 ust10,10-year US Treasury yield,%,pct,none,2,M,2026-11-01,4.93,as of 2026-11-30,US Treasury,published
-ust10,10-year US Treasury yield,%,pct,none,2,M,2026-12-01,4.92,as of 2026-12-09,US Treasury,published
+ust10,10-year US Treasury yield,%,pct,none,2,M,2026-12-01,4.93,as of 2026-12-10,US Treasury,published
 usdmyr,Ringgit per US$,RM,level,none,2,M,1971-01-01,3.0647,as of 1971-01-29,BIS,published
 usdmyr,Ringgit per US$,RM,level,none,2,M,1971-02-01,3.0662,as of 1971-02-26,BIS,published
 usdmyr,Ringgit per US$,RM,level,none,2,M,1971-03-01,3.0678,as of 1971-03-31,BIS,published
@@ -4939,4 +4940,4 @@ usdmyr,Ringgit per US$,RM,level,none,2,M,2026-08-01,4.026,as of 2026-08-31,BIS,p
 usdmyr,Ringgit per US$,RM,level,none,2,M,2026-09-01,4.078,as of 2026-09-30,BIS,published
 usdmyr,Ringgit per US$,RM,level,none,2,M,2026-10-01,4.057,as of 2026-10-30,BIS,published
 usdmyr,Ringgit per US$,RM,level,none,2,M,2026-11-01,4.125,as of 2026-11-30,BIS,published
-usdmyr,Ringgit per US$,RM,level,none,2,M,2026-12-01,4.133,as of 2026-12-01,BIS,published
+usdmyr,Ringgit per US$,RM,level,none,2,M,2026-12-01,4.1425,as of 2026-12-08,BIS,published

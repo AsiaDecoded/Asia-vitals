@@ -1,12 +1,12 @@
 {
- "code": "X2026-12-01",
- "label": "BIS daily to 2026-12-01",
- "latest_date": "2026-12-01",
+ "code": "X2026-12-08",
+ "label": "BIS daily to 2026-12-08",
+ "latest_date": "2026-12-08",
  "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.ID.IDR.A?format=csv",
- "processed_at": "2026-12-04T01:18:40Z",
- "rows": 10706,
+ "processed_at": "2026-12-11T04:43:43Z",
+ "rows": 10711,
  "warnings": [],
- "fingerprint": "f90ce4c059b2d309",
+ "fingerprint": "2856b72eac730b70",
  "long_rows": 1438,
  "history": [
   {
@@ -32,6 +32,10 @@
   {
    "code": "X2026-12-01",
    "processed_at": "2026-12-04T01:18:40Z"
+  },
+  {
+   "code": "X2026-12-08",
+   "processed_at": "2026-12-11T04:43:43Z"
   }
  ]
 }

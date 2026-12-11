@@ -1,11 +1,11 @@
 {
- "code": "T235b8256",
+ "code": "T6e52c45d",
  "label": "Asia manufacturing: production HK IN JP KR MY PH SG TH TW VN; GVA CN HK ID IN JP KR MY PH SG TH TW VN",
  "economies": "HK IN JP KR MY PH SG TH TW VN",
- "processed_at": "2026-12-09T12:45:38Z",
- "rows": 12967,
+ "processed_at": "2026-12-11T05:32:14Z",
+ "rows": 12977,
  "warnings": [],
- "fingerprint": "235b82567dc1c37b",
+ "fingerprint": "6e52c45d4f9a111d",
  "history": [
   {
    "code": "Tee5fc706",
@@ -106,6 +106,10 @@
   {
    "code": "T235b8256",
    "processed_at": "2026-12-09T12:45:38Z"
+  },
+  {
+   "code": "T6e52c45d",
+   "processed_at": "2026-12-11T05:32:14Z"
   }
  ]
 }

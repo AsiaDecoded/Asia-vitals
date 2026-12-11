@@ -1,16 +1,16 @@
 {
- "code": "X2026-12-01",
- "label": "BIS daily to 2026-12-01",
- "latest_date": "2026-12-01",
+ "code": "X2026-12-08",
+ "label": "BIS daily to 2026-12-08",
+ "latest_date": "2026-12-08",
  "currency": "THB",
  "unit": "Thai baht per US dollar",
  "first_date": "1981-01-02",
  "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.TH.THB.A?format=csv",
- "processed_at": "2026-12-04T01:20:55Z",
- "rows": 11588,
+ "processed_at": "2026-12-11T04:48:26Z",
+ "rows": 11593,
  "warnings": [],
- "fingerprint": "e07261d4350af226",
- "long_rows": 11588,
+ "fingerprint": "04a6e49cdfbbcacb",
+ "long_rows": 11593,
  "history": [
   {
    "code": "X2026-10-27",
@@ -35,6 +35,10 @@
   {
    "code": "X2026-12-01",
    "processed_at": "2026-12-04T01:20:55Z"
+  },
+  {
+   "code": "X2026-12-08",
+   "processed_at": "2026-12-11T04:48:26Z"
   }
  ]
 }

@@ -1,12 +1,12 @@
 [
  {
-  "code": "X2026-12-01",
-  "label": "BIS daily to 2026-12-01",
-  "latest_date": "2026-12-01",
+  "code": "X2026-12-08",
+  "label": "BIS daily to 2026-12-08",
+  "latest_date": "2026-12-08",
   "currency": "PHP",
   "unit": "Philippine peso per US dollar",
   "first_date": "1978-01-03",
   "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.PH.PHP.A?format=csv",
-  "processed_at": "2026-12-04T01:21:11Z"
+  "processed_at": "2026-12-11T04:49:32Z"
  }
 ]

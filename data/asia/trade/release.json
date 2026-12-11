@@ -1,9 +1,9 @@
 {
- "code": "R98d50cde96",
- "label": "452 of 627 CEIC series filled",
+ "code": "Rcb6b52a313",
+ "label": "453 of 627 CEIC series filled",
  "source": "core.asia_trade",
- "processed_at": "2026-12-10T15:28:39Z",
- "rows": 238022,
+ "processed_at": "2026-12-11T05:32:17Z",
+ "rows": 238130,
  "warnings": [],
  "history": [
   {
@@ -181,6 +181,10 @@
   {
    "code": "R98d50cde96",
    "processed_at": "2026-12-10T15:28:39Z"
+  },
+  {
+   "code": "Rcb6b52a313",
+   "processed_at": "2026-12-11T05:32:17Z"
   }
  ]
 }

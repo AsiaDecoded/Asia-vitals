@@ -31,7 +31,7 @@
  "version": 3,
  "table": "UN Comtrade data/v1/get/C/A/HS",
  "eu_missing_latest_year": {},
- "processed_at": "2026-12-10T15:27:39Z",
+ "processed_at": "2026-12-11T05:31:26Z",
  "rows": 17108,
  "warnings": [],
  "history": [
@@ -41,7 +41,7 @@
   },
   {
    "code": "A2026-12-03",
-   "processed_at": "2026-12-10T15:27:39Z"
+   "processed_at": "2026-12-11T05:31:26Z"
   }
  ]
 }

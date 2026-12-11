@@ -1,16 +1,16 @@
 {
- "code": "X2026-12-01",
- "label": "BIS daily to 2026-12-01",
- "latest_date": "2026-12-01",
+ "code": "X2026-12-08",
+ "label": "BIS daily to 2026-12-08",
+ "latest_date": "2026-12-08",
  "currency": "SGD",
  "unit": "Singapore dollar per US dollar",
  "first_date": "1981-01-02",
  "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.SG.SGD.A?format=csv",
- "processed_at": "2026-12-04T01:21:09Z",
- "rows": 11668,
+ "processed_at": "2026-12-11T04:49:30Z",
+ "rows": 11673,
  "warnings": [],
- "fingerprint": "e7190d2651b18ddf",
- "long_rows": 11668,
+ "fingerprint": "93c88a79ab5cc563",
+ "long_rows": 11673,
  "history": [
   {
    "code": "X2026-10-27",
@@ -35,6 +35,10 @@
   {
    "code": "X2026-12-01",
    "processed_at": "2026-12-04T01:21:09Z"
+  },
+  {
+   "code": "X2026-12-08",
+   "processed_at": "2026-12-11T04:49:30Z"
   }
  ]
 }

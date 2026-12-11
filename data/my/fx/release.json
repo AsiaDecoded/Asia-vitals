@@ -1,16 +1,16 @@
 {
- "code": "X2026-12-01",
- "label": "BIS daily to 2026-12-01",
- "latest_date": "2026-12-01",
+ "code": "X2026-12-08",
+ "label": "BIS daily to 2026-12-08",
+ "latest_date": "2026-12-08",
  "currency": "MYR",
  "unit": "Malaysian ringgit per US dollar",
  "first_date": "1971-01-04",
  "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.MY.MYR.A?format=csv",
- "processed_at": "2026-12-04T01:20:58Z",
- "rows": 14147,
+ "processed_at": "2026-12-11T04:49:07Z",
+ "rows": 14152,
  "warnings": [],
- "fingerprint": "537d079ae5e53a57",
- "long_rows": 14147,
+ "fingerprint": "a23029ba4dd68459",
+ "long_rows": 14152,
  "history": [
   {
    "code": "X2026-10-27",
@@ -35,6 +35,10 @@
   {
    "code": "X2026-12-01",
    "processed_at": "2026-12-04T01:20:58Z"
+  },
+  {
+   "code": "X2026-12-08",
+   "processed_at": "2026-12-11T04:49:07Z"
   }
  ]
 }

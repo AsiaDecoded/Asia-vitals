@@ -1,12 +1,12 @@
 [
  {
-  "code": "X2026-12-01",
-  "label": "BIS daily to 2026-12-01",
-  "latest_date": "2026-12-01",
+  "code": "X2026-12-08",
+  "label": "BIS daily to 2026-12-08",
+  "latest_date": "2026-12-08",
   "currency": "HKD",
   "unit": "Hong Kong dollar per US dollar",
   "first_date": "1981-01-02",
   "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.HK.HKD.A?format=csv",
-  "processed_at": "2026-12-04T01:20:35Z"
+  "processed_at": "2026-12-11T04:47:32Z"
  }
 ]
