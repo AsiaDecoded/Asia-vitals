@@ -448,34 +448,40 @@
 <div class="jg-cardhead ad-titlerow">
 <div><h2>Indonesia GDP growth</h2></div>
         
-<div class="ad-tr"><div class="jg-seg" id="g-growth-seg" role="group" aria-label="Growth basis">
-<button data-g="yoy" aria-pressed="true">y/y</button><button data-g="qoq" aria-pressed="false">q/q</button>
+<div class="ad-tr"><div class="jg-seg" id="g-growth-seg" role="group" aria-label="Frequency">
+<button data-g="Q" aria-pressed="true">Quarterly</button><button data-g="A" aria-pressed="false">Annual</button>
 </div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
 <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-growth-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart" id="g-growth-chart" data-source="gdp_series" data-draw="g-growth-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="jg-chart" id="g-growth-chart" data-source="gdp_series id_gdp_annual id_gdp" data-draw="g-growth-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
     </section>
-<section class="jg-card ad-hasx" id="g-comp" data-start="2015-01-01">
-<div class="jg-cardhead ad-titlerow">
-<div><h2>Indonesia GDP components, real growth</h2></div>
-<div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-comp-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart" id="g-comp-chart" data-source="id_gdp" data-draw="g-comp-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<section class="jg-card ad-hasx" id="g-deflator" data-start="2011-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia GDP deflator</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-deflator-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart small" id="g-deflator-chart" data-source="gdp_series" data-draw="g-deflator-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
     </div>
 
-    <section class="jg-card ad-hasx" id="g-contrib" data-start="2015-01-01">
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="g-comp" data-start="2010-01-01">
+<div class="jg-cardhead ad-titlerow">
+<div><h2>Indonesia GDP components, real growth</h2></div>
+<div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-comp-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="g-comp-chart" data-source="id_gdp_annual id_gdp" data-draw="g-comp-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    <section class="jg-card ad-hasx" id="g-contrib" data-start="2010-01-01">
 <div class="jg-cardhead ad-titlerow">
 <div><h2>Indonesia contributions to real GDP growth</h2></div>
         
-<div class="ad-tr"><div class="jg-seg" id="g-contrib-seg" role="group" aria-label="Contribution basis">
-<button data-c="yoy" aria-pressed="true">y/y</button><button data-c="qoq" aria-pressed="false">q/q</button>
-</div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
 <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-contrib-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart" id="g-contrib-chart" data-source="id_gdp" data-draw="g-contrib-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="jg-chart" id="g-contrib-chart" data-source="id_gdp_annual id_gdp" data-draw="g-contrib-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
     </section>
+    </div>
 
     <div class="jg-grid">
 <section class="jg-card ad-hasx" id="g-level" data-start="2010-01-01">
@@ -486,13 +492,7 @@
 <button data-b="real" aria-pressed="true">Real</button><button data-b="nominal" aria-pressed="false">Nominal</button>
 </div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
 <div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-level-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart small" id="g-level-chart" data-source="gdp_series" data-draw="g-level-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
-<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
-</section>
-<section class="jg-card ad-hasx" id="g-deflator" data-start="2011-01-01">
-<div class="jg-cardhead ad-titlerow"><h2>Indonesia GDP deflator</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-deflator-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart small" id="g-deflator-chart" data-source="gdp_series" data-draw="g-deflator-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="jg-chart small" id="g-level-chart" data-source="id_gdp_annual" data-draw="g-level-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
     </div>
@@ -537,13 +537,13 @@
 
     <section class="jg-card ad-notes" id="g-notes">
 <h2>Chart notes</h2>
-<p class="jg-foot">All figures are BPS’s, as published: nothing is calculated, linked or seasonally adjusted. GDP is the 2010 series (2010 constant prices), from Q1 2010. BPS publishes no seasonally adjusted GDP, so q/q rates move with the seasons (Q1 is usually negative). The latest three years are preliminary and BPS revises them.</p>
+<p class="jg-foot">All figures are BPS’s, as published, except nominal GDP growth in chart 1 (calculated); nothing is linked or seasonally adjusted. GDP is the 2010 series (2010 constant prices), from Q1 2010 (quarterly) and 2010 (annual). BPS publishes no seasonally adjusted GDP. The latest three years are preliminary and BPS revises them. Annual charts: the year in progress, labelled YTD, is BPS’s year-to-date figure (c-to-c: the quarters published so far against the same quarters a year earlier).</p>
 <ol>
-<li><b>Chart 1, Indonesia GDP growth:</b> real GDP, % y/y (bars) and year to date against the same period a year earlier (c-to-c, line); the q/q tab shows % q/q on the original series.</li>
-<li><b>Chart 2, Indonesia GDP components, real growth:</b> % y/y at 2010 prices, as published by BPS (laju pertumbuhan), for GDP, household consumption, government consumption, gross fixed capital formation (fixed investment), and exports and imports of goods and services. Not seasonally adjusted. Untick a series in the legend to hide it; the axis rescales. Change in inventories and the statistical discrepancy have no published growth rate.</li>
-<li><b>Chart 3, Indonesia contributions to real GDP growth:</b> BPS’s sources of growth (sumber pertumbuhan) by expenditure, ppt, and real GDP growth (line). BPS publishes imports’ contribution as a positive number when imports grow; GDP subtracts imports, so the chart draws it with the sign reversed (the tooltip shows BPS’s figure). Exports and imports are not netted. BPS publishes no contribution for change in inventories or the statistical discrepancy, so the bars do not add up to GDP growth; the gap is those two items.</li>
-<li><b>Chart 4, Indonesia GDP level:</b> quarterly GDP, Rp trillion, at 2010 prices (real) or current prices (nominal), not seasonally adjusted.</li>
-<li><b>Chart 5, Indonesia GDP deflator:</b> BPS’s implicit GDP deflator growth (laju implisit), % y/y.</li>
+<li><b>Chart 1, Indonesia GDP growth:</b> % y/y, quarterly or annual. Real GDP: BPS’s growth at 2010 prices, as published (annual 2013–2017: BPS’s sources-of-growth total, which is GDP growth). Nominal GDP (calculated): GDP at current prices against the same period a year earlier; YTD: the quarters published so far against the same quarters a year earlier. GDP deflator: BPS’s implicit deflator growth (laju implisit), quarterly from 2011, annual from 2018; none for the year in progress.</li>
+<li><b>Chart 2, Indonesia GDP deflator:</b> BPS’s implicit GDP deflator growth (laju implisit), quarterly, % y/y.</li>
+<li><b>Chart 3, Indonesia GDP components, real growth:</b> annual, % y/y at 2010 prices, as published by BPS (laju pertumbuhan), for GDP, household consumption, government consumption, gross fixed capital formation (fixed investment), and exports and imports of goods and services. BPS publishes no annual growth rates for 2013–2017; for GDP those years show BPS’s published sources-of-growth total, which is GDP growth, and the components are blank. Change in inventories and the statistical discrepancy have no published growth rate.</li>
+<li><b>Chart 4, Indonesia contributions to real GDP growth:</b> annual, BPS’s sources of growth (sumber pertumbuhan) by expenditure, ppt, and real GDP growth (line). BPS publishes imports’ contribution as a positive number when imports grow; GDP subtracts imports, so the chart draws it with the sign reversed. Exports and imports are not netted. BPS publishes no contribution for change in inventories or the statistical discrepancy, so the bars do not add up to GDP growth; the gap is those two items.</li>
+<li><b>Chart 5, Indonesia GDP level:</b> annual GDP, Rp thousand trillion (Rp trillion ÷ 1,000), at 2010 prices (real) or current prices (nominal), for years BPS has published in full.</li>
 <li><b>Table 1, Indonesia GDP by expenditure:</b> latest quarter: level at 2010 prices, real growth, deflator growth, share of nominal GDP and contribution to GDP y/y, as published. Imports’ contribution is BPS’s figure (subtract it). Components do not add up to GDP at 2010 prices only through the statistical discrepancy.</li>
 <li><b>Table 2, Indonesia GDP by industry:</b> the 17 industry categories (KBLI 2009), taxes less subsidies on products and GDP: real growth, share of nominal GDP and contribution to GDP y/y.</li>
 </ol>

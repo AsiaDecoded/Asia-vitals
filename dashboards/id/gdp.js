@@ -1,5 +1,6 @@
-// GDP tab: BPS quarterly GDP, 2010 series, as published (id_gdp_bps in AsiaDecoded/asia-vitals).
-//   id_gdp: expenditure side, levels, growth, deflator growth, shares and contributions (sources of growth).
+// GDP tab: BPS GDP, 2010 series, as published (id_gdp_bps in AsiaDecoded/asia-vitals).
+//   id_gdp: quarterly, expenditure side, levels, growth, deflator growth, shares and contributions (sources of growth).
+//   id_gdp_annual: the same, annual (charts 3-5); the year in progress comes from id_gdp's year-to-date (c-to-c) figures.
 //   id_gdp_industry: production side, same measures by industry.
 // BPS publishes no seasonally adjusted GDP: q/q rates are on the original series.
 
@@ -71,7 +72,7 @@ dash.calc('industry_latest', {
 
 (() => {
   const J = window.JG;
-  J.state.gGrowth = 'yoy'; J.state.gLevel = 'real'; J.state.gContrib = 'yoy';
+  J.state.gGrowth = 'Q'; J.state.gLevel = 'real';
   const seg = (id, key, attr) => {
     const el = document.getElementById(id); if (!el) return;
     el.addEventListener('click', (e) => {
@@ -83,7 +84,6 @@ dash.calc('industry_latest', {
   };
   seg('g-growth-seg', 'gGrowth', 'g');
   seg('g-level-seg', 'gLevel', 'b');
-  seg('g-contrib-seg', 'gContrib', 'c');
 
   // Contribution stack: BPS's sources of growth by expenditure. Imports are published as their own
   // contribution (positive when imports grow); GDP subtracts them, so they are drawn below zero when positive.
@@ -129,17 +129,45 @@ dash.calc('industry_latest', {
   });
   J.drawing('g-tk-c', (el) => { const r = gComp(Number(el.dataset.code)); el.textContent = r && r.contrib_yoy != null ? J.f1(r.contrib_yoy) : '—'; });
 
+  // Chart 1, % y/y, quarterly or annual: real GDP (BPS's growth at 2010 prices), nominal GDP (calculated from GDP at
+  // current prices) and the GDP deflator (BPS's implicit deflator growth), all lines. Annual: BPS's annual figures (GDP
+  // growth 2013-2017 from its sources-of-growth total, which is GDP growth; deflator from 2018, as published); the year in
+  // progress (YTD) is BPS's year-to-date real growth and nominal GDP for the quarters so far against the same quarters a
+  // year earlier (calculated); no deflator figure for it (BPS publishes none).
   function growthChart() {
-    const D = dash.data('gdp_series');
-    if (!gReady('g-growth', D)) return;
-    const yoy = J.state.gGrowth === 'yoy';
-    J.chart('g-growth', { unit: yoy ? '% y/y' : '% q/q', zero: true, q: true, aria: 'Real GDP growth', series: [
-      { key: 'g', name: yoy ? 'GDP y/y' : 'GDP q/q, not seasonally adjusted', color: BLUE, bar: true, suf: '%', rows: pts(D.data, 'real_' + J.state.gGrowth) }]
-      .concat(yoy ? [{ key: 'ctc', name: 'GDP year to date', color: RED, top: true, suf: '%', rows: pts(D.data, 'real_ctc') }] : []) });
+    const A = J.state.gGrowth === 'A';
+    J.state.annual['g-growth'] = A;
+    const nom = (lv, back) => [...lv.keys()].filter((d) => lv.has(back(d))).map((d) => ({ date: d, v: (lv.get(d) / lv.get(back(d)) - 1) * 100 }));
+    const back = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
+    let real, nominal, defl;
+    if (!A) {
+      const D = dash.data('gdp_series');
+      if (!gReady('g-growth', D)) return;
+      real = pts(D.data, 'real_yoy'); defl = pts(D.data, 'deflator_yoy');
+      nominal = nom(new Map(D.data.filter((r) => r.nominal_level != null).map((r) => [r.date, r.nominal_level])), back).sort(byDate);
+    } else {
+      const rows = annual('g-growth', true); if (!rows) return;
+      real = rows(800, ['real_yoy', 'contrib_yoy'], 'real_ctc'); defl = rows(800, 'deflator_yoy', null);
+      const lv = new Map(rows(800, 'nominal_level', null).map((r) => [r.date, r.v]));
+      nominal = nom(lv, back);
+      // year in progress: nominal GDP for the quarters published so far against the same quarters a year earlier
+      const Q = dash.data('id_gdp').data.filter((r) => +r.code === 800 && gnum(r.nominal_level) != null);
+      const last = Q.reduce((m, r) => (r.date > m ? r.date : m), ''), y = last.slice(0, 4), q = Math.floor((+last.slice(5, 7) - 1) / 3) + 1;
+      if (y && !lv.has(`${y}-01-01`)) {
+        const sum = (yr) => Q.filter((r) => r.date.slice(0, 4) === String(yr) && r.date <= `${yr}${last.slice(4)}`).reduce((t, r) => t + gnum(r.nominal_level), 0);
+        const prev = sum(+y - 1);
+        if (prev) nominal.push({ date: `${y}-01-01`, v: (sum(y) / prev - 1) * 100, h: true, t: `Q1–Q${q} ${y}` });
+      }
+      nominal.sort(byDate);
+    }
+    J.chart('g-growth', { unit: '% y/y', zero: true, q: !A, a: A, aria: `GDP growth, ${A ? 'annual' : 'quarterly'}`, series: [
+      { key: 'real', name: 'Real GDP', color: BLUE, suf: '%', rows: real },
+      { key: 'nom', name: 'Nominal GDP', color: RED, suf: '%', rows: nominal },
+      { key: 'defl', name: 'GDP deflator', color: '#FFC000', suf: '%', rows: defl }] });
   }
 
   // Charts on the house frame (J.chart, defined in external.js): tick-box legend, unit label above the y-axis, axis
-  // lines and tick marks, hover "Name: value" for the bar or line under the pointer. Quarterly data.
+  // lines and tick marks, hover "Name: value" for the bar or line under the pointer.
   const BLUE = '#0C84FF', RED = '#BD1B21';
   const pts = (rows, f, g) => rows.filter((r) => r[f] != null).map((r) => ({ date: r.date, v: g ? g(r[f]) : r[f] }));
   const gReady = (id, D) => {
@@ -148,13 +176,35 @@ dash.calc('industry_latest', {
     if (D.status !== 'ok') { box.replaceChildren(); return false; }
     return true;
   };
+  const byDate = (a, b) => (a.date < b.date ? -1 : 1);
+  J.state.annual = J.state.annual || {};
+  // Annual charts: BPS's annual figures, plus the year in progress from the latest quarter's year-to-date (c-to-c)
+  // figure, labelled YTD (hover: the quarters it covers). Returns { rows(code, annualField, ytdField, sign) } or null.
+  function annual(id, needYtd) {
+    const A = dash.data('id_gdp_annual'), Q = dash.data('id_gdp');
+    if (!gReady(id, A) || (needYtd && !gReady(id, Q))) return null;
+    J.state.annual[id] = true;
+    const years = new Set(A.data.map((r) => r.date.slice(0, 4)));
+    const last = needYtd ? Q.data.reduce((m, r) => (r.date > m ? r.date : m), '') : '';
+    const y = last.slice(0, 4), q = Math.floor((+last.slice(5, 7) - 1) / 3) + 1;
+    const open = needYtd && y && !years.has(y);
+    // fa: the annual field, or a list of fields tried in order
+    return (code, fa, fq, sign = 1) => {
+      const fs = [].concat(fa), val = (r) => fs.map((f) => gnum(r[f])).find((v) => v != null);
+      const out = A.data.filter((r) => +r.code === code && val(r) != null).map((r) => ({ date: r.date, v: val(r) * sign }));
+      const r = open && Q.data.find((x) => x.date === last && +x.code === code);
+      if (r && fq && gnum(r[fq]) != null) out.push({ date: `${y}-01-01`, v: gnum(r[fq]) * sign, h: true, t: `Q1–Q${q} ${y}` });
+      return out.sort(byDate);
+    };
+  }
 
+  // Chart 5, annual GDP level: years BPS has published in full (the year in progress is left out).
   function levelChart() {
-    const D = dash.data('gdp_series');
-    if (!gReady('g-level', D)) return;
+    const rows = annual('g-level', false); if (!rows) return;
     const real = J.state.gLevel === 'real';
-    J.chart('g-level', { unit: real ? 'Rp trn, 2010 prices' : 'Rp trn', q: true, aria: 'GDP level, Rp trillion a quarter', series: [
-      { key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: real ? BLUE : RED, dec: 0, rows: pts(D.data, (real ? 'real' : 'nominal') + '_level', (v) => v / 1000) }] });
+    J.chart('g-level', { unit: real ? "Rp '000 trn, 2010 prices" : "Rp '000 trn", a: true, aria: 'GDP level, Rp thousand trillion a year', series: [
+      { key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: real ? BLUE : RED, dec: 1,
+        rows: rows(800, real ? 'real_level' : 'nominal_level').map((r) => ({ date: r.date, v: r.v / 1e6 })) }] });
   }
 
   function deflatorChart() {
@@ -164,22 +214,29 @@ dash.calc('industry_latest', {
       { key: 'd', name: 'GDP deflator', color: BLUE, suf: '%', rows: pts(D.data, 'deflator_yoy') }] });
   }
 
+  // Chart 4, annual contributions: BPS's sources of growth, ppt; imports drawn with the sign reversed.
   function contribChart() {
-    const D = dash.data('id_gdp');
-    if (!gReady('g-contrib', D)) return;
-    const k = 'contrib_' + J.state.gContrib, gk = 'real_' + J.state.gContrib, lab = J.state.gContrib === 'qoq' ? 'q/q' : 'y/y';
-    const by = new Map(PARTS.map((p) => [p.code, []])), gdp = [];
-    D.data.forEach((r) => {
-      const c = Number(r.code);
-      if (c === 800) { const v = gnum(r[gk]); if (v != null) gdp.push({ date: r.date, v }); }
-      const p = PARTS.find((q) => q.code === c), v = p ? gnum(r[k]) : null;
-      if (v != null) by.get(c).push({ date: r.date, v: v * (p.sign || 1) });
-    });
-    const byDate = (a, b) => (a.date < b.date ? -1 : 1);
-    const have = new Set(by.get(100).map((r) => r.date));      // quarters with BPS's sources of growth
-    J.chart('g-contrib', { unit: 'ppt', zero: true, q: true, aria: `Contributions to real GDP growth, ${lab}`, series: [
-      { key: 'gdp', name: `GDP ${lab}`, color: RED, top: true, suf: '%', rows: gdp.filter((r) => have.has(r.date)).sort(byDate) }]
-      .concat(PARTS.slice().reverse().map((p) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: by.get(p.code).sort(byDate) }))) });
+    const rows = annual('g-contrib', true); if (!rows) return;
+    const parts = PARTS.map((p) => ({ p, r: rows(p.code, 'contrib_yoy', 'contrib_ctc', p.sign || 1) }));
+    const have = new Set(parts[0].r.map((r) => r.date));      // years with BPS's sources of growth
+    J.chart('g-contrib', { unit: 'ppt', zero: true, a: true, aria: 'Contributions to real GDP growth, annual', series: [
+      { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: rows(800, ['real_yoy', 'contrib_yoy'], 'real_ctc').filter((r) => have.has(r.date)) }]
+      .concat(parts.slice().reverse().map(({ p, r }) => ({ key: `p${p.code}`, name: p.name, color: p.color, bar: true, z: PARTS.indexOf(p), suf: ' ppt', rows: r }))) });
+  }
+
+  // Chart 3, annual real growth of GDP and its main expenditure components, % y/y as published (laju pertumbuhan).
+  const COMP = [
+    { code: 800, name: 'GDP', color: '#1A2564' },
+    { code: 100, name: 'Household consumption', color: '#FFC000' },
+    { code: 300, name: 'Government consumption', color: '#92D050' },
+    { code: 400, name: 'Fixed investment', color: '#0C84FF' },
+    { code: 600, name: 'Exports', color: '#BD1B21' },
+    { code: 700, name: 'Imports', color: '#7030A0' },
+  ];
+  function compChart() {
+    const rows = annual('g-comp', true); if (!rows) return;
+    J.chart('g-comp', { unit: '% y/y', zero: true, a: true, aria: 'GDP components, real growth, annual',
+      series: COMP.map((c) => ({ key: `c${c.code}`, name: c.name, color: c.color, top: c.code === 800, suf: '%', rows: rows(c.code, c.code === 800 ? ['real_yoy', 'contrib_yoy'] : 'real_yoy', 'real_ctc') })) });
   }
 
   function table(id, src, cols, cls) {
@@ -209,89 +266,6 @@ dash.calc('industry_latest', {
     (r) => (r.code === 800 ? 'gdp' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
   J.drawing('g-ind-table', () => table('g-ind-table', 'industry_latest', ['component', 'real_qoq', 'real_yoy', 'share_nominal', 'contrib_yoy'],
     (r) => (r.code === 99003 ? 'gdp' : '')));
-
-  // GDP components, real growth y/y as published by BPS (laju pertumbuhan, 2010 prices). Asia Decoded house chart
-  // style: 2px lines, unit label above the y-axis, legend with tick boxes (unticked series hidden, axis rescaled),
-  // dashed crosshair, tooltip "Name: value" for the series nearest the pointer.
-  const COMP = [
-    { code: 800, name: 'GDP', color: '#1A2564' },
-    { code: 100, name: 'Household consumption', color: '#FFC000' },
-    { code: 300, name: 'Government consumption', color: '#92D050' },
-    { code: 400, name: 'Fixed investment', color: '#0C84FF' },
-    { code: 600, name: 'Exports', color: '#BD1B21' },
-    { code: 700, name: 'Imports', color: '#7030A0' },
-  ];
-  J.state.gCompOff = J.state.gCompOff || {};
-  function compChart() {
-    const box = document.getElementById('g-comp-chart');
-    const D = dash.data('id_gdp');
-    if (bad(D)) { J.fail(box); return; }
-    if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const by = new Map();
-    D.data.forEach((r) => {
-      const c = Number(r.code);
-      if (!COMP.some((s) => s.code === c) || r.real_yoy === '' || r.real_yoy == null) return;
-      if (!by.has(r.date)) by.set(r.date, { date: r.date });
-      by.get(r.date)['c' + c] = Number(r.real_yoy);
-    });
-    const rows = J.slice([...by.values()].sort((a, b) => (a.date < b.date ? -1 : 1)), 'g-comp');
-    const lg = document.getElementById('g-comp-legend');
-    if (lg) {
-      lg.replaceChildren();
-      COMP.forEach((s) => {
-        const on = !J.state.gCompOff[s.code];
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
-        b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.color}"></span>`;
-        b.append(document.createTextNode(s.name));
-        b.addEventListener('click', () => { J.state.gCompOff[s.code] = on; dash.draw('g-comp-chart'); });
-        lg.appendChild(b);
-      });
-    }
-    const ser = COMP.filter((s) => !J.state.gCompOff[s.code]);
-    box.replaceChildren();
-    if (!rows.length || !ser.length) return;
-    const W = box.clientWidth, H = J.H(box, 280), m = { t: 28, r: 18, b: 26, l: 40 };
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart');
-    const vals = rows.flatMap((r) => ser.map((s) => r['c' + s.code]).filter((v) => v != null));
-    const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [H - m.b, m.t]).nice();
-    const x = d3.scaleUtc([J.date(rows[0].date), J.date(rows[rows.length - 1].date)], [m.l, W - m.r]);
-    svg.append('g').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 0 ? '#495057' : 'var(--ad-grid)')).attr('stroke-width', 1);
-    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8).tickFormat(d3.format('.0f')));
-    ya.attr('font-size', null).attr('font-family', null);
-    ya.select('.domain').attr('stroke', '#495057');
-    ya.selectAll('text').attr('fill', '#495057');
-    svg.append('text').attr('x', 0).attr('y', m.t - 10).attr('fill', '#495057').attr('class', 'ad-unit').text('% y/y');
-    // x axis: year labels every 1, 2, 5 or 10 years (at least 40px each), from the first year shown; ticks 5px labelled, 2.5px others
-    const y0 = Number(rows[0].date.slice(0, 4)) + (rows[0].date.slice(5, 7) === '01' ? 0 : 1), y1 = Number(rows[rows.length - 1].date.slice(0, 4));
-    const years = d3.range(y0, y1 + 1), pxYear = (W - m.l - m.r) / Math.max(1, (x.domain()[1] - x.domain()[0]) / 3.156e10);
-    const step = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
-    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
-    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', '#495057');
-    years.forEach((yr) => {
-      const px = x(Date.UTC(yr, 0, 1)), major = (yr - y0) % step === 0;
-      xa.append('line').attr('x1', px).attr('x2', px).attr('y2', major ? 5 : 2.5).attr('stroke', '#495057');
-      if (major) xa.append('text').attr('x', px).attr('y', 17).attr('text-anchor', 'middle').attr('fill', '#495057').text(yr);
-    });
-    ser.slice().reverse().forEach((s) => {   // GDP drawn last, on top
-      svg.append('path').attr('d', d3.line().defined((r) => r['c' + s.code] != null).x((r) => x(J.date(r.date))).y((r) => y(r['c' + s.code]))(rows))
-        .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
-    });
-    const card = document.getElementById('g-comp'), tip = J.tip(card);
-    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none');
-    const bis = d3.bisector((r) => J.date(r.date)).center;
-    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
-      .on('mousemove', (ev) => {
-        const [mx, my] = d3.pointer(ev);
-        const r = rows[bis(rows, x.invert(mx))];
-        const px = x(J.date(r.date)); rule.attr('display', null).attr('x1', px).attr('x2', px);
-        const s = ser.filter((q) => r['c' + q.code] != null).sort((a, b) => Math.abs(y(r['c' + a.code]) - my) - Math.abs(y(r['c' + b.code]) - my))[0];
-        if (!s) return;
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, null, [[s.color, s.name, J.f1(r['c' + s.code])]], ev.clientX - cr.left, ev.clientY - cr.top);
-      })
-      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
-  }
 
   J.drawing('g-growth-chart', growthChart);
   J.drawing('g-comp-chart', compChart);
