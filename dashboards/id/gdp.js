@@ -290,21 +290,31 @@ dash.calc('industry_latest', {
     return rows;
   }
   // Its label: text from the page element lblId (hidden; edit the text with the pencil), drawn into the chart so the PNG
-  // export carries it: just above the dashed line, about 60% along it, turned to the line's direction.
+  // export carries it: just above the dashed line, turned to the line's direction, centred between two gridlines.
   function trendLabel(id, lblId, on) {
     const lbl = document.getElementById(lblId); if (!lbl) return;
     lbl.style.visibility = 'hidden';
     const svg = document.querySelector(`#${id}-chart svg`);
     const tp = on && svg && [...svg.querySelectorAll('path')].find((p) => p.getAttribute('stroke-dasharray') === '5 4');
     if (!tp) return;
-    const L = tp.getTotalLength(), a = tp.getPointAtLength(L * 0.55), c = tp.getPointAtLength(L * 0.65);
-    const ang = Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI, m = tp.getPointAtLength(L * 0.6);
+    const L = tp.getTotalLength();
     const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${ang}) translate(0,-8)`);
     t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'g-lbl-svg'); t.style.fill = '#BD1B21';
-    // a white outline under the letters so gridlines don't run through them (a tilted label is taller than the gridline gap)
-    t.style.stroke = 'var(--color-panel, #fff)'; t.style.strokeWidth = '4px'; t.style.paintOrder = 'stroke'; t.style.strokeLinejoin = 'round';
+    // a white outline under the letters (plain white, so the PNG export keeps it) where a gridline meets them
+    t.style.stroke = '#fff'; t.style.strokeWidth = '4px'; t.style.paintOrder = 'stroke'; t.style.strokeLinejoin = 'round';
     t.textContent = lbl.textContent; svg.appendChild(t);
+    const at = (f) => {
+      const a = tp.getPointAtLength(L * Math.max(0, f - 0.05)), c = tp.getPointAtLength(L * Math.min(1, f + 0.05)), m = tp.getPointAtLength(L * f);
+      t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI}) translate(0,-8)`);
+      return t.getBBox ? t.getBoundingClientRect() : null;
+    };
+    // where along the line (40-80%) the label's middle sits nearest the middle of a gap between two gridlines
+    const grid = [...svg.querySelectorAll('line')].filter((l) => l.getAttribute('y1') === l.getAttribute('y2') && +l.getAttribute('x2') - +l.getAttribute('x1') > 100)
+      .map((l) => l.getBoundingClientRect().top).sort((x, y) => x - y);
+    const mids = grid.slice(1).map((y, i) => (y + grid[i]) / 2);
+    let best = 0.6, bestD = Infinity;
+    if (mids.length) for (let f = 0.4; f <= 0.8001; f += 0.02) { const b = at(f), cy = (b.top + b.bottom) / 2, d = Math.min(...mids.map((y) => Math.abs(y - cy))); if (d < bestD) { bestD = d; best = f; } }
+    at(best);
   }
 
   function levelChart() {
