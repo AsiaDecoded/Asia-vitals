@@ -280,37 +280,40 @@ dash.calc('industry_latest', {
   }
 
   // Chart 5, annual GDP level: years BPS has published in full (the year in progress is left out).
-  // Real view: a pre-Covid trend (calculated), dashed: the 2019 level carried forward at the average annual growth of
-  // 2014-2019 (compound: (level 2019 / level 2014)^(1/5) - 1, 5.0%), to the last year shown.
+  // Pre-Covid trend (calculated), real views of the level and per-capita charts: the 2019 value carried forward at the
+  // average annual growth of 2014-2019 (compound: (2019 / 2014)^(1/5) - 1), dashed, to the last full year shown.
+  function trendOf(main) {
+    const at = (y) => main.find((r) => r.date.startsWith(String(y)) && !r.h);
+    const b0 = at(2014), b1 = at(2019); if (!b0 || !b1) return null;
+    const g = Math.pow(b1.v / b0.v, 1 / 5), last = +main.filter((r) => !r.h).slice(-1)[0].date.slice(0, 4);
+    const rows = []; for (let y = 2019; y <= last; y++) rows.push({ date: `${y}-01-01`, v: b1.v * Math.pow(g, y - 2019) });
+    return rows;
+  }
+  // Its label: text from the page element lblId (hidden; edit the text with the pencil), drawn into the chart so the PNG
+  // export carries it: just above the dashed line, about 60% along it, turned to the line's direction.
+  function trendLabel(id, lblId, on) {
+    const lbl = document.getElementById(lblId); if (!lbl) return;
+    lbl.style.visibility = 'hidden';
+    const svg = document.querySelector(`#${id}-chart svg`);
+    const tp = on && svg && [...svg.querySelectorAll('path')].find((p) => p.getAttribute('stroke-dasharray') === '5 4');
+    if (!tp) return;
+    const L = tp.getTotalLength(), a = tp.getPointAtLength(L * 0.55), c = tp.getPointAtLength(L * 0.65);
+    const ang = Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI, m = tp.getPointAtLength(L * 0.6);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${ang}) translate(0,-8)`);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'g-lbl-svg'); t.style.fill = '#BD1B21';
+    t.textContent = lbl.textContent; svg.appendChild(t);
+  }
+
   function levelChart() {
     const rows = annual('g-level', false); if (!rows) return;
     const real = J.state.gLevel === 'real';
     const main = rows(800, real ? 'real_level' : 'nominal_level').map((r) => ({ date: r.date, v: r.v / 1e6 }));
     const series = [{ key: 'v', name: real ? 'Real GDP' : 'Nominal GDP', color: RED, dec: 1, nolegend: true, rows: main }];  // the title says which
-    const at = (y) => main.find((r) => r.date.startsWith(String(y)) && !r.h);
-    const b0 = at(2014), b1 = at(2019);
-    if (real && b0 && b1) {
-      const g = Math.pow(b1.v / b0.v, 1 / 5), last = +main.filter((r) => !r.h).slice(-1)[0].date.slice(0, 4);
-      const tr = []; for (let y = 2019; y <= last; y++) tr.push({ date: `${y}-01-01`, v: b1.v * Math.pow(g, y - 2019) });
-      series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec: 1, nolegend: true, nodots: true, rows: tr });
-    }
+    const tr = real ? trendOf(main) : null;
+    if (tr) series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec: 1, nolegend: true, nodots: true, rows: tr });
     J.chart('g-level', { unit: real ? "Rp '000 trn, 2010 prices" : "Rp '000 trn", a: true, aria: 'GDP level, Rp thousand trillion a year', series });
-    // its label: text from the page's #g-level-trendlbl (edit it with the pencil), drawn into the chart so the PNG export
-    // carries it: just above the dashed line, about halfway along it, turned to the line's direction
-    const lbl = document.getElementById('g-level-trendlbl');
-    if (lbl) {
-      lbl.style.visibility = 'hidden';
-      const svg = document.querySelector('#g-level-chart svg');
-      const tp = svg && [...svg.querySelectorAll('path')].find((p) => p.getAttribute('stroke-dasharray') === '5 4');
-      if (tp && real && b0 && b1) {
-        const L = tp.getTotalLength(), a = tp.getPointAtLength(L * 0.45), c = tp.getPointAtLength(L * 0.55);
-        const ang = Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI, m = tp.getPointAtLength(L * 0.5);
-        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${ang}) translate(0,-8)`);
-        t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#BD1B21'); t.setAttribute('class', 'g-lbl-svg');
-        t.textContent = lbl.textContent; svg.appendChild(t);
-      }
-    }
+    trendLabel('g-level', 'g-level-trendlbl', !!tr);
   }
 
   // Charts 3 and 4, quarterly: BPS's quarterly figures, from Q1 2015 on opening (the slider goes back to 2010).
@@ -478,9 +481,12 @@ dash.calc('industry_latest', {
     J.state.annual['g-pc'] = true;
     const m = J.state.gPc, f = { nominal: 'rp_current', real: 'rp_constant', usd: 'usd' }[m];
     const rows = D.data.filter((r) => gnum(r[f]) != null).map((r) => ({ date: `${r.year}-01-01`, v: m === 'usd' ? gnum(r[f]) : gnum(r[f]) / 1000 }));
-    J.chart('g-pc', { unit: { nominal: 'Rp mn', real: 'Rp mn, 2010 prices', usd: 'US$' }[m], a: true, aria: 'GDP per capita, annual', series: [
-      { key: 'pc', name: { nominal: 'GDP per capita', real: 'Real GDP per capita', usd: 'GDP per capita, US$' }[m], color: RED,
-        dec: m === 'usd' ? 0 : 1, nolegend: true, rows }] });  // one line: the title says which
+    const series = [{ key: 'pc', name: { nominal: 'GDP per capita', real: 'Real GDP per capita', usd: 'GDP per capita, US$' }[m], color: RED,
+      dec: m === 'usd' ? 0 : 1, nolegend: true, rows }];  // the title says which
+    const tr = m === 'real' ? trendOf(rows) : null;
+    if (tr) series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec: 1, nolegend: true, nodots: true, rows: tr });
+    J.chart('g-pc', { unit: { nominal: 'Rp mn', real: 'Rp mn, 2010 prices', usd: 'US$' }[m], a: true, aria: 'GDP per capita, annual', series });
+    trendLabel('g-pc', 'g-pc-trendlbl', !!tr);
   }
 
   // A row's published real y/y (dataset id_gdp or id_gdp_industry): all quarters, and its typical range, as in the State
