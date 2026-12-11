@@ -2,9 +2,11 @@
  "code": "P2025-9e7a71",
  "label": "2025",
  "latest": "2025",
- "processed_at": "2026-12-11T00:52:52Z",
+ "processed_at": "2026-12-11T01:54:38Z",
  "rows": 16,
  "warnings": [
+  "release 2020-02-05 (900): table 7 US$ row not read",
+  "release 2021-02-05 (936): table 7 US$ row not read",
   "US$ 2020: 3934.5 (2022-02-07) revised to 3935.8 (2023-02-06)",
   "US$ 2021: 4349.5 (2022-02-07) revised to 4351.0 (2023-02-06)",
   "US$ 2021: 4351.0 (2023-02-06) revised to 4351.1 (2024-02-05)",
@@ -18,7 +20,7 @@
  "history": [
   {
    "code": "P2025-9e7a71",
-   "processed_at": "2026-12-11T00:52:52Z"
+   "processed_at": "2026-12-11T01:54:38Z"
   }
  ]
 }
