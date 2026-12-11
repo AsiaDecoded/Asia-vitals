@@ -88,7 +88,7 @@ dash.calc('gdp_latest', {
 
 dash.calc('components_latest', {
   title: 'GDP by industry and expenditure, latest quarter',
-  description: 'The industry rows (17 categories, gross value added, taxes less subsidies; src id_gdp_industry), then every expenditure row (src id_gdp), latest quarter; latest = real y/y, or share of nominal GDP for change in inventories and statistical discrepancy: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated).',
+  description: 'The industry rows (17 categories, gross value added, taxes less subsidies; src id_gdp_industry), then every expenditure row (src id_gdp), latest quarter; latest = real y/y, or share of nominal GDP for change in inventories and statistical discrepancy: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated; for inventories and the discrepancy, which have no published contribution, the change in the 2010-price level over a year divided by GDP a year earlier).',
   inputs: ['id_gdp', 'id_gdp_industry'],
   fn: (id_gdp, id_gdp_industry) => {
     const last = id_gdp.reduce((m, r) => (r.date > m ? r.date : m), '');
@@ -96,6 +96,12 @@ dash.calc('components_latest', {
     // share of nominal GDP as a 4-quarter moving average (calculated): mean of BPS's published shares in the latest 4 quarters
     const q4 = Array.from(new Set(id_gdp.map((r) => r.date))).sort().slice(-4);
     // contribution to GDP y/y likewise: mean of BPS's published contributions in the latest 4 quarters
+    // inventories and the discrepancy (calculated; BPS publishes no contribution): change in the 2010-price level over a
+    // year divided by GDP a year earlier, x 100, averaged over the latest 4 quarters
+    const lvl = new Map(id_gdp.filter((r) => r.real_level !== '').map((r) => [`${Number(r.code)}|${r.date}`, Number(r.real_level)]));
+    const yb = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
+    const cc4 = (code) => { const v = q4.map((d) => { const a = lvl.get(`${code}|${d}`), b = lvl.get(`${code}|${yb(d)}`), g = lvl.get(`800|${yb(d)}`);
+      return a == null || b == null || !g ? null : ((a - b) / g) * 100; }); return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0) / 4; };
     const ma4 = (code, f = 'share_nominal', D = id_gdp) => { const v = q4.map((d) => D.find((r) => r.date === d && r.code === code)).map((r) => (r ? n(r[f]) : null));
       return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0) / 4; };
     // GDP by industry first (the 17 categories, gross value added, taxes less subsidies on products; BPS order; its
@@ -109,7 +115,7 @@ dash.calc('components_latest', {
       component: r.component, code: Number(r.code), level: Number(r.level), date: r.date, src: 'id_gdp',
       real_level_trn: r.real_level === '' ? null : Math.round(Number(r.real_level) / 100) / 10,
       real_qoq: n(r.real_qoq), real_yoy: n(r.real_yoy), deflator_yoy: n(r.deflator_yoy),
-      share_nominal: n(r.share_nominal), share_4q: ma4(r.code), contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy'),
+      share_nominal: n(r.share_nominal), share_4q: ma4(r.code), contrib_yoy: n(r.contrib_yoy), contrib_4q: ['500', '790'].includes(String(r.code)) ? cc4(Number(r.code)) : ma4(r.code, 'contrib_yoy'),
       // the table's "Latest" column: real y/y, or the share of nominal GDP for inventories and the discrepancy
       latest: ['500', '790'].includes(String(r.code)) ? n(r.share_nominal) : n(r.real_yoy),
     })));
@@ -140,7 +146,7 @@ dash.calc('components_latest', {
 
   // Contribution stack: BPS's sources of growth by expenditure. Imports are published as their own
   // contribution (positive when imports grow); GDP subtracts them, so they are drawn below zero when positive.
-  // BPS publishes no contribution for inventories or the statistical discrepancy, so the bars do not add up to GDP.
+  // BPS publishes no contribution for inventories or the statistical discrepancy; both are calculated.
   const PARTS = [
     { code: 100, name: 'Household consumption', color: '#FFC000' },
     { code: 200, name: 'NPISH consumption', color: '#ADB5BD' },
@@ -329,7 +335,7 @@ dash.calc('components_latest', {
   // Contribution view: BPS's sources of growth (ppt) for household, NPISH and government consumption and fixed
   // investment; household and NPISH consumption added together (calculated). Net exports (calculated) = BPS's exports contribution less its imports contribution. Statistical
   // discrepancy (calculated; BPS publishes no contribution): its change at 2010 prices over a year divided by GDP a year
-  // earlier, the same definition BPS uses. Change in inventories has no contribution, so the bars miss that item.
+  // earlier, the same definition BPS uses. Change in inventories (calculated) likewise, so the bars add up to GDP growth.
   function contribChart() {
     const A = freq('g-comp', 'gComp');
     const r = A ? annual('g-comp', true) : quarterly('g-comp'); if (!r) return;
@@ -337,10 +343,10 @@ dash.calc('components_latest', {
     const lv = (Dx) => { const m = new Map(); Dx.data.forEach((x) => { const v = gnum(x.real_level); if (v != null) m.set(`${+x.code}|${x.date}`, v); }); return m; };
     const back = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
     const pub = (code) => (A ? r(code, 'contrib_yoy', 'contrib_ctc') : r(code, 'contrib_yoy'));
-    const disc = () => {
+    const calc = (code) => {
       const m = lv(D), out = [];
       [...new Set(D.data.map((x) => x.date))].sort().forEach((d) => {
-        const a = m.get(`790|${d}`), b = m.get(`790|${back(d)}`), g = m.get(`800|${back(d)}`);
+        const a = m.get(`${code}|${d}`), b = m.get(`${code}|${back(d)}`), g = m.get(`800|${back(d)}`);
         if (a != null && b != null && g) out.push({ date: d, v: ((a - b) / g) * 100 });
       });
       if (A) {    // YTD: the quarters of the year in progress summed
@@ -348,7 +354,7 @@ dash.calc('components_latest', {
         if (!out.some((x) => x.date.startsWith(y))) {
           const ds = [...new Set(Q.data.filter((x) => x.date.startsWith(y)).map((x) => x.date))];
           const s = (c, f) => ds.reduce((t, d) => (t == null || qm.get(`${c}|${f(d)}`) == null ? null : t + qm.get(`${c}|${f(d)}`)), 0);
-          const a = s(790, (d) => d), b = s(790, back), g = s(800, back);
+          const a = s(code, (d) => d), b = s(code, back), g = s(800, back);
           if (a != null && b != null && g) out.push({ date: `${y}-01-01`, v: ((a - b) / g) * 100, h: true, t: `Q1–Q${ds.length} ${y}` });
         }
       }
@@ -361,7 +367,8 @@ dash.calc('components_latest', {
     const parts = [{ p: { code: 'hh', name: 'Household and NPISH consumption', color: '#FFC000' }, r: hh },
       ...PARTS.slice(2, 4).map((p) => ({ p, r: pub(p.code) })),
       { p: { code: 'nx', name: 'Net exports', color: '#0C84FF' }, r: nx },
-      { p: { code: 790, name: 'Statistical discrepancy', color: '#495057' }, r: disc() }];
+      { p: { code: 500, name: 'Change in inventories', color: '#F1A9A0' }, r: calc(500) },
+      { p: { code: 790, name: 'Statistical discrepancy', color: '#495057' }, r: calc(790) }];
     const have = new Set(parts[0].r.map((x) => x.date));      // periods with BPS's sources of growth
     const gdp = A ? r(800, ['real_yoy', 'contrib_yoy'], 'real_ctc') : r(800, 'real_yoy');
     J.chart('g-comp', { unit: 'ppt', zero: true, q: !A, a: A, aria: `Contributions to real GDP growth, ${A ? 'annual' : 'quarterly'}`, series: [
