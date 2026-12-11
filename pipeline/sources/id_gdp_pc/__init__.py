@@ -6,7 +6,8 @@
       thousand; the release: Rp83.7 million).
   US$: table 7 (PDB Per Kapita Indonesia) of BPS's annual GDP press release each February ("Ekonomi Indonesia Tahun ...
       Tumbuh ..." / "... Triwulan IV ..."): current-price GDP per capita in US$ for the latest three years; the newest
-      release gives each year's figure. Releases from Feb 2020 are found by keyword; Feb 2017 to Feb 2019 by release id. US$ from 2014.
+      release gives each year's figure. Releases from Feb 2020 are found by keyword (US$ from 2017); the WebAPI does not reach earlier ones, so 2015 is
+      entered by hand from the Feb 2016 release (HAND_USD).
       Release texts kept in raw/id/gdp_pc/ so later runs download only new releases.
 
 Writes data/id/gdp/id_gdp_pc.csv (year, rp_current, rp_constant, usd, usd_release) and data/id/gdp_pc/long.csv,
@@ -30,6 +31,7 @@ CSV = DATA / "id" / "gdp" / "id_gdp_pc.csv"
 RAWDIR = RAW / "id" / "gdp_pc"
 SOURCE = "BPS-Statistics Indonesia (WebAPI variable 288; annual GDP press release, table 7)"
 VAR = 288
+HAND_USD = {2015: (3377.1, "2016-02-05")}
 TITLE = re.compile(r"(?i)ekonomi indonesia (tahun|triwulan iv|20\d\d )|pertumbuhan ekonomi indonesia (tahun|triwulan iv)")
 
 
@@ -86,18 +88,6 @@ def usd_rows(warnings):
         for r in found:
             if TITLE.search(r.get("title") or "") and (r.get("rl_date") or "")[5:7] in ("01", "02", "03"):
                 rel[r.get("brs_id")] = r
-    # Feb 2017-Feb 2019 releases are not in the WebAPI lists; fetched by id (bps.go.id/pressrelease/2017/02/06/1363, 2018/02/05/1519, 2019/02/06/1619)
-    for bid in ("1363", "1519", "1619"):
-        if bid in rel:
-            continue
-        try:
-            d = bps.call(f"view/model/pressrelease/domain/0000/lang/ind/id/{bid}").get("data") or {}
-            if isinstance(d, dict) and d.get("pdf"):
-                rel[bid] = {"brs_id": bid, "rl_date": d.get("rl_date"), "title": d.get("title"), "pdf": d["pdf"]}
-            else:
-                warnings.append(f"release {bid}: view call gave no PDF link")
-        except RuntimeError as e:
-            warnings.append(f"release {bid}: view call failed: {str(e)[:160]}")
     warnings.append("annual GDP releases found: " + ", ".join(sorted((r.get("rl_date") or "")[:7] for r in rel.values())))
     out = {}
     for r in sorted(rel.values(), key=lambda r: r.get("rl_date") or ""):  # newest last: it replaces earlier figures
@@ -132,6 +122,13 @@ def update(force=False, **_):
     rp, meta = rp_rows()
     usd = usd_rows(warnings)
     rp_check = usd.pop("_rp", {})
+    # Years the WebAPI's releases do not reach, entered by hand from the release that states them (Pri, 11 Dec 2026):
+    # 2015, US$3,377.1, BPS release of 5 Feb 2016 ("Ekonomi Indonesia Tahun 2015 Tumbuh 4,79 Persen"; first estimate,
+    # Rp45.2 million then, Rp45,176.2 thousand in variable 288 now). Used only where no release read gives the year.
+    for y, (v, d) in HAND_USD.items():
+        if y not in usd:
+            usd[y] = (v, d)
+            warnings.append(f"US$ {y}: {v} entered by hand from the BPS release of {d}")
     years = sorted(rp)
     if not years or years[0] > 2010 or len(years) < 15:
         errors.append(f"variable {VAR}: INDONESIA row has {len(years)} years ({years[:1]}..{years[-1:]})")
