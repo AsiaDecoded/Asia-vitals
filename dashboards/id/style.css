@@ -291,3 +291,6 @@
 #g-headline .jg-tile { flex: 0 0 auto; }
 #g-headline .lbl, #g-headline .sub { white-space: nowrap; }
 #g-headline .sub { line-height: 1.5; }
+#g-comp-table .m-sp { padding: 1px 8px; line-height: 0; }
+#g-comp-table .m-sp svg { display: block; }
+#g-comp-table th.g-latest { text-align: center; border-bottom: 1px solid var(--color-border-line); }

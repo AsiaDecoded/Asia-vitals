@@ -88,16 +88,21 @@ dash.calc('gdp_latest', {
 
 dash.calc('components_latest', {
   title: 'Expenditure components, latest quarter',
-  description: 'Every expenditure row in the latest quarter: real level in Rp trillion (Rp billion ÷ 1,000, one decimal) and the published rates, shares and contributions.',
+  description: 'Every expenditure row in the latest quarter: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated).',
   inputs: ['id_gdp'],
   fn: (id_gdp) => {
     const last = id_gdp.reduce((m, r) => (r.date > m ? r.date : m), '');
     const n = (v) => (v === '' ? null : Number(v));
+    // share of nominal GDP as a 4-quarter moving average (calculated): mean of BPS's published shares in the latest 4 quarters
+    const q4 = Array.from(new Set(id_gdp.map((r) => r.date))).sort().slice(-4);
+    // contribution to GDP y/y likewise: mean of BPS's published contributions in the latest 4 quarters
+    const ma4 = (code, f = 'share_nominal') => { const v = q4.map((d) => id_gdp.find((r) => r.date === d && r.code === code)).map((r) => (r ? n(r[f]) : null));
+      return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0) / 4; };
     return id_gdp.filter((r) => r.date === last).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
       component: r.component, code: Number(r.code), level: Number(r.level), date: r.date,
       real_level_trn: r.real_level === '' ? null : Math.round(Number(r.real_level) / 100) / 10,
       real_qoq: n(r.real_qoq), real_yoy: n(r.real_yoy), deflator_yoy: n(r.deflator_yoy),
-      share_nominal: n(r.share_nominal), contrib_yoy: n(r.contrib_yoy),
+      share_nominal: n(r.share_nominal), share_4q: ma4(r.code), contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy'),
     }));
   },
 });
@@ -444,6 +449,34 @@ dash.calc('industry_latest', {
         dec: m === 'usd' ? 0 : 1, rows }] });
   }
 
+  // Sparkline in a table row: the row's published real y/y over the latest 12 quarters (dataset id_gdp), own vertical
+  // scale, zero line where it falls inside, latest quarter as a red dot; hover gives the quarter and value.
+  function spark(td, id, r) {
+    const G = dash.data('id_gdp'); if (G.status !== 'ok') return;
+    const pts = G.data.filter((x) => Number(x.code) === r.code && x.real_yoy !== '').map((x) => ({ d: x.date, v: Number(x.real_yoy) }))
+      .sort((a, b) => (a.d < b.d ? -1 : 1)).slice(-12);
+    if (pts.length < 2) return;
+    const W = 120, H = 24, P = 3, NS = 'http://www.w3.org/2000/svg';
+    const mk = (t, a) => { const e = document.createElementNS(NS, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+    let [lo, hi] = d3.extent(pts, (p) => p.v); if (hi === lo) { lo -= 1; hi += 1; }
+    const x = (i) => P + (i * (W - 2 * P)) / (pts.length - 1), y = d3.scaleLinear().domain([lo, hi]).range([H - P, P]);
+    const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${r.component}, real y/y, last ${pts.length} quarters` });
+    if (lo < 0 && hi > 0) svg.appendChild(mk('line', { x1: P, x2: W - P, y1: y(0), y2: y(0), stroke: '#ADB5BD', 'stroke-width': 0.75 }));
+    svg.appendChild(mk('path', { d: pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: '#0C84FF', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+    svg.appendChild(mk('circle', { cx: x(pts.length - 1), cy: y(pts[pts.length - 1].v), r: 2.5, fill: '#BD1B21' }));
+    const hov = mk('circle', { r: 2.5, fill: '#495057', visibility: 'hidden' }); svg.appendChild(hov);
+    td.appendChild(svg);
+    const card = td.closest('.jg-card');
+    svg.addEventListener('mousemove', (e) => {
+      const b = svg.getBoundingClientRect(), mx = (e.clientX - b.left) * (W / b.width);
+      const i = Math.max(0, Math.min(pts.length - 1, Math.round(((mx - P) * (pts.length - 1)) / (W - 2 * P))));
+      hov.setAttribute('cx', x(i)); hov.setAttribute('cy', y(pts[i].v)); hov.setAttribute('visibility', 'visible');
+      const cb = card.getBoundingClientRect(), tip = J.tip(card);
+      J.showTip(card, tip, null, [[null, `${r.component}, ${qlab(pts[i].d)}: `, J.f1(pts[i].v)]], e.clientX - cb.left, e.clientY - cb.top);
+    });
+    svg.addEventListener('mouseleave', () => { hov.setAttribute('visibility', 'hidden'); const t = card.querySelector('.jg-tip'); if (t) t.style.display = 'none'; });
+  }
+
   function table(id, src, cols, cls) {
     const tb = document.querySelector(`#${id} tbody`);
     const C = dash.data(src);
@@ -457,17 +490,19 @@ dash.calc('industry_latest', {
       cols.forEach((c2) => {
         const td = tr.insertCell();
         if (c2 === 'component') { td.textContent = r.component; return; }
+        if (c2 === 'spark') { td.className = 'm-sp'; if (r.real_yoy != null) spark(td, id, r); return; }  // no line where BPS gives no latest y/y (inventories, discrepancy)
         const v = r[c2];
-        td.textContent = v == null ? '' : (c2 === 'real_level_trn' ? d3.format(',.1f')(v) : J.f1(v));
-        if (v != null && v < 0 && c2 !== 'real_level_trn') td.classList.add('neg');
+        const t = v == null ? '' : (c2 === 'real_level_trn' ? d3.format(',.1f')(v) : J.f1(v));
+        td.textContent = t === '-0.0' ? '0.0' : t;
+        if (v != null && v < 0 && t !== '-0.0' && c2 !== 'real_level_trn') td.classList.add('neg');
       });
     });
   }
 
   // Table titles' quarter and the tables' rows
-  J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date) : 'latest quarter'; });
+  J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date).split(' ')[0] : ''; });
   J.drawing('g-ind-q', (el) => { const I = dash.data('industry_latest'); el.textContent = I.status === 'ok' && I.data.length ? qlab(I.data[0].date) : 'latest quarter'; });
-  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'real_yoy', 'share_nominal', 'contrib_yoy'],
+  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'real_yoy', 'share_4q', 'contrib_4q'],
     (r) => (r.code === 800 ? 'gdp' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
   J.drawing('g-ind-table', () => table('g-ind-table', 'industry_latest', ['component', 'real_qoq', 'real_yoy', 'share_nominal', 'contrib_yoy'],
     (r) => (r.code === 99003 ? 'gdp' : '')));
