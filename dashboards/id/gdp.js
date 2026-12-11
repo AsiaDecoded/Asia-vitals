@@ -133,7 +133,8 @@ dash.calc('industry_latest', {
 
   // Chart 1, % y/y, quarterly or annual: real GDP (BPS's growth at 2010 prices), nominal GDP (calculated from GDP at
   // current prices) and the GDP deflator (BPS's implicit deflator growth), all lines. Annual: BPS's annual figures (GDP
-  // growth 2013-2017 from its sources-of-growth total, which is GDP growth; deflator from 2018, as published); the year in
+  // growth 2013-2017 from its sources-of-growth total, which is GDP growth; deflator as published from 2018, calculated
+  // from BPS's annual levels for 2011-2017); the year in
   // progress (YTD) is BPS's year-to-date real growth and nominal GDP for the quarters so far against the same quarters a
   // year earlier (calculated); no deflator figure for it (BPS publishes none).
   function growthChart() {
@@ -149,7 +150,7 @@ dash.calc('industry_latest', {
       nominal = nom(new Map(D.data.filter((r) => r.nominal_level != null).map((r) => [r.date, r.nominal_level])), back).sort(byDate);
     } else {
       const rows = annual('g-growth', true); if (!rows) return;
-      real = rows(800, ['real_yoy', 'contrib_yoy'], 'real_ctc'); defl = rows(800, 'deflator_yoy', null);
+      real = rows(800, ['real_yoy', 'contrib_yoy', 'real_yoy_calc'], 'real_ctc'); defl = rows(800, ['deflator_yoy', 'deflator_yoy_calc'], null);
       const lv = new Map(rows(800, 'nominal_level', null).map((r) => [r.date, r.v]));
       nominal = nom(lv, back);
       // year in progress: nominal GDP for the quarters published so far against the same quarters a year earlier
@@ -187,6 +188,18 @@ dash.calc('industry_latest', {
     if (!gReady(id, A) || (needYtd && !gReady(id, Q))) return null;
     J.state.annual[id] = true;
     const years = new Set(A.data.map((r) => r.date.slice(0, 4)));
+    // growth calculated from BPS's annual levels, for years BPS's growth tables leave blank (real 2013-2017, deflator
+    // 2011-2017): real level, and nominal / real level (the implicit deflator), against the year before
+    if (!A.data._calc) {
+      const by = new Map(A.data.map((r) => [`${+r.code}|${r.date.slice(0, 4)}`, r]));
+      A.data.forEach((r) => {
+        const p = by.get(`${+r.code}|${+r.date.slice(0, 4) - 1}`), rl = gnum(r.real_level), nl = gnum(r.nominal_level);
+        const pr = p && gnum(p.real_level), pn = p && gnum(p.nominal_level);
+        r.real_yoy_calc = rl && pr ? (rl / pr - 1) * 100 : null;
+        r.deflator_yoy_calc = rl && nl && pr && pn ? ((nl / rl) / (pn / pr) - 1) * 100 : null;
+      });
+      A.data._calc = true;
+    }
     const last = needYtd ? Q.data.reduce((m, r) => (r.date > m ? r.date : m), '') : '';
     const y = last.slice(0, 4), q = Math.floor((+last.slice(5, 7) - 1) / 3) + 1;
     const open = needYtd && y && !years.has(y);
@@ -262,7 +275,7 @@ dash.calc('industry_latest', {
     }
     const rows = annual('g-comp', true); if (!rows) return;
     J.chart('g-comp', { unit: '% y/y', zero: true, a: true, aria: 'GDP components, real growth, annual',
-      series: COMP.map((c) => ({ key: `c${c.code}`, name: c.name, color: c.color, top: c.code === 800, suf: '%', rows: rows(c.code, c.code === 800 ? ['real_yoy', 'contrib_yoy'] : 'real_yoy', 'real_ctc') })) });
+      series: COMP.map((c) => ({ key: `c${c.code}`, name: c.name, color: c.color, top: c.code === 800, suf: '%', rows: rows(c.code, c.code === 800 ? ['real_yoy', 'contrib_yoy', 'real_yoy_calc'] : ['real_yoy', 'real_yoy_calc'], 'real_ctc') })) });
   }
 
   function table(id, src, cols, cls) {

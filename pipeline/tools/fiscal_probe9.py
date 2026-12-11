@@ -68,12 +68,14 @@ def snippets(text, n=60):
 
 
 # ---------------------------------------------------------------- A. Treasury I-Account
-log("== A. DJPb I-Account")
 ia = {}
-for year in range(2017, 2027):
-    for base in (f"ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/{year}/i-account/", f"https://ftp1.djpb.kemenkeu.go.id/pengumuman/{year}/i-account/"):
+# second run (11 Dec): the FTP host timed out on every year in the first run (60 s x 2 tries x 2 schemes x 10 years used
+# the whole 40 minutes); now one try of 15 s for three years, and part B first
+def part_a():
+  for year in (2019, 2024, 2026):
+    for base in (f"ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/{year}/i-account/",):
         try:
-            b = get(base, timeout=60)
+            b = get(base, timeout=15, tries=1)
             txt = b.decode("utf-8", "replace")
             names = sorted(set(re.findall(r"I-Account[^\s\"'<>]*?\.pdf", txt, re.I)))
             log(year, base, "listing ok", len(b), "files", len(names), names[:3], names[-3:])
@@ -82,42 +84,42 @@ for year in range(2017, 2027):
             break
         except Exception as e:  # noqa: BLE001
             log(year, base, "FAIL", str(e)[:200])
-# a file guessed from the 2019 example's pattern, month ends, when no listing came back
-for year in range(2019, 2027):
-    if year in ia:
-        continue
-    for d in (f"{year}0131", f"{year}0630", f"{year}1031"):
-        url = f"ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/{year}/i-account/I-Account_APBN_{d}.pdf"
-        try:
-            b = get(url, timeout=60, tries=1)
-            log("guess ok", url, len(b), b[:5])
-        except Exception as e:  # noqa: BLE001
-            log("guess FAIL", url, str(e)[:150])
-for page in ("https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data/153-berita/pengumuman/apbn.html",
-             "https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data/153-berita/pengumuman/apbn/2979-realisasi-apbn-per-31-januari-2019.html",
-             "https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data.html"):
-    try:
-        b = get(page)
-        txt = b.decode("utf-8", "replace")
-        links = sorted(set(re.findall(r"href=\"([^\"]*(?:realisasi-apbn|i-account|I-Account)[^\"]*)\"", txt, re.I)))
-        log("page ok", page, len(b), "links", len(links))
-        for l in links[:80]:
-            log("   ", l)
-        (OUT / ("djpb_" + re.sub(r"\W+", "_", page[-60:]) + ".html")).write_text(txt[:400000])
-    except Exception as e:  # noqa: BLE001
-        log("page FAIL", page, str(e)[:200])
-for year, (base, names) in sorted(ia.items()):
-    for nm in (names[:1] + names[-1:]) if names else []:
-        url = base + nm
-        try:
-            b = get(url, timeout=120)
-            t = pdftext(b) if b[:4] == b"%PDF" else ""
-            log("file", url, len(b), "text lines", len(t.splitlines()))
-            with gzip.open(OUT / f"ia_{nm}.txt.gz", "wt") as f:
-                f.write(t)
-            log(snippets(t, 40))
-        except Exception as e:  # noqa: BLE001
-            log("file FAIL", url, str(e)[:200])
+  # a file guessed from the 2019 example's pattern, month ends, when no listing came back
+  for year in (2024, 2026):
+      if year in ia:
+          continue
+      for d in (f"{year}0131",):
+          url = f"ftp://ftp1.djpb.kemenkeu.go.id/pengumuman/{year}/i-account/I-Account_APBN_{d}.pdf"
+          try:
+              b = get(url, timeout=15, tries=1)
+              log("guess ok", url, len(b), b[:5])
+          except Exception as e:  # noqa: BLE001
+              log("guess FAIL", url, str(e)[:150])
+  for page in ("https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data/153-berita/pengumuman/apbn.html",
+               "https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data/153-berita/pengumuman/apbn/2979-realisasi-apbn-per-31-januari-2019.html",
+               "https://djpb.kemenkeu.go.id/portal/id/data-publikasi/data.html"):
+      try:
+          b = get(page, timeout=30, tries=1)
+          txt = b.decode("utf-8", "replace")
+          links = sorted(set(re.findall(r"href=\"([^\"]*(?:realisasi-apbn|i-account|I-Account)[^\"]*)\"", txt, re.I)))
+          log("page ok", page, len(b), "links", len(links))
+          for l in links[:80]:
+              log("   ", l)
+          (OUT / ("djpb_" + re.sub(r"\W+", "_", page[-60:]) + ".html")).write_text(txt[:400000])
+      except Exception as e:  # noqa: BLE001
+          log("page FAIL", page, str(e)[:200])
+  for year, (base, names) in sorted(ia.items()):
+      for nm in (names[:1] + names[-1:]) if names else []:
+          url = base + nm
+          try:
+              b = get(url, timeout=120)
+              t = pdftext(b) if b[:4] == b"%PDF" else ""
+              log("file", url, len(b), "text lines", len(t.splitlines()))
+              with gzip.open(OUT / f"ia_{nm}.txt.gz", "wt") as f:
+                  f.write(t)
+              log(snippets(t, 40))
+          except Exception as e:  # noqa: BLE001
+              log("file FAIL", url, str(e)[:200])
 
 # ---------------------------------------------------------------- B. APBN KiTa monthly book
 log("== B. APBN KiTa list")
@@ -160,5 +162,7 @@ for year, rows in sorted(items.items()):
             found[f"{year} {r['title']}"] = tab
         except Exception as e:  # noqa: BLE001
             log("  book FAIL", url, str(e)[:200])
+log("== A. DJPb I-Account (after B)")
+part_a()
 (OUT / "summary.json").write_text(json.dumps({"ia_years": {y: len(v[1]) for y, v in ia.items()}, "books": found}, indent=1, ensure_ascii=False))
 log("done")
