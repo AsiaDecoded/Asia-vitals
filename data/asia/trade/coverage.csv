@@ -124,7 +124,7 @@ Exports: USD: Philippines,IN,exports,PH,TOTAL,,TradeStat country_wise_all_commod
 Exports: USD: Singapore,IN,exports,SG,TOTAL,,TradeStat country_wise_all_commodities SG,2025-02,2026-09,20
 Exports: USD: Thailand,IN,exports,TH,TOTAL,,TradeStat country_wise_all_commodities TH,2025-02,2026-09,20
 Exports: USD: Vietnam,IN,exports,VN,TOTAL,,TradeStat country_wise_all_commodities VN,2025-02,2026-09,20
-Export: fob,ID,exports,WLD,TOTAL,,"SEKI V.11 Jumlah, fob",2005-01,2026-09,261
+Export: fob,ID,exports,WLD,TOTAL,,"BPS exports (fob), total",1993-01,2026-10,406
 Export: United States,ID,exports,US,TOTAL,,SEKI V.11 Amerika Serikat,2005-01,2026-09,261
 Export: China,ID,exports,CN,TOTAL,,SEKI V.11 Republik Rakyat Cina,2005-01,2026-09,261
 Export: Hong Kong SAR (China),ID,exports,HK,TOTAL,,SEKI V.11 Hong Kong SAR,2005-01,2026-09,261
@@ -385,7 +385,7 @@ Imports: USD: Philippines,IN,imports,PH,TOTAL,,TradeStat country_wise_all_commod
 Imports: USD: Singapore,IN,imports,SG,TOTAL,,TradeStat country_wise_all_commodities SG,2025-02,2026-09,20
 Imports: USD: Thailand,IN,imports,TH,TOTAL,,TradeStat country_wise_all_commodities TH,2025-02,2026-09,20
 Imports: USD: Vietnam,IN,imports,VN,TOTAL,,TradeStat country_wise_all_commodities VN,2025-02,2026-09,20
-Import: cif,ID,imports,WLD,TOTAL,,"SEKI V.20 Jumlah, fob",2005-01,2026-09,261
+Import: cif,ID,imports,WLD,TOTAL,,"BPS imports (cif), total",1993-01,2026-10,406
 Import: Value: USA,ID,imports,US,TOTAL,,SEKI V.20 Amerika Serikat,2005-01,2026-09,261
 Import: Value: China,ID,imports,CN,TOTAL,,SEKI V.20 Republik Rakyat Cina,2005-01,2026-09,261
 Import: Value: Hong Kong SAR (China),ID,imports,HK,TOTAL,,SEKI V.20 Hong Kong SAR,2005-01,2026-09,261
