@@ -88,7 +88,7 @@ dash.calc('gdp_latest', {
 
 dash.calc('components_latest', {
   title: 'GDP by industry and expenditure, latest quarter',
-  description: 'The industry rows (17 categories, gross value added, taxes less subsidies; src id_gdp_industry), then every expenditure row (src id_gdp), latest quarter: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated).',
+  description: 'The industry rows (17 categories, gross value added, taxes less subsidies; src id_gdp_industry), then every expenditure row (src id_gdp), latest quarter; latest = real y/y, or share of nominal GDP for change in inventories and statistical discrepancy: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated).',
   inputs: ['id_gdp', 'id_gdp_industry'],
   fn: (id_gdp, id_gdp_industry) => {
     const last = id_gdp.reduce((m, r) => (r.date > m ? r.date : m), '');
@@ -103,13 +103,15 @@ dash.calc('components_latest', {
     const ind = id_gdp_industry.filter((r) => r.date === last && Number(r.level) === 1).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
       component: r.component, code: Number(r.code), level: 1, date: r.date, src: 'id_gdp_industry',
       real_yoy: n(r.real_yoy), share_nominal: n(r.share_nominal), share_4q: ma4(r.code, 'share_nominal', id_gdp_industry),
-      contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy', id_gdp_industry),
+      contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy', id_gdp_industry), latest: n(r.real_yoy),
     }));
     return ind.concat(id_gdp.filter((r) => r.date === last).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
       component: r.component, code: Number(r.code), level: Number(r.level), date: r.date, src: 'id_gdp',
       real_level_trn: r.real_level === '' ? null : Math.round(Number(r.real_level) / 100) / 10,
       real_qoq: n(r.real_qoq), real_yoy: n(r.real_yoy), deflator_yoy: n(r.deflator_yoy),
       share_nominal: n(r.share_nominal), share_4q: ma4(r.code), contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy'),
+      // the table's "Latest" column: real y/y, or the share of nominal GDP for inventories and the discrepancy
+      latest: ['500', '790'].includes(String(r.code)) ? n(r.share_nominal) : n(r.real_yoy),
     })));
   },
 });
@@ -536,7 +538,7 @@ dash.calc('industry_latest', {
         if (c2 === 'component') { td.textContent = r.component + (alt ? ' (% of GDP)' : ''); return; }
         if (c2 === 'spark') { td.className = 'm-sp'; if (r[fieldOf(r)] != null) spark(td, id, r); return; }
         if (c2 === 'rng') { const h = r[fieldOf(r)] != null ? hist(r) : null; td.textContent = h && h.band ? `${J.f1(h.band[0])} to ${J.f1(h.band[1])}` : ''; return; }
-        const v = c2 === 'real_yoy' && alt ? r.share_nominal : r[c2];
+        const v = r[c2];
         const t = v == null ? '' : (c2 === 'real_level_trn' ? d3.format(',.1f')(v) : J.f1(v));
         td.textContent = t === '-0.0' ? '0.0' : t;
         if (v != null && v < 0 && t !== '-0.0' && c2 !== 'real_level_trn') td.classList.add('neg');
@@ -547,7 +549,7 @@ dash.calc('industry_latest', {
   // Table titles' quarter and the tables' rows
   J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date).split(' ')[0] : ''; });
   J.drawing('g-ind-q', (el) => { const I = dash.data('industry_latest'); el.textContent = I.status === 'ok' && I.data.length ? qlab(I.data[0].date) : 'latest quarter'; });
-  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'real_yoy', 'rng', 'share_4q', 'contrib_4q'],
+  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'latest', 'rng', 'share_4q', 'contrib_4q'],
     (r) => (r.code === 800 ? 'gdp' : r.src === 'id_gdp_industry' ? '' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
 
   J.drawing('g-growth-chart', growthChart);
