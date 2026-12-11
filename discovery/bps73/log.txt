@@ -1,0 +1,171 @@
+list/model/var/lang/ind/domain/0000/keyword/per%20kapita 26
+    var 44 | Persentase Rata-Rata Pengeluaran per Kapita Sebulan Menurut Kelompok Barang | Konsumsi dan Pengeluaran | Persen | 
+    var 54 | Rata-rata Konsumsi Protein per Kapita Menurut Kelompok Makanan | Konsumsi dan Pengeluaran | Gram | 
+    var 55 | Rata-rata Konsumsi Kalori per Kapita Sehari Menurut Kelompok Makanan | Konsumsi dan Pengeluaran | KKal | 
+    var 59 | Ketersediaan Kalori per Kapita Menurut Kelompok Bahan Makanan | Konsumsi dan Pengeluaran | KKal | 
+    var 60 | Ketersediaan Protein per Kapita Menurut Kelompok Bahan Makanan | Konsumsi dan Pengeluaran | Gram | 
+    var 669 | Ketersediaan Lemak per Kapita Menurut Kelompok Bahan Makanan | Konsumsi dan Pengeluaran | Gram | 
+    var 2087 | Rata-rata Konsumsi Perkapita Seminggu di Daerah Perkotaan Menurut Komoditi Makanan  dan Golongan Pengeluaran per Kapita Seminggu | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2089 | Rata-rata Konsumsi Perkapita Seminggu di Daerah Pedesaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2090 | Rata-rata Konsumsi Perkapita Seminggu di Daerah Perkotaan dan Pedesaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2091 | Rata-rata Pengeluaran Perkapita Seminggu di Daerah Perkotaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2092 | Rata-rata Pengeluaran Perkapita Seminggu di Daerah Pedesaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2093 | Rata-rata Pengeluaran Perkapita Seminggu di Daerah Perkotaan dan Pedesaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 6 | Pengeluaran Per kapita Disesuaikan | Indeks Pembangunan Manusia | Ribu Rupiah | 
+    var 835 | Persentase Rumah Tangga menurut Provinsi dan Luas Hunian per kapita &le; 7,2 m2 | Perumahan | Persen | 
+    var 844 | Persentase Rumah Tangga menurut Provinsi, Klasifikasi Desa, dan  Luas Lantai per Kapita Rumah Bangunan Tempat Tinggal Kurang Dari Sama Dengan 7,2 Mete | Perumahan | Persen | 
+    var 1820 | Persentase Rumah Tangga dengan Luas Lantai < 8 Meter Persegi per Kapita menurut Wilayah | Perumahan | Persen | 
+    var 2831 | Persentase Rumah Tangga yang Tinggal di Bangunan Tempat Tinggal dengan luas lantai lebih dari sama dengan 7.2 m2 per kapita menurut Kabupaten/Kota | Perumahan | Persen | 
+    var 288 | [Seri 2010] Produk Domestik Regional Bruto Per Kapita | Produk Domestik Regional Bruto (Lapangan Usaha) | Ribu Rupiah | 
+    var 296 | [Seri 2010] Laju Pertumbuhan Produk Domestik Regional Bruto Per Kapita Atas Dasar Harga Konstan 2010 | Produk Domestik Regional Bruto (Lapangan Usaha) | Persen | 
+    var 670 | Produk Domestik Regional Bruto Tanpa Migas per Kapita Atas Dasar Harga Konstan 2000 Menurut Provinsi | Produk Domestik Regional Bruto (Lapangan Usaha) | Ribu Rupiah | 
+    var 676 | Rata-Rata Upah dan Gaji per Kapita Menurut Golongan Rumah Tangga | Neraca Sosial Ekonomi | Ribu Rupiah | 
+    var 684 | Rata-Rata Jumlah Pendapatan per Kapita Menurut Golongan Rumah Tangga | Neraca Sosial Ekonomi | Ribu Rupiah | 
+    var 416 | [Metode Baru] Pengeluaran per Kapita Disesuaikan | Tujuan Pembangunan Berkelanjutan Edisi I | Ribu Rupiah/Orang/Tahun | 
+    var 461 | Pengeluaran per Kapita yang Disesuaikan menurut Jenis Kelamin | Tujuan Pembangunan Berkelanjutan Edisi I | Ribu Rupiah/Orang/Tahun | 
+    var 1156 | Konsumsi Listrik per Kapita | Tujuan Pembangunan Berkelanjutan Edisi I | MWH/Kapita | 
+    var 1215 | Nilai Tambah Sektor Industri Manufaktur per Kapita | Tujuan Pembangunan Berkelanjutan Edisi I | Ribu Rupiah | 
+list/model/var/lang/eng/domain/0000/keyword/per%20kapita 26
+list/model/statictable/lang/ind/domain/0000/keyword/per%20kapita 71
+    statictable 946 | Distribusi Pembagian Pengeluaran per Kapita dan Indeks Gini, 2010-2026 | Konsumsi dan Pendapatan |  | 2026-12-09 15:29:37
+    statictable 2317 | Rata-Rata Konsumsi per Kapita Seminggu Beberapa Macam Bahan Makanan Penting, 2025 | Konsumsi dan Pendapatan |  | 2026-07-17 00:00:00
+    statictable 2316 | Rata-Rata Konsumsi per Kapita Seminggu Beberapa Macam Bahan Makanan Penting, 2015-2024 | Konsumsi dan Pendapatan |  | 2026-07-17 00:00:00
+    statictable 2315 | Rata-Rata Konsumsi per Kapita Seminggu Beberapa Macam Bahan Makanan Penting, 2007-2014 | Konsumsi dan Pendapatan |  | 2026-07-17 00:00:00
+    statictable 2278 | NTA – Neraca Realokasi Menurut Usia Publik (Public Age Reallocations) Per Kapita dan Agregat, 2024 | Statistik Makroekonomi |  | 2026-04-30 10:00:22.747867
+    statictable 2277 | NTA – Neraca Realokasi Menurut Usia Privat (Private Age Reallocations) Per Kapita dan Agregat, 2024 | Statistik Makroekonomi |  | 2026-04-30 09:55:04.853678
+    statictable 2276 | NTA – Neraca Economic Life Cycle Per Kapita dan Agregat, 2024 | Statistik Makroekonomi |  | 2026-04-30 09:51:02.355173
+    statictable 2275 | NTA – Neraca Transfer Nasional Per Kapita dan Agregat, 2024 | Statistik Makroekonomi |  | 2026-04-30 09:45:00.858994
+    statictable 2170 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Kepulauan Riau | Konsumsi dan Pendapatan |  | 2025-12-30 10:25:32.008196
+    statictable 2155 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Sulawesi Utara | Konsumsi dan Pendapatan |  | 2025-12-30 10:21:47.034352
+    statictable 2152 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Sulawesi Tengg | Konsumsi dan Pendapatan |  | 2025-12-30 10:15:47.16186
+    statictable 2154 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Sulawesi Tenga | Konsumsi dan Pendapatan |  | 2025-12-30 10:10:57.627606
+    statictable 2153 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Sulawesi Selat | Konsumsi dan Pendapatan |  | 2025-12-30 10:05:23.842636
+    statictable 2150 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Sulawesi Barat | Konsumsi dan Pendapatan |  | 2025-12-30 09:48:32.666499
+    statictable 2176 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Riau, 2018-202 | Konsumsi dan Pendapatan |  | 2025-12-30 09:43:15.258124
+    statictable 2147 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Papua, 2018-20 | Konsumsi dan Pendapatan |  | 2025-12-30 09:38:13.072274
+    statictable 2146 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Papua Barat, 2 | Konsumsi dan Pendapatan |  | 2025-12-30 09:25:19.074983
+    statictable 2161 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Nusa Tenggara  | Konsumsi dan Pendapatan |  | 2025-12-30 09:20:21.098294
+    statictable 2162 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Nusa Tenggara  | Konsumsi dan Pendapatan |  | 2025-12-30 09:14:10.251924
+    statictable 2149 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Maluku, 2018-2 | Konsumsi dan Pendapatan |  | 2025-12-30 09:11:17.42275
+    statictable 2148 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Maluku Utara,  | Konsumsi dan Pendapatan |  | 2025-12-30 09:08:36.988774
+    statictable 2156 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Kalimantan Uta | Konsumsi dan Pendapatan |  | 2025-12-30 09:06:07.474648
+    statictable 2157 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Kalimantan Tim | Konsumsi dan Pendapatan |  | 2025-12-30 09:03:12.633493
+    statictable 2159 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Kalimantan Ten | Konsumsi dan Pendapatan |  | 2025-12-30 08:48:43.549612
+    statictable 2158 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Kalimantan Sel | Konsumsi dan Pendapatan |  | 2025-12-30 08:45:52.194177
+    statictable 2160 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Kalimantan Bar | Konsumsi dan Pendapatan |  | 2025-12-30 08:42:02.456073
+    statictable 2165 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Jawa Timur, 20 | Konsumsi dan Pendapatan |  | 2025-12-30 08:39:48.961
+    statictable 2167 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Jawa Tengah, 2 | Konsumsi dan Pendapatan |  | 2025-12-30 08:37:10.813551
+    statictable 2168 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Jawa Barat, 20 | Konsumsi dan Pendapatan |  | 2025-12-30 08:34:54.634496
+    statictable 2151 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Gorontalo, 201 | Konsumsi dan Pendapatan |  | 2025-12-30 08:32:15.518638
+    statictable 2169 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi DKI Jakarta, 2 | Konsumsi dan Pendapatan |  | 2025-12-30 08:25:01.44498
+    statictable 2166 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi DI Yogyakarta, | Konsumsi dan Pendapatan |  | 2025-12-23 19:50:34.045857
+    statictable 2164 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Banten, 2018-2 | Konsumsi dan Pendapatan |  | 2025-12-23 19:47:13.521486
+    statictable 2163 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Bali, 2018-202 | Konsumsi dan Pendapatan |  | 2025-12-23 19:44:06.087975
+    statictable 2171 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Kepulauan Bang | Konsumsi dan Pendapatan |  | 2025-12-23 19:36:18.353655
+    statictable 2172 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Lampung, 2018- | Konsumsi dan Pendapatan |  | 2025-12-23 19:33:01.132434
+    statictable 2173 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Bengkulu, 2018 | Konsumsi dan Pendapatan |  | 2025-12-23 19:29:59.131162
+    statictable 2174 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Sumatera Selat | Konsumsi dan Pendapatan |  | 2025-12-23 19:27:13.27799
+    statictable 2175 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Jambi, 2018-20 | Konsumsi dan Pendapatan |  | 2025-12-23 19:23:39.605853
+    statictable 2177 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Sumatera Barat | Konsumsi dan Pendapatan |  | 2025-12-23 19:17:23.490081
+    statictable 2178 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Sumatera Utara | Konsumsi dan Pendapatan |  | 2025-12-23 19:13:35.553434
+    statictable 2144 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu  Menurut Komoditi Makanan  dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Aceh, 2018-2 | Konsumsi dan Pendapatan |  | 2025-12-23 19:04:20.554445
+    statictable 962 | Rata-Rata Pengeluaran per Kapita Sebulan di Daerah Perdesaan Menurut Kelompok Barang dan Golongan Pengeluaran, 2013-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 10:11:19.708844
+    statictable 951 | Rata-Rata Konsumsi Kalori dan Protein per Kapita per Hari Menurut Provinsi, 2007-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 10:05:15.324913
+    statictable 1986 | Rata-rata Harian Konsumsi Protein Per Kapita dan Konsumsi Kalori Per Kapita Tahun 1990 - 2025 | Konsumsi dan Pendapatan |  | 2025-12-16 09:50:19.803592
+    statictable 944 | Persentase Rata‑Rata Pengeluaran per Kapita Sebulan Untuk Makanan dan Bukan Makanan di Daerah Perdesaan Menurut Provinsi, 2007-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 09:40:30.166973
+    statictable 943 | Rata-Rata Pengeluaran per Kapita Sebulan Untuk Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Provinsi (rupiah), 2007-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 09:32:47.897981
+    statictable 942 | Rata‑Rata Pengeluaran per Kapita Sebulan di Daerah Perkotaan Menurut Kelompok Barang dan Golongan Pengeluaran, 2013-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 09:27:53.14546
+    statictable 941 | Rata‑Rata Pengeluaran per Kapita Sebulan Untuk Makanan dan Bukan Makanan di Daerah Perdesaan Menurut Provinsi (rupiah), 2007-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 09:23:30.721398
+    statictable 940 | Persentase Rata‑Rata Pengeluaran per Kapita Sebulan Untuk Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Provinsi, 2007-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 09:19:50.492345
+    statictable 937 | Persentase Pengeluaran Rata-rata per Kapita Sebulan Menurut Kelompok Barang, Indonesia, 1999, 2002-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 09:02:47.223322
+    statictable 945 | Rata‑Rata Pengeluaran per Kapita Sebulan Untuk Makanan dan Bukan Makanan di Daerah Perkotaan dan Perdesaan Menurut Provinsi (rupiah), 2011-2025 | Konsumsi dan Pendapatan |  | 2025-12-16 08:37:33.175261
+    statictable 2260 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Papua Pegunung | Konsumsi dan Pendapatan |  | 2024-12-11 15:32:55.335474
+    statictable 2259 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Papua Tengah,  | Konsumsi dan Pendapatan |  | 2024-12-11 15:28:54.91294
+    statictable 2258 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Papua Selatan, | Konsumsi dan Pendapatan |  | 2024-12-11 15:27:07.953283
+    statictable 2257 | Rata-rata Konsumsi dan Pengeluaran Perkapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Papua Barat Da | Konsumsi dan Pendapatan |  | 2024-12-11 15:15:14.92569
+    statictable 966 | Rata-Rata Pengeluaran per Kapita Sebulan Menurut Kelompok Barang (rupiah), 2013-2021 | Konsumsi dan Pendapatan |  | 2021-11-02 14:57:55
+    statictable 1866 | Perkembangan Produk Domestik Bruto dan Produk Domestik Bruto per Kapita Atas Dasar Harga Konstan 2010, 2010-2016 | Neraca Ekonomi |  | 2017-11-23 00:00:00
+    statictable 1826 | Rata-Rata Pendapatan Disposabel per Kapita Menurut Golongan Rumah Tangga (ribu rupiah), 2000, 2005, dan 2008 | Konsumsi dan Pendapatan |  | 2017-11-20 00:00:00
+    statictable 1824 | Rata-Rata Pengeluaran Konsumsi per Kapita Menurut Golongan Rumah Tangga (ribu rupiah), 2000, 2005, dan 2008 | Konsumsi dan Pendapatan |  | 2017-11-20 00:00:00
+    statictable 1822 | Rata-Rata Jumlah Pendapatan per Kapita Menurut Golongan Rumah Tangga (ribu rupiah), 2000, 2005, dan 2008 | Konsumsi dan Pendapatan |  | 2017-11-20 00:00:00
+    statictable 1820 | Rata-Rata Pendapatan Setelah Pajak per Kapita Menurut Golongan Rumah Tangga (ribu rupiah), 2000, 2005, dan 2008 | Konsumsi dan Pendapatan |  | 2017-11-20 00:00:00
+    statictable 1816 | Rata-Rata Upah dan Gaji per Kapita Menurut Golongan Rumah Tangga (ribu rupiah), 2000, 2005, dan 2008 | Biaya Tenaga Kerja |  | 2017-11-20 00:00:00
+    statictable 1865 | Perkembangan Beberapa Agregat Pendapatan dan Pendapatan per Kapita Atas Dasar Harga Berlaku, 2010-2016 | Neraca Ekonomi |  | 2017-11-17 00:00:00
+    statictable 964 | Rata-Rata Pengeluaran per Kapita Sebulan di Daerah Perkotaan dan Perdesaan Menurut Kelompok Barang dan Golongan Pengeluaran per Kapita Sebulan, 2013-2 | Konsumsi dan Pendapatan |  | 2017-11-01 00:00:00
+    statictable 1244 | Laju Pertumbuhan PDB per Kapita Beberapa Negara Menurut Harga Konstan (persen), 2000-2015 | Neraca Ekonomi |  | 2017-03-09 00:00:00
+    statictable 1818 | Rata-Rata Pendapatan Kapital per Kapita Menurut Golongan Rumah Tangga (ribu rupiah), 2000, 2005, dan 2008 | Konsumsi dan Pendapatan |  | 2015-09-10 00:00:00
+    statictable 965 | Rata-Rata Pengeluaran per Kapita Sebulan Menurut Kelompok Barang (rupiah), 1998-2012 | Konsumsi dan Pendapatan |  | 2014-12-18 00:00:00
+    statictable 963 | Rata-Rata Pengeluaran per Kapita Sebulan di Daerah Perkotaan dan Perdesaan Menurut Kelompok Barang dan Golongan Pengeluaran per Kapita Sebulan, 2000-2 | Konsumsi dan Pendapatan |  | 2014-09-08 00:00:00
+    statictable 961 | Rata-Rata Pengeluaran per Kapita Sebulan di Daerah Perdesaan  Menurut Kelompok Barang dan Golongan Pengeluaran per Kapita Sebulan, 2000-2012 | Konsumsi dan Pendapatan |  | 2014-09-08 00:00:00
+    statictable 959 | Rata-Rata Pengeluaran per Kapita Sebulan di Daerah Perkotaan Menurut Kelompok Barang dan Golongan Pengeluaran per Kapita Sebulan, 2000-2012 | Konsumsi dan Pendapatan |  | 2014-09-08 00:00:00
+list/model/statictable/lang/eng/domain/0000/keyword/per%20kapita 71
+list/model/var/lang/ind/domain/0000/keyword/perkapita 44
+    var 2094 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Padi-Padian Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2095 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Umbi-Umbian Per Kabupaten/kota | Konsumsi dan Pengeluaran | Kg/Kapita/Minggu | 
+    var 2096 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Ikan Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2097 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Daging Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2099 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Telur dan Susu Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2100 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Sayur-Sayuran Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2101 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Kacang-Kacangan Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2102 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Buah-Buahan Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2103 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Minyak dan Kelapa Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2104 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bahan Minuman Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2105 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bumbu-Bumbuan Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2106 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bahan Makanan Lainnya Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2107 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Makanan dan Minuman Jadi Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2108 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Rokok dan Tembakau Per Kabupaten/kota | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2109 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Padi-Padian Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2110 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Umbi-Umbian Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2111 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Ikan Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2113 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Daging Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2115 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Telur dan Susu Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2116 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Sayur-Sayuran Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2117 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Kacang-Kacangan Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2118 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Buah-Buahan Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2119 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Minyak dan Kelapa Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2120 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Bahan Minuman Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2121 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Bahan Makanan Lainnya Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2122 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Bumbu-Bumbuan Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2123 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Makanan Minuman Jadi Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2124 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Rokok dan Tembakau Per Kabupaten/kota | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2550 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Ikan Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2551 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Ikan Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2552 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Daging Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2553 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Daging Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2554 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Telur dan Susu Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2555 | Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Telur dan Susu Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2556 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Sayur-Sayuran Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2557 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Sayur-Sayuran Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+    var 2558 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Buah-Buahan Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Satuan Komoditas | 
+    var 2559 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Buah-Buahan Per Kabupaten/Kota-Komoditas 2025 | Konsumsi dan Pengeluaran | Rupiah/Kapita/Minggu | 
+list/model/var/lang/eng/domain/0000/keyword/perkapita 44
+list/model/statictable/lang/ind/domain/0000/keyword/perkapita 40
+    statictable 955 | Rata-rata pengeluaran konsumsi perkapita menurut golongan rumah tangga (ribu rupiah), 2000, 2005, dan 2008 | Konsumsi dan Pendapatan |  | 2014-09-09 00:00:00
+    statictable 953 | Rata-rata Jumlah Pendapatan perkapita Menurut Golongan Rumah Tangga (ribu rupiah), 2000, 2005, 2008 | Konsumsi dan Pendapatan |  | 2014-09-09 00:00:00
+list/model/statictable/lang/eng/domain/0000/keyword/perkapita 40
+list/model/var/lang/ind/domain/0000/keyword/per%20capita 0
+list/model/var/lang/eng/domain/0000/keyword/per%20capita 0
+list/model/statictable/lang/ind/domain/0000/keyword/per%20capita 0
+list/model/statictable/lang/eng/domain/0000/keyword/per%20capita 0
+== 3. annual growth 2013-2017
+  var 108 2013 ['Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan I', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan II', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan III', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan IV', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan I', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan II', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan III', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan IV', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan I', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan II', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan III', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan IV']
+  var 108 2014 ['Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan I', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan II', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan III', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan IV', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan I', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan II', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan III', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan IV', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan I', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan II', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan III', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan IV']
+  var 108 2015 ['Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan I', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan II', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan III', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan IV', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan I', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan II', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan III', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan IV', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan I', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan II', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan III', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan IV']
+  var 108 2016 ['Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan I', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan II', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan III', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan IV', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan I', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan II', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan III', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan IV', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan I', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan II', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan III', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan IV']
+  var 108 2017 ['Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan I', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan II', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan III', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan IV', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan I', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan II', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan III', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan IV', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan I', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan II', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan III', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan IV']
+  var 108 2018 ['Laju Pertumbuhan Kumulatif (c-to-c)/Tahunan', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan I', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan II', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan III', 'Laju Pertumbuhan Kumulatif (c-to-c)/Triwulan IV', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Tahunan', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan I', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan II', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan III', 'Laju Pertumbuhan Triwulanan Berantai (q-to-q)/Triwulan IV', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Tahunan', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan I', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan II', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan III', 'Laju Pertumbuhan Triwulanan terhadap Triwulan yang Sama Tahun Sebelumnya (y-on-y)/Triwulan IV']
+  var 109 2013 ['Laju Implisit Q to Q/Triwulan I', 'Laju Implisit Q to Q/Triwulan II', 'Laju Implisit Q to Q/Triwulan III', 'Laju Implisit Q to Q/Triwulan IV', 'Laju Implisit Y on Y/Triwulan I', 'Laju Implisit Y on Y/Triwulan II', 'Laju Implisit Y on Y/Triwulan III', 'Laju Implisit Y on Y/Triwulan IV']
+  var 109 2014 ['Laju Implisit Q to Q/Triwulan I', 'Laju Implisit Q to Q/Triwulan II', 'Laju Implisit Q to Q/Triwulan III', 'Laju Implisit Q to Q/Triwulan IV', 'Laju Implisit Y on Y/Triwulan I', 'Laju Implisit Y on Y/Triwulan II', 'Laju Implisit Y on Y/Triwulan III', 'Laju Implisit Y on Y/Triwulan IV']
+  var 109 2015 ['Laju Implisit Q to Q/Triwulan I', 'Laju Implisit Q to Q/Triwulan II', 'Laju Implisit Q to Q/Triwulan III', 'Laju Implisit Q to Q/Triwulan IV', 'Laju Implisit Y on Y/Triwulan I', 'Laju Implisit Y on Y/Triwulan II', 'Laju Implisit Y on Y/Triwulan III', 'Laju Implisit Y on Y/Triwulan IV']
+  var 109 2016 ['Laju Implisit Q to Q/Triwulan I', 'Laju Implisit Q to Q/Triwulan II', 'Laju Implisit Q to Q/Triwulan III', 'Laju Implisit Q to Q/Triwulan IV', 'Laju Implisit Y on Y/Triwulan I', 'Laju Implisit Y on Y/Triwulan II', 'Laju Implisit Y on Y/Triwulan III', 'Laju Implisit Y on Y/Triwulan IV']
+  var 109 2017 ['Laju Implisit Q to Q/Triwulan I', 'Laju Implisit Q to Q/Triwulan II', 'Laju Implisit Q to Q/Triwulan III', 'Laju Implisit Q to Q/Triwulan IV', 'Laju Implisit Y on Y/Triwulan I', 'Laju Implisit Y on Y/Triwulan II', 'Laju Implisit Y on Y/Triwulan III', 'Laju Implisit Y on Y/Triwulan IV']
+  var 109 2018 ['Laju Implisit Q to Q/Tahunan', 'Laju Implisit Q to Q/Triwulan I', 'Laju Implisit Q to Q/Triwulan II', 'Laju Implisit Q to Q/Triwulan III', 'Laju Implisit Q to Q/Triwulan IV', 'Laju Implisit Y on Y/Tahunan', 'Laju Implisit Y on Y/Triwulan I', 'Laju Implisit Y on Y/Triwulan II', 'Laju Implisit Y on Y/Triwulan III', 'Laju Implisit Y on Y/Triwulan IV']
+list/model/var/lang/ind/domain/0000/keyword/laju%20pertumbuhan%20produk%20domestik%20bruto 0
+list/model/statictable/lang/ind/domain/0000/keyword/laju%20pertumbuhan%20produk%20domestik%20bruto 1
+list/model/var/lang/ind/domain/0000/keyword/laju%20pertumbuhan%20pdb 5
+    var 108 | [Seri 2010] 4. Laju Pertumbuhan PDB menurut Pengeluaran | 
+list/model/statictable/lang/ind/domain/0000/keyword/laju%20pertumbuhan%20pdb 4
+list/model/var/lang/ind/domain/0000/keyword/pertumbuhan%20pdb%20menurut%20pengeluaran 1
+    var 108 | [Seri 2010] 4. Laju Pertumbuhan PDB menurut Pengeluaran | 
+list/model/statictable/lang/ind/domain/0000/keyword/pertumbuhan%20pdb%20menurut%20pengeluaran 0
+done
