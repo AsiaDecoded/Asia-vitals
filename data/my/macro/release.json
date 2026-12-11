@@ -1,10 +1,10 @@
 {
- "code": "M2026-12-413851",
+ "code": "M2026-12-3ec7f9",
  "label": "Latest: GDP 2026-07, CPI 2026-10, trade 2026-10, balance of payments 2026-07, reserves 2026-11-30",
- "processed_at": "2026-12-11T04:50:19Z",
+ "processed_at": "2026-12-11T15:21:14Z",
  "rows": 4942,
  "warnings": [],
- "fingerprint": "41385106fa874785",
+ "fingerprint": "3ec7f96fa67dbe2d",
  "long_rows": 4942,
  "history": [
   {
@@ -14,6 +14,10 @@
   {
    "code": "M2026-12-413851",
    "processed_at": "2026-12-11T04:50:19Z"
+  },
+  {
+   "code": "M2026-12-3ec7f9",
+   "processed_at": "2026-12-11T15:21:14Z"
   }
  ]
 }

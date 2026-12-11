@@ -1,13 +1,11 @@
 {
- "code": "Facd42a7e",
- "label": "Manufacturing sources: JP to 2026-09-01; KR to 2026-10-01; MY to 2026-10-01; SG to 2026-10-01; HK to 2026-04-01; CN GVA to 2026-Q3",
+ "code": "F18db95a2",
+ "label": "Manufacturing sources: JP to 2026-09-01; KR to 2026-10-01; TW to 2026-10-01; MY to 2026-10-01; SG to 2026-10-01; HK to 2026-04-01; CN GVA to 2026-Q3",
  "economies": "HK JP KR MY SG TW",
- "processed_at": "2026-12-11T04:57:33Z",
+ "processed_at": "2026-12-11T15:30:24Z",
  "rows": 10385,
- "warnings": [
-  "not updated: TW: CheckFailed: 1 check(s) failed"
- ],
- "fingerprint": "acd42a7e5cc12ab7",
+ "warnings": [],
+ "fingerprint": "18db95a27818e0a3",
  "long_rows": 10385,
  "history": [
   {
@@ -85,6 +83,10 @@
   {
    "code": "Facd42a7e",
    "processed_at": "2026-12-11T04:57:33Z"
+  },
+  {
+   "code": "F18db95a2",
+   "processed_at": "2026-12-11T15:30:24Z"
   }
  ]
 }
