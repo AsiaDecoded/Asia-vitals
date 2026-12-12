@@ -45,8 +45,8 @@ Q0, A0 = "1960Q1", "1953"
 # Bank of Korea release checks (press releases): quarter -> {key: published %}
 PUBLISHED = {"2026Q3": {"gdp_qoq": 1.1, "gdp_yoy": 3.5, "nominal_qoq": 3.9, "nominal_yoy": 29.7, "deflator_yoy": 25.3,
                         "mfg_qoq": 2.6, "construction_qoq": 3.3, "services_qoq": 0.0, "private_qoq": -0.2,
-                        "government_qoq": 1.8, "cons_inv_qoq": 1.2, "equip_qoq": 4.6, "exports_qoq": 2.9,
-                        "imports_qoq": 3.2, "gni_real_qoq": 3.8}}
+                        "government_qoq": 1.8, "cons_inv_qoq": 1.2, "equip_qoq": 4.6, "gni_real_qoq": 3.8}}
+# (the release's exports +2.9% and imports +3.2% are goods and services; ECOS 200Y102 publishes goods only: 3.1, 3.1)
 
 # (code, ecos item, label, level, parent)
 PROD = [
@@ -186,7 +186,7 @@ def refresh(store, latest_q, latest_a, force_full=False):
             is_full = True
         return j, vals, name, unit, is_full
 
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(5) as ex:
         for (t, cy, i, start, _), vals, name, unit, is_full in ex.map(run, jobs):
             tab = store.setdefault(f"{t}:{cy}", {})
             s = tab.setdefault(i, {"name": name, "unit": unit, "values": {}})
@@ -355,14 +355,20 @@ def update(force=False, full=False, **_):
         a1, a2 = v("200Y101", "A", MAIN101["gdp_nominal"], p), v("200Y105", "A", GDP_P, p)
         if a1 is not None and a2 is not None and abs(a1 - a2) > 1:
             errors.append(f"{p}: annual nominal GDP 200Y101 {a1} vs 200Y105 {a2}")
-    if sum(1 for w in warnings if "published" in w) > 20:
-        errors.append(f"{len(warnings)} published y/y differ from the levels, e.g. {warnings[:3]}")
+    # BoK's published rates for early years were computed on older bases, so only the last ten years are held to them
+    recent = [w for w in warnings if "published" in w and w[:4] >= str(int(latest_q[:4]) - 10)]
+    if len(recent) > 5:
+        errors.append(f"{len(recent)} published y/y in the last ten years differ from the levels, e.g. {recent[:3]}")
+    old = sum(1 for w in warnings if "published" in w) - len(recent)
+    if old:
+        warnings = [w for w in warnings if not ("published" in w and w[:4] < str(int(latest_q[:4]) - 10))]
+        warnings.append(f"{old} published y/y before {int(latest_q[:4]) - 10} differ from the levels by more than 0.15pp (older bases)")
     check = {"gdp_qoq": ("200Y102", "10111"), "gdp_yoy": ("200Y102", "10211"), "nominal_qoq": ("200Y102", "60111"),
              "nominal_yoy": ("200Y102", "60211"), "deflator_yoy": ("200Y102", "301"), "mfg_qoq": ("200Y102", "10114"),
              "construction_qoq": ("200Y102", "10115"), "services_qoq": ("200Y102", "10116"),
              "private_qoq": ("200Y102", "10122"), "government_qoq": ("200Y102", "10128"),
              "cons_inv_qoq": ("200Y102", "10124"), "equip_qoq": ("200Y102", "10123"),
-             "exports_qoq": ("200Y102", "10125"), "imports_qoq": ("200Y102", "10126"), "gni_real_qoq": ("200Y102", "20112")}
+             "gni_real_qoq": ("200Y102", "20112")}
     for p, figs in PUBLISHED.items():
         for k, want in figs.items():
             got = v(*check[k][:1], "Q", check[k][1], p)
