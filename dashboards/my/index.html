@@ -16,6 +16,8 @@
 #g-components-table th, #g-components-table td { padding: 3px 6px; }
 #g-components-table .m-sp { padding: 1px 8px; line-height: 0; }
 #g-components-table .m-sp svg { display: block; }
+#g-scen .g-scen-ctl { font-size: 0.8125rem; color: var(--ad-ink, var(--color-fg-muted)); margin: var(--cds-gap-xs) 0 0; }
+#g-scen .g-scen-ctl input { width: 3.5rem; font: inherit; padding: 1px 4px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); }
 #g-components-table th.g-latest { text-align: center; border-bottom: 1px solid var(--color-border-line); }
 </style>
 
@@ -127,6 +129,14 @@
 <div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
     </div>
+
+    <section class="jg-card ad-hasx" id="g-scen">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia real GDP: scenarios for the next five years</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<p class="g-scen-ctl">Last five years&rsquo; CAGR <b data-draw="g-scen-cagr">&mdash;</b>. Alternative: that CAGR <input type="number" id="g-scen-x" value="1.0" step="0.1" min="-10" max="10" aria-label="Percentage points added to the last five years' CAGR (negative to subtract)"> ppt (type a negative number for lower growth, 0 for none)</p>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-scen-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="g-scen-chart" data-source="my_gdp_gni_annual" data-draw="g-scen-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+    </section>
 
     <section class="jg-card ad-hasx" id="g-components">
 <div class="jg-tiphost" data-draw="g-comp-table"></div>

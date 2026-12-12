@@ -200,10 +200,10 @@ dash.calc('gdp_table_4q', {
 
   // Pre-Covid trend (calculated) on the real views of the level and per-capita charts: the 2019 value carried forward
   // at the average annual growth of 2014-2019 ((2019 / 2014)^(1/5) - 1), dashed, to the last year shown.
-  function trendOf(main) {
+  function trendOf(main, to) {
     const at = (y) => main.find((r) => r.date.startsWith(String(y)) && !r.h);
     const b0 = at(2014), b1 = at(2019); if (!b0 || !b1) return null;
-    const g = Math.pow(b1.v / b0.v, 1 / 5), last = +main.filter((r) => !r.h).slice(-1)[0].date.slice(0, 4);
+    const g = Math.pow(b1.v / b0.v, 1 / 5), last = to || +main.filter((r) => !r.h).slice(-1)[0].date.slice(0, 4);
     const rows = []; for (let y = 2019; y <= last; y++) rows.push({ date: `${y}-01-01`, v: b1.v * Math.pow(g, y - 2019) });
     return rows;
   }
@@ -245,6 +245,35 @@ dash.calc('gdp_table_4q', {
     J.chart('g-level', { unit: real ? 'RM bn, 2015 prices' : 'RM bn', a: true, aria: 'GDP level, RM bn a year', series });
     trendLabel('g-level', 'g-level-trendlbl', !!tr);
   });
+  // Real GDP scenarios (calculated): from the last year in DOSM's annual series, five years at the CAGR of the last five
+  // years, and, when a number is typed in the box under the title, at that CAGR plus that many ppt (minus for a negative
+  // number). The pre-Covid trend runs to the same year. The horizon moves on when DOSM adds a year.
+  const scenBase = () => {
+    const l = L(); if (!l || l === 'bad') return null;
+    const m = l.filter((r) => r.gdp_real_level != null);
+    const z = m[m.length - 1], Y = +z.date.slice(0, 4), b = m.find((r) => +r.date.slice(0, 4) === Y - 5);
+    return b ? { m, z, Y, a: Math.pow(z.gdp_real_level / b.gdp_real_level, 1 / 5) - 1 } : null;
+  };
+  const scenX = () => { const el = document.getElementById('g-scen-x'), v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : 0; };
+  document.querySelectorAll('#g-scen-x').forEach((el) => el.addEventListener('input', () => dash.draw('g-scen-chart')));
+  J.drawing('g-scen-cagr', (el) => { const s = scenBase(); el.textContent = s ? `${d3.format('.1f')(s.a * 100)}%` : '\u2014'; });
+  J.drawing('g-scen-chart', () => {
+    const l = L(); if (!J.ready('g-scen', l)) return;
+    J.state.annual['g-scen'] = true;
+    const s = scenBase(); if (!s) return;
+    const H = J.setting('g-scen', 'horizon', 5), x = scenX() / 100;
+    const main = s.m.map((r) => ({ date: r.date, v: r.gdp_real_level / 1000 }));
+    const last = main[main.length - 1];
+    const path = (g) => [{ date: last.date, v: last.v }].concat(d3.range(1, H + 1).map((i) => ({ date: `${s.Y + i}-01-01`, v: last.v * Math.pow(1 + g, i), f: true, t: `${s.Y + i}F` })));
+    const ppt = (v) => `${v > 0 ? '+' : '\u2212'}${d3.format('.1f')(Math.abs(v * 100))} ppt`;
+    const series = [{ key: 'v', name: 'Real GDP', color: RED, dec: 0, rows: main }];
+    const tr = trendOf(main, s.Y + H);
+    if (tr) series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '6 3', dec: 0, nodots: true, rows: tr });
+    series.push({ key: 'a', name: "Last 5 years' CAGR", color: NAVY, dec: 0, nodots: true, rows: path(s.a) });
+    if (x) series.push({ key: 'alt', name: `Last 5 years' CAGR ${ppt(x)}`, color: BLUE, dec: 0, nodots: true, rows: path(s.a + x) });
+    J.chart('g-scen', { unit: 'RM bn, 2015 prices', a: true, fmark: true, aria: 'Real GDP and scenarios for the next five years, RM bn', series });
+  });
+
   J.drawing('g-level-t', (el) => { el.textContent = J.state['g-level'] === 'real' ? 'real' : 'nominal'; });
 
   // Chart 4, GDP per capita, annual, RM thousand (DOSM long annual series: nominal from 1947, real from 1970).

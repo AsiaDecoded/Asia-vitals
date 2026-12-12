@@ -7,6 +7,7 @@ window.JG_SETTINGS = {
   // GDP tab
   'g-level': { start: '1947-01-01', view: 'real' },
   'g-pc': { start: '1947-01-01', view: 'real' },
+  'g-scen': { start: '2010-01-01', horizon: 5 },   // horizon: years ahead of the last year in DOSM's annual series
   'g-growth': { start: '2016-01-01', view: 'Q', startAnnual: '1971-01-01' },
   'g-gni': { start: '1971-01-01', view: 'gdp' },
   'g-ind': { start: '2016-01-01', view: 'A', show: 'G' },
