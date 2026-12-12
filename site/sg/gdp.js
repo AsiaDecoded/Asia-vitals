@@ -106,7 +106,7 @@ dash.calc('expenditure_latest', {
     if (dr) dr.hidden = !r || !r.down.length;
   });
 
-  // Chart 1: real GDP q/q seasonally adjusted annualised (bars) and y/y (line); nominal: y/y only (SingStat publishes no nominal q/q)
+  // Chart 3: real GDP q/q seasonally adjusted annualised (bars) and y/y (line); nominal: y/y only (SingStat publishes no nominal q/q)
   J.seg('g-growth', 'g-growth');
   J.drawing('g-growth-chart', () => {
     const g = G(); if (!J.ready('g-growth', g)) return;
@@ -116,7 +116,7 @@ dash.calc('expenditure_latest', {
         { key: 'ann', name: 'q/q annualised, SA', color: BLUE, bar: true, suf: '%', rows: g.real_qoq_ann || [] }]
       : [{ key: 'nyoy', name: 'y/y', color: RED, suf: '%', rows: g.nominal_yoy || [] }] });
   });
-  // Charts 2 and 3: GDP level, not seasonally adjusted and seasonally adjusted, S$ million per quarter
+  // Charts 4 and 5: GDP level, not seasonally adjusted and seasonally adjusted, S$ million per quarter
   const level = (card, field) => {
     J.seg(card, card);
     J.drawing(`${card}-chart`, () => {
@@ -128,13 +128,13 @@ dash.calc('expenditure_latest', {
   };
   level('g-orig', 'level_orig');
   level('g-levels', 'level');
-  // Chart 4: GDP deflator, 2015 = 100 (published as an index only)
+  // Chart 6: GDP deflator, 2015 = 100 (published as an index only)
   J.drawing('g-defl-chart', () => {
     const g = G(); if (!J.ready('g-defl', g)) return;
     J.chart('g-defl', { unit: 'index, 2015 = 100', q: true, aria: 'Singapore GDP deflator', series: [
       { key: 'v', name: 'GDP deflator', color: BLUE, nolegend: true, rows: g.deflator_index || [] }] });
   });
-  // Chart 5: SingStat's published contributions to real GDP y/y by industry (stacked) and real GDP y/y (line)
+  // Chart 7: SingStat's published contributions to real GDP y/y by industry (stacked) and real GDP y/y (line)
   const SETS = {
     broad: [['Goods producing industries', 'Goods', BLUE], ['Services producing industries', 'Services', YELLOW], ['Ownership of dwellings', 'Dwellings', GREEN], ['Taxes on products', 'Taxes', GREY]],
     goods: [['Manufacturing', 'Manufacturing', BLUE], ['Construction', 'Construction', NAVY], ['Utilities', 'Utilities', PURPLE], ['Other goods industries', 'Other goods', LGREY],
@@ -169,4 +169,68 @@ dash.calc('expenditure_latest', {
   J.drawing('g-exp-table', () => fill('expenditure_latest', 'g-exp-tbl', (c, v) => (c === 'deflator_index' ? J.f1(v) : d3.format(',.1f')(v))));
   J.drawing('g-table-q', (el) => { const c = one('components_latest'); el.textContent = c ? qName(c[0].date) : '—'; });
   J.drawing('g-exp-q', (el) => { const c = one('expenditure_latest'); el.textContent = c ? qName(c[0].date) : '—'; });
+
+  // Charts 1 and 2: annual GDP level and per capita from 1960 (sg_gdp_annual: SingStat M015721, M015031, M015101, M015891,
+  // M015121), real (chained 2015 dollars), nominal (current prices) and US$ (current prices, as SingStat publishes them).
+  // Pre-Covid trend (calculated) on the real views: the 2019 value carried forward at the average annual growth of
+  // 2014-2019 ((2019 / 2014)^(1/5) - 1), dashed, to the last year shown. As on the Malaysia page.
+  const A = () => J.memo('sg_gdp_annual', (d) => {
+    const o = {};
+    d.forEach((r) => Object.keys(r).forEach((k) => { if (k === 'date') return; const v = J.num(r[k]); if (v != null) (o[k] = o[k] || []).push({ date: String(r.date).slice(0, 10), v }); }));
+    Object.values(o).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1)));
+    return o;
+  });
+  function trendOf(main) {
+    const at = (y) => main.find((r) => r.date.startsWith(String(y)));
+    const b0 = at(2014), b1 = at(2019); if (!b0 || !b1) return null;
+    const g = Math.pow(b1.v / b0.v, 1 / 5), last = +main[main.length - 1].date.slice(0, 4);
+    const rows = []; for (let y = 2019; y <= last; y++) rows.push({ date: `${y}-01-01`, v: b1.v * Math.pow(g, y - 2019) });
+    return rows;
+  }
+  // the trend's label: the text of the page element lblId (hidden; edit it with the pencil), drawn into the chart so the
+  // PNG carries it, above the dashed line, turned to its direction, centred between two gridlines
+  function trendLabel(id, lblId, on) {
+    const lbl = document.getElementById(lblId); if (!lbl) return;
+    lbl.style.visibility = 'hidden';
+    const svg = document.querySelector(`#${id}-chart svg`);
+    const tp = on && svg && [...svg.querySelectorAll('path')].find((p) => p.getAttribute('stroke-dasharray') === '5 4');
+    if (!tp) return;
+    const Ln = tp.getTotalLength();
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'g-lbl-svg'); t.style.fill = RED;
+    t.style.stroke = '#fff'; t.style.strokeWidth = '4px'; t.style.paintOrder = 'stroke'; t.style.strokeLinejoin = 'round';
+    t.textContent = lbl.textContent; svg.appendChild(t);
+    const at = (f) => {
+      const a = tp.getPointAtLength(Ln * Math.max(0, f - 0.05)), c = tp.getPointAtLength(Ln * Math.min(1, f + 0.05)), m = tp.getPointAtLength(Ln * f);
+      t.setAttribute('transform', `translate(${m.x},${m.y}) rotate(${Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI}) translate(0,-8)`);
+      return t.getBoundingClientRect();
+    };
+    const grid = [...svg.querySelectorAll('line')].filter((l) => l.getAttribute('y1') === l.getAttribute('y2') && +l.getAttribute('x2') - +l.getAttribute('x1') > 100)
+      .map((l) => l.getBoundingClientRect().top).sort((x, y) => x - y);
+    const mids = grid.slice(1).map((y, i) => (y + grid[i]) / 2);
+    let best = 0.6, bestD = Infinity;
+    if (mids.length) for (let f = 0.4; f <= 0.8001; f += 0.02) { const b = at(f), cy = (b.top + b.bottom) / 2, d = Math.min(...mids.map((y) => Math.abs(y - cy))); if (d < bestD) { bestD = d; best = f; } }
+    at(best);
+  }
+  const VIEW = {
+    'g-level': { real: ['gdp_real', 'Real GDP', 'S$ bn, chained 2015 dollars', 0], nominal: ['gdp_nominal', 'Nominal GDP', 'S$ bn', 0], usd: ['gdp_usd', 'Nominal GDP, US$', 'US$ bn', 0] },
+    'g-pc': { real: ['pc_real', 'Real GDP per capita', "S$ '000, chained 2015 dollars", 1], nominal: ['pc_nominal', 'GDP per capita', "S$ '000", 1], usd: ['pc_usd', 'GDP per capita, US$', "US$ '000", 1] },
+  };
+  const TWORD = { real: 'real', nominal: 'nominal', usd: 'nominal' };
+  ['g-level', 'g-pc'].forEach((card) => {
+    J.seg(card, card);
+    J.drawing(`${card}-chart`, () => {
+      const a = A(); if (!J.ready(card, a)) return;
+      J.state.annual[card] = true;
+      const v = J.state[card] in VIEW[card] ? J.state[card] : 'real', [k, name, unit, dec] = VIEW[card][v];
+      const main = (a[k] || []).map((r) => ({ date: r.date, v: r.v / 1000 }));
+      const series = [{ key: 'v', name, color: RED, dec, nolegend: true, rows: main }];
+      const tr = v === 'real' ? trendOf(main) : null;
+      if (tr) series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec, nolegend: true, nodots: true, rows: tr });
+      J.chart(card, { unit, a: true, aria: `Singapore ${name}, annual`, series });
+      trendLabel(card, `${card}-trendlbl`, !!tr);
+      dash.draw(`${card}-t`);      // the title's real/nominal word follows the toggle
+    });
+    J.drawing(`${card}-t`, (el) => { el.textContent = TWORD[J.state[card]] || 'real'; });
+  });
 })();

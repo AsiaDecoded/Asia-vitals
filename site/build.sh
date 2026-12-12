@@ -10,7 +10,7 @@ cp data/sg/cpi/release_row.json public/sg/data/cpi_release.json
 cp data/sg/cpi/mas_forecast.csv public/sg/data/
 cp data/sg/cpi_hh/sg_cpi_hh.csv public/sg/data/
 cp data/sg/ppi/release_row.json public/sg/data/ppi_release.json
-cp data/sg/gdp/sg_gdp.csv data/sg/gdp/sg_gdp_exp.csv public/sg/data/
+cp data/sg/gdp/sg_gdp.csv data/sg/gdp/sg_gdp_exp.csv data/sg/gdp/sg_gdp_annual.csv public/sg/data/
 cp data/sg/gdp/release_row.json public/sg/data/gdp_release.json
 cp data/sg/fx/sg_fx_daily.csv public/sg/data/
 cp data/sg/macro/sg_macro.csv public/sg/data/

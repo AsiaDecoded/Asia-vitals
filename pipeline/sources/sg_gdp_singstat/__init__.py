@@ -17,6 +17,13 @@ data/sg/gdp/sg_gdp_exp.csv, expenditure on GDP, one row per quarter and componen
   nominal_level_orig  current prices, not seasonally adjusted, S$ million (M014871)
   deflator_index   expenditure deflators, 2015 = 100 (M015111)
 
+data/sg/gdp/sg_gdp_annual.csv, annual GDP and GDP per capita from 1960, one row per year (date YYYY-01-01):
+  gdp_real     GDP in chained 2015 dollars, S$ million (M015721 row 1)
+  gdp_nominal  GDP at current prices, S$ million (M015031 row 1.4)
+  gdp_usd      GDP at current prices, US$ million (M015101 row 91.4; SingStat converts at the year's average rate)
+  pc_real / pc_real_usd   per capita GDP in chained 2015 dollars, S$ and US$ (M015891 rows 1 and 2)
+  pc_nominal / pc_usd     per capita GDP at current prices, S$ and US$ (M015121 rows 2 and 92)
+
 SingStat does not publish nominal q/q, deflator growth rates or q/q contributions; they are left out rather
 than calculated. The release code is the date SingStat last updated the tables (G<yyyy-mm-dd>), so a revision to
 the same quarter (advance estimate, then the full release) gets a new code.
@@ -44,6 +51,11 @@ INDUSTRY = {  # field: table
     "contrib_yoy": "M015671", "deflator_index": "M015681",
 }
 YOY = "M015631"  # 1.x nominal, 2.x real
+ANNUAL = {  # field: (table, seriesNo)
+    "gdp_real": ("M015721", "1"), "gdp_nominal": ("M015031", "1.4"), "gdp_usd": ("M015101", "91.4"),
+    "pc_real": ("M015891", "1"), "pc_real_usd": ("M015891", "2"), "pc_nominal": ("M015121", "2"), "pc_usd": ("M015121", "92"),
+}
+ANN_COLS = ["date"] + list(ANNUAL)
 EXPEND = {"real_level_orig": "M014811", "real_level": "M014812", "nominal_level_orig": "M014871", "deflator_index": "M015111"}
 IND_COLS = ["date", "component", "series_no", "order", "depth", "real_level", "nominal_level", "real_level_orig",
             "nominal_level_orig", "real_qoq", "real_qoq_ann", "real_yoy", "nominal_yoy", "contrib_yoy", "deflator_index"]
@@ -120,7 +132,7 @@ def _num(v):
 def update(from_dir=None, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY})
+    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()})
     if from_dir:
         raw = _load(tables, from_dir)
         metas = {t: raw[t]["meta"] for t in tables}
@@ -179,8 +191,34 @@ def update(from_dir=None, **_):
             errors.append(f"expenditure {f}: no row for {missing}")
     if latest not in (exp["real_level_orig"].get("gdp") or {}):
         errors.append(f"expenditure GDP has no value for {latest}")
+    # ---- annual levels and per capita
+    ann = {}
+    for f, (t, sn) in ANNUAL.items():
+        r = next((r for r in raw[t]["rows"] if r["seriesNo"] == sn), None)
+        if r is None:
+            errors.append(f"annual {f}: no row {sn} in {t}")
+            continue
+        for c in r["columns"]:
+            try:
+                v = float(str(c["value"]).replace(",", ""))
+            except (TypeError, ValueError):
+                continue
+            if c["key"].isdigit():
+                ann.setdefault(c["key"], {})[f] = v
+    years = sorted(ann)
+    if not years or years[0] > "1960" or any(f not in ann[years[-1]] for f in ANNUAL):
+        errors.append(f"annual: years {years[:1]}..{years[-1:]}, latest has {sorted(ann[years[-1]]) if years else []}")
+    for y in years:
+        a = ann[y]
+        if a.get("gdp_nominal") and a.get("gdp_usd") and not 0.2 < a["gdp_nominal"] / a["gdp_usd"] < 4:
+            errors.append(f"annual {y}: S$ / US$ GDP ratio {a['gdp_nominal'] / a['gdp_usd']:.2f}")
     if errors:
         raise CheckFailed(errors)
+    with open(OUT / "sg_gdp_annual.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(ANN_COLS)
+        for y in years:
+            w.writerow([f"{y}-01-01"] + ["" if ann[y].get(c) is None else _num(ann[y][c]) for c in ANNUAL])
     erows = []
     edates = sorted(set().union(*[s.keys() for s in ebase.values()]))
     for d in edates:
