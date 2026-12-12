@@ -1,0 +1,330 @@
+{
+ "M015741": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015741",
+  "title": "Contribution To Growth In Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015671": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015671",
+  "title": "Contribution To Growth In Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M014941": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Total Demand",
+  "id": "M014941",
+  "title": "Contribution To Growth In Total Demand In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014831": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Total Demand",
+  "id": "M014831",
+  "title": "Contribution To Growth In Total Demand In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M015021": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015021",
+  "title": "Expenditure On Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M014871": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014871",
+  "title": "Expenditure On Gross Domestic Product At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M015731": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015731",
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015651": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015651",
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015652": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015652",
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016001": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016001",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M015961": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015961",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M015962": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015962",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M015121": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015121",
+  "title": "Per Capita Gross National Income And Per Capita Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M015531": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015531",
+  "title": "Share Of Expenditure On Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M016071": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016071",
+  "title": "Share Of Income Components Of Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M014921": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014921",
+  "title": "Expenditure On Gross Domestic Product Deflators (2015 = 100), Annual",
+  "tableType": "time series"
+ },
+ "M015111": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015111",
+  "title": "Expenditure On Gross Domestic Product Deflators (2015 = 100), Quarterly",
+  "tableType": "time series"
+ },
+ "M014911": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014911",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014811": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014811",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M014812": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014812",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016291": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M016291",
+  "title": "Multifactor Productivity Using Total Actual Hours Worked As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "tableType": "time series"
+ },
+ "M014981": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M014981",
+  "title": "Multifactor Productivity Using Total Employment As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "tableType": "time series"
+ },
+ "M015631": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015631",
+  "title": "Gross Domestic Product, Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M015911": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015911",
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M015891": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015891",
+  "title": "Per Capita GDP In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M602431": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Business Receipts for Services Industries",
+  "id": "M602431",
+  "title": "Business Receipts For Services Industries, Year On Year Growth Rate, Annual",
+  "tableType": "time series"
+ },
+ "M602421": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Business Receipts for Services Industries",
+  "id": "M602421",
+  "title": "Business Receipts For Services Industries, Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M602461": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Wholesale Trade",
+  "id": "M602461",
+  "title": "Domestic Wholesale Trade Series, Current, Year On Year Growth Rate, Annual",
+  "tableType": "time series"
+ },
+ "M602451": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Wholesale Trade",
+  "id": "M602451",
+  "title": "Domestic Wholesale Trade Series, Current, Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M602491": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Wholesale Trade",
+  "id": "M602491",
+  "title": "Domestic Wholesale Trade Series, In Chained Volume Terms, Year On Year Growth Rate, Annual",
+  "tableType": "time series"
+ },
+ "M602481": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Wholesale Trade",
+  "id": "M602481",
+  "title": "Domestic Wholesale Trade Series, In Chained Volume Terms, Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M602521": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Wholesale Trade",
+  "id": "M602521",
+  "title": "Foreign Wholesale Trade Series, Current, Year On Year Growth Rate, Annual",
+  "tableType": "time series"
+ },
+ "M602511": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Wholesale Trade",
+  "id": "M602511",
+  "title": "Foreign Wholesale Trade Series, Current, Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M602551": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Wholesale Trade",
+  "id": "M602551",
+  "title": "Foreign Wholesale Trade Series, In Chained Volume Terms, Year On Year Growth Rate, Annual",
+  "tableType": "time series"
+ },
+ "M602541": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Wholesale Trade",
+  "id": "M602541",
+  "title": "Foreign Wholesale Trade Series, In Chained Volume Terms, Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M355431": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Index Of Industrial Production (IIP)",
+  "id": "M355431",
+  "title": "Index Of Industrial Production (2025 = 100), Year On Year Growth Rate, Annual",
+  "tableType": "time series"
+ },
+ "M355411": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Index Of Industrial Production (IIP)",
+  "id": "M355411",
+  "title": "Index Of Industrial Production (2025 = 100), Year On Year Growth Rate, Monthly",
+  "tableType": "time series"
+ },
+ "M355421": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Index Of Industrial Production (IIP)",
+  "id": "M355421",
+  "title": "Index Of Industrial Production (2025 = 100), Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ },
+ "M355461": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Index Of Industrial Production (IIP)",
+  "id": "M355461",
+  "title": "Index Of Industrial Production By Industry Cluster (2025 = 100), Year On Year Growth Rate, Annual",
+  "tableType": "time series"
+ },
+ "M355441": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Index Of Industrial Production (IIP)",
+  "id": "M355441",
+  "title": "Index Of Industrial Production By Industry Cluster (2025 = 100), Year On Year Growth Rate, Monthly",
+  "tableType": "time series"
+ },
+ "M355451": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Index Of Industrial Production (IIP)",
+  "id": "M355451",
+  "title": "Index Of Industrial Production By Industry Cluster (2025 = 100), Year On Year Growth Rate, Quarterly",
+  "tableType": "time series"
+ }
+}

@@ -1,0 +1,2068 @@
+{
+ "M014811": {
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Total Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Private Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Government Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Gross Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Changes In Inventories",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Net Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.1",
+    "Exports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.2",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Imports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.1",
+    "Imports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.2",
+    "Imports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Statistical Discrepancy",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M014812": {
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Private Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Government Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Changes In Inventories",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Net Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.1",
+    "Exports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.2",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Imports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.1",
+    "Imports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.2",
+    "Imports Of Services",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M014831": {
+  "title": "Contribution To Growth In Total Demand In Chained (2015) Dollars, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1977 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Demand",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Total Domestic Demand",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Final Domestic Demand",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.1",
+    "Consumption Expenditure",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.1.1",
+    "Public",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.1.2",
+    "Private",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.2",
+    "Gross Fixed Capital Formation",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.2.1",
+    "Public",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.2.2",
+    "Private",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Changes In Inventories",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "External Demand",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M014871": {
+  "title": "Expenditure On Gross Domestic Product At Current Prices, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Total Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Private Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Government Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Gross Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Changes In Inventories",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Net Exports Of Goods & Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.1",
+    "Exports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.2",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Imports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.1",
+    "Imports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.2",
+    "Imports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Statistical Discrepancy",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M014911": {
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Total Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Private Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Government Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Gross Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Changes In Inventories",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Net Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.1",
+    "Exports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.2",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Imports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.1",
+    "Imports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.2",
+    "Imports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Statistical Discrepancy",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M014921": {
+  "title": "Expenditure On Gross Domestic Product Deflators (2015 = 100), Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "GDP",
+    "Index"
+   ],
+   [
+    "2",
+    "Total Consumption Expenditure",
+    "Index"
+   ],
+   [
+    "2.1",
+    "Private Consumption Expenditure",
+    "Index"
+   ],
+   [
+    "2.2",
+    "Government Consumption Expenditure",
+    "Index"
+   ],
+   [
+    "3",
+    "Gross Capital Formation",
+    "Index"
+   ],
+   [
+    "3.1",
+    "Gross Fixed Capital Formation",
+    "Index"
+   ],
+   [
+    "3.2",
+    "Changes In Inventories",
+    "Index"
+   ],
+   [
+    "4",
+    "Exports Of Goods & Services",
+    "Index"
+   ],
+   [
+    "4.1",
+    "Exports Of Goods",
+    "Index"
+   ],
+   [
+    "4.2",
+    "Exports Of Services",
+    "Index"
+   ],
+   [
+    "5",
+    "Imports Of Goods & Services",
+    "Index"
+   ],
+   [
+    "5.1",
+    "Imports Of Goods",
+    "Index"
+   ],
+   [
+    "5.2",
+    "Imports Of Services",
+    "Index"
+   ]
+  ]
+ },
+ "M014941": {
+  "title": "Contribution To Growth In Total Demand In Chained (2015) Dollars, Annual",
+  "frequency": "Annual",
+  "start": "1961",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Total Demand",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Total Domestic Demand",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Final Domestic Demand",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.1",
+    "Consumption Expenditure",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.1.1",
+    "Public",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.1.2",
+    "Private",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.2",
+    "Gross Fixed Capital Formation",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.2.1",
+    "Public",
+    "Per Cent"
+   ],
+   [
+    "1.1.1.2.2",
+    "Private",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Changes In Inventories",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "External Demand",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M014981": {
+  "title": "Multifactor Productivity Using Total Employment As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "frequency": "Annual",
+  "start": "1974",
+  "end": "2025",
+  "updated": "25/05/2026",
+  "rows": [
+   [
+    "1",
+    "Percentage Change In Real GDP",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Capital Input",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Labour Input (Total Employment)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Multifactor Productivity Growth (Labour Input: Total Employment)",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015021": {
+  "title": "Expenditure On Gross Domestic Product At Current Prices, Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Total Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Private Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Government Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Gross Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Changes In Inventories",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Net Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Exports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.1",
+    "Exports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1.2",
+    "Exports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Imports Of Goods And Services",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.1",
+    "Imports Of Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2.2",
+    "Imports Of Services",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Statistical Discrepancy",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015111": {
+  "title": "Expenditure On Gross Domestic Product Deflators (2015 = 100), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP",
+    "Index"
+   ],
+   [
+    "2",
+    "Total Consumption Expenditure",
+    "Index"
+   ],
+   [
+    "2.1",
+    "Private Consumption Expenditure",
+    "Index"
+   ],
+   [
+    "2.2",
+    "Government Consumption Expenditure",
+    "Index"
+   ],
+   [
+    "3",
+    "Gross Capital Formation",
+    "Index"
+   ],
+   [
+    "3.1",
+    "Gross Fixed Capital Formation",
+    "Index"
+   ],
+   [
+    "3.2",
+    "Changes In Inventories",
+    "Index"
+   ],
+   [
+    "4",
+    "Exports Of Goods & Services",
+    "Index"
+   ],
+   [
+    "4.1",
+    "Exports Of Goods",
+    "Index"
+   ],
+   [
+    "4.2",
+    "Exports Of Services",
+    "Index"
+   ],
+   [
+    "5",
+    "Imports Of Goods & Services",
+    "Index"
+   ],
+   [
+    "5.1",
+    "Imports Of Goods",
+    "Index"
+   ],
+   [
+    "5.2",
+    "Imports Of Services",
+    "Index"
+   ]
+  ]
+ },
+ "M015121": {
+  "title": "Per Capita Gross National Income And Per Capita Gross Domestic Product At Current Prices, Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Per Capita Gross National Income",
+    "Dollar"
+   ],
+   [
+    "2",
+    "Per Capita Gross Domestic Product",
+    "Dollar"
+   ],
+   [
+    "91",
+    "Per Capita Gross National Income (US Dollar)",
+    "US Dollar"
+   ],
+   [
+    "92",
+    "Per Capita Gross Domestic Product (US Dollar)",
+    "US Dollar"
+   ]
+  ]
+ },
+ "M015531": {
+  "title": "Share Of Expenditure On Gross Domestic Product At Current Prices, Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Private Consumption Expenditure",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Government Consumption Expenditure",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Gross Fixed Capital Formation",
+    "Per Cent"
+   ],
+   [
+    "4",
+    "Changes In Inventories",
+    "Per Cent"
+   ],
+   [
+    "5",
+    "Net Exports Of Goods & Services",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015631": {
+  "title": "Gross Domestic Product, Year On Year Growth Rate, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1976 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Per Cent"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "2.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "2.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "2.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "2.1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "2.1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "2.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "2.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "2.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "2.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "2.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "2.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "2.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "2.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "2.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "2.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "2.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "2.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "2.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "2.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "2.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "2.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "2.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "2.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "2.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "2.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "2.3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ],
+   [
+    "2.4",
+    "Gross Value Added At Basic Prices",
+    "Per Cent"
+   ],
+   [
+    "2.5",
+    "Add: Taxes On Products",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015651": {
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015652": {
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015671": {
+  "title": "Contribution To Growth In Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1977 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Add: Taxes On Products",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015731": {
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015741": {
+  "title": "Contribution To Growth In Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1961",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Add: Taxes On Products",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015911": {
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Year On Year Growth Rate, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1976 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade And Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Information & Communications, Finance & Insurance And Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services, Real Estate, Administrative & Support Services And Other Services Industries",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015961": {
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Compensation Of Employees",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Gross Operating Surplus",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Taxes Less Subsidies On Production & On Imports",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Other Taxes Less Subsidies On Production",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Taxes On Products",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Statistical Discrepancies",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015962": {
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Compensation Of Employees",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Gross Operating Surplus",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Taxes Less Subsidies On Production & On Imports",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Other Taxes Less Subsidies On Production",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Taxes On Products",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Statistical Discrepancies",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M016001": {
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Annual",
+  "frequency": "Annual",
+  "start": "1980",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Compensation Of Employees",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Gross Operating Surplus",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Taxes Less Subsidies On Production & On Imports",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Other Taxes Less Subsidies On Production",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Taxes On Products",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Statistical Discrepancies",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M016071": {
+  "title": "Share Of Income Components Of Gross Domestic Product At Current Prices, Annual",
+  "frequency": "Annual",
+  "start": "1980",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Compensation Of Employees",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Gross Operating Surplus",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Taxes Less Subsidies On Production & On Imports",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M016291": {
+  "title": "Multifactor Productivity Using Total Actual Hours Worked As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "frequency": "Annual",
+  "start": "2010",
+  "end": "2025",
+  "updated": "25/05/2026",
+  "rows": [
+   [
+    "1",
+    "Percentage Change In Real GDP",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Capital Input",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Labour Input (Total Actual Hours Worked)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Multifactor Productivity Growth (Labour Input: Total Actual Hours Worked)",
+    "Per Cent"
+   ]
+  ]
+ }
+}
