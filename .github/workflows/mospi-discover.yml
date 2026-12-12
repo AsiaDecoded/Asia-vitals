@@ -4,11 +4,6 @@ name: MoSPI discovery (manual)
 # and saves the raw responses to the "discovery" branch, under discovery/mospi.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-india, main]
-    paths:
-      - pipeline/tools/rbi_dbie_probe.py
-      - .github/workflows/mospi-discover.yml
 
 permissions:
   contents: write

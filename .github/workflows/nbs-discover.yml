@@ -5,11 +5,6 @@ name: NBS discovery (manual)
 # under discovery/nbs.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-cn]
-    paths:
-      - pipeline/tools/nbs_discover.py
-      - .github/workflows/nbs-discover.yml
 
 permissions:
   contents: write

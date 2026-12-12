@@ -4,12 +4,6 @@ name: SingStat discovery (manual)
 # and saves the responses to the "discovery" branch, under discovery/singstat.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-sg]
-    paths:
-      - pipeline/tools/singstat_discover.py
-      - pipeline/core/singstat.py
-      - .github/workflows/singstat-discover.yml
 
 permissions:
   contents: write

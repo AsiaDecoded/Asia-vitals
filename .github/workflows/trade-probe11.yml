@@ -4,11 +4,6 @@ name: Trade probe 11 (manual)
 # "discovery" branch under discovery/trade11.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/trade_probe11.py
-      - .github/workflows/trade-probe11.yml
 
 permissions:
   contents: write

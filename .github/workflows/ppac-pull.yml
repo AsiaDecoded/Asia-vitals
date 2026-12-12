@@ -2,11 +2,6 @@ name: PPAC fuel prices pull (manual)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-food]
-    paths:
-      - .github/workflows/ppac-pull.yml
-      - pipeline/tools/ppac_rsp.py
 
 permissions:
   contents: write

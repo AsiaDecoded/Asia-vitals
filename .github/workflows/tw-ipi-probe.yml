@@ -4,11 +4,6 @@ name: Taiwan IPI probe (manual)
 # "discovery" branch under discovery/tw_ipi.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/tw_ipi_probe.py
-      - .github/workflows/tw-ipi-probe.yml
 
 permissions:
   contents: write

@@ -5,13 +5,6 @@ name: India test
 # data/in/gdp back to main.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/sources/in_gdp_mospi/**
-      - pipeline/sources/in_gdp_intl/**
-      - pipeline/sources/in_iip_mospi/**
-      - .github/workflows/in-test.yml
 
 permissions:
   contents: write

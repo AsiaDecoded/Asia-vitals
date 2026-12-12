@@ -4,11 +4,6 @@ name: ECOS backfill (manual)
 # Bank of Korea's ECOS API) and pushes it to the branch it ran on. Resumable.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-kr]
-    paths:
-      - pipeline/tools/ecos_backfill.py
-      - .github/workflows/ecos-backfill.yml
 
 permissions:
   contents: write

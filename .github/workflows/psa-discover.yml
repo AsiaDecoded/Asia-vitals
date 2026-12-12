@@ -4,12 +4,6 @@ name: PSA discovery (manual)
 # and saves the raw responses to the "discovery" branch, under discovery/psa3.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-ph]
-    paths:
-      - pipeline/tools/psa_discover.py
-      - pipeline/core/psa.py
-      - .github/workflows/psa-discover.yml
 
 permissions:
   contents: write

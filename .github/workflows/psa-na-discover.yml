@@ -4,11 +4,6 @@ name: PSA national accounts discovery (manual)
 # reads the World Bank WDI for the Philippines; saves to the "discovery" branch under discovery/psa_na.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/psa_na_discover.py
-      - .github/workflows/psa-na-discover.yml
 
 permissions:
   contents: write

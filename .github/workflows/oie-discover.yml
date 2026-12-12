@@ -4,11 +4,6 @@ name: OIE (Thailand) industrial indices discovery (manual)
 # Blocked from the Claude sandbox; saves the responses to the "discovery" branch under discovery/oie/<round>.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/oie_probe.py
-      - .github/workflows/oie-discover.yml
 
 permissions:
   contents: write

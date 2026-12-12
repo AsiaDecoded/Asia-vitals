@@ -2,11 +2,6 @@ name: OEA probe (manual)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-food]
-    paths:
-      - .github/workflows/oea-probe.yml
-      - pipeline/tools/oea_urls.txt
 
 permissions:
   contents: write

@@ -4,11 +4,6 @@ name: Non-electronics probe (manual)
 # "discovery" branch under discovery/nonelec.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/nonelec_probe.py
-      - .github/workflows/nonelec-probe.yml
 
 permissions:
   contents: write

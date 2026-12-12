@@ -4,12 +4,6 @@ name: MoC (Thailand) discovery (manual)
 # and saves the raw responses to the "discovery" branch, under discovery/moc5.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-th]
-    paths:
-      - pipeline/tools/moc_discover.py
-      - pipeline/core/moc.py
-      - .github/workflows/moc-discover.yml
 
 permissions:
   contents: write

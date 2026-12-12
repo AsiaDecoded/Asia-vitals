@@ -11,11 +11,6 @@ on:
       out:
         description: "folder under discovery/"
         default: dosm
-  push:
-    branches: [dev-my]
-    paths:
-      - pipeline/tools/dosm_discover.py
-      - .github/workflows/dosm-discover.yml
 
 permissions:
   contents: write

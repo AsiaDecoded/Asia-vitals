@@ -4,11 +4,6 @@ name: Asia manufacturing source probe (manual)
 # 11 economies from the runners; saves to the "discovery" branch under discovery/mfg.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/mfg_probe.py
-      - .github/workflows/mfg-probe.yml
 
 permissions:
   contents: write

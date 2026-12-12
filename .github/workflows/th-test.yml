@@ -5,13 +5,6 @@ name: Thailand GDP and manufacturing test
 # back to main. (Until 2 Nov 2026 this workflow ran the TPSO price sources on dev-th, now merged.)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/sources/th_gdp_nesdc/**
-      - pipeline/sources/th_gdp_intl/**
-      - pipeline/sources/th_mpi_oie/**
-      - .github/workflows/th-test.yml
 
 permissions:
   contents: write

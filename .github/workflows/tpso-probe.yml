@@ -4,11 +4,6 @@ name: TPSO probe (manual)
 # "discovery" branch under discovery/tpso.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/tpso_probe.py
-      - .github/workflows/tpso-probe.yml
 
 permissions:
   contents: write

@@ -5,12 +5,6 @@ name: Manufacturing GVA test (dev-mfg-gva)
 # Push trigger only on dev-mfg-gva; manual elsewhere.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-mfg-gva, dev-asia-gdp]
-    paths:
-      - pipeline/sources/mfg_asia/**
-      - pipeline/core/asia_mfg.py
-      - .github/workflows/mfg-gva-test.yml
 
 permissions:
   contents: write

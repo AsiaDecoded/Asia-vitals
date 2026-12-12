@@ -4,11 +4,6 @@ name: ECOS months (manual)
 # stores to the "discovery" branch under discovery/ecos_parts (merged into the store by hand).
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-kr]
-    paths:
-      - pipeline/tools/ecos_months.py
-      - .github/workflows/ecos-months.yml
 
 permissions:
   contents: write

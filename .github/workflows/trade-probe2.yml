@@ -4,11 +4,6 @@ name: Trade probe 2 (manual)
 # "discovery" branch under discovery/trade2.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/trade_probe2.py
-      - .github/workflows/trade-probe2.yml
 
 permissions:
   contents: write

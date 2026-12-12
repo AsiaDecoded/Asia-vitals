@@ -3,12 +3,6 @@ name: Malaysia sources test (dev-my)
 # Runs the Malaysia sources live on the dev-my branch and commits their output there.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-my]
-    paths:
-      - pipeline/sources/my_*/**
-      - pipeline/core/dosm.py
-      - .github/workflows/my-test.yml
 
 permissions:
   contents: write

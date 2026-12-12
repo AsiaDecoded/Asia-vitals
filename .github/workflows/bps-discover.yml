@@ -4,48 +4,6 @@ name: BPS (Indonesia) discovery
 # and saves the raw responses to the "discovery" branch, under discovery/bps78 (table page images, quarter-end APBN KiTa books and bulletins 2018-2026; bps76-77 bps77 APBN KiTa 2025 books and quarterly bulletins 2025-26; OCR of quarter-end APBN KiTa books 2018-2024; bps75 monthly books; bps74 GDP per capita, second pass: PDRB table, static tables, annual GDP releases; bps72 rerun; bps73 GDP per capita; annual GDP growth 2013-2017; bps72 monthly budget outturn: DJPb I-Account statements, APBN KiTa monthly books; bps71 domestic tourist trips, variables 1189 and 2201; bps70 US Treasury 10-year and New York Fed target range, SSKI Table 14 equity flows, reserves releases for import cover; bps69 Federal Reserve target range: FRED and New York Fed; bps68 imports by use, page images for Nov-Dec 2006; bps67 imports by use, second pass; bps66 imports by use from Indikator Ekonomi bulletins; bps65 page images, 1991-92 yearbooks; bps64 yearbooks 1995-2004; bps63 yearbooks, export volumes before 2000; bps62 annual import volume tables; bps61 bulletins and annual tables to check CEIC volumes; bps60 trade volumes before 2012; bps59 trade by partner before 2005, BPS tables; bps58 External tab: SEKI V workbooks; bps57 10-year yield and monthly reserves; bps51 macro table: BoP, reserves, external debt, yields; bps50 WPI and PPI by sector and stage; bps49 BPS trade releases, imports by use; bps48 SEKI imports by use; bps47 SEKI money and loans; bps46 production and activity; bps45 unemployment history; bps44 Sakernas wages; bps43 Kemnaker layoffs; bps42 BI survey reports by month, Kemnaker API; bps41 BI consumer and retail sales surveys; bps40 SEKI I.10 layout; bps39 consumption indicators round 2; bps38 consumption indicators; bps37 policy rates; bps36 foreign portfolio flows; bps35 Yahoo ^JKSE; bps34 SEKI III stock market; 10-year yield round 2; 10-year yield; USD/IDR; QPSD and early SUSPI; long-run debt; DJPPR web API; DJPPR SUSPI page; SUSPI files; official government debt; government debt; original budget laws; WDI metadata and GDP, IMF fiscal series; bps14 fiscal round 8, APBN KiTa list and PDFs; bps7-13 fiscal, bps6 GDP and trade).
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-id]
-    paths:
-      - pipeline/tools/bps_discover.py
-      - pipeline/tools/bps_api_discover.py
-      - pipeline/tools/bps_api_probe.py
-      - pipeline/tools/yahoo_probe.py
-      - pipeline/tools/flow_probe.py
-      - pipeline/tools/rate_probe.py
-      - pipeline/tools/cons_probe.py
-      - pipeline/tools/cons_probe2.py
-      - pipeline/tools/seki110_probe.py
-      - pipeline/tools/bisurvey_probe.py
-      - pipeline/tools/bisurvey_probe2.py
-      - pipeline/tools/phk_probe.py
-      - pipeline/tools/wage_probe.py
-      - pipeline/tools/tpt_probe.py
-      - pipeline/tools/prod_probe.py
-      - pipeline/tools/prod_probe2.py
-      - pipeline/tools/prod_probe3.py
-      - pipeline/tools/prod_probe4.py
-      - pipeline/tools/bps_gdp_trade_probe.py
-      - pipeline/tools/fiscal_probe.py
-      - pipeline/tools/fiscal_probe2.py
-      - pipeline/tools/fiscal_probe3.py
-      - pipeline/tools/fiscal_probe4.py
-      - pipeline/tools/fiscal_probe6.py
-      - pipeline/tools/fiscal_probe7.py
-      - pipeline/tools/fiscal_probe8.py
-      - pipeline/tools/imf_probe.py
-      - pipeline/tools/apbn_law_probe.py
-      - pipeline/tools/debt_probe.py
-      - pipeline/tools/debt_probe2.py
-      - pipeline/tools/debt_probe3.py
-      - pipeline/tools/djppr_probe.py
-      - pipeline/tools/djppr_probe2.py
-      - pipeline/tools/debt_probe4.py
-      - pipeline/tools/qpsd_probe.py
-      - pipeline/tools/fx_probe.py
-      - pipeline/tools/yield_probe.py
-      - pipeline/tools/yield_probe2.py
-      - .github/workflows/bps-discover.yml
 
 permissions:
   contents: write

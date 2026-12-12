@@ -6,13 +6,6 @@ name: China test (dev-cn)
 # back to dev-cn. Not part of the scheduled update until merged.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-cn]
-    paths:
-      - pipeline/core/nbs.py
-      - pipeline/sources/cn_cpi_nbs/**
-      - pipeline/sources/cn_ppi_nbs/**
-      - .github/workflows/cn-test.yml
 
 permissions:
   contents: write

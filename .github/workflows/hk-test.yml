@@ -7,13 +7,6 @@ name: Hong Kong test
 # Not part of the scheduled update until merged.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-hk]
-    paths:
-      - pipeline/core/censtatd.py
-      - pipeline/sources/hk_cpi_censtatd/**
-      - pipeline/sources/hk_ppi_censtatd/**
-      - .github/workflows/hk-test.yml
 
 permissions:
   contents: write

@@ -4,12 +4,6 @@ name: DGBAS discovery (manual)
 # "discovery" branch under discovery/dgbas (round named by DGBAS_ROUND).
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/dgbas_discover.py
-      - pipeline/tools/dgbas_seeds.txt
-      - .github/workflows/dgbas-discover.yml
 
 permissions:
   contents: write

@@ -4,11 +4,6 @@ name: ECOS discovery (manual)
 # and saves the responses to the "discovery" branch, under discovery/ecos_p2.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev-kr]
-    paths:
-      - pipeline/tools/ecos_discover.py
-      - .github/workflows/ecos-discover.yml
 
 permissions:
   contents: write

@@ -5,15 +5,6 @@ name: NSO Vietnam discovery (manual)
 # discovery/nso/<round> with summary.json (URL, status, error per request).
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/nso_discover.py
-      - pipeline/tools/nso_seeds.txt
-      - pipeline/tools/nso_probe.py
-      - pipeline/tools/nso_g5_urls.txt
-      - pipeline/tools/nso_g7_urls.txt
-      - .github/workflows/nso-discover.yml
 
 permissions:
   contents: write

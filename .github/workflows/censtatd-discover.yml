@@ -5,11 +5,6 @@ name: C&SD discovery (manual)
 # "discovery" branch, under discovery/censtatd.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/censtatd_discover.py
-      - .github/workflows/censtatd-discover.yml
 
 permissions:
   contents: write

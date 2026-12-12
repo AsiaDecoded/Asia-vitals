@@ -4,12 +4,6 @@ name: NESDC (Thailand) GDP discovery (manual)
 # (blocked from the Claude sandbox) and saves the responses to the "discovery" branch under discovery/nesdc/<round>.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/tools/nesdc_probe.py
-      - pipeline/tools/nesdc_probe3.py
-      - .github/workflows/nesdc-discover.yml
 
 permissions:
   contents: write
