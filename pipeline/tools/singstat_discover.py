@@ -2,7 +2,7 @@
 
   python -I pipeline/tools/singstat_discover.py OUTDIR
 
-Round 4 (Dec 2026): series for a Singapore "State of the economy" table: unemployment, interest rates (SORA,
+Round 6 (Dec 2026): merchandise trade tables (NODX, oil, re-exports, SA, 2023 prices) for the External tab. Round 4 (Dec 2026): series for a Singapore "State of the economy" table: unemployment, interest rates (SORA,
 SGS yields), balance of payments (current account, goods), official foreign reserves, external debt, plus IMF
 WEO general government balance and debt and IMF IRFCL reserves for Singapore. Keyword searches, then the full
 data of every matching table, gzipped, with an index of ids, titles, periods and row names.
@@ -16,8 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core import singstat  # noqa: E402
 
-KEYWORDS = ["Retrenchment", "Retrenched", "Redundancy", "Layoff", "Job Vacancy", "Re-entry"]
-WANT = ["retrench", "redundan", "layoff", "vacanc", "re-entry"]
+KEYWORDS = ["Merchandise Trade", "Non-Oil Domestic Exports", "Domestic Exports", "Re-Exports", "Merchandise Imports", "Oil Domestic Exports", "Trade At 2023 Prices"]
+WANT = ["domestic export", "re-export", "merchandise", "non-oil", "oil "]
 IMF = {}
 
 
