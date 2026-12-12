@@ -265,7 +265,7 @@ dash.calc('gdp_table_4q', {
   // levels), Shares (% of nominal GDP, calculated) and Contribution (change in the real level over a year / real GDP a
   // year earlier, calculated; imports subtracted), quarterly or annual (annual accounts from 2015; the year in progress
   // from the quarters summed, YTD).
-  function partsChart(id, groups, growthOnly, contribOnly) {
+  function partsChart(id, groups, growthOnly, contribOnly, totals) {
     const view = J.state[`${id}V`] || 'G', An = J.state[id] === 'A', q = Q(), a = A();
     if (!J.ready(id, q, a)) return;
     J.state.annual[id] = An;
@@ -295,13 +295,15 @@ dash.calc('gdp_table_4q', {
     };
     const aria = `${id === 'g-ind' ? 'GDP by industry' : 'GDP by expenditure'}, ${view === 'S' ? 'shares of nominal GDP' : view === 'C' ? 'contributions to real growth' : 'real growth'}, ${An ? 'annual' : 'quarterly'}`;
     const gdp = { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: rows(['e0']) };
+    // a total of some of the bars, drawn as a dashed line over them (shares and contributions)
+    const tot = (suf) => (totals || []).map((t) => ({ key: t.k, name: t.name, color: t.color, dash: t.dash, top: true, nodots: true, suf, rows: rows(t.codes) }));
     if (view === 'S') {
       J.chart(id, { unit: '% of GDP', zero: true, cap: groups.every((g) => !g.sign) ? 100 : null, q: !An, a: An, aria,
-        series: groups.slice().reverse().map((g) => ({ key: g.k, name: g.name, tip: g.tip, color: g.color, bar: true, z: groups.indexOf(g), suf: '%', rows: rows(g.codes, g.sign || 1) })) });
+        series: tot('%').concat(groups.slice().reverse().map((g) => ({ key: g.k, name: g.name, tip: g.tip, color: g.color, bar: true, z: groups.indexOf(g), suf: '%', rows: rows(g.codes, g.sign || 1) }))) });
     } else if (view === 'C') {
       const gc = contribOnly || groups;
       J.chart(id, { unit: 'ppt', zero: true, q: !An, a: An, aria,
-        series: [gdp].concat(gc.slice().reverse().map((g) => ({ key: g.k, name: g.name, tip: g.tip, color: g.color, bar: true, z: gc.indexOf(g), suf: ' ppt', rows: rows(g.codes, g.sign || 1) }))) });
+        series: [gdp].concat(tot(' ppt'), gc.slice().reverse().map((g) => ({ key: g.k, name: g.name, tip: g.tip, color: g.color, bar: true, z: gc.indexOf(g), suf: ' ppt', rows: rows(g.codes, g.sign || 1) }))) });
     } else {
       const gs = growthOnly || groups;
       J.chart(id, { unit: '% y/y', zero: true, q: !An, a: An, aria,
@@ -323,9 +325,9 @@ dash.calc('gdp_table_4q', {
     { k: 'dut', name: 'Duties', tip: 'Import duties', codes: ['p6'], color: '#A6A6A6' },
   ];
   const IND_G = [{ ...IND[0], name: 'Agriculture' }, IND[1], { ...IND[2], name: 'Manufacturing' }, { ...IND[3], name: 'Construction' }, { k: 'svc', name: 'Services', codes: ['p5'], color: BLUE }];
-  // shares and contributions: services as one bar (Pri 12 Dec 2026), with the goods sectors and import duties
-  const IND_SC = [IND[0], IND[1], IND[2], IND[3], { k: 'svc', name: 'Services', codes: ['p5'], color: BLUE }, IND[9]];
-  J.drawing('g-ind-chart', () => partsChart('g-ind', IND_SC, IND_G));
+  // shares and contributions: the services groups as bars and services in total as a dashed line (Pri 12 Dec 2026)
+  const IND_T = [{ k: 'svcT', name: 'Services (total)', codes: ['p5'], color: GREY, dash: '5 3' }];
+  J.drawing('g-ind-chart', () => partsChart('g-ind', IND, IND_G, null, IND_T));
   // expenditure: private consumption (incl. NPISH), government consumption, GFCF, change in inventories, exports,
   // imports (subtracted; drawn below zero in shares and contributions)
   const EXP = [
