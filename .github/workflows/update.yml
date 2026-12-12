@@ -112,3 +112,4 @@ jobs:
           # A failed source is reported in run_report.txt and passed on by the daily refresh (repeat failures flagged);
           # it no longer fails the whole run, so a failure email means the pipeline itself broke.
           echo "::warning::Failed sources: ${{ steps.run.outputs.failed_sources }}"
+          if grep -q "did not produce a report" run_report.txt; then echo "the pipeline crashed"; exit 1; fi
