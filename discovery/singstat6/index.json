@@ -1,0 +1,6196 @@
+{
+ "M450141": {
+  "title": "Merchandise Imports Of Oil By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "101",
+    "Belgium",
+    "Thousand Dollars"
+   ],
+   [
+    "102",
+    "Denmark",
+    "Thousand Dollars"
+   ],
+   [
+    "103",
+    "France",
+    "Thousand Dollars"
+   ],
+   [
+    "104",
+    "Germany",
+    "Thousand Dollars"
+   ],
+   [
+    "105",
+    "Greece",
+    "Thousand Dollars"
+   ],
+   [
+    "106",
+    "Ireland",
+    "Thousand Dollars"
+   ],
+   [
+    "107",
+    "Italy",
+    "Thousand Dollars"
+   ],
+   [
+    "108",
+    "Luxembourg",
+    "Thousand Dollars"
+   ],
+   [
+    "109",
+    "Netherlands",
+    "Thousand Dollars"
+   ],
+   [
+    "110",
+    "United Kingdom",
+    "Thousand Dollars"
+   ],
+   [
+    "111",
+    "Portugal",
+    "Thousand Dollars"
+   ],
+   [
+    "112",
+    "Spain",
+    "Thousand Dollars"
+   ],
+   [
+    "131",
+    "Austria",
+    "Thousand Dollars"
+   ],
+   [
+    "132",
+    "Finland",
+    "Thousand Dollars"
+   ],
+   [
+    "136",
+    "Sweden",
+    "Thousand Dollars"
+   ],
+   [
+    "155",
+    "Malta",
+    "Thousand Dollars"
+   ],
+   [
+    "205",
+    "Hungary",
+    "Thousand Dollars"
+   ],
+   [
+    "206",
+    "Poland",
+    "Thousand Dollars"
+   ],
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "214",
+    "Latvia",
+    "Thousand Dollars"
+   ],
+   [
+    "215",
+    "Lithuania",
+    "Thousand Dollars"
+   ],
+   [
+    "233",
+    "Slovenia",
+    "Thousand Dollars"
+   ],
+   [
+    "234",
+    "Czechia",
+    "Thousand Dollars"
+   ],
+   [
+    "235",
+    "Slovak Republic (Slovakia)",
+    "Thousand Dollars"
+   ],
+   [
+    "302",
+    "Brunei Darussalam",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "304",
+    "Malaysia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "306",
+    "Thailand",
+    "Thousand Dollars"
+   ],
+   [
+    "311",
+    "Myanmar",
+    "Thousand Dollars"
+   ],
+   [
+    "312",
+    "Cambodia",
+    "Thousand Dollars"
+   ],
+   [
+    "313",
+    "Lao People's Democratic Republic",
+    "Thousand Dollars"
+   ],
+   [
+    "314",
+    "Viet Nam",
+    "Thousand Dollars"
+   ],
+   [
+    "331",
+    "Japan",
+    "Thousand Dollars"
+   ],
+   [
+    "332",
+    "Hong Kong",
+    "Thousand Dollars"
+   ],
+   [
+    "333",
+    "Republic Of Korea",
+    "Thousand Dollars"
+   ],
+   [
+    "334",
+    "Taiwan",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "351",
+    "Afghanistan",
+    "Thousand Dollars"
+   ],
+   [
+    "352",
+    "Bangladesh",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "355",
+    "Maldives",
+    "Thousand Dollars"
+   ],
+   [
+    "356",
+    "Nepal",
+    "Thousand Dollars"
+   ],
+   [
+    "357",
+    "Pakistan",
+    "Thousand Dollars"
+   ],
+   [
+    "358",
+    "Sri Lanka",
+    "Thousand Dollars"
+   ],
+   [
+    "371",
+    "Bahrain",
+    "Thousand Dollars"
+   ],
+   [
+    "372",
+    "Cyprus",
+    "Thousand Dollars"
+   ],
+   [
+    "373",
+    "Iran (Islamic Republic Of)",
+    "Thousand Dollars"
+   ],
+   [
+    "375",
+    "Israel",
+    "Thousand Dollars"
+   ],
+   [
+    "376",
+    "Jordan",
+    "Thousand Dollars"
+   ],
+   [
+    "377",
+    "Kuwait",
+    "Thousand Dollars"
+   ],
+   [
+    "378",
+    "Lebanon",
+    "Thousand Dollars"
+   ],
+   [
+    "379",
+    "Oman",
+    "Thousand Dollars"
+   ],
+   [
+    "380",
+    "Qatar",
+    "Thousand Dollars"
+   ],
+   [
+    "381",
+    "Saudi Arabia",
+    "Thousand Dollars"
+   ],
+   [
+    "382",
+    "Syrian Arab Republic",
+    "Thousand Dollars"
+   ],
+   [
+    "383",
+    "United Arab Emirates",
+    "Thousand Dollars"
+   ],
+   [
+    "384",
+    "Yemen",
+    "Thousand Dollars"
+   ],
+   [
+    "501",
+    "Canada",
+    "Thousand Dollars"
+   ],
+   [
+    "502",
+    "Puerto Rico",
+    "Thousand Dollars"
+   ],
+   [
+    "503",
+    "United States Of America",
+    "Thousand Dollars"
+   ],
+   [
+    "601",
+    "Argentina",
+    "Thousand Dollars"
+   ],
+   [
+    "602",
+    "Brazil",
+    "Thousand Dollars"
+   ],
+   [
+    "603",
+    "Chile",
+    "Thousand Dollars"
+   ],
+   [
+    "604",
+    "Colombia",
+    "Thousand Dollars"
+   ],
+   [
+    "605",
+    "Ecuador",
+    "Thousand Dollars"
+   ],
+   [
+    "606",
+    "Mexico",
+    "Thousand Dollars"
+   ],
+   [
+    "608",
+    "Peru",
+    "Thousand Dollars"
+   ],
+   [
+    "609",
+    "Uruguay",
+    "Thousand Dollars"
+   ],
+   [
+    "610",
+    "Venezuela",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ],
+   [
+    "702",
+    "Fiji",
+    "Thousand Dollars"
+   ],
+   [
+    "704",
+    "New Caledonia",
+    "Thousand Dollars"
+   ],
+   [
+    "705",
+    "New Zealand",
+    "Thousand Dollars"
+   ],
+   [
+    "706",
+    "Papua New Guinea",
+    "Thousand Dollars"
+   ],
+   [
+    "723",
+    "French Polynesia",
+    "Thousand Dollars"
+   ],
+   [
+    "724",
+    "Guam",
+    "Thousand Dollars"
+   ],
+   [
+    "728",
+    "Solomon Islands",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450211": {
+  "title": "Domestic Exports Of Food By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450221": {
+  "title": "Domestic Exports Of Beverages And Tobacco By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450231": {
+  "title": "Domestic Exports Of Crude Materials By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450241": {
+  "title": "Domestic Exports Of Oil By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "101",
+    "Belgium",
+    "Thousand Dollars"
+   ],
+   [
+    "102",
+    "Denmark",
+    "Thousand Dollars"
+   ],
+   [
+    "103",
+    "France",
+    "Thousand Dollars"
+   ],
+   [
+    "104",
+    "Germany",
+    "Thousand Dollars"
+   ],
+   [
+    "105",
+    "Greece",
+    "Thousand Dollars"
+   ],
+   [
+    "106",
+    "Ireland",
+    "Thousand Dollars"
+   ],
+   [
+    "107",
+    "Italy",
+    "Thousand Dollars"
+   ],
+   [
+    "108",
+    "Luxembourg",
+    "Thousand Dollars"
+   ],
+   [
+    "109",
+    "Netherlands",
+    "Thousand Dollars"
+   ],
+   [
+    "110",
+    "United Kingdom",
+    "Thousand Dollars"
+   ],
+   [
+    "111",
+    "Portugal",
+    "Thousand Dollars"
+   ],
+   [
+    "112",
+    "Spain",
+    "Thousand Dollars"
+   ],
+   [
+    "131",
+    "Austria",
+    "Thousand Dollars"
+   ],
+   [
+    "132",
+    "Finland",
+    "Thousand Dollars"
+   ],
+   [
+    "136",
+    "Sweden",
+    "Thousand Dollars"
+   ],
+   [
+    "137",
+    "Switzerland",
+    "Thousand Dollars"
+   ],
+   [
+    "155",
+    "Malta",
+    "Thousand Dollars"
+   ],
+   [
+    "205",
+    "Hungary",
+    "Thousand Dollars"
+   ],
+   [
+    "206",
+    "Poland",
+    "Thousand Dollars"
+   ],
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "214",
+    "Latvia",
+    "Thousand Dollars"
+   ],
+   [
+    "215",
+    "Lithuania",
+    "Thousand Dollars"
+   ],
+   [
+    "233",
+    "Slovenia",
+    "Thousand Dollars"
+   ],
+   [
+    "234",
+    "Czechia",
+    "Thousand Dollars"
+   ],
+   [
+    "235",
+    "Slovak Republic (Slovakia)",
+    "Thousand Dollars"
+   ],
+   [
+    "302",
+    "Brunei Darussalam",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "304",
+    "Malaysia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "306",
+    "Thailand",
+    "Thousand Dollars"
+   ],
+   [
+    "311",
+    "Myanmar",
+    "Thousand Dollars"
+   ],
+   [
+    "312",
+    "Cambodia",
+    "Thousand Dollars"
+   ],
+   [
+    "313",
+    "Lao People's Democratic Republic",
+    "Thousand Dollars"
+   ],
+   [
+    "314",
+    "Viet Nam",
+    "Thousand Dollars"
+   ],
+   [
+    "331",
+    "Japan",
+    "Thousand Dollars"
+   ],
+   [
+    "332",
+    "Hong Kong",
+    "Thousand Dollars"
+   ],
+   [
+    "333",
+    "Republic Of Korea",
+    "Thousand Dollars"
+   ],
+   [
+    "334",
+    "Taiwan",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "351",
+    "Afghanistan",
+    "Thousand Dollars"
+   ],
+   [
+    "352",
+    "Bangladesh",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "355",
+    "Maldives",
+    "Thousand Dollars"
+   ],
+   [
+    "356",
+    "Nepal",
+    "Thousand Dollars"
+   ],
+   [
+    "357",
+    "Pakistan",
+    "Thousand Dollars"
+   ],
+   [
+    "358",
+    "Sri Lanka",
+    "Thousand Dollars"
+   ],
+   [
+    "371",
+    "Bahrain",
+    "Thousand Dollars"
+   ],
+   [
+    "372",
+    "Cyprus",
+    "Thousand Dollars"
+   ],
+   [
+    "373",
+    "Iran (Islamic Republic Of)",
+    "Thousand Dollars"
+   ],
+   [
+    "375",
+    "Israel",
+    "Thousand Dollars"
+   ],
+   [
+    "376",
+    "Jordan",
+    "Thousand Dollars"
+   ],
+   [
+    "377",
+    "Kuwait",
+    "Thousand Dollars"
+   ],
+   [
+    "378",
+    "Lebanon",
+    "Thousand Dollars"
+   ],
+   [
+    "379",
+    "Oman",
+    "Thousand Dollars"
+   ],
+   [
+    "380",
+    "Qatar",
+    "Thousand Dollars"
+   ],
+   [
+    "381",
+    "Saudi Arabia",
+    "Thousand Dollars"
+   ],
+   [
+    "382",
+    "Syrian Arab Republic",
+    "Thousand Dollars"
+   ],
+   [
+    "383",
+    "United Arab Emirates",
+    "Thousand Dollars"
+   ],
+   [
+    "384",
+    "Yemen",
+    "Thousand Dollars"
+   ],
+   [
+    "501",
+    "Canada",
+    "Thousand Dollars"
+   ],
+   [
+    "502",
+    "Puerto Rico",
+    "Thousand Dollars"
+   ],
+   [
+    "503",
+    "United States Of America",
+    "Thousand Dollars"
+   ],
+   [
+    "601",
+    "Argentina",
+    "Thousand Dollars"
+   ],
+   [
+    "602",
+    "Brazil",
+    "Thousand Dollars"
+   ],
+   [
+    "603",
+    "Chile",
+    "Thousand Dollars"
+   ],
+   [
+    "604",
+    "Colombia",
+    "Thousand Dollars"
+   ],
+   [
+    "605",
+    "Ecuador",
+    "Thousand Dollars"
+   ],
+   [
+    "606",
+    "Mexico",
+    "Thousand Dollars"
+   ],
+   [
+    "608",
+    "Peru",
+    "Thousand Dollars"
+   ],
+   [
+    "609",
+    "Uruguay",
+    "Thousand Dollars"
+   ],
+   [
+    "610",
+    "Venezuela",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ],
+   [
+    "702",
+    "Fiji",
+    "Thousand Dollars"
+   ],
+   [
+    "704",
+    "New Caledonia",
+    "Thousand Dollars"
+   ],
+   [
+    "705",
+    "New Zealand",
+    "Thousand Dollars"
+   ],
+   [
+    "706",
+    "Papua New Guinea",
+    "Thousand Dollars"
+   ],
+   [
+    "723",
+    "French Polynesia",
+    "Thousand Dollars"
+   ],
+   [
+    "724",
+    "Guam",
+    "Thousand Dollars"
+   ],
+   [
+    "728",
+    "Solomon Islands",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450251": {
+  "title": "Domestic Exports Of Animal And Vegetable Oils By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450261": {
+  "title": "Domestic Exports Of Chemicals And Chemical Products By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450271": {
+  "title": "Domestic Exports Of Manufactured Goods By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450281": {
+  "title": "Domestic Exports Of Machinery And Equipment By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450291": {
+  "title": "Domestic Exports Of Miscellaneous Manufactures By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450301": {
+  "title": "Domestic Exports Of Miscellaneous Transactions Nes By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450311": {
+  "title": "Re-Exports Of Food By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450321": {
+  "title": "Re-Exports Of Beverages And Tobacco By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450331": {
+  "title": "Re-Exports Of Crude Materials By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450341": {
+  "title": "Re-Exports Of Oil By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "101",
+    "Belgium",
+    "Thousand Dollars"
+   ],
+   [
+    "102",
+    "Denmark",
+    "Thousand Dollars"
+   ],
+   [
+    "103",
+    "France",
+    "Thousand Dollars"
+   ],
+   [
+    "104",
+    "Germany",
+    "Thousand Dollars"
+   ],
+   [
+    "105",
+    "Greece",
+    "Thousand Dollars"
+   ],
+   [
+    "106",
+    "Ireland",
+    "Thousand Dollars"
+   ],
+   [
+    "107",
+    "Italy",
+    "Thousand Dollars"
+   ],
+   [
+    "108",
+    "Luxembourg",
+    "Thousand Dollars"
+   ],
+   [
+    "109",
+    "Netherlands",
+    "Thousand Dollars"
+   ],
+   [
+    "110",
+    "United Kingdom",
+    "Thousand Dollars"
+   ],
+   [
+    "111",
+    "Portugal",
+    "Thousand Dollars"
+   ],
+   [
+    "112",
+    "Spain",
+    "Thousand Dollars"
+   ],
+   [
+    "131",
+    "Austria",
+    "Thousand Dollars"
+   ],
+   [
+    "132",
+    "Finland",
+    "Thousand Dollars"
+   ],
+   [
+    "136",
+    "Sweden",
+    "Thousand Dollars"
+   ],
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "302",
+    "Brunei Darussalam",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "304",
+    "Malaysia",
+    "Thousand Dollars"
+   ],
+   [
+    "305",
+    "Philippines",
+    "Thousand Dollars"
+   ],
+   [
+    "306",
+    "Thailand",
+    "Thousand Dollars"
+   ],
+   [
+    "311",
+    "Myanmar",
+    "Thousand Dollars"
+   ],
+   [
+    "312",
+    "Cambodia",
+    "Thousand Dollars"
+   ],
+   [
+    "313",
+    "Lao People's Democratic Republic",
+    "Thousand Dollars"
+   ],
+   [
+    "314",
+    "Viet Nam",
+    "Thousand Dollars"
+   ],
+   [
+    "331",
+    "Japan",
+    "Thousand Dollars"
+   ],
+   [
+    "332",
+    "Hong Kong",
+    "Thousand Dollars"
+   ],
+   [
+    "333",
+    "Republic Of Korea",
+    "Thousand Dollars"
+   ],
+   [
+    "334",
+    "Taiwan",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "336",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "351",
+    "Afghanistan",
+    "Thousand Dollars"
+   ],
+   [
+    "352",
+    "Bangladesh",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "355",
+    "Maldives",
+    "Thousand Dollars"
+   ],
+   [
+    "356",
+    "Nepal",
+    "Thousand Dollars"
+   ],
+   [
+    "357",
+    "Pakistan",
+    "Thousand Dollars"
+   ],
+   [
+    "358",
+    "Sri Lanka",
+    "Thousand Dollars"
+   ],
+   [
+    "371",
+    "Bahrain",
+    "Thousand Dollars"
+   ],
+   [
+    "372",
+    "Cyprus",
+    "Thousand Dollars"
+   ],
+   [
+    "373",
+    "Iran (Islamic Republic Of)",
+    "Thousand Dollars"
+   ],
+   [
+    "375",
+    "Israel",
+    "Thousand Dollars"
+   ],
+   [
+    "376",
+    "Jordan",
+    "Thousand Dollars"
+   ],
+   [
+    "377",
+    "Kuwait",
+    "Thousand Dollars"
+   ],
+   [
+    "378",
+    "Lebanon",
+    "Thousand Dollars"
+   ],
+   [
+    "379",
+    "Oman",
+    "Thousand Dollars"
+   ],
+   [
+    "380",
+    "Qatar",
+    "Thousand Dollars"
+   ],
+   [
+    "381",
+    "Saudi Arabia",
+    "Thousand Dollars"
+   ],
+   [
+    "382",
+    "Syrian Arab Republic",
+    "Thousand Dollars"
+   ],
+   [
+    "383",
+    "United Arab Emirates",
+    "Thousand Dollars"
+   ],
+   [
+    "384",
+    "Yemen",
+    "Thousand Dollars"
+   ],
+   [
+    "501",
+    "Canada",
+    "Thousand Dollars"
+   ],
+   [
+    "502",
+    "Puerto Rico",
+    "Thousand Dollars"
+   ],
+   [
+    "503",
+    "United States Of America",
+    "Thousand Dollars"
+   ],
+   [
+    "601",
+    "Argentina",
+    "Thousand Dollars"
+   ],
+   [
+    "602",
+    "Brazil",
+    "Thousand Dollars"
+   ],
+   [
+    "603",
+    "Chile",
+    "Thousand Dollars"
+   ],
+   [
+    "604",
+    "Colombia",
+    "Thousand Dollars"
+   ],
+   [
+    "605",
+    "Ecuador",
+    "Thousand Dollars"
+   ],
+   [
+    "606",
+    "Mexico",
+    "Thousand Dollars"
+   ],
+   [
+    "608",
+    "Peru",
+    "Thousand Dollars"
+   ],
+   [
+    "609",
+    "Uruguay",
+    "Thousand Dollars"
+   ],
+   [
+    "610",
+    "Venezuela",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ],
+   [
+    "702",
+    "Fiji",
+    "Thousand Dollars"
+   ],
+   [
+    "704",
+    "New Caledonia",
+    "Thousand Dollars"
+   ],
+   [
+    "705",
+    "New Zealand",
+    "Thousand Dollars"
+   ],
+   [
+    "706",
+    "Papua New Guinea",
+    "Thousand Dollars"
+   ],
+   [
+    "723",
+    "French Polynesia",
+    "Thousand Dollars"
+   ],
+   [
+    "724",
+    "Guam",
+    "Thousand Dollars"
+   ],
+   [
+    "728",
+    "Solomon Islands",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450351": {
+  "title": "Re-Exports Of Animal And Vegetable Oils By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450361": {
+  "title": "Re-Exports Of Chemicals And Chemical Products By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450371": {
+  "title": "Re-Exports Of Manufactured Goods By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450381": {
+  "title": "Re-Exports Of Machinery And Equipment By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450391": {
+  "title": "Re-Exports Of Miscellaneous Manufactures By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450401": {
+  "title": "Re-Exports Of Miscellaneous Transactions Nes By Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1988 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "213",
+    "Estonia",
+    "Thousand Dollars"
+   ],
+   [
+    "303",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "335",
+    "Macau",
+    "Thousand Dollars"
+   ],
+   [
+    "354",
+    "India",
+    "Thousand Dollars"
+   ],
+   [
+    "701",
+    "Australia",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M450981": {
+  "title": "Domestic Exports Of Major Non-Oil Products, Monthly",
+  "frequency": "Monthly",
+  "start": "1997 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Electronic Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1",
+    "Disk Drives",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "PCB Assembled",
+    "Thousand Dollars"
+   ],
+   [
+    "1.3",
+    "Integrated Circuits",
+    "Thousand Dollars"
+   ],
+   [
+    "1.4",
+    "Personal Computers",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6",
+    "Telecommunications Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "1.7",
+    "Consumer Electronics",
+    "Thousand Dollars"
+   ],
+   [
+    "1.8",
+    "Parts Of Integrated Circuits",
+    "Thousand Dollars"
+   ],
+   [
+    "1.9",
+    "Diodes And Transistors",
+    "Thousand Dollars"
+   ],
+   [
+    "2",
+    "Non-Electronic Products",
+    "Thousand Dollars"
+   ],
+   [
+    "2.0",
+    "Specialised Machinery",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1",
+    "Total Chemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1.1",
+    "Pharmaceuticals",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1.2",
+    "Petrochemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2",
+    "Electrical Circuit Apparatus",
+    "Thousand Dollars"
+   ],
+   [
+    "2.3",
+    "Electrical Machinery & Apparatus Nes",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451001": {
+  "title": "Merchandise Trade By Commodity Section, (At Current Prices), Monthly",
+  "frequency": "Monthly",
+  "start": "1964 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Merchandise Trade, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1.2",
+    "Oil Bunkers",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ],
+   [
+    "2",
+    "Total Merchandise Imports, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ],
+   [
+    "3",
+    "Total Merchandise Exports, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "3.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "3.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "3.1.2",
+    "Oil Bunkers",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ],
+   [
+    "4",
+    "Total Domestic Exports, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "4.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "4.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "4.1.2",
+    "Oil Bunkers",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ],
+   [
+    "5",
+    "Total Re-Exports, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "5.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "5.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451002": {
+  "title": "Merchandise Trade By Commodity Section, (At Current Prices), Monthly, Seasonally Adjusted",
+  "frequency": "Monthly",
+  "start": "1964 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Merchandise Trade, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "2",
+    "Total Merchandise Imports, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "3",
+    "Total Merchandise Exports, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "3.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "4",
+    "Total Domestic Exports, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "4.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "5",
+    "Total Re-Exports, (At Current Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "5.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451021": {
+  "title": "Merchandise Imports By Commodity Division, Monthly",
+  "frequency": "Monthly",
+  "start": "1976 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Merchandise Imports",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Meat & Meat Preparations",
+    "Thousand Dollars"
+   ],
+   [
+    "1.4",
+    "Fish, Seafood (Excl Marine Mammals) & Preparations",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6",
+    "Vegetables & Fruit",
+    "Thousand Dollars"
+   ],
+   [
+    "1.8",
+    "Coffee, Tea, Cocoa, Spices & Manufactures",
+    "Thousand Dollars"
+   ],
+   [
+    "1.11",
+    "Beverages",
+    "Thousand Dollars"
+   ],
+   [
+    "1.12",
+    "Tobacco & Manufactures",
+    "Thousand Dollars"
+   ],
+   [
+    "1.23",
+    "Crude Rubber",
+    "Thousand Dollars"
+   ],
+   [
+    "1.27",
+    "Crude Fertilizers & Minerals (Excl Division 56 Coal Petroleum & Precious Stones)",
+    "Thousand Dollars"
+   ],
+   [
+    "1.28",
+    "Metalliferous Ores & Metal Scrap",
+    "Thousand Dollars"
+   ],
+   [
+    "1.29",
+    "Crude Animal & Vegetable Materials Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.32",
+    "Coal, Coke & Briquettes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.33",
+    "Petroleum & Products & Related Materials",
+    "Thousand Dollars"
+   ],
+   [
+    "1.34",
+    "Gas",
+    "Thousand Dollars"
+   ],
+   [
+    "1.42",
+    "Fixed Vegetable Fats & Oils Crude Refined Or Fractionated",
+    "Thousand Dollars"
+   ],
+   [
+    "1.43",
+    "Animal Or Vegetable Fats & Oils Processed Waxes Of Animal Or Vegetable Origin Inedible Mixtures Or Preparations Of Animal Or Vegetable Fats Or Oils Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.51",
+    "Organic Chemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.54",
+    "Medicinal & Pharmaceutical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.55",
+    "Essential Oils & Resinoids & Perfume Materials; Toilet Polishing & Cleansing Preparations",
+    "Thousand Dollars"
+   ],
+   [
+    "1.57",
+    "Plastics In Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "1.58",
+    "Plastics In Non-Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "1.62",
+    "Rubber Manufactures Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.64",
+    "Paper, Paperboard & Articles Of Paper Pulp Of Paper Or Of Paperboard",
+    "Thousand Dollars"
+   ],
+   [
+    "1.65",
+    "Textile, Yarn, Fabrics Made-Up Articles Nes & Related Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.66",
+    "Non-Metallic Mineral Manufactures Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.67",
+    "Iron & Steel",
+    "Thousand Dollars"
+   ],
+   [
+    "1.68",
+    "Non-Ferrous Metals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.69",
+    "Manufactures Of Metals Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.75",
+    "Office Machines & Automatic Data-Processing Machines",
+    "Thousand Dollars"
+   ],
+   [
+    "1.76",
+    "Telecommunications & Sound-Recording & Reproducing Apparatus & Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "1.77",
+    "Electrical Machinery Apparatus & Appliances Nes & Electrical Parts Thereof",
+    "Thousand Dollars"
+   ],
+   [
+    "1.84",
+    "Articles Of Apparel & Clothing Accessories",
+    "Thousand Dollars"
+   ],
+   [
+    "1.85",
+    "Footwear",
+    "Thousand Dollars"
+   ],
+   [
+    "1.87",
+    "Professional Scientific & Controlling Instruments & Apparatus Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.88",
+    "Photographic Apparatus Equipment & Supplies & Optical Goods Nes; Watches & Clocks",
+    "Thousand Dollars"
+   ],
+   [
+    "1.89",
+    "Miscellaneous Manufactured Articles Nes",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451041": {
+  "title": "Domestic Exports By Commodity Division, Monthly",
+  "frequency": "Monthly",
+  "start": "1976 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Domestic Exports",
+    "Thousand Dollars"
+   ],
+   [
+    "1.4",
+    "Fish, Seafood (Excl Marine Mammals) & Preparations",
+    "Thousand Dollars"
+   ],
+   [
+    "1.5",
+    "Cereals & Cereal Preparations",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6",
+    "Vegetables & Fruit",
+    "Thousand Dollars"
+   ],
+   [
+    "1.8",
+    "Coffee, Tea, Cocoa, Spices & Manufactures",
+    "Thousand Dollars"
+   ],
+   [
+    "1.11",
+    "Beverages",
+    "Thousand Dollars"
+   ],
+   [
+    "1.12",
+    "Tobacco & Manufactures",
+    "Thousand Dollars"
+   ],
+   [
+    "1.23",
+    "Crude Rubber",
+    "Thousand Dollars"
+   ],
+   [
+    "1.27",
+    "Crude Fertilizers & Minerals (Excl Division 56 Coal Petroleum & Precious Stones)",
+    "Thousand Dollars"
+   ],
+   [
+    "1.28",
+    "Metalliferous Ores & Metal Scrap",
+    "Thousand Dollars"
+   ],
+   [
+    "1.29",
+    "Crude Animal & Vegetable Materials Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.32",
+    "Coal, Coke & Briquettes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.33",
+    "Petroleum & Products & Related Materials",
+    "Thousand Dollars"
+   ],
+   [
+    "1.34",
+    "Gas",
+    "Thousand Dollars"
+   ],
+   [
+    "1.39",
+    "Oil Bunkers",
+    "Thousand Dollars"
+   ],
+   [
+    "1.42",
+    "Fixed Vegetable Fats & Oils Crude Refined Or Fractionated",
+    "Thousand Dollars"
+   ],
+   [
+    "1.43",
+    "Animal Or Vegetable Fats & Oils Processed Waxes Of Animal Or Vegetable Origin Inedible Mixtures Or Preparations Of Animal Or Vegetable Fats Or Oils Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.51",
+    "Organic Chemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.54",
+    "Medicinal & Pharmaceutical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.55",
+    "Essential Oils & Resinoids & Perfume Materials; Toilet Polishing & Cleansing Preparations",
+    "Thousand Dollars"
+   ],
+   [
+    "1.57",
+    "Plastics In Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "1.58",
+    "Plastics In Non-Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "1.62",
+    "Rubber Manufactures Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.64",
+    "Paper, Paperboard & Articles Of Paper Pulp Of Paper Or Of Paperboard",
+    "Thousand Dollars"
+   ],
+   [
+    "1.65",
+    "Textile, Yarn, Fabrics Made-Up Articles Nes & Related Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.66",
+    "Non-Metallic Mineral Manufactures Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.67",
+    "Iron & Steel",
+    "Thousand Dollars"
+   ],
+   [
+    "1.68",
+    "Non-Ferrous Metals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.69",
+    "Manufactures Of Metals Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.75",
+    "Office Machines & Automatic Data-Processing Machines",
+    "Thousand Dollars"
+   ],
+   [
+    "1.76",
+    "Telecommunications & Sound-Recording & Reproducing Apparatus & Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "1.77",
+    "Electrical Machinery Apparatus & Appliances Nes & Electrical Parts Thereof",
+    "Thousand Dollars"
+   ],
+   [
+    "1.84",
+    "Articles Of Apparel & Clothing Accessories",
+    "Thousand Dollars"
+   ],
+   [
+    "1.87",
+    "Professional Scientific & Controlling Instruments & Apparatus Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.88",
+    "Photographic Apparatus Equipment & Supplies & Optical Goods Nes; Watches & Clocks",
+    "Thousand Dollars"
+   ],
+   [
+    "1.89",
+    "Miscellaneous Manufactured Articles Nes",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451051": {
+  "error": "RuntimeError(\"SingStat request failed: https://tablebuilder.singstat.gov.sg/api/table/metadata/M451051: <HTTPError 504: 'Gateway Time-out'>\")"
+ },
+ "M451071": {
+  "title": "Domestic Exports By Commodity Group, Monthly",
+  "frequency": "Monthly",
+  "start": "1976 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "251",
+    "Pulp & Waste Paper",
+    "Thousand Dollars"
+   ],
+   [
+    "513",
+    "Carboxylic Acids & Their Anhydrides, Halides, Peroxides & Peroxyacids; Their Halogenated, Sulphonated, Nitrated Or Nitrosated Derivatives",
+    "Thousand Dollars"
+   ],
+   [
+    "514",
+    "Nitrogen-Function Compounds",
+    "Thousand Dollars"
+   ],
+   [
+    "515",
+    "Organo-Inorganic Compounds, Heterocyclic Compounds, Nucleic Acids & Their Salts, & Sulphonamides",
+    "Thousand Dollars"
+   ],
+   [
+    "516",
+    "Other Organic Chemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "522",
+    "Inorganic Chemical Elements, Oxides & Halogen Salts",
+    "Thousand Dollars"
+   ],
+   [
+    "523",
+    "Salts & Peroxysalts, Of Inorganic Acids & Metals",
+    "Thousand Dollars"
+   ],
+   [
+    "524",
+    "Other Inorganic Chemicals; Organic & Inorganic Compounds Of Precious Metals",
+    "Thousand Dollars"
+   ],
+   [
+    "541",
+    "Medicinal & Pharmaceutical Products, Other Than Medicaments Of Group 542",
+    "Thousand Dollars"
+   ],
+   [
+    "542",
+    "Medicaments Incl Veterinary Medicaments",
+    "Thousand Dollars"
+   ],
+   [
+    "571",
+    "Polymers Of Ethylene, In Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "572",
+    "Polymers Of Styrene, In Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "573",
+    "Polymers Of Vinyl Chloride Or Of Other Halogenated Olefins, In Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "574",
+    "Polyacetals, Other Polyethers & Epoxide Resins, In Primary Forms; Polycarbonates, Alkyd Resins, Polyallyl Esters & Other Polyesters, In Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "575",
+    "Other Plastics, In Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "579",
+    "Waste, Parings & Scrap, Of Plastics",
+    "Thousand Dollars"
+   ],
+   [
+    "581",
+    "Tubes, Pipes & Hoses, & Fittings Therefor, Of Plastics",
+    "Thousand Dollars"
+   ],
+   [
+    "582",
+    "Plates, Sheets, Film, Foil & Strip, Of Plastics",
+    "Thousand Dollars"
+   ],
+   [
+    "583",
+    "Monofilament Of Which Any Cross-Sectional Dimension Exceeds 1 mm, Rods, Sticks & Profile Shapes, Whether Or Not Surface-Worked But Not Otherwise Worked, Of Plastics",
+    "Thousand Dollars"
+   ],
+   [
+    "751",
+    "Office Machines",
+    "Thousand Dollars"
+   ],
+   [
+    "752",
+    "Automatic Data-Processing Machines & Units Thereof; Magnetic Or Optical Readers, Machines For Transcribing Data Onto Data Media In Coded Form & Machines For Processing Such Data Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "759",
+    "Parts & Accessories Excl Covers, Carrying Cases & The Like, Suitable For Use Solely Or Principally With Machines Falling Within Groups 751 & 752",
+    "Thousand Dollars"
+   ],
+   [
+    "761",
+    "Monitors & Projectors, Without Television Reception Apparatus, Whether Or Not Incorporating Radio-Broadcast Receivers Or Sound Or Video Recording Or Reproducing Apparatus",
+    "Thousand Dollars"
+   ],
+   [
+    "762",
+    "Reception Apparatus For Radio-Broadcasting, Whether Or Not Combined, In The Same Housing, With Sound Recording Or Reproducing Apparatus Or A Clock",
+    "Thousand Dollars"
+   ],
+   [
+    "763",
+    "Sound Recording Or Reproducing Apparatus; Video Recording Or Reproducing Apparatus; Whether Or Not Incorporating A Video Tuner",
+    "Thousand Dollars"
+   ],
+   [
+    "764",
+    "Telecommunications Equipment Nes, Parts Nes, & Accessories Of Apparatus Falling Within SITC 76",
+    "Thousand Dollars"
+   ],
+   [
+    "772",
+    "Elec App To Switch Protect Connect To Or In Elec Circuits; Elec Resistors & Potentiometers Excl Heat Resistors;Bases With Over 1 App For Elec Ctrl Excl Subgroup 764.1",
+    "Thousand Dollars"
+   ],
+   [
+    "776",
+    "Thermionic, Cold Or Photo-Cathode Valves & Tubes; Diodes, Transistors; Photosensitive Semicond Devices; Light-Emit Diodes; Mounted Piezoelectric Crystals; Elect ICs & Microassembles; Parts Thereof",
+    "Thousand Dollars"
+   ],
+   [
+    "778",
+    "Electrical Machinery & Apparatus Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "781",
+    "Motor Cars & Other Motor Vehicles Principally Designed For The Transport Of Persons Excl Motor Vehicles For The Transport Of Ten Or More Persons, Incl The Driver, Incl Station-Wagons & Racing Cars",
+    "Thousand Dollars"
+   ],
+   [
+    "792",
+    "Aircraft & Associated Equipment; Spacecraft Incl Satellites & Spacecraft Launch Vehicles; Parts Thereof",
+    "Thousand Dollars"
+   ],
+   [
+    "793",
+    "Ships, Boats Incl Hovercraft & Floating Structures",
+    "Thousand Dollars"
+   ],
+   [
+    "871",
+    "Optical Instruments & Apparatus Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "872",
+    "Instruments & Appliances Nes, For Medical, Surgical, Dental Or Veterinary Purposes",
+    "Thousand Dollars"
+   ],
+   [
+    "873",
+    "Meters & Counters Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "874",
+    "Measuring, Checking, Analysing & Controlling Instruments & Apparatus Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "891",
+    "Arms & Ammunition",
+    "Thousand Dollars"
+   ],
+   [
+    "892",
+    "Printed Matter",
+    "Thousand Dollars"
+   ],
+   [
+    "898",
+    "Musical Instruments & Parts & Accessories Thereof; Records, Tapes & Other Sound Or Similar Recordings Excl Goods Of Groups 763 & 883",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451081": {
+  "title": "Selected Merchandise Trade, (At Current Prices), Monthly",
+  "frequency": "Monthly",
+  "start": "1995 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Non-Oil Retained Imports Of Intermediate Goods",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451082": {
+  "title": "Selected Merchandise Trade, (At Current Prices), Monthly, Seasonally Adjusted",
+  "frequency": "Monthly",
+  "start": "1995 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Non-Oil Retained Imports Of Intermediate Goods",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451091": {
+  "title": "Re-Exports By Commodity Division, Monthly",
+  "frequency": "Monthly",
+  "start": "1976 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "4",
+    "Fish, Seafood (Excl Marine Mammals) & Preparations",
+    "Thousand Dollars"
+   ],
+   [
+    "6",
+    "Vegetables & Fruit",
+    "Thousand Dollars"
+   ],
+   [
+    "8",
+    "Coffee, Tea, Cocoa, Spices & Manufactures",
+    "Thousand Dollars"
+   ],
+   [
+    "11",
+    "Beverages",
+    "Thousand Dollars"
+   ],
+   [
+    "12",
+    "Tobacco & Manufactures",
+    "Thousand Dollars"
+   ],
+   [
+    "23",
+    "Crude Rubber",
+    "Thousand Dollars"
+   ],
+   [
+    "27",
+    "Crude Fertilizers & Minerals (Excl Division 56 Coal Petroleum & Precious Stones)",
+    "Thousand Dollars"
+   ],
+   [
+    "28",
+    "Metalliferous Ores & Metal Scrap",
+    "Thousand Dollars"
+   ],
+   [
+    "29",
+    "Crude Animal & Vegetable Materials Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "33",
+    "Petroleum & Products & Related Materials",
+    "Thousand Dollars"
+   ],
+   [
+    "42",
+    "Fixed Vegetable Fats & Oils Crude Refined Or Fractionated",
+    "Thousand Dollars"
+   ],
+   [
+    "43",
+    "Animal Or Vegetable Fats & Oils Processed Waxes Of Animal Or Vegetable Origin Inedible Mixtures Or Preparations Of Animal Or Vegetable Fats Or Oils Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "51",
+    "Organic Chemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "54",
+    "Medicinal & Pharmaceutical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "55",
+    "Essential Oils & Resinoids & Perfume Materials; Toilet Polishing & Cleansing Preparations",
+    "Thousand Dollars"
+   ],
+   [
+    "57",
+    "Plastics In Primary Forms",
+    "Thousand Dollars"
+   ],
+   [
+    "62",
+    "Rubber Manufactures Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "64",
+    "Paper, Paperboard & Articles Of Paper Pulp Of Paper Or Of Paperboard",
+    "Thousand Dollars"
+   ],
+   [
+    "65",
+    "Textile, Yarn, Fabrics Made-Up Articles Nes & Related Products",
+    "Thousand Dollars"
+   ],
+   [
+    "66",
+    "Non-Metallic Mineral Manufactures Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "67",
+    "Iron & Steel",
+    "Thousand Dollars"
+   ],
+   [
+    "68",
+    "Non-Ferrous Metals",
+    "Thousand Dollars"
+   ],
+   [
+    "69",
+    "Manufactures Of Metals Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "84",
+    "Articles Of Apparel & Clothing Accessories",
+    "Thousand Dollars"
+   ],
+   [
+    "87",
+    "Professional Scientific & Controlling Instruments & Apparatus Nes",
+    "Thousand Dollars"
+   ],
+   [
+    "88",
+    "Photographic Apparatus Equipment & Supplies & Optical Goods Nes; Watches & Clocks",
+    "Thousand Dollars"
+   ],
+   [
+    "89",
+    "Miscellaneous Manufactured Articles Nes",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451111": {
+  "title": "Merchandise Imports Of Machinery And Equipment, Monthly",
+  "frequency": "Monthly",
+  "start": "1999 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Electronic Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1",
+    "Integrated Circuits",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Parts Of Personal Computer",
+    "Thousand Dollars"
+   ],
+   [
+    "1.3",
+    "Disk Drives",
+    "Thousand Dollars"
+   ],
+   [
+    "1.4",
+    "Telecommunications Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "1.5",
+    "Consumer Electronics",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6",
+    "Personal Computers",
+    "Thousand Dollars"
+   ],
+   [
+    "1.7",
+    "Parts Of Integrated Circuits",
+    "Thousand Dollars"
+   ],
+   [
+    "1.8",
+    "Diodes And Transistors",
+    "Thousand Dollars"
+   ],
+   [
+    "2",
+    "Non-Electronic Products",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1",
+    "Electrical Circuit Apparatus",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2",
+    "Electrical Machinery & Apparatus Nes",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451131": {
+  "title": "Re-Exports Of Machinery And Equipment, Monthly",
+  "frequency": "Monthly",
+  "start": "1999 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Electronic Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1",
+    "Integrated Circuits",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Parts Of Personal Computer",
+    "Thousand Dollars"
+   ],
+   [
+    "1.3",
+    "Disk Drives",
+    "Thousand Dollars"
+   ],
+   [
+    "1.4",
+    "Telecommunications Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "1.5",
+    "Consumer Electronics",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6",
+    "Personal Computers",
+    "Thousand Dollars"
+   ],
+   [
+    "1.7",
+    "Parts Of Integrated Circuits",
+    "Thousand Dollars"
+   ],
+   [
+    "1.8",
+    "Diodes And Transistors",
+    "Thousand Dollars"
+   ],
+   [
+    "2",
+    "Non-Electronic Products",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1",
+    "Electrical Circuit Apparatus",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2",
+    "Electrical Machinery & Apparatus Nes",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451301": {
+  "title": "Non-Oil Domestic Exports By Selected Market, Monthly",
+  "frequency": "Monthly",
+  "start": "1978 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Indonesia",
+    "Thousand Dollars"
+   ],
+   [
+    "1.3",
+    "Malaysia",
+    "Thousand Dollars"
+   ],
+   [
+    "1.5",
+    "Thailand",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6",
+    "Japan",
+    "Thousand Dollars"
+   ],
+   [
+    "1.7",
+    "Hong Kong",
+    "Thousand Dollars"
+   ],
+   [
+    "1.8",
+    "Republic Of Korea",
+    "Thousand Dollars"
+   ],
+   [
+    "1.9",
+    "Taiwan",
+    "Thousand Dollars"
+   ],
+   [
+    "1.10",
+    "Mainland China",
+    "Thousand Dollars"
+   ],
+   [
+    "1.11",
+    "United States Of America",
+    "Thousand Dollars"
+   ],
+   [
+    "1.13",
+    "EU",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451481": {
+  "title": "Merchandise Trade By Commodity Section, (At 2023 Prices), Monthly",
+  "frequency": "Monthly",
+  "start": "1978 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Merchandise Trade, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1.2",
+    "Oil Bunkers",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ],
+   [
+    "2",
+    "Total Merchandise Imports, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ],
+   [
+    "3",
+    "Total Merchandise Exports, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "3.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "3.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "3.1.2",
+    "Oil Bunkers",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ],
+   [
+    "4",
+    "Total Domestic Exports, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "4.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "4.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "4.1.2",
+    "Oil Bunkers",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ],
+   [
+    "5",
+    "Total Re-Exports, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "5.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "5.1.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.1",
+    "Food & Live Animals",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.2",
+    "Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.3",
+    "Crude Materials (Excl Fuels)",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.5",
+    "Animal & Vegetable Oils Fats & Waxes",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.6",
+    "Chemicals & Chemical Products",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.7",
+    "Manufactured Goods",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.8",
+    "Machinery & Transport Equipment",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.9",
+    "Miscellaneous Manufactured Articles",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2.999",
+    "Miscellaneous (Excluding Oil Bunkers)",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451482": {
+  "title": "Merchandise Trade By Commodity Section, (At 2023 Prices), Monthly, Seasonally Adjusted",
+  "frequency": "Monthly",
+  "start": "1978 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Merchandise Trade, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "2",
+    "Total Merchandise Imports, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "2.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "2.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "3",
+    "Total Merchandise Exports, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "3.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "3.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "4",
+    "Total Domestic Exports, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "4.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "4.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "5",
+    "Total Re-Exports, (At 2023 Prices)",
+    "Thousand Dollars"
+   ],
+   [
+    "5.1",
+    "Oil",
+    "Thousand Dollars"
+   ],
+   [
+    "5.2",
+    "Non-Oil",
+    "Thousand Dollars"
+   ]
+  ]
+ },
+ "M451491": {
+  "title": "Merchandise Imports By Region And Market, Monthly",
+  "frequency": "Monthly",
+  "start": "2003 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total All Markets",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "America",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Antigua And Barbuda",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Argentina",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Bahamas",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Bermuda",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Brazil",
+    "Million Dollars"
+   ],
+   [
+    "1.1.6",
+    "Canada",
+    "Million Dollars"
+   ],
+   [
+    "1.1.7",
+    "Chile",
+    "Million Dollars"
+   ],
+   [
+    "1.1.8",
+    "Colombia",
+    "Million Dollars"
+   ],
+   [
+    "1.1.9",
+    "Costa Rica",
+    "Million Dollars"
+   ],
+   [
+    "1.1.10",
+    "Cuba",
+    "Million Dollars"
+   ],
+   [
+    "1.1.11",
+    "Dominican Republic",
+    "Million Dollars"
+   ],
+   [
+    "1.1.12",
+    "Ecuador",
+    "Million Dollars"
+   ],
+   [
+    "1.1.13",
+    "El Salvador",
+    "Million Dollars"
+   ],
+   [
+    "1.1.14",
+    "Guatemala",
+    "Million Dollars"
+   ],
+   [
+    "1.1.15",
+    "Guyana",
+    "Million Dollars"
+   ],
+   [
+    "1.1.16",
+    "Honduras",
+    "Million Dollars"
+   ],
+   [
+    "1.1.17",
+    "Jamaica",
+    "Million Dollars"
+   ],
+   [
+    "1.1.18",
+    "Mexico",
+    "Million Dollars"
+   ],
+   [
+    "1.1.19",
+    "Netherlands Antilles",
+    "Million Dollars"
+   ],
+   [
+    "1.1.20",
+    "Panama",
+    "Million Dollars"
+   ],
+   [
+    "1.1.21",
+    "Paraguay",
+    "Million Dollars"
+   ],
+   [
+    "1.1.22",
+    "Peru",
+    "Million Dollars"
+   ],
+   [
+    "1.1.23",
+    "Puerto Rico",
+    "Million Dollars"
+   ],
+   [
+    "1.1.24",
+    "St. Vincent And The Grenadines",
+    "Million Dollars"
+   ],
+   [
+    "1.1.25",
+    "Trinidad And Tobago",
+    "Million Dollars"
+   ],
+   [
+    "1.1.26",
+    "United States Of America",
+    "Million Dollars"
+   ],
+   [
+    "1.1.27",
+    "United States Virgin Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.1.28",
+    "Uruguay",
+    "Million Dollars"
+   ],
+   [
+    "1.1.29",
+    "Venezuela",
+    "Million Dollars"
+   ],
+   [
+    "1.1.99",
+    "Other Markets America",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Asia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Afghanistan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Bahrain",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Bangladesh",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Brunei Darussalam",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Cambodia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Mainland China",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Christmas Island",
+    "Million Dollars"
+   ],
+   [
+    "1.2.8",
+    "Hong Kong",
+    "Million Dollars"
+   ],
+   [
+    "1.2.9",
+    "India",
+    "Million Dollars"
+   ],
+   [
+    "1.2.10",
+    "Indonesia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.11",
+    "Iran (Islamic Republic Of)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.12",
+    "Iraq",
+    "Million Dollars"
+   ],
+   [
+    "1.2.13",
+    "Israel",
+    "Million Dollars"
+   ],
+   [
+    "1.2.14",
+    "Japan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.15",
+    "Jordan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.16",
+    "Kazakhstan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.17",
+    "Democratic People's Republic Of Korea",
+    "Million Dollars"
+   ],
+   [
+    "1.2.18",
+    "Republic Of Korea",
+    "Million Dollars"
+   ],
+   [
+    "1.2.19",
+    "Kuwait",
+    "Million Dollars"
+   ],
+   [
+    "1.2.20",
+    "Lao People's Democratic Republic",
+    "Million Dollars"
+   ],
+   [
+    "1.2.21",
+    "Lebanon",
+    "Million Dollars"
+   ],
+   [
+    "1.2.22",
+    "Macao",
+    "Million Dollars"
+   ],
+   [
+    "1.2.23",
+    "Malaysia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.24",
+    "Maldives",
+    "Million Dollars"
+   ],
+   [
+    "1.2.25",
+    "Mongolia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.26",
+    "Myanmar",
+    "Million Dollars"
+   ],
+   [
+    "1.2.27",
+    "Nepal",
+    "Million Dollars"
+   ],
+   [
+    "1.2.28",
+    "Oman",
+    "Million Dollars"
+   ],
+   [
+    "1.2.29",
+    "Pakistan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.30",
+    "Philippines",
+    "Million Dollars"
+   ],
+   [
+    "1.2.31",
+    "Qatar",
+    "Million Dollars"
+   ],
+   [
+    "1.2.32",
+    "Saudi Arabia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.33",
+    "Sri Lanka",
+    "Million Dollars"
+   ],
+   [
+    "1.2.34",
+    "Syria",
+    "Million Dollars"
+   ],
+   [
+    "1.2.35",
+    "Taiwan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.36",
+    "Thailand",
+    "Million Dollars"
+   ],
+   [
+    "1.2.37",
+    "Turkiye",
+    "Million Dollars"
+   ],
+   [
+    "1.2.38",
+    "United Arab Emirates",
+    "Million Dollars"
+   ],
+   [
+    "1.2.39",
+    "Viet Nam",
+    "Million Dollars"
+   ],
+   [
+    "1.2.40",
+    "Yemen",
+    "Million Dollars"
+   ],
+   [
+    "1.2.99",
+    "Other Markets Asia",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Europe",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Austria",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Belarus",
+    "Million Dollars"
+   ],
+   [
+    "1.3.3",
+    "Belgium",
+    "Million Dollars"
+   ],
+   [
+    "1.3.4",
+    "Bulgaria",
+    "Million Dollars"
+   ],
+   [
+    "1.3.5",
+    "Croatia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.6",
+    "Cyprus",
+    "Million Dollars"
+   ],
+   [
+    "1.3.7",
+    "Czechia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.8",
+    "Denmark",
+    "Million Dollars"
+   ],
+   [
+    "1.3.9",
+    "Estonia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.10",
+    "Finland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.11",
+    "France",
+    "Million Dollars"
+   ],
+   [
+    "1.3.12",
+    "Germany",
+    "Million Dollars"
+   ],
+   [
+    "1.3.13",
+    "Greece",
+    "Million Dollars"
+   ],
+   [
+    "1.3.14",
+    "Hungary",
+    "Million Dollars"
+   ],
+   [
+    "1.3.15",
+    "Ireland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.16",
+    "Italy",
+    "Million Dollars"
+   ],
+   [
+    "1.3.17",
+    "Latvia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.18",
+    "Lithuania",
+    "Million Dollars"
+   ],
+   [
+    "1.3.19",
+    "Luxembourg",
+    "Million Dollars"
+   ],
+   [
+    "1.3.20",
+    "Malta",
+    "Million Dollars"
+   ],
+   [
+    "1.3.21",
+    "Netherlands",
+    "Million Dollars"
+   ],
+   [
+    "1.3.22",
+    "Norway",
+    "Million Dollars"
+   ],
+   [
+    "1.3.23",
+    "Poland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.24",
+    "Portugal",
+    "Million Dollars"
+   ],
+   [
+    "1.3.25",
+    "Romania",
+    "Million Dollars"
+   ],
+   [
+    "1.3.26",
+    "Russian Federation",
+    "Million Dollars"
+   ],
+   [
+    "1.3.27",
+    "Slovakia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.28",
+    "Slovenia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.29",
+    "Spain",
+    "Million Dollars"
+   ],
+   [
+    "1.3.30",
+    "Svalbard And Jan Mayen Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.3.31",
+    "Sweden",
+    "Million Dollars"
+   ],
+   [
+    "1.3.32",
+    "Switzerland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.33",
+    "Ukraine",
+    "Million Dollars"
+   ],
+   [
+    "1.3.34",
+    "United Kingdom",
+    "Million Dollars"
+   ],
+   [
+    "1.3.99",
+    "Other Markets Europe",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Oceania",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1",
+    "Antarctica",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2",
+    "Australia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.3",
+    "Fiji",
+    "Million Dollars"
+   ],
+   [
+    "1.4.4",
+    "French Polynesia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.5",
+    "Guam",
+    "Million Dollars"
+   ],
+   [
+    "1.4.6",
+    "Marshall Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.7",
+    "New Caledonia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.8",
+    "New Zealand",
+    "Million Dollars"
+   ],
+   [
+    "1.4.9",
+    "Northern Mariana Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.10",
+    "Papua New Guinea",
+    "Million Dollars"
+   ],
+   [
+    "1.4.11",
+    "Samoa",
+    "Million Dollars"
+   ],
+   [
+    "1.4.12",
+    "Solomon Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.13",
+    "Vanuatu",
+    "Million Dollars"
+   ],
+   [
+    "1.4.99",
+    "Other Markets Oceania",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Africa",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Algeria",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Angola",
+    "Million Dollars"
+   ],
+   [
+    "1.5.3",
+    "Benin",
+    "Million Dollars"
+   ],
+   [
+    "1.5.4",
+    "Cameroon",
+    "Million Dollars"
+   ],
+   [
+    "1.5.5",
+    "Cabo Verde",
+    "Million Dollars"
+   ],
+   [
+    "1.5.6",
+    "Comoros",
+    "Million Dollars"
+   ],
+   [
+    "1.5.7",
+    "Democratic Republic Of The Congo",
+    "Million Dollars"
+   ],
+   [
+    "1.5.8",
+    "Cote D'ivoire",
+    "Million Dollars"
+   ],
+   [
+    "1.5.9",
+    "Djibouti",
+    "Million Dollars"
+   ],
+   [
+    "1.5.10",
+    "Egypt",
+    "Million Dollars"
+   ],
+   [
+    "1.5.11",
+    "Ethiopia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.12",
+    "Gabon",
+    "Million Dollars"
+   ],
+   [
+    "1.5.13",
+    "Ghana",
+    "Million Dollars"
+   ],
+   [
+    "1.5.14",
+    "Guinea",
+    "Million Dollars"
+   ],
+   [
+    "1.5.15",
+    "Kenya",
+    "Million Dollars"
+   ],
+   [
+    "1.5.16",
+    "Liberia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.17",
+    "Libya",
+    "Million Dollars"
+   ],
+   [
+    "1.5.18",
+    "Madagascar",
+    "Million Dollars"
+   ],
+   [
+    "1.5.19",
+    "Mauritius",
+    "Million Dollars"
+   ],
+   [
+    "1.5.20",
+    "Morocco",
+    "Million Dollars"
+   ],
+   [
+    "1.5.21",
+    "Mozambique",
+    "Million Dollars"
+   ],
+   [
+    "1.5.22",
+    "Nigeria",
+    "Million Dollars"
+   ],
+   [
+    "1.5.23",
+    "Reunion",
+    "Million Dollars"
+   ],
+   [
+    "1.5.24",
+    "Seychelles",
+    "Million Dollars"
+   ],
+   [
+    "1.5.25",
+    "Sierra Leone",
+    "Million Dollars"
+   ],
+   [
+    "1.5.26",
+    "Somalia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.27",
+    "South Africa",
+    "Million Dollars"
+   ],
+   [
+    "1.5.28",
+    "Sudan",
+    "Million Dollars"
+   ],
+   [
+    "1.5.29",
+    "Swaziland",
+    "Million Dollars"
+   ],
+   [
+    "1.5.30",
+    "Tanzania",
+    "Million Dollars"
+   ],
+   [
+    "1.5.31",
+    "Tunisia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.32",
+    "Zambia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.33",
+    "Zimbabwe",
+    "Million Dollars"
+   ],
+   [
+    "1.5.99",
+    "Other Markets Africa",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M451501": {
+  "title": "Domestic Exports By Region And Market, Monthly",
+  "frequency": "Monthly",
+  "start": "2003 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total All Markets",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "America",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Antigua And Barbuda",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Argentina",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Bahamas",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Bermuda",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Brazil",
+    "Million Dollars"
+   ],
+   [
+    "1.1.6",
+    "Canada",
+    "Million Dollars"
+   ],
+   [
+    "1.1.7",
+    "Chile",
+    "Million Dollars"
+   ],
+   [
+    "1.1.8",
+    "Colombia",
+    "Million Dollars"
+   ],
+   [
+    "1.1.9",
+    "Costa Rica",
+    "Million Dollars"
+   ],
+   [
+    "1.1.10",
+    "Cuba",
+    "Million Dollars"
+   ],
+   [
+    "1.1.11",
+    "Dominican Republic",
+    "Million Dollars"
+   ],
+   [
+    "1.1.12",
+    "Ecuador",
+    "Million Dollars"
+   ],
+   [
+    "1.1.13",
+    "El Salvador",
+    "Million Dollars"
+   ],
+   [
+    "1.1.14",
+    "Guatemala",
+    "Million Dollars"
+   ],
+   [
+    "1.1.15",
+    "Guyana",
+    "Million Dollars"
+   ],
+   [
+    "1.1.16",
+    "Honduras",
+    "Million Dollars"
+   ],
+   [
+    "1.1.17",
+    "Jamaica",
+    "Million Dollars"
+   ],
+   [
+    "1.1.18",
+    "Mexico",
+    "Million Dollars"
+   ],
+   [
+    "1.1.19",
+    "Netherlands Antilles",
+    "Million Dollars"
+   ],
+   [
+    "1.1.20",
+    "Panama",
+    "Million Dollars"
+   ],
+   [
+    "1.1.21",
+    "Paraguay",
+    "Million Dollars"
+   ],
+   [
+    "1.1.22",
+    "Peru",
+    "Million Dollars"
+   ],
+   [
+    "1.1.23",
+    "Puerto Rico",
+    "Million Dollars"
+   ],
+   [
+    "1.1.24",
+    "St. Vincent And The Grenadines",
+    "Million Dollars"
+   ],
+   [
+    "1.1.25",
+    "Trinidad And Tobago",
+    "Million Dollars"
+   ],
+   [
+    "1.1.26",
+    "United States Of America",
+    "Million Dollars"
+   ],
+   [
+    "1.1.27",
+    "United States Virgin Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.1.28",
+    "Uruguay",
+    "Million Dollars"
+   ],
+   [
+    "1.1.29",
+    "Venezuela",
+    "Million Dollars"
+   ],
+   [
+    "1.1.99",
+    "Other Markets America",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Asia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Afghanistan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Bahrain",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Bangladesh",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Brunei Darussalam",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Cambodia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Mainland China",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Christmas Island",
+    "Million Dollars"
+   ],
+   [
+    "1.2.8",
+    "Hong Kong",
+    "Million Dollars"
+   ],
+   [
+    "1.2.9",
+    "India",
+    "Million Dollars"
+   ],
+   [
+    "1.2.10",
+    "Indonesia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.11",
+    "Iran (Islamic Republic Of)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.12",
+    "Iraq",
+    "Million Dollars"
+   ],
+   [
+    "1.2.13",
+    "Israel",
+    "Million Dollars"
+   ],
+   [
+    "1.2.14",
+    "Japan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.15",
+    "Jordan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.16",
+    "Kazakhstan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.17",
+    "Democratic People's Republic Of Korea",
+    "Million Dollars"
+   ],
+   [
+    "1.2.18",
+    "Republic Of Korea",
+    "Million Dollars"
+   ],
+   [
+    "1.2.19",
+    "Kuwait",
+    "Million Dollars"
+   ],
+   [
+    "1.2.20",
+    "Lao People's Democratic Republic",
+    "Million Dollars"
+   ],
+   [
+    "1.2.21",
+    "Lebanon",
+    "Million Dollars"
+   ],
+   [
+    "1.2.22",
+    "Macao",
+    "Million Dollars"
+   ],
+   [
+    "1.2.23",
+    "Malaysia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.24",
+    "Maldives",
+    "Million Dollars"
+   ],
+   [
+    "1.2.25",
+    "Mongolia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.26",
+    "Myanmar",
+    "Million Dollars"
+   ],
+   [
+    "1.2.27",
+    "Nepal",
+    "Million Dollars"
+   ],
+   [
+    "1.2.28",
+    "Oman",
+    "Million Dollars"
+   ],
+   [
+    "1.2.29",
+    "Pakistan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.30",
+    "Philippines",
+    "Million Dollars"
+   ],
+   [
+    "1.2.31",
+    "Qatar",
+    "Million Dollars"
+   ],
+   [
+    "1.2.32",
+    "Saudi Arabia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.33",
+    "Sri Lanka",
+    "Million Dollars"
+   ],
+   [
+    "1.2.34",
+    "Syria",
+    "Million Dollars"
+   ],
+   [
+    "1.2.35",
+    "Taiwan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.36",
+    "Thailand",
+    "Million Dollars"
+   ],
+   [
+    "1.2.37",
+    "Turkiye",
+    "Million Dollars"
+   ],
+   [
+    "1.2.38",
+    "United Arab Emirates",
+    "Million Dollars"
+   ],
+   [
+    "1.2.39",
+    "Viet Nam",
+    "Million Dollars"
+   ],
+   [
+    "1.2.40",
+    "Yemen",
+    "Million Dollars"
+   ],
+   [
+    "1.2.99",
+    "Other Markets Asia",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Europe",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Austria",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Belarus",
+    "Million Dollars"
+   ],
+   [
+    "1.3.3",
+    "Belgium",
+    "Million Dollars"
+   ],
+   [
+    "1.3.4",
+    "Bulgaria",
+    "Million Dollars"
+   ],
+   [
+    "1.3.5",
+    "Croatia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.6",
+    "Cyprus",
+    "Million Dollars"
+   ],
+   [
+    "1.3.7",
+    "Czechia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.8",
+    "Denmark",
+    "Million Dollars"
+   ],
+   [
+    "1.3.9",
+    "Estonia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.10",
+    "Finland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.11",
+    "France",
+    "Million Dollars"
+   ],
+   [
+    "1.3.12",
+    "Germany",
+    "Million Dollars"
+   ],
+   [
+    "1.3.13",
+    "Greece",
+    "Million Dollars"
+   ],
+   [
+    "1.3.14",
+    "Hungary",
+    "Million Dollars"
+   ],
+   [
+    "1.3.15",
+    "Ireland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.16",
+    "Italy",
+    "Million Dollars"
+   ],
+   [
+    "1.3.17",
+    "Latvia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.18",
+    "Lithuania",
+    "Million Dollars"
+   ],
+   [
+    "1.3.19",
+    "Luxembourg",
+    "Million Dollars"
+   ],
+   [
+    "1.3.20",
+    "Malta",
+    "Million Dollars"
+   ],
+   [
+    "1.3.21",
+    "Netherlands",
+    "Million Dollars"
+   ],
+   [
+    "1.3.22",
+    "Norway",
+    "Million Dollars"
+   ],
+   [
+    "1.3.23",
+    "Poland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.24",
+    "Portugal",
+    "Million Dollars"
+   ],
+   [
+    "1.3.25",
+    "Romania",
+    "Million Dollars"
+   ],
+   [
+    "1.3.26",
+    "Russian Federation",
+    "Million Dollars"
+   ],
+   [
+    "1.3.27",
+    "Slovakia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.28",
+    "Slovenia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.29",
+    "Spain",
+    "Million Dollars"
+   ],
+   [
+    "1.3.30",
+    "Svalbard And Jan Mayen Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.3.31",
+    "Sweden",
+    "Million Dollars"
+   ],
+   [
+    "1.3.32",
+    "Switzerland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.33",
+    "Ukraine",
+    "Million Dollars"
+   ],
+   [
+    "1.3.34",
+    "United Kingdom",
+    "Million Dollars"
+   ],
+   [
+    "1.3.99",
+    "Other Markets Europe",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Oceania",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1",
+    "Antarctica",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2",
+    "Australia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.3",
+    "Fiji",
+    "Million Dollars"
+   ],
+   [
+    "1.4.4",
+    "French Polynesia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.5",
+    "Guam",
+    "Million Dollars"
+   ],
+   [
+    "1.4.6",
+    "Marshall Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.7",
+    "New Caledonia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.8",
+    "New Zealand",
+    "Million Dollars"
+   ],
+   [
+    "1.4.9",
+    "Northern Mariana Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.10",
+    "Papua New Guinea",
+    "Million Dollars"
+   ],
+   [
+    "1.4.11",
+    "Samoa",
+    "Million Dollars"
+   ],
+   [
+    "1.4.12",
+    "Solomon Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.13",
+    "Vanuatu",
+    "Million Dollars"
+   ],
+   [
+    "1.4.99",
+    "Other Markets Oceania",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Africa",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Algeria",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Angola",
+    "Million Dollars"
+   ],
+   [
+    "1.5.3",
+    "Benin",
+    "Million Dollars"
+   ],
+   [
+    "1.5.4",
+    "Cameroon",
+    "Million Dollars"
+   ],
+   [
+    "1.5.5",
+    "Cabo Verde",
+    "Million Dollars"
+   ],
+   [
+    "1.5.6",
+    "Comoros",
+    "Million Dollars"
+   ],
+   [
+    "1.5.7",
+    "Democratic Republic Of The Congo",
+    "Million Dollars"
+   ],
+   [
+    "1.5.8",
+    "Cote D'ivoire",
+    "Million Dollars"
+   ],
+   [
+    "1.5.9",
+    "Djibouti",
+    "Million Dollars"
+   ],
+   [
+    "1.5.10",
+    "Egypt",
+    "Million Dollars"
+   ],
+   [
+    "1.5.11",
+    "Ethiopia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.12",
+    "Gabon",
+    "Million Dollars"
+   ],
+   [
+    "1.5.13",
+    "Ghana",
+    "Million Dollars"
+   ],
+   [
+    "1.5.14",
+    "Guinea",
+    "Million Dollars"
+   ],
+   [
+    "1.5.15",
+    "Kenya",
+    "Million Dollars"
+   ],
+   [
+    "1.5.16",
+    "Liberia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.17",
+    "Libya",
+    "Million Dollars"
+   ],
+   [
+    "1.5.18",
+    "Madagascar",
+    "Million Dollars"
+   ],
+   [
+    "1.5.19",
+    "Mauritius",
+    "Million Dollars"
+   ],
+   [
+    "1.5.20",
+    "Morocco",
+    "Million Dollars"
+   ],
+   [
+    "1.5.21",
+    "Mozambique",
+    "Million Dollars"
+   ],
+   [
+    "1.5.22",
+    "Nigeria",
+    "Million Dollars"
+   ],
+   [
+    "1.5.23",
+    "Reunion",
+    "Million Dollars"
+   ],
+   [
+    "1.5.24",
+    "Seychelles",
+    "Million Dollars"
+   ],
+   [
+    "1.5.25",
+    "Sierra Leone",
+    "Million Dollars"
+   ],
+   [
+    "1.5.26",
+    "Somalia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.27",
+    "South Africa",
+    "Million Dollars"
+   ],
+   [
+    "1.5.28",
+    "Sudan",
+    "Million Dollars"
+   ],
+   [
+    "1.5.29",
+    "Swaziland",
+    "Million Dollars"
+   ],
+   [
+    "1.5.30",
+    "Tanzania",
+    "Million Dollars"
+   ],
+   [
+    "1.5.31",
+    "Tunisia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.32",
+    "Zambia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.33",
+    "Zimbabwe",
+    "Million Dollars"
+   ],
+   [
+    "1.5.99",
+    "Other Markets Africa",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M451511": {
+  "title": "Re-Exports By Region And Market, Monthly",
+  "frequency": "Monthly",
+  "start": "2003 Jan",
+  "end": "2026 Oct",
+  "updated": "17/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total All Markets",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "America",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Antigua And Barbuda",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Argentina",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Bahamas",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Bermuda",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Brazil",
+    "Million Dollars"
+   ],
+   [
+    "1.1.6",
+    "Canada",
+    "Million Dollars"
+   ],
+   [
+    "1.1.7",
+    "Chile",
+    "Million Dollars"
+   ],
+   [
+    "1.1.8",
+    "Colombia",
+    "Million Dollars"
+   ],
+   [
+    "1.1.9",
+    "Costa Rica",
+    "Million Dollars"
+   ],
+   [
+    "1.1.10",
+    "Cuba",
+    "Million Dollars"
+   ],
+   [
+    "1.1.11",
+    "Dominican Republic",
+    "Million Dollars"
+   ],
+   [
+    "1.1.12",
+    "Ecuador",
+    "Million Dollars"
+   ],
+   [
+    "1.1.13",
+    "El Salvador",
+    "Million Dollars"
+   ],
+   [
+    "1.1.14",
+    "Guatemala",
+    "Million Dollars"
+   ],
+   [
+    "1.1.15",
+    "Guyana",
+    "Million Dollars"
+   ],
+   [
+    "1.1.16",
+    "Honduras",
+    "Million Dollars"
+   ],
+   [
+    "1.1.17",
+    "Jamaica",
+    "Million Dollars"
+   ],
+   [
+    "1.1.18",
+    "Mexico",
+    "Million Dollars"
+   ],
+   [
+    "1.1.19",
+    "Netherlands Antilles",
+    "Million Dollars"
+   ],
+   [
+    "1.1.20",
+    "Panama",
+    "Million Dollars"
+   ],
+   [
+    "1.1.21",
+    "Paraguay",
+    "Million Dollars"
+   ],
+   [
+    "1.1.22",
+    "Peru",
+    "Million Dollars"
+   ],
+   [
+    "1.1.23",
+    "Puerto Rico",
+    "Million Dollars"
+   ],
+   [
+    "1.1.24",
+    "St. Vincent And The Grenadines",
+    "Million Dollars"
+   ],
+   [
+    "1.1.25",
+    "Trinidad And Tobago",
+    "Million Dollars"
+   ],
+   [
+    "1.1.26",
+    "United States Of America",
+    "Million Dollars"
+   ],
+   [
+    "1.1.27",
+    "United States Virgin Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.1.28",
+    "Uruguay",
+    "Million Dollars"
+   ],
+   [
+    "1.1.29",
+    "Venezuela",
+    "Million Dollars"
+   ],
+   [
+    "1.1.99",
+    "Other Markets America",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Asia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Afghanistan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Bahrain",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Bangladesh",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Brunei Darussalam",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Cambodia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Mainland China",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Christmas Island",
+    "Million Dollars"
+   ],
+   [
+    "1.2.8",
+    "Hong Kong",
+    "Million Dollars"
+   ],
+   [
+    "1.2.9",
+    "India",
+    "Million Dollars"
+   ],
+   [
+    "1.2.10",
+    "Indonesia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.11",
+    "Iran (Islamic Republic Of)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.12",
+    "Iraq",
+    "Million Dollars"
+   ],
+   [
+    "1.2.13",
+    "Israel",
+    "Million Dollars"
+   ],
+   [
+    "1.2.14",
+    "Japan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.15",
+    "Jordan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.16",
+    "Kazakhstan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.17",
+    "Democratic People's Republic Of Korea",
+    "Million Dollars"
+   ],
+   [
+    "1.2.18",
+    "Republic Of Korea",
+    "Million Dollars"
+   ],
+   [
+    "1.2.19",
+    "Kuwait",
+    "Million Dollars"
+   ],
+   [
+    "1.2.20",
+    "Lao People's Democratic Republic",
+    "Million Dollars"
+   ],
+   [
+    "1.2.21",
+    "Lebanon",
+    "Million Dollars"
+   ],
+   [
+    "1.2.22",
+    "Macao",
+    "Million Dollars"
+   ],
+   [
+    "1.2.23",
+    "Malaysia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.24",
+    "Maldives",
+    "Million Dollars"
+   ],
+   [
+    "1.2.25",
+    "Mongolia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.26",
+    "Myanmar",
+    "Million Dollars"
+   ],
+   [
+    "1.2.27",
+    "Nepal",
+    "Million Dollars"
+   ],
+   [
+    "1.2.28",
+    "Oman",
+    "Million Dollars"
+   ],
+   [
+    "1.2.29",
+    "Pakistan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.30",
+    "Philippines",
+    "Million Dollars"
+   ],
+   [
+    "1.2.31",
+    "Qatar",
+    "Million Dollars"
+   ],
+   [
+    "1.2.32",
+    "Saudi Arabia",
+    "Million Dollars"
+   ],
+   [
+    "1.2.33",
+    "Sri Lanka",
+    "Million Dollars"
+   ],
+   [
+    "1.2.34",
+    "Syria",
+    "Million Dollars"
+   ],
+   [
+    "1.2.35",
+    "Taiwan",
+    "Million Dollars"
+   ],
+   [
+    "1.2.36",
+    "Thailand",
+    "Million Dollars"
+   ],
+   [
+    "1.2.37",
+    "Turkiye",
+    "Million Dollars"
+   ],
+   [
+    "1.2.38",
+    "United Arab Emirates",
+    "Million Dollars"
+   ],
+   [
+    "1.2.39",
+    "Viet Nam",
+    "Million Dollars"
+   ],
+   [
+    "1.2.40",
+    "Yemen",
+    "Million Dollars"
+   ],
+   [
+    "1.2.99",
+    "Other Markets Asia",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Europe",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Austria",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Belarus",
+    "Million Dollars"
+   ],
+   [
+    "1.3.3",
+    "Belgium",
+    "Million Dollars"
+   ],
+   [
+    "1.3.4",
+    "Bulgaria",
+    "Million Dollars"
+   ],
+   [
+    "1.3.5",
+    "Croatia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.6",
+    "Cyprus",
+    "Million Dollars"
+   ],
+   [
+    "1.3.7",
+    "Czechia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.8",
+    "Denmark",
+    "Million Dollars"
+   ],
+   [
+    "1.3.9",
+    "Estonia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.10",
+    "Finland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.11",
+    "France",
+    "Million Dollars"
+   ],
+   [
+    "1.3.12",
+    "Germany",
+    "Million Dollars"
+   ],
+   [
+    "1.3.13",
+    "Greece",
+    "Million Dollars"
+   ],
+   [
+    "1.3.14",
+    "Hungary",
+    "Million Dollars"
+   ],
+   [
+    "1.3.15",
+    "Ireland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.16",
+    "Italy",
+    "Million Dollars"
+   ],
+   [
+    "1.3.17",
+    "Latvia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.18",
+    "Lithuania",
+    "Million Dollars"
+   ],
+   [
+    "1.3.19",
+    "Luxembourg",
+    "Million Dollars"
+   ],
+   [
+    "1.3.20",
+    "Malta",
+    "Million Dollars"
+   ],
+   [
+    "1.3.21",
+    "Netherlands",
+    "Million Dollars"
+   ],
+   [
+    "1.3.22",
+    "Norway",
+    "Million Dollars"
+   ],
+   [
+    "1.3.23",
+    "Poland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.24",
+    "Portugal",
+    "Million Dollars"
+   ],
+   [
+    "1.3.25",
+    "Romania",
+    "Million Dollars"
+   ],
+   [
+    "1.3.26",
+    "Russian Federation",
+    "Million Dollars"
+   ],
+   [
+    "1.3.27",
+    "Slovakia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.28",
+    "Slovenia",
+    "Million Dollars"
+   ],
+   [
+    "1.3.29",
+    "Spain",
+    "Million Dollars"
+   ],
+   [
+    "1.3.30",
+    "Svalbard And Jan Mayen Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.3.31",
+    "Sweden",
+    "Million Dollars"
+   ],
+   [
+    "1.3.32",
+    "Switzerland",
+    "Million Dollars"
+   ],
+   [
+    "1.3.33",
+    "Ukraine",
+    "Million Dollars"
+   ],
+   [
+    "1.3.34",
+    "United Kingdom",
+    "Million Dollars"
+   ],
+   [
+    "1.3.99",
+    "Other Markets Europe",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Oceania",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1",
+    "Antarctica",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2",
+    "Australia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.3",
+    "Fiji",
+    "Million Dollars"
+   ],
+   [
+    "1.4.4",
+    "French Polynesia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.5",
+    "Guam",
+    "Million Dollars"
+   ],
+   [
+    "1.4.6",
+    "Marshall Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.7",
+    "New Caledonia",
+    "Million Dollars"
+   ],
+   [
+    "1.4.8",
+    "New Zealand",
+    "Million Dollars"
+   ],
+   [
+    "1.4.9",
+    "Northern Mariana Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.10",
+    "Papua New Guinea",
+    "Million Dollars"
+   ],
+   [
+    "1.4.11",
+    "Samoa",
+    "Million Dollars"
+   ],
+   [
+    "1.4.12",
+    "Solomon Islands",
+    "Million Dollars"
+   ],
+   [
+    "1.4.13",
+    "Vanuatu",
+    "Million Dollars"
+   ],
+   [
+    "1.4.99",
+    "Other Markets Oceania",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Africa",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Algeria",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Angola",
+    "Million Dollars"
+   ],
+   [
+    "1.5.3",
+    "Benin",
+    "Million Dollars"
+   ],
+   [
+    "1.5.4",
+    "Cameroon",
+    "Million Dollars"
+   ],
+   [
+    "1.5.5",
+    "Cabo Verde",
+    "Million Dollars"
+   ],
+   [
+    "1.5.6",
+    "Comoros",
+    "Million Dollars"
+   ],
+   [
+    "1.5.7",
+    "Democratic Republic Of The Congo",
+    "Million Dollars"
+   ],
+   [
+    "1.5.8",
+    "Cote D'ivoire",
+    "Million Dollars"
+   ],
+   [
+    "1.5.9",
+    "Djibouti",
+    "Million Dollars"
+   ],
+   [
+    "1.5.10",
+    "Egypt",
+    "Million Dollars"
+   ],
+   [
+    "1.5.11",
+    "Ethiopia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.12",
+    "Gabon",
+    "Million Dollars"
+   ],
+   [
+    "1.5.13",
+    "Ghana",
+    "Million Dollars"
+   ],
+   [
+    "1.5.14",
+    "Guinea",
+    "Million Dollars"
+   ],
+   [
+    "1.5.15",
+    "Kenya",
+    "Million Dollars"
+   ],
+   [
+    "1.5.16",
+    "Liberia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.17",
+    "Libya",
+    "Million Dollars"
+   ],
+   [
+    "1.5.18",
+    "Madagascar",
+    "Million Dollars"
+   ],
+   [
+    "1.5.19",
+    "Mauritius",
+    "Million Dollars"
+   ],
+   [
+    "1.5.20",
+    "Morocco",
+    "Million Dollars"
+   ],
+   [
+    "1.5.21",
+    "Mozambique",
+    "Million Dollars"
+   ],
+   [
+    "1.5.22",
+    "Nigeria",
+    "Million Dollars"
+   ],
+   [
+    "1.5.23",
+    "Reunion",
+    "Million Dollars"
+   ],
+   [
+    "1.5.24",
+    "Seychelles",
+    "Million Dollars"
+   ],
+   [
+    "1.5.25",
+    "Sierra Leone",
+    "Million Dollars"
+   ],
+   [
+    "1.5.26",
+    "Somalia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.27",
+    "South Africa",
+    "Million Dollars"
+   ],
+   [
+    "1.5.28",
+    "Sudan",
+    "Million Dollars"
+   ],
+   [
+    "1.5.29",
+    "Swaziland",
+    "Million Dollars"
+   ],
+   [
+    "1.5.30",
+    "Tanzania",
+    "Million Dollars"
+   ],
+   [
+    "1.5.31",
+    "Tunisia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.32",
+    "Zambia",
+    "Million Dollars"
+   ],
+   [
+    "1.5.33",
+    "Zimbabwe",
+    "Million Dollars"
+   ],
+   [
+    "1.5.99",
+    "Other Markets Africa",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M451541": {
+  "title": "Singapore's Share Of Global Merchandise Trade, Annual",
+  "frequency": "Annual",
+  "start": "2000",
+  "end": "2024",
+  "updated": "21/08/2026",
+  "rows": [
+   [
+    "1",
+    "Singapore's Share Of Global Merchandise Exports",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Singapore's Share Of Global Merchandise Imports",
+    "Per Cent"
+   ]
+  ]
+ }
+}

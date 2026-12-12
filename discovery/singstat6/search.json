@@ -1,0 +1,594 @@
+{
+ "M451481": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "International Merchandise Trade by Commodity Section/ Division",
+  "id": "M451481",
+  "title": "Merchandise Trade By Commodity Section, (At 2023 Prices), Monthly",
+  "tableType": "time series"
+ },
+ "M451482": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "International Merchandise Trade by Commodity Section/ Division",
+  "id": "M451482",
+  "title": "Merchandise Trade By Commodity Section, (At 2023 Prices), Monthly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M451001": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "International Merchandise Trade by Commodity Section/ Division",
+  "id": "M451001",
+  "title": "Merchandise Trade By Commodity Section, (At Current Prices), Monthly",
+  "tableType": "time series"
+ },
+ "M451002": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "International Merchandise Trade by Commodity Section/ Division",
+  "id": "M451002",
+  "title": "Merchandise Trade By Commodity Section, (At Current Prices), Monthly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "T010001": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Merchandise Trade by Commodity and Market",
+  "id": "T010001",
+  "title": "Merchandise Trade Value by Commodity and Market, Monthly",
+  "tableType": "Detailed Trade Dataset"
+ },
+ "T010002": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Merchandise Trade by Commodity and Market",
+  "id": "T010002",
+  "title": "Merchandise Trade Volume by Commodity and Market, Monthly",
+  "tableType": "Detailed Trade Dataset"
+ },
+ "M451081": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Imports by Commodity Section/ Division",
+  "id": "M451081",
+  "title": "Selected Merchandise Trade, (At Current Prices), Monthly",
+  "tableType": "time series"
+ },
+ "M451082": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Imports by Commodity Section/ Division",
+  "id": "M451082",
+  "title": "Selected Merchandise Trade, (At Current Prices), Monthly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M451541": {
+  "theme": "Trade & Investment",
+  "subject": "Trading Partner",
+  "topic": "International Merchandise Trade",
+  "id": "M451541",
+  "title": "Singapore's Share Of Global Merchandise Trade, Annual",
+  "tableType": "time series"
+ },
+ "M451301": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M451301",
+  "title": "Non-Oil Domestic Exports By Selected Market, Monthly",
+  "tableType": "time series"
+ },
+ "C060044": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060044",
+  "title": "Import Content of Domestic Exports By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060059": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060059",
+  "title": "Import Content of Domestic Exports By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060074": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060074",
+  "title": "Import Content of Domestic Exports By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060089": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060089",
+  "title": "Import Content of Domestic Exports By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060104": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060104",
+  "title": "Import Content of Domestic Exports By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060119": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060119",
+  "title": "Import Content of Domestic Exports By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060134": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060134",
+  "title": "Import Content of Domestic Exports By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060149": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060149",
+  "title": "Import Content of Domestic Exports By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16318": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16318",
+  "title": "Import Content of Domestic Exports, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16378": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16378",
+  "title": "Import Content of Domestic Exports, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17305": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17305",
+  "title": "Import Content of Domestic Exports, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17288": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17288",
+  "title": "Import Content of Domestic Exports, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17845": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17845",
+  "title": "Import Content of Domestic Exports, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17941": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17941",
+  "title": "Import Content of Domestic Exports, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060014": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060014",
+  "title": "Import Content of Domestic Exports, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060029": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060029",
+  "title": "Import Content of Domestic Exports, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "M451041": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Commodity Section/ Division",
+  "id": "M451041",
+  "title": "Domestic Exports By Commodity Division, Monthly",
+  "tableType": "time series"
+ },
+ "M451071": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Commodity Section/ Division",
+  "id": "M451071",
+  "title": "Domestic Exports By Commodity Group, Monthly",
+  "tableType": "time series"
+ },
+ "M451501": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M451501",
+  "title": "Domestic Exports By Region And Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450251": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450251",
+  "title": "Domestic Exports Of Animal And Vegetable Oils By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450221": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450221",
+  "title": "Domestic Exports Of Beverages And Tobacco By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450261": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450261",
+  "title": "Domestic Exports Of Chemicals And Chemical Products By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450231": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450231",
+  "title": "Domestic Exports Of Crude Materials By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450211": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450211",
+  "title": "Domestic Exports Of Food By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450281": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450281",
+  "title": "Domestic Exports Of Machinery And Equipment By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450981": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Commodity Section/ Division",
+  "id": "M450981",
+  "title": "Domestic Exports Of Major Non-Oil Products, Monthly",
+  "tableType": "time series"
+ },
+ "M450271": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450271",
+  "title": "Domestic Exports Of Manufactured Goods By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450291": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450291",
+  "title": "Domestic Exports Of Miscellaneous Manufactures By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450301": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450301",
+  "title": "Domestic Exports Of Miscellaneous Transactions Nes By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450241": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450241",
+  "title": "Domestic Exports Of Oil By Market, Monthly",
+  "tableType": "time series"
+ },
+ "C060034": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060034",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060049": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060049",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060064": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060064",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060079": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060079",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060094": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060094",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060109": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060109",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060124": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060124",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060139": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060139",
+  "title": "Import Use Table At Basic Prices By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17681": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17681",
+  "title": "Import Use Table At Basic Prices, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16368": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16368",
+  "title": "Import Use Table At Basic Prices, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17295": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17295",
+  "title": "Import Use Table At Basic Prices, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17278": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17278",
+  "title": "Import Use Table At Basic Prices, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17835": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17835",
+  "title": "Import Use Table At Basic Prices, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17931": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17931",
+  "title": "Import Use Table At Basic Prices, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060004": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060004",
+  "title": "Import Use Table At Basic Prices, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060019": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060019",
+  "title": "Import Use Table At Basic Prices, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "M451091": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Commodity Section/ Division",
+  "id": "M451091",
+  "title": "Re-Exports By Commodity Division, Monthly",
+  "tableType": "time series"
+ },
+ "M451511": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M451511",
+  "title": "Re-Exports By Region And Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450351": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450351",
+  "title": "Re-Exports Of Animal And Vegetable Oils By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450321": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450321",
+  "title": "Re-Exports Of Beverages And Tobacco By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450361": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450361",
+  "title": "Re-Exports Of Chemicals And Chemical Products By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450331": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450331",
+  "title": "Re-Exports Of Crude Materials By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450311": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450311",
+  "title": "Re-Exports Of Food By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450381": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450381",
+  "title": "Re-Exports Of Machinery And Equipment By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M451131": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Commodity Section/ Division",
+  "id": "M451131",
+  "title": "Re-Exports Of Machinery And Equipment, Monthly",
+  "tableType": "time series"
+ },
+ "M450371": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450371",
+  "title": "Re-Exports Of Manufactured Goods By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450391": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450391",
+  "title": "Re-Exports Of Miscellaneous Manufactures By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450401": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450401",
+  "title": "Re-Exports Of Miscellaneous Transactions Nes By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M450341": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Exports by Region/ Market",
+  "id": "M450341",
+  "title": "Re-Exports Of Oil By Market, Monthly",
+  "tableType": "time series"
+ },
+ "M451021": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Imports by Commodity Section/ Division",
+  "id": "M451021",
+  "title": "Merchandise Imports By Commodity Division, Monthly",
+  "tableType": "time series"
+ },
+ "M451051": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Imports by Commodity Section/ Division",
+  "id": "M451051",
+  "title": "Merchandise Imports By Commodity Group, Monthly",
+  "tableType": "time series"
+ },
+ "M451491": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Imports by Region/ Market",
+  "id": "M451491",
+  "title": "Merchandise Imports By Region And Market, Monthly",
+  "tableType": "time series"
+ },
+ "M451111": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Imports by Commodity Section/ Division",
+  "id": "M451111",
+  "title": "Merchandise Imports Of Machinery And Equipment, Monthly",
+  "tableType": "time series"
+ },
+ "M450141": {
+  "theme": "Trade & Investment",
+  "subject": "Merchandise Trade",
+  "topic": "Imports by Region/ Market",
+  "id": "M450141",
+  "title": "Merchandise Imports Of Oil By Market, Monthly",
+  "tableType": "time series"
+ }
+}
