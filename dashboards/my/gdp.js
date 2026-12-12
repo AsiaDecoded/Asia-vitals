@@ -308,8 +308,8 @@ dash.calc('gdp_table_4q', {
         series: [{ ...gdp, name: 'GDP' }].concat(gs.map((g) => ({ key: g.k, name: g.name, tip: g.tip, color: g.color, suf: '%', rows: rows(g.codes) }))) });
     }
   }
-  // industry: shares and contributions use the four goods sectors, the five services groups and import duties (they
-  // add up to GDP); growth shows the five sectors
+  // industry: the four goods sectors, the five services groups and import duties (they add up to GDP); growth shows
+  // the five sectors
   const IND = [
     { k: 'agr', name: 'Agri', tip: 'Agriculture', codes: ['p1'], color: GREEN },
     { k: 'min', name: 'Mining', codes: ['p2'], color: GREY },
@@ -323,7 +323,9 @@ dash.calc('gdp_table_4q', {
     { k: 'dut', name: 'Duties', tip: 'Import duties', codes: ['p6'], color: '#A6A6A6' },
   ];
   const IND_G = [{ ...IND[0], name: 'Agriculture' }, IND[1], { ...IND[2], name: 'Manufacturing' }, { ...IND[3], name: 'Construction' }, { k: 'svc', name: 'Services', codes: ['p5'], color: BLUE }];
-  J.drawing('g-ind-chart', () => partsChart('g-ind', IND, IND_G));
+  // shares and contributions: services as one bar (Pri 12 Dec 2026), with the goods sectors and import duties
+  const IND_SC = [IND[0], IND[1], IND[2], IND[3], { k: 'svc', name: 'Services', codes: ['p5'], color: BLUE }, IND[9]];
+  J.drawing('g-ind-chart', () => partsChart('g-ind', IND_SC, IND_G));
   // expenditure: private consumption (incl. NPISH), government consumption, GFCF, change in inventories, exports,
   // imports (subtracted; drawn below zero in shares and contributions)
   const EXP = [
