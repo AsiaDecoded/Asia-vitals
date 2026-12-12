@@ -21,6 +21,19 @@ window.JG_SETTINGS = {
   'cpi-svc': { start: '2016-01-01', view: 'svc_health' },
   'cpi-hh': { start: '2016-01-01', view: 'all' },
   'cpi-movers': { view: '3' },
+  // External tab
+  'x-trade': { start: '2005-01-01', view: 'value' },
+  'x-tb': { start: '2005-01-01', view: 'monthly' },
+  'x-nodx': { start: '2016-01-01' },
+  'x-type': { start: '2005-01-01', view: 'level' },
+  'x-elec': { start: '2005-01-01', view: '3mma' },
+  'x-pie': { view: 'exports' },
+  'x-mkt': { start: '2016-01-01', view: 'exports' },
+  'x-ca': { start: '2005-01-01' },
+  'x-svc': { start: '2010-01-01', view: 'x' },
+  'x-fin': { start: '2005-01-01' },
+  'x-res': { start: '2005-01-01' },
+  'x-iip': { start: '2013-10-01', view: 'pct' },
   // Financial tab
   'fx-daily': { start: '2016-01-01' },
 };

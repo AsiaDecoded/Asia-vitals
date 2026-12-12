@@ -55,6 +55,7 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
     <button role="tab" data-tab="momentum" aria-selected="true">State of the economy</button>
     <button role="tab" data-tab="gdp" aria-selected="false">GDP</button>
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation</button>
+    <button role="tab" data-tab="external" aria-selected="false">External</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
   </nav>
@@ -337,10 +338,10 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 <section class="jg-card ad-hasx" id="cpi-movers">
 <div class="jg-tiphost" data-draw="cpi-movers-table"></div>
 <div class="jg-cardhead ad-titlerow"><h2>Singapore CPI biggest contributors</h2><div class="ad-tr"><div class="jg-seg" id="cpi-movers-seg" role="group" aria-label="Averaging window"><button data-f="3" aria-pressed="true">3m avg.</button><button data-f="6" aria-pressed="false">6m avg.</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this table as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units">%, ppt, <span data-draw="c-mov-n">3</span>-month average to <span data-draw="c-mov-m">—</span></span><span></span><span class="ad-units r"></span></div>
+<div class="ad-top"><span class="ad-units">%, ppt, <span data-draw="c-mov-n">—</span>-month average to <span data-draw="c-mov-m">—</span></span><span></span><span class="ad-units r"></span></div>
 <div class="jg-tablewrap">
 <table id="cpi-movers-table" data-source="cpi_movers">
-<thead><tr><th>Item</th><th>Weight</th><th>y/y, latest</th><th>Contribution, <span data-draw="c-mov-n">3</span>m avg.</th></tr></thead>
+<thead><tr><th>Item</th><th>Weight</th><th>y/y, latest</th><th>Contribution, <span data-draw="c-mov-n">—</span>m avg.</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="4">Largest positive contributions</td></tr>
 <tr data-k="up0"><td data-draw="sink" data-c="name"></td><td data-draw="sink" data-c="weight"></td><td data-draw="sink" data-c="yoy"></td><td data-draw="sink" data-c="avg"></td></tr>
@@ -424,6 +425,156 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
     <p class="jg-foot">Source: SingStat, Consumer Price Index, 2024 base, via the Table Builder API (tables M213751, M213752, M213771, M213781, M213792, M213891): <span data-source="cpi_release" data-field="label" data-row="0" data-draw="rel">—</span>. MAS core and its services, retail and other goods, and electricity and gas measures are compiled by SingStat for the Monetary Authority of Singapore and are not seasonally adjusted. Producer prices: Singapore Manufactured Products Price Index (SMPPI) and Domestic Supply Price Index (DSPI) (2023 base), via the Table Builder API (M213431, M213381): <span data-source="ppi_release" data-field="label" data-row="0" data-draw="rel">—</span>.</p>
   </section>
 
+  <section class="jg-page" id="external" role="tabpanel" hidden="">
+    <div class="jg-pagehead">
+<div class="jg-note" style="margin:0"><span data-source="sg_ext_release" data-field="label" data-row="0" class="dash-skeleton" style="color: var(--color-fg)" data-draw="rel">—</span></div>
+    </div>
+    <section class="ad-sec" id="x-sec-trade" aria-labelledby="x-sec-trade-h">
+<h2 class="ad-sechead" id="x-sec-trade-h">Trade</h2>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="x-trade">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore merchandise trade</h2><div class="ad-tr"><div class="jg-seg" id="x-trade-seg" role="group" aria-label="View"><button data-f="value" aria-pressed="true">Value</button><button data-f="volume" aria-pressed="false">Volume</button><button data-f="annual" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-trade-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-trade-chart" data-source="sg_ext_monthly" data-draw="x-trade-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: Enterprise Singapore, SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="x-tb">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore merchandise trade balance</h2><div class="ad-tr"><div class="jg-seg" id="x-tb-seg" role="group" aria-label="View"><button data-f="monthly" aria-pressed="true">Monthly</button><button data-f="annual" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-tb-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-tb-chart" data-source="sg_ext_monthly" data-draw="x-tb-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: Enterprise Singapore, SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="x-nodx">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore non-oil domestic exports</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-nodx-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-nodx-chart" data-source="sg_ext_monthly" data-draw="x-nodx-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: Enterprise Singapore, SingStat</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="x-type">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore exports by type</h2><div class="ad-tr"><div class="jg-seg" id="x-type-seg" role="group" aria-label="View"><button data-f="level" aria-pressed="true">Level</button><button data-f="share" aria-pressed="false">Share</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-type-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-type-chart" data-source="sg_ext_monthly" data-draw="x-type-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: Enterprise Singapore, SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="x-elec">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore electronics exports</h2><div class="ad-tr"><div class="jg-seg" id="x-elec-seg" role="group" aria-label="View"><button data-f="3mma" aria-pressed="true">3mma</button><button data-f="annual" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-elec-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-elec-chart" data-source="sg_ext_monthly" data-draw="x-elec-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: Enterprise Singapore, SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="x-pie">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore trade by partner</h2><div class="ad-tr"><div class="jg-seg" id="x-pie-seg" role="group" aria-label="View"><button data-f="exports" aria-pressed="true">Exports</button><button data-f="imports" aria-pressed="false">Imports</button><button data-f="trade" aria-pressed="false">Trade</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-pie-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-pie-chart" data-source="sg_ext_partners" data-draw="x-pie-chart"></div>
+<div class="ad-foot"><span>Source: Enterprise Singapore, SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="x-mkt">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore trade by market</h2><div class="ad-tr"><div class="jg-seg" id="x-mkt-seg" role="group" aria-label="View"><button data-f="exports" aria-pressed="true">Exports</button><button data-f="imports" aria-pressed="false">Imports</button><button data-f="balance" aria-pressed="false">Balance</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-mkt-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-mkt-chart" data-source="sg_ext_partners" data-draw="x-mkt-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: Enterprise Singapore, SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    </section>
+    <section class="ad-sec" id="x-sec-bop" aria-labelledby="x-sec-bop-h">
+<h2 class="ad-sechead" id="x-sec-bop-h">Balance of payments</h2>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="x-bop">
+<div class="jg-tiphost" data-draw="x-bop-table"></div>
+<div class="jg-cardhead ad-titlerow"><h2>Singapore balance of payments</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this table as a PNG">PNG</button></div></div>
+<div class="a-legend" id="x-bop-legend"><span class="a-key"><i style="background: rgba(173,181,189,0.35);"></i>Typical range*</span><span class="a-key"><span style="color: #92D050;">▲</span><span style="color: #BD1B21;">▼</span>Change on previous print: better, worse</span></div>
+<div class="jg-tablewrap" style="margin-top: var(--cds-gap-sm)">
+<table id="x-bop-table" data-source="sg_ext_table">
+<thead><tr><th></th><th class="a-unit"></th><th class="m-sp"><span data-draw="sink" data-c="period"></span></th><th class="m-latest" colspan="2" style="text-align: center">Latest</th><th class="m-num">Change on previous print</th><th class="m-num">Typical range*</th></tr></thead>
+<tbody>
+<tr class="a-grp"><td colspan="7">Current account</td></tr>
+<tr data-k="ca"><td class="a-ind">Current account balance</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="goods"><td class="a-ind a-sub">Goods</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="services"><td class="a-ind a-sub">Services</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="primary"><td class="a-ind a-sub">Primary income</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="secondary"><td class="a-ind a-sub">Secondary income</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr class="a-grp"><td colspan="7">Financial account</td></tr>
+<tr data-k="fin"><td class="a-ind">Financial account (net)</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="fin_direct"><td class="a-ind a-sub">Direct investment</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="fin_portfolio"><td class="a-ind a-sub">Portfolio investment</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="fin_other"><td class="a-ind a-sub">Other investment</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="reserve_assets"><td class="a-ind">Reserve assets</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="overall"><td class="a-ind">Overall balance</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr class="a-grp"><td colspan="7">Stocks</td></tr>
+<tr data-k="iip_net"><td class="a-ind">Net international investment position</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="ext_debt"><td class="a-ind">Gross external debt</td><td class="a-unit">% of GDP</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="reserves"><td class="a-ind">FX reserves</td><td class="a-unit">US$ bn</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+<tr data-k="import_cover"><td class="a-ind">Import cover</td><td class="a-unit">Months</td><td class="m-sp" data-draw="sink" data-c="spark"></td><td class="m-num m-val" data-draw="sink" data-c="val"></td><td class="m-q" data-draw="sink" data-c="q"></td><td class="m-num m-chg" data-draw="sink" data-c="chg"></td><td class="m-num m-rng" data-draw="sink" data-c="rng"></td></tr>
+</tbody>
+</table>
+</div>
+<p class="jg-foot">* Typical range: the 15th to 85th percentile of the prints in the 10 years before the latest. Change arrows: green is better, red is worse; financial account items have no better or worse.</p>
+<div class="ad-foot"><span>Source: SingStat, MAS, Enterprise Singapore, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="x-ca">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore current account</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-ca-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-ca-chart" data-source="sg_ext_bop" data-draw="x-ca-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: SingStat</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="x-svc">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore services trade by type</h2><div class="ad-tr"><div class="jg-seg" id="x-svc-seg" role="group" aria-label="View"><button data-f="x" aria-pressed="true">Exports</button><button data-f="m" aria-pressed="false">Imports</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-svc-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-svc-chart" data-source="sg_ext_bop" data-draw="x-svc-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="x-fin">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore financial account</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-fin-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-fin-chart" data-source="sg_ext_bop" data-draw="x-fin-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: SingStat</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="x-res">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore FX reserves</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-res-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-res-chart" data-source="sg_ext_monthly" data-draw="x-res-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: MAS, Enterprise Singapore, SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="x-iip">
+<div class="jg-cardhead ad-titlerow"><h2>Singapore international investment position</h2><div class="ad-tr"><div class="jg-seg" id="x-iip-seg" role="group" aria-label="View"><button data-f="pct" aria-pressed="true">% of GDP</button><button data-f="usd" aria-pressed="false">US$</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="x-iip-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="x-iip-chart" data-source="sg_ext_bop" data-draw="x-iip-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: SingStat, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    </section>
+    <section class="jg-card ad-notes" id="x-notes">
+<h2>Table and chart notes</h2>
+<p class="jg-foot">Merchandise trade: Enterprise Singapore via SingStat, monthly, not seasonally adjusted; balance of payments and international investment position: SingStat, quarterly; reserves: MAS via SingStat (<span data-source="sg_ext_release" data-field="label" data-row="0" data-draw="rel">—</span>). US$ figures are converted from S$ at BIS rates: monthly values at the month&rsquo;s average rate, quarterly flows at the quarter&rsquo;s average, end-quarter positions at the average of the quarter&rsquo;s last month (calculated). 3mma: 3-month moving average (calculated). Annual bars are sums of the months; the current year is to date (YTD). NODX: non-oil domestic exports. RoW: rest of the world.</p>
+<ol>
+<li><b>Table, Singapore balance of payments:</b> balance of payments items (M060171) as % of the quarter&rsquo;s nominal GDP (current prices, not seasonally adjusted, M015651); net international investment position (M060241) and gross external debt (M060221) as % of the last four quarters&rsquo; nominal GDP; FX reserves, US$ bn, end of month (M701211); import cover as in chart 11. All ratios calculated.</li>
+<li><b>Chart 1, Singapore merchandise trade:</b> total exports and imports. Value: US$ bn, 3mma (M451001). Volume: S$ bn at 2023 prices, 3mma (M451481). Annual: US$ bn; exports as bars, imports as a line.</li>
+<li><b>Chart 2, Singapore merchandise trade balance:</b> total exports minus total imports (M451001), US$ bn, monthly or annual (calculated).</li>
+<li><b>Chart 3, Singapore non-oil domestic exports:</b> NODX y/y (M451001, non-oil domestic exports); bars are the contributions of electronics and non-electronic products (M450981, which add up to NODX) to it, ppt (calculated).</li>
+<li><b>Chart 4, Singapore exports by type:</b> total exports split into NODX, oil domestic exports, non-oil re-exports and oil re-exports (M451001), US$ bn, 3mma; Share: each as % of total exports (M451001), 3mma.</li>
+<li><b>Chart 5, Singapore electronics exports:</b> electronics domestic exports (M450981, total electronic products) and electronics re-exports (M451131), US$ bn, 3mma or annual.</li>
+<li><b>Chart 6, Singapore trade by partner:</b> each market&rsquo;s share of the year&rsquo;s exports (domestic exports plus re-exports), imports, or trade (exports plus imports), US$: inner ring 2003, the first year of the market tables (M451491, M451501, M451511), outer ring the latest year to date. Markets by ISO code: CHN mainland China, HKG Hong Kong, MYS Malaysia, TWN Taiwan, IDN Indonesia, KOR South Korea; EU: the 27 current members. RoW: all other markets (calculated).</li>
+<li><b>Chart 7, Singapore trade by market:</b> exports or imports by market, y/y of the 3mma of US$ values; Balance: exports minus imports by market, US$ bn, 3mma, with RoW (all other markets) at the base of the bars (all calculated). Markets as in chart 6.</li>
+<li><b>Chart 8, Singapore current account:</b> goods, services, primary income and secondary income balances and the current account balance (Total) (M060171), % of the quarter&rsquo;s nominal GDP (calculated).</li>
+<li><b>Chart 9, Singapore services trade by type:</b> services exports or imports by type (M060171), US$ bn per quarter. Smaller types (manufacturing services, maintenance and repair, insurance, government, construction, personal and cultural) are not shown, so the bars add up to less than total services. OBS: other business services; Finance: financial services; ICT: telecommunications, computer and information services; IP: charges for the use of intellectual property.</li>
+<li><b>Chart 10, Singapore financial account:</b> direct, portfolio and other investment, financial derivatives and reserve assets (M060171), % of the quarter&rsquo;s nominal GDP (calculated). SingStat&rsquo;s sign: a positive figure is a net outflow (net acquisition of assets abroad exceeds net incurrence of liabilities); reserve assets (Reserves) positive is a rise in reserves. FDI: direct investment; Deriv.: financial derivatives; Total: the financial account (net), which excludes reserve assets.</li>
+<li><b>Chart 11, Singapore FX reserves:</b> official foreign reserves, US$ bn, end of month (MAS, M701211). Import cover: reserves divided by the average monthly merchandise imports in US$ over the last 12 months (M451001), months (calculated).</li>
+<li><b>Chart 12, Singapore international investment position:</b> external assets, liabilities and net position, end of quarter (M060241, from Q4 2013), % of the last four quarters&rsquo; nominal GDP or US$ bn (calculated).</li>
+</ol>
+</section>
+  </section>
   <section class="jg-page" id="financial" role="tabpanel" hidden="">
     <div class="jg-grid">
 <section class="jg-card ad-hasx" id="fx-daily">
@@ -508,6 +659,7 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 <script src="page.js"></script>
 <script src="gdp.js"></script>
 <script src="cpi.js"></script>
+<script src="external.js"></script>
 <script src="export.js"></script>
 </div>
 </body>
