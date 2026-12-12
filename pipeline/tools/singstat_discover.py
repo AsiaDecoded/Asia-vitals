@@ -2,7 +2,7 @@
 
   python -I pipeline/tools/singstat_discover.py OUTDIR
 
-Round 6 (Dec 2026): merchandise trade tables (NODX, oil, re-exports, SA, 2023 prices) for the External tab. Round 4 (Dec 2026): series for a Singapore "State of the economy" table: unemployment, interest rates (SORA,
+Round 7 (Dec 2026): annual GDP, GNI and per capita (S$ and US$) for the GDP level and per capita charts. Round 6 (Dec 2026): merchandise trade tables (NODX, oil, re-exports, SA, 2023 prices) for the External tab. Round 4 (Dec 2026): series for a Singapore "State of the economy" table: unemployment, interest rates (SORA,
 SGS yields), balance of payments (current account, goods), official foreign reserves, external debt, plus IMF
 WEO general government balance and debt and IMF IRFCL reserves for Singapore. Keyword searches, then the full
 data of every matching table, gzipped, with an index of ids, titles, periods and row names.
@@ -16,8 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core import singstat  # noqa: E402
 
-KEYWORDS = ["Merchandise Trade", "Non-Oil Domestic Exports", "Domestic Exports", "Re-Exports", "Merchandise Imports", "Oil Domestic Exports", "Trade At 2023 Prices"]
-WANT = ["domestic export", "re-export", "merchandise", "non-oil", "oil "]
+KEYWORDS = ["Per Capita GDP", "Per Capita GNI", "Gross National Income", "Gross Domestic Product At Current Market Prices", "Gross Domestic Product In Chained", "US Dollar", "Population"]
+WANT = ["per capita", "gross national income", "gross domestic product", "us dollar", "total population", "key indicators"]
 IMF = {}
 
 
@@ -44,7 +44,7 @@ def main(out):
     index = {}
     ids = [i for i, r in found.items() if isinstance(r, dict) and any(w in (r.get("title") or "").lower() for w in WANT)]
     ids = [i for i in ids if i and i[0] == "M"]
-    for t in sorted(ids)[:150]:
+    for t in sorted(ids)[:60]:
         try:
             d = singstat.table(t)
             meta = d.get("meta", {})
