@@ -109,5 +109,6 @@ jobs:
       - name: Flag failed sources
         if: steps.run.outcome == 'failure'
         run: |
-          echo "Failed sources: ${{ steps.run.outputs.failed_sources }}"
-          exit 1
+          # A failed source is reported in run_report.txt and passed on by the daily refresh (repeat failures flagged);
+          # it no longer fails the whole run, so a failure email means the pipeline itself broke.
+          echo "::warning::Failed sources: ${{ steps.run.outputs.failed_sources }}"

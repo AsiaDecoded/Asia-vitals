@@ -5,13 +5,6 @@ name: Philippines GDP and manufacturing test
 # pushes data/ph/gdp and raw/ph/gdp_psa back to main. The CPI and PPI sources run in the scheduled pipeline, not here.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - pipeline/sources/ph_gdp_psa/**
-      - pipeline/sources/ph_gdp_intl/**
-      - pipeline/sources/ph_mfg_psa/**
-      - .github/workflows/ph-test.yml
 
 permissions:
   contents: write
