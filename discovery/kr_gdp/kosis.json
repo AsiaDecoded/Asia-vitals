@@ -1,0 +1,167 @@
+{
+ "openapi_guide": {
+  "status": 200,
+  "len": 21014,
+  "ctype": "text/html;charset=UTF-8",
+  "head": "\r\n<!DOCTYPE html>\r\n<html lang=\"ko\">\r\n<head>\r\n\t<meta charset=\"UTF-8\"><!-- *YP 요소 추가 HTML5 지원 -->\r\n\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\r\n\t<meta name=\"description\" content=\"코시스 공유서비스, OPEN API\"><!-- *YP 요소 추가 -->\r\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><!-- *YP 요소 추가\r\n\t\r\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=0, maximum-scale=1.0, user-scalable=yes\">-->\r\n\t\r\n\t<title>KOSIS 공유서비스</title>\r\n\t\r\n\t<!-- 20170803 파비콘 정부마크 삭제요청 으로 인한 작업 주석처리\r\n\t<link rel=\"shortcut icon\" href=\"ext/images/comm/favicon_kosis.ico\" />\t\r\n\t!-->\r\n\r\n\t\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\t\r\n\t<!-- css -->\r\n\t<link rel=\"stylesheet\" href=\"/openapi/css/common.css\">\r\n\t<link rel=\"stylesheet\" href=\"/openapi/css/base.css\">\r\n\t<link rel=\"stylesheet\" href=\"/openapi/css/main.css\">\r\n\t<link rel=\"stylesheet\" href=\"/openapi/css/sub.css\">\r\n\t\t\r\n\t<!-- jquery -->\r\n\t<script src=\"/openapi/js/jquery-3.7.0.min.js\"></script>\r\n\t<script src=\"/openapi/js/layout.js\"></script>\r\n\t<script src=\"/openapi/js/main.js\"></script>\r\n\t<script src=\"/openapi/js/community.js\"></script>\r\n\t\r\n\t<script>\r\n\t\tlet menu\t = \"main\";\r\n\t\t\r\n\t\t$(document).ready(function() {\r\n\t\t\tvar cookieData = document.cookie;\r\n\t\t\tif(cookieData.indexOf(\"kosisapiClose=Y\") < 0) {\r\n\t\t\t\t$(\"#Layer\").addClass(\"on\");\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\t$.ajax({\r\n \t\t\t\ttype : \"POST\",\r\n \t\t\t\turl     : \"/openapi/usrLoginSession.do\",\r\n \t\t\t\tsuccess : function(data) {\r\n \t\t\t\t}\r\n \t\t\t});\r\n\t\t});\r\n\t\t\r\n\t\tfunction closeLayer() {\r\n\t\t\tvar todayClose = $(\"#todayClose\").prop(\"checked\");\r\n\t\t\t\r\n\t\t\tif(todayClose) {\r\n\t\t\t\tsetCookie(\"kosisapiClose\", \"Y\", 1);\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\t$(\"#Layer\").removeClass(\"on\");\r\n\t\t}\r\n\t\t\r\n\t\tfunction getCookie(cname) {\r\n\t\t\tvar name = cname + \"=\";\r\n\t\t\tvar ca = document.cookie.split(\";\");\r\n\t\t\tfor(var i=0; i<ca.length; i++) {\r\n\t\t\t\tvar c = ca[i];\r\n\t\t\t\twhile (c.charAt(0) == ' ') c = c.substring(1);\r\n\t\t\t\tif(c.indexOf(name) != -1) return c.substring(name.length, c.length);\r\n\t\t\t}\r\n\t\t\treturn \"\";\r\n\t\t}\r\n\t\t\r\n\t\tfunction setCookie(cname, cvalue, exdays) {\r\n\t\t\tvar todayDate = new Date();\r\n\t\t\ttodayDate.setTime(todayDate.getTime() + (exdays*24*60*60*1000));\r\n\t\t\tvar expires = \"expires=\" + todayDate.toUTCString();\r\n\t\t\tdocument.cookie = cname + \"=\" + cvalue + \"; \" + expires;\r\n\t\t}\r\n\t</script>\t\r\n\r\n</head>\r\n<body>  \r\n\t<form id=\"com_01Detail\" name=\"com_01Detail\" method=\"post\" action=\"/openapi/community/community_01Detail.do\">\r\n\t\t<input type=\"hidden\" id=\"p_id\" name=\"p_id\" value=\"\" />\r\n\t</form>\r\n\t\r\n\t<form id=\"com_02Detail\" name=\"com_02Detail\" method=\"post\" action=\"/openapi/community/community_02Detail.do\">\r\n\t\t<input type=\"hidden\" id=\"qna_id\" name=\"qna_id\" value=\"\" />\r\n\t</form>\r\n\t\r\n\t<form id=\"community_0401List\" name=\"community_0401List\" method=\"post\" action=\"/openapi/community/community_0401List.do\">\r\n\t\t<input type=\"hidden\" id=\"tab_id\" name=\"tab_id\" value=\"1\" />\r\n\t\t<input type=\"hidden\" id=\"faq_id\" name=\"faq_id\" value=\"\" />\r\n\t</form>\r\n\t\r\n\t<div id=\"wrap\">\r\n\t\r\n\t\t\n\n \n<!-"
+ },
+ "openapi_guide_eng": {
+  "status": 404,
+  "head": "\r\n\r\n\r\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html lang=\"ko\">\r\n<head>\r\n\t<meta charset=\"UTF-8\">\r\n\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\r\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t<title>KOSIS 공유서비스</title>\r\n\t<link rel=\"stylesheet\" href=\"/openapi/css/error.css\">\r\n\t\r\n\t<script src=\"/openapi/js/jquery-3.7.0.min.js\"></script>\r\n\t<script type=\"text/javascript\">\r\n\t\t$(document).ready(function(){\r\n\t\t\tsetTimeout(function() {\r\n\t\t\t\tlocation.href=\"/openapi/index.jsp\";\r\n\t\t\t}, 5000);\r\n\t\t});\r\n\t</script>\t\r\n</head>\r\n\r\n<body>  \r\n\r\n\t<div class=\"error_wrap\">\r\n\t\t<div class=\"center\">\r\n\t\t\t<h1 class=\"logo\">\r\n\t\t\t\t<a href=\"/openapi/index.jsp\"><img src=\"/openapi/image/error/logo.png\" alt=\"KOSIS공유서비스\" /></a>\r\n\t\t\t</h1>\r\n\t\t\t<h2 class=\"title\"><span class=\"text_blue2\">요청을 정상적으로 처리하지 못했습니다.</span></h2>\r\n\t\t\t<div class=\"error_box\">\r\n\t\t\t\t<p>요청하신 주소의 페이지를 표시할 수 없습니다.</p>\r\n\t\t\t\t<p><span class=\"text_red\">일시적인 접속자 증가, 잘못된 스크립트 실행 또는<br>\r\n\t\t\t\t\t서버/네트워크장애 발생</span>으로 인하여 해당페이지에 대한<br>\r\n\t\t\t\t\t접근이 잠시 보류되었습니다.<br><br>\r\n\t\t\t\t\t서비스에 불편을 드려 대단히 죄송합니다.\r\n\t\t\t\t</p>\r\n\t\t\t</div>\r\n\t\t\t<div class=\"btn_box\">\r\n\t\t\t\t<a href=\"/openapi/index.jsp\" class=\"btn btn_home\">메인으로 돌아가기</a>\r\n\t\t\t</div>\r\n\t\t</div>\r\n\t</div>\r\n\t\r\n</body>\r\n</html>"
+ },
+ "param_key_none": {
+  "status": 200,
+  "len": 63,
+  "ctype": "text/html;charset=UTF-8",
+  "head": "{\"err\":\"10\",\"errMsg\":\"인증 KEY값이 누락되었습니다.\"}"
+ },
+ "param_key_sample": {
+  "status": 200,
+  "len": 63,
+  "ctype": "text/html;charset=UTF-8",
+  "head": "{\"err\":\"11\",\"errMsg\":\"유효하지 않은 인증KEY입니다.\"}"
+ },
+ "param_key_test": {
+  "status": 200,
+  "len": 63,
+  "ctype": "text/html;charset=UTF-8",
+  "head": "{\"err\":\"11\",\"errMsg\":\"유효하지 않은 인증KEY입니다.\"}"
+ },
+ "stathtml_200Y106": {
+  "status": 200,
+  "len": 21828,
+  "ctype": "text/html;charset=UTF-8",
+  "head": "\r\n\r\n\r\n\r\n<!-- SSO 적용 START 개발pc에서 사용시 해당 부분 제외-->\r\n\r\n\r\n\r\n<!-- SSO 적용 END -->\r\n\r\n\r\n<!DOCTYPE html>\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"ko\" xml:lang=\"ko\">\r\n<head>\r\n\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\r\n<title>KOSIS</title>\r\n<script type=\"text/javascript\" src=\"ext/js/common/json2.js\"></script>\r\n<script type=\"text/javascript\" src=\"ext/js/jquery/jquery-1.9.1.js\"></script>\r\n\r\n<script type=\"text/javascript\" src=\"fusioncharts/fusioncharts.js?v=20241024\"></script>\r\n\t\t\t\t\t\t\t\t    \r\n<script type=\"text/javascript\" src=\"ext/js/jqgrid/jquery.jqGrid.min.js\"></script>\r\n<script type=\"text/javascript\" src=\"ext/js/jqgrid/jquery.jqGrid.src.js\"></script>\r\n<script type=\"text/javascript\" src=\"ext/js/jqgrid/grid.locale-en.js\"></script>\r\n<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/jqgrid/ui.jqgrid.css?v=20220317\" />\r\n<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/jqgrid/chart.custom.css?v=20220317\" />\r\n\r\n<script type=\"text/javascript\" src=\"ext/js/jquery/jquery-ui.js\"></script>\r\n<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/jquery-ui.css?v=20220317\" />\r\n\r\n\r\n\t\r\n\t\r\n\t\t<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/base.css?v=20261210\" />\r\n\t\t<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/popup.css?v=20251218\" />\r\n\t\r\n\r\n\r\n\r\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/design.css?v=20220317\" />\r\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/font.css?v=20220317\" />\r\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/ui.tree.css?v=20220317\" />\r\n    \r\n    \r\n    \r\n    <script type=\"text/javascript\">\r\n    var g_dataOpt = \"ko\";\r\n    var g_connPath = \"\";\r\n    function fn_getCookie( name ){\r\n    \t\r\n    \tvar nameOfCookie = name + \"=\";\r\n    \tvar x = 0;\r\n    \twhile ( x <= document.cookie.length )\r\n    \t{\r\n    \t\tvar y = (x+nameOfCookie.length);\r\n   "
+ },
+ "stathtml_eng_200Y106": {
+  "status": 200,
+  "len": 21849,
+  "ctype": "text/html;charset=UTF-8",
+  "head": "\r\n\r\n\r\n\r\n<!-- SSO 적용 START 개발pc에서 사용시 해당 부분 제외-->\r\n\r\n\r\n\r\n<!-- SSO 적용 END -->\r\n\r\n\r\n<!DOCTYPE html>\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"ko\" xml:lang=\"ko\">\r\n<head>\r\n\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\r\n<title>KOSIS</title>\r\n<script type=\"text/javascript\" src=\"ext/js/common/json2.js\"></script>\r\n<script type=\"text/javascript\" src=\"ext/js/jquery/jquery-1.9.1.js\"></script>\r\n\r\n<script type=\"text/javascript\" src=\"fusioncharts/fusioncharts.js?v=20241024\"></script>\r\n\t\t\t\t\t\t\t\t    \r\n<script type=\"text/javascript\" src=\"ext/js/jqgrid/jquery.jqGrid.min.js\"></script>\r\n<script type=\"text/javascript\" src=\"ext/js/jqgrid/jquery.jqGrid.src.js\"></script>\r\n<script type=\"text/javascript\" src=\"ext/js/jqgrid/grid.locale-en.js\"></script>\r\n<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/jqgrid/ui.jqgrid.css?v=20220317\" />\r\n<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/jqgrid/chart.custom.css?v=20220317\" />\r\n\r\n<script type=\"text/javascript\" src=\"ext/js/jquery/jquery-ui.js\"></script>\r\n<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/jquery-ui.css?v=20220317\" />\r\n\r\n\r\n\t\r\n\t\t<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/base_eng.css?v=20251218\" />\r\n\t\t<link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/popup_eng.css?v=20251218\" />\r\n\t\r\n\t\r\n\r\n\r\n\r\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/design.css?v=20220317\" />\r\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/font.css?v=20220317\" />\r\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"ext/css/common/ui.tree.css?v=20220317\" />\r\n    \r\n    \r\n    \r\n    <script type=\"text/javascript\">\r\n    var g_dataOpt = \"en\";\r\n    var g_connPath = \"\";\r\n    function fn_getCookie( name ){\r\n    \t\r\n    \tvar nameOfCookie = name + \"=\";\r\n    \tvar x = 0;\r\n    \twhile ( x <= document.cookie.length )\r\n    \t{\r\n    \t\tvar y = (x+nameOfCookie.lengt"
+ },
+ "join_kr": {
+  "status": 404,
+  "head": "\r\n\r\n\r\n\r\n<!DOCTYPE HTML>\r\n<html lang=\"ko\">\r\n<head>\r\n\t<title>국가통계포털</title>\r\n\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n\t<meta http-equiv=\"refresh\" content=\"5;url='http://kosis.kr/'\">\r\n\t<link rel=\"stylesheet\" type=\"text/css\" href=\"/oneid/css/egovframework/sample.css\" />\r\n</head>\r\n\r\n<body>\r\n<script type=\"text/javascript\">\r\n\r\n\r\n</script>\r\n<table  border=0 cellpadding=0 cellspacing=0 width=100% height=100%> \r\n\t<tr>\r\n\t\t<td>\r\n\t\t\t<table align=\"center\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td><img src=\"http://kosis.kr/job/error.gif\"></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td height=\"12\"></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td >\r\n\t\t\t\t\t\t<table valign=\"right\"  border=0 cellpadding=0 cellspacing=0>\r\n\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t<td width=\"320\"></td>\r\n\t\t\t\t\t\t\t\t<td width=\"90\"><a href=\"javascript:history.go(-1);\"><img src=\"http://kosis.kr/job/pre_btn.gif\" border=0></a></td>\r\n\t\t\t\t\t\t\t\t<td width=\"90\"><a href=\"http://kosis.kr\"><img src=\"http://kosis.kr/job/main_btn.gif\" border=0></a></td>\r\n\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t</table>\r\n\t\t\t\t\t</td>\r\n\t\t\t\t</tr>\r\n\t\t  </table>\r\n\t\t</td>\r\n\t</tr>\r\n</table>\r\n</body>\r\n</html>\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+  "mentions_foreign": []
+ },
+ "join_eng": {
+  "status": 404,
+  "head": "\r\n\r\n\r\n<!DOCTYPE HTML>\r\n<html lang=\"en\">\r\n<head>\r\n\t<title>KOrean Statistical Informaion Service</title>\r\n\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n\t<meta http-equiv=\"refresh\" content=\"5;url='http://kosis.kr/eng/'\">\r\n\t<link rel=\"stylesheet\" type=\"text/css\" href=\"/eng/css/egovframework/sample.css\" />\r\n</head>\r\n\r\n<body>\r\n<table  border=0 cellpadding=0 cellspacing=0 width=100% height=100%> \r\n\t<tr>\r\n\t\t<td>\r\n\t\t\t<table align=\"center\">\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td><img src=\"http://kosis.kr/job/error_eng.gif\"></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td height=\"12\"></td>\r\n\t\t\t\t</tr>\r\n\t\t\t\t<tr>\r\n\t\t\t\t\t<td >\r\n\t\t\t\t\t\t<table valign=\"right\"  border=0 cellpadding=0 cellspacing=0>\r\n\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t<td width=\"320\"></td>\r\n\t\t\t\t\t\t\t\t<td width=\"90\"><a href=\"javascript:history.go(-1);\"><img src=\"http://kosis.kr/job/back.gif\" border=0></a></td>\r\n\t\t\t\t\t\t\t\t<td width=\"90\"><a href=\"http://kosis.kr/eng/\"><img src=\"http://kosis.kr/job/main_btn_eng.gif\" border=0></a></td>\r\n\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t</table>\r\n\t\t\t\t\t</td>\r\n\t\t\t\t</tr>\r\n\t\t  </table>\r\n\t\t</td>\r\n\t</tr>\r\n</table>\r\n</body>\r\n</html>\r\n",
+  "mentions_foreign": []
+ },
+ "openapi_apply": {
+  "status": 404,
+  "head": "\r\n\r\n\r\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html lang=\"ko\">\r\n<head>\r\n\t<meta charset=\"UTF-8\">\r\n\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\r\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t<title>KOSIS 공유서비스</title>\r\n\t<link rel=\"stylesheet\" href=\"/openapi/css/error.css\">\r\n\t\r\n\t<script src=\"/openapi/js/jquery-3.7.0.min.js\"></script>\r\n\t<script type=\"text/javascript\">\r\n\t\t$(document).ready(function(){\r\n\t\t\tsetTimeout(function() {\r\n\t\t\t\tlocation.href=\"/openapi/index.jsp\";\r\n\t\t\t}, 5000);\r\n\t\t});\r\n\t</script>\t\r\n</head>\r\n\r\n<body>  \r\n\r\n\t<div class=\"error_wrap\">\r\n\t\t<div class=\"center\">\r\n\t\t\t<h1 class=\"logo\">\r\n\t\t\t\t<a href=\"/openapi/index.jsp\"><img src=\"/openapi/image/error/logo.png\" alt=\"KOSIS공유서비스\" /></a>\r\n\t\t\t</h1>\r\n\t\t\t<h2 class=\"title\"><span class=\"text_blue2\">요청을 정상적으로 처리하지 못했습니다.</span></h2>\r\n\t\t\t<div class=\"error_box\">\r\n\t\t\t\t<p>요청하신 주소의 페이지를 표시할 수 없습니다.</p>\r\n\t\t\t\t<p><span class=\"text_red\">일시적인 접속자 증가, 잘못된 스크립트 실행 또는<br>\r\n\t\t\t\t\t서버/네트워크장애 발생</span>으로 인하여 해당페이지에 대한<br>\r\n\t\t\t\t\t접근이 잠시 보류되었습니다.<br><br>\r\n\t\t\t\t\t서비스에 불편을 드려 대단히 죄송합니다.\r\n\t\t\t\t</p>\r\n\t\t\t</div>\r\n\t\t\t<div class=\"btn_box\">\r\n\t\t\t\t<a href=\"/openapi/index.jsp\" class=\"btn btn_home\">메인으로 돌아가기</a>\r\n\t\t\t</div>\r\n\t\t</div>\r\n\t</div>\r\n\t\r\n</body>\r\n</html>",
+  "mentions_foreign": []
+ },
+ "tables": {
+  "DT_200Y101": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21721
+  },
+  "DT_200Y102": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21725
+  },
+  "DT_200Y103": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21791
+  },
+  "DT_200Y104": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21801
+  },
+  "DT_200Y105": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21818
+  },
+  "DT_200Y106": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21828
+  },
+  "DT_200Y107": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21781
+  },
+  "DT_200Y108": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21791
+  },
+  "DT_200Y109": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21808
+  },
+  "DT_200Y110": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21818
+  },
+  "DT_200Y111": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21804
+  },
+  "DT_200Y112": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21805
+  },
+  "DT_200Y113": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21755
+  },
+  "DT_200Y123": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21800
+  },
+  "DT_200Y125": {
+   "status": 200,
+   "error": null,
+   "title": "KOSIS",
+   "len": 21793
+  },
+  "DT_200Y001": {
+   "status": 200,
+   "error": null,
+   "title": "국가데이터처::error",
+   "len": 1220
+  },
+  "DT_200Y002": {
+   "status": 200,
+   "error": null,
+   "title": "국가데이터처::error",
+   "len": 1220
+  },
+  "DT_200Y003": {
+   "status": 200,
+   "error": null,
+   "title": "국가데이터처::error",
+   "len": 1220
+  }
+ }
+}
