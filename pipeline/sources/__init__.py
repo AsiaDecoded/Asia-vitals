@@ -25,6 +25,7 @@ SOURCES = [
     "sg_gdp_singstat",
     "kr_cpi_ecos",
     "kr_ppi_ecos",
+    "kr_gdp_ecos",
     "hk_cpi_censtatd",
     "hk_ppi_censtatd",
     "my_cpi_dosm",

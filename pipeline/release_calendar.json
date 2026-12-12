@@ -11,6 +11,7 @@
   "sg_gdp": "SingStat Advance Release Calendar pattern (Sep 2025 - Feb 2026 edition, singstat.gov.sg/whats-new/advance-release-calendar): advance GDP estimates no later than the 14th of the month after the quarter; GDP full release and balance of payments no later than the 25th of the second month. sg_macro also runs with the CPI and on Fridays (reserves ~7th, interest rates ~mid-month, unemployment ~end of the month after the quarter, FX and STI weekly)",
   "sg_ext": "Enterprise Singapore NODX release (~17th, the trade_sg dates) and SingStat balance of payments with the GDP full release (by the 25th of the second month after the quarter); reserves (MAS, ~7th) are picked up on the next run",
   "kr_cpi": "Ministry of Data and Statistics 2026 release schedule (mods.go.kr); 2027 expected from pattern",
+  "kr_gdp": "Bank of Korea: Q3 2026 advance estimate 27 Oct 2026 and preliminary 9 Dec 2026 (press releases, 08:00 KST); 2027 dates expected from the pattern (advance about 4 weeks after the quarter, preliminary about 2 months after; Q4 preliminary in early March with the annual figures)",
   "kr_ppi": "Bank of Korea: no calendar found; pattern: around the 18th-23rd, 06:00 KST",
   "hk_cpi": "C&SD schedule of regular press releases (censtatd.gov.hk press_release.html, data/en/press_release/press_release_index.json), to Dec 2027",
   "hk_ppi": "C&SD schedule of regular press releases: PPI for manufacturing (quarterly) and volume and price statistics of external merchandise trade (monthly), to Dec 2027",
@@ -114,6 +115,13 @@
    {"ref": "2026-12", "date": "2026-12-31", "status": "official", "note": "first release on the 2025 base: the source will stop with an ACTION error until updated"},
    {"ref": "2027-01", "date": "2027-02-02", "from": "2027-02-01", "to": "2027-02-05", "status": "expected"},
    {"ref": "2027-02", "date": "2027-03-03", "from": "2027-03-02", "to": "2027-03-06", "status": "expected"}]},
+  "kr_gdp": {"label": "South Korea GDP (Bank of Korea advance and preliminary estimates)", "sources": ["kr_gdp_ecos"], "time_sgt": "07:30", "dates": [
+   {"ref": "2026Q3 advance", "date": "2026-10-27", "status": "official"},
+   {"ref": "2026Q3 preliminary", "date": "2026-12-09", "status": "official"},
+   {"ref": "2026Q4 advance", "date": "2027-01-22", "from": "2027-01-21", "to": "2027-01-28", "status": "expected"},
+   {"ref": "2026Q4 preliminary and 2026 annual", "date": "2027-03-05", "from": "2027-03-03", "to": "2027-03-10", "status": "expected"},
+   {"ref": "2027Q1 advance", "date": "2027-04-23", "from": "2027-04-22", "to": "2027-04-29", "status": "expected"},
+   {"ref": "2027Q1 preliminary", "date": "2027-06-04", "from": "2027-06-02", "to": "2027-06-10", "status": "expected"}]},
   "my_cpi": {"label": "Malaysia CPI", "sources": ["my_cpi_dosm", "my_macro"], "time_sgt": "12:30", "dates": [
    {"ref": "2026-10", "date": "2026-11-19", "status": "official"},
    {"ref": "2026-11", "date": "2026-12-22", "from": "2026-12-18", "to": "2026-12-29", "status": "expected"},
