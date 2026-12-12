@@ -325,9 +325,13 @@ dash.calc('gdp_table_4q', {
     { k: 'dut', name: 'Duties', tip: 'Import duties', codes: ['p6'], color: '#A6A6A6' },
   ];
   const IND_G = [{ ...IND[0], name: 'Agriculture' }, IND[1], { ...IND[2], name: 'Manufacturing' }, { ...IND[3], name: 'Construction' }, { k: 'svc', name: 'Services', codes: ['p5'], color: BLUE }];
-  // shares and contributions: the services groups as bars and services in total as a dashed line (Pri 12 Dec 2026)
-  const IND_T = [{ k: 'svcT', name: 'Services (total)', codes: ['p5'], color: GREY, dash: '5 3' }];
-  J.drawing('g-ind-chart', () => partsChart('g-ind', IND, IND_G, null, IND_T));
+  // shares and contributions: services in total is a bar too, beside its five groups; the legend's tick boxes switch
+  // between the two (Pri 12 Dec 2026). It opens unticked, so the bars add up; trade takes a light blue so services can
+  // keep the blue it has on the growth view.
+  const IND_SC = IND.slice(0, 4).concat([{ k: 'svcA', name: 'Services', codes: ['p5'], color: BLUE }],
+    IND.slice(4).map((g) => (g.k === 's2' ? { ...g, color: '#9DC3E6' } : g)));
+  J.state.extOff['g-ind'] = J.state.extOff['g-ind'] || { svcA: true };
+  J.drawing('g-ind-chart', () => partsChart('g-ind', IND_SC, IND_G));
   // expenditure: private consumption (incl. NPISH), government consumption, GFCF, change in inventories, exports,
   // imports (subtracted; drawn below zero in shares and contributions)
   const EXP = [
