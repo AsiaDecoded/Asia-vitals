@@ -4,7 +4,7 @@
 // Titles, labels and table rows are in index.html (pencil editor); colours are in each chart's code.
 window.JG_SETTINGS = {
   // GDP tab
-  'g-gdplv': { start: '1960-01-01', view: 'level' },
+  'g-gdplv': { start: '1960-01-01' },
   'g-gdppc': { start: '1960-01-01', view: 'level' },
   'g-gdppc-cur': { view: 'sgd' },
   'g-growth': { start: '2016-01-01', startAnnual: '1961-01-01', view: 'Q' },
