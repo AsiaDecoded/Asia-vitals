@@ -1,0 +1,9 @@
+run at 2026-12-12T02:59:23Z UTC; sources: sg_gdp_singstat
+== sg_gdp_singstat
+   UPDATED: Jul–Sep 2026, SingStat tables updated 24 Nov 2026: 4563 industry rows, 3105 expenditure rows
+== combined long file: 1493016 rows
+== Asia table: unchanged: Asia table unchanged
+== Asia FX: unchanged: Asia FX unchanged
+== Asia manufacturing: unchanged: Asia manufacturing unchanged (HK IN JP KR MY PH SG TH TW VN)
+== Asia trade: unchanged: Asia trade unchanged
+result: updated=['sg_gdp_singstat'] failed=-
