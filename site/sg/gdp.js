@@ -171,7 +171,7 @@ dash.calc('expenditure_latest', {
   J.drawing('g-exp-q', (el) => { const c = one('expenditure_latest'); el.textContent = c ? qName(c[0].date) : '—'; });
 
   // Charts 1 and 2: annual GDP level and per capita from 1960 (sg_gdp_annual: SingStat M015721, M015031, M015101, M015891,
-  // M015121), real (chained 2015 dollars), nominal (current prices) and US$ (current prices, as SingStat publishes them).
+  // M015121), real (chained 2015 dollars), nominal (current prices) and US$ (current prices; per capita also real), as SingStat publishes them.
   // Pre-Covid trend (calculated) on the real views: the 2019 value carried forward at the average annual growth of
   // 2014-2019 ((2019 / 2014)^(1/5) - 1), dashed, to the last year shown. As on the Malaysia page.
   const A = () => J.memo('sg_gdp_annual', (d) => {
@@ -214,9 +214,9 @@ dash.calc('expenditure_latest', {
   }
   const VIEW = {
     'g-level': { real: ['gdp_real', 'Real GDP', 'S$ bn, chained 2015 dollars', 0], nominal: ['gdp_nominal', 'Nominal GDP', 'S$ bn', 0], usd: ['gdp_usd', 'Nominal GDP, US$', 'US$ bn', 0] },
-    'g-pc': { real: ['pc_real', 'Real GDP per capita', "S$ '000, chained 2015 dollars", 1], nominal: ['pc_nominal', 'GDP per capita', "S$ '000", 1], usd: ['pc_usd', 'GDP per capita, US$', "US$ '000", 1] },
+    'g-pc': { real: ['pc_real', 'Real GDP per capita', "S$ '000, chained 2015 dollars", 1], nominal: ['pc_nominal', 'GDP per capita', "S$ '000", 1], real_usd: ['pc_real_usd', 'Real GDP per capita, US$', "US$ '000, chained 2015 dollars", 1], usd: ['pc_usd', 'GDP per capita, US$', "US$ '000", 1] },
   };
-  const TWORD = { real: 'real', nominal: 'nominal', usd: 'nominal' };
+  const TWORD = { real: 'real', nominal: 'nominal', real_usd: 'real', usd: 'nominal' };
   ['g-level', 'g-pc'].forEach((card) => {
     J.seg(card, card);
     J.drawing(`${card}-chart`, () => {
@@ -225,7 +225,7 @@ dash.calc('expenditure_latest', {
       const v = J.state[card] in VIEW[card] ? J.state[card] : 'real', [k, name, unit, dec] = VIEW[card][v];
       const main = (a[k] || []).map((r) => ({ date: r.date, v: r.v / 1000 }));
       const series = [{ key: 'v', name, color: RED, dec, nolegend: true, rows: main }];
-      const tr = v === 'real' ? trendOf(main) : null;
+      const tr = v === 'real' || v === 'real_usd' ? trendOf(main) : null;
       if (tr) series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec, nolegend: true, nodots: true, rows: tr });
       J.chart(card, { unit, a: true, aria: `Singapore ${name}, annual`, series });
       trendLabel(card, `${card}-trendlbl`, !!tr);
