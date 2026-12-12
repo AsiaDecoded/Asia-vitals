@@ -106,17 +106,44 @@ dash.calc('expenditure_latest', {
     if (dr) dr.hidden = !r || !r.down.length;
   });
 
-  // Chart 3: real GDP q/q seasonally adjusted annualised (bars) and y/y (line); nominal: y/y only (SingStat publishes no nominal q/q)
+  // Chart 3, GDP growth, on the Malaysia page's model: Quarterly (real and nominal GDP y/y as published, M015631; deflator
+  // y/y calculated from the published index), q/q SA (real GDP, M015902) and Annual (y/y of SingStat's annual levels from
+  // 1961, deflator from their ratio, all calculated, with a YTD point from the quarterly levels, not seasonally adjusted).
   J.seg('g-growth', 'g-growth');
   J.drawing('g-growth-chart', () => {
-    const g = G(); if (!J.ready('g-growth', g)) return;
-    const real = J.state['g-growth'] !== 'nominal';
-    J.chart('g-growth', { unit: '%', q: true, zero: true, aria: 'Singapore GDP growth', series: real
-      ? [{ key: 'yoy', name: 'y/y', color: RED, suf: '%', rows: g.real_yoy || [] },
-        { key: 'ann', name: 'q/q annualised, SA', color: BLUE, bar: true, suf: '%', rows: g.real_qoq_ann || [] }]
-      : [{ key: 'nyoy', name: 'y/y', color: RED, suf: '%', rows: g.nominal_yoy || [] }] });
+    const v = J.state['g-growth'], g = G();
+    J.startOver['g-growth'] = v === 'A' ? J.setting('g-growth', 'startAnnual', '1961-01-01') : J.setting('g-growth', 'start', '2016-01-01');
+    if (v === 'A') {
+      const a = A(); if (!J.ready('g-growth', g, a)) return;
+      J.state.annual['g-growth'] = true;
+      const r = a.gdp_real || [], n = a.gdp_nominal || [], nm = new Map(n.map((x) => [x.date, x.v]));
+      const real = annChange(r), nom = annChange(n);
+      const dl = r.filter((x) => nm.get(x.date)).map((x) => ({ date: x.date, v: nm.get(x.date) / x.v })), defl = annChange(dl);
+      const yr = ytdQ(real, (s) => pct(s('real_level_orig'), s('real_level_orig', true)));
+      const yn = ytdQ(nom, (s) => pct(s('nominal_level_orig'), s('nominal_level_orig', true)));
+      const yd = ytdQ(defl, (s) => pct(s('nominal_level_orig') / s('real_level_orig'), s('nominal_level_orig', true) / s('real_level_orig', true)));
+      if (yr) real.push(yr); if (yn) nom.push(yn); if (yd) defl.push(yd);
+      J.chart('g-growth', { off: 'g-growth-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore GDP growth, annual', series: [
+        { key: 'real', name: 'Real GDP', color: BLUE, suf: '%', rows: real },
+        { key: 'nom', name: 'Nominal GDP', color: RED, suf: '%', rows: nom },
+        { key: 'defl', name: 'GDP deflator', color: YELLOW, suf: '%', rows: defl }] });
+      return;
+    }
+    if (!J.ready('g-growth', g)) return;
+    J.state.annual['g-growth'] = false;
+    if (v === 'S') {
+      J.chart('g-growth', { off: 'g-growth-S', unit: '% q/q, seasonally adjusted', zero: true, q: true, aria: 'Singapore real GDP growth, seasonally adjusted, quarterly', series: [
+        { key: 'sa', name: 'Real GDP, SA', color: BLUE, bar: true, suf: '%', rows: g.real_qoq || [] }] });
+      return;
+    }
+    const ix = g.deflator_index || [], at = new Map(ix.map((x) => [x.date, x.v]));
+    const defl = ix.map((x) => { const p = at.get(`${+x.date.slice(0, 4) - 1}${x.date.slice(4)}`); return p ? { date: x.date, v: (x.v / p - 1) * 100 } : null; }).filter(Boolean);
+    J.chart('g-growth', { off: 'g-growth-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore GDP growth, quarterly', series: [
+      { key: 'real', name: 'Real GDP', color: BLUE, suf: '%', rows: g.real_yoy || [] },
+      { key: 'nom', name: 'Nominal GDP', color: RED, suf: '%', rows: g.nominal_yoy || [] },
+      { key: 'defl', name: 'GDP deflator', color: YELLOW, suf: '%', rows: defl }] });
   });
-  // Charts 4 and 5: GDP level, not seasonally adjusted and seasonally adjusted, S$ million per quarter
+  // Charts 5 and 6: GDP level, not seasonally adjusted and seasonally adjusted, S$ million per quarter
   const level = (card, field) => {
     J.seg(card, card);
     J.drawing(`${card}-chart`, () => {
@@ -128,11 +155,15 @@ dash.calc('expenditure_latest', {
   };
   level('g-orig', 'level_orig');
   level('g-levels', 'level');
-  // Chart 6: GDP deflator, 2015 = 100 (published as an index only)
+  // Chart 4: GDP deflator, 2015 = 100 (published as an index), and its y/y change on the right axis (calculated: the index
+  // against the same quarter a year earlier; SingStat publishes no deflator growth rate)
   J.drawing('g-defl-chart', () => {
     const g = G(); if (!J.ready('g-defl', g)) return;
-    J.chart('g-defl', { unit: 'index, 2015 = 100', q: true, aria: 'Singapore GDP deflator', series: [
-      { key: 'v', name: 'GDP deflator', color: BLUE, nolegend: true, rows: g.deflator_index || [] }] });
+    const ix = g.deflator_index || [], at = new Map(ix.map((r) => [r.date, r.v]));
+    const yoy = ix.map((r) => { const p = at.get(`${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`); return p ? { date: r.date, v: (r.v / p - 1) * 100 } : null; }).filter(Boolean);
+    J.chart('g-defl', { unit: '2015 = 100', unitR: '% y/y', q: true, aria: 'Singapore GDP deflator and its y/y change', series: [
+      { key: 'v', name: 'Deflator', color: NAVY, rows: ix },
+      { key: 'y', name: 'y/y (RHS)', color: RED, right: true, suf: '%', rows: yoy }] });
   });
   // Chart 7: SingStat's published contributions to real GDP y/y by industry (stacked) and real GDP y/y (line)
   const SETS = {
@@ -197,7 +228,7 @@ dash.calc('expenditure_latest', {
     if (!tp) return;
     const Ln = tp.getTotalLength();
     const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'g-lbl-svg'); t.style.fill = RED;
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'g-lbl-svg'); t.style.fill = tp.getAttribute('stroke') || RED;
     t.style.stroke = '#fff'; t.style.strokeWidth = '4px'; t.style.paintOrder = 'stroke'; t.style.strokeLinejoin = 'round';
     t.textContent = lbl.textContent; svg.appendChild(t);
     const at = (f) => {
@@ -212,25 +243,79 @@ dash.calc('expenditure_latest', {
     if (mids.length) for (let f = 0.4; f <= 0.8001; f += 0.02) { const b = at(f), cy = (b.top + b.bottom) / 2, d = Math.min(...mids.map((y) => Math.abs(y - cy))); if (d < bestD) { bestD = d; best = f; } }
     at(best);
   }
-  const VIEW = {
-    'g-level': { real: ['gdp_real', 'Real GDP', 'S$ bn, chained 2015 dollars', 0], nominal: ['gdp_nominal', 'Nominal GDP', 'S$ bn', 0], usd: ['gdp_usd', 'Nominal GDP, US$', 'US$ bn', 0] },
-    'g-pc': { real: ['pc_real', 'Real GDP per capita', "S$ '000, chained 2015 dollars", 1], nominal: ['pc_nominal', 'GDP per capita', "S$ '000", 1], real_usd: ['pc_real_usd', 'Real GDP per capita, US$', "US$ '000, chained 2015 dollars", 1], usd: ['pc_usd', 'GDP per capita, US$', "US$ '000", 1] },
+  // Each chart: a "Series" dropdown (any combination, ticked in index.html) and a Level | Annual change toggle.
+  // Annual change: y/y of the annual levels (calculated). YTD point (calculated) for real and nominal GDP: the quarters of
+  // the latest year so far, summed (SingStat quarterly levels, not seasonally adjusted, sg_gdp), against the same quarters a
+  // year earlier. No YTD for US$ or per capita: SingStat publishes neither quarterly.
+  const MONQ = ['Mar', 'Jun', 'Sep', 'Dec'];
+  // YTD (calculated) from SingStat's quarterly GDP: the quarters of the latest year so far against the same quarters a year
+  // earlier; f(sum) takes a summing function s(field, prevYear) and returns the growth. null when the year is complete.
+  const ytdQ = (ann, f) => {
+    const g = G(); if (!g || g === 'bad') return null;
+    const q = g.real_level_orig || []; if (!q.length) return null;
+    const last = q[q.length - 1].date, Y = +last.slice(0, 4), n = (+last.slice(5, 7) + 2) / 3;
+    if (n === 4 || ann.some((r) => +r.date.slice(0, 4) === Y)) return null;
+    const s = (field, prev) => { const v = (g[field] || []).filter((r) => +r.date.slice(0, 4) === (prev ? Y - 1 : Y) && +r.date.slice(5, 7) <= 3 * n); return v.length === n ? d3.sum(v, (r) => r.v) : null; };
+    const v = f(s);
+    return v == null || !isFinite(v) ? null : { date: `${Y}-01-01`, v, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` };
   };
-  const TWORD = { real: 'real', nominal: 'nominal', real_usd: 'real', usd: 'nominal' };
-  ['g-level', 'g-pc'].forEach((card) => {
-    J.seg(card, card);
-    J.drawing(`${card}-chart`, () => {
-      const a = A(); if (!J.ready(card, a)) return;
-      J.state.annual[card] = true;
-      const v = J.state[card] in VIEW[card] ? J.state[card] : 'real', [k, name, unit, dec] = VIEW[card][v];
-      const main = (a[k] || []).map((r) => ({ date: r.date, v: r.v / 1000 }));
-      const series = [{ key: 'v', name, color: RED, dec, nolegend: true, rows: main }];
-      const tr = v === 'real' || v === 'real_usd' ? trendOf(main) : null;
-      if (tr) series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '5 4', dec, nolegend: true, nodots: true, rows: tr });
-      J.chart(card, { unit, a: true, aria: `Singapore ${name}, annual`, series });
-      trendLabel(card, `${card}-trendlbl`, !!tr);
-      dash.draw(`${card}-t`);      // the title's real/nominal word follows the toggle
+  const pct = (a, b) => (a != null && b ? (a / b - 1) * 100 : null);
+  const annChange = (lv) => { const at = new Map(lv.map((r) => [+r.date.slice(0, 4), r.v])); return lv.filter((r) => at.get(+r.date.slice(0, 4) - 1)).map((r) => ({ date: r.date, v: (r.v / at.get(+r.date.slice(0, 4) - 1) - 1) * 100 })); };
+
+  // Chart 1, GDP level: "Series" dropdown (any combination, ticked in index.html) and Level | Annual change.
+  // Annual change: y/y of the annual levels (calculated), with a YTD point for real and nominal (from quarterly levels,
+  // not seasonally adjusted); none for US$, which SingStat publishes annually only.
+  const LV = [['real', 'gdp_real', 'Real', NAVY, 'real_level_orig'], ['nominal', 'gdp_nominal', 'Nominal', RED, 'nominal_level_orig'], ['usd', 'gdp_usd', 'US$', BLUE]];
+  J.state['g-gdplv'] = J.state['g-gdplv'] || J.setting('g-gdplv', 'view', 'level');
+  J.seg('g-gdplv', 'g-gdplv');
+  const lvOff = () => J.state.extOff['g-gdplv-dd'] || (J.state.extOff['g-gdplv-dd'] = { nominal: true, usd: true });
+  J.drawing('g-gdplv-chart', () => {
+    const a = A(); if (!J.ready('g-gdplv', a)) return;
+    J.state.annual['g-gdplv'] = true;
+    const off = lvOff(), chg = J.state['g-gdplv'] === 'change';
+    document.querySelectorAll('#g-gdplv-dd input[data-k]').forEach((x) => { x.checked = !off[x.dataset.k]; });
+    const on = LV.filter(([k]) => !off[k]), series = [];
+    let anyTrend = false;
+    on.forEach(([k, f, name, color, qf]) => {
+      const lv = (a[f] || []).map((r) => ({ date: r.date, v: r.v / 1000 }));
+      if (chg) {
+        const rows = annChange(lv), y = qf ? ytdQ(rows, (s) => pct(s(qf), s(qf, true))) : null; if (y) rows.push(y);
+        series.push({ key: k, name, color, suf: '%', rows });
+        return;
+      }
+      series.push({ key: k, name, color, dec: 0, rows: lv });
+      const tr = k === 'real' ? trendOf(lv) : null;
+      if (tr) { anyTrend = true; series.push({ key: 'real_tr', ok: k, name: 'Pre-Covid trend', color, dash: '5 4', dec: 0, nolegend: true, nodots: true, rows: tr }); }
     });
-    J.drawing(`${card}-t`, (el) => { el.textContent = TWORD[J.state[card]] || 'real'; });
+    const unit = chg ? '% y/y' : on.every(([k]) => k !== 'usd') ? 'S$ bn' : on.every(([k]) => k === 'usd') ? 'US$ bn' : 'S$ bn, US$ bn';
+    J.chart('g-gdplv', { off: 'g-gdplv-key', plain: true, a: true, zero: chg, unit, aria: `Singapore GDP, ${chg ? 'annual change' : 'level'}`, series });
+    trendLabel('g-gdplv', 'g-gdplv-trendlbl', anyTrend);
+  });
+  { const dd = document.getElementById('g-gdplv-dd');
+    if (dd) {
+      dd.addEventListener('change', (e) => { const x = e.target.closest('input[data-k]'); if (!x) return; lvOff()[x.dataset.k] = !x.checked; dash.draw('g-gdplv-chart'); });
+      document.addEventListener('click', (e) => { if (dd.hasAttribute('open') && !dd.contains(e.target)) dd.removeAttribute('open'); });
+    } }
+
+  // Chart 2, GDP per capita: Real and Nominal in the tick-box legend; S$ | US$ and Level | Annual change toggles.
+  // Annual change: y/y of the annual levels (calculated); no YTD (per capita GDP is published annually only).
+  J.seg('g-gdppc-cur', 'g-gdppc-cur');
+  J.state['g-gdppc'] = J.state['g-gdppc'] || J.setting('g-gdppc', 'view', 'level');
+  J.seg('g-gdppc', 'g-gdppc');
+  { const el = document.getElementById('g-gdppc-cur-seg'); if (el) el.addEventListener('click', () => dash.draw('g-gdppc-chart')); }
+  J.drawing('g-gdppc-chart', () => {
+    const a = A(); if (!J.ready('g-gdppc', a)) return;
+    J.state.annual['g-gdppc'] = true;
+    const usd = J.state['g-gdppc-cur'] === 'usd', chg = J.state['g-gdppc'] === 'change', dec = 1;
+    const lv = (f) => (a[f] || []).map((r) => ({ date: r.date, v: r.v / 1000 }));
+    const real = lv(usd ? 'pc_real_usd' : 'pc_real'), nom = lv(usd ? 'pc_usd' : 'pc_nominal');
+    const series = chg
+      ? [{ key: 'real', name: 'Real', color: NAVY, suf: '%', rows: annChange(real) }, { key: 'nominal', name: 'Nominal', color: RED, suf: '%', rows: annChange(nom) }]
+      : [{ key: 'real', name: 'Real', color: NAVY, dec, rows: real }, { key: 'nominal', name: 'Nominal', color: RED, dec, rows: nom }];
+    const tr = chg ? null : trendOf(real);
+    if (tr) series.push({ key: 'real_tr', ok: 'real', name: 'Pre-Covid trend', color: NAVY, dash: '5 4', dec, nolegend: true, nodots: true, rows: tr });
+    J.chart('g-gdppc', { off: `g-gdppc-${chg ? 'c' : 'l'}`, a: true, zero: chg, unit: chg ? '% y/y' : usd ? "US$ '000" : "S$ '000",
+      aria: `Singapore GDP per capita, ${usd ? 'US$' : 'S$'}, ${chg ? 'annual change' : 'level'}`, series });
+    trendLabel('g-gdppc', 'g-gdppc-trendlbl', !!tr && !(J.state.extOff[`g-gdppc-l`] || {}).real);
   });
 })();
