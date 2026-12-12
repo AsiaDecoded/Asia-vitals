@@ -3,17 +3,17 @@
  "label": "Jul–Sep 2026, SingStat tables updated 24 Nov 2026",
  "latest_quarter": "2026-07-01",
  "data_updated": "2026-11-24",
- "table": "SingStat M014811, M014812, M014871, M015111, M015631, M015651, M015652, M015661, M015662, M015671, M015681, M015792, M015902",
- "processed_at": "2026-12-07T09:10:09Z",
+ "table": "SingStat M014811, M014812, M014871, M015031, M015101, M015111, M015121, M015631, M015651, M015652, M015661, M015662, M015671, M015681, M015721, M015792, M015891, M015902",
+ "processed_at": "2026-12-12T03:01:05Z",
  "rows": 4563,
  "warnings": [],
- "fingerprint": "9dfb6249c9f60422",
+ "fingerprint": "cfe34cf891140182",
  "long_rows": 44909,
  "expenditure_rows": 3105,
  "history": [
   {
    "code": "G2026-11-24",
-   "processed_at": "2026-12-07T09:10:09Z"
+   "processed_at": "2026-12-12T03:01:05Z"
   }
  ]
 }
