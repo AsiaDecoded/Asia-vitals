@@ -104,6 +104,12 @@ dash.calc('cpi_heat', {
 
 (() => {
   const J = window.JG;
+  // A series' name as written in its chart's legend in index.html, so tooltips follow edits to the legend.
+  const seriesName = (cardId, key, fallback) => {
+    const s = document.querySelector(`#${cardId} .jg-legend > span[data-key="${key}"]:not([hidden])`)
+      || document.querySelector(`#${cardId} .jg-legend > span[data-key="${key}"]`);
+    return s ? s.textContent.trim() : fallback;
+  };
   const S = { movers: 3, svc: 'rent', fe: 'food' };
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const mLabel = (d) => (d ? MONTHS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '');
@@ -162,7 +168,7 @@ dash.calc('cpi_heat', {
     const sts = ids.map((id) => dash.data(id));
     if (sts.some((d) => failed(d.status))) { J.fail(box); return; }
     if (sts.some((d) => d.status !== 'ok')) { box.replaceChildren(); return; }
-    series = series.map((s) => ({ ...s, name: J.seriesName(cardId, s.key, s.name) }));
+    series = series.map((s) => ({ ...s, name: seriesName(cardId, s.key, s.name) }));
     const keys = series.map((s) => s.key);
     const rows = build ? build.rows(...sts.map((d) => d.data)) : wide(sts[0].data, area, keys, 'yoy', cardId);
     if (!rows.length) { box.replaceChildren(); return; }
@@ -205,7 +211,7 @@ dash.calc('cpi_heat', {
   }
 
   // Contributions to the y/y change in all items (calculated from the published indices; see Methodology).
-  dash.draw('cpi-contrib', (box) => {
+  J.drawing('cpi-contrib', (box) => {
     const id = 'cpi-contrib';
     const D = dash.data('kr_cpi_contrib');
     if (failed(D.status)) { J.fail(box); return; }
@@ -217,8 +223,8 @@ dash.calc('cpi_heat', {
       { key: 'agri', name: 'Agricultural, livestock and fishery', color: '#A6A6A6' },
       { key: 'petroleum', name: 'Petroleum products', color: '#EE6631' },
       { key: 'utilities', name: 'Electricity, gas and water', color: '#0C84FF' },
-    ].map((p) => ({ ...p, name: J.seriesName(id, p.key, p.name) }));
-    const lineName = J.seriesName(id, 'all', 'CPI, y/y');
+    ].map((p) => ({ ...p, name: seriesName(id, p.key, p.name) }));
+    const lineName = seriesName(id, 'all', 'CPI, y/y');
     const by = new Map();
     D.data.forEach((r) => {
       const v = r.contrib_yoy === '' || r.contrib_yoy == null ? null : Number(r.contrib_yoy);
@@ -270,12 +276,12 @@ dash.calc('cpi_heat', {
       .on('mouseleave', () => { hl.attr('display', 'none'); tip.style.display = 'none'; });
   });
 
-  dash.draw('cpi-measures', (box) => lineChart(box, 'cpi-measures', 'national', [
+  J.drawing('cpi-measures', (box) => lineChart(box, 'cpi-measures', 'national', [
     { key: 'all', name: 'CPI', color: C[1] },
     { key: 'ex_food_energy', name: 'Core (CPI excl. food and energy)', color: C[4] },
     { key: 'ex_agri_oil', name: 'CPI excl. agricultural products and oil', color: C[0] },
   ], 280));
-  dash.draw('ppi-cpi', (box) => lineChart(box, 'ppi-cpi', 'national', [
+  J.drawing('ppi-cpi', (box) => lineChart(box, 'ppi-cpi', 'national', [
     { key: 'ppi', name: 'PPI', color: C[0] },
     { key: 'dspi', name: 'DSPI', color: C[4] },
     { key: 'cpi', name: 'CPI', color: C[1] },
@@ -291,21 +297,21 @@ dash.calc('cpi_heat', {
     },
   }));
   // Goods and services CPI, the ministry's published split; y/y.
-  dash.draw('gs-yoy', (box) => lineChart(box, 'gs-yoy', 'national', [
+  J.drawing('gs-yoy', (box) => lineChart(box, 'gs-yoy', 'national', [
     { key: 'goods', name: 'Goods', color: J.PAL[1] },
     { key: 'services', name: 'Services', color: J.PAL[0] },
     { key: 'personal_ex_eating_out', name: 'Personal services excl. eating out', color: J.PAL[4] },
   ], 280));
-  dash.draw('cpi-drivers', (box) => lineChart(box, 'cpi-drivers', 'national', S.fe === 'energy'
+  J.drawing('cpi-drivers', (box) => lineChart(box, 'cpi-drivers', 'national', S.fe === 'energy'
     ? [{ key: 'energy', name: 'Energy', color: C[7] }, { key: 'electricity', name: 'Electricity', color: C[1] }, { key: 'city_gas', name: 'City gas', color: C[4] },
       { key: 'petrol', name: 'Petrol', color: C[0] }, { key: 'diesel', name: 'Diesel', color: C[5] }]
     : [{ key: 'div_A', name: 'Food and non-alcoholic beverages', color: C[0] }, { key: 'eating_out', name: 'Eating out', color: C[1] },
       { key: 'fresh', name: 'Fresh food', color: C[0], dash: true }], 280));
   // Services: one published series per tab; the rent tab shows jeonse and monthly rent (published item indices). y/y.
-  dash.draw('cpi-svc', (box) => lineChart(box, 'cpi-svc', 'national', S.svc === 'rent'
+  J.drawing('cpi-svc', (box) => lineChart(box, 'cpi-svc', 'national', S.svc === 'rent'
     ? [{ key: 'jeonse', name: 'Jeonse', color: C[0] }, { key: 'monthly_rent', name: 'Monthly rent', color: C[1] }]
     : [{ key: S.svc, name: S.svc, color: C[0] }], 280));
-  dash.draw('cpi-diffusion', (box) => lineChart(box, 'cpi-diffusion', 'national', [
+  J.drawing('cpi-diffusion', (box) => lineChart(box, 'cpi-diffusion', 'national', [
     { key: 'diffusion', name: 'Diffusion index (rising minus falling)', color: C[1] },
     { key: 'share_rising', name: 'Rising', color: C[5] },
     { key: 'share_falling', name: 'Falling', color: C[0] },
