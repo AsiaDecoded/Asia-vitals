@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Query the SingStat API
-        run: python -I pipeline/tools/singstat_discover.py discovery/singstat7
+        run: python -I pipeline/tools/singstat_discover.py discovery/singstat8
       - name: Push results to the discovery branch
         run: |
           git config user.name "asia-vitals bot"
@@ -35,7 +35,7 @@ jobs:
           else
             git checkout --orphan discovery && git rm -rf --quiet --cached .
           fi
-          mkdir -p discovery && rm -rf discovery/singstat7 && cp -r /tmp/discovery/singstat7 discovery/
-          git add discovery/singstat7
+          mkdir -p discovery && rm -rf discovery/singstat8 && cp -r /tmp/discovery/singstat8 discovery/
+          git add discovery/singstat8
           git commit -m "SingStat discovery"
           git push origin discovery
