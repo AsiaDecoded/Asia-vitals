@@ -6,8 +6,8 @@
 // Colours, titles, labels and table rows are not here: titles and labels are in index.html (pencil editor),
 // colours come from the chart-style skill palette in each chart's code.
 window.JG_SETTINGS = {
-  'g-level': { view: 'real' },
-  'g-pc': { view: 'nominal' },
+  'g-level': { view: 'real', start: '1953-01-01' },
+  'g-pc': { view: 'nominal', start: '1953-01-01' },
   'g-growth': { view: 'Q', start: '2016-01-01', startAnnual: '1954-01-01' },
   'g-gva': { view: 'Q', start: '2016-01-01', startAnnual: '1954-01-01' },
   'g-ind': { view: 'Q', show: 'G', start: '2016-01-01', startAnnual: '2000-01-01' },
