@@ -4,6 +4,9 @@ name: Korea GDP source probe, KOSIS vs ECOS (manual)
 # Saves to the "discovery" branch under discovery/kr_gdp.
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        default: kosis_gdp_probe.py
 
 permissions:
   contents: write
@@ -24,7 +27,7 @@ jobs:
       - name: Probe sources
         env:
           ECOS_KEY: ${{ secrets.ECOS_KEY }}
-        run: python -I pipeline/tools/kosis_gdp_probe.py discovery/kr_gdp
+        run: python -I pipeline/tools/${{ inputs.script }} discovery/kr_gdp
       - name: Push results to the discovery branch
         if: always()
         run: |
