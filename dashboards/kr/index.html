@@ -1,3 +1,4 @@
+<meta name="dash-one-writer">
 <style>
 #dash-root .jg { font-family: var(--font-anthropic-sans); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
 .jg-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
@@ -79,6 +80,8 @@
 .ad-x { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid transparent; border-radius: var(--cds-radius); color: var(--color-fg-muted); cursor: pointer; padding: 0; z-index: 2; }
 .ad-x:hover, .ad-x:focus-visible { color: var(--color-fg); border-color: var(--color-border-line); }
 .ad-x svg { width: 15px; height: 15px; }
+.ad-x > span { display: inline-flex; }
+.ad-x > span[hidden] { display: none; }
 .jg-card.ad-hasx > h2, .jg-card.ad-hasx > .jg-cardhead { padding-right: 30px; }
 .jg-grid > .ad-expanded, .jg-grid:has(.ad-expanded) > * { grid-column: 1 / -1; }
 .ad-stack { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
@@ -174,6 +177,7 @@
 </style>
 
 <div class="jg">
+  <span class="ad-probe" aria-hidden="true" hidden style="color: var(--color-bg)"></span>
   <header class="jg-head" id="top">
     <h1>South Korea</h1>
   </header>
@@ -186,124 +190,160 @@
 
   <section class="jg-page" id="inflation" role="tabpanel">
     <div class="jg-pagehead">
-      <div class="jg-note" style="margin:0"><span id="cpi-month" class="dash-skeleton" style="color: var(--color-fg)">—</span></div>
-      <p class="jg-take" id="cpi-takeaway"><span class="dash-skeleton">—</span></p>
+      <div class="jg-note" style="margin:0"><span id="cpi-month" style="color: var(--color-fg)"><span data-draw="month" data-from="cpi_latest" class="dash-skeleton">—</span> CPI, <span data-draw="month" data-from="ppi_latest" class="dash-skeleton">—</span> PPI</span></div>
+      <p class="jg-take" id="cpi-takeaway">In <span data-draw="month" data-from="cpi_latest">—</span>, CPI inflation was <b data-draw="val" data-source="cpi_latest" data-field="all_yoy" data-row="0">—</b><b>%</b> y/y. Core inflation (CPI excluding food and energy) was <b data-draw="val" data-source="cpi_latest" data-field="ex_food_energy_yoy" data-row="0">—</b><b>%</b>. Producer price inflation was <b data-draw="val" data-source="ppi_latest" data-field="ppi_yoy" data-row="0">—</b><b>%</b> y/y in <span data-draw="month" data-from="ppi_latest">—</span>.</p>
     </div>
 
     <section class="jg-tiles" id="cpi-headline" aria-label="Headline inflation">
       <div class="jg-card jg-tile"><div class="lbl">CPI, y/y</div>
-        <div class="val"><span data-source="cpi_latest" data-field="all_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
-        <div class="sub">prior month <span data-source="cpi_latest" data-field="all_yoy_prev" data-row="0">—</span>%</div></div>
+        <div class="val"><span data-draw="val" data-source="cpi_latest" data-field="all_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
+        <div class="sub">prior month <span data-draw="val" data-source="cpi_latest" data-field="all_yoy_prev" data-row="0">—</span>%</div></div>
       <div class="jg-card jg-tile"><div class="lbl">Core, y/y</div>
-        <div class="val"><span data-source="cpi_latest" data-field="ex_food_energy_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
-        <div class="sub">prior month <span data-source="cpi_latest" data-field="ex_food_energy_yoy_prev" data-row="0">—</span>%</div></div>
+        <div class="val"><span data-draw="val" data-source="cpi_latest" data-field="ex_food_energy_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
+        <div class="sub">prior month <span data-draw="val" data-source="cpi_latest" data-field="ex_food_energy_yoy_prev" data-row="0">—</span>%</div></div>
       <div class="jg-card jg-tile"><div class="lbl">Food, y/y</div>
-        <div class="val"><span data-source="cpi_latest" data-field="div_A_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
-        <div class="sub">prior month <span data-source="cpi_latest" data-field="div_A_yoy_prev" data-row="0">—</span>%</div></div>
+        <div class="val"><span data-draw="val" data-source="cpi_latest" data-field="div_A_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
+        <div class="sub">prior month <span data-draw="val" data-source="cpi_latest" data-field="div_A_yoy_prev" data-row="0">—</span>%</div></div>
       <div class="jg-card jg-tile"><div class="lbl">Energy, y/y</div>
-        <div class="val"><span data-source="cpi_latest" data-field="energy_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
-        <div class="sub">prior month <span data-source="cpi_latest" data-field="energy_yoy_prev" data-row="0">—</span>%</div></div>
+        <div class="val"><span data-draw="val" data-source="cpi_latest" data-field="energy_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
+        <div class="sub">prior month <span data-draw="val" data-source="cpi_latest" data-field="energy_yoy_prev" data-row="0">—</span>%</div></div>
       <div class="jg-card jg-tile"><div class="lbl">Goods, y/y</div>
-        <div class="val"><span data-source="cpi_latest" data-field="goods_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
-        <div class="sub">prior month <span data-source="cpi_latest" data-field="goods_yoy_prev" data-row="0">—</span>%</div></div>
+        <div class="val"><span data-draw="val" data-source="cpi_latest" data-field="goods_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
+        <div class="sub">prior month <span data-draw="val" data-source="cpi_latest" data-field="goods_yoy_prev" data-row="0">—</span>%</div></div>
       <div class="jg-card jg-tile"><div class="lbl">Services, y/y</div>
-        <div class="val"><span data-source="cpi_latest" data-field="services_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
-        <div class="sub">prior month <span data-source="cpi_latest" data-field="services_yoy_prev" data-row="0">—</span>%</div></div>
+        <div class="val"><span data-draw="val" data-source="cpi_latest" data-field="services_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
+        <div class="sub">prior month <span data-draw="val" data-source="cpi_latest" data-field="services_yoy_prev" data-row="0">—</span>%</div></div>
       <div class="jg-card jg-tile"><div class="lbl">PPI, y/y</div>
-        <div class="val"><span data-source="ppi_latest" data-field="ppi_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
-        <div class="sub">prior month <span data-source="ppi_latest" data-field="ppi_yoy_prev" data-row="0">—</span>%</div></div>
+        <div class="val"><span data-draw="val" data-source="ppi_latest" data-field="ppi_yoy" data-row="0" class="dash-skeleton">—</span>%</div>
+        <div class="sub">prior month <span data-draw="val" data-source="ppi_latest" data-field="ppi_yoy_prev" data-row="0">—</span>%</div></div>
     </section>
 
     <div class="jg-grid">
-      <section class="jg-card" id="ppi-cpi">
+      <section class="jg-card ad-hasx" id="ppi-cpi">
         <h2>South Korea inflation</h2>
-        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="ppi-cpi-legend"></div><span class="ad-units r"></span></div>
-        <div class="jg-chart" id="ppi-cpi-chart" data-source="cpi_series ppi_series"></div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics, Bank of Korea</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="ppi-cpi-legend"><span data-key="ppi"><span class="ln" style="background: var(--ad-c1)"></span>PPI</span><span data-key="dspi"><span class="ln" style="background: var(--ad-c5)"></span>DSPI</span><span data-key="cpi"><span class="ln" style="background: var(--ad-c2)"></span>CPI</span></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="ppi-cpi-chart" data-source="cpi_series ppi_series" data-draw="ppi-cpi"></div>
+        <div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div>
+        <div class="ad-slider-lbl" data-draw="range"></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics, Bank of Korea</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this chart as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
-      <section class="jg-card" id="cpi-measures">
+      <section class="jg-card ad-hasx" id="cpi-measures">
         <h2>South Korea consumer inflation</h2>
-        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="cpi-measures-legend"></div><span class="ad-units r"></span></div>
-        <div class="jg-chart" id="cpi-measures-chart" data-source="cpi_series"></div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="cpi-measures-legend"><span data-key="all"><span class="ln" style="background: var(--ad-c2)"></span>CPI</span><span data-key="ex_food_energy"><span class="ln" style="background: var(--ad-c5)"></span>Core (CPI excl. food and energy)</span><span data-key="ex_agri_oil"><span class="ln" style="background: var(--ad-c1)"></span>CPI excl. agricultural products and oil</span></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="cpi-measures-chart" data-source="cpi_series" data-draw="cpi-measures"></div>
+        <div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div>
+        <div class="ad-slider-lbl" data-draw="range"></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this chart as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
     </div>
 
     <div class="jg-grid">
-      <section class="jg-card" id="gs-yoy">
+      <section class="jg-card ad-hasx" id="gs-yoy">
         <h2>South Korea goods and services CPI</h2>
-        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="gs-yoy-legend"></div><span class="ad-units r"></span></div>
-        <div class="jg-chart" id="gs-yoy-chart" data-source="cpi_series"></div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="gs-yoy-legend"><span data-key="goods"><span class="ln" style="background: var(--ad-c2)"></span>Goods</span><span data-key="services"><span class="ln" style="background: var(--ad-c1)"></span>Services</span><span data-key="personal_ex_eating_out"><span class="ln" style="background: var(--ad-c5)"></span>Personal services excl. eating out</span></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="gs-yoy-chart" data-source="cpi_series" data-draw="gs-yoy"></div>
+        <div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div>
+        <div class="ad-slider-lbl" data-draw="range"></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this chart as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
-      <section class="jg-card" id="cpi-contrib">
+      <section class="jg-card ad-hasx" id="cpi-contrib">
         <h2>South Korea consumer inflation contribution</h2>
-        <div class="ad-top"><span class="ad-units">ppt</span><div class="jg-legend" id="cpi-contrib-legend"></div><span class="ad-units r"></span></div>
-        <div class="jg-chart" id="cpi-contrib-chart" data-source="kr_cpi_contrib"></div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-top"><span class="ad-units">ppt</span><div class="jg-legend" id="cpi-contrib-legend"><span data-key="all"><span class="ln" style="background: #BD1B21"></span>CPI, y/y</span><span data-key="utilities"><span class="sw" style="background: #0C84FF"></span>Electricity, gas and water</span><span data-key="petroleum"><span class="sw" style="background: #EE6631"></span>Petroleum products</span><span data-key="agri"><span class="sw" style="background: #A6A6A6"></span>Agricultural, livestock and fishery</span><span data-key="industrial_ex_oil"><span class="sw" style="background: #1F4E79"></span>Industrial products excl. petroleum</span><span data-key="services"><span class="sw" style="background: #FFC000"></span>Services</span></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="cpi-contrib-chart" data-source="kr_cpi_contrib" data-draw="cpi-contrib"></div>
+        <div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div>
+        <div class="ad-slider-lbl" data-draw="range"></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this chart as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
     </div>
 
     <div class="jg-grid">
-      <section class="jg-card" id="cpi-heat">
+      <section class="jg-card ad-hasx" id="cpi-heat">
         <h2>South Korea consumer inflation, % y/y</h2>
         <div class="jg-tablewrap" style="margin-top: var(--cds-gap-sm)">
-          <table id="cpi-heat-table" data-source="cpi_heat"></table>
+          <table id="cpi-heat-table" data-source="cpi_heat" data-draw="heat"></table>
         </div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="heat-barwrap"><div class="heat-track"><div class="heat-thumb"></div></div></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this table as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
     </div>
 
     <div class="jg-grid">
-      <section class="jg-card" id="cpi-movers">
+      <section class="jg-card ad-hasx" id="cpi-movers">
         <div class="jg-cardhead">
           <div><h2>South Korea CPI biggest contributors</h2></div>
           <div class="jg-seg" id="cpi-movers-seg" role="group" aria-label="Averaging window"><button data-n="3" aria-pressed="true">3m avg.</button><button data-n="6">6m avg.</button></div>
         </div>
-        <div class="ad-top"><span class="ad-units" id="cpi-movers-units">%, ppt</span><span></span><span class="ad-units r"></span></div>
+        <div class="ad-top"><span class="ad-units" id="cpi-movers-units">weight % of CPI; %, ppt, <span data-avg="3">3-month</span><span data-avg="6" hidden>6-month</span> average to <span data-draw="month" data-from="cpi_movers">—</span></span><span></span><span class="ad-units r"></span></div>
         <div class="jg-tablewrap">
           <table id="cpi-movers-table" data-source="cpi_movers" data-row-key="name">
             <thead><tr>
               <th data-field="name">Item</th>
               <th data-field="weight">Weight</th>
               <th data-field="yoy">y/y, latest</th>
-              <th data-field="avg3" id="cpi-movers-avg">Contribution, 3m avg.</th>
+              <th data-field="avg3" id="cpi-movers-avg">Contribution, <span data-avg="3">3m avg.</span><span data-avg="6" hidden>6m avg.</span></th>
             </tr></thead>
-            <tbody></tbody>
+            <tbody><tr class="grp"><td colspan="4">Largest positive contributions</td></tr></tbody>
+            <tbody data-draw="movers" data-dir="up"></tbody>
+            <tbody><tr class="grp sep"><td colspan="4">Largest negative contributions</td></tr></tbody>
+            <tbody data-draw="movers" data-dir="down"></tbody>
           </table>
         </div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this table as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
-      <section class="jg-card" id="cpi-diffusion">
+      <section class="jg-card ad-hasx" id="cpi-diffusion">
         <h2>South Korea CPI diffusion index</h2>
-        <div class="ad-top"><span class="ad-units">% of items</span><div class="jg-legend" id="cpi-diffusion-legend"></div><span class="ad-units r"></span></div>
-        <div class="jg-chart" id="cpi-diffusion-chart" data-source="kr_cpi_diffusion"></div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-top"><span class="ad-units">% of items</span><div class="jg-legend" id="cpi-diffusion-legend"><span data-key="diffusion"><span class="ln" style="background: var(--ad-c2)"></span>Diffusion index (rising minus falling)</span><span data-key="share_rising"><span class="ln" style="background: var(--ad-c6)"></span>Rising</span><span data-key="share_falling"><span class="ln" style="background: var(--ad-c1)"></span>Falling</span></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="cpi-diffusion-chart" data-source="kr_cpi_diffusion" data-draw="cpi-diffusion"></div>
+        <div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div>
+        <div class="ad-slider-lbl" data-draw="range"></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this chart as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
     </div>
 
     <div class="jg-grid">
-      <section class="jg-card" id="cpi-drivers">
+      <section class="jg-card ad-hasx" id="cpi-drivers">
         <div class="jg-cardhead">
           <div><h2>South Korea food and energy CPI</h2></div>
           <div class="jg-seg" id="cpi-fe-seg" role="group" aria-label="Series">
             <button data-s="food" aria-pressed="true">Food</button><button data-s="energy">Energy</button>
           </div>
         </div>
-        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="cpi-drivers-legend"></div><span class="ad-units r"></span></div>
-        <div class="jg-chart small" id="cpi-drivers-chart" data-source="cpi_series"></div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="cpi-drivers-legend"><span data-key="div_A" data-tab="food"><span class="ln" style="background: var(--ad-c1)"></span>Food and non-alcoholic beverages</span><span data-key="eating_out" data-tab="food"><span class="ln" style="background: var(--ad-c2)"></span>Eating out</span><span data-key="fresh" data-tab="food"><span class="ln" data-dash="1" data-color="var(--ad-c1)" style="background: repeating-linear-gradient(to right, var(--ad-c1) 0 6px, transparent 6px 9px)"></span>Fresh food</span><span data-key="energy" data-tab="energy" hidden><span class="ln" style="background: var(--ad-c8)"></span>Energy</span><span data-key="electricity" data-tab="energy" hidden><span class="ln" style="background: var(--ad-c2)"></span>Electricity</span><span data-key="city_gas" data-tab="energy" hidden><span class="ln" style="background: var(--ad-c5)"></span>City gas</span><span data-key="petrol" data-tab="energy" hidden><span class="ln" style="background: var(--ad-c1)"></span>Petrol</span><span data-key="diesel" data-tab="energy" hidden><span class="ln" style="background: var(--ad-c6)"></span>Diesel</span></div><span class="ad-units r"></span></div>
+        <div class="jg-chart small" id="cpi-drivers-chart" data-source="cpi_series" data-draw="cpi-drivers"></div>
+        <div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div>
+        <div class="ad-slider-lbl" data-draw="range"></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this chart as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
-      <section class="jg-card" id="cpi-svc">
+      <section class="jg-card ad-hasx" id="cpi-svc">
         <div class="jg-cardhead">
           <div><h2>South Korea services CPI</h2></div>
           <div class="jg-seg" id="cpi-svc-seg" role="group" aria-label="Series">
             <button data-s="rent" data-name="Rent" aria-pressed="true">Rent</button><button data-s="public" data-name="Public services">Public</button><button data-s="personal_ex_eating_out" data-name="Personal services excl. eating out">Personal</button><button data-s="eating_out" data-name="Eating out">Eating out</button>
           </div>
         </div>
-        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="cpi-svc-legend"></div><span class="ad-units r"></span></div>
-        <div class="jg-chart" id="cpi-svc-chart" data-source="cpi_series"></div>
-        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="cpi-svc-legend"><span data-key="jeonse" data-tab="rent"><span class="ln" style="background: var(--ad-c1)"></span>Jeonse</span><span data-key="monthly_rent" data-tab="rent"><span class="ln" style="background: var(--ad-c2)"></span>Monthly rent</span><span data-key="public" data-tab="public" hidden><span class="ln" style="background: var(--ad-c1)"></span>Public services</span><span data-key="personal_ex_eating_out" data-tab="personal_ex_eating_out" hidden><span class="ln" style="background: var(--ad-c1)"></span>Personal services excl. eating out</span><span data-key="eating_out" data-tab="eating_out" hidden><span class="ln" style="background: var(--ad-c1)"></span>Eating out</span></div><span class="ad-units r"></span></div>
+        <div class="jg-chart" id="cpi-svc-chart" data-source="cpi_series" data-draw="cpi-svc"></div>
+        <div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div>
+        <div class="ad-slider-lbl" data-draw="range"></div>
+        <div class="ad-foot"><span>Source: Ministry of Data and Statistics</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this chart as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+        <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+        <div class="ad-shot-slot" data-draw="shot"></div>
       </section>
     </div>
 
@@ -323,15 +363,19 @@
       </ol>
     </section>
 
-    <p class="jg-foot">Source: Ministry of Data and Statistics (Statistics Korea until October 2025), Consumer Price Index (2020 = 100, 2022 weights), via the Bank of Korea&rsquo;s ECOS database (tables 901Y009 and 901Y010): <span data-source="cpi_release" data-field="label" data-row="0">—</span>. The ministry publishes no seasonally adjusted CPI. Producer prices: Bank of Korea Producer Price Index and Domestic Supply Price Index (2020 = 100), ECOS tables 404Y014 and 405Y006: <span data-source="ppi_release" data-field="label" data-row="0">—</span>.</p>
+    <p class="jg-foot">Source: Ministry of Data and Statistics (Statistics Korea until October 2025), Consumer Price Index (2020 = 100, 2022 weights), via the Bank of Korea&rsquo;s ECOS database (tables 901Y009 and 901Y010): <span data-draw="val" data-source="cpi_release" data-field="label" data-row="0">—</span>. The ministry publishes no seasonally adjusted CPI. Producer prices: Bank of Korea Producer Price Index and Domestic Supply Price Index (2020 = 100), ECOS tables 404Y014 and 405Y006: <span data-draw="val" data-source="ppi_release" data-field="label" data-row="0">—</span>.</p>
   </section>
 
   <section class="jg-page" id="financial" role="tabpanel" hidden>
-    <section class="jg-card" id="fx-daily">
+    <section class="jg-card ad-hasx" id="fx-daily">
       <h2>South Korea won per US dollar, daily</h2>
       <div class="ad-top"><span class="ad-units">Won per US$</span><div class="jg-legend" id="fx-daily-legend"></div><span class="ad-units r"></span></div>
-      <div class="jg-chart" id="fx-daily-chart" data-source="kr_fx_daily"></div>
-      <div class="ad-foot"><span>Source: BIS (from national sources)</span><span class="ad-brand">Asia Decoded</span></div>
+      <div class="jg-chart" id="fx-daily-chart" data-source="kr_fx_daily" data-draw="fx-daily"></div>
+        <div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div>
+        <div class="ad-slider-lbl" data-draw="range"></div>
+      <div class="ad-foot"><span>Source: BIS (from national sources)</span><span class="ad-right"><button class="ad-png" type="button" aria-label="Download this chart as a PNG"><span class="ad-png-ok">PNG</span><span class="ad-png-bad" hidden>PNG failed</span></button><span class="ad-brand">Asia Decoded</span></span></div>
+      <button type="button" class="ad-x" aria-label="Expand"><span class="ad-x-open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><span class="ad-x-close" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg></span></button>
+      <div class="ad-shot-slot" data-draw="shot"></div>
     </section>
 
     <section class="jg-card ad-notes" id="fx-chart-notes">
@@ -388,6 +432,7 @@
         <li><b>Threshold of zero:</b> an item rising 0.1% counts the same as one rising 20%.</li>
       </ul>
       <div class="ad-foot"><span>Source: Ministry of Data and Statistics, Asia Decoded calculations</span><span class="ad-brand">Asia Decoded</span></div>
+    </article>
     <article class="jg-card ad-method" id="method-fx">
       <h2>Exchange rate</h2>
       <p>Won per US dollar, daily, from the BIS bilateral exchange rate series (WS_XRU), compiled from national sources, as published; nothing is calculated. Full history from 1964, trading days only. A higher number means a weaker won.</p>
@@ -399,107 +444,54 @@
 <script>
 const num = (v) => (v === '' || v == null ? null : Number(v));
 
+// Shared chart helpers. Everything that changes with the data is drawn inside elements marked data-draw;
+// outside them, scripts only listen and set class, style, hidden, value and aria-* attributes.
 window.JG = {
   state: {},
   num,
-  qLabel(d) {
-    const m = Number(d.slice(5, 7));
-    return ({ 1: 'Jan–Mar', 4: 'Apr–Jun', 7: 'Jul–Sep', 10: 'Oct–Dec' })[m] + ' ' + d.slice(0, 4);
-  },
   date(d) { return new Date(Date.UTC(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, 1)); },
   f1(v) { return v == null || Number.isNaN(v) ? '' : v.toFixed(1); },
   fail(el) {
     el.replaceChildren();
     const d = document.createElement('div'); d.className = 'jg-fail'; d.textContent = 'Failed to load'; el.appendChild(d);
   },
-  // Period per chart: number of points to show (0 = all), set by each chart's own buttons.
-  period: {},
-  periodOf(id, def) { return id in this.period ? this.period[id] : def; },
-  window(rows, id) { const n = this.periodOf(id, 40); return n ? rows.slice(-n) : rows; },
   // Range slider per chart: the selected share of the chart's full date range, [from, to] in 0..1.
   range: {},
+  rangeLabel: {},
   // Charts open from this month until the reader moves the slider.
   defStart: '2016-01-01',
+  slider(card) {
+    const box = card && card.querySelector(':scope > .ad-slider');
+    if (!box) return null;
+    const ins = box.querySelectorAll('input[type=range]');
+    return { a: ins[0], b: ins[1], sel: box.querySelector('.ad-slider-sel') };
+  },
   slice(rows, id) {
     if (!rows.length) return rows;
     const n = rows.length - 1;
+    const card = document.getElementById(id), sl = this.slider(card);
     let lo, hi;
     if (this.range[id]) [lo, hi] = this.range[id];
     else {
       const k = rows.findIndex((r) => r.date >= this.defStart);
       lo = n > 0 && k > 0 ? k / n : 0; hi = 1;
-      const card = document.getElementById(id), sl = card && card._slider;
-      if (sl) { sl.a.value = Math.round(lo * 1000); sl.sel.style.left = `${lo * 100}%`; sl.sel.style.right = '0%'; }
+      if (sl && sl.a && sl.sel) { sl.a.value = Math.round(lo * 1000); sl.sel.style.left = `${lo * 100}%`; sl.sel.style.right = '0%'; }
     }
     const i0 = Math.round(lo * n), i1 = Math.max(i0, Math.round(hi * n));
     const out = rows.slice(i0, i1 + 1);
-    const card = document.getElementById(id), lbl = card && card.querySelector('.ad-slider-lbl');
-    if (lbl && out.length) {
+    if (out.length) {
       const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const q = card.closest('.jg-page') && card.closest('.jg-page').id === 'gdp';
-      const f = (d) => (q ? `Q${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1} ${d.slice(0, 4)}` : MON[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4));
-      lbl.textContent = `${f(out[0].date)} to ${f(out[out.length - 1].date)}`;
+      const f = (d) => MON[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4);
+      this.setRangeLabel(id, `${f(out[0].date)} to ${f(out[out.length - 1].date)}`);
     }
     return out;
   },
-  addSliders() {
-    document.querySelectorAll('.jg-card').forEach((card) => {
-      const chart = card.querySelector(':scope > .jg-chart'); if (!chart || !card.id) return;
-      const page = card.closest('.jg-page'); const p = page ? page.id : 'inflation';
-      const redraw = () => { if (p === 'inflation') JG.redrawCpi && JG.redrawCpi(); else if (p === 'financial') JG.redrawFx && JG.redrawFx(); };
-      const wrap = document.createElement('div'); wrap.className = 'ad-slider';
-      const track = document.createElement('div'); track.className = 'ad-slider-track';
-      const sel = document.createElement('div'); sel.className = 'ad-slider-sel'; track.appendChild(sel);
-      const mk = (v, label) => { const i = document.createElement('input'); i.type = 'range'; i.min = 0; i.max = 1000; i.step = 1; i.value = v; i.setAttribute('aria-label', label); return i; };
-      const a = mk(0, 'Start date'), b = mk(1000, 'End date');
-      const lbl = document.createElement('div'); lbl.className = 'ad-slider-lbl';
-      wrap.append(track, a, b);
-      let raf = 0;
-      const upd = (moved) => {
-        let lo = Number(a.value), hi = Number(b.value);
-        if (hi - lo < 20) { if (moved === a) { lo = hi - 20; a.value = lo; } else { hi = lo + 20; b.value = hi; } }
-        sel.style.left = `${lo / 10}%`; sel.style.right = `${100 - hi / 10}%`;
-        JG.range[card.id] = [lo / 1000, hi / 1000];
-        cancelAnimationFrame(raf); raf = requestAnimationFrame(redraw);
-      };
-      a.addEventListener('input', () => upd(a)); b.addEventListener('input', () => upd(b));
-      chart.after(wrap, lbl);
-      sel.style.left = '0%'; sel.style.right = '0%';
-      card._slider = { a, b, sel };
-    });
-  },
-  addPeriods() {
-    const SETS = { q: [['5Y', 20], ['10Y', 40], ['All', 0]], m: [['3Y', 36], ['10Y', 120], ['All', 0]] };
-    document.querySelectorAll('.jg-card').forEach((card) => {
-      const chart = card.querySelector('.jg-chart'); if (!chart) return;
-      const page = card.closest('.jg-page'); const kind = page && page.id === 'gdp' ? 'q' : 'm';
-      const def = kind === 'q' ? 40 : 120;
-      const seg = document.createElement('div'); seg.className = 'jg-seg ad-period'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Period');
-      SETS[kind].forEach(([lab, n]) => {
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = lab; b.dataset.n = n;
-        b.setAttribute('aria-pressed', String(n === def)); seg.appendChild(b);
-      });
-      seg.addEventListener('click', (e) => {
-        const b = e.target.closest('button'); if (!b) return;
-        JG.period[card.id] = Number(b.dataset.n);
-        seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        const p = page ? page.id : 'gdp';
-        if (p === 'gdp') JG.redraw && JG.redraw(); else if (p === 'inflation') JG.redrawCpi && JG.redrawCpi(); else JG.redrawTrade && JG.redrawTrade();
-      });
-      let head = card.querySelector(':scope > .jg-cardhead');
-      if (!head) {
-        const h2 = card.querySelector(':scope > h2');
-        head = document.createElement('div'); head.className = 'jg-cardhead';
-        const left = document.createElement('div'); h2.replaceWith(head); left.appendChild(h2); head.appendChild(left);
-      }
-      let right = head.querySelector(':scope > .ad-controls');
-      if (!right) {
-        right = document.createElement('div'); right.className = 'ad-controls';
-        const segs = Array.from(head.querySelectorAll(':scope > .jg-seg'));
-        segs.forEach((x) => right.appendChild(x)); head.appendChild(right);
-      }
-      right.appendChild(seg);
-    });
+  // The label under each slider is its own drawing ("range"); a chart only records the text and asks for a redraw.
+  setRangeLabel(id, text) {
+    if (this.rangeLabel[id] === text) return;
+    this.rangeLabel[id] = text;
+    if (this._rl) return;
+    this._rl = requestAnimationFrame(() => { this._rl = 0; dash.draw('range'); });
   },
   // Measure text widths so margins fit the labels actually drawn.
   textWidth(svg, labels) {
@@ -509,18 +501,13 @@ window.JG = {
     g.remove();
     return w;
   },
-  yearTicks(dates, width) {
-    const years = Array.from(new Set(dates.map((d) => d.slice(0, 4))));
-    const room = Math.max(1, Math.floor(width / 48));
-    const step = [1, 2, 4, 5, 10].find((s) => years.length / s <= room) || 10;
-    return dates.filter((d) => d.slice(5, 7) === '01' && Number(d.slice(0, 4)) % step === 0);
-  },
-  tip(card) {
-    let t = card.querySelector(':scope > .jg-tip');
-    if (!t) { t = document.createElement('div'); t.className = 'jg-tip'; card.appendChild(t); }
+  // Tooltip: inside the chart's own drawing, positioned within it.
+  tip(box) {
+    let t = box.querySelector(':scope > .jg-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'jg-tip'; box.appendChild(t); }
     return t;
   },
-  showTip(card, tip, title, lines, px, py) {
+  showTip(box, tip, title, lines, px, py) {
     tip.replaceChildren();
     const h = document.createElement('div'); h.className = 't'; h.textContent = title; tip.appendChild(h);
     lines.forEach(([color, name, value]) => {
@@ -532,18 +519,23 @@ window.JG = {
       r.append(k, v); tip.appendChild(r);
     });
     tip.style.display = 'block';
-    const cw = card.clientWidth, tw = tip.offsetWidth;
-    let left = px + 14; if (left + tw > cw - 8) left = px - tw - 14; if (left < 8) left = 8;
-    tip.style.left = left + 'px'; tip.style.top = Math.max(8, py - 10) + 'px';
+    const cw = box.clientWidth, tw = tip.offsetWidth;
+    let left = px + 14; if (left + tw > cw - 4) left = px - tw - 14; if (left < 4) left = 4;
+    tip.style.left = left + 'px'; tip.style.top = Math.max(4, py - 10) + 'px';
+  },
+  // A series' name, as written in its chart's legend (so tooltips follow edits to the legend).
+  seriesName(cardId, key, fallback) {
+    const s = document.querySelector(`#${cardId} .jg-legend > span[data-key="${key}"]:not([hidden])`)
+      || document.querySelector(`#${cardId} .jg-legend > span[data-key="${key}"]`);
+    return s ? s.textContent.trim() : fallback;
   },
   // Asia Decoded palette; the two dark greys lighten on a dark background.
   PAL: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `var(--ad-c${i})`),
   theme() {
     const root = document.querySelector('#dash-root .jg') || document.querySelector('.jg');
     if (!root) return;
-    const bg = getComputedStyle(root).getPropertyValue('--color-bg').trim() || getComputedStyle(document.body).backgroundColor;
-    const probe = document.createElement('span'); probe.style.color = bg; root.appendChild(probe);
-    const col = getComputedStyle(probe).color; probe.remove();
+    const probe = root.querySelector('.ad-probe');
+    const col = probe ? getComputedStyle(probe).color : 'rgb(255, 255, 255)';
     const n = (col.match(/[\d.]+%?/g) || ['255', '255', '255']);
     let dark;
     if (/^(ok)?l(ab|ch)/.test(col)) { let L = parseFloat(n[0]); if (n[0].endsWith('%') || L > 1) L /= 100; dark = L < 0.5; }
@@ -567,21 +559,40 @@ window.JG = {
 (() => {
   const J = window.JG;
   J.theme();
-  J.addSliders();
   dash.onData(() => J.theme());
-  // Tabs: one page shown at a time; charts on a hidden page are drawn when it is shown.
+
+  // Range sliders (in the HTML under each chart): moving one rescales that chart's own drawing.
+  document.querySelectorAll('.jg-card').forEach((card) => {
+    const sl = J.slider(card), chart = card.querySelector('.jg-chart[data-draw]');
+    if (!sl || !sl.a || !sl.b || !chart) return;
+    let raf = 0;
+    const upd = (moved) => {
+      let lo = Number(sl.a.value), hi = Number(sl.b.value);
+      if (hi - lo < 20) { if (moved === sl.a) { lo = hi - 20; sl.a.value = lo; } else { hi = lo + 20; sl.b.value = hi; } }
+      if (sl.sel) { sl.sel.style.left = `${lo / 10}%`; sl.sel.style.right = `${100 - hi / 10}%`; }
+      J.range[card.id] = [lo / 1000, hi / 1000];
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => dash.draw(chart.dataset.draw));
+    };
+    sl.a.addEventListener('input', () => upd(sl.a)); sl.b.addEventListener('input', () => upd(sl.b));
+  });
+
+  dash.draw('range', (el) => {
+    const card = el.closest('.jg-card');
+    el.textContent = (card && J.rangeLabel[card.id]) || '';
+  });
+
+  // Tabs: one page shown at a time; a hidden page's drawings run when it is shown.
   const tabs = document.querySelectorAll('.jg-tabs [data-tab]');
   const show = (id) => {
     if (!document.getElementById(id)) return;
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
     document.querySelectorAll('.jg-page').forEach((p) => { p.hidden = p.id !== id; });
     dash.setLink(id);
-    if (id === 'inflation' && J.redrawCpi) J.redrawCpi();
-    if (id === 'financial' && J.redrawFx) J.redrawFx();
   };
   J.show = show;
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
-  if (location.hash.slice(1) === 'methodology') show('methodology');
+  const h = location.hash.slice(1);
+  if (h === 'methodology' || h === 'financial') show(h);
 })();
 </script>
 <script>
@@ -611,8 +622,8 @@ window.JG = {
     return { svg, x, y, W, ml };
   }
 
-  function hover(f, rows, H, cardId, title, lines) {
-    const card = document.getElementById(cardId), tip = J.tip(card);
+  function hover(box, f, rows, H, title, lines) {
+    const tip = J.tip(box);
     const rule = f.svg.append('line').attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--color-fg)').attr('opacity', 0.25).attr('display', 'none');
     const bis = d3.bisector((r) => r.t).center;
     f.svg.append('rect').attr('x', f.ml).attr('width', f.W - f.ml).attr('height', H).attr('fill', 'transparent')
@@ -620,14 +631,13 @@ window.JG = {
         const [mx] = d3.pointer(ev);
         const r = rows[bis(rows, f.x.invert(mx))]; if (!r) return;
         rule.attr('display', null).attr('x1', f.x(r.t)).attr('x2', f.x(r.t));
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, title(r), lines(r), ev.clientX - cr.left, ev.clientY - cr.top);
+        const br = box.getBoundingClientRect();
+        J.showTip(box, tip, title(r), lines(r), ev.clientX - br.left, ev.clientY - br.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
 
-  function dailyChart() {
-    const box = document.getElementById('fx-daily-chart');
+  dash.draw('fx-daily', (box) => {
     const D = dash.data('kr_fx_daily');
     if (bad(D)) { J.fail(box); return; }
     if (D.status !== 'ok' || !D.data.length) { box.replaceChildren(); return; }
@@ -641,17 +651,9 @@ window.JG = {
     const f = frame(box, 0, d3.max(rows, (r) => r.v), H, rows[0].date, rows[rows.length - 1].date);
     f.svg.append('path').attr('d', d3.line().x((r) => f.x(r.t)).y((r) => f.y(r.v))(rows))
       .attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 1.4);
-    hover(f, rows, H, 'fx-daily', (r) => `${Number(r.date.slice(8, 10))} ${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`,
+    hover(box, f, rows, H, (r) => `${Number(r.date.slice(8, 10))} ${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`,
       (r) => [['#BD1B21', 'Won per US$', d3.format(',.2f')(r.v)]]);
-  }
-
-  J.redrawFx = () => {
-    const pg = document.getElementById('financial');
-    if (!pg || pg.hidden) return;
-    dailyChart();
-  };
-  dash.onData(() => J.redrawFx());
-  if (location.hash.slice(1) === 'financial') J.show('financial');
+  });
 })();
 </script>
 <script src="cpi.js"></script>

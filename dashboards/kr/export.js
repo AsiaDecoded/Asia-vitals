@@ -1,4 +1,5 @@
-// PNG export of any chart card, in the Asia Decoded house style on a white background.
+// PNG export of any chart or table card, in the Asia Decoded house style on a white background. The buttons are in the
+// page's HTML; the image is shown in the card's own drawing (data-draw="shot").
 (() => {
   const J = window.JG;
   const LIGHT = { '--ad-c1': '#0C84FF', '--ad-c2': '#BD1B21', '--ad-c3': '#EE6631', '--ad-c4': '#495057',
@@ -14,7 +15,9 @@
     if (LIGHT[m[1]]) return LIGHT[m[1]];
     if (m[1] === '--color-fg' || m[1] === '--color-fg-muted') return INK;
     if (m[1] === '--color-panel' || m[1] === '--color-bg') return '#FFFFFF';
-    const probe = document.createElement('span'); probe.style.color = val; (el || document.body).appendChild(probe);
+    const host = (el && el.closest && el.closest('[data-draw]')) || document.querySelector('.ad-shot-slot');
+    if (!host) return INK;
+    const probe = document.createElement('span'); probe.style.color = val; host.appendChild(probe);
     const c = getComputedStyle(probe).color; probe.remove(); return c;
   };
 
@@ -42,6 +45,13 @@
     });
   }
 
+  // Text of an element without its hidden parts (tab-dependent words).
+  const vis = (el) => {
+    if (!el) return '';
+    const c = el.cloneNode(true); c.querySelectorAll('[hidden]').forEach((n) => n.remove());
+    return c.textContent;
+  };
+
   function wrap(ctx, text, width) {
     const words = text.split(/\s+/), lines = []; let line = '';
     words.forEach((w) => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > width && line) { lines.push(line); line = w; } else line = t; });
@@ -56,12 +66,12 @@
     const pad = 18, W = w + pad * 2;
     const title = (card.querySelector('h2') || {}).textContent || '';
     const top = card.querySelector('.ad-top');
-    const units = top ? top.querySelector('.ad-units:not(.r)').textContent.trim() : '';
-    const unitsR = top ? (top.querySelector('.ad-units.r') || {}).textContent || '' : '';
-    const legend = top ? Array.from(top.querySelectorAll('.jg-legend > span')).map((s) => {
+    const units = top ? vis(top.querySelector('.ad-units:not(.r)')).trim() : '';
+    const unitsR = top ? vis(top.querySelector('.ad-units.r')) : '';
+    const legend = top ? Array.from(top.querySelectorAll('.jg-legend > span')).filter((s) => !s.hidden).map((s) => {
       const m = s.querySelector('span');
       const dash = m && m.dataset.dash === '1';
-      return { text: s.textContent.trim(), kind: m ? m.className : 'ln', dash, color: m ? resolve(dash ? m.dataset.color : (m.style.background || 'var(--color-fg)'), s) : INK };
+      return { text: s.textContent.trim(), kind: m ? m.className : 'ln', dash, color: m ? resolve(dash ? m.dataset.color : (m.style.background || 'var(--color-fg)'), svg) : INK };
     }) : [];
     const src = (card.querySelector('.ad-foot > span') || {}).textContent || '';
     const meas = document.createElement('canvas').getContext('2d');
@@ -110,7 +120,7 @@
   async function renderTable(card) {
     const table = card.querySelector('table');
     if (!table) return null;
-    const head = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+    const head = Array.from(table.querySelectorAll('thead th')).map((th) => vis(th).trim());
     const body = Array.from(table.querySelectorAll('tbody tr')).filter((tr) => !tr.classList.contains('spacer') && !tr.hidden).map((tr) => ({
       bold: (tr.classList.contains('gdp') && table.id !== 'cpi-table') || tr.classList.contains('grp') || tr.classList.contains('lead'),
       muted: tr.classList.contains('agg'), sep: tr.classList.contains('sep'), sub: tr.classList.contains('sub'), gap: tr.classList.contains('gap'),
@@ -132,7 +142,7 @@
     const tableW = colW.reduce((a, b) => a + b, 0);
     const W = Math.max(tableW + pad * 2, 560);
     const title = (card.querySelector('h2') || {}).textContent || '';
-    const units = ((card.querySelector('.ad-top .ad-units') || {}).textContent || '').trim();
+    const units = vis(card.querySelector('.ad-top .ad-units')).trim();
     const src = ((card.querySelector('.ad-foot > span') || {}).textContent || '').trim();
     m.font = `11px ${FONT}`;
     const srcLines = wrap(m, src, W - pad * 2 - 110);
@@ -201,29 +211,33 @@
     right.append(copy, close); bar.append(note, right);
     const img = document.createElement('img'); img.src = url; img.alt = (card.querySelector('h2') || {}).textContent || 'Chart';
     box.append(bar, img);
-    // Shown inside the card itself, so it appears where the chart is, wherever the page is scrolled.
-    card.querySelectorAll(':scope > .ad-shot-box').forEach((n) => n.remove());
+    // Shown inside the card itself (its "shot" drawing), so it appears where the chart is, wherever the page is scrolled.
+    const slot = card.querySelector(':scope > .ad-shot-slot');
+    if (!slot) return;
+    slot.replaceChildren();
     const done = () => box.remove();
     close.addEventListener('click', done);
     document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { done(); document.removeEventListener('keydown', esc); } });
-    card.appendChild(box);
+    slot.appendChild(box);
     try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) { /* older browsers */ }
   }
 
-  // Expand / collapse arrows: a card sharing a row with another widens to the full row (in place, so the page
-  // scrolls normally in any host); cards already full width don't get an arrow.
-  const ICON_OPEN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>';
-  const ICON_CLOSE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg>';
-  const redraw = () => requestAnimationFrame(() => { try { if (window.JG && window.JG.redrawCpi) window.JG.redrawCpi(); } catch (e) { /* best effort */ } });
-  const xcards = [];
+  // The PNG view lives in each card's "shot" drawing; it keeps what a click put there until the reader closes it.
+  dash.draw('shot', { mount: () => null, update: () => {} });
+
+  // Expand / collapse arrows (in the HTML): a card sharing a row with another widens to the full row (in place, so the
+  // page scrolls normally in any host); cards already full width hide their arrow. Charts redraw on the new width.
+  const xcards = Array.from(document.querySelectorAll('.jg-card')).filter((c) => c.querySelector(':scope > .ad-x'));
   function setIcon(card, open) {
     const x = card.querySelector(':scope > .ad-x'); if (!x) return;
-    x.innerHTML = open ? ICON_CLOSE : ICON_OPEN; x.title = open ? 'Collapse' : 'Expand'; x.setAttribute('aria-label', x.title);
+    x.querySelectorAll('.ad-x-open').forEach((n) => { n.hidden = open; });
+    x.querySelectorAll('.ad-x-close').forEach((n) => { n.hidden = !open; });
+    x.setAttribute('aria-label', open ? 'Collapse' : 'Expand');
   }
   function toggle(card) {
     const open = !card.classList.contains('ad-expanded');
     xcards.forEach((c) => { if (c !== card && c.classList.contains('ad-expanded')) { c.classList.remove('ad-expanded'); setIcon(c, false); } });
-    card.classList.toggle('ad-expanded', open); setIcon(card, open); redraw(); markFull();
+    card.classList.toggle('ad-expanded', open); setIcon(card, open); markFull();
     requestAnimationFrame(() => { try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* older browsers */ } });
   }
   function markFull() {
@@ -239,29 +253,22 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     xcards.forEach((c) => { if (c.classList.contains('ad-expanded')) { c.classList.remove('ad-expanded'); setIcon(c, false); } });
-    redraw(); markFull();
+    markFull();
   });
-  document.querySelectorAll('.jg-card:not(.ad-duo)').forEach((card) => {
-    if (!card.querySelector('.jg-chart') && !card.querySelector('table')) return;
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'ad-x';
-    x.addEventListener('click', () => toggle(card));
-    card.classList.add('ad-hasx'); card.appendChild(x); setIcon(card, false); xcards.push(card);
-  });
+  xcards.forEach((card) => card.querySelector(':scope > .ad-x').addEventListener('click', () => toggle(card)));
   markFull(); window.addEventListener('resize', markFull);
+  dash.onData(() => markFull());
 
-  document.querySelectorAll('.jg-card:not(.ad-duo)').forEach((card) => {
+  // PNG buttons (in the HTML, in each card's footer).
+  document.querySelectorAll('.jg-card .ad-png').forEach((b) => {
+    const card = b.closest('.jg-card');
     const isTable = !card.querySelector('.jg-chart') && card.querySelector('table');
-    if (!card.querySelector('.jg-chart') && !isTable) return;
-    const foot = card.querySelector('.ad-foot'), brand = foot && foot.querySelector('.ad-brand');
-    if (!brand) return;
-    const right = document.createElement('span'); right.className = 'ad-right';
-    const b = document.createElement('button'); b.className = 'ad-png'; b.type = 'button'; b.textContent = 'PNG';
-    b.setAttribute('aria-label', isTable ? 'Download this table as a PNG' : 'Download this chart as a PNG');
-    brand.replaceWith(right); right.append(b, brand);
+    const ok = b.querySelector('.ad-png-ok'), bad = b.querySelector('.ad-png-bad');
+    const failed = (on) => { if (ok) ok.hidden = on; if (bad) bad.hidden = !on; };
     b.addEventListener('click', async () => {
       b.disabled = true;
       try { const cv = isTable ? await renderTable(card) : await render(card); if (cv) show(card, cv.toDataURL('image/png')); }
-      catch (e) { b.textContent = 'PNG failed'; setTimeout(() => { b.textContent = 'PNG'; }, 2500); }
+      catch (e) { failed(true); setTimeout(() => failed(false), 2500); }
       finally { b.disabled = false; }
     });
   });

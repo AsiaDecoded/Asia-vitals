@@ -92,45 +92,60 @@ dash.calc('cpi_heat', {
   inputs: ['cpi_series', 'kr_cpi_series_weights'],
   fn: (cpi_series, kr_cpi_series_weights) => {
     const W = new Map(kr_cpi_series_weights.map((r) => [r.series, Number(r.weight)]));
+    // row labels where the table uses a shorter or clearer name than the dataset's
+    const NAMES = { energy: 'Energy', all: 'CPI', ex_food_energy: 'Core (CPI excl. food and energy)', ex_agri_oil: 'CPI excl. agricultural products and oil', living: 'Living cost index', jeonse: 'Jeonse', personal_ex_eating_out: 'Personal services excl. eating out' };
     const ROWS = ['all', 'ex_food_energy', 'ex_agri_oil', 'living', 'fresh', 'energy', 'petroleum', 'petrol', 'diesel', 'electricity', 'city_gas', 'district_heating', 'utilities',
       'div_A', 'div_B', 'div_C', 'div_D', 'div_E', 'div_F', 'div_G', 'div_H', 'div_I', 'div_J', 'div_K', 'div_L',
       'goods', 'agri', 'industrial', 'processed_food', 'services', 'rent', 'jeonse', 'monthly_rent', 'public', 'personal', 'eating_out', 'personal_ex_eating_out'];
     return cpi_series.filter((r) => ROWS.includes(r.series) && r.date >= '2026-01-01' && r.yoy != null)
-      .map((r) => ({ date: r.date, series: r.series, name: r.label, yoy: r.yoy, order: ROWS.indexOf(r.series), weight: W.has(r.series) ? W.get(r.series) : null }));
+      .map((r) => ({ date: r.date, series: r.series, name: NAMES[r.series] || r.label, yoy: r.yoy, order: ROWS.indexOf(r.series), weight: W.has(r.series) ? W.get(r.series) : null }));
   },
 });
 
 (() => {
   const J = window.JG;
-  const S = { months: 120, movers: 3, svc: 'rent', fe: 'food' };
+  const S = { movers: 3, svc: 'rent', fe: 'food' };
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const mLabel = (d) => (d ? MONTHS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '');
-  const visible = () => !document.getElementById('inflation').hidden;
   const pct = (v) => (v == null ? '—' : J.f1(v) + '%');
-
-  const seg = (id, key, attr, parse) => {
-    const el = document.getElementById(id);
-    el.addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return;
-      S[key] = parse(b.dataset[attr]);
-      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      J.redrawCpi();
-    });
-  };
-  const mseg = document.getElementById('cpi-movers-seg');
-  mseg.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    S.movers = Number(b.dataset.n);
-    mseg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    moversTable();
-  });
-  seg('cpi-svc-seg', 'svc', 's', String);
-  seg('cpi-fe-seg', 'fe', 's', String);
-
   const failed = (st) => st === 'error' || st === 'connect' || st === 'declined';
+  const C = J.PAL;
+
+  // Tab buttons: set the state, show the matching legend entries (all written in the HTML) and redraw.
+  const seg = (sel, key, attr, after) => document.querySelectorAll(sel).forEach((el) => el.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !el.contains(b)) return;
+    S[key] = b.dataset[attr];
+    el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    after();
+  }));
+  const variant = (cardId, v) => document.querySelectorAll(`#${cardId} .jg-legend > span[data-tab]`).forEach((sp) => { sp.hidden = sp.dataset.tab !== v; });
+  seg('#cpi-fe-seg', 'fe', 's', () => { variant('cpi-drivers', S.fe); dash.draw('cpi-drivers'); });
+  seg('#cpi-svc-seg', 'svc', 's', () => { variant('cpi-svc', S.svc); dash.draw('cpi-svc'); });
+  seg('#cpi-movers-seg', 'movers', 'n', () => {
+    S.movers = Number(S.movers);
+    document.querySelectorAll('#cpi-movers [data-avg]').forEach((sp) => { sp.hidden = Number(sp.dataset.avg) !== S.movers; });
+    dash.draw('movers');
+  });
+
+  // A value from one row of a dataset (tiles, the takeaway and the release labels).
+  dash.draw('val', (el) => {
+    const D = dash.data(el.dataset.source);
+    if (D.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const r = D.status === 'ok' && D.data.length ? D.data[Number(el.dataset.row || 0)] : null;
+    const v = r ? r[el.dataset.field] : null;
+    el.textContent = v == null || v === '' ? '—' : (typeof v === 'number' ? J.f1(v) : String(v));
+  });
+  // The latest month of a dataset, as "Sep 2026".
+  dash.draw('month', (el) => {
+    const D = dash.data(el.dataset.from);
+    if (D.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const d = D.status === 'ok' && D.data.length ? D.data[0].date : null;
+    el.textContent = d ? mLabel(d) : '—';
+  });
 
   // Wide rows by date for one area and a set of series.
-  const M = (id) => J.periodOf(id, 120);
   function wide(rows, area, keys, meas, id) {
     const by = new Map();
     rows.forEach((r) => {
@@ -142,23 +157,12 @@ dash.calc('cpi_heat', {
     return J.slice(out, id);
   }
 
-  function legend(id, series) {
-    const el = document.getElementById(id);
-    el.replaceChildren();
-    series.forEach((s) => {
-      const span = document.createElement('span'); const ln = document.createElement('span');
-      ln.className = s.bar ? 'sw' : 'ln'; ln.style.background = s.dash ? `repeating-linear-gradient(to right, ${s.color} 0 6px, transparent 6px 9px)` : s.color;
-      if (s.dash) { ln.dataset.dash = '1'; ln.dataset.color = s.color; }
-      span.append(ln, document.createTextNode(s.name)); el.appendChild(span);
-    });
-  }
-
-  function lineChart(boxId, cardId, legendId, area, series, H, build) {
-    const box = document.getElementById(boxId);
+  function lineChart(box, cardId, area, series, H, build) {
     const ids = build ? build.ids : ['cpi_series'];
     const sts = ids.map((id) => dash.data(id));
     if (sts.some((d) => failed(d.status))) { J.fail(box); return; }
     if (sts.some((d) => d.status !== 'ok')) { box.replaceChildren(); return; }
+    series = series.map((s) => ({ ...s, name: J.seriesName(cardId, s.key, s.name) }));
     const keys = series.map((s) => s.key);
     const rows = build ? build.rows(...sts.map((d) => d.data)) : wide(sts[0].data, area, keys, 'yoy', cardId);
     if (!rows.length) { box.replaceChildren(); return; }
@@ -184,8 +188,7 @@ dash.calc('cpi_heat', {
       svg.append('path').attr('d', d3.line().defined((r) => r[s.key] != null).x((r) => x(J.date(r.date))).y((r) => y(r[s.key]))(rows))
         .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.width || 2.5).attr('stroke-dasharray', s.dash ? '6 4' : null).attr('stroke-linecap', s.dash ? 'butt' : 'round').attr('stroke-linejoin', 'round');
     });
-    legend(legendId, series);
-    const card = document.getElementById(cardId), tip = J.tip(card);
+    const tip = J.tip(box);
     const rule = svg.append('line').attr('y1', 8).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-reference)').attr('display', 'none');
     const dots = series.map((s) => svg.append('circle').attr('r', 3.5).attr('fill', s.color).attr('display', 'none'));
     const bis = d3.bisector((r) => J.date(r.date)).center;
@@ -195,37 +198,35 @@ dash.calc('cpi_heat', {
         const px = x(J.date(r.date));
         rule.attr('display', null).attr('x1', px).attr('x2', px);
         dots.forEach((d, i) => (r[series[i].key] == null ? d.attr('display', 'none') : d.attr('display', null).attr('cx', px).attr('cy', y(r[series[i].key]))));
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, build && build.label ? build.label(r.date) : mLabel(r.date), series.map((s) => [s.color, s.name, pct(r[s.key])]), ev.clientX - cr.left, ev.clientY - cr.top);
+        const br = box.getBoundingClientRect();
+        J.showTip(box, tip, build && build.label ? build.label(r.date) : mLabel(r.date), series.map((s) => [s.color, s.name, pct(r[s.key])]), ev.clientX - br.left, ev.clientY - br.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); dots.forEach((d) => d.attr('display', 'none')); tip.style.display = 'none'; });
   }
 
   // Contributions to the y/y change in all items (calculated from the published indices; see Methodology).
-  function contribChart(opt) {
-    // stacked from zero: services, industrial products excl. petroleum, then the parts specific to Korea's split
-    opt = opt || { id: 'cpi-contrib', pre: '', line: 'CPI, y/y', keys: ['services', 'industrial_ex_oil', 'agri', 'petroleum', 'utilities'] };
-    const box = document.getElementById(opt.id + '-chart');
+  dash.draw('cpi-contrib', (box) => {
+    const id = 'cpi-contrib';
     const D = dash.data('kr_cpi_contrib');
     if (failed(D.status)) { J.fail(box); return; }
     if (D.status !== 'ok') { box.replaceChildren(); return; }
-    const ALL = [
-      { key: 'services', name: 'Services', color: '#FFC000', bar: true },
-      { key: 'industrial_ex_oil', name: 'Industrial products excl. petroleum', color: '#1F4E79', bar: true },
-      { key: 'agri', name: 'Agricultural, livestock and fishery', color: '#A6A6A6', bar: true },
-      { key: 'petroleum', name: 'Petroleum products', color: '#EE6631', bar: true },
-      { key: 'utilities', name: 'Electricity, gas and water', color: '#0C84FF', bar: true },
-    ];
-    // stacked in the order of opt.keys: the first sits next to zero
-    const PARTS = opt.keys ? opt.keys.map((k) => ALL.find((p) => p.key === k)).filter(Boolean) : ALL;
+    // stacked from zero: services, industrial products excl. petroleum, then the parts specific to Korea's split
+    const PARTS = [
+      { key: 'services', name: 'Services', color: '#FFC000' },
+      { key: 'industrial_ex_oil', name: 'Industrial products excl. petroleum', color: '#1F4E79' },
+      { key: 'agri', name: 'Agricultural, livestock and fishery', color: '#A6A6A6' },
+      { key: 'petroleum', name: 'Petroleum products', color: '#EE6631' },
+      { key: 'utilities', name: 'Electricity, gas and water', color: '#0C84FF' },
+    ].map((p) => ({ ...p, name: J.seriesName(id, p.key, p.name) }));
+    const lineName = J.seriesName(id, 'all', 'CPI, y/y');
     const by = new Map();
     D.data.forEach((r) => {
       const v = r.contrib_yoy === '' || r.contrib_yoy == null ? null : Number(r.contrib_yoy);
       if (!by.has(r.date)) by.set(r.date, { date: r.date });
-      by.get(r.date)[r.series.slice(opt.pre.length)] = v;
+      by.get(r.date)[r.series] = v;
     });
     let rows = Array.from(by.values()).filter((r) => r.all != null).sort((a, b) => (a.date < b.date ? -1 : 1));
-    rows = J.slice(rows, opt.id);
+    rows = J.slice(rows, id);
     if (!rows.length) { box.replaceChildren(); return; }
     const keys = PARTS.map((p) => p.key);
     const W = box.clientWidth, H = 280;
@@ -254,8 +255,7 @@ dash.calc('cpi_heat', {
     const lineColor = '#BD1B21';
     svg.append('path').attr('d', d3.line().x((r) => cx(r.date)).y((r) => y(r.all))(rows))
       .attr('fill', 'none').attr('stroke', lineColor).attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
-    legend(opt.id + '-legend', [{ key: 'all', name: opt.line, color: lineColor }].concat(PARTS.slice().reverse()));  // top of the stack first
-    const card = document.getElementById(opt.id), tip = J.tip(card);
+    const tip = J.tip(box);
     const hl = svg.append('rect').attr('fill', 'var(--color-fg)').attr('opacity', 0.06).attr('display', 'none');
     const sg = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + J.f1(v) + 'ppt');
     svg.append('rect').attr('x', ml).attr('width', W - ml - 8).attr('height', H).attr('fill', 'transparent')
@@ -263,99 +263,89 @@ dash.calc('cpi_heat', {
         const i = Math.max(0, Math.min(rows.length - 1, Math.floor((d3.pointer(ev)[0] - ml) / x.step())));
         const r = rows[i];
         hl.attr('display', null).attr('x', x(r.date) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', 0).attr('height', H - 22);
-        const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, mLabel(r.date), [[lineColor, opt.line, pct(r.all)]].concat(PARTS.map((p) => [p.color, p.name, sg(r[p.key])])),
-          ev.clientX - cr.left, ev.clientY - cr.top);
+        const br = box.getBoundingClientRect();
+        J.showTip(box, tip, mLabel(r.date), [[lineColor, lineName, pct(r.all)]].concat(PARTS.map((p) => [p.color, p.name, sg(r[p.key])])),
+          ev.clientX - br.left, ev.clientY - br.top);
       })
       .on('mouseleave', () => { hl.attr('display', 'none'); tip.style.display = 'none'; });
-  }
+  });
 
-  // Services: one published series per tab; the rent tab shows jeonse and monthly rent (published item indices). y/y.
-  function svcChart() {
-    if (!document.getElementById('cpi-svc-chart')) return;
-    const btn = document.querySelector(`#cpi-svc-seg [data-s="${S.svc}"]`);
-    const series = S.svc === 'rent'
-      ? [{ key: 'jeonse', name: 'Jeonse', color: C[0] }, { key: 'monthly_rent', name: 'Monthly rent', color: C[1] }]
-      : [{ key: S.svc, name: btn ? btn.dataset.name : '', color: C[0] }];
-    lineChart('cpi-svc-chart', 'cpi-svc', 'cpi-svc-legend', 'national', series, 280);
-  }
-
+  dash.draw('cpi-measures', (box) => lineChart(box, 'cpi-measures', 'national', [
+    { key: 'all', name: 'CPI', color: C[1] },
+    { key: 'ex_food_energy', name: 'Core (CPI excl. food and energy)', color: C[4] },
+    { key: 'ex_agri_oil', name: 'CPI excl. agricultural products and oil', color: C[0] },
+  ], 280));
+  dash.draw('ppi-cpi', (box) => lineChart(box, 'ppi-cpi', 'national', [
+    { key: 'ppi', name: 'PPI', color: C[0] },
+    { key: 'dspi', name: 'DSPI', color: C[4] },
+    { key: 'cpi', name: 'CPI', color: C[1] },
+  ], 280, {
+    ids: ['cpi_series', 'ppi_series'],
+    rows: (cpi, ppi) => {
+      const by = new Map();
+      const put = (d, k, v) => { if (v == null) return; if (!by.has(d)) by.set(d, { date: d }); by.get(d)[k] = v; };
+      cpi.forEach((r) => { if (r.area === 'national' && r.series === 'all') put(r.date, 'cpi', r.yoy); });
+      ppi.forEach((r) => { if (r.series === 'ppi' || r.series === 'dspi') put(r.date, r.series, r.yoy); });
+      const out = Array.from(by.values()).sort((a, b) => (a.date < b.date ? -1 : 1));
+      return J.slice(out, 'ppi-cpi');
+    },
+  }));
   // Goods and services CPI, the ministry's published split; y/y.
-  function gsChart() {
-    if (!document.getElementById('gs-yoy-chart')) return;
-    lineChart('gs-yoy-chart', 'gs-yoy', 'gs-yoy-legend', 'national', [
-      { key: 'goods', name: 'Goods', color: J.PAL[1] },
-      { key: 'services', name: 'Services', color: J.PAL[0] },
-      { key: 'personal_ex_eating_out', name: 'Personal services excl. eating out', color: J.PAL[4] },
-    ], 280);
-  }
+  dash.draw('gs-yoy', (box) => lineChart(box, 'gs-yoy', 'national', [
+    { key: 'goods', name: 'Goods', color: J.PAL[1] },
+    { key: 'services', name: 'Services', color: J.PAL[0] },
+    { key: 'personal_ex_eating_out', name: 'Personal services excl. eating out', color: J.PAL[4] },
+  ], 280));
+  dash.draw('cpi-drivers', (box) => lineChart(box, 'cpi-drivers', 'national', S.fe === 'energy'
+    ? [{ key: 'energy', name: 'Energy', color: C[7] }, { key: 'electricity', name: 'Electricity', color: C[1] }, { key: 'city_gas', name: 'City gas', color: C[4] },
+      { key: 'petrol', name: 'Petrol', color: C[0] }, { key: 'diesel', name: 'Diesel', color: C[5] }]
+    : [{ key: 'div_A', name: 'Food and non-alcoholic beverages', color: C[0] }, { key: 'eating_out', name: 'Eating out', color: C[1] },
+      { key: 'fresh', name: 'Fresh food', color: C[0], dash: true }], 280));
+  // Services: one published series per tab; the rent tab shows jeonse and monthly rent (published item indices). y/y.
+  dash.draw('cpi-svc', (box) => lineChart(box, 'cpi-svc', 'national', S.svc === 'rent'
+    ? [{ key: 'jeonse', name: 'Jeonse', color: C[0] }, { key: 'monthly_rent', name: 'Monthly rent', color: C[1] }]
+    : [{ key: S.svc, name: S.svc, color: C[0] }], 280));
+  dash.draw('cpi-diffusion', (box) => lineChart(box, 'cpi-diffusion', 'national', [
+    { key: 'diffusion', name: 'Diffusion index (rising minus falling)', color: C[1] },
+    { key: 'share_rising', name: 'Rising', color: C[5] },
+    { key: 'share_falling', name: 'Falling', color: C[0] },
+  ], 280, {
+    ids: ['kr_cpi_diffusion'],
+    rows: (d) => {
+      const out = d.map((r) => ({ date: r.date, diffusion: Number(r.diffusion), share_rising: Number(r.share_rising), share_falling: Number(r.share_falling) }))
+        .sort((a, b) => (a.date < b.date ? -1 : 1));
+      return J.slice(out, 'cpi-diffusion');
+    },
+  }));
 
-  function tiles() {
-    const L = dash.data('cpi_latest');
-    document.querySelectorAll('#cpi-headline [data-source="cpi_latest"]').forEach((s) => {
-      if (L.status === 'ok' && L.data.length) { s.classList.remove('dash-skeleton'); s.textContent = J.f1(L.data[0][s.dataset.field]); }
-      else if (L.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
-    });
-    const P = dash.data('ppi_latest');
-    const hm = document.getElementById('cpi-month');
-    if (L.status !== 'loading' && P.status !== 'loading') {
-      hm.classList.remove('dash-skeleton');
-      const parts = [];
-      if (L.status === 'ok' && L.data.length) parts.push(`${mLabel(L.data[0].date)} CPI`);
-      if (P.status === 'ok' && P.data.length) parts.push(`${mLabel(P.data[0].date)} PPI`);
-      hm.textContent = parts.join(', ');
-    }
-    document.querySelectorAll('#cpi-headline [data-source="ppi_latest"]').forEach((s) => {
-      if (P.status === 'ok' && P.data.length) { s.classList.remove('dash-skeleton'); s.textContent = J.f1(P.data[0][s.dataset.field]); }
-      else if (P.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = '—'; }
-    });
-    const PR = dash.data('ppi_release');
-    document.querySelectorAll('[data-source="ppi_release"][data-field="label"]').forEach((s) => {
-      if (PR.status === 'ok' && PR.data.length) { s.classList.remove('dash-skeleton'); s.textContent = PR.data[0].label; }
-      else if (PR.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = ''; }
-    });
-    const R = dash.data('cpi_release');
-    document.querySelectorAll('[data-source="cpi_release"][data-field="label"]').forEach((s) => {
-      if (R.status === 'ok' && R.data.length) { s.classList.remove('dash-skeleton'); s.textContent = R.data[0].label; }
-      else if (R.status !== 'loading') { s.classList.remove('dash-skeleton'); s.textContent = ''; }
-    });
-  }
-
-  function moversTable() {
-    const tb = document.querySelector('#cpi-movers-table tbody');
+  // Biggest contributors: two drawn table bodies (largest positive, largest negative), under group rows in the HTML.
+  dash.draw('movers', (tb) => {
     const M = dash.data('cpi_movers');
-    if (failed(M.status)) { tb.replaceChildren(); const td = tb.insertRow().insertCell(); td.colSpan = 4; J.fail(td); return; }
+    tb.replaceChildren();
+    if (failed(M.status)) { if (tb.dataset.dir === 'up') { const td = tb.insertRow().insertCell(); td.colSpan = 4; J.fail(td); } return; }
     if (M.status !== 'ok') return;
     const k = S.movers === 6 ? 'avg6' : 'avg3';
     const rows = M.data.filter((r) => r[k] != null);
-    const up = rows.slice().sort((a, b) => b[k] - a[k] || b.yoy - a.yoy).slice(0, 5);
-    const down = rows.slice().sort((a, b) => a[k] - b[k] || a.yoy - b.yoy).slice(0, 5);
-    const date = M.data.length ? M.data[0].date : null;
-    document.getElementById('cpi-movers-units').textContent = date ? `weight % of CPI; %, ppt, ${S.movers}-month average to ${mLabel(date)}` : '%, ppt';
-    document.getElementById('cpi-movers-avg').textContent = `Contribution, ${S.movers}m avg.`;
-    tb.replaceChildren();
-    [['Largest positive contributions', up], ['Largest negative contributions', down]].forEach(([g, list], gi) => {
-      const gr = tb.insertRow(); gr.className = 'grp' + (gi ? ' sep' : '');
-      const gtd = gr.insertCell(); gtd.colSpan = 4; gtd.textContent = g;
-      list.forEach((r) => {
-        const tr = tb.insertRow(); tr.dataset.key = r.name;
-        [['name', r.name], ['weight', r.weight], ['yoy', r.yoy], [k, r[k]]].forEach(([f, v]) => {
-          const td = tr.insertCell();
-          if (f === 'name') { td.textContent = v; return; }
-          td.textContent = v == null ? '' : (f === 'weight' ? d3.format('.2f')(v / 10) : (f === k ? d3.format('.2f')(v) : J.f1(v)));
-          if (v != null && v < 0 && f !== 'weight') td.classList.add('neg');
-        });
+    const list = tb.dataset.dir === 'down'
+      ? rows.slice().sort((a, b) => a[k] - b[k] || a.yoy - b.yoy).slice(0, 5)
+      : rows.slice().sort((a, b) => b[k] - a[k] || b.yoy - a.yoy).slice(0, 5);
+    list.forEach((r) => {
+      const tr = tb.insertRow(); tr.dataset.key = r.name;
+      [['name', r.name], ['weight', r.weight], ['yoy', r.yoy], [k, r[k]]].forEach(([f, v]) => {
+        const td = tr.insertCell();
+        if (f === 'name') { td.textContent = v; return; }
+        td.textContent = v == null ? '' : (f === 'weight' ? d3.format('.2f')(v / 10) : (f === k ? d3.format('.2f')(v) : J.f1(v)));
+        if (v != null && v < 0 && f !== 'weight') td.classList.add('neg');
       });
     });
-  }
+  });
 
-
-  // Division heat table: published y/y by month, each row coloured on its own range (green low, amber middle, red high).
-  function heat() {
-    const tbl = document.getElementById('cpi-heat-table');
+  // Heat table: y/y by month, each row coloured on its own range (green low, amber middle, red high).
+  const OPEN = (J.state.heatOpen = J.state.heatOpen || {});
+  dash.draw('heat', (tbl) => {
     const D = dash.data('cpi_heat');
     if (failed(D.status)) { tbl.replaceChildren(); return; }
-    if (D.status !== 'ok') return;
+    if (D.status !== 'ok') { tbl.replaceChildren(); return; }
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const dates = Array.from(new Set(D.data.map((r) => r.date))).sort();
     const keys = Array.from(new Set(D.data.map((r) => r.series)))
@@ -366,7 +356,6 @@ dash.calc('cpi_heat', {
       const i = t > 0.5 ? 1 : 0; const [t0, c0] = STOPS[i], [t1, c1] = STOPS[i + 1], f = (t - t0) / (t1 - t0);
       return `rgb(${c0.map((c, k) => Math.round(c + (c1[k] - c) * f)).join(',')})`;
     };
-    const NAMES = { energy: 'Energy', all: 'CPI', ex_food_energy: 'Core (CPI excl. food and energy)', ex_agri_oil: 'CPI excl. agricultural products and oil', living: 'Living cost index', jeonse: 'Jeonse', personal_ex_eating_out: 'Personal services excl. eating out' };
     tbl.replaceChildren();
     const head = tbl.createTHead().insertRow();
     ['', 'Weight'].concat(dates.map((d) => `${MON[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`)).forEach((t) => {
@@ -376,19 +365,18 @@ dash.calc('cpi_heat', {
     const CHILDREN = { energy: ['petroleum', 'electricity', 'city_gas', 'district_heating'], petroleum: ['petrol', 'diesel'], goods: ['agri', 'industrial', 'processed_food'],
       services: ['rent', 'public', 'personal', 'eating_out', 'personal_ex_eating_out'], rent: ['jeonse', 'monthly_rent'] };
     const PARENT = {}; Object.entries(CHILDREN).forEach(([p, cs]) => cs.forEach((c) => { PARENT[c] = p; }));
-    const OPEN = (J.state.heatOpen = J.state.heatOpen || {});
     keys.forEach((k) => {
       if (k === 'div_A' || k === 'goods') { const sp = tb.insertRow(); sp.className = 'spacer'; sp.insertCell().colSpan = dates.length + 2; }
       const tr = tb.insertRow();
-      const label = NAMES[k] || D.data.find((r) => r.series === k).name;
+      const label = D.data.find((r) => r.series === k).name;
       const nc = tr.insertCell(); nc.dataset.label = label;
       if (CHILDREN[k]) {
         const open = !!OPEN[k];
         const b = document.createElement('button'); b.type = 'button'; b.className = 'heat-tog';
         b.setAttribute('aria-expanded', String(open));
-        const ar = document.createElement('span'); ar.className = 'heat-arrow'; ar.textContent = open ? '\u25BE' : '\u25B8';
+        const ar = document.createElement('span'); ar.className = 'heat-arrow'; ar.textContent = open ? '▾' : '▸';
         b.append(document.createTextNode(label + ' '), ar);
-        b.addEventListener('click', () => { OPEN[k] = !OPEN[k]; heat(); });
+        b.addEventListener('click', () => { OPEN[k] = !OPEN[k]; dash.draw('heat'); });
         nc.appendChild(b);
       } else nc.textContent = label;
       // hidden while any ancestor is closed
@@ -409,136 +397,66 @@ dash.calc('cpi_heat', {
         td.style.color = '#1a1a1a';
       });
     });
-    heatScroll();
-  }
+    heatFit();
+  });
 
-  // Table 1 scrolls sideways under the month columns only: the label and weight columns stay put (sticky) and a
-  // scroll bar drawn beneath the heatmap drives the table (and follows it when the table is swiped).
-  const heatRO = {};
-  function heatScroll(id = 'cpi-heat-table', sk = 'heatScrolled') {
-    const tbl = document.getElementById(id);
-    const wrap = tbl && tbl.closest('.jg-tablewrap');
-    if (!wrap) return;
-    let bw = wrap.nextElementSibling;
-    if (!bw || !bw.classList.contains('heat-barwrap')) {
-      bw = document.createElement('div'); bw.className = 'heat-barwrap';
-      const track = document.createElement('div'); track.className = 'heat-track';
-      const thumb = document.createElement('div'); thumb.className = 'heat-thumb';
-      track.appendChild(thumb); bw.appendChild(track); wrap.after(bw);
-      const max = () => wrap.scrollWidth - wrap.clientWidth;
-      const room = () => track.clientWidth - thumb.offsetWidth;
-      let drag = null;
-      // starts at the latest months (right); once the reader scrolls, their position is kept
-      const touched = () => { J.state[sk] = true; };
-      ['wheel', 'touchstart', 'keydown'].forEach((ev) => wrap.addEventListener(ev, touched, { passive: true }));
-      thumb.addEventListener('pointerdown', (e) => { touched(); drag = { x: e.clientX, s: wrap.scrollLeft }; thumb.setPointerCapture(e.pointerId); e.preventDefault(); });
-      thumb.addEventListener('pointermove', (e) => { if (!drag || room() <= 0) return; wrap.scrollLeft = drag.s + (e.clientX - drag.x) * max() / room(); });
-      thumb.addEventListener('pointerup', () => { drag = null; });
-      thumb.addEventListener('pointercancel', () => { drag = null; });
-      track.addEventListener('pointerdown', (e) => {
-        if (e.target !== track) return;
-        touched();
-        const r = track.getBoundingClientRect();
-        wrap.scrollLeft = ((e.clientX - r.left - thumb.offsetWidth / 2) / Math.max(1, room())) * max();
-      });
-      wrap.addEventListener('scroll', () => place());
-    }
-    const track = bw.firstChild, thumb = track.firstChild;
-    function place() {
-      const m = wrap.scrollWidth - wrap.clientWidth, r = track.clientWidth - thumb.offsetWidth;
-      thumb.style.transform = `translateX(${m > 0 ? (wrap.scrollLeft / m) * r : 0}px)`;
-    }
-    const fit = () => {
-      const row = tbl.tHead && tbl.tHead.rows[0];
-      if (!row || row.cells.length < 3) return;
-      const w1 = row.cells[0].getBoundingClientRect().width, w2 = row.cells[1].getBoundingClientRect().width;
-      tbl.style.setProperty('--heat-c1', `${w1}px`);
-      const fixed = w1 + w2, view = wrap.clientWidth - fixed, full = wrap.scrollWidth - fixed;
-      track.style.marginLeft = `${fixed}px`;
-      track.hidden = wrap.scrollWidth - wrap.clientWidth <= 1;
-      thumb.style.width = `${Math.max(24, (view / Math.max(1, full)) * track.clientWidth)}px`;
-      if (!J.state[sk]) {
-        // start at the latest months, with the first visible month column whole (not cut by the sticky columns)
-        tbl.style.marginRight = '0px';
-        wrap.scrollLeft = wrap.scrollWidth;
-        const cells = Array.from(row.cells).slice(2);
-        const first = cells.find((cell) => cell.offsetLeft - fixed >= wrap.scrollLeft - 1);
-        if (first && first.offsetLeft - fixed > wrap.scrollLeft + 0.5) {
-          tbl.style.marginRight = `${first.offsetLeft - fixed - wrap.scrollLeft}px`;
-          wrap.scrollLeft = first.offsetLeft - fixed;
-        }
-      }
-      place();
-    };
-    fit();
-    if (!heatRO[id] && window.ResizeObserver) { heatRO[id] = new ResizeObserver(() => fit()); heatRO[id].observe(wrap); }
-  }
-
-  function takeaway() {
-    const p = document.getElementById('cpi-takeaway');
-    const L = dash.data('cpi_latest');
-    if (L.status !== 'ok' || !L.data.length) { if (failed(L.status)) p.replaceChildren(); return; }
-    const a = L.data[0];
-    const mk = (field) => { const b = document.createElement('b'); b.dataset.source = 'cpi_latest'; b.dataset.field = field; b.dataset.row = '0'; b.textContent = J.f1(a[field]); return b; };
-    const t = (x) => p.append(document.createTextNode(x));
-    p.replaceChildren();
-    const pc = () => { const b = document.createElement('b'); b.textContent = '%'; p.append(b); };
-    const mb = (d) => t(mLabel(d));
-    t('In '); mb(a.date); t(', CPI inflation was '); p.append(mk('all_yoy')); pc(); t(' y/y. Core inflation (CPI excluding food and energy) was ');
-    p.append(mk('ex_food_energy_yoy')); pc(); t('.');
-    const P = dash.data('ppi_latest');
-    if (P.status === 'ok' && P.data.length && P.data[0].ppi_yoy != null) {
-      const q = P.data[0];
-      const b = document.createElement('b'); b.dataset.source = 'ppi_latest'; b.dataset.field = 'ppi_yoy'; b.dataset.row = '0'; b.textContent = J.f1(q.ppi_yoy);
-      t(' Producer price inflation was '); p.append(b); pc(); t(' y/y in '); mb(q.date); t('.');
-    }
-  }
-
-  const C = J.PAL;
-  J.redrawCpi = () => {
-    if (!visible()) return;
-    lineChart('cpi-measures-chart', 'cpi-measures', 'cpi-measures-legend', 'national', [
-      { key: 'all', name: 'CPI', color: C[1] },
-      { key: 'ex_food_energy', name: 'Core (CPI excl. food and energy)', color: C[4] },
-      { key: 'ex_agri_oil', name: 'CPI excl. agricultural products and oil', color: C[0] },
-    ], 280);
-    lineChart('ppi-cpi-chart', 'ppi-cpi', 'ppi-cpi-legend', 'national', [
-      { key: 'ppi', name: 'PPI', color: C[0] },
-      { key: 'dspi', name: 'DSPI', color: C[4] },
-      { key: 'cpi', name: 'CPI', color: C[1] },
-    ], 280, {
-      ids: ['cpi_series', 'ppi_series'],
-      rows: (cpi, ppi) => {
-        const by = new Map();
-        const put = (d, k, v) => { if (v == null) return; if (!by.has(d)) by.set(d, { date: d }); by.get(d)[k] = v; };
-        cpi.forEach((r) => { if (r.area === 'national' && r.series === 'all') put(r.date, 'cpi', r.yoy); });
-        ppi.forEach((r) => { if (r.series === 'ppi' || r.series === 'dspi') put(r.date, r.series, r.yoy); });
-        const out = Array.from(by.values()).sort((a, b) => (a.date < b.date ? -1 : 1));
-        return J.slice(out, 'ppi-cpi');
-      },
-    });
-    lineChart('cpi-drivers-chart', 'cpi-drivers', 'cpi-drivers-legend', 'national', S.fe === 'energy'
-      ? [{ key: 'energy', name: 'Energy', color: C[7] }, { key: 'electricity', name: 'Electricity', color: C[1] }, { key: 'city_gas', name: 'City gas', color: C[4] },
-        { key: 'petrol', name: 'Petrol', color: C[0] }, { key: 'diesel', name: 'Diesel', color: C[5] }]
-      : [{ key: 'div_A', name: 'Food and non-alcoholic beverages', color: C[0] }, { key: 'eating_out', name: 'Eating out', color: C[1] },
-        { key: 'fresh', name: 'Fresh food', color: C[0], dash: true }], 280);
-    lineChart('cpi-diffusion-chart', 'cpi-diffusion', 'cpi-diffusion-legend', 'national', [
-      { key: 'diffusion', name: 'Diffusion index (rising minus falling)', color: C[1] },
-      { key: 'share_rising', name: 'Rising', color: C[5] },
-      { key: 'share_falling', name: 'Falling', color: C[0] },
-    ], 280, {
-      ids: ['kr_cpi_diffusion'],
-      rows: (d) => {
-        const out = d.map((r) => ({ date: r.date, diffusion: Number(r.diffusion), share_rising: Number(r.share_rising), share_falling: Number(r.share_falling) }))
-          .sort((a, b) => (a.date < b.date ? -1 : 1));
-        return J.slice(out, 'cpi-diffusion');
-      },
-    });
-    contribChart();
-    gsChart();
-    svcChart();
+  // The heat table scrolls sideways under the month columns only: the label and weight columns stay put (sticky) and
+  // the scroll bar under the table (in the HTML) drives it and follows it when the table is swiped.
+  const hw = () => {
+    const card = document.getElementById('cpi-heat');
+    const tbl = card && card.querySelector('table'), wrap = tbl && tbl.closest('.jg-tablewrap');
+    const track = card && card.querySelector('.heat-track'), thumb = track && track.querySelector('.heat-thumb');
+    return wrap && track && thumb ? { tbl, wrap, track, thumb } : null;
   };
-
-  dash.onData(() => { tiles(); takeaway(); heat(); moversTable(); J.redrawCpi(); });
-  J.redrawCpi();
+  function place() {
+    const h = hw(); if (!h) return;
+    const m = h.wrap.scrollWidth - h.wrap.clientWidth, r = h.track.clientWidth - h.thumb.offsetWidth;
+    h.thumb.style.transform = `translateX(${m > 0 ? (h.wrap.scrollLeft / m) * r : 0}px)`;
+  }
+  function heatFit() {
+    const h = hw(); if (!h) return;
+    const { tbl, wrap, track, thumb } = h;
+    const row = tbl.tHead && tbl.tHead.rows[0];
+    if (!row || row.cells.length < 3) return;
+    const w1 = row.cells[0].getBoundingClientRect().width, w2 = row.cells[1].getBoundingClientRect().width;
+    tbl.style.setProperty('--heat-c1', `${w1}px`);
+    const fixed = w1 + w2, view = wrap.clientWidth - fixed, full = wrap.scrollWidth - fixed;
+    track.style.marginLeft = `${fixed}px`;
+    track.hidden = wrap.scrollWidth - wrap.clientWidth <= 1;
+    thumb.style.width = `${Math.max(24, (view / Math.max(1, full)) * track.clientWidth)}px`;
+    if (!J.state.heatScrolled) {
+      // start at the latest months, with the first visible month column whole (not cut by the sticky columns)
+      tbl.style.marginRight = '0px';
+      wrap.scrollLeft = wrap.scrollWidth;
+      const cells = Array.from(row.cells).slice(2);
+      const first = cells.find((cell) => cell.offsetLeft - fixed >= wrap.scrollLeft - 1);
+      if (first && first.offsetLeft - fixed > wrap.scrollLeft + 0.5) {
+        tbl.style.marginRight = `${first.offsetLeft - fixed - wrap.scrollLeft}px`;
+        wrap.scrollLeft = first.offsetLeft - fixed;
+      }
+    }
+    place();
+  }
+  (() => {
+    const h = hw(); if (!h) return;
+    const { wrap, track, thumb } = h;
+    const max = () => wrap.scrollWidth - wrap.clientWidth;
+    const room = () => track.clientWidth - thumb.offsetWidth;
+    let drag = null;
+    // starts at the latest months (right); once the reader scrolls, their position is kept
+    const touched = () => { J.state.heatScrolled = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => wrap.addEventListener(ev, touched, { passive: true }));
+    thumb.addEventListener('pointerdown', (e) => { touched(); drag = { x: e.clientX, s: wrap.scrollLeft }; thumb.setPointerCapture(e.pointerId); e.preventDefault(); });
+    thumb.addEventListener('pointermove', (e) => { if (!drag || room() <= 0) return; wrap.scrollLeft = drag.s + (e.clientX - drag.x) * max() / room(); });
+    thumb.addEventListener('pointerup', () => { drag = null; });
+    thumb.addEventListener('pointercancel', () => { drag = null; });
+    track.addEventListener('pointerdown', (e) => {
+      if (e.target !== track) return;
+      touched();
+      const r = track.getBoundingClientRect();
+      wrap.scrollLeft = ((e.clientX - r.left - thumb.offsetWidth / 2) / Math.max(1, room())) * max();
+    });
+    wrap.addEventListener('scroll', () => place());
+    if (window.ResizeObserver) new ResizeObserver(() => heatFit()).observe(wrap);
+  })();
 })();
