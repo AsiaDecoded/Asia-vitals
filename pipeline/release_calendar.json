@@ -9,6 +9,7 @@
   "sg_cpi": "SingStat Advance Release Calendar pattern: 23rd, or next working day",
   "sg_ppi": "SingStat Advance Release Calendar pattern: around the 27th-30th",
   "sg_gdp": "SingStat Advance Release Calendar pattern (Sep 2025 - Feb 2026 edition, singstat.gov.sg/whats-new/advance-release-calendar): advance GDP estimates no later than the 14th of the month after the quarter; GDP full release and balance of payments no later than the 25th of the second month. sg_macro also runs with the CPI and on Fridays (reserves ~7th, interest rates ~mid-month, unemployment ~end of the month after the quarter, FX and STI weekly)",
+  "sg_ext": "Enterprise Singapore NODX release (~17th, the trade_sg dates) and SingStat balance of payments with the GDP full release (by the 25th of the second month after the quarter); reserves (MAS, ~7th) are picked up on the next run",
   "kr_cpi": "Ministry of Data and Statistics 2026 release schedule (mods.go.kr); 2027 expected from pattern",
   "kr_ppi": "Bank of Korea: no calendar found; pattern: around the 18th-23rd, 06:00 KST",
   "hk_cpi": "C&SD schedule of regular press releases (censtatd.gov.hk press_release.html, data/en/press_release/press_release_index.json), to Dec 2027",
@@ -318,6 +319,13 @@
    {"ref": "2027-01", "date": "2027-01-17", "from": "2027-01-15", "to": "2027-01-20", "status": "expected"},
    {"ref": "2027-02", "date": "2027-02-17", "from": "2027-02-15", "to": "2027-02-20", "status": "expected"},
    {"ref": "2027-03", "date": "2027-03-17", "from": "2027-03-15", "to": "2027-03-20", "status": "expected"}]},
+  "sg_ext": {"label": "Singapore External tab: NODX, trade at 2023 prices, balance of payments, investment position, reserves", "sources": ["sg_ext_singstat"], "time_sgt": "08:00", "dates": [
+   {"ref": "2026-11 trade", "date": "2026-12-17", "from": "2026-12-15", "to": "2026-12-20", "status": "expected"},
+   {"ref": "2026-12 trade", "date": "2027-01-17", "from": "2027-01-15", "to": "2027-01-20", "status": "expected"},
+   {"ref": "2027-01 trade", "date": "2027-02-17", "from": "2027-02-15", "to": "2027-02-20", "status": "expected"},
+   {"ref": "2026-Q4 balance of payments", "date": "2027-02-13", "from": "2027-02-13", "to": "2027-02-25", "status": "expected"},
+   {"ref": "2027-02 trade", "date": "2027-03-17", "from": "2027-03-15", "to": "2027-03-20", "status": "expected"},
+   {"ref": "2027-Q1 balance of payments", "date": "2027-05-13", "from": "2027-05-13", "to": "2027-05-25", "status": "expected"}]},
   "trade_my": {"label": "Malaysia merchandise trade (DOSM)", "sources": ["trade_my"], "time_sgt": "08:00", "dates": [
    {"ref": "2026-12", "date": "2026-12-19", "from": "2026-12-17", "to": "2026-12-23", "status": "expected"},
    {"ref": "2027-01", "date": "2027-01-19", "from": "2027-01-17", "to": "2027-01-23", "status": "expected"},
