@@ -28,6 +28,12 @@ data/sg/gdp/sg_gdp_ind_annual.csv, annual GDP by broad industry from 1960 (date 
   dwellings, taxes): real_level (chained 2015 dollars, M015721), nominal_level (current prices, M015731), contrib
   (contribution to real GDP growth, ppt, M015741, from 1961)
 
+data/sg/gdp/sg_gdp_exp_annual.csv, annual expenditure on GDP from 1960 (date YYYY-01-01, series_no, component):
+  real_level (chained 2015 dollars, M014911), nominal_level (current prices, M015021)
+data/sg/gdp/sg_gdp_td_contrib.csv, contributions to growth in total demand (not GDP), ppt, as published: freq Q
+  (M014831, from 1977) and A (M014941, from 1961); date, series_no, component (consumption and GFCF split into public
+  and private), contrib
+
 SingStat does not publish nominal q/q, deflator growth rates or q/q contributions; they are left out rather
 than calculated. The release code is the date SingStat last updated the tables (G<yyyy-mm-dd>), so a revision to
 the same quarter (advance estimate, then the full release) gets a new code.
@@ -61,6 +67,12 @@ ANNUAL = {  # field: (table, seriesNo)
 }
 ANN_COLS = ["date"] + list(ANNUAL)
 ANN_IND = {"real_level": "M015721", "nominal_level": "M015731", "contrib": "M015741"}
+EXP_ANN = {"real_level": "M014911", "nominal_level": "M015021"}
+TD_CONTRIB = {"Q": "M014831", "A": "M014941"}
+TD_NAMES = {"1": "Total demand", "1.1": "Total domestic demand", "1.1.1": "Final domestic demand",
+            "1.1.1.1": "Consumption", "1.1.1.1.1": "Public consumption", "1.1.1.1.2": "Private consumption",
+            "1.1.1.2": "Gross fixed capital formation", "1.1.1.2.1": "Public GFCF", "1.1.1.2.2": "Private GFCF",
+            "1.1.2": "Changes in inventories", "1.2": "External demand"}
 ANN_IND_ROWS = {"gdp": "GDP", "goods producing industries": "goods", "services producing industries": "services",
                 "ownership of dwellings": "dwellings", "taxes on products": "taxes"}
 EXPEND = {"real_level_orig": "M014811", "real_level": "M014812", "nominal_level_orig": "M014871", "deflator_index": "M015111"}
@@ -139,7 +151,7 @@ def _num(v):
 def update(from_dir=None, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()))
+    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()))
     if from_dir:
         raw = _load(tables, from_dir)
         metas = {t: raw[t]["meta"] for t in tables}
@@ -244,8 +256,52 @@ def update(from_dir=None, **_):
             parts = sum(aind.get((y, k), {}).get("contrib", 0) for k in ("goods", "services", "dwellings", "taxes"))
             if abs(parts - a["contrib"]) > 0.3:
                 errors.append(f"annual contributions {y}: parts {parts:.2f} vs GDP {a['contrib']:.2f}")
+    # ---- annual expenditure levels, and contributions to growth in total demand
+    def _cells(r):
+        for c in r["columns"]:
+            try:
+                yield c["key"], float(str(c["value"]).replace(",", ""))
+            except (TypeError, ValueError):
+                continue
+    eann = {}
+    for f, t in EXP_ANN.items():
+        for r in raw[t]["rows"]:
+            for k, v in _cells(r):
+                if k.isdigit():
+                    eann.setdefault((k, r["seriesNo"]), {"component": _name(r["rowText"])})[f] = v
+    if not eann or any(f not in eann.get((max(y for y, _ in eann), "1"), {}) for f in EXP_ANN):
+        errors.append("annual expenditure: latest year lacks GDP real or nominal level")
+    tdc = []
+    for fq, t in TD_CONTRIB.items():
+        for r in raw[t]["rows"]:
+            name = TD_NAMES.get(r["seriesNo"])
+            if not name:
+                errors.append(f"{t}: unexpected row {r['seriesNo']} {r.get('rowText')}")
+                continue
+            for k, v in _cells(r):
+                d = f"{k}-01-01" if k.isdigit() else (_date(k) if " " in k else None)
+                if d:
+                    tdc.append((fq, d, r["seriesNo"], name, v))
+    for fq in TD_CONTRIB:
+        last = max((d for f2, d, *_ in tdc if f2 == fq), default="")
+        parts = {sn: v for f2, d, sn, _, v in tdc if f2 == fq and d == last}
+        tot = parts.get("1")
+        sub = sum(parts.get(k, 0) for k in ("1.1.1.1.1", "1.1.1.1.2", "1.1.1.2.1", "1.1.1.2.2", "1.1.2", "1.2"))
+        if tot is None or abs(sub - tot) > 0.5:
+            errors.append(f"total demand contributions {fq} {last}: parts {sub:.1f} vs total {tot}")
     if errors:
         raise CheckFailed(errors)
+    with open(OUT / "sg_gdp_exp_annual.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["date", "series_no", "component", "real_level", "nominal_level"])
+        for (y, sn) in sorted(eann, key=lambda x: (x[0], [int(p) for p in x[1].split(".")])):
+            a = eann[(y, sn)]
+            w.writerow([f"{y}-01-01", sn, a["component"]] + ["" if a.get(c) is None else _num(a[c]) for c in EXP_ANN])
+    with open(OUT / "sg_gdp_td_contrib.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["freq", "date", "series_no", "component", "contrib"])
+        for row in sorted(tdc, key=lambda x: (x[0], x[1], [int(p) for p in x[2].split(".")])):
+            w.writerow(list(row[:4]) + [_num(row[4])])
     with open(OUT / "sg_gdp_ind_annual.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["date", "component"] + list(ANN_IND))

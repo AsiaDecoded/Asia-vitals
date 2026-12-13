@@ -478,4 +478,85 @@ dash.calc('expenditure_latest', {
   });
   J.drawing('g-scen-cagr', (el) => { const s = scenBase(); el.textContent = s ? `${d3.format('.1f')(s.a * 100)}%` : '—'; });
 
+
+  // Chart 6, GDP by expenditure. Growth: real y/y, calculated from the chained real levels (quarterly NSA, annual), with a
+  // YTD point from the quarters. Shares: % of nominal GDP (calculated; YTD from the quarters). Contribution: SingStat's
+  // published contributions to growth in total demand (M014831 quarterly, M014941 annual), not GDP; no YTD.
+  const EQ = () => J.memo('sg_gdp_exp', (d) => {
+    const o = {};
+    d.forEach((r) => ['real_level_orig', 'nominal_level_orig'].forEach((k) => { const v = J.num(r[k]); if (v == null) return; const c = (o[r.series_no] = o[r.series_no] || {}); (c[k] = c[k] || []).push({ date: String(r.date).slice(0, 10), v }); }));
+    Object.values(o).forEach((c) => Object.values(c).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
+    return o;
+  });
+  const EA = () => J.memo('sg_gdp_exp_annual', (d) => {
+    const o = {};
+    d.forEach((r) => ['real_level', 'nominal_level'].forEach((k) => { const v = J.num(r[k]); if (v == null) return; const c = (o[r.series_no] = o[r.series_no] || {}); (c[k] = c[k] || []).push({ date: String(r.date).slice(0, 10), v }); }));
+    Object.values(o).forEach((c) => Object.values(c).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
+    return o;
+  });
+  const TD = () => J.memo('sg_gdp_td_contrib', (d) => {
+    const o = { Q: {}, A: {} };
+    d.forEach((r) => { const v = J.num(r.contrib); if (v == null || !o[r.freq]) return; (o[r.freq][r.series_no] = o[r.freq][r.series_no] || []).push({ date: String(r.date).slice(0, 10), v }); });
+    ['Q', 'A'].forEach((f) => Object.values(o[f]).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
+    return o;
+  });
+  const EXP_G = [['1.1.1', 'Private', 'Private consumption', BLUE], ['1.1.2', 'Govt', 'Government consumption', NAVY], ['1.2.1', 'GFCF', 'Gross fixed capital formation', YELLOW],
+    ['1.5.1', 'Exports', 'Exports of goods and services', GREEN], ['1.5.2', 'Imports', 'Imports of goods and services', LRED]];
+  const EXP_S = [['1.1.1', 'Private', 'Private consumption', BLUE], ['1.1.2', 'Govt', 'Government consumption', NAVY], ['1.2.1', 'GFCF', 'Gross fixed capital formation', YELLOW],
+    ['1.2.2', 'Stocks', 'Changes in inventories', LGREY], ['1.5', 'Net exports', 'Net exports of goods and services', GREEN], ['1.6', 'Discrep.', 'Statistical discrepancy', MGREY, true]];
+  const EXP_C = [['1.1.1.1.2', 'Private', 'Private consumption', BLUE], ['1.1.1.1.1', 'Govt', 'Public consumption', NAVY], ['1.1.1.2', 'GFCF', 'Gross fixed capital formation', YELLOW],
+    ['1.1.2', 'Stocks', 'Changes in inventories', LGREY], ['1.2', 'Exports', 'External demand (exports of goods and services)', GREEN]];
+  { const el = document.getElementById('g-expc-vseg');
+    if (el) {
+      const btns = Array.from(el.querySelectorAll('button'));
+      J.state['g-expcV'] = J.setting('g-expc', 'show', (btns.find((x) => x.getAttribute('aria-pressed') === 'true') || btns[0]).dataset.v);
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === J.state['g-expcV'])));
+      el.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; J.state['g-expcV'] = x.dataset.v; btns.forEach((y) => y.setAttribute('aria-pressed', String(y === x))); dash.draw('g-expc-chart'); });
+    } }
+  J.seg('g-expc', 'g-expc');
+  J.drawing('g-expc-chart', () => {
+    const view = J.state['g-expcV'] || 'G', An = J.state['g-expc'] === 'A', q = EQ(), a = EA(), td = TD();
+    if (!J.ready('g-expc', q, a, td)) return;
+    J.state.annual['g-expc'] = An;
+    const qv = (sn, f) => ((q[sn] || {})[f] || []), av = (sn, f) => ((a[sn] || {})[f] || []);
+    const yoyQ = (rows) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const b = m.get(`${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`); return b > 0 && r.v > 0 ? { date: r.date, v: (r.v / b - 1) * 100 } : null; }).filter(Boolean); };
+    const shareOf = (num, den) => { const m = new Map(den.map((r) => [r.date, r.v])); return num.filter((r) => m.get(r.date)).map((r) => ({ date: r.date, v: (r.v / m.get(r.date)) * 100 })); };
+    // YTD from the quarterly expenditure levels (same quarters of the latest year and the year before)
+    const gq = qv('1', 'real_level_orig'), lastQ = gq.length ? gq[gq.length - 1].date : null;
+    const ytd = (ann, fn) => {
+      if (!lastQ) return null;
+      const Y = +lastQ.slice(0, 4), n = (+lastQ.slice(5, 7) + 2) / 3;
+      if (n === 4 || ann.some((r) => +r.date.slice(0, 4) === Y)) return null;
+      const sum = (sn, f, prev) => { const v = qv(sn, f).filter((r) => +r.date.slice(0, 4) === (prev ? Y - 1 : Y) && +r.date.slice(5, 7) <= 3 * n); return v.length === n ? d3.sum(v, (r) => r.v) : null; };
+      const v = fn(sum);
+      return v == null || !isFinite(v) ? null : { date: `${Y}-01-01`, v, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` };
+    };
+    const growth = (sn) => {
+      if (!An) return yoyQ(qv(sn, 'real_level_orig'));
+      const rows = annChange(av(sn, 'real_level')), y = ytd(rows, (s2) => pct(s2(sn, 'real_level_orig'), s2(sn, 'real_level_orig', true)));
+      if (y) rows.push(y);
+      return rows;
+    };
+    const share = (sn) => {
+      if (!An) return shareOf(qv(sn, 'nominal_level_orig'), qv('1', 'nominal_level_orig'));
+      const rows = shareOf(av(sn, 'nominal_level'), av('1', 'nominal_level')), y = ytd(rows, (s2) => { const x = s2(sn, 'nominal_level_orig'), g = s2('1', 'nominal_level_orig'); return x != null && g ? (x / g) * 100 : null; });
+      if (y) rows.push(y);
+      return rows;
+    };
+    const aria = `Singapore GDP by expenditure, ${view === 'S' ? 'shares of nominal GDP' : view === 'C' ? 'contributions to growth in total demand' : 'real growth'}, ${An ? 'annual' : 'quarterly'}`;
+    const tag = `${view}${An ? 'A' : 'Q'}`;
+    if (view === 'S') {
+      J.chart('g-expc', { off: `g-expc-${tag}`, unit: '% of GDP', zero: true, q: !An, a: An, aria,
+        series: EXP_S.slice().reverse().map(([sn, name, tip, color, nol], i) => ({ key: sn, name, tip, color, nolegend: !!nol, bar: true, z: EXP_S.length - 1 - i, suf: '%', rows: share(sn) })) });
+    } else if (view === 'C') {
+      const T = td[An ? 'A' : 'Q'];
+      J.chart('g-expc', { off: `g-expc-${tag}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
+        series: [{ key: 'td', name: 'Total', tip: 'Total demand', color: RED, top: true, suf: '%', rows: T['1'] || [] }]
+          .concat(EXP_C.slice().reverse().map(([sn, name, tip, color], i) => ({ key: sn, name, tip, color, bar: true, z: EXP_C.length - 1 - i, suf: ' ppt', rows: T[sn] || [] }))) });
+    } else {
+      J.chart('g-expc', { off: `g-expc-${tag}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
+        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: growth('1') }]
+          .concat(EXP_G.map(([sn, name, tip, color]) => ({ key: sn, name, tip, color, suf: '%', rows: growth(sn) }))) });
+    }
+  });
 })();
