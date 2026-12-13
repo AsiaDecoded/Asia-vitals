@@ -260,7 +260,8 @@ dash.calc('gdp_table_4q', {
   const scenOn = () => { const on = {}; document.querySelectorAll('#g-scen-dd input[data-k]').forEach((c) => { on[c.dataset.k] = c.checked; }); return on; };
   const scenName = (k, d) => { const c = document.querySelector(`#g-scen-dd input[data-k="${k}"]`), t = c && c.parentElement ? c.parentElement.textContent.trim() : ''; return t || d; };
   const scenX = () => { const el = document.getElementById('g-scen-x'), v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : null; };
-  document.querySelectorAll('#g-scen-x').forEach((el) => el.addEventListener('input', () => dash.draw('g-scen-chart')));
+  // typing a custom value ticks the custom scenario
+  document.querySelectorAll('#g-scen-x').forEach((el) => el.addEventListener('input', () => { document.querySelectorAll('#g-scen-dd input[data-k="cus"]').forEach((c) => { c.checked = true; }); dash.draw('g-scen-chart'); }));
   document.querySelectorAll('#g-scen-dd input[data-k]').forEach((el) => el.addEventListener('change', () => dash.draw('g-scen-chart')));
   J.drawing('g-scen-cagr', (el) => { const s = scenBase(); el.textContent = s ? `${d3.format('.1f')(s.a * 100)}%` : '—'; });
   J.drawing('g-scen-chart', () => {
@@ -278,7 +279,7 @@ dash.calc('gdp_table_4q', {
       { key: 'a', color: NAVY, rows: path(s.a) },
       { key: 'up', color: BLUE, rows: path(s.a + band) },
       { key: 'dn', color: GREY, rows: path(s.a - band) },
-      { key: 'cus', color: YELLOW, rows: cx == null ? null : path(s.a + cx / 100), suffix: cx == null ? '' : ` (${ppt(cx)})` },
+      { key: 'cus', color: YELLOW, rows: cx == null ? null : path(s.a + cx / 100), suffix: cx == null ? '' : ` ${ppt(cx)}` },
     ];
     const series = all.filter((x) => on[x.key] && x.rows).map((x) => ({ key: x.key, name: scenName(x.key, x.key) + (x.suffix || ''), color: x.color, dash: x.dash, dec: 0, nodots: !x.dots, rows: x.rows }));
     const u = document.getElementById('g-scen-unit'); if (u) u.style.visibility = 'hidden';
