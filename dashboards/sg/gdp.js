@@ -3,6 +3,69 @@
 
 const SG_N = (v) => (v === '' || v == null ? null : Number(v));
 
+// GDP by industry and expenditure table (Indonesia's layout). Row keys: i + SingStat industry series number (sg_gdp),
+// e + expenditure series number (sg_gdp_exp). Balancing items have no meaningful y/y: shown as % of nominal GDP.
+const SG_BAL = /inventories|net exports|discrepancy/i;
+const SG_IDX = (rows, f) => { const m = new Map(); rows.forEach((r) => { const v = SG_N(r[f]); if (v != null) m.set(`${r.series_no}|${r.date}`, v); }); return m; };
+const SG_BACK = (d, y) => `${+d.slice(0, 4) - y}${d.slice(4)}`;
+dash.calc('gdp_table', {
+  title: 'GDP by industry and expenditure, quarterly',
+  description: 'One row per component and quarter: industries real y/y as published (M015631); expenditure components real y/y calculated from the chained real level, not seasonally adjusted (M014811); changes in inventories, net exports and the statistical discrepancy as % of nominal GDP (calculated). Imports have no better direction.',
+  inputs: ['sg_gdp', 'sg_gdp_exp'],
+  fn: (sg_gdp, sg_gdp_exp) => {
+    const out = [];
+    sg_gdp.forEach((r) => { const v = SG_N(r.real_yoy); if (v != null) out.push({ indicator: `i${r.series_no}`, measure: 'yoy', better: 'up', dec: 1, freq: 'Q', date: r.date, value: v }); });
+    const R = SG_IDX(sg_gdp_exp, 'real_level_orig'), N = SG_IDX(sg_gdp_exp, 'nominal_level_orig');
+    sg_gdp_exp.forEach((r) => {
+      const k = `e${r.series_no}`;
+      if (SG_BAL.test(r.component)) {
+        const v = N.get(`${r.series_no}|${r.date}`), g = N.get(`1|${r.date}`);
+        if (v != null && g) out.push({ indicator: k, measure: 'pct', better: 'none', dec: 1, freq: 'Q', date: r.date, value: (v / g) * 100 });
+        return;
+      }
+      const a = R.get(`${r.series_no}|${r.date}`), b = R.get(`${r.series_no}|${SG_BACK(r.date, 1)}`);
+      if (a != null && b > 0 && a > 0) out.push({ indicator: k, measure: 'yoy', better: /imports/i.test(r.component) ? 'none' : 'up', dec: 1, freq: 'Q', date: r.date, value: (a / b - 1) * 100 });
+    });
+    return out;
+  },
+});
+dash.calc('gdp_table_4q', {
+  title: 'Shares and contributions, latest four quarters',
+  description: 'Per component (calculated): share of nominal GDP, the mean of the latest four quarters of nominal value / nominal GDP x 100 (current prices, not seasonally adjusted); contribution to real GDP y/y, the mean of the latest four quarters of SingStat\'s published contributions (industries only: the levels are chained, so none is calculated for expenditure).',
+  inputs: ['sg_gdp', 'sg_gdp_exp'],
+  fn: (sg_gdp, sg_gdp_exp) => {
+    const mean = (v) => (v.length === 4 && v.every((x) => x != null) ? v.reduce((a, x) => a + x, 0) / 4 : null);
+    const out = [];
+    [['i', sg_gdp, true], ['e', sg_gdp_exp, false]].forEach(([pre, rows, ind]) => {
+      const q4 = Array.from(new Set(rows.filter((r) => r.series_no === '1' && SG_N(r.nominal_level_orig) != null).map((r) => r.date))).sort().slice(-4);
+      const N = SG_IDX(rows, 'nominal_level_orig'), C = ind ? SG_IDX(rows, 'contrib_yoy') : null;
+      Array.from(new Set(rows.map((r) => r.series_no))).forEach((sn) => {
+        const share = mean(q4.map((d) => { const v = N.get(`${sn}|${d}`), g = N.get(`1|${d}`); return v == null || !g ? null : (v / g) * 100; }));
+        const contrib = C && sn !== '1' ? mean(q4.map((d) => (C.has(`${sn}|${d}`) ? C.get(`${sn}|${d}`) : null))) : null;
+        out.push({ code: `${pre}${sn}`, share_4q: share, contrib_4q: contrib });
+      });
+    });
+    return out;
+  },
+});
+dash.calc('gdp_cagr5', {
+  title: 'Five-year compound growth, real',
+  description: 'Per component (calculated): compound annual growth of the real level, chained 2015 dollars, not seasonally adjusted, in the latest quarter against the same quarter five years earlier, (latest / earlier)^(1/5) - 1, in %. None for balancing items or non-positive levels.',
+  inputs: ['sg_gdp', 'sg_gdp_exp'],
+  fn: (sg_gdp, sg_gdp_exp) => {
+    const out = [];
+    [['i', sg_gdp], ['e', sg_gdp_exp]].forEach(([pre, rows]) => {
+      const last = rows.filter((r) => r.series_no === '1' && SG_N(r.real_level_orig) != null).reduce((m, r) => (r.date > m ? r.date : m), '');
+      const R = SG_IDX(rows, 'real_level_orig'), names = new Map(rows.map((r) => [r.series_no, r.component]));
+      names.forEach((comp, sn) => {
+        const a = R.get(`${sn}|${last}`), b = R.get(`${sn}|${SG_BACK(last, 5)}`);
+        out.push({ code: `${pre}${sn}`, cagr: a > 0 && b > 0 && !SG_BAL.test(comp) ? (Math.pow(a / b, 0.2) - 1) * 100 : null });
+      });
+    });
+    return out;
+  },
+});
+
 dash.calc('gdp_series', {
   title: 'GDP series',
   description: 'The GDP rows of sg_gdp only, with text cells read as numbers.',
@@ -178,21 +241,32 @@ dash.calc('expenditure_latest', {
       { key: 'v', name: 'Deflator', color: NAVY, rows: ix },
       { key: 'y', name: 'y/y (RHS)', color: RED, right: true, suf: '%', rows: yoy }] });
   });
-  // Tables 1 and 2: rows and labels in index.html (<tr data-k="series_no">); this fills the cells and the quarter
-  const fill = (calc, tid, fmt) => {
-    const tbl = document.getElementById(tid); if (!tbl) return;
-    const D = dash.data(calc), rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]'));
-    const by = new Map(D.status === 'ok' ? D.data.map((r) => [r.series_no, r]) : []);
-    rows.forEach((tr) => tr.querySelectorAll('td[data-c]').forEach((td) => {
-      const r = by.get(tr.dataset.k), v = r ? r[td.dataset.c] : null;
-      td.textContent = v == null ? '' : fmt(td.dataset.c, v);
-      td.classList.toggle('neg', v != null && v < 0);
-    }));
-  };
-  J.drawing('g-comp-table', () => fill('components_latest', 'g-comp-tbl', (c, v) => (c === 'real_level' ? d3.format(',.1f')(v) : J.f1(v))));
-  J.drawing('g-exp-table', () => fill('expenditure_latest', 'g-exp-tbl', (c, v) => (c === 'cagr5' ? J.f1(v) : d3.format(',.1f')(v))));
+  // Table, GDP by industry and expenditure: rows and labels in index.html (<tr data-k="i|e + series number">);
+  // J.sparkTable fills the sparkline, latest value and typical range; this fills contribution, share and CAGR cells.
+  J.drawing('g-gtab-table', () => {
+    J.sparkTable('g-gtab', 'gdp_table');
+    const T = dash.data('gdp_table_4q'), C = dash.data('gdp_cagr5');
+    const by = T.status === 'ok' ? new Map(T.data.map((r) => [r.code, r])) : new Map();
+    const cg = C.status === 'ok' ? new Map(C.data.map((r) => [r.code, r.cagr])) : new Map();
+    const f = (v) => (v == null ? '' : J.f1(v).replace(/^-0\.0$/, '0.0'));
+    document.querySelectorAll('#g-gtab-table tbody tr[data-k]').forEach((tr) => {
+      const r = by.get(tr.dataset.k);
+      tr.querySelectorAll('[data-c="share"], [data-c="contrib"], [data-c="cagr"]').forEach((td) => {
+        const c = td.dataset.c;
+        td.textContent = f(c === 'cagr' ? cg.get(tr.dataset.k) : r ? r[c === 'share' ? 'share_4q' : 'contrib_4q'] : null);
+      });
+    });
+  });
+  // collapsible group headings (Industry, Expenditure): the button is in the HTML; only aria-expanded and hidden change
+  document.querySelectorAll('#g-gtab-table tr.g-grp').forEach((g) => {
+    const b = g.querySelector('.g-grp-btn'); if (!b) return;
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      for (let r = g.nextElementSibling; r && !r.classList.contains('g-grp') && !r.classList.contains('gdp'); r = r.nextElementSibling) r.hidden = !open;
+    });
+  });
   J.drawing('g-table-q', (el) => { const c = one('components_latest'); el.textContent = c ? qName(c[0].date) : '—'; });
-  J.drawing('g-exp-q', (el) => { const c = one('expenditure_latest'); el.textContent = c ? qName(c[0].date) : '—'; });
 
   // Charts 1 and 2: annual GDP level and per capita from 1960 (sg_gdp_annual: SingStat M015721, M015031, M015101, M015891,
   // M015121), real (chained 2015 dollars), nominal (current prices) and US$ (current prices; per capita also real), as SingStat publishes them.
