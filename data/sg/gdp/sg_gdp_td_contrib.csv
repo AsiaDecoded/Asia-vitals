@@ -1,0 +1,2905 @@
+freq,date,series_no,component,contrib
+A,1961-01-01,1,Total demand,0.4
+A,1961-01-01,1.1,Total domestic demand,3.6
+A,1961-01-01,1.1.1,Final domestic demand,5.3
+A,1961-01-01,1.1.1.1,Consumption,3.8
+A,1961-01-01,1.1.1.1.1,Public consumption,0.6
+A,1961-01-01,1.1.1.1.2,Private consumption,3.2
+A,1961-01-01,1.1.1.2,Gross fixed capital formation,1.5
+A,1961-01-01,1.1.1.2.1,Public GFCF,0.5
+A,1961-01-01,1.1.1.2.2,Private GFCF,1.1
+A,1961-01-01,1.1.2,Changes in inventories,-1.7
+A,1961-01-01,1.2,External demand,-3.3
+A,1962-01-01,1,Total demand,5.9
+A,1962-01-01,1.1,Total domestic demand,3.2
+A,1962-01-01,1.1.1,Final domestic demand,2.7
+A,1962-01-01,1.1.1.1,Consumption,1.7
+A,1962-01-01,1.1.1.1.1,Public consumption,0.3
+A,1962-01-01,1.1.1.1.2,Private consumption,1.4
+A,1962-01-01,1.1.1.2,Gross fixed capital formation,1.0
+A,1962-01-01,1.1.1.2.1,Public GFCF,0.4
+A,1962-01-01,1.1.1.2.2,Private GFCF,0.6
+A,1962-01-01,1.1.2,Changes in inventories,0.5
+A,1962-01-01,1.2,External demand,2.6
+A,1963-01-01,1,Total demand,12.7
+A,1963-01-01,1.1,Total domestic demand,4.9
+A,1963-01-01,1.1.1,Final domestic demand,3.6
+A,1963-01-01,1.1.1.1,Consumption,2.2
+A,1963-01-01,1.1.1.1.1,Public consumption,0.6
+A,1963-01-01,1.1.1.1.2,Private consumption,1.6
+A,1963-01-01,1.1.1.2,Gross fixed capital formation,1.3
+A,1963-01-01,1.1.1.2.1,Public GFCF,0.6
+A,1963-01-01,1.1.1.2.2,Private GFCF,0.7
+A,1963-01-01,1.1.2,Changes in inventories,1.3
+A,1963-01-01,1.2,External demand,7.7
+A,1964-01-01,1,Total demand,-12.0
+A,1964-01-01,1.1,Total domestic demand,-2.0
+A,1964-01-01,1.1.1,Final domestic demand,-0.2
+A,1964-01-01,1.1.1.1,Consumption,-1.5
+A,1964-01-01,1.1.1.1.1,Public consumption,0.1
+A,1964-01-01,1.1.1.1.2,Private consumption,-1.6
+A,1964-01-01,1.1.1.2,Gross fixed capital formation,1.3
+A,1964-01-01,1.1.1.2.1,Public GFCF,0.5
+A,1964-01-01,1.1.1.2.2,Private GFCF,0.9
+A,1964-01-01,1.1.2,Changes in inventories,-1.8
+A,1964-01-01,1.2,External demand,-10.1
+A,1965-01-01,1,Total demand,9.0
+A,1965-01-01,1.1,Total domestic demand,3.6
+A,1965-01-01,1.1.1,Final domestic demand,2.9
+A,1965-01-01,1.1.1.1,Consumption,1.8
+A,1965-01-01,1.1.1.1.1,Public consumption,0.4
+A,1965-01-01,1.1.1.1.2,Private consumption,1.4
+A,1965-01-01,1.1.1.2,Gross fixed capital formation,1.1
+A,1965-01-01,1.1.1.2.1,Public GFCF,0.1
+A,1965-01-01,1.1.1.2.2,Private GFCF,1.0
+A,1965-01-01,1.1.2,Changes in inventories,0.7
+A,1965-01-01,1.2,External demand,5.4
+A,1966-01-01,1,Total demand,13.1
+A,1966-01-01,1.1,Total domestic demand,3.8
+A,1966-01-01,1.1.1,Final domestic demand,3.3
+A,1966-01-01,1.1.1.1,Consumption,3.0
+A,1966-01-01,1.1.1.1.1,Public consumption,0.6
+A,1966-01-01,1.1.1.1.2,Private consumption,2.4
+A,1966-01-01,1.1.1.2,Gross fixed capital formation,0.3
+A,1966-01-01,1.1.1.2.1,Public GFCF,0.4
+A,1966-01-01,1.1.1.2.2,Private GFCF,-0.1
+A,1966-01-01,1.1.2,Changes in inventories,0.5
+A,1966-01-01,1.2,External demand,9.3
+A,1967-01-01,1,Total demand,7.0
+A,1967-01-01,1.1,Total domestic demand,5.0
+A,1967-01-01,1.1.1,Final domestic demand,4.6
+A,1967-01-01,1.1.1.1,Consumption,3.4
+A,1967-01-01,1.1.1.1.1,Public consumption,0.4
+A,1967-01-01,1.1.1.1.2,Private consumption,3.0
+A,1967-01-01,1.1.1.2,Gross fixed capital formation,1.2
+A,1967-01-01,1.1.1.2.1,Public GFCF,-0.2
+A,1967-01-01,1.1.1.2.2,Private GFCF,1.4
+A,1967-01-01,1.1.2,Changes in inventories,0.4
+A,1967-01-01,1.2,External demand,2.1
+A,1968-01-01,1,Total demand,24.7
+A,1968-01-01,1.1,Total domestic demand,6.9
+A,1968-01-01,1.1.1,Final domestic demand,7.1
+A,1968-01-01,1.1.1.1,Consumption,4.2
+A,1968-01-01,1.1.1.1.1,Public consumption,0.8
+A,1968-01-01,1.1.1.1.2,Private consumption,3.4
+A,1968-01-01,1.1.1.2,Gross fixed capital formation,2.9
+A,1968-01-01,1.1.1.2.1,Public GFCF,0.8
+A,1968-01-01,1.1.1.2.2,Private GFCF,2.1
+A,1968-01-01,1.1.2,Changes in inventories,-0.1
+A,1968-01-01,1.2,External demand,17.7
+A,1969-01-01,1,Total demand,16.0
+A,1969-01-01,1.1,Total domestic demand,6.6
+A,1969-01-01,1.1.1,Final domestic demand,6.5
+A,1969-01-01,1.1.1.1,Consumption,3.6
+A,1969-01-01,1.1.1.1.1,Public consumption,1.0
+A,1969-01-01,1.1.1.1.2,Private consumption,2.6
+A,1969-01-01,1.1.1.2,Gross fixed capital formation,2.8
+A,1969-01-01,1.1.1.2.1,Public GFCF,0.1
+A,1969-01-01,1.1.1.2.2,Private GFCF,2.8
+A,1969-01-01,1.1.2,Changes in inventories,0.1
+A,1969-01-01,1.2,External demand,9.4
+A,1970-01-01,1,Total demand,13.2
+A,1970-01-01,1.1,Total domestic demand,10.3
+A,1970-01-01,1.1.1,Final domestic demand,8.2
+A,1970-01-01,1.1.1.1,Consumption,4.6
+A,1970-01-01,1.1.1.1.1,Public consumption,1.0
+A,1970-01-01,1.1.1.1.2,Private consumption,3.6
+A,1970-01-01,1.1.1.2,Gross fixed capital formation,3.6
+A,1970-01-01,1.1.1.2.1,Public GFCF,0.4
+A,1970-01-01,1.1.1.2.2,Private GFCF,3.2
+A,1970-01-01,1.1.2,Changes in inventories,2.1
+A,1970-01-01,1.2,External demand,2.9
+A,1971-01-01,1,Total demand,12.4
+A,1971-01-01,1.1,Total domestic demand,6.9
+A,1971-01-01,1.1.1,Final domestic demand,7.3
+A,1971-01-01,1.1.1.1,Consumption,4.1
+A,1971-01-01,1.1.1.1.1,Public consumption,0.8
+A,1971-01-01,1.1.1.1.2,Private consumption,3.3
+A,1971-01-01,1.1.1.2,Gross fixed capital formation,3.2
+A,1971-01-01,1.1.1.2.1,Public GFCF,0.1
+A,1971-01-01,1.1.1.2.2,Private GFCF,3.1
+A,1971-01-01,1.1.2,Changes in inventories,-0.4
+A,1971-01-01,1.2,External demand,5.5
+A,1972-01-01,1,Total demand,7.6
+A,1972-01-01,1.1,Total domestic demand,4.8
+A,1972-01-01,1.1.1,Final domestic demand,5.5
+A,1972-01-01,1.1.1.1,Consumption,3.2
+A,1972-01-01,1.1.1.1.1,Public consumption,0.7
+A,1972-01-01,1.1.1.1.2,Private consumption,2.5
+A,1972-01-01,1.1.1.2,Gross fixed capital formation,2.2
+A,1972-01-01,1.1.1.2.1,Public GFCF,1.3
+A,1972-01-01,1.1.1.2.2,Private GFCF,1.0
+A,1972-01-01,1.1.2,Changes in inventories,-0.7
+A,1972-01-01,1.2,External demand,2.8
+A,1973-01-01,1,Total demand,14.7
+A,1973-01-01,1.1,Total domestic demand,4.0
+A,1973-01-01,1.1.1,Final domestic demand,3.7
+A,1973-01-01,1.1.1.1,Consumption,2.6
+A,1973-01-01,1.1.1.1.1,Public consumption,0.3
+A,1973-01-01,1.1.1.1.2,Private consumption,2.3
+A,1973-01-01,1.1.1.2,Gross fixed capital formation,1.1
+A,1973-01-01,1.1.1.2.1,Public GFCF,-0.4
+A,1973-01-01,1.1.1.2.2,Private GFCF,1.6
+A,1973-01-01,1.1.2,Changes in inventories,0.3
+A,1973-01-01,1.2,External demand,10.7
+A,1974-01-01,1,Total demand,13.1
+A,1974-01-01,1.1,Total domestic demand,5.6
+A,1974-01-01,1.1.1,Final domestic demand,3.5
+A,1974-01-01,1.1.1.1,Consumption,1.9
+A,1974-01-01,1.1.1.1.1,Public consumption,0.0
+A,1974-01-01,1.1.1.1.2,Private consumption,1.8
+A,1974-01-01,1.1.1.2,Gross fixed capital formation,1.6
+A,1974-01-01,1.1.1.2.1,Public GFCF,0.6
+A,1974-01-01,1.1.1.2.2,Private GFCF,1.1
+A,1974-01-01,1.1.2,Changes in inventories,2.1
+A,1974-01-01,1.2,External demand,7.5
+A,1975-01-01,1,Total demand,-1.7
+A,1975-01-01,1.1,Total domestic demand,-0.3
+A,1975-01-01,1.1.1,Final domestic demand,0.8
+A,1975-01-01,1.1.1.1,Consumption,0.8
+A,1975-01-01,1.1.1.1.1,Public consumption,0.1
+A,1975-01-01,1.1.1.1.2,Private consumption,0.7
+A,1975-01-01,1.1.1.2,Gross fixed capital formation,-0.1
+A,1975-01-01,1.1.1.2.1,Public GFCF,0.9
+A,1975-01-01,1.1.1.2.2,Private GFCF,-1.0
+A,1975-01-01,1.1.2,Changes in inventories,-1.1
+A,1975-01-01,1.2,External demand,-1.5
+A,1976-01-01,1,Total demand,9.3
+A,1976-01-01,1.1,Total domestic demand,2.6
+A,1976-01-01,1.1.1,Final domestic demand,2.2
+A,1976-01-01,1.1.1.1,Consumption,1.5
+A,1976-01-01,1.1.1.1.1,Public consumption,0.2
+A,1976-01-01,1.1.1.1.2,Private consumption,1.3
+A,1976-01-01,1.1.1.2,Gross fixed capital formation,0.7
+A,1976-01-01,1.1.1.2.1,Public GFCF,1.0
+A,1976-01-01,1.1.1.2.2,Private GFCF,-0.3
+A,1976-01-01,1.1.2,Changes in inventories,0.4
+A,1976-01-01,1.2,External demand,6.7
+A,1977-01-01,1,Total demand,9.3
+A,1977-01-01,1.1,Total domestic demand,1.0
+A,1977-01-01,1.1.1,Final domestic demand,1.7
+A,1977-01-01,1.1.1.1,Consumption,1.5
+A,1977-01-01,1.1.1.1.1,Public consumption,0.4
+A,1977-01-01,1.1.1.1.2,Private consumption,1.2
+A,1977-01-01,1.1.1.2,Gross fixed capital formation,0.2
+A,1977-01-01,1.1.1.2.1,Public GFCF,0.3
+A,1977-01-01,1.1.1.2.2,Private GFCF,-0.1
+A,1977-01-01,1.1.2,Changes in inventories,-0.7
+A,1977-01-01,1.2,External demand,8.2
+A,1978-01-01,1,Total demand,10.8
+A,1978-01-01,1.1,Total domestic demand,3.7
+A,1978-01-01,1.1.1,Final domestic demand,3.5
+A,1978-01-01,1.1.1.1,Consumption,1.9
+A,1978-01-01,1.1.1.1.1,Public consumption,0.4
+A,1978-01-01,1.1.1.1.2,Private consumption,1.4
+A,1978-01-01,1.1.1.2,Gross fixed capital formation,1.6
+A,1978-01-01,1.1.1.2.1,Public GFCF,0.1
+A,1978-01-01,1.1.1.2.2,Private GFCF,1.5
+A,1978-01-01,1.1.2,Changes in inventories,0.3
+A,1978-01-01,1.2,External demand,7.1
+A,1979-01-01,1,Total demand,18.4
+A,1979-01-01,1.1,Total domestic demand,4.1
+A,1979-01-01,1.1.1,Final domestic demand,3.1
+A,1979-01-01,1.1.1.1,Consumption,1.4
+A,1979-01-01,1.1.1.1.1,Public consumption,0.0
+A,1979-01-01,1.1.1.1.2,Private consumption,1.4
+A,1979-01-01,1.1.1.2,Gross fixed capital formation,1.7
+A,1979-01-01,1.1.1.2.1,Public GFCF,-0.6
+A,1979-01-01,1.1.1.2.2,Private GFCF,2.3
+A,1979-01-01,1.1.2,Changes in inventories,1.0
+A,1979-01-01,1.2,External demand,14.4
+A,1980-01-01,1,Total demand,17.8
+A,1980-01-01,1.1,Total domestic demand,3.8
+A,1980-01-01,1.1.1,Final domestic demand,3.9
+A,1980-01-01,1.1.1.1,Consumption,1.4
+A,1980-01-01,1.1.1.1.1,Public consumption,0.3
+A,1980-01-01,1.1.1.1.2,Private consumption,1.1
+A,1980-01-01,1.1.1.2,Gross fixed capital formation,2.5
+A,1980-01-01,1.1.1.2.1,Public GFCF,0.6
+A,1980-01-01,1.1.1.2.2,Private GFCF,1.9
+A,1980-01-01,1.1.2,Changes in inventories,-0.1
+A,1980-01-01,1.2,External demand,14.0
+A,1981-01-01,1,Total demand,9.5
+A,1981-01-01,1.1,Total domestic demand,2.1
+A,1981-01-01,1.1.1,Final domestic demand,3.0
+A,1981-01-01,1.1.1.1,Consumption,1.0
+A,1981-01-01,1.1.1.1.1,Public consumption,0.2
+A,1981-01-01,1.1.1.1.2,Private consumption,0.8
+A,1981-01-01,1.1.1.2,Gross fixed capital formation,2.1
+A,1981-01-01,1.1.1.2.1,Public GFCF,0.4
+A,1981-01-01,1.1.1.2.2,Private GFCF,1.7
+A,1981-01-01,1.1.2,Changes in inventories,-0.9
+A,1981-01-01,1.2,External demand,7.4
+A,1982-01-01,1,Total demand,6.6
+A,1982-01-01,1.1,Total domestic demand,3.4
+A,1982-01-01,1.1.1,Final domestic demand,4.0
+A,1982-01-01,1.1.1.1,Consumption,1.1
+A,1982-01-01,1.1.1.1.1,Public consumption,0.4
+A,1982-01-01,1.1.1.1.2,Private consumption,0.6
+A,1982-01-01,1.1.1.2,Gross fixed capital formation,3.0
+A,1982-01-01,1.1.1.2.1,Public GFCF,1.4
+A,1982-01-01,1.1.1.2.2,Private GFCF,1.6
+A,1982-01-01,1.1.2,Changes in inventories,-0.6
+A,1982-01-01,1.2,External demand,3.2
+A,1983-01-01,1,Total demand,6.6
+A,1983-01-01,1.1,Total domestic demand,3.0
+A,1983-01-01,1.1.1,Final domestic demand,3.0
+A,1983-01-01,1.1.1.1,Consumption,1.3
+A,1983-01-01,1.1.1.1.1,Public consumption,0.4
+A,1983-01-01,1.1.1.1.2,Private consumption,0.9
+A,1983-01-01,1.1.1.2,Gross fixed capital formation,1.8
+A,1983-01-01,1.1.1.2.1,Public GFCF,1.3
+A,1983-01-01,1.1.1.2.2,Private GFCF,0.5
+A,1983-01-01,1.1.2,Changes in inventories,0.0
+A,1983-01-01,1.2,External demand,3.6
+A,1984-01-01,1,Total demand,8.3
+A,1984-01-01,1.1,Total domestic demand,2.9
+A,1984-01-01,1.1.1,Final domestic demand,2.9
+A,1984-01-01,1.1.1.1,Consumption,1.2
+A,1984-01-01,1.1.1.1.1,Public consumption,0.2
+A,1984-01-01,1.1.1.1.2,Private consumption,1.0
+A,1984-01-01,1.1.1.2,Gross fixed capital formation,1.7
+A,1984-01-01,1.1.1.2.1,Public GFCF,0.5
+A,1984-01-01,1.1.1.2.2,Private GFCF,1.2
+A,1984-01-01,1.1.2,Changes in inventories,0.1
+A,1984-01-01,1.2,External demand,5.4
+A,1985-01-01,1,Total demand,-3.4
+A,1985-01-01,1.1,Total domestic demand,-1.4
+A,1985-01-01,1.1.1,Final domestic demand,-1.3
+A,1985-01-01,1.1.1.1,Consumption,0.8
+A,1985-01-01,1.1.1.1.1,Public consumption,0.8
+A,1985-01-01,1.1.1.1.2,Private consumption,0.0
+A,1985-01-01,1.1.1.2,Gross fixed capital formation,-2.1
+A,1985-01-01,1.1.1.2.1,Public GFCF,-0.3
+A,1985-01-01,1.1.1.2.2,Private GFCF,-1.8
+A,1985-01-01,1.1.2,Changes in inventories,-0.1
+A,1985-01-01,1.2,External demand,-2.0
+A,1986-01-01,1,Total demand,6.9
+A,1986-01-01,1.1,Total domestic demand,-0.9
+A,1986-01-01,1.1.1,Final domestic demand,-1.2
+A,1986-01-01,1.1.1.1,Consumption,0.7
+A,1986-01-01,1.1.1.1.1,Public consumption,0.0
+A,1986-01-01,1.1.1.1.2,Private consumption,0.7
+A,1986-01-01,1.1.1.2,Gross fixed capital formation,-2.0
+A,1986-01-01,1.1.1.2.1,Public GFCF,0.3
+A,1986-01-01,1.1.1.2.2,Private GFCF,-2.3
+A,1986-01-01,1.1.2,Changes in inventories,0.4
+A,1986-01-01,1.2,External demand,7.8
+A,1987-01-01,1,Total demand,12.1
+A,1987-01-01,1.1,Total domestic demand,3.5
+A,1987-01-01,1.1.1,Final domestic demand,2.1
+A,1987-01-01,1.1.1.1,Consumption,2.0
+A,1987-01-01,1.1.1.1.1,Public consumption,0.1
+A,1987-01-01,1.1.1.1.2,Private consumption,1.9
+A,1987-01-01,1.1.1.2,Gross fixed capital formation,0.1
+A,1987-01-01,1.1.1.2.1,Public GFCF,-0.7
+A,1987-01-01,1.1.1.2.2,Private GFCF,0.8
+A,1987-01-01,1.1.2,Changes in inventories,1.4
+A,1987-01-01,1.2,External demand,8.6
+A,1988-01-01,1,Total demand,20.8
+A,1988-01-01,1.1,Total domestic demand,2.0
+A,1988-01-01,1.1.1,Final domestic demand,2.5
+A,1988-01-01,1.1.1.1,Consumption,1.8
+A,1988-01-01,1.1.1.1.1,Public consumption,-0.3
+A,1988-01-01,1.1.1.1.2,Private consumption,2.1
+A,1988-01-01,1.1.1.2,Gross fixed capital formation,0.7
+A,1988-01-01,1.1.1.2.1,Public GFCF,-1.3
+A,1988-01-01,1.1.1.2.2,Private GFCF,2.0
+A,1988-01-01,1.1.2,Changes in inventories,-0.6
+A,1988-01-01,1.2,External demand,18.8
+A,1989-01-01,1,Total demand,9.9
+A,1989-01-01,1.1,Total domestic demand,3.3
+A,1989-01-01,1.1.1,Final domestic demand,3.4
+A,1989-01-01,1.1.1.1,Consumption,1.6
+A,1989-01-01,1.1.1.1.1,Public consumption,0.2
+A,1989-01-01,1.1.1.1.2,Private consumption,1.4
+A,1989-01-01,1.1.1.2,Gross fixed capital formation,1.7
+A,1989-01-01,1.1.1.2.1,Public GFCF,-0.3
+A,1989-01-01,1.1.1.2.2,Private GFCF,2.1
+A,1989-01-01,1.1.2,Changes in inventories,-0.1
+A,1989-01-01,1.2,External demand,6.7
+A,1990-01-01,1,Total demand,12.5
+A,1990-01-01,1.1,Total domestic demand,3.7
+A,1990-01-01,1.1.1,Final domestic demand,3.0
+A,1990-01-01,1.1.1.1,Consumption,1.7
+A,1990-01-01,1.1.1.1.1,Public consumption,0.4
+A,1990-01-01,1.1.1.1.2,Private consumption,1.3
+A,1990-01-01,1.1.1.2,Gross fixed capital formation,1.3
+A,1990-01-01,1.1.1.2.1,Public GFCF,0.3
+A,1990-01-01,1.1.1.2.2,Private GFCF,1.0
+A,1990-01-01,1.1.2,Changes in inventories,0.8
+A,1990-01-01,1.2,External demand,8.7
+A,1991-01-01,1,Total demand,7.5
+A,1991-01-01,1.1,Total domestic demand,1.8
+A,1991-01-01,1.1.1,Final domestic demand,2.9
+A,1991-01-01,1.1.1.1,Consumption,1.3
+A,1991-01-01,1.1.1.1.1,Public consumption,0.3
+A,1991-01-01,1.1.1.1.2,Private consumption,1.0
+A,1991-01-01,1.1.1.2,Gross fixed capital formation,1.6
+A,1991-01-01,1.1.1.2.1,Public GFCF,0.6
+A,1991-01-01,1.1.1.2.2,Private GFCF,1.0
+A,1991-01-01,1.1.2,Changes in inventories,-1.1
+A,1991-01-01,1.2,External demand,5.7
+A,1992-01-01,1,Total demand,7.2
+A,1992-01-01,1.1,Total domestic demand,2.4
+A,1992-01-01,1.1.1,Final domestic demand,2.6
+A,1992-01-01,1.1.1.1,Consumption,1.1
+A,1992-01-01,1.1.1.1.1,Public consumption,0.1
+A,1992-01-01,1.1.1.1.2,Private consumption,1.0
+A,1992-01-01,1.1.1.2,Gross fixed capital formation,1.6
+A,1992-01-01,1.1.1.2.1,Public GFCF,0.1
+A,1992-01-01,1.1.1.2.2,Private GFCF,1.5
+A,1992-01-01,1.1.2,Changes in inventories,-0.2
+A,1992-01-01,1.2,External demand,4.8
+A,1993-01-01,1,Total demand,16.0
+A,1993-01-01,1.1,Total domestic demand,5.0
+A,1993-01-01,1.1.1,Final domestic demand,4.0
+A,1993-01-01,1.1.1.1,Consumption,2.6
+A,1993-01-01,1.1.1.1.1,Public consumption,0.5
+A,1993-01-01,1.1.1.1.2,Private consumption,2.0
+A,1993-01-01,1.1.1.2,Gross fixed capital formation,1.4
+A,1993-01-01,1.1.1.2.1,Public GFCF,0.2
+A,1993-01-01,1.1.1.2.2,Private GFCF,1.2
+A,1993-01-01,1.1.2,Changes in inventories,1.0
+A,1993-01-01,1.2,External demand,11.0
+A,1994-01-01,1,Total demand,13.3
+A,1994-01-01,1.1,Total domestic demand,1.4
+A,1994-01-01,1.1.1,Final domestic demand,2.6
+A,1994-01-01,1.1.1.1,Consumption,1.2
+A,1994-01-01,1.1.1.1.1,Public consumption,0.0
+A,1994-01-01,1.1.1.1.2,Private consumption,1.3
+A,1994-01-01,1.1.1.2,Gross fixed capital formation,1.4
+A,1994-01-01,1.1.1.2.1,Public GFCF,0.6
+A,1994-01-01,1.1.1.2.2,Private GFCF,0.8
+A,1994-01-01,1.1.2,Changes in inventories,-1.2
+A,1994-01-01,1.2,External demand,11.9
+A,1995-01-01,1,Total demand,17.1
+A,1995-01-01,1.1,Total domestic demand,3.1
+A,1995-01-01,1.1.1,Final domestic demand,2.6
+A,1995-01-01,1.1.1.1,Consumption,1.0
+A,1995-01-01,1.1.1.1.1,Public consumption,0.3
+A,1995-01-01,1.1.1.1.2,Private consumption,0.7
+A,1995-01-01,1.1.1.2,Gross fixed capital formation,1.6
+A,1995-01-01,1.1.1.2.1,Public GFCF,0.1
+A,1995-01-01,1.1.1.2.2,Private GFCF,1.6
+A,1995-01-01,1.1.2,Changes in inventories,0.5
+A,1995-01-01,1.2,External demand,14.0
+A,1996-01-01,1,Total demand,9.5
+A,1996-01-01,1.1,Total domestic demand,3.0
+A,1996-01-01,1.1.1,Final domestic demand,4.6
+A,1996-01-01,1.1.1.1,Consumption,1.5
+A,1996-01-01,1.1.1.1.1,Public consumption,0.5
+A,1996-01-01,1.1.1.1.2,Private consumption,1.0
+A,1996-01-01,1.1.1.2,Gross fixed capital formation,3.0
+A,1996-01-01,1.1.1.2.1,Public GFCF,0.2
+A,1996-01-01,1.1.1.2.2,Private GFCF,2.8
+A,1996-01-01,1.1.2,Changes in inventories,-1.5
+A,1996-01-01,1.2,External demand,6.4
+A,1997-01-01,1,Total demand,10.6
+A,1997-01-01,1.1,Total domestic demand,3.7
+A,1997-01-01,1.1.1,Final domestic demand,2.7
+A,1997-01-01,1.1.1.1,Consumption,1.1
+A,1997-01-01,1.1.1.1.1,Public consumption,0.2
+A,1997-01-01,1.1.1.1.2,Private consumption,0.9
+A,1997-01-01,1.1.1.2,Gross fixed capital formation,1.5
+A,1997-01-01,1.1.1.2.1,Public GFCF,0.6
+A,1997-01-01,1.1.1.2.2,Private GFCF,1.0
+A,1997-01-01,1.1.2,Changes in inventories,1.1
+A,1997-01-01,1.2,External demand,6.9
+A,1998-01-01,1,Total demand,-6.2
+A,1998-01-01,1.1,Total domestic demand,-3.3
+A,1998-01-01,1.1.1,Final domestic demand,-0.8
+A,1998-01-01,1.1.1.1,Consumption,0.0
+A,1998-01-01,1.1.1.1.1,Public consumption,0.3
+A,1998-01-01,1.1.1.1.2,Private consumption,-0.3
+A,1998-01-01,1.1.1.2,Gross fixed capital formation,-0.8
+A,1998-01-01,1.1.1.2.1,Public GFCF,0.3
+A,1998-01-01,1.1.1.2.2,Private GFCF,-1.0
+A,1998-01-01,1.1.2,Changes in inventories,-2.5
+A,1998-01-01,1.2,External demand,-2.9
+A,1999-01-01,1,Total demand,8.5
+A,1999-01-01,1.1,Total domestic demand,3.0
+A,1999-01-01,1.1.1,Final domestic demand,1.1
+A,1999-01-01,1.1.1.1,Consumption,1.8
+A,1999-01-01,1.1.1.1.1,Public consumption,0.3
+A,1999-01-01,1.1.1.1.2,Private consumption,1.5
+A,1999-01-01,1.1.1.2,Gross fixed capital formation,-0.7
+A,1999-01-01,1.1.1.2.1,Public GFCF,0.2
+A,1999-01-01,1.1.1.2.2,Private GFCF,-0.9
+A,1999-01-01,1.1.2,Changes in inventories,1.9
+A,1999-01-01,1.2,External demand,5.4
+A,2000-01-01,1,Total demand,16.0
+A,2000-01-01,1.1,Total domestic demand,6.3
+A,2000-01-01,1.1.1,Final domestic demand,4.4
+A,2000-01-01,1.1.1.1,Consumption,2.8
+A,2000-01-01,1.1.1.1.1,Public consumption,0.7
+A,2000-01-01,1.1.1.1.2,Private consumption,2.2
+A,2000-01-01,1.1.1.2,Gross fixed capital formation,1.5
+A,2000-01-01,1.1.1.2.1,Public GFCF,0.0
+A,2000-01-01,1.1.1.2.2,Private GFCF,1.5
+A,2000-01-01,1.1.2,Changes in inventories,1.9
+A,2000-01-01,1.2,External demand,9.7
+A,2001-01-01,1,Total demand,-3.9
+A,2001-01-01,1.1,Total domestic demand,-1.4
+A,2001-01-01,1.1.1,Final domestic demand,0.8
+A,2001-01-01,1.1.1.1,Consumption,1.4
+A,2001-01-01,1.1.1.1.1,Public consumption,0.2
+A,2001-01-01,1.1.1.1.2,Private consumption,1.2
+A,2001-01-01,1.1.1.2,Gross fixed capital formation,-0.6
+A,2001-01-01,1.1.1.2.1,Public GFCF,0.2
+A,2001-01-01,1.1.1.2.2,Private GFCF,-0.8
+A,2001-01-01,1.1.2,Changes in inventories,-2.2
+A,2001-01-01,1.2,External demand,-2.5
+A,2002-01-01,1,Total demand,5.3
+A,2002-01-01,1.1,Total domestic demand,0.3
+A,2002-01-01,1.1.1,Final domestic demand,-0.3
+A,2002-01-01,1.1.1.1,Consumption,0.8
+A,2002-01-01,1.1.1.1.1,Public consumption,0.2
+A,2002-01-01,1.1.1.1.2,Private consumption,0.6
+A,2002-01-01,1.1.1.2,Gross fixed capital formation,-1.1
+A,2002-01-01,1.1.1.2.1,Public GFCF,-0.3
+A,2002-01-01,1.1.1.2.2,Private GFCF,-0.7
+A,2002-01-01,1.1.2,Changes in inventories,0.6
+A,2002-01-01,1.2,External demand,5.0
+A,2003-01-01,1,Total demand,7.1
+A,2003-01-01,1.1,Total domestic demand,-2.4
+A,2003-01-01,1.1.1,Final domestic demand,-0.3
+A,2003-01-01,1.1.1.1,Consumption,0.3
+A,2003-01-01,1.1.1.1.1,Public consumption,0.0
+A,2003-01-01,1.1.1.1.2,Private consumption,0.2
+A,2003-01-01,1.1.1.2,Gross fixed capital formation,-0.5
+A,2003-01-01,1.1.1.2.1,Public GFCF,0.0
+A,2003-01-01,1.1.1.2.2,Private GFCF,-0.5
+A,2003-01-01,1.1.2,Changes in inventories,-2.2
+A,2003-01-01,1.2,External demand,9.6
+A,2004-01-01,1,Total demand,18.1
+A,2004-01-01,1.1,Total domestic demand,3.9
+A,2004-01-01,1.1.1,Final domestic demand,1.8
+A,2004-01-01,1.1.1.1,Consumption,0.9
+A,2004-01-01,1.1.1.1.1,Public consumption,0.0
+A,2004-01-01,1.1.1.1.2,Private consumption,0.9
+A,2004-01-01,1.1.1.2,Gross fixed capital formation,0.9
+A,2004-01-01,1.1.1.2.1,Public GFCF,-0.2
+A,2004-01-01,1.1.1.2.2,Private GFCF,1.1
+A,2004-01-01,1.1.2,Changes in inventories,2.0
+A,2004-01-01,1.2,External demand,14.2
+A,2005-01-01,1,Total demand,10.2
+A,2005-01-01,1.1,Total domestic demand,0.8
+A,2005-01-01,1.1.1,Final domestic demand,1.0
+A,2005-01-01,1.1.1.1,Consumption,0.7
+A,2005-01-01,1.1.1.1.1,Public consumption,0.1
+A,2005-01-01,1.1.1.1.2,Private consumption,0.6
+A,2005-01-01,1.1.1.2,Gross fixed capital formation,0.3
+A,2005-01-01,1.1.1.2.1,Public GFCF,-0.1
+A,2005-01-01,1.1.1.2.2,Private GFCF,0.4
+A,2005-01-01,1.1.2,Changes in inventories,-0.3
+A,2005-01-01,1.2,External demand,9.5
+A,2006-01-01,1,Total demand,10.2
+A,2006-01-01,1.1,Total domestic demand,1.9
+A,2006-01-01,1.1.1,Final domestic demand,1.6
+A,2006-01-01,1.1.1.1,Consumption,0.8
+A,2006-01-01,1.1.1.1.1,Public consumption,0.2
+A,2006-01-01,1.1.1.1.2,Private consumption,0.6
+A,2006-01-01,1.1.1.2,Gross fixed capital formation,0.7
+A,2006-01-01,1.1.1.2.1,Public GFCF,-0.2
+A,2006-01-01,1.1.1.2.2,Private GFCF,0.9
+A,2006-01-01,1.1.2,Changes in inventories,0.3
+A,2006-01-01,1.2,External demand,8.3
+A,2007-01-01,1,Total demand,8.4
+A,2007-01-01,1.1,Total domestic demand,1.8
+A,2007-01-01,1.1.1,Final domestic demand,2.2
+A,2007-01-01,1.1.1.1,Consumption,1.0
+A,2007-01-01,1.1.1.1.1,Public consumption,0.1
+A,2007-01-01,1.1.1.1.2,Private consumption,0.9
+A,2007-01-01,1.1.1.2,Gross fixed capital formation,1.2
+A,2007-01-01,1.1.1.2.1,Public GFCF,0.0
+A,2007-01-01,1.1.1.2.2,Private GFCF,1.2
+A,2007-01-01,1.1.2,Changes in inventories,-0.3
+A,2007-01-01,1.2,External demand,6.5
+A,2008-01-01,1,Total demand,7.1
+A,2008-01-01,1.1,Total domestic demand,3.1
+A,2008-01-01,1.1.1,Final domestic demand,1.7
+A,2008-01-01,1.1.1.1,Consumption,0.8
+A,2008-01-01,1.1.1.1.1,Public consumption,0.2
+A,2008-01-01,1.1.1.1.2,Private consumption,0.6
+A,2008-01-01,1.1.1.2,Gross fixed capital formation,0.9
+A,2008-01-01,1.1.1.2.1,Public GFCF,0.2
+A,2008-01-01,1.1.1.2.2,Private GFCF,0.8
+A,2008-01-01,1.1.2,Changes in inventories,1.4
+A,2008-01-01,1.2,External demand,4.0
+A,2009-01-01,1,Total demand,-6.1
+A,2009-01-01,1.1,Total domestic demand,-0.8
+A,2009-01-01,1.1.1,Final domestic demand,0.6
+A,2009-01-01,1.1.1.1,Consumption,0.1
+A,2009-01-01,1.1.1.1.1,Public consumption,0.2
+A,2009-01-01,1.1.1.1.2,Private consumption,0.0
+A,2009-01-01,1.1.1.2,Gross fixed capital formation,0.5
+A,2009-01-01,1.1.1.2.1,Public GFCF,0.3
+A,2009-01-01,1.1.1.2.2,Private GFCF,0.2
+A,2009-01-01,1.1.2,Changes in inventories,-1.4
+A,2009-01-01,1.2,External demand,-5.3
+A,2010-01-01,1,Total demand,16.0
+A,2010-01-01,1.1,Total domestic demand,3.3
+A,2010-01-01,1.1.1,Final domestic demand,1.7
+A,2010-01-01,1.1.1.1,Consumption,1.0
+A,2010-01-01,1.1.1.1.1,Public consumption,0.4
+A,2010-01-01,1.1.1.1.2,Private consumption,0.6
+A,2010-01-01,1.1.1.2,Gross fixed capital formation,0.7
+A,2010-01-01,1.1.1.2.1,Public GFCF,0.3
+A,2010-01-01,1.1.1.2.2,Private GFCF,0.4
+A,2010-01-01,1.1.2,Changes in inventories,1.6
+A,2010-01-01,1.2,External demand,12.7
+A,2011-01-01,1,Total demand,6.5
+A,2011-01-01,1.1,Total domestic demand,0.9
+A,2011-01-01,1.1.1,Final domestic demand,1.1
+A,2011-01-01,1.1.1.1,Consumption,0.5
+A,2011-01-01,1.1.1.1.1,Public consumption,0.0
+A,2011-01-01,1.1.1.1.2,Private consumption,0.5
+A,2011-01-01,1.1.1.2,Gross fixed capital formation,0.6
+A,2011-01-01,1.1.1.2.1,Public GFCF,0.1
+A,2011-01-01,1.1.1.2.2,Private GFCF,0.5
+A,2011-01-01,1.1.2,Changes in inventories,-0.2
+A,2011-01-01,1.2,External demand,5.6
+A,2012-01-01,1,Total demand,2.9
+A,2012-01-01,1.1,Total domestic demand,1.9
+A,2012-01-01,1.1.1,Final domestic demand,1.3
+A,2012-01-01,1.1.1.1,Consumption,0.5
+A,2012-01-01,1.1.1.1.1,Public consumption,0.0
+A,2012-01-01,1.1.1.1.2,Private consumption,0.5
+A,2012-01-01,1.1.1.2,Gross fixed capital formation,0.8
+A,2012-01-01,1.1.1.2.1,Public GFCF,0.1
+A,2012-01-01,1.1.1.2.2,Private GFCF,0.7
+A,2012-01-01,1.1.2,Changes in inventories,0.6
+A,2012-01-01,1.2,External demand,1.0
+A,2013-01-01,1,Total demand,5.7
+A,2013-01-01,1.1,Total domestic demand,1.3
+A,2013-01-01,1.1.1,Final domestic demand,1.4
+A,2013-01-01,1.1.1.1,Consumption,0.8
+A,2013-01-01,1.1.1.1.1,Public consumption,0.4
+A,2013-01-01,1.1.1.1.2,Private consumption,0.4
+A,2013-01-01,1.1.1.2,Gross fixed capital formation,0.6
+A,2013-01-01,1.1.1.2.1,Public GFCF,0.0
+A,2013-01-01,1.1.1.2.2,Private GFCF,0.6
+A,2013-01-01,1.1.2,Changes in inventories,-0.1
+A,2013-01-01,1.2,External demand,4.4
+A,2014-01-01,1,Total demand,3.1
+A,2014-01-01,1.1,Total domestic demand,0.5
+A,2014-01-01,1.1.1,Final domestic demand,0.9
+A,2014-01-01,1.1.1.1,Consumption,0.5
+A,2014-01-01,1.1.1.1.1,Public consumption,0.0
+A,2014-01-01,1.1.1.1.2,Private consumption,0.5
+A,2014-01-01,1.1.1.2,Gross fixed capital formation,0.4
+A,2014-01-01,1.1.1.2.1,Public GFCF,0.2
+A,2014-01-01,1.1.1.2.2,Private GFCF,0.2
+A,2014-01-01,1.1.2,Changes in inventories,-0.4
+A,2014-01-01,1.2,External demand,2.6
+A,2015-01-01,1,Total demand,3.5
+A,2015-01-01,1.1,Total domestic demand,0.0
+A,2015-01-01,1.1.1,Final domestic demand,1.2
+A,2015-01-01,1.1.1.1,Consumption,1.0
+A,2015-01-01,1.1.1.1.1,Public consumption,0.3
+A,2015-01-01,1.1.1.1.2,Private consumption,0.7
+A,2015-01-01,1.1.1.2,Gross fixed capital formation,0.2
+A,2015-01-01,1.1.1.2.1,Public GFCF,0.2
+A,2015-01-01,1.1.1.2.2,Private GFCF,0.0
+A,2015-01-01,1.1.2,Changes in inventories,-1.3
+A,2015-01-01,1.2,External demand,3.6
+A,2016-01-01,1,Total demand,1.6
+A,2016-01-01,1.1,Total domestic demand,1.6
+A,2016-01-01,1.1.1,Final domestic demand,0.7
+A,2016-01-01,1.1.1.1,Consumption,0.6
+A,2016-01-01,1.1.1.1.1,Public consumption,0.1
+A,2016-01-01,1.1.1.1.2,Private consumption,0.5
+A,2016-01-01,1.1.1.2,Gross fixed capital formation,0.1
+A,2016-01-01,1.1.1.2.1,Public GFCF,0.3
+A,2016-01-01,1.1.1.2.2,Private GFCF,-0.2
+A,2016-01-01,1.1.2,Changes in inventories,0.9
+A,2016-01-01,1.2,External demand,0.0
+A,2017-01-01,1,Total demand,7.0
+A,2017-01-01,1.1,Total domestic demand,1.9
+A,2017-01-01,1.1.1,Final domestic demand,1.2
+A,2017-01-01,1.1.1.1,Consumption,0.7
+A,2017-01-01,1.1.1.1.1,Public consumption,0.1
+A,2017-01-01,1.1.1.1.2,Private consumption,0.5
+A,2017-01-01,1.1.1.2,Gross fixed capital formation,0.5
+A,2017-01-01,1.1.1.2.1,Public GFCF,0.0
+A,2017-01-01,1.1.1.2.2,Private GFCF,0.6
+A,2017-01-01,1.1.2,Changes in inventories,0.7
+A,2017-01-01,1.2,External demand,5.1
+A,2018-01-01,1,Total demand,6.1
+A,2018-01-01,1.1,Total domestic demand,0.4
+A,2018-01-01,1.1.1,Final domestic demand,0.3
+A,2018-01-01,1.1.1.1,Consumption,0.8
+A,2018-01-01,1.1.1.1.1,Public consumption,0.1
+A,2018-01-01,1.1.1.1.2,Private consumption,0.6
+A,2018-01-01,1.1.1.2,Gross fixed capital formation,-0.5
+A,2018-01-01,1.1.1.2.1,Public GFCF,-0.1
+A,2018-01-01,1.1.1.2.2,Private GFCF,-0.4
+A,2018-01-01,1.1.2,Changes in inventories,0.1
+A,2018-01-01,1.2,External demand,5.7
+A,2019-01-01,1,Total demand,0.7
+A,2019-01-01,1.1,Total domestic demand,0.6
+A,2019-01-01,1.1.1,Final domestic demand,0.8
+A,2019-01-01,1.1.1.1,Consumption,0.6
+A,2019-01-01,1.1.1.1.1,Public consumption,0.1
+A,2019-01-01,1.1.1.1.2,Private consumption,0.5
+A,2019-01-01,1.1.1.2,Gross fixed capital formation,0.2
+A,2019-01-01,1.1.1.2.1,Public GFCF,0.0
+A,2019-01-01,1.1.1.2.2,Private GFCF,0.2
+A,2019-01-01,1.1.2,Changes in inventories,-0.3
+A,2019-01-01,1.2,External demand,0.2
+A,2020-01-01,1,Total demand,-3.0
+A,2020-01-01,1.1,Total domestic demand,-2.5
+A,2020-01-01,1.1.1,Final domestic demand,-2.7
+A,2020-01-01,1.1.1.1,Consumption,-1.4
+A,2020-01-01,1.1.1.1.1,Public consumption,0.6
+A,2020-01-01,1.1.1.1.2,Private consumption,-2.0
+A,2020-01-01,1.1.1.2,Gross fixed capital formation,-1.2
+A,2020-01-01,1.1.1.2.1,Public GFCF,-0.4
+A,2020-01-01,1.1.1.2.2,Private GFCF,-0.8
+A,2020-01-01,1.1.2,Changes in inventories,0.1
+A,2020-01-01,1.2,External demand,-0.5
+A,2021-01-01,1,Total demand,9.5
+A,2021-01-01,1.1,Total domestic demand,3.3
+A,2021-01-01,1.1.1,Final domestic demand,3.2
+A,2021-01-01,1.1.1.1,Consumption,1.2
+A,2021-01-01,1.1.1.1.1,Public consumption,0.2
+A,2021-01-01,1.1.1.1.2,Private consumption,1.0
+A,2021-01-01,1.1.1.2,Gross fixed capital formation,2.0
+A,2021-01-01,1.1.1.2.1,Public GFCF,0.3
+A,2021-01-01,1.1.1.2.2,Private GFCF,1.6
+A,2021-01-01,1.1.2,Changes in inventories,0.2
+A,2021-01-01,1.2,External demand,6.1
+A,2022-01-01,1,Total demand,5.1
+A,2022-01-01,1.1,Total domestic demand,1.2
+A,2022-01-01,1.1.1,Final domestic demand,1.3
+A,2022-01-01,1.1.1.1,Consumption,1.1
+A,2022-01-01,1.1.1.1.1,Public consumption,-0.1
+A,2022-01-01,1.1.1.1.2,Private consumption,1.2
+A,2022-01-01,1.1.1.2,Gross fixed capital formation,0.2
+A,2022-01-01,1.1.1.2.1,Public GFCF,0.0
+A,2022-01-01,1.1.1.2.2,Private GFCF,0.2
+A,2022-01-01,1.1.2,Changes in inventories,-0.1
+A,2022-01-01,1.2,External demand,3.9
+A,2023-01-01,1,Total demand,2.8
+A,2023-01-01,1.1,Total domestic demand,-0.5
+A,2023-01-01,1.1.1,Final domestic demand,0.4
+A,2023-01-01,1.1.1.1,Consumption,0.5
+A,2023-01-01,1.1.1.1.1,Public consumption,0.0
+A,2023-01-01,1.1.1.1.2,Private consumption,0.4
+A,2023-01-01,1.1.1.2,Gross fixed capital formation,-0.1
+A,2023-01-01,1.1.1.2.1,Public GFCF,0.0
+A,2023-01-01,1.1.1.2.2,Private GFCF,-0.1
+A,2023-01-01,1.1.2,Changes in inventories,-0.9
+A,2023-01-01,1.2,External demand,3.3
+A,2024-01-01,1,Total demand,6.5
+A,2024-01-01,1.1,Total domestic demand,2.3
+A,2024-01-01,1.1.1,Final domestic demand,1.6
+A,2024-01-01,1.1.1.1,Consumption,1.1
+A,2024-01-01,1.1.1.1.1,Public consumption,0.3
+A,2024-01-01,1.1.1.1.2,Private consumption,0.7
+A,2024-01-01,1.1.1.2,Gross fixed capital formation,0.6
+A,2024-01-01,1.1.1.2.1,Public GFCF,0.2
+A,2024-01-01,1.1.1.2.2,Private GFCF,0.3
+A,2024-01-01,1.1.2,Changes in inventories,0.7
+A,2024-01-01,1.2,External demand,4.2
+A,2025-01-01,1,Total demand,8.9
+A,2025-01-01,1.1,Total domestic demand,1.0
+A,2025-01-01,1.1.1,Final domestic demand,1.1
+A,2025-01-01,1.1.1.1,Consumption,0.6
+A,2025-01-01,1.1.1.1.1,Public consumption,0.1
+A,2025-01-01,1.1.1.1.2,Private consumption,0.5
+A,2025-01-01,1.1.1.2,Gross fixed capital formation,0.5
+A,2025-01-01,1.1.1.2.1,Public GFCF,0.1
+A,2025-01-01,1.1.1.2.2,Private GFCF,0.4
+A,2025-01-01,1.1.2,Changes in inventories,-0.2
+A,2025-01-01,1.2,External demand,7.9
+Q,1977-01-01,1,Total demand,9.1
+Q,1977-01-01,1.1,Total domestic demand,-1.6
+Q,1977-01-01,1.1.1,Final domestic demand,-0.7
+Q,1977-01-01,1.1.1.1,Consumption,1.3
+Q,1977-01-01,1.1.1.1.1,Public consumption,0.4
+Q,1977-01-01,1.1.1.1.2,Private consumption,1.0
+Q,1977-01-01,1.1.1.2,Gross fixed capital formation,-2.1
+Q,1977-01-01,1.1.1.2.1,Public GFCF,0.8
+Q,1977-01-01,1.1.1.2.2,Private GFCF,-2.9
+Q,1977-01-01,1.1.2,Changes in inventories,-0.9
+Q,1977-01-01,1.2,External demand,10.7
+Q,1977-04-01,1,Total demand,12.4
+Q,1977-04-01,1.1,Total domestic demand,0.9
+Q,1977-04-01,1.1.1,Final domestic demand,2.1
+Q,1977-04-01,1.1.1.1,Consumption,2.3
+Q,1977-04-01,1.1.1.1.1,Public consumption,0.7
+Q,1977-04-01,1.1.1.1.2,Private consumption,1.6
+Q,1977-04-01,1.1.1.2,Gross fixed capital formation,-0.2
+Q,1977-04-01,1.1.1.2.1,Public GFCF,0.1
+Q,1977-04-01,1.1.1.2.2,Private GFCF,-0.3
+Q,1977-04-01,1.1.2,Changes in inventories,-1.2
+Q,1977-04-01,1.2,External demand,11.5
+Q,1977-07-01,1,Total demand,8.0
+Q,1977-07-01,1.1,Total domestic demand,1.2
+Q,1977-07-01,1.1.1,Final domestic demand,1.6
+Q,1977-07-01,1.1.1.1,Consumption,1.2
+Q,1977-07-01,1.1.1.1.1,Public consumption,0.0
+Q,1977-07-01,1.1.1.1.2,Private consumption,1.3
+Q,1977-07-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,1977-07-01,1.1.1.2.1,Public GFCF,0.2
+Q,1977-07-01,1.1.1.2.2,Private GFCF,0.2
+Q,1977-07-01,1.1.2,Changes in inventories,-0.4
+Q,1977-07-01,1.2,External demand,6.8
+Q,1977-10-01,1,Total demand,8.0
+Q,1977-10-01,1.1,Total domestic demand,3.4
+Q,1977-10-01,1.1.1,Final domestic demand,3.7
+Q,1977-10-01,1.1.1.1,Consumption,1.3
+Q,1977-10-01,1.1.1.1.1,Public consumption,0.5
+Q,1977-10-01,1.1.1.1.2,Private consumption,0.8
+Q,1977-10-01,1.1.1.2,Gross fixed capital formation,2.4
+Q,1977-10-01,1.1.1.2.1,Public GFCF,0.3
+Q,1977-10-01,1.1.1.2.2,Private GFCF,2.1
+Q,1977-10-01,1.1.2,Changes in inventories,-0.3
+Q,1977-10-01,1.2,External demand,4.5
+Q,1978-01-01,1,Total demand,8.4
+Q,1978-01-01,1.1,Total domestic demand,3.9
+Q,1978-01-01,1.1.1,Final domestic demand,5.4
+Q,1978-01-01,1.1.1.1,Consumption,2.3
+Q,1978-01-01,1.1.1.1.1,Public consumption,0.7
+Q,1978-01-01,1.1.1.1.2,Private consumption,1.6
+Q,1978-01-01,1.1.1.2,Gross fixed capital formation,3.1
+Q,1978-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,1978-01-01,1.1.1.2.2,Private GFCF,2.8
+Q,1978-01-01,1.1.2,Changes in inventories,-1.5
+Q,1978-01-01,1.2,External demand,4.4
+Q,1978-04-01,1,Total demand,11.6
+Q,1978-04-01,1.1,Total domestic demand,4.6
+Q,1978-04-01,1.1.1,Final domestic demand,2.5
+Q,1978-04-01,1.1.1.1,Consumption,1.2
+Q,1978-04-01,1.1.1.1.1,Public consumption,0.1
+Q,1978-04-01,1.1.1.1.2,Private consumption,1.2
+Q,1978-04-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,1978-04-01,1.1.1.2.1,Public GFCF,-0.6
+Q,1978-04-01,1.1.1.2.2,Private GFCF,1.8
+Q,1978-04-01,1.1.2,Changes in inventories,2.1
+Q,1978-04-01,1.2,External demand,7.0
+Q,1978-07-01,1,Total demand,10.3
+Q,1978-07-01,1.1,Total domestic demand,1.9
+Q,1978-07-01,1.1.1,Final domestic demand,2.3
+Q,1978-07-01,1.1.1.1,Consumption,2.4
+Q,1978-07-01,1.1.1.1.1,Public consumption,0.6
+Q,1978-07-01,1.1.1.1.2,Private consumption,1.8
+Q,1978-07-01,1.1.1.2,Gross fixed capital formation,0.0
+Q,1978-07-01,1.1.1.2.1,Public GFCF,-0.2
+Q,1978-07-01,1.1.1.2.2,Private GFCF,0.2
+Q,1978-07-01,1.1.2,Changes in inventories,-0.4
+Q,1978-07-01,1.2,External demand,8.4
+Q,1978-10-01,1,Total demand,12.7
+Q,1978-10-01,1.1,Total domestic demand,4.5
+Q,1978-10-01,1.1.1,Final domestic demand,3.7
+Q,1978-10-01,1.1.1.1,Consumption,1.5
+Q,1978-10-01,1.1.1.1.1,Public consumption,0.5
+Q,1978-10-01,1.1.1.1.2,Private consumption,1.1
+Q,1978-10-01,1.1.1.2,Gross fixed capital formation,2.2
+Q,1978-10-01,1.1.1.2.1,Public GFCF,0.7
+Q,1978-10-01,1.1.1.2.2,Private GFCF,1.5
+Q,1978-10-01,1.1.2,Changes in inventories,0.8
+Q,1978-10-01,1.2,External demand,8.2
+Q,1979-01-01,1,Total demand,18.4
+Q,1979-01-01,1.1,Total domestic demand,4.3
+Q,1979-01-01,1.1.1,Final domestic demand,-0.2
+Q,1979-01-01,1.1.1.1,Consumption,0.8
+Q,1979-01-01,1.1.1.1.1,Public consumption,-0.5
+Q,1979-01-01,1.1.1.1.2,Private consumption,1.3
+Q,1979-01-01,1.1.1.2,Gross fixed capital formation,-1.0
+Q,1979-01-01,1.1.1.2.1,Public GFCF,-0.7
+Q,1979-01-01,1.1.1.2.2,Private GFCF,-0.3
+Q,1979-01-01,1.1.2,Changes in inventories,4.5
+Q,1979-01-01,1.2,External demand,14.1
+Q,1979-04-01,1,Total demand,19.6
+Q,1979-04-01,1.1,Total domestic demand,5.8
+Q,1979-04-01,1.1.1,Final domestic demand,3.4
+Q,1979-04-01,1.1.1.1,Consumption,1.7
+Q,1979-04-01,1.1.1.1.1,Public consumption,0.2
+Q,1979-04-01,1.1.1.1.2,Private consumption,1.5
+Q,1979-04-01,1.1.1.2,Gross fixed capital formation,1.8
+Q,1979-04-01,1.1.1.2.1,Public GFCF,-0.5
+Q,1979-04-01,1.1.1.2.2,Private GFCF,2.2
+Q,1979-04-01,1.1.2,Changes in inventories,2.3
+Q,1979-04-01,1.2,External demand,13.8
+Q,1979-07-01,1,Total demand,18.8
+Q,1979-07-01,1.1,Total domestic demand,5.3
+Q,1979-07-01,1.1.1,Final domestic demand,5.5
+Q,1979-07-01,1.1.1.1,Consumption,1.3
+Q,1979-07-01,1.1.1.1.1,Public consumption,0.4
+Q,1979-07-01,1.1.1.1.2,Private consumption,1.0
+Q,1979-07-01,1.1.1.2,Gross fixed capital formation,4.2
+Q,1979-07-01,1.1.1.2.1,Public GFCF,-0.6
+Q,1979-07-01,1.1.1.2.2,Private GFCF,4.8
+Q,1979-07-01,1.1.2,Changes in inventories,-0.3
+Q,1979-07-01,1.2,External demand,13.6
+Q,1979-10-01,1,Total demand,17.1
+Q,1979-10-01,1.1,Total domestic demand,1.3
+Q,1979-10-01,1.1.1,Final domestic demand,3.3
+Q,1979-10-01,1.1.1.1,Consumption,1.6
+Q,1979-10-01,1.1.1.1.1,Public consumption,-0.1
+Q,1979-10-01,1.1.1.1.2,Private consumption,1.8
+Q,1979-10-01,1.1.1.2,Gross fixed capital formation,1.7
+Q,1979-10-01,1.1.1.2.1,Public GFCF,-0.7
+Q,1979-10-01,1.1.1.2.2,Private GFCF,2.3
+Q,1979-10-01,1.1.2,Changes in inventories,-2.0
+Q,1979-10-01,1.2,External demand,15.8
+Q,1980-01-01,1,Total demand,19.4
+Q,1980-01-01,1.1,Total domestic demand,3.5
+Q,1980-01-01,1.1.1,Final domestic demand,4.8
+Q,1980-01-01,1.1.1.1,Consumption,0.7
+Q,1980-01-01,1.1.1.1.1,Public consumption,0.0
+Q,1980-01-01,1.1.1.1.2,Private consumption,0.7
+Q,1980-01-01,1.1.1.2,Gross fixed capital formation,4.1
+Q,1980-01-01,1.1.1.2.1,Public GFCF,0.6
+Q,1980-01-01,1.1.1.2.2,Private GFCF,3.5
+Q,1980-01-01,1.1.2,Changes in inventories,-1.3
+Q,1980-01-01,1.2,External demand,15.9
+Q,1980-04-01,1,Total demand,18.6
+Q,1980-04-01,1.1,Total domestic demand,4.5
+Q,1980-04-01,1.1.1,Final domestic demand,6.0
+Q,1980-04-01,1.1.1.1,Consumption,2.5
+Q,1980-04-01,1.1.1.1.1,Public consumption,0.9
+Q,1980-04-01,1.1.1.1.2,Private consumption,1.6
+Q,1980-04-01,1.1.1.2,Gross fixed capital formation,3.5
+Q,1980-04-01,1.1.1.2.1,Public GFCF,0.6
+Q,1980-04-01,1.1.1.2.2,Private GFCF,2.9
+Q,1980-04-01,1.1.2,Changes in inventories,-1.5
+Q,1980-04-01,1.2,External demand,14.1
+Q,1980-07-01,1,Total demand,17.7
+Q,1980-07-01,1.1,Total domestic demand,3.4
+Q,1980-07-01,1.1.1,Final domestic demand,2.0
+Q,1980-07-01,1.1.1.1,Consumption,0.9
+Q,1980-07-01,1.1.1.1.1,Public consumption,0.0
+Q,1980-07-01,1.1.1.1.2,Private consumption,0.9
+Q,1980-07-01,1.1.1.2,Gross fixed capital formation,1.1
+Q,1980-07-01,1.1.1.2.1,Public GFCF,0.8
+Q,1980-07-01,1.1.1.2.2,Private GFCF,0.4
+Q,1980-07-01,1.1.2,Changes in inventories,1.4
+Q,1980-07-01,1.2,External demand,14.3
+Q,1980-10-01,1,Total demand,15.8
+Q,1980-10-01,1.1,Total domestic demand,4.0
+Q,1980-10-01,1.1.1,Final domestic demand,3.2
+Q,1980-10-01,1.1.1.1,Consumption,1.5
+Q,1980-10-01,1.1.1.1.1,Public consumption,0.5
+Q,1980-10-01,1.1.1.1.2,Private consumption,1.1
+Q,1980-10-01,1.1.1.2,Gross fixed capital formation,1.6
+Q,1980-10-01,1.1.1.2.1,Public GFCF,0.5
+Q,1980-10-01,1.1.1.2.2,Private GFCF,1.2
+Q,1980-10-01,1.1.2,Changes in inventories,0.8
+Q,1980-10-01,1.2,External demand,11.9
+Q,1981-01-01,1,Total demand,10.3
+Q,1981-01-01,1.1,Total domestic demand,3.0
+Q,1981-01-01,1.1.1,Final domestic demand,2.4
+Q,1981-01-01,1.1.1.1,Consumption,1.4
+Q,1981-01-01,1.1.1.1.1,Public consumption,0.1
+Q,1981-01-01,1.1.1.1.2,Private consumption,1.4
+Q,1981-01-01,1.1.1.2,Gross fixed capital formation,1.0
+Q,1981-01-01,1.1.1.2.1,Public GFCF,0.1
+Q,1981-01-01,1.1.1.2.2,Private GFCF,0.8
+Q,1981-01-01,1.1.2,Changes in inventories,0.6
+Q,1981-01-01,1.2,External demand,7.3
+Q,1981-04-01,1,Total demand,10.4
+Q,1981-04-01,1.1,Total domestic demand,2.0
+Q,1981-04-01,1.1.1,Final domestic demand,1.4
+Q,1981-04-01,1.1.1.1,Consumption,0.4
+Q,1981-04-01,1.1.1.1.1,Public consumption,0.0
+Q,1981-04-01,1.1.1.1.2,Private consumption,0.4
+Q,1981-04-01,1.1.1.2,Gross fixed capital formation,1.0
+Q,1981-04-01,1.1.1.2.1,Public GFCF,0.3
+Q,1981-04-01,1.1.1.2.2,Private GFCF,0.7
+Q,1981-04-01,1.1.2,Changes in inventories,0.6
+Q,1981-04-01,1.2,External demand,8.4
+Q,1981-07-01,1,Total demand,8.9
+Q,1981-07-01,1.1,Total domestic demand,1.6
+Q,1981-07-01,1.1.1,Final domestic demand,3.6
+Q,1981-07-01,1.1.1.1,Consumption,1.3
+Q,1981-07-01,1.1.1.1.1,Public consumption,0.3
+Q,1981-07-01,1.1.1.1.2,Private consumption,1.0
+Q,1981-07-01,1.1.1.2,Gross fixed capital formation,2.4
+Q,1981-07-01,1.1.1.2.1,Public GFCF,0.3
+Q,1981-07-01,1.1.1.2.2,Private GFCF,2.1
+Q,1981-07-01,1.1.2,Changes in inventories,-2.0
+Q,1981-07-01,1.2,External demand,7.3
+Q,1981-10-01,1,Total demand,8.6
+Q,1981-10-01,1.1,Total domestic demand,2.0
+Q,1981-10-01,1.1.1,Final domestic demand,4.6
+Q,1981-10-01,1.1.1.1,Consumption,0.8
+Q,1981-10-01,1.1.1.1.1,Public consumption,0.3
+Q,1981-10-01,1.1.1.1.2,Private consumption,0.5
+Q,1981-10-01,1.1.1.2,Gross fixed capital formation,3.8
+Q,1981-10-01,1.1.1.2.1,Public GFCF,0.9
+Q,1981-10-01,1.1.1.2.2,Private GFCF,2.9
+Q,1981-10-01,1.1.2,Changes in inventories,-2.6
+Q,1981-10-01,1.2,External demand,6.6
+Q,1982-01-01,1,Total demand,10.4
+Q,1982-01-01,1.1,Total domestic demand,5.6
+Q,1982-01-01,1.1.1,Final domestic demand,6.2
+Q,1982-01-01,1.1.1.1,Consumption,1.5
+Q,1982-01-01,1.1.1.1.1,Public consumption,1.1
+Q,1982-01-01,1.1.1.1.2,Private consumption,0.4
+Q,1982-01-01,1.1.1.2,Gross fixed capital formation,4.8
+Q,1982-01-01,1.1.1.2.1,Public GFCF,0.8
+Q,1982-01-01,1.1.1.2.2,Private GFCF,4.0
+Q,1982-01-01,1.1.2,Changes in inventories,-0.6
+Q,1982-01-01,1.2,External demand,4.8
+Q,1982-04-01,1,Total demand,6.9
+Q,1982-04-01,1.1,Total domestic demand,1.1
+Q,1982-04-01,1.1.1,Final domestic demand,3.5
+Q,1982-04-01,1.1.1.1,Consumption,0.4
+Q,1982-04-01,1.1.1.1.1,Public consumption,-0.2
+Q,1982-04-01,1.1.1.1.2,Private consumption,0.6
+Q,1982-04-01,1.1.1.2,Gross fixed capital formation,3.1
+Q,1982-04-01,1.1.1.2.1,Public GFCF,1.5
+Q,1982-04-01,1.1.1.2.2,Private GFCF,1.6
+Q,1982-04-01,1.1.2,Changes in inventories,-2.4
+Q,1982-04-01,1.2,External demand,5.8
+Q,1982-07-01,1,Total demand,4.5
+Q,1982-07-01,1.1,Total domestic demand,3.5
+Q,1982-07-01,1.1.1,Final domestic demand,3.9
+Q,1982-07-01,1.1.1.1,Consumption,0.8
+Q,1982-07-01,1.1.1.1.1,Public consumption,0.3
+Q,1982-07-01,1.1.1.1.2,Private consumption,0.5
+Q,1982-07-01,1.1.1.2,Gross fixed capital formation,3.1
+Q,1982-07-01,1.1.1.2.1,Public GFCF,1.8
+Q,1982-07-01,1.1.1.2.2,Private GFCF,1.3
+Q,1982-07-01,1.1.2,Changes in inventories,-0.5
+Q,1982-07-01,1.2,External demand,1.0
+Q,1982-10-01,1,Total demand,4.8
+Q,1982-10-01,1.1,Total domestic demand,3.4
+Q,1982-10-01,1.1.1,Final domestic demand,2.5
+Q,1982-10-01,1.1.1.1,Consumption,1.5
+Q,1982-10-01,1.1.1.1.1,Public consumption,0.5
+Q,1982-10-01,1.1.1.1.2,Private consumption,1.0
+Q,1982-10-01,1.1.1.2,Gross fixed capital formation,1.0
+Q,1982-10-01,1.1.1.2.1,Public GFCF,1.4
+Q,1982-10-01,1.1.1.2.2,Private GFCF,-0.4
+Q,1982-10-01,1.1.2,Changes in inventories,0.9
+Q,1982-10-01,1.2,External demand,1.4
+Q,1983-01-01,1,Total demand,2.1
+Q,1983-01-01,1.1,Total domestic demand,0.9
+Q,1983-01-01,1.1.1,Final domestic demand,2.2
+Q,1983-01-01,1.1.1.1,Consumption,2.0
+Q,1983-01-01,1.1.1.1.1,Public consumption,1.2
+Q,1983-01-01,1.1.1.1.2,Private consumption,0.8
+Q,1983-01-01,1.1.1.2,Gross fixed capital formation,0.2
+Q,1983-01-01,1.1.1.2.1,Public GFCF,1.6
+Q,1983-01-01,1.1.1.2.2,Private GFCF,-1.4
+Q,1983-01-01,1.1.2,Changes in inventories,-1.3
+Q,1983-01-01,1.2,External demand,1.2
+Q,1983-04-01,1,Total demand,7.7
+Q,1983-04-01,1.1,Total domestic demand,5.5
+Q,1983-04-01,1.1.1,Final domestic demand,5.0
+Q,1983-04-01,1.1.1.1,Consumption,1.6
+Q,1983-04-01,1.1.1.1.1,Public consumption,0.3
+Q,1983-04-01,1.1.1.1.2,Private consumption,1.3
+Q,1983-04-01,1.1.1.2,Gross fixed capital formation,3.4
+Q,1983-04-01,1.1.1.2.1,Public GFCF,1.5
+Q,1983-04-01,1.1.1.2.2,Private GFCF,1.9
+Q,1983-04-01,1.1.2,Changes in inventories,0.5
+Q,1983-04-01,1.2,External demand,2.3
+Q,1983-07-01,1,Total demand,7.6
+Q,1983-07-01,1.1,Total domestic demand,2.0
+Q,1983-07-01,1.1.1,Final domestic demand,2.5
+Q,1983-07-01,1.1.1.1,Consumption,1.1
+Q,1983-07-01,1.1.1.1.1,Public consumption,0.0
+Q,1983-07-01,1.1.1.1.2,Private consumption,1.1
+Q,1983-07-01,1.1.1.2,Gross fixed capital formation,1.4
+Q,1983-07-01,1.1.1.2.1,Public GFCF,0.8
+Q,1983-07-01,1.1.1.2.2,Private GFCF,0.6
+Q,1983-07-01,1.1.2,Changes in inventories,-0.5
+Q,1983-07-01,1.2,External demand,5.6
+Q,1983-10-01,1,Total demand,9.0
+Q,1983-10-01,1.1,Total domestic demand,3.8
+Q,1983-10-01,1.1.1,Final domestic demand,2.4
+Q,1983-10-01,1.1.1.1,Consumption,0.4
+Q,1983-10-01,1.1.1.1.1,Public consumption,0.0
+Q,1983-10-01,1.1.1.1.2,Private consumption,0.5
+Q,1983-10-01,1.1.1.2,Gross fixed capital formation,2.0
+Q,1983-10-01,1.1.1.2.1,Public GFCF,1.2
+Q,1983-10-01,1.1.1.2.2,Private GFCF,0.8
+Q,1983-10-01,1.1.2,Changes in inventories,1.3
+Q,1983-10-01,1.2,External demand,5.3
+Q,1984-01-01,1,Total demand,12.2
+Q,1984-01-01,1.1,Total domestic demand,4.6
+Q,1984-01-01,1.1.1,Final domestic demand,5.5
+Q,1984-01-01,1.1.1.1,Consumption,1.6
+Q,1984-01-01,1.1.1.1.1,Public consumption,0.1
+Q,1984-01-01,1.1.1.1.2,Private consumption,1.5
+Q,1984-01-01,1.1.1.2,Gross fixed capital formation,3.9
+Q,1984-01-01,1.1.1.2.1,Public GFCF,1.2
+Q,1984-01-01,1.1.1.2.2,Private GFCF,2.7
+Q,1984-01-01,1.1.2,Changes in inventories,-0.9
+Q,1984-01-01,1.2,External demand,7.6
+Q,1984-04-01,1,Total demand,7.2
+Q,1984-04-01,1.1,Total domestic demand,1.8
+Q,1984-04-01,1.1.1,Final domestic demand,1.2
+Q,1984-04-01,1.1.1.1,Consumption,0.3
+Q,1984-04-01,1.1.1.1.1,Public consumption,-0.2
+Q,1984-04-01,1.1.1.1.2,Private consumption,0.4
+Q,1984-04-01,1.1.1.2,Gross fixed capital formation,0.9
+Q,1984-04-01,1.1.1.2.1,Public GFCF,0.4
+Q,1984-04-01,1.1.1.2.2,Private GFCF,0.5
+Q,1984-04-01,1.1.2,Changes in inventories,0.7
+Q,1984-04-01,1.2,External demand,5.4
+Q,1984-07-01,1,Total demand,7.1
+Q,1984-07-01,1.1,Total domestic demand,1.6
+Q,1984-07-01,1.1.1,Final domestic demand,1.3
+Q,1984-07-01,1.1.1.1,Consumption,1.0
+Q,1984-07-01,1.1.1.1.1,Public consumption,0.6
+Q,1984-07-01,1.1.1.1.2,Private consumption,0.4
+Q,1984-07-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,1984-07-01,1.1.1.2.1,Public GFCF,0.6
+Q,1984-07-01,1.1.1.2.2,Private GFCF,-0.3
+Q,1984-07-01,1.1.2,Changes in inventories,0.3
+Q,1984-07-01,1.2,External demand,5.4
+Q,1984-10-01,1,Total demand,7.1
+Q,1984-10-01,1.1,Total domestic demand,3.8
+Q,1984-10-01,1.1.1,Final domestic demand,3.6
+Q,1984-10-01,1.1.1.1,Consumption,1.8
+Q,1984-10-01,1.1.1.1.1,Public consumption,0.3
+Q,1984-10-01,1.1.1.1.2,Private consumption,1.5
+Q,1984-10-01,1.1.1.2,Gross fixed capital formation,1.8
+Q,1984-10-01,1.1.1.2.1,Public GFCF,-0.1
+Q,1984-10-01,1.1.1.2.2,Private GFCF,1.9
+Q,1984-10-01,1.1.2,Changes in inventories,0.1
+Q,1984-10-01,1.2,External demand,3.3
+Q,1985-01-01,1,Total demand,2.4
+Q,1985-01-01,1.1,Total domestic demand,2.3
+Q,1985-01-01,1.1.1,Final domestic demand,2.1
+Q,1985-01-01,1.1.1.1,Consumption,1.8
+Q,1985-01-01,1.1.1.1.1,Public consumption,1.4
+Q,1985-01-01,1.1.1.1.2,Private consumption,0.4
+Q,1985-01-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,1985-01-01,1.1.1.2.1,Public GFCF,-0.6
+Q,1985-01-01,1.1.1.2.2,Private GFCF,0.9
+Q,1985-01-01,1.1.2,Changes in inventories,0.2
+Q,1985-01-01,1.2,External demand,0.1
+Q,1985-04-01,1,Total demand,-2.4
+Q,1985-04-01,1.1,Total domestic demand,-2.5
+Q,1985-04-01,1.1.1,Final domestic demand,-2.4
+Q,1985-04-01,1.1.1.1,Consumption,1.1
+Q,1985-04-01,1.1.1.1.1,Public consumption,0.9
+Q,1985-04-01,1.1.1.1.2,Private consumption,0.2
+Q,1985-04-01,1.1.1.2,Gross fixed capital formation,-3.5
+Q,1985-04-01,1.1.1.2.1,Public GFCF,-0.4
+Q,1985-04-01,1.1.1.2.2,Private GFCF,-3.1
+Q,1985-04-01,1.1.2,Changes in inventories,-0.1
+Q,1985-04-01,1.2,External demand,0.1
+Q,1985-07-01,1,Total demand,-7.0
+Q,1985-07-01,1.1,Total domestic demand,-0.3
+Q,1985-07-01,1.1.1,Final domestic demand,-1.1
+Q,1985-07-01,1.1.1.1,Consumption,0.5
+Q,1985-07-01,1.1.1.1.1,Public consumption,0.6
+Q,1985-07-01,1.1.1.1.2,Private consumption,-0.1
+Q,1985-07-01,1.1.1.2,Gross fixed capital formation,-1.6
+Q,1985-07-01,1.1.1.2.1,Public GFCF,0.0
+Q,1985-07-01,1.1.1.2.2,Private GFCF,-1.6
+Q,1985-07-01,1.1.2,Changes in inventories,0.8
+Q,1985-07-01,1.2,External demand,-6.7
+Q,1985-10-01,1,Total demand,-6.3
+Q,1985-10-01,1.1,Total domestic demand,-4.9
+Q,1985-10-01,1.1.1,Final domestic demand,-3.6
+Q,1985-10-01,1.1.1.1,Consumption,-0.1
+Q,1985-10-01,1.1.1.1.1,Public consumption,0.4
+Q,1985-10-01,1.1.1.1.2,Private consumption,-0.5
+Q,1985-10-01,1.1.1.2,Gross fixed capital formation,-3.5
+Q,1985-10-01,1.1.1.2.1,Public GFCF,-0.2
+Q,1985-10-01,1.1.1.2.2,Private GFCF,-3.4
+Q,1985-10-01,1.1.2,Changes in inventories,-1.3
+Q,1985-10-01,1.2,External demand,-1.4
+Q,1986-01-01,1,Total demand,-4.4
+Q,1986-01-01,1.1,Total domestic demand,-2.6
+Q,1986-01-01,1.1.1,Final domestic demand,-3.7
+Q,1986-01-01,1.1.1.1,Consumption,0.0
+Q,1986-01-01,1.1.1.1.1,Public consumption,0.5
+Q,1986-01-01,1.1.1.1.2,Private consumption,-0.4
+Q,1986-01-01,1.1.1.2,Gross fixed capital formation,-3.7
+Q,1986-01-01,1.1.1.2.1,Public GFCF,0.1
+Q,1986-01-01,1.1.1.2.2,Private GFCF,-3.7
+Q,1986-01-01,1.1.2,Changes in inventories,1.1
+Q,1986-01-01,1.2,External demand,-1.9
+Q,1986-04-01,1,Total demand,5.6
+Q,1986-04-01,1.1,Total domestic demand,-1.6
+Q,1986-04-01,1.1.1,Final domestic demand,-1.2
+Q,1986-04-01,1.1.1.1,Consumption,0.6
+Q,1986-04-01,1.1.1.1.1,Public consumption,-0.1
+Q,1986-04-01,1.1.1.1.2,Private consumption,0.7
+Q,1986-04-01,1.1.1.2,Gross fixed capital formation,-1.8
+Q,1986-04-01,1.1.1.2.1,Public GFCF,0.5
+Q,1986-04-01,1.1.1.2.2,Private GFCF,-2.3
+Q,1986-04-01,1.1.2,Changes in inventories,-0.3
+Q,1986-04-01,1.2,External demand,7.1
+Q,1986-07-01,1,Total demand,15.4
+Q,1986-07-01,1.1,Total domestic demand,-0.7
+Q,1986-07-01,1.1.1,Final domestic demand,0.5
+Q,1986-07-01,1.1.1.1,Consumption,1.5
+Q,1986-07-01,1.1.1.1.1,Public consumption,-0.2
+Q,1986-07-01,1.1.1.1.2,Private consumption,1.6
+Q,1986-07-01,1.1.1.2,Gross fixed capital formation,-0.9
+Q,1986-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,1986-07-01,1.1.1.2.2,Private GFCF,-1.1
+Q,1986-07-01,1.1.2,Changes in inventories,-1.2
+Q,1986-07-01,1.2,External demand,16.0
+Q,1986-10-01,1,Total demand,11.7
+Q,1986-10-01,1.1,Total domestic demand,1.3
+Q,1986-10-01,1.1.1,Final domestic demand,-0.5
+Q,1986-10-01,1.1.1.1,Consumption,1.0
+Q,1986-10-01,1.1.1.1.1,Public consumption,0.0
+Q,1986-10-01,1.1.1.1.2,Private consumption,1.0
+Q,1986-10-01,1.1.1.2,Gross fixed capital formation,-1.4
+Q,1986-10-01,1.1.1.2.1,Public GFCF,0.4
+Q,1986-10-01,1.1.1.2.2,Private GFCF,-1.8
+Q,1986-10-01,1.1.2,Changes in inventories,1.8
+Q,1986-10-01,1.2,External demand,10.4
+Q,1987-01-01,1,Total demand,9.1
+Q,1987-01-01,1.1,Total domestic demand,1.4
+Q,1987-01-01,1.1.1,Final domestic demand,0.2
+Q,1987-01-01,1.1.1.1,Consumption,0.9
+Q,1987-01-01,1.1.1.1.1,Public consumption,-0.5
+Q,1987-01-01,1.1.1.1.2,Private consumption,1.4
+Q,1987-01-01,1.1.1.2,Gross fixed capital formation,-0.7
+Q,1987-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,1987-01-01,1.1.1.2.2,Private GFCF,-1.0
+Q,1987-01-01,1.1.2,Changes in inventories,1.2
+Q,1987-01-01,1.2,External demand,7.7
+Q,1987-04-01,1,Total demand,9.1
+Q,1987-04-01,1.1,Total domestic demand,3.8
+Q,1987-04-01,1.1.1,Final domestic demand,1.7
+Q,1987-04-01,1.1.1.1,Consumption,1.6
+Q,1987-04-01,1.1.1.1.1,Public consumption,-0.4
+Q,1987-04-01,1.1.1.1.2,Private consumption,1.9
+Q,1987-04-01,1.1.1.2,Gross fixed capital formation,0.2
+Q,1987-04-01,1.1.1.2.1,Public GFCF,-0.7
+Q,1987-04-01,1.1.1.2.2,Private GFCF,0.9
+Q,1987-04-01,1.1.2,Changes in inventories,2.1
+Q,1987-04-01,1.2,External demand,5.3
+Q,1987-07-01,1,Total demand,11.1
+Q,1987-07-01,1.1,Total domestic demand,3.8
+Q,1987-07-01,1.1.1,Final domestic demand,1.9
+Q,1987-07-01,1.1.1.1,Consumption,2.1
+Q,1987-07-01,1.1.1.1.1,Public consumption,0.2
+Q,1987-07-01,1.1.1.1.2,Private consumption,2.0
+Q,1987-07-01,1.1.1.2,Gross fixed capital formation,-0.3
+Q,1987-07-01,1.1.1.2.1,Public GFCF,-1.0
+Q,1987-07-01,1.1.1.2.2,Private GFCF,0.7
+Q,1987-07-01,1.1.2,Changes in inventories,1.9
+Q,1987-07-01,1.2,External demand,7.3
+Q,1987-10-01,1,Total demand,18.5
+Q,1987-10-01,1.1,Total domestic demand,4.7
+Q,1987-10-01,1.1.1,Final domestic demand,4.3
+Q,1987-10-01,1.1.1.1,Consumption,3.3
+Q,1987-10-01,1.1.1.1.1,Public consumption,0.9
+Q,1987-10-01,1.1.1.1.2,Private consumption,2.4
+Q,1987-10-01,1.1.1.2,Gross fixed capital formation,1.1
+Q,1987-10-01,1.1.1.2.1,Public GFCF,-1.3
+Q,1987-10-01,1.1.1.2.2,Private GFCF,2.3
+Q,1987-10-01,1.1.2,Changes in inventories,0.3
+Q,1987-10-01,1.2,External demand,13.8
+Q,1988-01-01,1,Total demand,22.0
+Q,1988-01-01,1.1,Total domestic demand,1.0
+Q,1988-01-01,1.1.1,Final domestic demand,2.5
+Q,1988-01-01,1.1.1.1,Consumption,2.7
+Q,1988-01-01,1.1.1.1.1,Public consumption,0.1
+Q,1988-01-01,1.1.1.1.2,Private consumption,2.5
+Q,1988-01-01,1.1.1.2,Gross fixed capital formation,-0.2
+Q,1988-01-01,1.1.1.2.1,Public GFCF,-1.4
+Q,1988-01-01,1.1.1.2.2,Private GFCF,1.3
+Q,1988-01-01,1.1.2,Changes in inventories,-1.5
+Q,1988-01-01,1.2,External demand,21.0
+Q,1988-04-01,1,Total demand,21.7
+Q,1988-04-01,1.1,Total domestic demand,2.8
+Q,1988-04-01,1.1.1,Final domestic demand,2.4
+Q,1988-04-01,1.1.1.1,Consumption,1.8
+Q,1988-04-01,1.1.1.1.1,Public consumption,0.0
+Q,1988-04-01,1.1.1.1.2,Private consumption,1.8
+Q,1988-04-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,1988-04-01,1.1.1.2.1,Public GFCF,-1.6
+Q,1988-04-01,1.1.1.2.2,Private GFCF,2.2
+Q,1988-04-01,1.1.2,Changes in inventories,0.4
+Q,1988-04-01,1.2,External demand,18.9
+Q,1988-07-01,1,Total demand,20.9
+Q,1988-07-01,1.1,Total domestic demand,3.2
+Q,1988-07-01,1.1.1,Final domestic demand,3.0
+Q,1988-07-01,1.1.1.1,Consumption,1.4
+Q,1988-07-01,1.1.1.1.1,Public consumption,-0.2
+Q,1988-07-01,1.1.1.1.2,Private consumption,1.6
+Q,1988-07-01,1.1.1.2,Gross fixed capital formation,1.6
+Q,1988-07-01,1.1.1.2.1,Public GFCF,-1.3
+Q,1988-07-01,1.1.1.2.2,Private GFCF,2.9
+Q,1988-07-01,1.1.2,Changes in inventories,0.2
+Q,1988-07-01,1.2,External demand,17.6
+Q,1988-10-01,1,Total demand,18.8
+Q,1988-10-01,1.1,Total domestic demand,0.8
+Q,1988-10-01,1.1.1,Final domestic demand,2.2
+Q,1988-10-01,1.1.1.1,Consumption,1.5
+Q,1988-10-01,1.1.1.1.1,Public consumption,-0.9
+Q,1988-10-01,1.1.1.1.2,Private consumption,2.3
+Q,1988-10-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,1988-10-01,1.1.1.2.1,Public GFCF,-0.8
+Q,1988-10-01,1.1.1.2.2,Private GFCF,1.5
+Q,1988-10-01,1.1.2,Changes in inventories,-1.4
+Q,1988-10-01,1.2,External demand,18.0
+Q,1989-01-01,1,Total demand,12.4
+Q,1989-01-01,1.1,Total domestic demand,4.8
+Q,1989-01-01,1.1.1,Final domestic demand,4.8
+Q,1989-01-01,1.1.1.1,Consumption,2.2
+Q,1989-01-01,1.1.1.1.1,Public consumption,0.5
+Q,1989-01-01,1.1.1.1.2,Private consumption,1.7
+Q,1989-01-01,1.1.1.2,Gross fixed capital formation,2.6
+Q,1989-01-01,1.1.1.2.1,Public GFCF,-0.9
+Q,1989-01-01,1.1.1.2.2,Private GFCF,3.5
+Q,1989-01-01,1.1.2,Changes in inventories,0.0
+Q,1989-01-01,1.2,External demand,7.7
+Q,1989-04-01,1,Total demand,11.9
+Q,1989-04-01,1.1,Total domestic demand,4.3
+Q,1989-04-01,1.1.1,Final domestic demand,3.2
+Q,1989-04-01,1.1.1.1,Consumption,1.9
+Q,1989-04-01,1.1.1.1.1,Public consumption,0.2
+Q,1989-04-01,1.1.1.1.2,Private consumption,1.6
+Q,1989-04-01,1.1.1.2,Gross fixed capital formation,1.4
+Q,1989-04-01,1.1.1.2.1,Public GFCF,-0.4
+Q,1989-04-01,1.1.1.2.2,Private GFCF,1.8
+Q,1989-04-01,1.1.2,Changes in inventories,1.1
+Q,1989-04-01,1.2,External demand,7.6
+Q,1989-07-01,1,Total demand,8.7
+Q,1989-07-01,1.1,Total domestic demand,1.8
+Q,1989-07-01,1.1.1,Final domestic demand,2.1
+Q,1989-07-01,1.1.1.1,Consumption,1.5
+Q,1989-07-01,1.1.1.1.1,Public consumption,0.2
+Q,1989-07-01,1.1.1.1.2,Private consumption,1.4
+Q,1989-07-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,1989-07-01,1.1.1.2.1,Public GFCF,-0.3
+Q,1989-07-01,1.1.1.2.2,Private GFCF,0.9
+Q,1989-07-01,1.1.2,Changes in inventories,-0.3
+Q,1989-07-01,1.2,External demand,6.9
+Q,1989-10-01,1,Total demand,7.3
+Q,1989-10-01,1.1,Total domestic demand,2.6
+Q,1989-10-01,1.1.1,Final domestic demand,3.5
+Q,1989-10-01,1.1.1.1,Consumption,1.0
+Q,1989-10-01,1.1.1.1.1,Public consumption,0.0
+Q,1989-10-01,1.1.1.1.2,Private consumption,1.0
+Q,1989-10-01,1.1.1.2,Gross fixed capital formation,2.5
+Q,1989-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,1989-10-01,1.1.1.2.2,Private GFCF,2.3
+Q,1989-10-01,1.1.2,Changes in inventories,-1.0
+Q,1989-10-01,1.2,External demand,4.8
+Q,1990-01-01,1,Total demand,18.7
+Q,1990-01-01,1.1,Total domestic demand,6.0
+Q,1990-01-01,1.1.1,Final domestic demand,4.2
+Q,1990-01-01,1.1.1.1,Consumption,3.1
+Q,1990-01-01,1.1.1.1.1,Public consumption,0.9
+Q,1990-01-01,1.1.1.1.2,Private consumption,2.3
+Q,1990-01-01,1.1.1.2,Gross fixed capital formation,1.1
+Q,1990-01-01,1.1.1.2.1,Public GFCF,0.1
+Q,1990-01-01,1.1.1.2.2,Private GFCF,0.9
+Q,1990-01-01,1.1.2,Changes in inventories,1.8
+Q,1990-01-01,1.2,External demand,12.6
+Q,1990-04-01,1,Total demand,11.6
+Q,1990-04-01,1.1,Total domestic demand,3.9
+Q,1990-04-01,1.1.1,Final domestic demand,2.9
+Q,1990-04-01,1.1.1.1,Consumption,1.0
+Q,1990-04-01,1.1.1.1.1,Public consumption,-0.2
+Q,1990-04-01,1.1.1.1.2,Private consumption,1.2
+Q,1990-04-01,1.1.1.2,Gross fixed capital formation,1.9
+Q,1990-04-01,1.1.1.2.1,Public GFCF,0.2
+Q,1990-04-01,1.1.1.2.2,Private GFCF,1.6
+Q,1990-04-01,1.1.2,Changes in inventories,1.0
+Q,1990-04-01,1.2,External demand,7.7
+Q,1990-07-01,1,Total demand,8.1
+Q,1990-07-01,1.1,Total domestic demand,1.9
+Q,1990-07-01,1.1.1,Final domestic demand,3.2
+Q,1990-07-01,1.1.1.1,Consumption,1.3
+Q,1990-07-01,1.1.1.1.1,Public consumption,0.5
+Q,1990-07-01,1.1.1.1.2,Private consumption,0.8
+Q,1990-07-01,1.1.1.2,Gross fixed capital formation,2.0
+Q,1990-07-01,1.1.1.2.1,Public GFCF,0.2
+Q,1990-07-01,1.1.1.2.2,Private GFCF,1.8
+Q,1990-07-01,1.1.2,Changes in inventories,-1.4
+Q,1990-07-01,1.2,External demand,6.3
+Q,1990-10-01,1,Total demand,12.0
+Q,1990-10-01,1.1,Total domestic demand,3.4
+Q,1990-10-01,1.1.1,Final domestic demand,1.7
+Q,1990-10-01,1.1.1.1,Consumption,1.3
+Q,1990-10-01,1.1.1.1.1,Public consumption,0.3
+Q,1990-10-01,1.1.1.1.2,Private consumption,0.9
+Q,1990-10-01,1.1.1.2,Gross fixed capital formation,0.5
+Q,1990-10-01,1.1.1.2.1,Public GFCF,0.6
+Q,1990-10-01,1.1.1.2.2,Private GFCF,-0.1
+Q,1990-10-01,1.1.2,Changes in inventories,1.7
+Q,1990-10-01,1.2,External demand,8.6
+Q,1991-01-01,1,Total demand,8.0
+Q,1991-01-01,1.1,Total domestic demand,2.4
+Q,1991-01-01,1.1.1,Final domestic demand,2.9
+Q,1991-01-01,1.1.1.1,Consumption,1.5
+Q,1991-01-01,1.1.1.1.1,Public consumption,0.4
+Q,1991-01-01,1.1.1.1.2,Private consumption,1.1
+Q,1991-01-01,1.1.1.2,Gross fixed capital formation,1.4
+Q,1991-01-01,1.1.1.2.1,Public GFCF,0.6
+Q,1991-01-01,1.1.1.2.2,Private GFCF,0.8
+Q,1991-01-01,1.1.2,Changes in inventories,-0.5
+Q,1991-01-01,1.2,External demand,5.6
+Q,1991-04-01,1,Total demand,9.1
+Q,1991-04-01,1.1,Total domestic demand,1.1
+Q,1991-04-01,1.1.1,Final domestic demand,4.0
+Q,1991-04-01,1.1.1.1,Consumption,1.4
+Q,1991-04-01,1.1.1.1.1,Public consumption,0.6
+Q,1991-04-01,1.1.1.1.2,Private consumption,0.9
+Q,1991-04-01,1.1.1.2,Gross fixed capital formation,2.5
+Q,1991-04-01,1.1.1.2.1,Public GFCF,0.2
+Q,1991-04-01,1.1.1.2.2,Private GFCF,2.3
+Q,1991-04-01,1.1.2,Changes in inventories,-2.8
+Q,1991-04-01,1.2,External demand,7.9
+Q,1991-07-01,1,Total demand,11.3
+Q,1991-07-01,1.1,Total domestic demand,3.2
+Q,1991-07-01,1.1.1,Final domestic demand,2.7
+Q,1991-07-01,1.1.1.1,Consumption,1.3
+Q,1991-07-01,1.1.1.1.1,Public consumption,0.0
+Q,1991-07-01,1.1.1.1.2,Private consumption,1.2
+Q,1991-07-01,1.1.1.2,Gross fixed capital formation,1.4
+Q,1991-07-01,1.1.1.2.1,Public GFCF,1.0
+Q,1991-07-01,1.1.1.2.2,Private GFCF,0.5
+Q,1991-07-01,1.1.2,Changes in inventories,0.5
+Q,1991-07-01,1.2,External demand,8.1
+Q,1991-10-01,1,Total demand,1.9
+Q,1991-10-01,1.1,Total domestic demand,0.4
+Q,1991-10-01,1.1.1,Final domestic demand,2.1
+Q,1991-10-01,1.1.1.1,Consumption,1.1
+Q,1991-10-01,1.1.1.1.1,Public consumption,0.2
+Q,1991-10-01,1.1.1.1.2,Private consumption,0.9
+Q,1991-10-01,1.1.1.2,Gross fixed capital formation,1.0
+Q,1991-10-01,1.1.1.2.1,Public GFCF,0.5
+Q,1991-10-01,1.1.1.2.2,Private GFCF,0.4
+Q,1991-10-01,1.1.2,Changes in inventories,-1.7
+Q,1991-10-01,1.2,External demand,1.5
+Q,1992-01-01,1,Total demand,2.3
+Q,1992-01-01,1.1,Total domestic demand,-0.9
+Q,1992-01-01,1.1.1,Final domestic demand,1.9
+Q,1992-01-01,1.1.1.1,Consumption,0.7
+Q,1992-01-01,1.1.1.1.1,Public consumption,-0.2
+Q,1992-01-01,1.1.1.1.2,Private consumption,0.9
+Q,1992-01-01,1.1.1.2,Gross fixed capital formation,1.2
+Q,1992-01-01,1.1.1.2.1,Public GFCF,0.5
+Q,1992-01-01,1.1.1.2.2,Private GFCF,0.8
+Q,1992-01-01,1.1.2,Changes in inventories,-2.8
+Q,1992-01-01,1.2,External demand,3.2
+Q,1992-04-01,1,Total demand,3.8
+Q,1992-04-01,1.1,Total domestic demand,2.7
+Q,1992-04-01,1.1.1,Final domestic demand,1.9
+Q,1992-04-01,1.1.1.1,Consumption,1.2
+Q,1992-04-01,1.1.1.1.1,Public consumption,0.1
+Q,1992-04-01,1.1.1.1.2,Private consumption,1.0
+Q,1992-04-01,1.1.1.2,Gross fixed capital formation,0.8
+Q,1992-04-01,1.1.1.2.1,Public GFCF,0.4
+Q,1992-04-01,1.1.1.2.2,Private GFCF,0.4
+Q,1992-04-01,1.1.2,Changes in inventories,0.7
+Q,1992-04-01,1.2,External demand,1.2
+Q,1992-07-01,1,Total demand,5.8
+Q,1992-07-01,1.1,Total domestic demand,1.2
+Q,1992-07-01,1.1.1,Final domestic demand,2.3
+Q,1992-07-01,1.1.1.1,Consumption,1.3
+Q,1992-07-01,1.1.1.1.1,Public consumption,0.2
+Q,1992-07-01,1.1.1.1.2,Private consumption,1.0
+Q,1992-07-01,1.1.1.2,Gross fixed capital formation,1.1
+Q,1992-07-01,1.1.1.2.1,Public GFCF,-0.4
+Q,1992-07-01,1.1.1.2.2,Private GFCF,1.5
+Q,1992-07-01,1.1.2,Changes in inventories,-1.2
+Q,1992-07-01,1.2,External demand,4.7
+Q,1992-10-01,1,Total demand,16.8
+Q,1992-10-01,1.1,Total domestic demand,6.7
+Q,1992-10-01,1.1.1,Final domestic demand,4.4
+Q,1992-10-01,1.1.1.1,Consumption,1.2
+Q,1992-10-01,1.1.1.1.1,Public consumption,0.2
+Q,1992-10-01,1.1.1.1.2,Private consumption,1.0
+Q,1992-10-01,1.1.1.2,Gross fixed capital formation,3.1
+Q,1992-10-01,1.1.1.2.1,Public GFCF,-0.1
+Q,1992-10-01,1.1.1.2.2,Private GFCF,3.3
+Q,1992-10-01,1.1.2,Changes in inventories,2.3
+Q,1992-10-01,1.2,External demand,10.1
+Q,1993-01-01,1,Total demand,15.4
+Q,1993-01-01,1.1,Total domestic demand,6.4
+Q,1993-01-01,1.1.1,Final domestic demand,4.7
+Q,1993-01-01,1.1.1.1,Consumption,3.4
+Q,1993-01-01,1.1.1.1.1,Public consumption,1.2
+Q,1993-01-01,1.1.1.1.2,Private consumption,2.2
+Q,1993-01-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,1993-01-01,1.1.1.2.1,Public GFCF,-0.4
+Q,1993-01-01,1.1.1.2.2,Private GFCF,1.7
+Q,1993-01-01,1.1.2,Changes in inventories,1.6
+Q,1993-01-01,1.2,External demand,9.0
+Q,1993-04-01,1,Total demand,19.3
+Q,1993-04-01,1.1,Total domestic demand,5.6
+Q,1993-04-01,1.1.1,Final domestic demand,4.0
+Q,1993-04-01,1.1.1.1,Consumption,2.4
+Q,1993-04-01,1.1.1.1.1,Public consumption,0.3
+Q,1993-04-01,1.1.1.1.2,Private consumption,2.1
+Q,1993-04-01,1.1.1.2,Gross fixed capital formation,1.6
+Q,1993-04-01,1.1.1.2.1,Public GFCF,0.3
+Q,1993-04-01,1.1.1.2.2,Private GFCF,1.3
+Q,1993-04-01,1.1.2,Changes in inventories,1.6
+Q,1993-04-01,1.2,External demand,13.7
+Q,1993-07-01,1,Total demand,18.3
+Q,1993-07-01,1.1,Total domestic demand,5.3
+Q,1993-07-01,1.1.1,Final domestic demand,4.2
+Q,1993-07-01,1.1.1.1,Consumption,2.6
+Q,1993-07-01,1.1.1.1.1,Public consumption,0.6
+Q,1993-07-01,1.1.1.1.2,Private consumption,2.0
+Q,1993-07-01,1.1.1.2,Gross fixed capital formation,1.6
+Q,1993-07-01,1.1.1.2.1,Public GFCF,0.6
+Q,1993-07-01,1.1.1.2.2,Private GFCF,1.0
+Q,1993-07-01,1.1.2,Changes in inventories,1.1
+Q,1993-07-01,1.2,External demand,13.0
+Q,1993-10-01,1,Total demand,11.5
+Q,1993-10-01,1.1,Total domestic demand,3.0
+Q,1993-10-01,1.1.1,Final domestic demand,3.1
+Q,1993-10-01,1.1.1.1,Consumption,2.0
+Q,1993-10-01,1.1.1.1.1,Public consumption,0.1
+Q,1993-10-01,1.1.1.1.2,Private consumption,1.9
+Q,1993-10-01,1.1.1.2,Gross fixed capital formation,1.0
+Q,1993-10-01,1.1.1.2.1,Public GFCF,0.3
+Q,1993-10-01,1.1.1.2.2,Private GFCF,0.7
+Q,1993-10-01,1.1.2,Changes in inventories,-0.1
+Q,1993-10-01,1.2,External demand,8.6
+Q,1994-01-01,1,Total demand,11.0
+Q,1994-01-01,1.1,Total domestic demand,5.7
+Q,1994-01-01,1.1.1,Final domestic demand,3.4
+Q,1994-01-01,1.1.1.1,Consumption,1.6
+Q,1994-01-01,1.1.1.1.1,Public consumption,-0.5
+Q,1994-01-01,1.1.1.1.2,Private consumption,2.1
+Q,1994-01-01,1.1.1.2,Gross fixed capital formation,1.8
+Q,1994-01-01,1.1.1.2.1,Public GFCF,0.7
+Q,1994-01-01,1.1.1.2.2,Private GFCF,1.1
+Q,1994-01-01,1.1.2,Changes in inventories,2.4
+Q,1994-01-01,1.2,External demand,5.2
+Q,1994-04-01,1,Total demand,13.7
+Q,1994-04-01,1.1,Total domestic demand,-0.1
+Q,1994-04-01,1.1.1,Final domestic demand,2.1
+Q,1994-04-01,1.1.1.1,Consumption,1.3
+Q,1994-04-01,1.1.1.1.1,Public consumption,0.2
+Q,1994-04-01,1.1.1.1.2,Private consumption,1.0
+Q,1994-04-01,1.1.1.2,Gross fixed capital formation,0.8
+Q,1994-04-01,1.1.1.2.1,Public GFCF,0.4
+Q,1994-04-01,1.1.1.2.2,Private GFCF,0.4
+Q,1994-04-01,1.1.2,Changes in inventories,-2.2
+Q,1994-04-01,1.2,External demand,13.7
+Q,1994-07-01,1,Total demand,14.9
+Q,1994-07-01,1.1,Total domestic demand,0.9
+Q,1994-07-01,1.1.1,Final domestic demand,2.6
+Q,1994-07-01,1.1.1.1,Consumption,1.1
+Q,1994-07-01,1.1.1.1.1,Public consumption,0.0
+Q,1994-07-01,1.1.1.1.2,Private consumption,1.1
+Q,1994-07-01,1.1.1.2,Gross fixed capital formation,1.5
+Q,1994-07-01,1.1.1.2.1,Public GFCF,0.7
+Q,1994-07-01,1.1.1.2.2,Private GFCF,0.8
+Q,1994-07-01,1.1.2,Changes in inventories,-1.8
+Q,1994-07-01,1.2,External demand,14.1
+Q,1994-10-01,1,Total demand,13.5
+Q,1994-10-01,1.1,Total domestic demand,-0.4
+Q,1994-10-01,1.1.1,Final domestic demand,2.4
+Q,1994-10-01,1.1.1.1,Consumption,1.1
+Q,1994-10-01,1.1.1.1.1,Public consumption,0.2
+Q,1994-10-01,1.1.1.1.2,Private consumption,0.9
+Q,1994-10-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,1994-10-01,1.1.1.2.1,Public GFCF,0.5
+Q,1994-10-01,1.1.1.2.2,Private GFCF,0.8
+Q,1994-10-01,1.1.2,Changes in inventories,-2.9
+Q,1994-10-01,1.2,External demand,13.9
+Q,1995-01-01,1,Total demand,16.3
+Q,1995-01-01,1.1,Total domestic demand,-3.3
+Q,1995-01-01,1.1.1,Final domestic demand,1.2
+Q,1995-01-01,1.1.1.1,Consumption,0.5
+Q,1995-01-01,1.1.1.1.1,Public consumption,0.3
+Q,1995-01-01,1.1.1.1.2,Private consumption,0.1
+Q,1995-01-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,1995-01-01,1.1.1.2.1,Public GFCF,0.0
+Q,1995-01-01,1.1.1.2.2,Private GFCF,0.7
+Q,1995-01-01,1.1.2,Changes in inventories,-4.5
+Q,1995-01-01,1.2,External demand,19.6
+Q,1995-04-01,1,Total demand,14.8
+Q,1995-04-01,1.1,Total domestic demand,4.1
+Q,1995-04-01,1.1.1,Final domestic demand,2.2
+Q,1995-04-01,1.1.1.1,Consumption,0.9
+Q,1995-04-01,1.1.1.1.1,Public consumption,0.1
+Q,1995-04-01,1.1.1.1.2,Private consumption,0.9
+Q,1995-04-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,1995-04-01,1.1.1.2.1,Public GFCF,0.3
+Q,1995-04-01,1.1.1.2.2,Private GFCF,1.0
+Q,1995-04-01,1.1.2,Changes in inventories,1.8
+Q,1995-04-01,1.2,External demand,10.7
+Q,1995-07-01,1,Total demand,16.9
+Q,1995-07-01,1.1,Total domestic demand,4.4
+Q,1995-07-01,1.1.1,Final domestic demand,2.3
+Q,1995-07-01,1.1.1.1,Consumption,0.9
+Q,1995-07-01,1.1.1.1.1,Public consumption,0.3
+Q,1995-07-01,1.1.1.1.2,Private consumption,0.7
+Q,1995-07-01,1.1.1.2,Gross fixed capital formation,1.4
+Q,1995-07-01,1.1.1.2.1,Public GFCF,0.2
+Q,1995-07-01,1.1.1.2.2,Private GFCF,1.2
+Q,1995-07-01,1.1.2,Changes in inventories,2.1
+Q,1995-07-01,1.2,External demand,12.5
+Q,1995-10-01,1,Total demand,20.2
+Q,1995-10-01,1.1,Total domestic demand,6.5
+Q,1995-10-01,1.1.1,Final domestic demand,4.6
+Q,1995-10-01,1.1.1.1,Consumption,1.6
+Q,1995-10-01,1.1.1.1.1,Public consumption,0.7
+Q,1995-10-01,1.1.1.1.2,Private consumption,0.9
+Q,1995-10-01,1.1.1.2,Gross fixed capital formation,3.0
+Q,1995-10-01,1.1.1.2.1,Public GFCF,-0.2
+Q,1995-10-01,1.1.1.2.2,Private GFCF,3.2
+Q,1995-10-01,1.1.2,Changes in inventories,1.9
+Q,1995-10-01,1.2,External demand,13.7
+Q,1996-01-01,1,Total demand,17.8
+Q,1996-01-01,1.1,Total domestic demand,7.1
+Q,1996-01-01,1.1.1,Final domestic demand,6.2
+Q,1996-01-01,1.1.1.1,Consumption,2.3
+Q,1996-01-01,1.1.1.1.1,Public consumption,1.1
+Q,1996-01-01,1.1.1.1.2,Private consumption,1.2
+Q,1996-01-01,1.1.1.2,Gross fixed capital formation,4.0
+Q,1996-01-01,1.1.1.2.1,Public GFCF,0.5
+Q,1996-01-01,1.1.1.2.2,Private GFCF,3.5
+Q,1996-01-01,1.1.2,Changes in inventories,0.9
+Q,1996-01-01,1.2,External demand,10.7
+Q,1996-04-01,1,Total demand,10.2
+Q,1996-04-01,1.1,Total domestic demand,3.3
+Q,1996-04-01,1.1.1,Final domestic demand,5.3
+Q,1996-04-01,1.1.1.1,Consumption,1.2
+Q,1996-04-01,1.1.1.1.1,Public consumption,0.1
+Q,1996-04-01,1.1.1.1.2,Private consumption,1.0
+Q,1996-04-01,1.1.1.2,Gross fixed capital formation,4.1
+Q,1996-04-01,1.1.1.2.1,Public GFCF,-0.1
+Q,1996-04-01,1.1.1.2.2,Private GFCF,4.2
+Q,1996-04-01,1.1.2,Changes in inventories,-2.0
+Q,1996-04-01,1.2,External demand,6.9
+Q,1996-07-01,1,Total demand,4.2
+Q,1996-07-01,1.1,Total domestic demand,0.3
+Q,1996-07-01,1.1.1,Final domestic demand,3.7
+Q,1996-07-01,1.1.1.1,Consumption,1.9
+Q,1996-07-01,1.1.1.1.1,Public consumption,0.9
+Q,1996-07-01,1.1.1.1.2,Private consumption,1.0
+Q,1996-07-01,1.1.1.2,Gross fixed capital formation,1.9
+Q,1996-07-01,1.1.1.2.1,Public GFCF,0.0
+Q,1996-07-01,1.1.1.2.2,Private GFCF,1.9
+Q,1996-07-01,1.1.2,Changes in inventories,-3.5
+Q,1996-07-01,1.2,External demand,4.0
+Q,1996-10-01,1,Total demand,6.8
+Q,1996-10-01,1.1,Total domestic demand,2.1
+Q,1996-10-01,1.1.1,Final domestic demand,3.3
+Q,1996-10-01,1.1.1.1,Consumption,0.9
+Q,1996-10-01,1.1.1.1.1,Public consumption,0.1
+Q,1996-10-01,1.1.1.1.2,Private consumption,0.9
+Q,1996-10-01,1.1.1.2,Gross fixed capital formation,2.4
+Q,1996-10-01,1.1.1.2.1,Public GFCF,0.4
+Q,1996-10-01,1.1.1.2.2,Private GFCF,2.0
+Q,1996-10-01,1.1.2,Changes in inventories,-1.2
+Q,1996-10-01,1.2,External demand,4.7
+Q,1997-01-01,1,Total demand,5.1
+Q,1997-01-01,1.1,Total domestic demand,2.2
+Q,1997-01-01,1.1.1,Final domestic demand,1.9
+Q,1997-01-01,1.1.1.1,Consumption,1.3
+Q,1997-01-01,1.1.1.1.1,Public consumption,0.4
+Q,1997-01-01,1.1.1.1.2,Private consumption,0.8
+Q,1997-01-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,1997-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,1997-01-01,1.1.1.2.2,Private GFCF,0.4
+Q,1997-01-01,1.1.2,Changes in inventories,0.2
+Q,1997-01-01,1.2,External demand,2.9
+Q,1997-04-01,1,Total demand,11.1
+Q,1997-04-01,1.1,Total domestic demand,2.3
+Q,1997-04-01,1.1.1,Final domestic demand,1.4
+Q,1997-04-01,1.1.1.1,Consumption,1.0
+Q,1997-04-01,1.1.1.1.1,Public consumption,0.3
+Q,1997-04-01,1.1.1.1.2,Private consumption,0.7
+Q,1997-04-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,1997-04-01,1.1.1.2.1,Public GFCF,0.7
+Q,1997-04-01,1.1.1.2.2,Private GFCF,-0.3
+Q,1997-04-01,1.1.2,Changes in inventories,0.9
+Q,1997-04-01,1.2,External demand,8.7
+Q,1997-07-01,1,Total demand,16.8
+Q,1997-07-01,1.1,Total domestic demand,7.2
+Q,1997-07-01,1.1.1,Final domestic demand,4.4
+Q,1997-07-01,1.1.1.1,Consumption,0.9
+Q,1997-07-01,1.1.1.1.1,Public consumption,-0.4
+Q,1997-07-01,1.1.1.1.2,Private consumption,1.3
+Q,1997-07-01,1.1.1.2,Gross fixed capital formation,3.5
+Q,1997-07-01,1.1.1.2.1,Public GFCF,0.8
+Q,1997-07-01,1.1.1.2.2,Private GFCF,2.6
+Q,1997-07-01,1.1.2,Changes in inventories,2.8
+Q,1997-07-01,1.2,External demand,9.6
+Q,1997-10-01,1,Total demand,9.6
+Q,1997-10-01,1.1,Total domestic demand,3.2
+Q,1997-10-01,1.1.1,Final domestic demand,2.8
+Q,1997-10-01,1.1.1.1,Consumption,1.2
+Q,1997-10-01,1.1.1.1.1,Public consumption,0.6
+Q,1997-10-01,1.1.1.1.2,Private consumption,0.7
+Q,1997-10-01,1.1.1.2,Gross fixed capital formation,1.6
+Q,1997-10-01,1.1.1.2.1,Public GFCF,0.5
+Q,1997-10-01,1.1.1.2.2,Private GFCF,1.1
+Q,1997-10-01,1.1.2,Changes in inventories,0.4
+Q,1997-10-01,1.2,External demand,6.4
+Q,1998-01-01,1,Total demand,3.4
+Q,1998-01-01,1.1,Total domestic demand,0.9
+Q,1998-01-01,1.1.1,Final domestic demand,2.7
+Q,1998-01-01,1.1.1.1,Consumption,0.9
+Q,1998-01-01,1.1.1.1.1,Public consumption,0.4
+Q,1998-01-01,1.1.1.1.2,Private consumption,0.5
+Q,1998-01-01,1.1.1.2,Gross fixed capital formation,1.8
+Q,1998-01-01,1.1.1.2.1,Public GFCF,0.5
+Q,1998-01-01,1.1.1.2.2,Private GFCF,1.4
+Q,1998-01-01,1.1.2,Changes in inventories,-1.8
+Q,1998-01-01,1.2,External demand,2.6
+Q,1998-04-01,1,Total demand,-5.3
+Q,1998-04-01,1.1,Total domestic demand,-1.6
+Q,1998-04-01,1.1.1,Final domestic demand,0.3
+Q,1998-04-01,1.1.1.1,Consumption,0.5
+Q,1998-04-01,1.1.1.1.1,Public consumption,0.4
+Q,1998-04-01,1.1.1.1.2,Private consumption,0.1
+Q,1998-04-01,1.1.1.2,Gross fixed capital formation,-0.2
+Q,1998-04-01,1.1.1.2.1,Public GFCF,0.3
+Q,1998-04-01,1.1.1.2.2,Private GFCF,-0.4
+Q,1998-04-01,1.1.2,Changes in inventories,-1.9
+Q,1998-04-01,1.2,External demand,-3.7
+Q,1998-07-01,1,Total demand,-10.3
+Q,1998-07-01,1.1,Total domestic demand,-5.9
+Q,1998-07-01,1.1.1,Final domestic demand,-2.3
+Q,1998-07-01,1.1.1.1,Consumption,-0.9
+Q,1998-07-01,1.1.1.1.1,Public consumption,0.1
+Q,1998-07-01,1.1.1.1.2,Private consumption,-1.0
+Q,1998-07-01,1.1.1.2,Gross fixed capital formation,-1.5
+Q,1998-07-01,1.1.1.2.1,Public GFCF,0.0
+Q,1998-07-01,1.1.1.2.2,Private GFCF,-1.5
+Q,1998-07-01,1.1.2,Changes in inventories,-3.6
+Q,1998-07-01,1.2,External demand,-4.4
+Q,1998-10-01,1,Total demand,-11.6
+Q,1998-10-01,1.1,Total domestic demand,-6.0
+Q,1998-10-01,1.1.1,Final domestic demand,-3.4
+Q,1998-10-01,1.1.1.1,Consumption,-0.5
+Q,1998-10-01,1.1.1.1.1,Public consumption,0.2
+Q,1998-10-01,1.1.1.1.2,Private consumption,-0.7
+Q,1998-10-01,1.1.1.2,Gross fixed capital formation,-2.9
+Q,1998-10-01,1.1.1.2.1,Public GFCF,0.3
+Q,1998-10-01,1.1.1.2.2,Private GFCF,-3.2
+Q,1998-10-01,1.1.2,Changes in inventories,-2.6
+Q,1998-10-01,1.2,External demand,-5.6
+Q,1999-01-01,1,Total demand,-3.2
+Q,1999-01-01,1.1,Total domestic demand,-1.6
+Q,1999-01-01,1.1.1,Final domestic demand,-0.6
+Q,1999-01-01,1.1.1.1,Consumption,1.7
+Q,1999-01-01,1.1.1.1.1,Public consumption,1.2
+Q,1999-01-01,1.1.1.1.2,Private consumption,0.5
+Q,1999-01-01,1.1.1.2,Gross fixed capital formation,-2.3
+Q,1999-01-01,1.1.1.2.1,Public GFCF,0.8
+Q,1999-01-01,1.1.1.2.2,Private GFCF,-3.1
+Q,1999-01-01,1.1.2,Changes in inventories,-1.0
+Q,1999-01-01,1.2,External demand,-1.6
+Q,1999-04-01,1,Total demand,6.9
+Q,1999-04-01,1.1,Total domestic demand,1.7
+Q,1999-04-01,1.1.1,Final domestic demand,0.4
+Q,1999-04-01,1.1.1.1,Consumption,1.1
+Q,1999-04-01,1.1.1.1.1,Public consumption,-0.1
+Q,1999-04-01,1.1.1.1.2,Private consumption,1.3
+Q,1999-04-01,1.1.1.2,Gross fixed capital formation,-0.8
+Q,1999-04-01,1.1.1.2.1,Public GFCF,0.0
+Q,1999-04-01,1.1.1.2.2,Private GFCF,-0.7
+Q,1999-04-01,1.1.2,Changes in inventories,1.3
+Q,1999-04-01,1.2,External demand,5.2
+Q,1999-07-01,1,Total demand,12.2
+Q,1999-07-01,1.1,Total domestic demand,6.1
+Q,1999-07-01,1.1.1,Final domestic demand,2.2
+Q,1999-07-01,1.1.1.1,Consumption,2.0
+Q,1999-07-01,1.1.1.1.1,Public consumption,0.0
+Q,1999-07-01,1.1.1.1.2,Private consumption,2.0
+Q,1999-07-01,1.1.1.2,Gross fixed capital formation,0.2
+Q,1999-07-01,1.1.1.2.1,Public GFCF,0.0
+Q,1999-07-01,1.1.1.2.2,Private GFCF,0.1
+Q,1999-07-01,1.1.2,Changes in inventories,3.9
+Q,1999-07-01,1.2,External demand,6.1
+Q,1999-10-01,1,Total demand,18.3
+Q,1999-10-01,1.1,Total domestic demand,6.1
+Q,1999-10-01,1.1.1,Final domestic demand,2.6
+Q,1999-10-01,1.1.1.1,Consumption,2.4
+Q,1999-10-01,1.1.1.1.1,Public consumption,-0.1
+Q,1999-10-01,1.1.1.1.2,Private consumption,2.4
+Q,1999-10-01,1.1.1.2,Gross fixed capital formation,0.2
+Q,1999-10-01,1.1.1.2.1,Public GFCF,-0.1
+Q,1999-10-01,1.1.1.2.2,Private GFCF,0.4
+Q,1999-10-01,1.1.2,Changes in inventories,3.6
+Q,1999-10-01,1.2,External demand,12.2
+Q,2000-01-01,1,Total demand,15.8
+Q,2000-01-01,1.1,Total domestic demand,5.7
+Q,2000-01-01,1.1.1,Final domestic demand,4.7
+Q,2000-01-01,1.1.1.1,Consumption,2.7
+Q,2000-01-01,1.1.1.1.1,Public consumption,0.3
+Q,2000-01-01,1.1.1.1.2,Private consumption,2.4
+Q,2000-01-01,1.1.1.2,Gross fixed capital formation,2.0
+Q,2000-01-01,1.1.1.2.1,Public GFCF,-0.4
+Q,2000-01-01,1.1.1.2.2,Private GFCF,2.4
+Q,2000-01-01,1.1.2,Changes in inventories,1.0
+Q,2000-01-01,1.2,External demand,10.1
+Q,2000-04-01,1,Total demand,14.3
+Q,2000-04-01,1.1,Total domestic demand,6.2
+Q,2000-04-01,1.1.1,Final domestic demand,3.4
+Q,2000-04-01,1.1.1.1,Consumption,2.6
+Q,2000-04-01,1.1.1.1.1,Public consumption,0.3
+Q,2000-04-01,1.1.1.1.2,Private consumption,2.3
+Q,2000-04-01,1.1.1.2,Gross fixed capital formation,0.9
+Q,2000-04-01,1.1.1.2.1,Public GFCF,0.0
+Q,2000-04-01,1.1.1.2.2,Private GFCF,0.9
+Q,2000-04-01,1.1.2,Changes in inventories,2.7
+Q,2000-04-01,1.2,External demand,8.1
+Q,2000-07-01,1,Total demand,17.0
+Q,2000-07-01,1.1,Total domestic demand,5.3
+Q,2000-07-01,1.1.1,Final domestic demand,4.3
+Q,2000-07-01,1.1.1.1,Consumption,2.5
+Q,2000-07-01,1.1.1.1.1,Public consumption,0.3
+Q,2000-07-01,1.1.1.1.2,Private consumption,2.2
+Q,2000-07-01,1.1.1.2,Gross fixed capital formation,1.9
+Q,2000-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2000-07-01,1.1.1.2.2,Private GFCF,1.7
+Q,2000-07-01,1.1.2,Changes in inventories,1.0
+Q,2000-07-01,1.2,External demand,11.7
+Q,2000-10-01,1,Total demand,16.7
+Q,2000-10-01,1.1,Total domestic demand,7.8
+Q,2000-10-01,1.1.1,Final domestic demand,4.9
+Q,2000-10-01,1.1.1.1,Consumption,3.5
+Q,2000-10-01,1.1.1.1.1,Public consumption,1.6
+Q,2000-10-01,1.1.1.1.2,Private consumption,1.9
+Q,2000-10-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,2000-10-01,1.1.1.2.1,Public GFCF,0.3
+Q,2000-10-01,1.1.1.2.2,Private GFCF,1.0
+Q,2000-10-01,1.1.2,Changes in inventories,2.9
+Q,2000-10-01,1.2,External demand,8.9
+Q,2001-01-01,1,Total demand,8.9
+Q,2001-01-01,1.1,Total domestic demand,1.8
+Q,2001-01-01,1.1.1,Final domestic demand,1.8
+Q,2001-01-01,1.1.1.1,Consumption,1.8
+Q,2001-01-01,1.1.1.1.1,Public consumption,-0.2
+Q,2001-01-01,1.1.1.1.2,Private consumption,2.0
+Q,2001-01-01,1.1.1.2,Gross fixed capital formation,0.0
+Q,2001-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,2001-01-01,1.1.1.2.2,Private GFCF,-0.3
+Q,2001-01-01,1.1.2,Changes in inventories,0.1
+Q,2001-01-01,1.2,External demand,7.0
+Q,2001-04-01,1,Total demand,-1.1
+Q,2001-04-01,1.1,Total domestic demand,0.1
+Q,2001-04-01,1.1.1,Final domestic demand,2.3
+Q,2001-04-01,1.1.1.1,Consumption,2.2
+Q,2001-04-01,1.1.1.1.1,Public consumption,0.6
+Q,2001-04-01,1.1.1.1.2,Private consumption,1.6
+Q,2001-04-01,1.1.1.2,Gross fixed capital formation,0.1
+Q,2001-04-01,1.1.1.2.1,Public GFCF,0.4
+Q,2001-04-01,1.1.1.2.2,Private GFCF,-0.3
+Q,2001-04-01,1.1.2,Changes in inventories,-2.2
+Q,2001-04-01,1.2,External demand,-1.2
+Q,2001-07-01,1,Total demand,-9.6
+Q,2001-07-01,1.1,Total domestic demand,-1.7
+Q,2001-07-01,1.1.1,Final domestic demand,0.4
+Q,2001-07-01,1.1.1.1,Consumption,1.9
+Q,2001-07-01,1.1.1.1.1,Public consumption,0.9
+Q,2001-07-01,1.1.1.1.2,Private consumption,1.0
+Q,2001-07-01,1.1.1.2,Gross fixed capital formation,-1.5
+Q,2001-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2001-07-01,1.1.1.2.2,Private GFCF,-1.6
+Q,2001-07-01,1.1.2,Changes in inventories,-2.1
+Q,2001-07-01,1.2,External demand,-8.0
+Q,2001-10-01,1,Total demand,-11.6
+Q,2001-10-01,1.1,Total domestic demand,-5.2
+Q,2001-10-01,1.1.1,Final domestic demand,-0.9
+Q,2001-10-01,1.1.1.1,Consumption,0.0
+Q,2001-10-01,1.1.1.1.1,Public consumption,-0.5
+Q,2001-10-01,1.1.1.1.2,Private consumption,0.5
+Q,2001-10-01,1.1.1.2,Gross fixed capital formation,-0.9
+Q,2001-10-01,1.1.1.2.1,Public GFCF,-0.2
+Q,2001-10-01,1.1.1.2.2,Private GFCF,-0.8
+Q,2001-10-01,1.1.2,Changes in inventories,-4.3
+Q,2001-10-01,1.2,External demand,-6.4
+Q,2002-01-01,1,Total demand,-4.1
+Q,2002-01-01,1.1,Total domestic demand,-1.3
+Q,2002-01-01,1.1.1,Final domestic demand,-1.1
+Q,2002-01-01,1.1.1.1,Consumption,0.1
+Q,2002-01-01,1.1.1.1.1,Public consumption,-0.2
+Q,2002-01-01,1.1.1.1.2,Private consumption,0.3
+Q,2002-01-01,1.1.1.2,Gross fixed capital formation,-1.2
+Q,2002-01-01,1.1.1.2.1,Public GFCF,-0.2
+Q,2002-01-01,1.1.1.2.2,Private GFCF,-1.0
+Q,2002-01-01,1.1.2,Changes in inventories,-0.2
+Q,2002-01-01,1.2,External demand,-2.8
+Q,2002-04-01,1,Total demand,7.4
+Q,2002-04-01,1.1,Total domestic demand,1.7
+Q,2002-04-01,1.1.1,Final domestic demand,0.1
+Q,2002-04-01,1.1.1.1,Consumption,0.9
+Q,2002-04-01,1.1.1.1.1,Public consumption,0.5
+Q,2002-04-01,1.1.1.1.2,Private consumption,0.4
+Q,2002-04-01,1.1.1.2,Gross fixed capital formation,-0.8
+Q,2002-04-01,1.1.1.2.1,Public GFCF,-0.6
+Q,2002-04-01,1.1.1.2.2,Private GFCF,-0.2
+Q,2002-04-01,1.1.2,Changes in inventories,1.6
+Q,2002-04-01,1.2,External demand,5.6
+Q,2002-07-01,1,Total demand,9.4
+Q,2002-07-01,1.1,Total domestic demand,-0.3
+Q,2002-07-01,1.1.1,Final domestic demand,-0.3
+Q,2002-07-01,1.1.1.1,Consumption,1.1
+Q,2002-07-01,1.1.1.1.1,Public consumption,0.5
+Q,2002-07-01,1.1.1.1.2,Private consumption,0.7
+Q,2002-07-01,1.1.1.2,Gross fixed capital formation,-1.4
+Q,2002-07-01,1.1.1.2.1,Public GFCF,-0.3
+Q,2002-07-01,1.1.1.2.2,Private GFCF,-1.1
+Q,2002-07-01,1.1.2,Changes in inventories,0.0
+Q,2002-07-01,1.2,External demand,9.8
+Q,2002-10-01,1,Total demand,9.1
+Q,2002-10-01,1.1,Total domestic demand,1.2
+Q,2002-10-01,1.1.1,Final domestic demand,0.3
+Q,2002-10-01,1.1.1.1,Consumption,1.1
+Q,2002-10-01,1.1.1.1.1,Public consumption,0.0
+Q,2002-10-01,1.1.1.1.2,Private consumption,1.0
+Q,2002-10-01,1.1.1.2,Gross fixed capital formation,-0.8
+Q,2002-10-01,1.1.1.2.1,Public GFCF,-0.2
+Q,2002-10-01,1.1.1.2.2,Private GFCF,-0.6
+Q,2002-10-01,1.1.2,Changes in inventories,1.0
+Q,2002-10-01,1.2,External demand,7.9
+Q,2003-01-01,1,Total demand,8.4
+Q,2003-01-01,1.1,Total domestic demand,-3.1
+Q,2003-01-01,1.1.1,Final domestic demand,-0.6
+Q,2003-01-01,1.1.1.1,Consumption,0.3
+Q,2003-01-01,1.1.1.1.1,Public consumption,0.0
+Q,2003-01-01,1.1.1.1.2,Private consumption,0.3
+Q,2003-01-01,1.1.1.2,Gross fixed capital formation,-0.9
+Q,2003-01-01,1.1.1.2.1,Public GFCF,-0.3
+Q,2003-01-01,1.1.1.2.2,Private GFCF,-0.6
+Q,2003-01-01,1.1.2,Changes in inventories,-2.5
+Q,2003-01-01,1.2,External demand,11.5
+Q,2003-04-01,1,Total demand,0.6
+Q,2003-04-01,1.1,Total domestic demand,-4.5
+Q,2003-04-01,1.1.1,Final domestic demand,-1.3
+Q,2003-04-01,1.1.1.1,Consumption,-0.3
+Q,2003-04-01,1.1.1.1.1,Public consumption,0.2
+Q,2003-04-01,1.1.1.1.2,Private consumption,-0.5
+Q,2003-04-01,1.1.1.2,Gross fixed capital formation,-1.0
+Q,2003-04-01,1.1.1.2.1,Public GFCF,0.0
+Q,2003-04-01,1.1.1.2.2,Private GFCF,-1.0
+Q,2003-04-01,1.1.2,Changes in inventories,-3.2
+Q,2003-04-01,1.2,External demand,5.2
+Q,2003-07-01,1,Total demand,6.9
+Q,2003-07-01,1.1,Total domestic demand,-2.5
+Q,2003-07-01,1.1.1,Final domestic demand,-0.2
+Q,2003-07-01,1.1.1.1,Consumption,0.0
+Q,2003-07-01,1.1.1.1.1,Public consumption,-0.3
+Q,2003-07-01,1.1.1.1.2,Private consumption,0.3
+Q,2003-07-01,1.1.1.2,Gross fixed capital formation,-0.2
+Q,2003-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2003-07-01,1.1.1.2.2,Private GFCF,-0.3
+Q,2003-07-01,1.1.2,Changes in inventories,-2.3
+Q,2003-07-01,1.2,External demand,9.3
+Q,2003-10-01,1,Total demand,12.6
+Q,2003-10-01,1.1,Total domestic demand,0.3
+Q,2003-10-01,1.1.1,Final domestic demand,1.1
+Q,2003-10-01,1.1.1.1,Consumption,1.1
+Q,2003-10-01,1.1.1.1.1,Public consumption,0.3
+Q,2003-10-01,1.1.1.1.2,Private consumption,0.9
+Q,2003-10-01,1.1.1.2,Gross fixed capital formation,-0.1
+Q,2003-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,2003-10-01,1.1.1.2.2,Private GFCF,-0.1
+Q,2003-10-01,1.1.2,Changes in inventories,-0.8
+Q,2003-10-01,1.2,External demand,12.4
+Q,2004-01-01,1,Total demand,15.9
+Q,2004-01-01,1.1,Total domestic demand,4.6
+Q,2004-01-01,1.1.1,Final domestic demand,2.1
+Q,2004-01-01,1.1.1.1,Consumption,1.4
+Q,2004-01-01,1.1.1.1.1,Public consumption,0.4
+Q,2004-01-01,1.1.1.1.2,Private consumption,1.0
+Q,2004-01-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2004-01-01,1.1.1.2.1,Public GFCF,0.0
+Q,2004-01-01,1.1.1.2.2,Private GFCF,0.7
+Q,2004-01-01,1.1.2,Changes in inventories,2.5
+Q,2004-01-01,1.2,External demand,11.3
+Q,2004-04-01,1,Total demand,22.3
+Q,2004-04-01,1.1,Total domestic demand,4.4
+Q,2004-04-01,1.1.1,Final domestic demand,2.8
+Q,2004-04-01,1.1.1.1,Consumption,1.5
+Q,2004-04-01,1.1.1.1.1,Public consumption,-0.2
+Q,2004-04-01,1.1.1.1.2,Private consumption,1.6
+Q,2004-04-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,2004-04-01,1.1.1.2.1,Public GFCF,-0.2
+Q,2004-04-01,1.1.1.2.2,Private GFCF,1.5
+Q,2004-04-01,1.1.2,Changes in inventories,1.6
+Q,2004-04-01,1.2,External demand,17.9
+Q,2004-07-01,1,Total demand,19.6
+Q,2004-07-01,1.1,Total domestic demand,3.9
+Q,2004-07-01,1.1.1,Final domestic demand,1.9
+Q,2004-07-01,1.1.1.1,Consumption,0.4
+Q,2004-07-01,1.1.1.1.1,Public consumption,-0.1
+Q,2004-07-01,1.1.1.1.2,Private consumption,0.5
+Q,2004-07-01,1.1.1.2,Gross fixed capital formation,1.5
+Q,2004-07-01,1.1.1.2.1,Public GFCF,-0.3
+Q,2004-07-01,1.1.1.2.2,Private GFCF,1.7
+Q,2004-07-01,1.1.2,Changes in inventories,2.1
+Q,2004-07-01,1.2,External demand,15.7
+Q,2004-10-01,1,Total demand,14.8
+Q,2004-10-01,1.1,Total domestic demand,2.7
+Q,2004-10-01,1.1.1,Final domestic demand,0.7
+Q,2004-10-01,1.1.1.1,Consumption,0.4
+Q,2004-10-01,1.1.1.1.1,Public consumption,0.0
+Q,2004-10-01,1.1.1.1.2,Private consumption,0.4
+Q,2004-10-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,2004-10-01,1.1.1.2.1,Public GFCF,-0.3
+Q,2004-10-01,1.1.1.2.2,Private GFCF,0.6
+Q,2004-10-01,1.1.2,Changes in inventories,2.0
+Q,2004-10-01,1.2,External demand,12.0
+Q,2005-01-01,1,Total demand,11.2
+Q,2005-01-01,1.1,Total domestic demand,1.5
+Q,2005-01-01,1.1.1,Final domestic demand,1.3
+Q,2005-01-01,1.1.1.1,Consumption,1.0
+Q,2005-01-01,1.1.1.1.1,Public consumption,0.4
+Q,2005-01-01,1.1.1.1.2,Private consumption,0.6
+Q,2005-01-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,2005-01-01,1.1.1.2.1,Public GFCF,0.1
+Q,2005-01-01,1.1.1.2.2,Private GFCF,0.2
+Q,2005-01-01,1.1.2,Changes in inventories,0.1
+Q,2005-01-01,1.2,External demand,9.7
+Q,2005-04-01,1,Total demand,8.7
+Q,2005-04-01,1.1,Total domestic demand,0.8
+Q,2005-04-01,1.1.1,Final domestic demand,0.2
+Q,2005-04-01,1.1.1.1,Consumption,0.5
+Q,2005-04-01,1.1.1.1.1,Public consumption,-0.1
+Q,2005-04-01,1.1.1.1.2,Private consumption,0.6
+Q,2005-04-01,1.1.1.2,Gross fixed capital formation,-0.2
+Q,2005-04-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2005-04-01,1.1.1.2.2,Private GFCF,-0.1
+Q,2005-04-01,1.1.2,Changes in inventories,0.6
+Q,2005-04-01,1.2,External demand,7.8
+Q,2005-07-01,1,Total demand,8.3
+Q,2005-07-01,1.1,Total domestic demand,0.4
+Q,2005-07-01,1.1.1,Final domestic demand,0.3
+Q,2005-07-01,1.1.1.1,Consumption,0.6
+Q,2005-07-01,1.1.1.1.1,Public consumption,0.1
+Q,2005-07-01,1.1.1.1.2,Private consumption,0.6
+Q,2005-07-01,1.1.1.2,Gross fixed capital formation,-0.3
+Q,2005-07-01,1.1.1.2.1,Public GFCF,-0.3
+Q,2005-07-01,1.1.1.2.2,Private GFCF,-0.1
+Q,2005-07-01,1.1.2,Changes in inventories,0.1
+Q,2005-07-01,1.2,External demand,8.0
+Q,2005-10-01,1,Total demand,12.8
+Q,2005-10-01,1.1,Total domestic demand,0.6
+Q,2005-10-01,1.1.1,Final domestic demand,2.3
+Q,2005-10-01,1.1.1.1,Consumption,0.9
+Q,2005-10-01,1.1.1.1.1,Public consumption,0.2
+Q,2005-10-01,1.1.1.1.2,Private consumption,0.6
+Q,2005-10-01,1.1.1.2,Gross fixed capital formation,1.4
+Q,2005-10-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2005-10-01,1.1.1.2.2,Private GFCF,1.5
+Q,2005-10-01,1.1.2,Changes in inventories,-1.7
+Q,2005-10-01,1.2,External demand,12.2
+Q,2006-01-01,1,Total demand,11.4
+Q,2006-01-01,1.1,Total domestic demand,0.4
+Q,2006-01-01,1.1.1,Final domestic demand,1.6
+Q,2006-01-01,1.1.1.1,Consumption,1.0
+Q,2006-01-01,1.1.1.1.1,Public consumption,0.6
+Q,2006-01-01,1.1.1.1.2,Private consumption,0.5
+Q,2006-01-01,1.1.1.2,Gross fixed capital formation,0.5
+Q,2006-01-01,1.1.1.2.1,Public GFCF,-0.3
+Q,2006-01-01,1.1.1.2.2,Private GFCF,0.8
+Q,2006-01-01,1.1.2,Changes in inventories,-1.2
+Q,2006-01-01,1.2,External demand,11.0
+Q,2006-04-01,1,Total demand,11.3
+Q,2006-04-01,1.1,Total domestic demand,1.7
+Q,2006-04-01,1.1.1,Final domestic demand,1.1
+Q,2006-04-01,1.1.1.1,Consumption,0.6
+Q,2006-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2006-04-01,1.1.1.1.2,Private consumption,0.5
+Q,2006-04-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2006-04-01,1.1.1.2.1,Public GFCF,-0.2
+Q,2006-04-01,1.1.1.2.2,Private GFCF,0.8
+Q,2006-04-01,1.1.2,Changes in inventories,0.5
+Q,2006-04-01,1.2,External demand,9.6
+Q,2006-07-01,1,Total demand,12.0
+Q,2006-07-01,1.1,Total domestic demand,3.6
+Q,2006-07-01,1.1.1,Final domestic demand,1.9
+Q,2006-07-01,1.1.1.1,Consumption,1.0
+Q,2006-07-01,1.1.1.1.1,Public consumption,0.4
+Q,2006-07-01,1.1.1.1.2,Private consumption,0.6
+Q,2006-07-01,1.1.1.2,Gross fixed capital formation,1.0
+Q,2006-07-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2006-07-01,1.1.1.2.2,Private GFCF,1.1
+Q,2006-07-01,1.1.2,Changes in inventories,1.7
+Q,2006-07-01,1.2,External demand,8.4
+Q,2006-10-01,1,Total demand,6.5
+Q,2006-10-01,1.1,Total domestic demand,1.8
+Q,2006-10-01,1.1.1,Final domestic demand,1.6
+Q,2006-10-01,1.1.1.1,Consumption,0.8
+Q,2006-10-01,1.1.1.1.1,Public consumption,0.0
+Q,2006-10-01,1.1.1.1.2,Private consumption,0.8
+Q,2006-10-01,1.1.1.2,Gross fixed capital formation,0.9
+Q,2006-10-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2006-10-01,1.1.1.2.2,Private GFCF,1.0
+Q,2006-10-01,1.1.2,Changes in inventories,0.2
+Q,2006-10-01,1.2,External demand,4.7
+Q,2007-01-01,1,Total demand,8.0
+Q,2007-01-01,1.1,Total domestic demand,0.4
+Q,2007-01-01,1.1.1,Final domestic demand,1.7
+Q,2007-01-01,1.1.1.1,Consumption,0.7
+Q,2007-01-01,1.1.1.1.1,Public consumption,0.0
+Q,2007-01-01,1.1.1.1.2,Private consumption,0.7
+Q,2007-01-01,1.1.1.2,Gross fixed capital formation,1.1
+Q,2007-01-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2007-01-01,1.1.1.2.2,Private GFCF,1.2
+Q,2007-01-01,1.1.2,Changes in inventories,-1.4
+Q,2007-01-01,1.2,External demand,7.6
+Q,2007-04-01,1,Total demand,8.0
+Q,2007-04-01,1.1,Total domestic demand,1.9
+Q,2007-04-01,1.1.1,Final domestic demand,2.5
+Q,2007-04-01,1.1.1.1,Consumption,1.1
+Q,2007-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2007-04-01,1.1.1.1.2,Private consumption,1.0
+Q,2007-04-01,1.1.1.2,Gross fixed capital formation,1.5
+Q,2007-04-01,1.1.1.2.1,Public GFCF,0.0
+Q,2007-04-01,1.1.1.2.2,Private GFCF,1.5
+Q,2007-04-01,1.1.2,Changes in inventories,-0.6
+Q,2007-04-01,1.2,External demand,6.1
+Q,2007-07-01,1,Total demand,6.9
+Q,2007-07-01,1.1,Total domestic demand,-0.1
+Q,2007-07-01,1.1.1,Final domestic demand,1.6
+Q,2007-07-01,1.1.1.1,Consumption,1.0
+Q,2007-07-01,1.1.1.1.1,Public consumption,0.1
+Q,2007-07-01,1.1.1.1.2,Private consumption,0.9
+Q,2007-07-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2007-07-01,1.1.1.2.1,Public GFCF,0.0
+Q,2007-07-01,1.1.1.2.2,Private GFCF,0.6
+Q,2007-07-01,1.1.2,Changes in inventories,-1.6
+Q,2007-07-01,1.2,External demand,7.0
+Q,2007-10-01,1,Total demand,10.4
+Q,2007-10-01,1.1,Total domestic demand,5.0
+Q,2007-10-01,1.1.1,Final domestic demand,2.8
+Q,2007-10-01,1.1.1.1,Consumption,1.2
+Q,2007-10-01,1.1.1.1.1,Public consumption,0.2
+Q,2007-10-01,1.1.1.1.2,Private consumption,1.0
+Q,2007-10-01,1.1.1.2,Gross fixed capital formation,1.7
+Q,2007-10-01,1.1.1.2.1,Public GFCF,0.0
+Q,2007-10-01,1.1.1.2.2,Private GFCF,1.7
+Q,2007-10-01,1.1.2,Changes in inventories,2.1
+Q,2007-10-01,1.2,External demand,5.5
+Q,2008-01-01,1,Total demand,12.9
+Q,2008-01-01,1.1,Total domestic demand,4.3
+Q,2008-01-01,1.1.1,Final domestic demand,2.8
+Q,2008-01-01,1.1.1.1,Consumption,1.2
+Q,2008-01-01,1.1.1.1.1,Public consumption,0.4
+Q,2008-01-01,1.1.1.1.2,Private consumption,0.9
+Q,2008-01-01,1.1.1.2,Gross fixed capital formation,1.5
+Q,2008-01-01,1.1.1.2.1,Public GFCF,0.0
+Q,2008-01-01,1.1.1.2.2,Private GFCF,1.6
+Q,2008-01-01,1.1.2,Changes in inventories,1.5
+Q,2008-01-01,1.2,External demand,8.6
+Q,2008-04-01,1,Total demand,9.7
+Q,2008-04-01,1.1,Total domestic demand,3.6
+Q,2008-04-01,1.1.1,Final domestic demand,2.4
+Q,2008-04-01,1.1.1.1,Consumption,0.9
+Q,2008-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2008-04-01,1.1.1.1.2,Private consumption,0.7
+Q,2008-04-01,1.1.1.2,Gross fixed capital formation,1.5
+Q,2008-04-01,1.1.1.2.1,Public GFCF,0.2
+Q,2008-04-01,1.1.1.2.2,Private GFCF,1.3
+Q,2008-04-01,1.1.2,Changes in inventories,1.3
+Q,2008-04-01,1.2,External demand,6.1
+Q,2008-07-01,1,Total demand,8.2
+Q,2008-07-01,1.1,Total domestic demand,3.7
+Q,2008-07-01,1.1.1,Final domestic demand,2.1
+Q,2008-07-01,1.1.1.1,Consumption,0.7
+Q,2008-07-01,1.1.1.1.1,Public consumption,0.2
+Q,2008-07-01,1.1.1.1.2,Private consumption,0.6
+Q,2008-07-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,2008-07-01,1.1.1.2.1,Public GFCF,0.3
+Q,2008-07-01,1.1.1.2.2,Private GFCF,1.0
+Q,2008-07-01,1.1.2,Changes in inventories,1.7
+Q,2008-07-01,1.2,External demand,4.5
+Q,2008-10-01,1,Total demand,-1.6
+Q,2008-10-01,1.1,Total domestic demand,1.1
+Q,2008-10-01,1.1.1,Final domestic demand,-0.3
+Q,2008-10-01,1.1.1.1,Consumption,0.3
+Q,2008-10-01,1.1.1.1.1,Public consumption,0.2
+Q,2008-10-01,1.1.1.1.2,Private consumption,0.1
+Q,2008-10-01,1.1.1.2,Gross fixed capital formation,-0.5
+Q,2008-10-01,1.1.1.2.1,Public GFCF,0.2
+Q,2008-10-01,1.1.1.2.2,Private GFCF,-0.8
+Q,2008-10-01,1.1.2,Changes in inventories,1.3
+Q,2008-10-01,1.2,External demand,-2.6
+Q,2009-01-01,1,Total demand,-13.2
+Q,2009-01-01,1.1,Total domestic demand,-1.1
+Q,2009-01-01,1.1.1,Final domestic demand,-0.4
+Q,2009-01-01,1.1.1.1,Consumption,-0.3
+Q,2009-01-01,1.1.1.1.1,Public consumption,-0.1
+Q,2009-01-01,1.1.1.1.2,Private consumption,-0.2
+Q,2009-01-01,1.1.1.2,Gross fixed capital formation,-0.1
+Q,2009-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,2009-01-01,1.1.1.2.2,Private GFCF,-0.4
+Q,2009-01-01,1.1.2,Changes in inventories,-0.7
+Q,2009-01-01,1.2,External demand,-12.1
+Q,2009-04-01,1,Total demand,-9.6
+Q,2009-04-01,1.1,Total domestic demand,-1.7
+Q,2009-04-01,1.1.1,Final domestic demand,0.3
+Q,2009-04-01,1.1.1.1,Consumption,-0.2
+Q,2009-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2009-04-01,1.1.1.1.2,Private consumption,-0.3
+Q,2009-04-01,1.1.1.2,Gross fixed capital formation,0.5
+Q,2009-04-01,1.1.1.2.1,Public GFCF,0.3
+Q,2009-04-01,1.1.1.2.2,Private GFCF,0.2
+Q,2009-04-01,1.1.2,Changes in inventories,-2.0
+Q,2009-04-01,1.2,External demand,-7.9
+Q,2009-07-01,1,Total demand,-4.4
+Q,2009-07-01,1.1,Total domestic demand,0.7
+Q,2009-07-01,1.1.1,Final domestic demand,0.9
+Q,2009-07-01,1.1.1.1,Consumption,0.5
+Q,2009-07-01,1.1.1.1.1,Public consumption,0.3
+Q,2009-07-01,1.1.1.1.2,Private consumption,0.1
+Q,2009-07-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2009-07-01,1.1.1.2.1,Public GFCF,0.3
+Q,2009-07-01,1.1.1.2.2,Private GFCF,0.2
+Q,2009-07-01,1.1.2,Changes in inventories,-0.2
+Q,2009-07-01,1.2,External demand,-5.1
+Q,2009-10-01,1,Total demand,3.0
+Q,2009-10-01,1.1,Total domestic demand,-1.0
+Q,2009-10-01,1.1.1,Final domestic demand,1.7
+Q,2009-10-01,1.1.1.1,Consumption,0.5
+Q,2009-10-01,1.1.1.1.1,Public consumption,0.3
+Q,2009-10-01,1.1.1.1.2,Private consumption,0.2
+Q,2009-10-01,1.1.1.2,Gross fixed capital formation,1.1
+Q,2009-10-01,1.1.1.2.1,Public GFCF,0.4
+Q,2009-10-01,1.1.1.2.2,Private GFCF,0.7
+Q,2009-10-01,1.1.2,Changes in inventories,-2.6
+Q,2009-10-01,1.2,External demand,4.0
+Q,2010-01-01,1,Total demand,19.8
+Q,2010-01-01,1.1,Total domestic demand,6.8
+Q,2010-01-01,1.1.1,Final domestic demand,2.7
+Q,2010-01-01,1.1.1.1,Consumption,1.5
+Q,2010-01-01,1.1.1.1.1,Public consumption,0.5
+Q,2010-01-01,1.1.1.1.2,Private consumption,1.0
+Q,2010-01-01,1.1.1.2,Gross fixed capital formation,1.2
+Q,2010-01-01,1.1.1.2.1,Public GFCF,0.4
+Q,2010-01-01,1.1.1.2.2,Private GFCF,0.9
+Q,2010-01-01,1.1.2,Changes in inventories,4.1
+Q,2010-01-01,1.2,External demand,13.0
+Q,2010-04-01,1,Total demand,21.3
+Q,2010-04-01,1.1,Total domestic demand,5.8
+Q,2010-04-01,1.1.1,Final domestic demand,1.4
+Q,2010-04-01,1.1.1.1,Consumption,1.1
+Q,2010-04-01,1.1.1.1.1,Public consumption,0.3
+Q,2010-04-01,1.1.1.1.2,Private consumption,0.8
+Q,2010-04-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2010-04-01,1.1.1.2.1,Public GFCF,0.3
+Q,2010-04-01,1.1.1.2.2,Private GFCF,0.1
+Q,2010-04-01,1.1.2,Changes in inventories,4.3
+Q,2010-04-01,1.2,External demand,15.6
+Q,2010-07-01,1,Total demand,13.2
+Q,2010-07-01,1.1,Total domestic demand,0.3
+Q,2010-07-01,1.1.1,Final domestic demand,1.1
+Q,2010-07-01,1.1.1.1,Consumption,0.4
+Q,2010-07-01,1.1.1.1.1,Public consumption,0.2
+Q,2010-07-01,1.1.1.1.2,Private consumption,0.2
+Q,2010-07-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,2010-07-01,1.1.1.2.1,Public GFCF,0.3
+Q,2010-07-01,1.1.1.2.2,Private GFCF,0.4
+Q,2010-07-01,1.1.2,Changes in inventories,-0.8
+Q,2010-07-01,1.2,External demand,12.9
+Q,2010-10-01,1,Total demand,10.8
+Q,2010-10-01,1.1,Total domestic demand,1.1
+Q,2010-10-01,1.1.1,Final domestic demand,1.8
+Q,2010-10-01,1.1.1.1,Consumption,1.2
+Q,2010-10-01,1.1.1.1.1,Public consumption,0.6
+Q,2010-10-01,1.1.1.1.2,Private consumption,0.6
+Q,2010-10-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2010-10-01,1.1.1.2.1,Public GFCF,0.2
+Q,2010-10-01,1.1.1.2.2,Private GFCF,0.4
+Q,2010-10-01,1.1.2,Changes in inventories,-0.7
+Q,2010-10-01,1.2,External demand,9.7
+Q,2011-01-01,1,Total demand,8.3
+Q,2011-01-01,1.1,Total domestic demand,-1.2
+Q,2011-01-01,1.1.1,Final domestic demand,0.1
+Q,2011-01-01,1.1.1.1,Consumption,0.2
+Q,2011-01-01,1.1.1.1.1,Public consumption,-0.1
+Q,2011-01-01,1.1.1.1.2,Private consumption,0.3
+Q,2011-01-01,1.1.1.2,Gross fixed capital formation,-0.1
+Q,2011-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,2011-01-01,1.1.1.2.2,Private GFCF,-0.4
+Q,2011-01-01,1.1.2,Changes in inventories,-1.3
+Q,2011-01-01,1.2,External demand,9.6
+Q,2011-04-01,1,Total demand,5.5
+Q,2011-04-01,1.1,Total domestic demand,0.5
+Q,2011-04-01,1.1.1,Final domestic demand,1.5
+Q,2011-04-01,1.1.1.1,Consumption,0.8
+Q,2011-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2011-04-01,1.1.1.1.2,Private consumption,0.7
+Q,2011-04-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,2011-04-01,1.1.1.2.1,Public GFCF,0.1
+Q,2011-04-01,1.1.1.2.2,Private GFCF,0.6
+Q,2011-04-01,1.1.2,Changes in inventories,-1.0
+Q,2011-04-01,1.2,External demand,5.0
+Q,2011-07-01,1,Total demand,6.4
+Q,2011-07-01,1.1,Total domestic demand,1.7
+Q,2011-07-01,1.1.1,Final domestic demand,2.0
+Q,2011-07-01,1.1.1.1,Consumption,0.7
+Q,2011-07-01,1.1.1.1.1,Public consumption,0.1
+Q,2011-07-01,1.1.1.1.2,Private consumption,0.6
+Q,2011-07-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,2011-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2011-07-01,1.1.1.2.2,Private GFCF,1.2
+Q,2011-07-01,1.1.2,Changes in inventories,-0.3
+Q,2011-07-01,1.2,External demand,4.7
+Q,2011-10-01,1,Total demand,6.0
+Q,2011-10-01,1.1,Total domestic demand,2.5
+Q,2011-10-01,1.1.1,Final domestic demand,0.8
+Q,2011-10-01,1.1.1.1,Consumption,0.4
+Q,2011-10-01,1.1.1.1.1,Public consumption,-0.2
+Q,2011-10-01,1.1.1.1.2,Private consumption,0.6
+Q,2011-10-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2011-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,2011-10-01,1.1.1.2.2,Private GFCF,0.3
+Q,2011-10-01,1.1.2,Changes in inventories,1.6
+Q,2011-10-01,1.2,External demand,3.5
+Q,2012-01-01,1,Total demand,4.9
+Q,2012-01-01,1.1,Total domestic demand,2.6
+Q,2012-01-01,1.1.1,Final domestic demand,2.6
+Q,2012-01-01,1.1.1.1,Consumption,0.9
+Q,2012-01-01,1.1.1.1.1,Public consumption,0.2
+Q,2012-01-01,1.1.1.1.2,Private consumption,0.6
+Q,2012-01-01,1.1.1.2,Gross fixed capital formation,1.7
+Q,2012-01-01,1.1.1.2.1,Public GFCF,0.0
+Q,2012-01-01,1.1.1.2.2,Private GFCF,1.7
+Q,2012-01-01,1.1.2,Changes in inventories,0.0
+Q,2012-01-01,1.2,External demand,2.4
+Q,2012-04-01,1,Total demand,4.5
+Q,2012-04-01,1.1,Total domestic demand,1.7
+Q,2012-04-01,1.1.1,Final domestic demand,0.9
+Q,2012-04-01,1.1.1.1,Consumption,0.3
+Q,2012-04-01,1.1.1.1.1,Public consumption,0.0
+Q,2012-04-01,1.1.1.1.2,Private consumption,0.4
+Q,2012-04-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2012-04-01,1.1.1.2.1,Public GFCF,0.1
+Q,2012-04-01,1.1.1.2.2,Private GFCF,0.4
+Q,2012-04-01,1.1.2,Changes in inventories,0.8
+Q,2012-04-01,1.2,External demand,2.8
+Q,2012-07-01,1,Total demand,-0.8
+Q,2012-07-01,1.1,Total domestic demand,1.6
+Q,2012-07-01,1.1.1,Final domestic demand,0.6
+Q,2012-07-01,1.1.1.1,Consumption,0.6
+Q,2012-07-01,1.1.1.1.1,Public consumption,0.0
+Q,2012-07-01,1.1.1.1.2,Private consumption,0.5
+Q,2012-07-01,1.1.1.2,Gross fixed capital formation,0.1
+Q,2012-07-01,1.1.1.2.1,Public GFCF,0.2
+Q,2012-07-01,1.1.1.2.2,Private GFCF,-0.1
+Q,2012-07-01,1.1.2,Changes in inventories,1.0
+Q,2012-07-01,1.2,External demand,-2.4
+Q,2012-10-01,1,Total demand,3.2
+Q,2012-10-01,1.1,Total domestic demand,1.7
+Q,2012-10-01,1.1.1,Final domestic demand,1.2
+Q,2012-10-01,1.1.1.1,Consumption,0.4
+Q,2012-10-01,1.1.1.1.1,Public consumption,-0.1
+Q,2012-10-01,1.1.1.1.2,Private consumption,0.4
+Q,2012-10-01,1.1.1.2,Gross fixed capital formation,0.9
+Q,2012-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,2012-10-01,1.1.1.2.2,Private GFCF,0.7
+Q,2012-10-01,1.1.2,Changes in inventories,0.5
+Q,2012-10-01,1.2,External demand,1.5
+Q,2013-01-01,1,Total demand,1.6
+Q,2013-01-01,1.1,Total domestic demand,2.1
+Q,2013-01-01,1.1.1,Final domestic demand,1.0
+Q,2013-01-01,1.1.1.1,Consumption,0.8
+Q,2013-01-01,1.1.1.1.1,Public consumption,0.4
+Q,2013-01-01,1.1.1.1.2,Private consumption,0.4
+Q,2013-01-01,1.1.1.2,Gross fixed capital formation,0.2
+Q,2013-01-01,1.1.1.2.1,Public GFCF,0.0
+Q,2013-01-01,1.1.1.2.2,Private GFCF,0.2
+Q,2013-01-01,1.1.2,Changes in inventories,1.1
+Q,2013-01-01,1.2,External demand,-0.5
+Q,2013-04-01,1,Total demand,4.9
+Q,2013-04-01,1.1,Total domestic demand,0.1
+Q,2013-04-01,1.1.1,Final domestic demand,1.4
+Q,2013-04-01,1.1.1.1,Consumption,0.9
+Q,2013-04-01,1.1.1.1.1,Public consumption,0.4
+Q,2013-04-01,1.1.1.1.2,Private consumption,0.5
+Q,2013-04-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2013-04-01,1.1.1.2.1,Public GFCF,0.0
+Q,2013-04-01,1.1.1.2.2,Private GFCF,0.6
+Q,2013-04-01,1.1.2,Changes in inventories,-1.3
+Q,2013-04-01,1.2,External demand,4.8
+Q,2013-07-01,1,Total demand,10.5
+Q,2013-07-01,1.1,Total domestic demand,2.3
+Q,2013-07-01,1.1.1,Final domestic demand,1.9
+Q,2013-07-01,1.1.1.1,Consumption,0.7
+Q,2013-07-01,1.1.1.1.1,Public consumption,0.3
+Q,2013-07-01,1.1.1.1.2,Private consumption,0.4
+Q,2013-07-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,2013-07-01,1.1.1.2.1,Public GFCF,0.0
+Q,2013-07-01,1.1.1.2.2,Private GFCF,1.2
+Q,2013-07-01,1.1.2,Changes in inventories,0.3
+Q,2013-07-01,1.2,External demand,8.2
+Q,2013-10-01,1,Total demand,5.8
+Q,2013-10-01,1.1,Total domestic demand,0.6
+Q,2013-10-01,1.1.1,Final domestic demand,1.1
+Q,2013-10-01,1.1.1.1,Consumption,0.7
+Q,2013-10-01,1.1.1.1.1,Public consumption,0.4
+Q,2013-10-01,1.1.1.1.2,Private consumption,0.3
+Q,2013-10-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2013-10-01,1.1.1.2.1,Public GFCF,0.0
+Q,2013-10-01,1.1.1.2.2,Private GFCF,0.4
+Q,2013-10-01,1.1.2,Changes in inventories,-0.5
+Q,2013-10-01,1.2,External demand,5.2
+Q,2014-01-01,1,Total demand,6.1
+Q,2014-01-01,1.1,Total domestic demand,0.9
+Q,2014-01-01,1.1.1,Final domestic demand,0.7
+Q,2014-01-01,1.1.1.1,Consumption,0.1
+Q,2014-01-01,1.1.1.1.1,Public consumption,-0.4
+Q,2014-01-01,1.1.1.1.2,Private consumption,0.5
+Q,2014-01-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2014-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,2014-01-01,1.1.1.2.2,Private GFCF,0.3
+Q,2014-01-01,1.1.2,Changes in inventories,0.2
+Q,2014-01-01,1.2,External demand,5.1
+Q,2014-04-01,1,Total demand,3.2
+Q,2014-04-01,1.1,Total domestic demand,1.6
+Q,2014-04-01,1.1.1,Final domestic demand,1.3
+Q,2014-04-01,1.1.1.1,Consumption,0.8
+Q,2014-04-01,1.1.1.1.1,Public consumption,0.4
+Q,2014-04-01,1.1.1.1.2,Private consumption,0.5
+Q,2014-04-01,1.1.1.2,Gross fixed capital formation,0.5
+Q,2014-04-01,1.1.1.2.1,Public GFCF,0.2
+Q,2014-04-01,1.1.1.2.2,Private GFCF,0.3
+Q,2014-04-01,1.1.2,Changes in inventories,0.3
+Q,2014-04-01,1.2,External demand,1.6
+Q,2014-07-01,1,Total demand,0.0
+Q,2014-07-01,1.1,Total domestic demand,-0.9
+Q,2014-07-01,1.1.1,Final domestic demand,0.2
+Q,2014-07-01,1.1.1.1,Consumption,0.4
+Q,2014-07-01,1.1.1.1.1,Public consumption,0.0
+Q,2014-07-01,1.1.1.1.2,Private consumption,0.3
+Q,2014-07-01,1.1.1.2,Gross fixed capital formation,-0.1
+Q,2014-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2014-07-01,1.1.1.2.2,Private GFCF,-0.3
+Q,2014-07-01,1.1.2,Changes in inventories,-1.2
+Q,2014-07-01,1.2,External demand,0.9
+Q,2014-10-01,1,Total demand,3.5
+Q,2014-10-01,1.1,Total domestic demand,0.6
+Q,2014-10-01,1.1.1,Final domestic demand,1.5
+Q,2014-10-01,1.1.1.1,Consumption,0.7
+Q,2014-10-01,1.1.1.1.1,Public consumption,0.1
+Q,2014-10-01,1.1.1.1.2,Private consumption,0.7
+Q,2014-10-01,1.1.1.2,Gross fixed capital formation,0.8
+Q,2014-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,2014-10-01,1.1.1.2.2,Private GFCF,0.7
+Q,2014-10-01,1.1.2,Changes in inventories,-0.9
+Q,2014-10-01,1.2,External demand,2.9
+Q,2015-01-01,1,Total demand,2.4
+Q,2015-01-01,1.1,Total domestic demand,-2.5
+Q,2015-01-01,1.1.1,Final domestic demand,0.8
+Q,2015-01-01,1.1.1.1,Consumption,1.1
+Q,2015-01-01,1.1.1.1.1,Public consumption,0.4
+Q,2015-01-01,1.1.1.1.2,Private consumption,0.7
+Q,2015-01-01,1.1.1.2,Gross fixed capital formation,-0.3
+Q,2015-01-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2015-01-01,1.1.1.2.2,Private GFCF,-0.2
+Q,2015-01-01,1.1.2,Changes in inventories,-3.3
+Q,2015-01-01,1.2,External demand,4.9
+Q,2015-04-01,1,Total demand,2.6
+Q,2015-04-01,1.1,Total domestic demand,0.3
+Q,2015-04-01,1.1.1,Final domestic demand,1.3
+Q,2015-04-01,1.1.1.1,Consumption,0.8
+Q,2015-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2015-04-01,1.1.1.1.2,Private consumption,0.7
+Q,2015-04-01,1.1.1.2,Gross fixed capital formation,0.5
+Q,2015-04-01,1.1.1.2.1,Public GFCF,0.3
+Q,2015-04-01,1.1.1.2.2,Private GFCF,0.3
+Q,2015-04-01,1.1.2,Changes in inventories,-1.0
+Q,2015-04-01,1.2,External demand,2.3
+Q,2015-07-01,1,Total demand,5.5
+Q,2015-07-01,1.1,Total domestic demand,1.7
+Q,2015-07-01,1.1.1,Final domestic demand,1.3
+Q,2015-07-01,1.1.1.1,Consumption,1.1
+Q,2015-07-01,1.1.1.1.1,Public consumption,0.4
+Q,2015-07-01,1.1.1.1.2,Private consumption,0.6
+Q,2015-07-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,2015-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2015-07-01,1.1.1.2.2,Private GFCF,0.1
+Q,2015-07-01,1.1.2,Changes in inventories,0.4
+Q,2015-07-01,1.2,External demand,3.7
+Q,2015-10-01,1,Total demand,3.6
+Q,2015-10-01,1.1,Total domestic demand,0.3
+Q,2015-10-01,1.1.1,Final domestic demand,1.6
+Q,2015-10-01,1.1.1.1,Consumption,1.3
+Q,2015-10-01,1.1.1.1.1,Public consumption,0.4
+Q,2015-10-01,1.1.1.1.2,Private consumption,0.9
+Q,2015-10-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,2015-10-01,1.1.1.2.1,Public GFCF,0.4
+Q,2015-10-01,1.1.1.2.2,Private GFCF,-0.1
+Q,2015-10-01,1.1.2,Changes in inventories,-1.3
+Q,2015-10-01,1.2,External demand,3.3
+Q,2016-01-01,1,Total demand,1.5
+Q,2016-01-01,1.1,Total domestic demand,3.8
+Q,2016-01-01,1.1.1,Final domestic demand,1.3
+Q,2016-01-01,1.1.1.1,Consumption,1.2
+Q,2016-01-01,1.1.1.1.1,Public consumption,0.3
+Q,2016-01-01,1.1.1.1.2,Private consumption,0.9
+Q,2016-01-01,1.1.1.2,Gross fixed capital formation,0.2
+Q,2016-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,2016-01-01,1.1.1.2.2,Private GFCF,-0.2
+Q,2016-01-01,1.1.2,Changes in inventories,2.5
+Q,2016-01-01,1.2,External demand,-2.3
+Q,2016-04-01,1,Total demand,0.9
+Q,2016-04-01,1.1,Total domestic demand,-0.2
+Q,2016-04-01,1.1.1,Final domestic demand,0.9
+Q,2016-04-01,1.1.1.1,Consumption,0.6
+Q,2016-04-01,1.1.1.1.1,Public consumption,0.2
+Q,2016-04-01,1.1.1.1.2,Private consumption,0.4
+Q,2016-04-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,2016-04-01,1.1.1.2.1,Public GFCF,0.4
+Q,2016-04-01,1.1.1.2.2,Private GFCF,-0.1
+Q,2016-04-01,1.1.2,Changes in inventories,-1.1
+Q,2016-04-01,1.2,External demand,1.1
+Q,2016-07-01,1,Total demand,0.4
+Q,2016-07-01,1.1,Total domestic demand,0.0
+Q,2016-07-01,1.1.1,Final domestic demand,0.2
+Q,2016-07-01,1.1.1.1,Consumption,0.4
+Q,2016-07-01,1.1.1.1.1,Public consumption,0.0
+Q,2016-07-01,1.1.1.1.2,Private consumption,0.4
+Q,2016-07-01,1.1.1.2,Gross fixed capital formation,-0.3
+Q,2016-07-01,1.1.1.2.1,Public GFCF,0.4
+Q,2016-07-01,1.1.1.2.2,Private GFCF,-0.6
+Q,2016-07-01,1.1.2,Changes in inventories,-0.1
+Q,2016-07-01,1.2,External demand,0.4
+Q,2016-10-01,1,Total demand,3.7
+Q,2016-10-01,1.1,Total domestic demand,2.8
+Q,2016-10-01,1.1.1,Final domestic demand,0.4
+Q,2016-10-01,1.1.1.1,Consumption,0.3
+Q,2016-10-01,1.1.1.1.1,Public consumption,0.1
+Q,2016-10-01,1.1.1.1.2,Private consumption,0.2
+Q,2016-10-01,1.1.1.2,Gross fixed capital formation,0.1
+Q,2016-10-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2016-10-01,1.1.1.2.2,Private GFCF,0.2
+Q,2016-10-01,1.1.2,Changes in inventories,2.5
+Q,2016-10-01,1.2,External demand,0.8
+Q,2017-01-01,1,Total demand,6.5
+Q,2017-01-01,1.1,Total domestic demand,1.0
+Q,2017-01-01,1.1.1,Final domestic demand,0.8
+Q,2017-01-01,1.1.1.1,Consumption,0.3
+Q,2017-01-01,1.1.1.1.1,Public consumption,0.2
+Q,2017-01-01,1.1.1.1.2,Private consumption,0.1
+Q,2017-01-01,1.1.1.2,Gross fixed capital formation,0.5
+Q,2017-01-01,1.1.1.2.1,Public GFCF,0.4
+Q,2017-01-01,1.1.1.2.2,Private GFCF,0.1
+Q,2017-01-01,1.1.2,Changes in inventories,0.2
+Q,2017-01-01,1.2,External demand,5.5
+Q,2017-04-01,1,Total demand,5.9
+Q,2017-04-01,1.1,Total domestic demand,2.2
+Q,2017-04-01,1.1.1,Final domestic demand,0.9
+Q,2017-04-01,1.1.1.1,Consumption,0.5
+Q,2017-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2017-04-01,1.1.1.1.2,Private consumption,0.5
+Q,2017-04-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2017-04-01,1.1.1.2.1,Public GFCF,-0.3
+Q,2017-04-01,1.1.1.2.2,Private GFCF,0.7
+Q,2017-04-01,1.1.2,Changes in inventories,1.3
+Q,2017-04-01,1.2,External demand,3.7
+Q,2017-07-01,1,Total demand,8.0
+Q,2017-07-01,1.1,Total domestic demand,2.6
+Q,2017-07-01,1.1.1,Final domestic demand,1.5
+Q,2017-07-01,1.1.1.1,Consumption,0.9
+Q,2017-07-01,1.1.1.1.1,Public consumption,0.3
+Q,2017-07-01,1.1.1.1.2,Private consumption,0.6
+Q,2017-07-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,2017-07-01,1.1.1.2.1,Public GFCF,-0.2
+Q,2017-07-01,1.1.1.2.2,Private GFCF,0.9
+Q,2017-07-01,1.1.2,Changes in inventories,1.0
+Q,2017-07-01,1.2,External demand,5.4
+Q,2017-10-01,1,Total demand,7.4
+Q,2017-10-01,1.1,Total domestic demand,1.6
+Q,2017-10-01,1.1.1,Final domestic demand,1.5
+Q,2017-10-01,1.1.1.1,Consumption,0.9
+Q,2017-10-01,1.1.1.1.1,Public consumption,0.0
+Q,2017-10-01,1.1.1.1.2,Private consumption,0.8
+Q,2017-10-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2017-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,2017-10-01,1.1.1.2.2,Private GFCF,0.5
+Q,2017-10-01,1.1.2,Changes in inventories,0.1
+Q,2017-10-01,1.2,External demand,5.8
+Q,2018-01-01,1,Total demand,8.6
+Q,2018-01-01,1.1,Total domestic demand,0.9
+Q,2018-01-01,1.1.1,Final domestic demand,0.9
+Q,2018-01-01,1.1.1.1,Consumption,1.0
+Q,2018-01-01,1.1.1.1.1,Public consumption,0.4
+Q,2018-01-01,1.1.1.1.2,Private consumption,0.6
+Q,2018-01-01,1.1.1.2,Gross fixed capital formation,-0.1
+Q,2018-01-01,1.1.1.2.1,Public GFCF,-0.2
+Q,2018-01-01,1.1.1.2.2,Private GFCF,0.1
+Q,2018-01-01,1.1.2,Changes in inventories,0.0
+Q,2018-01-01,1.2,External demand,7.7
+Q,2018-04-01,1,Total demand,7.9
+Q,2018-04-01,1.1,Total domestic demand,0.4
+Q,2018-04-01,1.1.1,Final domestic demand,0.5
+Q,2018-04-01,1.1.1.1,Consumption,0.8
+Q,2018-04-01,1.1.1.1.1,Public consumption,0.0
+Q,2018-04-01,1.1.1.1.2,Private consumption,0.8
+Q,2018-04-01,1.1.1.2,Gross fixed capital formation,-0.3
+Q,2018-04-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2018-04-01,1.1.1.2.2,Private GFCF,-0.3
+Q,2018-04-01,1.1.2,Changes in inventories,0.0
+Q,2018-04-01,1.2,External demand,7.5
+Q,2018-07-01,1,Total demand,6.1
+Q,2018-07-01,1.1,Total domestic demand,0.4
+Q,2018-07-01,1.1.1,Final domestic demand,0.0
+Q,2018-07-01,1.1.1.1,Consumption,0.7
+Q,2018-07-01,1.1.1.1.1,Public consumption,0.0
+Q,2018-07-01,1.1.1.1.2,Private consumption,0.6
+Q,2018-07-01,1.1.1.2,Gross fixed capital formation,-0.7
+Q,2018-07-01,1.1.1.2.1,Public GFCF,0.0
+Q,2018-07-01,1.1.1.2.2,Private GFCF,-0.7
+Q,2018-07-01,1.1.2,Changes in inventories,0.4
+Q,2018-07-01,1.2,External demand,5.7
+Q,2018-10-01,1,Total demand,2.1
+Q,2018-10-01,1.1,Total domestic demand,-0.2
+Q,2018-10-01,1.1.1,Final domestic demand,-0.3
+Q,2018-10-01,1.1.1.1,Consumption,0.6
+Q,2018-10-01,1.1.1.1.1,Public consumption,0.1
+Q,2018-10-01,1.1.1.1.2,Private consumption,0.5
+Q,2018-10-01,1.1.1.2,Gross fixed capital formation,-0.9
+Q,2018-10-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2018-10-01,1.1.1.2.2,Private GFCF,-0.8
+Q,2018-10-01,1.1.2,Changes in inventories,0.1
+Q,2018-10-01,1.2,External demand,2.3
+Q,2019-01-01,1,Total demand,0.5
+Q,2019-01-01,1.1,Total domestic demand,1.1
+Q,2019-01-01,1.1.1,Final domestic demand,1.1
+Q,2019-01-01,1.1.1.1,Consumption,1.0
+Q,2019-01-01,1.1.1.1.1,Public consumption,0.2
+Q,2019-01-01,1.1.1.1.2,Private consumption,0.8
+Q,2019-01-01,1.1.1.2,Gross fixed capital formation,0.1
+Q,2019-01-01,1.1.1.2.1,Public GFCF,0.0
+Q,2019-01-01,1.1.1.2.2,Private GFCF,0.1
+Q,2019-01-01,1.1.2,Changes in inventories,0.0
+Q,2019-01-01,1.2,External demand,-0.6
+Q,2019-04-01,1,Total demand,0.2
+Q,2019-04-01,1.1,Total domestic demand,0.6
+Q,2019-04-01,1.1.1,Final domestic demand,0.6
+Q,2019-04-01,1.1.1.1,Consumption,0.5
+Q,2019-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2019-04-01,1.1.1.1.2,Private consumption,0.4
+Q,2019-04-01,1.1.1.2,Gross fixed capital formation,0.1
+Q,2019-04-01,1.1.1.2.1,Public GFCF,0.1
+Q,2019-04-01,1.1.1.2.2,Private GFCF,0.0
+Q,2019-04-01,1.1.2,Changes in inventories,0.0
+Q,2019-04-01,1.2,External demand,-0.3
+Q,2019-07-01,1,Total demand,-0.6
+Q,2019-07-01,1.1,Total domestic demand,0.3
+Q,2019-07-01,1.1.1,Final domestic demand,1.0
+Q,2019-07-01,1.1.1.1,Consumption,0.6
+Q,2019-07-01,1.1.1.1.1,Public consumption,0.1
+Q,2019-07-01,1.1.1.1.2,Private consumption,0.5
+Q,2019-07-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2019-07-01,1.1.1.2.1,Public GFCF,0.0
+Q,2019-07-01,1.1.1.2.2,Private GFCF,0.4
+Q,2019-07-01,1.1.2,Changes in inventories,-0.8
+Q,2019-07-01,1.2,External demand,-0.9
+Q,2019-10-01,1,Total demand,2.8
+Q,2019-10-01,1.1,Total domestic demand,0.3
+Q,2019-10-01,1.1.1,Final domestic demand,0.7
+Q,2019-10-01,1.1.1.1,Consumption,0.5
+Q,2019-10-01,1.1.1.1.1,Public consumption,0.2
+Q,2019-10-01,1.1.1.1.2,Private consumption,0.3
+Q,2019-10-01,1.1.1.2,Gross fixed capital formation,0.2
+Q,2019-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,2019-10-01,1.1.1.2.2,Private GFCF,0.0
+Q,2019-10-01,1.1.2,Changes in inventories,-0.4
+Q,2019-10-01,1.2,External demand,2.5
+Q,2020-01-01,1,Total demand,5.1
+Q,2020-01-01,1.1,Total domestic demand,0.3
+Q,2020-01-01,1.1.1,Final domestic demand,0.0
+Q,2020-01-01,1.1.1.1,Consumption,-0.1
+Q,2020-01-01,1.1.1.1.1,Public consumption,0.3
+Q,2020-01-01,1.1.1.1.2,Private consumption,-0.5
+Q,2020-01-01,1.1.1.2,Gross fixed capital formation,0.1
+Q,2020-01-01,1.1.1.2.1,Public GFCF,0.1
+Q,2020-01-01,1.1.1.2.2,Private GFCF,0.0
+Q,2020-01-01,1.1.2,Changes in inventories,0.3
+Q,2020-01-01,1.2,External demand,4.8
+Q,2020-04-01,1,Total demand,-11.2
+Q,2020-04-01,1.1,Total domestic demand,-6.0
+Q,2020-04-01,1.1.1,Final domestic demand,-6.2
+Q,2020-04-01,1.1.1.1,Consumption,-3.4
+Q,2020-04-01,1.1.1.1.1,Public consumption,0.7
+Q,2020-04-01,1.1.1.1.2,Private consumption,-4.2
+Q,2020-04-01,1.1.1.2,Gross fixed capital formation,-2.7
+Q,2020-04-01,1.1.1.2.1,Public GFCF,-0.7
+Q,2020-04-01,1.1.1.2.2,Private GFCF,-2.1
+Q,2020-04-01,1.1.2,Changes in inventories,0.2
+Q,2020-04-01,1.2,External demand,-5.2
+Q,2020-07-01,1,Total demand,-3.6
+Q,2020-07-01,1.1,Total domestic demand,-2.7
+Q,2020-07-01,1.1.1,Final domestic demand,-2.9
+Q,2020-07-01,1.1.1.1,Consumption,-1.0
+Q,2020-07-01,1.1.1.1.1,Public consumption,0.7
+Q,2020-07-01,1.1.1.1.2,Private consumption,-1.7
+Q,2020-07-01,1.1.1.2,Gross fixed capital formation,-1.9
+Q,2020-07-01,1.1.1.2.1,Public GFCF,-0.8
+Q,2020-07-01,1.1.1.2.2,Private GFCF,-1.2
+Q,2020-07-01,1.1.2,Changes in inventories,0.2
+Q,2020-07-01,1.2,External demand,-1.0
+Q,2020-10-01,1,Total demand,-2.2
+Q,2020-10-01,1.1,Total domestic demand,-1.8
+Q,2020-10-01,1.1.1,Final domestic demand,-1.6
+Q,2020-10-01,1.1.1.1,Consumption,-1.2
+Q,2020-10-01,1.1.1.1.1,Public consumption,0.4
+Q,2020-10-01,1.1.1.1.2,Private consumption,-1.6
+Q,2020-10-01,1.1.1.2,Gross fixed capital formation,-0.4
+Q,2020-10-01,1.1.1.2.1,Public GFCF,-0.4
+Q,2020-10-01,1.1.1.2.2,Private GFCF,0.0
+Q,2020-10-01,1.1.2,Changes in inventories,-0.2
+Q,2020-10-01,1.2,External demand,-0.4
+Q,2021-01-01,1,Total demand,1.8
+Q,2021-01-01,1.1,Total domestic demand,0.3
+Q,2021-01-01,1.1.1,Final domestic demand,0.3
+Q,2021-01-01,1.1.1.1,Consumption,-0.1
+Q,2021-01-01,1.1.1.1.1,Public consumption,0.5
+Q,2021-01-01,1.1.1.1.2,Private consumption,-0.5
+Q,2021-01-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2021-01-01,1.1.1.2.1,Public GFCF,-0.2
+Q,2021-01-01,1.1.1.2.2,Private GFCF,0.6
+Q,2021-01-01,1.1.2,Changes in inventories,-0.1
+Q,2021-01-01,1.2,External demand,1.5
+Q,2021-04-01,1,Total demand,18.4
+Q,2021-04-01,1.1,Total domestic demand,6.8
+Q,2021-04-01,1.1.1,Final domestic demand,6.9
+Q,2021-04-01,1.1.1.1,Consumption,3.2
+Q,2021-04-01,1.1.1.1.1,Public consumption,0.0
+Q,2021-04-01,1.1.1.1.2,Private consumption,3.2
+Q,2021-04-01,1.1.1.2,Gross fixed capital formation,3.6
+Q,2021-04-01,1.1.1.2.1,Public GFCF,0.8
+Q,2021-04-01,1.1.1.2.2,Private GFCF,2.8
+Q,2021-04-01,1.1.2,Changes in inventories,-0.1
+Q,2021-04-01,1.2,External demand,11.7
+Q,2021-07-01,1,Total demand,10.0
+Q,2021-07-01,1.1,Total domestic demand,3.9
+Q,2021-07-01,1.1.1,Final domestic demand,3.6
+Q,2021-07-01,1.1.1.1,Consumption,0.7
+Q,2021-07-01,1.1.1.1.1,Public consumption,0.0
+Q,2021-07-01,1.1.1.1.2,Private consumption,0.7
+Q,2021-07-01,1.1.1.2,Gross fixed capital formation,2.8
+Q,2021-07-01,1.1.1.2.1,Public GFCF,0.6
+Q,2021-07-01,1.1.1.2.2,Private GFCF,2.2
+Q,2021-07-01,1.1.2,Changes in inventories,0.3
+Q,2021-07-01,1.2,External demand,6.1
+Q,2021-10-01,1,Total demand,8.9
+Q,2021-10-01,1.1,Total domestic demand,2.9
+Q,2021-10-01,1.1.1,Final domestic demand,2.5
+Q,2021-10-01,1.1.1.1,Consumption,1.1
+Q,2021-10-01,1.1.1.1.1,Public consumption,0.2
+Q,2021-10-01,1.1.1.1.2,Private consumption,0.9
+Q,2021-10-01,1.1.1.2,Gross fixed capital formation,1.3
+Q,2021-10-01,1.1.1.2.1,Public GFCF,0.2
+Q,2021-10-01,1.1.1.2.2,Private GFCF,1.1
+Q,2021-10-01,1.1.2,Changes in inventories,0.4
+Q,2021-10-01,1.2,External demand,6.0
+Q,2022-01-01,1,Total demand,2.5
+Q,2022-01-01,1.1,Total domestic demand,0.8
+Q,2022-01-01,1.1.1,Final domestic demand,0.6
+Q,2022-01-01,1.1.1.1,Consumption,0.3
+Q,2022-01-01,1.1.1.1.1,Public consumption,-0.2
+Q,2022-01-01,1.1.1.1.2,Private consumption,0.5
+Q,2022-01-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2022-01-01,1.1.1.2.1,Public GFCF,0.1
+Q,2022-01-01,1.1.1.2.2,Private GFCF,0.3
+Q,2022-01-01,1.1.2,Changes in inventories,0.1
+Q,2022-01-01,1.2,External demand,1.7
+Q,2022-04-01,1,Total demand,6.3
+Q,2022-04-01,1.1,Total domestic demand,2.1
+Q,2022-04-01,1.1.1,Final domestic demand,1.9
+Q,2022-04-01,1.1.1.1,Consumption,1.6
+Q,2022-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2022-04-01,1.1.1.1.2,Private consumption,1.6
+Q,2022-04-01,1.1.1.2,Gross fixed capital formation,0.2
+Q,2022-04-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2022-04-01,1.1.1.2.2,Private GFCF,0.4
+Q,2022-04-01,1.1.2,Changes in inventories,0.2
+Q,2022-04-01,1.2,External demand,4.3
+Q,2022-07-01,1,Total demand,8.6
+Q,2022-07-01,1.1,Total domestic demand,1.1
+Q,2022-07-01,1.1.1,Final domestic demand,1.7
+Q,2022-07-01,1.1.1.1,Consumption,1.4
+Q,2022-07-01,1.1.1.1.1,Public consumption,-0.1
+Q,2022-07-01,1.1.1.1.2,Private consumption,1.5
+Q,2022-07-01,1.1.1.2,Gross fixed capital formation,0.3
+Q,2022-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2022-07-01,1.1.1.2.2,Private GFCF,0.2
+Q,2022-07-01,1.1.2,Changes in inventories,-0.5
+Q,2022-07-01,1.2,External demand,7.5
+Q,2022-10-01,1,Total demand,2.9
+Q,2022-10-01,1.1,Total domestic demand,0.7
+Q,2022-10-01,1.1.1,Final domestic demand,1.0
+Q,2022-10-01,1.1.1.1,Consumption,1.1
+Q,2022-10-01,1.1.1.1.1,Public consumption,-0.1
+Q,2022-10-01,1.1.1.1.2,Private consumption,1.2
+Q,2022-10-01,1.1.1.2,Gross fixed capital formation,-0.1
+Q,2022-10-01,1.1.1.2.1,Public GFCF,0.0
+Q,2022-10-01,1.1.1.2.2,Private GFCF,-0.1
+Q,2022-10-01,1.1.2,Changes in inventories,-0.3
+Q,2022-10-01,1.2,External demand,2.3
+Q,2023-01-01,1,Total demand,2.6
+Q,2023-01-01,1.1,Total domestic demand,0.1
+Q,2023-01-01,1.1.1,Final domestic demand,0.9
+Q,2023-01-01,1.1.1.1,Consumption,0.9
+Q,2023-01-01,1.1.1.1.1,Public consumption,0.2
+Q,2023-01-01,1.1.1.1.2,Private consumption,0.7
+Q,2023-01-01,1.1.1.2,Gross fixed capital formation,0.0
+Q,2023-01-01,1.1.1.2.1,Public GFCF,-0.1
+Q,2023-01-01,1.1.1.2.2,Private GFCF,0.1
+Q,2023-01-01,1.1.2,Changes in inventories,-0.8
+Q,2023-01-01,1.2,External demand,2.5
+Q,2023-04-01,1,Total demand,1.4
+Q,2023-04-01,1.1,Total domestic demand,-1.2
+Q,2023-04-01,1.1.1,Final domestic demand,0.2
+Q,2023-04-01,1.1.1.1,Consumption,0.4
+Q,2023-04-01,1.1.1.1.1,Public consumption,0.0
+Q,2023-04-01,1.1.1.1.2,Private consumption,0.4
+Q,2023-04-01,1.1.1.2,Gross fixed capital formation,-0.2
+Q,2023-04-01,1.1.1.2.1,Public GFCF,0.1
+Q,2023-04-01,1.1.1.2.2,Private GFCF,-0.2
+Q,2023-04-01,1.1.2,Changes in inventories,-1.4
+Q,2023-04-01,1.2,External demand,2.6
+Q,2023-07-01,1,Total demand,0.8
+Q,2023-07-01,1.1,Total domestic demand,-0.4
+Q,2023-07-01,1.1.1,Final domestic demand,0.1
+Q,2023-07-01,1.1.1.1,Consumption,0.2
+Q,2023-07-01,1.1.1.1.1,Public consumption,0.1
+Q,2023-07-01,1.1.1.1.2,Private consumption,0.1
+Q,2023-07-01,1.1.1.2,Gross fixed capital formation,-0.2
+Q,2023-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2023-07-01,1.1.1.2.2,Private GFCF,-0.2
+Q,2023-07-01,1.1.2,Changes in inventories,-0.5
+Q,2023-07-01,1.2,External demand,1.2
+Q,2023-10-01,1,Total demand,6.5
+Q,2023-10-01,1.1,Total domestic demand,-0.6
+Q,2023-10-01,1.1.1,Final domestic demand,0.4
+Q,2023-10-01,1.1.1.1,Consumption,0.3
+Q,2023-10-01,1.1.1.1.1,Public consumption,-0.1
+Q,2023-10-01,1.1.1.1.2,Private consumption,0.4
+Q,2023-10-01,1.1.1.2,Gross fixed capital formation,0.1
+Q,2023-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,2023-10-01,1.1.1.2.2,Private GFCF,0.0
+Q,2023-10-01,1.1.2,Changes in inventories,-1.0
+Q,2023-10-01,1.2,External demand,7.1
+Q,2024-01-01,1,Total demand,8.0
+Q,2024-01-01,1.1,Total domestic demand,1.3
+Q,2024-01-01,1.1.1,Final domestic demand,1.4
+Q,2024-01-01,1.1.1.1,Consumption,1.4
+Q,2024-01-01,1.1.1.1.1,Public consumption,0.6
+Q,2024-01-01,1.1.1.1.2,Private consumption,0.8
+Q,2024-01-01,1.1.1.2,Gross fixed capital formation,0.0
+Q,2024-01-01,1.1.1.2.1,Public GFCF,0.2
+Q,2024-01-01,1.1.1.2.2,Private GFCF,-0.2
+Q,2024-01-01,1.1.2,Changes in inventories,-0.1
+Q,2024-01-01,1.2,External demand,6.7
+Q,2024-04-01,1,Total demand,6.4
+Q,2024-04-01,1.1,Total domestic demand,2.2
+Q,2024-04-01,1.1.1,Final domestic demand,1.3
+Q,2024-04-01,1.1.1.1,Consumption,0.8
+Q,2024-04-01,1.1.1.1.1,Public consumption,0.0
+Q,2024-04-01,1.1.1.1.2,Private consumption,0.8
+Q,2024-04-01,1.1.1.2,Gross fixed capital formation,0.5
+Q,2024-04-01,1.1.1.2.1,Public GFCF,0.2
+Q,2024-04-01,1.1.1.2.2,Private GFCF,0.3
+Q,2024-04-01,1.1.2,Changes in inventories,0.9
+Q,2024-04-01,1.2,External demand,4.2
+Q,2024-07-01,1,Total demand,5.3
+Q,2024-07-01,1.1,Total domestic demand,2.6
+Q,2024-07-01,1.1.1,Final domestic demand,2.0
+Q,2024-07-01,1.1.1.1,Consumption,1.1
+Q,2024-07-01,1.1.1.1.1,Public consumption,0.2
+Q,2024-07-01,1.1.1.1.2,Private consumption,0.9
+Q,2024-07-01,1.1.1.2,Gross fixed capital formation,0.9
+Q,2024-07-01,1.1.1.2.1,Public GFCF,0.2
+Q,2024-07-01,1.1.1.2.2,Private GFCF,0.7
+Q,2024-07-01,1.1.2,Changes in inventories,0.6
+Q,2024-07-01,1.2,External demand,2.7
+Q,2024-10-01,1,Total demand,6.5
+Q,2024-10-01,1.1,Total domestic demand,3.1
+Q,2024-10-01,1.1.1,Final domestic demand,1.8
+Q,2024-10-01,1.1.1.1,Consumption,1.0
+Q,2024-10-01,1.1.1.1.1,Public consumption,0.4
+Q,2024-10-01,1.1.1.1.2,Private consumption,0.6
+Q,2024-10-01,1.1.1.2,Gross fixed capital formation,0.8
+Q,2024-10-01,1.1.1.2.1,Public GFCF,0.2
+Q,2024-10-01,1.1.1.2.2,Private GFCF,0.6
+Q,2024-10-01,1.1.2,Changes in inventories,1.3
+Q,2024-10-01,1.2,External demand,3.4
+Q,2025-01-01,1,Total demand,6.8
+Q,2025-01-01,1.1,Total domestic demand,1.5
+Q,2025-01-01,1.1.1,Final domestic demand,0.9
+Q,2025-01-01,1.1.1.1,Consumption,0.2
+Q,2025-01-01,1.1.1.1.1,Public consumption,-0.3
+Q,2025-01-01,1.1.1.1.2,Private consumption,0.5
+Q,2025-01-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,2025-01-01,1.1.1.2.1,Public GFCF,0.1
+Q,2025-01-01,1.1.1.2.2,Private GFCF,0.6
+Q,2025-01-01,1.1.2,Changes in inventories,0.6
+Q,2025-01-01,1.2,External demand,5.3
+Q,2025-04-01,1,Total demand,9.4
+Q,2025-04-01,1.1,Total domestic demand,0.3
+Q,2025-04-01,1.1.1,Final domestic demand,1.1
+Q,2025-04-01,1.1.1.1,Consumption,0.7
+Q,2025-04-01,1.1.1.1.1,Public consumption,0.2
+Q,2025-04-01,1.1.1.1.2,Private consumption,0.5
+Q,2025-04-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2025-04-01,1.1.1.2.1,Public GFCF,0.2
+Q,2025-04-01,1.1.1.2.2,Private GFCF,0.2
+Q,2025-04-01,1.1.2,Changes in inventories,-0.7
+Q,2025-04-01,1.2,External demand,9.1
+Q,2025-07-01,1,Total demand,9.3
+Q,2025-07-01,1.1,Total domestic demand,0.9
+Q,2025-07-01,1.1.1,Final domestic demand,1.0
+Q,2025-07-01,1.1.1.1,Consumption,0.7
+Q,2025-07-01,1.1.1.1.1,Public consumption,0.2
+Q,2025-07-01,1.1.1.1.2,Private consumption,0.4
+Q,2025-07-01,1.1.1.2,Gross fixed capital formation,0.4
+Q,2025-07-01,1.1.1.2.1,Public GFCF,0.2
+Q,2025-07-01,1.1.1.2.2,Private GFCF,0.2
+Q,2025-07-01,1.1.2,Changes in inventories,-0.2
+Q,2025-07-01,1.2,External demand,8.5
+Q,2025-10-01,1,Total demand,9.9
+Q,2025-10-01,1.1,Total domestic demand,1.1
+Q,2025-10-01,1.1.1,Final domestic demand,1.4
+Q,2025-10-01,1.1.1.1,Consumption,0.8
+Q,2025-10-01,1.1.1.1.1,Public consumption,0.2
+Q,2025-10-01,1.1.1.1.2,Private consumption,0.6
+Q,2025-10-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,2025-10-01,1.1.1.2.1,Public GFCF,0.1
+Q,2025-10-01,1.1.1.2.2,Private GFCF,0.6
+Q,2025-10-01,1.1.2,Changes in inventories,-0.3
+Q,2025-10-01,1.2,External demand,8.8
+Q,2026-01-01,1,Total demand,11.6
+Q,2026-01-01,1.1,Total domestic demand,1.3
+Q,2026-01-01,1.1.1,Final domestic demand,1.4
+Q,2026-01-01,1.1.1.1,Consumption,0.5
+Q,2026-01-01,1.1.1.1.1,Public consumption,0.0
+Q,2026-01-01,1.1.1.1.2,Private consumption,0.5
+Q,2026-01-01,1.1.1.2,Gross fixed capital formation,0.9
+Q,2026-01-01,1.1.1.2.1,Public GFCF,0.3
+Q,2026-01-01,1.1.1.2.2,Private GFCF,0.6
+Q,2026-01-01,1.1.2,Changes in inventories,0.0
+Q,2026-01-01,1.2,External demand,10.3
+Q,2026-04-01,1,Total demand,12.4
+Q,2026-04-01,1.1,Total domestic demand,2.3
+Q,2026-04-01,1.1.1,Final domestic demand,1.3
+Q,2026-04-01,1.1.1.1,Consumption,0.6
+Q,2026-04-01,1.1.1.1.1,Public consumption,0.1
+Q,2026-04-01,1.1.1.1.2,Private consumption,0.5
+Q,2026-04-01,1.1.1.2,Gross fixed capital formation,0.7
+Q,2026-04-01,1.1.1.2.1,Public GFCF,0.1
+Q,2026-04-01,1.1.1.2.2,Private GFCF,0.7
+Q,2026-04-01,1.1.2,Changes in inventories,1.0
+Q,2026-04-01,1.2,External demand,10.1
+Q,2026-07-01,1,Total demand,11.5
+Q,2026-07-01,1.1,Total domestic demand,0.7
+Q,2026-07-01,1.1.1,Final domestic demand,0.7
+Q,2026-07-01,1.1.1.1,Consumption,0.1
+Q,2026-07-01,1.1.1.1.1,Public consumption,-0.2
+Q,2026-07-01,1.1.1.1.2,Private consumption,0.3
+Q,2026-07-01,1.1.1.2,Gross fixed capital formation,0.6
+Q,2026-07-01,1.1.1.2.1,Public GFCF,0.1
+Q,2026-07-01,1.1.1.2.2,Private GFCF,0.5
+Q,2026-07-01,1.1.2,Changes in inventories,0.1
+Q,2026-07-01,1.2,External demand,10.8

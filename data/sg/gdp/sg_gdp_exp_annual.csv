@@ -1,0 +1,911 @@
+date,series_no,component,real_level,nominal_level
+1960-01-01,1,GDP,8175.7,2157.4
+1960-01-01,1.1,Total consumption,7653.7,2091.7
+1960-01-01,1.1.1,Private consumption,6948.8,1929.3
+1960-01-01,1.1.2,Government consumption,658.0,162.4
+1960-01-01,1.2,Gross capital formation,982.8,244.5
+1960-01-01,1.2.1,Gross fixed capital formation,643.5,204.9
+1960-01-01,1.2.2,Changes in inventories,145.4,39.6
+1960-01-01,1.5,Net exports of goods and services,-267.0,-294.6
+1960-01-01,1.5.1,Exports of goods and services,5126.5,3512.8
+1960-01-01,1.5.2,Imports of goods and services,5393.5,3807.4
+1960-01-01,1.6,Statistical discrepancy,1383.7,115.8
+1961-01-01,1,GDP,8841,2340.7
+1961-01-01,1.1,Total consumption,8463,2325.3
+1961-01-01,1.1.1,Private consumption,7613.2,2117.1
+1961-01-01,1.1.2,Government consumption,806.9,208.2
+1961-01-01,1.2,Gross capital formation,946.7,269.8
+1961-01-01,1.2.1,Gross fixed capital formation,927.0,297.3
+1961-01-01,1.2.2,Changes in inventories,-21.1,-27.5
+1961-01-01,1.5,Net exports of goods and services,-357.2,-340.7
+1961-01-01,1.5.1,Exports of goods and services,4847.7,3333.7
+1961-01-01,1.5.2,Imports of goods and services,5205,3674.4
+1961-01-01,1.6,Statistical discrepancy,1418.2,86.3
+1962-01-01,1,GDP,9508.8,2529.3
+1962-01-01,1.1,Total consumption,8833,2442.3
+1962-01-01,1.1.1,Private consumption,7908.3,2204.7
+1962-01-01,1.1.2,Government consumption,882.8,237.6
+1962-01-01,1.2,Gross capital formation,1261.8,391.2
+1962-01-01,1.2.1,Gross fixed capital formation,1106.1,359.5
+1962-01-01,1.2.2,Changes in inventories,39.8,31.7
+1962-01-01,1.5,Net exports of goods and services,-246.1,-263.1
+1962-01-01,1.5.1,Exports of goods and services,5075.6,3493.5
+1962-01-01,1.5.2,Imports of goods and services,5321.7,3756.6
+1962-01-01,1.6,Statistical discrepancy,1343.3,-41.1
+1963-01-01,1,GDP,10463.5,2809
+1963-01-01,1.1,Total consumption,9346.5,2613.9
+1963-01-01,1.1.1,Private consumption,8278.5,2337
+1963-01-01,1.1.2,Government consumption,1026.8,276.9
+1963-01-01,1.2,Gross capital formation,1809.8,487.1
+1963-01-01,1.2.1,Gross fixed capital formation,1366.4,446.1
+1963-01-01,1.2.2,Changes in inventories,171.8,41.0
+1963-01-01,1.5,Net exports of goods and services,-421.9,-409.4
+1963-01-01,1.5.1,Exports of goods and services,5786.2,3965
+1963-01-01,1.5.2,Imports of goods and services,6208.1,4374.4
+1963-01-01,1.6,Statistical discrepancy,1738.4,117.4
+1964-01-01,1,GDP,10138.8,2737.2
+1964-01-01,1.1,Total consumption,8957.3,2531.7
+1964-01-01,1.1.1,Private consumption,7874,2249.1
+1964-01-01,1.1.2,Government consumption,1046.6,282.6
+1964-01-01,1.2,Gross capital formation,1697.7,542.2
+1964-01-01,1.2.1,Gross fixed capital formation,1657.1,547.1
+1964-01-01,1.2.2,Changes in inventories,-35.0,-4.9
+1964-01-01,1.5,Net exports of goods and services,-327.5,-297.3
+1964-01-01,1.5.1,Exports of goods and services,4748.4,3341.7
+1964-01-01,1.5.2,Imports of goods and services,5075.9,3639
+1964-01-01,1.6,Statistical discrepancy,1544.4,-39.4
+1965-01-01,1,GDP,10933.1,2983.6
+1965-01-01,1.1,Total consumption,9362.2,2661.6
+1965-01-01,1.1.1,Private consumption,8182.2,2352.4
+1965-01-01,1.1.2,Government consumption,1144.5,309.2
+1965-01-01,1.2,Gross capital formation,2062.3,647.7
+1965-01-01,1.2.1,Gross fixed capital formation,1867.3,625.0
+1965-01-01,1.2.2,Changes in inventories,32.8,22.7
+1965-01-01,1.5,Net exports of goods and services,-377.2,-330.2
+1965-01-01,1.5.1,Exports of goods and services,5242.5,3676.9
+1965-01-01,1.5.2,Imports of goods and services,5619.7,4007.1
+1965-01-01,1.6,Statistical discrepancy,1739.2,4.5
+1966-01-01,1,GDP,12046.1,3356.4
+1966-01-01,1.1,Total consumption,10098.7,2923
+1966-01-01,1.1.1,Private consumption,8763.3,2570
+1966-01-01,1.1.2,Government consumption,1301.1,353.0
+1966-01-01,1.2,Gross capital formation,2243.1,729.4
+1966-01-01,1.2.1,Gross fixed capital formation,1925.4,655.3
+1966-01-01,1.2.2,Changes in inventories,92.1,74.1
+1966-01-01,1.5,Net exports of goods and services,-240.6,-242.4
+1966-01-01,1.5.1,Exports of goods and services,6170.3,4137.7
+1966-01-01,1.5.2,Imports of goods and services,6411,4380.1
+1966-01-01,1.6,Statistical discrepancy,1845.1,-53.6
+1967-01-01,1,GDP,13552.9,3789.9
+1967-01-01,1.1,Total consumption,11008.3,3254.2
+1967-01-01,1.1.1,Private consumption,9556.6,2868.9
+1967-01-01,1.1.2,Government consumption,1414,385.3
+1967-01-01,1.2,Gross capital formation,2625.1,831.2
+1967-01-01,1.2.1,Gross fixed capital formation,2196,738.0
+1967-01-01,1.2.2,Changes in inventories,137.6,93.2
+1967-01-01,1.5,Net exports of goods and services,-298.3,-278.5
+1967-01-01,1.5.1,Exports of goods and services,6411.2,4331.6
+1967-01-01,1.5.2,Imports of goods and services,6709.4,4610.1
+1967-01-01,1.6,Statistical discrepancy,2302.6,-17.0
+1968-01-01,1,GDP,15386.2,4364.4
+1968-01-01,1.1,Total consumption,12203.6,3648.5
+1968-01-01,1.1.1,Private consumption,10516.7,3197.6
+1968-01-01,1.1.2,Government consumption,1652.9,450.9
+1968-01-01,1.2,Gross capital formation,3354.8,1075.2
+1968-01-01,1.2.1,Gross fixed capital formation,2913.1,996.8
+1968-01-01,1.2.2,Changes in inventories,119.9,78.4
+1968-01-01,1.5,Net exports of goods and services,-200.5,-239.2
+1968-01-01,1.5.1,Exports of goods and services,8620.6,5484.3
+1968-01-01,1.5.2,Imports of goods and services,8821.1,5723.5
+1968-01-01,1.6,Statistical discrepancy,2366.3,-120.1
+1969-01-01,1,GDP,17514.7,5081.3
+1969-01-01,1.1,Total consumption,13443.8,4024.2
+1969-01-01,1.1.1,Private consumption,11392.9,3461.7
+1969-01-01,1.1.2,Government consumption,2035.7,562.5
+1969-01-01,1.2,Gross capital formation,4285.9,1437.4
+1969-01-01,1.2.1,Gross fixed capital formation,3758,1325.7
+1969-01-01,1.2.2,Changes in inventories,134.2,111.7
+1969-01-01,1.5,Net exports of goods and services,-509.0,-480.0
+1969-01-01,1.5.1,Exports of goods and services,10131.3,6713.7
+1969-01-01,1.5.2,Imports of goods and services,10640.3,7193.7
+1969-01-01,1.6,Statistical discrepancy,3177.7,99.7
+1970-01-01,1,GDP,19956.6,5879.3
+1970-01-01,1.1,Total consumption,15307.2,4643.4
+1970-01-01,1.1.1,Private consumption,12829.2,3947.6
+1970-01-01,1.1.2,Government consumption,2474.9,695.8
+1970-01-01,1.2,Gross capital formation,6377.8,2244.5
+1970-01-01,1.2.1,Gross fixed capital formation,5007.2,1888.5
+1970-01-01,1.2.2,Changes in inventories,507.9,356.0
+1970-01-01,1.5,Net exports of goods and services,-1369.8,-1117.4
+1970-01-01,1.5.1,Exports of goods and services,10665.1,7409.5
+1970-01-01,1.5.2,Imports of goods and services,12034.9,8526.9
+1970-01-01,1.6,Statistical discrepancy,3681.2,108.8
+1971-01-01,1,GDP,22433.9,6929.9
+1971-01-01,1.1,Total consumption,17237.9,5429
+1971-01-01,1.1.1,Private consumption,14347.3,4564.3
+1971-01-01,1.1.2,Government consumption,2896.5,864.7
+1971-01-01,1.2,Gross capital formation,7518.5,2778.1
+1971-01-01,1.2.1,Gross fixed capital formation,6229.4,2507.4
+1971-01-01,1.2.2,Changes in inventories,424.5,270.7
+1971-01-01,1.5,Net exports of goods and services,-1728.6,-1411.6
+1971-01-01,1.5.1,Exports of goods and services,11787.6,8278.7
+1971-01-01,1.5.2,Imports of goods and services,13516.2,9690.3
+1971-01-01,1.6,Statistical discrepancy,4158.7,134.4
+1972-01-01,1,GDP,25421.1,8302.3
+1972-01-01,1.1,Total consumption,18929.4,6106.1
+1972-01-01,1.1.1,Private consumption,15658.6,5111.2
+1972-01-01,1.1.2,Government consumption,3283.6,994.9
+1972-01-01,1.2,Gross capital formation,8228.3,3392.7
+1972-01-01,1.2.1,Gross fixed capital formation,7148.3,3092.6
+1972-01-01,1.2.2,Changes in inventories,293.7,300.1
+1972-01-01,1.5,Net exports of goods and services,-1646.2,-1293.1
+1972-01-01,1.5.1,Exports of goods and services,12451.3,8861.8
+1972-01-01,1.5.2,Imports of goods and services,14097.5,10154.9
+1972-01-01,1.6,Statistical discrepancy,4806.9,96.6
+1973-01-01,1,GDP,28116.5,10395.6
+1973-01-01,1.1,Total consumption,20388.2,7524.1
+1973-01-01,1.1.1,Private consumption,16930.5,6399.5
+1973-01-01,1.1.2,Government consumption,3466.5,1124.6
+1973-01-01,1.2,Gross capital formation,8852.2,4045.2
+1973-01-01,1.2.1,Gross fixed capital formation,7634.9,3606.3
+1973-01-01,1.2.2,Changes in inventories,283.1,438.9
+1973-01-01,1.5,Net exports of goods and services,-1016.9,-941.4
+1973-01-01,1.5.1,Exports of goods and services,15213.2,12301.8
+1973-01-01,1.5.2,Imports of goods and services,16230,13243.2
+1973-01-01,1.6,Statistical discrepancy,4517.8,-232.3
+1974-01-01,1,GDP,29836.5,12831.4
+1974-01-01,1.1,Total consumption,21595,9069.7
+1974-01-01,1.1.1,Private consumption,18098.6,7759.5
+1974-01-01,1.1.2,Government consumption,3478.3,1310.2
+1974-01-01,1.2,Gross capital formation,10780.2,5709.8
+1974-01-01,1.2.1,Gross fixed capital formation,8455.7,4812.6
+1974-01-01,1.2.2,Changes in inventories,742.6,897.2
+1974-01-01,1.5,Net exports of goods and services,-1173.1,-1927.5
+1974-01-01,1.5.1,Exports of goods and services,17436.3,19179.3
+1974-01-01,1.5.2,Imports of goods and services,18609.4,21106.8
+1974-01-01,1.6,Statistical discrepancy,3820.3,-20.6
+1975-01-01,1,GDP,31026.6,13728.7
+1975-01-01,1.1,Total consumption,22276,9686.4
+1975-01-01,1.1.1,Private consumption,18681.3,8248.2
+1975-01-01,1.1.2,Government consumption,3574.3,1438.2
+1975-01-01,1.2,Gross capital formation,10073.4,5327.8
+1975-01-01,1.2.1,Gross fixed capital formation,8425.1,4790.1
+1975-01-01,1.2.2,Changes in inventories,479.2,537.7
+1975-01-01,1.5,Net exports of goods and services,-509.0,-1280.5
+1975-01-01,1.5.1,Exports of goods and services,16984.4,18825
+1975-01-01,1.5.2,Imports of goods and services,17493.3,20105.5
+1975-01-01,1.6,Statistical discrepancy,3567.9,-5.0
+1976-01-01,1,GDP,33334.1,15003.4
+1976-01-01,1.1,Total consumption,23434.8,10292.9
+1976-01-01,1.1.1,Private consumption,19665.8,8735.6
+1976-01-01,1.1.2,Government consumption,3746.2,1557.3
+1976-01-01,1.2,Gross capital formation,10783.8,5940.8
+1976-01-01,1.2.1,Gross fixed capital formation,8861.6,5246.9
+1976-01-01,1.2.2,Changes in inventories,597.5,693.9
+1976-01-01,1.5,Net exports of goods and services,-120.7,-1041
+1976-01-01,1.5.1,Exports of goods and services,19016.1,22427.2
+1976-01-01,1.5.2,Imports of goods and services,19136.7,23468.2
+1976-01-01,1.6,Statistical discrepancy,3390.8,-189.3
+1977-01-01,1,GDP,35618.3,16353.2
+1977-01-01,1.1,Total consumption,24786.2,11117.9
+1977-01-01,1.1.1,Private consumption,20693,9387.1
+1977-01-01,1.1.2,Government consumption,4076.5,1730.8
+1977-01-01,1.2,Gross capital formation,10439.4,5763.1
+1977-01-01,1.2.1,Gross fixed capital formation,8984.9,5421.7
+1977-01-01,1.2.2,Changes in inventories,357.2,341.4
+1977-01-01,1.5,Net exports of goods and services,760.3,-239.7
+1977-01-01,1.5.1,Exports of goods and services,21715.9,26616.3
+1977-01-01,1.5.2,Imports of goods and services,20955.6,26856
+1977-01-01,1.6,Statistical discrepancy,2999.5,-288.2
+1978-01-01,1,GDP,38388.4,18337.4
+1978-01-01,1.1,Total consumption,26592.5,12248.1
+1978-01-01,1.1.1,Private consumption,22051.5,10268.3
+1978-01-01,1.1.2,Government consumption,4533.3,1979.8
+1978-01-01,1.2,Gross capital formation,11904.8,6942.6
+1978-01-01,1.2.1,Gross fixed capital formation,10144.6,6350.3
+1978-01-01,1.2.2,Changes in inventories,1118,592.3
+1978-01-01,1.5,Net exports of goods and services,514.5,-683.1
+1978-01-01,1.5.1,Exports of goods and services,24223.1,30337.1
+1978-01-01,1.5.2,Imports of goods and services,23708.5,31020.2
+1978-01-01,1.6,Statistical discrepancy,3488.1,-170.2
+1979-01-01,1,GDP,42056.2,21141.2
+1979-01-01,1.1,Total consumption,28064.6,13488.5
+1979-01-01,1.1.1,Private consumption,23515.1,11431.9
+1979-01-01,1.1.2,Government consumption,4525.3,2056.6
+1979-01-01,1.2,Gross capital formation,14219.7,8904
+1979-01-01,1.2.1,Gross fixed capital formation,11504.6,7523.7
+1979-01-01,1.2.2,Changes in inventories,1917.3,1380.3
+1979-01-01,1.5,Net exports of goods and services,906.9,-1195.7
+1979-01-01,1.5.1,Exports of goods and services,29899.1,39043
+1979-01-01,1.5.2,Imports of goods and services,28992.1,40238.7
+1979-01-01,1.6,Statistical discrepancy,2962.7,-55.6
+1980-01-01,1,GDP,46309.5,25869.6
+1980-01-01,1.1,Total consumption,29855.7,15560
+1980-01-01,1.1.1,Private consumption,24844.4,13063.8
+1980-01-01,1.1.2,Government consumption,4997.6,2496.2
+1980-01-01,1.2,Gross capital formation,16613.3,11648.6
+1980-01-01,1.2.1,Gross fixed capital formation,13882.1,10224.1
+1980-01-01,1.2.2,Changes in inventories,1820.5,1424.5
+1980-01-01,1.5,Net exports of goods and services,1305.9,-1791.3
+1980-01-01,1.5.1,Exports of goods and services,36473.3,52258.2
+1980-01-01,1.5.1.1,Exports of goods,24574.3,42736.5
+1980-01-01,1.5.1.2,Exports of services,14275.5,9521.7
+1980-01-01,1.5.2,Imports of goods and services,35167.4,54049.5
+1980-01-01,1.5.2.1,Imports of goods,26599.8,48718.3
+1980-01-01,1.5.2.2,Imports of services,7128,5331.2
+1980-01-01,1.6,Statistical discrepancy,2838.3,452.3
+1981-01-01,1,GDP,51318.3,30352
+1981-01-01,1.1,Total consumption,31332.5,17395.3
+1981-01-01,1.1.1,Private consumption,26049.7,14545.7
+1981-01-01,1.1.2,Government consumption,5269.7,2849.6
+1981-01-01,1.2,Gross capital formation,17923.9,13592.6
+1981-01-01,1.2.1,Gross fixed capital formation,16116.4,12790.3
+1981-01-01,1.2.2,Changes in inventories,877.4,802.3
+1981-01-01,1.5,Net exports of goods and services,1928.7,-1035.9
+1981-01-01,1.5.1,Exports of goods and services,40571.5,60152.4
+1981-01-01,1.5.1.1,Exports of goods,25322.3,45732.1
+1981-01-01,1.5.1.2,Exports of services,21128.4,14420.3
+1981-01-01,1.5.2,Imports of goods and services,38642.9,61188.3
+1981-01-01,1.5.2.1,Imports of goods,29280.4,55287.5
+1981-01-01,1.5.2.2,Imports of services,7705.3,5900.8
+1981-01-01,1.6,Statistical discrepancy,4051.9,400.0
+1982-01-01,1,GDP,54963,33981.2
+1982-01-01,1.1,Total consumption,33068.3,19187.6
+1982-01-01,1.1.1,Private consumption,27097.9,15544.5
+1982-01-01,1.1.2,Government consumption,5969.3,3643.1
+1982-01-01,1.2,Gross capital formation,20711,15723.2
+1982-01-01,1.2.1,Gross fixed capital formation,19506,15570.1
+1982-01-01,1.2.2,Changes in inventories,172.9,153.1
+1982-01-01,1.5,Net exports of goods and services,1549.2,-622.6
+1982-01-01,1.5.1,Exports of goods and services,42541.3,62985
+1982-01-01,1.5.1.1,Exports of goods,25707.2,46218.7
+1982-01-01,1.5.1.2,Exports of services,24389.1,16766.3
+1982-01-01,1.5.2,Imports of goods and services,40992.1,63607.6
+1982-01-01,1.5.2.1,Imports of goods,30776.6,56865.6
+1982-01-01,1.5.2.2,Imports of services,8873.8,6742
+1982-01-01,1.6,Statistical discrepancy,4102.1,-307.0
+1983-01-01,1,GDP,59664.8,38058
+1983-01-01,1.1,Total consumption,35197.5,20715
+1983-01-01,1.1.1,Private consumption,28639.4,16638.1
+1983-01-01,1.1.2,Government consumption,6544.8,4076.9
+1983-01-01,1.2,Gross capital formation,22980,17678.2
+1983-01-01,1.2.1,Gross fixed capital formation,21655,17546.6
+1983-01-01,1.2.2,Changes in inventories,177.5,131.6
+1983-01-01,1.5,Net exports of goods and services,1938.4,222.3
+1983-01-01,1.5.1,Exports of goods and services,44939.2,63505.7
+1983-01-01,1.5.1.1,Exports of goods,27790,47178.6
+1983-01-01,1.5.1.2,Exports of services,24106.5,16327.1
+1983-01-01,1.5.2,Imports of goods and services,43000.9,63283.4
+1983-01-01,1.5.2.1,Imports of goods,32181.5,56269.1
+1983-01-01,1.5.2.2,Imports of services,9559.7,7014.3
+1983-01-01,1.6,Statistical discrepancy,3773.4,-557.5
+1984-01-01,1,GDP,64910.7,41730.4
+1984-01-01,1.1,Total consumption,37226.1,22596.3
+1984-01-01,1.1.1,Private consumption,30313.5,18168.1
+1984-01-01,1.1.2,Government consumption,6900.1,4428.2
+1984-01-01,1.2,Gross capital formation,25321.6,19583.1
+1984-01-01,1.2.1,Gross fixed capital formation,23776.7,19288
+1984-01-01,1.2.2,Changes in inventories,279.8,295.1
+1984-01-01,1.5,Net exports of goods and services,2340.4,-81.5
+1984-01-01,1.5.1,Exports of goods and services,48814,65293.1
+1984-01-01,1.5.1.1,Exports of goods,32838.3,52336.6
+1984-01-01,1.5.1.2,Exports of services,19536.9,12956.5
+1984-01-01,1.5.2,Imports of goods and services,46473.6,65374.6
+1984-01-01,1.5.2.1,Imports of goods,34620,57815
+1984-01-01,1.5.2.2,Imports of services,10714.2,7559.6
+1984-01-01,1.6,Statistical discrepancy,4156,-367.4
+1985-01-01,1,GDP,64506.5,40862.8
+1985-01-01,1.1,Total consumption,38675.8,23760.2
+1985-01-01,1.1.1,Private consumption,30290.1,18287
+1985-01-01,1.1.2,Government consumption,8293.1,5473.2
+1985-01-01,1.2,Gross capital formation,22243.6,16794.3
+1985-01-01,1.2.1,Gross fixed capital formation,20989.4,16667.9
+1985-01-01,1.2.2,Changes in inventories,151.8,126.4
+1985-01-01,1.5,Net exports of goods and services,2609.6,122.5
+1985-01-01,1.5.1,Exports of goods and services,47214.2,62202.3
+1985-01-01,1.5.1.1,Exports of goods,32573.7,50940.7
+1985-01-01,1.5.1.2,Exports of services,16946,11261.6
+1985-01-01,1.5.2,Imports of goods and services,44604.6,62079.8
+1985-01-01,1.5.2.1,Imports of goods,32911.9,54282.2
+1985-01-01,1.5.2.2,Imports of services,11030.8,7797.6
+1985-01-01,1.6,Statistical discrepancy,5211.1,185.8
+1986-01-01,1,GDP,65372.7,40892.7
+1986-01-01,1.1,Total consumption,39928.2,24230.1
+1986-01-01,1.1.1,Private consumption,31480.9,19048.2
+1986-01-01,1.1.2,Government consumption,8369.7,5181.9
+1986-01-01,1.2,Gross capital formation,20019.8,14949.6
+1986-01-01,1.2.1,Gross fixed capital formation,18407.2,14365
+1986-01-01,1.2.2,Changes in inventories,596.1,584.6
+1986-01-01,1.5,Net exports of goods and services,3813.1,1077.7
+1986-01-01,1.5.1,Exports of goods and services,53285.3,60820.1
+1986-01-01,1.5.1.1,Exports of goods,37560.9,49433.2
+1986-01-01,1.5.1.2,Exports of services,17245.9,11386.9
+1986-01-01,1.5.2,Imports of goods and services,49472.2,59742.4
+1986-01-01,1.5.2.1,Imports of goods,36363.4,51482.2
+1986-01-01,1.5.2.2,Imports of services,12561.3,8260.2
+1986-01-01,1.6,Statistical discrepancy,5619.3,635.3
+1987-01-01,1,GDP,72431.6,45549.5
+1987-01-01,1.1,Total consumption,43241.6,26711.7
+1987-01-01,1.1.1,Private consumption,34698.7,21467.5
+1987-01-01,1.1.2,Government consumption,8472.5,5244.2
+1987-01-01,1.2,Gross capital formation,21981.3,16634.4
+1987-01-01,1.2.1,Gross fixed capital formation,18516.2,14741.1
+1987-01-01,1.2.2,Changes in inventories,2269.2,1893.3
+1987-01-01,1.5,Net exports of goods and services,4765.8,1352
+1987-01-01,1.5.1,Exports of goods and services,60818.3,74702.7
+1987-01-01,1.5.1.1,Exports of goods,42612.7,61203.6
+1987-01-01,1.5.1.2,Exports of services,20198.6,13499.1
+1987-01-01,1.5.2,Imports of goods and services,56052.5,73350.7
+1987-01-01,1.5.2.1,Imports of goods,41342.7,63613.5
+1987-01-01,1.5.2.2,Imports of services,13925.2,9737.2
+1987-01-01,1.6,Statistical discrepancy,6552.1,851.5
+1988-01-01,1,GDP,80590,53432.3
+1988-01-01,1.1,Total consumption,46701.3,30092.4
+1988-01-01,1.1.1,Private consumption,38661.8,24825.8
+1988-01-01,1.1.2,Government consumption,7964,5266.6
+1988-01-01,1.2,Gross capital formation,22211,17850.8
+1988-01-01,1.2.1,Gross fixed capital formation,19572.4,16187.6
+1988-01-01,1.2.2,Changes in inventories,1469.3,1663.2
+1988-01-01,1.5,Net exports of goods and services,7888,5108.7
+1988-01-01,1.5.1,Exports of goods and services,78883.5,98697
+1988-01-01,1.5.1.1,Exports of goods,56037.5,81836.1
+1988-01-01,1.5.1.2,Exports of services,24549.3,16860.9
+1988-01-01,1.5.2,Imports of goods and services,70995.6,93588.3
+1988-01-01,1.5.2.1,Imports of goods,52898.5,81855.7
+1988-01-01,1.5.2.2,Imports of services,16461.9,11732.6
+1988-01-01,1.6,Statistical discrepancy,7421,380.4
+1989-01-01,1,GDP,88777,61308.5
+1989-01-01,1.1,Total consumption,50397.6,34062.9
+1989-01-01,1.1.1,Private consumption,41869.4,28095.7
+1989-01-01,1.1.2,Government consumption,8451,5967.2
+1989-01-01,1.2,Gross capital formation,25237,20882.1
+1989-01-01,1.2.1,Gross fixed capital formation,22671,19423
+1989-01-01,1.2.2,Changes in inventories,1258.9,1459.1
+1989-01-01,1.5,Net exports of goods and services,8871.3,6755.4
+1989-01-01,1.5.1,Exports of goods and services,86683.8,109923.5
+1989-01-01,1.5.1.1,Exports of goods,60467.7,89046
+1989-01-01,1.5.1.2,Exports of services,29339,20877.5
+1989-01-01,1.5.2,Imports of goods and services,77812.5,103168.1
+1989-01-01,1.5.2.1,Imports of goods,57834.7,89736.2
+1989-01-01,1.5.2.2,Imports of services,18353.1,13431.9
+1989-01-01,1.6,Statistical discrepancy,7902.5,-392.0
+1990-01-01,1,GDP,97495.7,70492.3
+1990-01-01,1.1,Total consumption,54429.1,38132.7
+1990-01-01,1.1.1,Private consumption,44965.3,31425.4
+1990-01-01,1.1.2,Government consumption,9367.9,6707.3
+1990-01-01,1.2,Gross capital formation,29386.5,25132.7
+1990-01-01,1.2.1,Gross fixed capital formation,25224,22361.7
+1990-01-01,1.2.2,Changes in inventories,2513.5,2771
+1990-01-01,1.5,Net exports of goods and services,8927.9,7086.5
+1990-01-01,1.5.1,Exports of goods and services,98019.6,124907.1
+1990-01-01,1.5.1.1,Exports of goods,67438.5,99028.5
+1990-01-01,1.5.1.2,Exports of services,35114.1,25878.6
+1990-01-01,1.5.2,Imports of goods and services,89091.6,117820.6
+1990-01-01,1.5.2.1,Imports of goods,66079.8,102065.8
+1990-01-01,1.5.2.2,Imports of services,21306.6,15754.8
+1990-01-01,1.6,Statistical discrepancy,9309,140.4
+1991-01-01,1,GDP,104016.6,78542.8
+1991-01-01,1.1,Total consumption,57964.8,41227.4
+1991-01-01,1.1.1,Private consumption,47720.9,33963.3
+1991-01-01,1.1.2,Government consumption,10137.8,7264.1
+1991-01-01,1.2,Gross capital formation,30377.9,26688.8
+1991-01-01,1.2.1,Gross fixed capital formation,28577.1,26032.8
+1991-01-01,1.2.2,Changes in inventories,586.2,656.0
+1991-01-01,1.5,Net exports of goods and services,10948.3,10371.1
+1991-01-01,1.5.1,Exports of goods and services,106436.7,132380.9
+1991-01-01,1.5.1.1,Exports of goods,74941.2,105876.9
+1991-01-01,1.5.1.2,Exports of services,34719,26504
+1991-01-01,1.5.2,Imports of goods and services,95488.4,122009.8
+1991-01-01,1.5.2.1,Imports of goods,71998.8,106145.8
+1991-01-01,1.5.2.2,Imports of services,20383.1,15864
+1991-01-01,1.6,Statistical discrepancy,8820.9,255.5
+1992-01-01,1,GDP,110923.1,84920.2
+1992-01-01,1.1,Total consumption,61041.6,44290.3
+1992-01-01,1.1.1,Private consumption,50533.5,36795.1
+1992-01-01,1.1.2,Government consumption,10398.2,7495.2
+1992-01-01,1.2,Gross capital formation,33421,30160
+1992-01-01,1.2.1,Gross fixed capital formation,31993.9,29890.6
+1992-01-01,1.2.2,Changes in inventories,198.9,269.4
+1992-01-01,1.5,Net exports of goods and services,11524.7,10309
+1992-01-01,1.5.1,Exports of goods and services,114145.5,137338
+1992-01-01,1.5.1.1,Exports of goods,80049.9,108351.8
+1992-01-01,1.5.1.2,Exports of services,37823.9,28986.2
+1992-01-01,1.5.2,Imports of goods and services,102620.8,127029
+1992-01-01,1.5.2.1,Imports of goods,78511.3,111399.6
+1992-01-01,1.5.2.2,Imports of services,19756.2,15629.4
+1992-01-01,1.6,Statistical discrepancy,9238.4,161.0
+1993-01-01,1,GDP,123634.5,97923.1
+1993-01-01,1.1,Total consumption,68604.8,51542.1
+1993-01-01,1.1.1,Private consumption,56473.9,42716.8
+1993-01-01,1.1.2,Government consumption,12010.7,8825.3
+1993-01-01,1.2,Gross capital formation,39052.6,36429.4
+1993-01-01,1.2.1,Gross fixed capital formation,35122.2,33924.6
+1993-01-01,1.2.2,Changes in inventories,2052.6,2504.8
+1993-01-01,1.5,Net exports of goods and services,11868.2,9679.6
+1993-01-01,1.5.1,Exports of goods and services,133523.6,158293.2
+1993-01-01,1.5.1.1,Exports of goods,94736.4,125713.1
+1993-01-01,1.5.1.2,Exports of services,42308.2,32580.1
+1993-01-01,1.5.2,Imports of goods and services,121655.4,148613.6
+1993-01-01,1.5.2.1,Imports of goods,93367.8,130203.6
+1993-01-01,1.5.2.2,Imports of services,22893.7,18410
+1993-01-01,1.6,Statistical discrepancy,9565.3,272.0
+1994-01-01,1,GDP,137352.6,112555.4
+1994-01-01,1.1,Total consumption,72701.3,57559.7
+1994-01-01,1.1.1,Private consumption,60595.3,48363.3
+1994-01-01,1.1.2,Government consumption,11956.6,9196.4
+1994-01-01,1.2,Gross capital formation,39525.4,37044.3
+1994-01-01,1.2.1,Gross fixed capital formation,38600.3,37544
+1994-01-01,1.2.2,Changes in inventories,-378.1,-499.7
+1994-01-01,1.5,Net exports of goods and services,16530,18200.4
+1994-01-01,1.5.1,Exports of goods and services,158215,187059.6
+1994-01-01,1.5.1.1,Exports of goods,113944.6,149464.6
+1994-01-01,1.5.1.2,Exports of services,47220.6,37595
+1994-01-01,1.5.2,Imports of goods and services,141685,168859.2
+1994-01-01,1.5.2.1,Imports of goods,108869.7,147497.1
+1994-01-01,1.5.2.2,Imports of services,26438.2,21362.1
+1994-01-01,1.6,Statistical discrepancy,13561.7,-249.0
+1995-01-01,1,GDP,147208.2,124463.3
+1995-01-01,1.1,Total consumption,76276.4,61136.3
+1995-01-01,1.1.1,Private consumption,62935.5,50866.6
+1995-01-01,1.1.2,Government consumption,13208.2,10269.7
+1995-01-01,1.2,Gross capital formation,45826,42169.8
+1995-01-01,1.2.1,Gross fixed capital formation,43332,41304.6
+1995-01-01,1.2.2,Changes in inventories,687.4,865.2
+1995-01-01,1.5,Net exports of goods and services,17435.8,20888.2
+1995-01-01,1.5.1,Exports of goods and services,191578.4,225429.1
+1995-01-01,1.5.1.1,Exports of goods,145299.4,188537
+1995-01-01,1.5.1.2,Exports of services,45106.7,36892.1
+1995-01-01,1.5.2,Imports of goods and services,174142.6,204540.9
+1995-01-01,1.5.2.1,Imports of goods,130514.9,173694.5
+1995-01-01,1.5.2.2,Imports of services,38019.4,30846.4
+1995-01-01,1.6,Statistical discrepancy,12993.3,269.0
+1996-01-01,1,GDP,158206.7,135777.2
+1996-01-01,1.1,Total consumption,82542.9,67040.7
+1996-01-01,1.1.1,Private consumption,67076.1,54883.4
+1996-01-01,1.1.2,Government consumption,15363.9,12157.3
+1996-01-01,1.2,Gross capital formation,51238.3,47576.5
+1996-01-01,1.2.1,Gross fixed capital formation,53781.2,51427.5
+1996-01-01,1.2.2,Changes in inventories,-3269.8,-3851
+1996-01-01,1.5,Net exports of goods and services,17878.6,22233.6
+1996-01-01,1.5.1,Exports of goods and services,209483.5,238483.3
+1996-01-01,1.5.1.1,Exports of goods,160678.6,200086.6
+1996-01-01,1.5.1.2,Exports of services,46467.6,38396.7
+1996-01-01,1.5.2,Imports of goods and services,191604.9,216249.7
+1996-01-01,1.5.2.1,Imports of goods,145596,184109.5
+1996-01-01,1.5.2.2,Imports of services,38561.7,32140.2
+1996-01-01,1.6,Statistical discrepancy,12578.1,-1073.6
+1997-01-01,1,GDP,171363.5,148664.4
+1997-01-01,1.1,Total consumption,87395.6,72161.7
+1997-01-01,1.1.1,Private consumption,70927.6,59138.9
+1997-01-01,1.1.2,Government consumption,16362.2,13022.8
+1997-01-01,1.2,Gross capital formation,61126.4,56744.9
+1997-01-01,1.2.1,Gross fixed capital formation,59457.1,57136.5
+1997-01-01,1.2.2,Changes in inventories,-339.8,-391.6
+1997-01-01,1.5,Net exports of goods and services,17792.9,21897.3
+1997-01-01,1.5.1,Exports of goods and services,230915.8,251684.2
+1997-01-01,1.5.1.1,Exports of goods,179550.3,212412.6
+1997-01-01,1.5.1.2,Exports of services,47555.8,39271.6
+1997-01-01,1.5.2,Imports of goods and services,213122.9,229786.9
+1997-01-01,1.5.2.1,Imports of goods,162678.1,195733.3
+1997-01-01,1.5.2.2,Imports of services,41783.1,34053.6
+1997-01-01,1.6,Statistical discrepancy,11649.7,-2139.5
+1998-01-01,1,GDP,167608.9,143474.9
+1998-01-01,1.1,Total consumption,87233.6,70225.3
+1998-01-01,1.1.1,Private consumption,69558.1,56604.3
+1998-01-01,1.1.2,Government consumption,17628.8,13621
+1998-01-01,1.2,Gross capital formation,47726.9,45180.3
+1998-01-01,1.2.1,Gross fixed capital formation,56471.2,54544.3
+1998-01-01,1.2.2,Changes in inventories,-7876.4,-9364
+1998-01-01,1.5,Net exports of goods and services,25589.5,30841.2
+1998-01-01,1.5.1,Exports of goods and services,220715.7,239298.3
+1998-01-01,1.5.1.1,Exports of goods,171283.4,201010
+1998-01-01,1.5.1.2,Exports of services,45936.1,38288.3
+1998-01-01,1.5.2,Imports of goods and services,195126.2,208457.1
+1998-01-01,1.5.2.1,Imports of goods,146758.7,174393.2
+1998-01-01,1.5.2.2,Imports of services,41476.8,34063.9
+1998-01-01,1.6,Statistical discrepancy,12434.7,-2771.9
+1999-01-01,1,GDP,177193.4,146252.5
+1999-01-01,1.1,Total consumption,95141.5,75007.7
+1999-01-01,1.1.1,Private consumption,76274.9,61279.3
+1999-01-01,1.1.2,Government consumption,18793.8,13728.4
+1999-01-01,1.2,Gross capital formation,52414.6,47812.1
+1999-01-01,1.2.1,Gross fixed capital formation,53928.4,50564.7
+1999-01-01,1.2.2,Changes in inventories,-2523.3,-2752.6
+1999-01-01,1.5,Net exports of goods and services,24921.7,24870.5
+1999-01-01,1.5.1,Exports of goods and services,238412.9,258494
+1999-01-01,1.5.1.1,Exports of goods,185511.6,217510.3
+1999-01-01,1.5.1.2,Exports of services,48922.9,40983.7
+1999-01-01,1.5.2,Imports of goods and services,213491.2,233623.5
+1999-01-01,1.5.2.1,Imports of goods,156247.5,190245.5
+1999-01-01,1.5.2.2,Imports of services,51636.7,43378
+1999-01-01,1.6,Statistical discrepancy,11015.1,-1437.9
+2000-01-01,1,GDP,193208.7,165632.4
+2000-01-01,1.1,Total consumption,108890.8,86724.1
+2000-01-01,1.1.1,Private consumption,86636.3,69325.8
+2000-01-01,1.1.2,Government consumption,22237.2,17398.3
+2000-01-01,1.2,Gross capital formation,66779.3,58259.6
+2000-01-01,1.2.1,Gross fixed capital formation,60084.2,53542.9
+2000-01-01,1.2.2,Changes in inventories,3469.7,4716.7
+2000-01-01,1.5,Net exports of goods and services,16343.3,20434.5
+2000-01-01,1.5.1,Exports of goods and services,272573.4,311970.1
+2000-01-01,1.5.1.1,Exports of goods,214394.1,267115.3
+2000-01-01,1.5.1.2,Exports of services,52711.2,44854.8
+2000-01-01,1.5.2,Imports of goods and services,256230.1,291535.6
+2000-01-01,1.5.2.1,Imports of goods,188891.2,239938
+2000-01-01,1.5.2.2,Imports of services,59996.4,51597.6
+2000-01-01,1.6,Statistical discrepancy,11039.7,214.2
+2001-01-01,1,GDP,191139.7,160885.6
+2001-01-01,1.1,Total consumption,117017.6,93080.2
+2001-01-01,1.1.1,Private consumption,93624.8,74401.5
+2001-01-01,1.1.2,Government consumption,23362.3,18678.7
+2001-01-01,1.2,Gross capital formation,52002.4,44419.6
+2001-01-01,1.2.1,Gross fixed capital formation,56955.5,49692.8
+2001-01-01,1.2.2,Changes in inventories,-3967.1,-5273.2
+2001-01-01,1.5,Net exports of goods and services,23903,26540.1
+2001-01-01,1.5.1,Exports of goods and services,262649.8,294250.4
+2001-01-01,1.5.1.1,Exports of goods,204570,247964.3
+2001-01-01,1.5.1.2,Exports of services,53747.7,46286.1
+2001-01-01,1.5.2,Imports of goods and services,238746.8,267710.3
+2001-01-01,1.5.2.1,Imports of goods,170474.8,211103.9
+2001-01-01,1.5.2.2,Imports of services,64067.2,56606.4
+2001-01-01,1.6,Statistical discrepancy,6641.4,-3154.3
+2002-01-01,1,GDP,198638.8,165698.1
+2002-01-01,1.1,Total consumption,121329.2,96142.7
+2002-01-01,1.1.1,Private consumption,96853.6,76523.5
+2002-01-01,1.1.2,Government consumption,24442.6,19619.2
+2002-01-01,1.2,Gross capital formation,49602.3,41546.5
+2002-01-01,1.2.1,Gross fixed capital formation,51741.8,44326.6
+2002-01-01,1.2.2,Changes in inventories,-2088,-2780.1
+2002-01-01,1.5,Net exports of goods and services,30061.3,30531.9
+2002-01-01,1.5.1,Exports of goods and services,282035.3,305027.2
+2002-01-01,1.5.1.1,Exports of goods,219036.7,255090.9
+2002-01-01,1.5.1.2,Exports of services,58604.3,49936.3
+2002-01-01,1.5.2,Imports of goods and services,251974.1,274495.3
+2002-01-01,1.5.2.1,Imports of goods,180249.5,214721.1
+2002-01-01,1.5.2.2,Imports of services,67154.4,59774.2
+2002-01-01,1.6,Statistical discrepancy,4844.2,-2523
+2003-01-01,1,GDP,207673.4,170117.9
+2003-01-01,1.1,Total consumption,122794.1,96881.2
+2003-01-01,1.1.1,Private consumption,98096.4,77463.8
+2003-01-01,1.1.2,Government consumption,24665.5,19417.4
+2003-01-01,1.2,Gross capital formation,35339.9,29302
+2003-01-01,1.2.1,Gross fixed capital formation,49073.8,42131.9
+2003-01-01,1.2.2,Changes in inventories,-9495.3,-12829.9
+2003-01-01,1.5,Net exports of goods and services,44263.5,47554.5
+2003-01-01,1.5.1,Exports of goods and services,321155.6,344635.4
+2003-01-01,1.5.1.1,Exports of goods,251852.1,291669.2
+2003-01-01,1.5.1.2,Exports of services,63407.2,52966.2
+2003-01-01,1.5.2,Imports of goods and services,276892.1,297080.9
+2003-01-01,1.5.2.1,Imports of goods,195141.3,227619.2
+2003-01-01,1.5.2.2,Imports of services,77721.1,69461.7
+2003-01-01,1.6,Statistical discrepancy,8834,-3619.8
+2004-01-01,1,GDP,228316.1,194433
+2004-01-01,1.1,Total consumption,128203,101721.7
+2004-01-01,1.1.1,Private consumption,103251.5,81658.8
+2004-01-01,1.1.2,Government consumption,24915.3,20062.9
+2004-01-01,1.2,Gross capital formation,52157.7,44510.5
+2004-01-01,1.2.1,Gross fixed capital formation,54125.5,47211.1
+2004-01-01,1.2.2,Changes in inventories,-2011.2,-2700.6
+2004-01-01,1.5,Net exports of goods and services,43923.3,51290.8
+2004-01-01,1.5.1,Exports of goods and services,383457.5,415992.7
+2004-01-01,1.5.1.1,Exports of goods,299477.1,349196.9
+2004-01-01,1.5.1.2,Exports of services,77416.5,66795.8
+2004-01-01,1.5.2,Imports of goods and services,339534.2,364701.9
+2004-01-01,1.5.2.1,Imports of goods,240756.8,280586.6
+2004-01-01,1.5.2.2,Imports of services,93388.1,84115.3
+2004-01-01,1.6,Statistical discrepancy,9037.3,-3090.1
+2005-01-01,1,GDP,245134.6,212723
+2005-01-01,1.1,Total consumption,133434.1,105819.1
+2005-01-01,1.1.1,Private consumption,107480.6,84765.6
+2005-01-01,1.1.2,Government consumption,25916.1,21053.5
+2005-01-01,1.2,Gross capital formation,52476.6,45750.2
+2005-01-01,1.2.1,Gross fixed capital formation,56095.6,49326.2
+2005-01-01,1.2.2,Changes in inventories,-3308,-3576
+2005-01-01,1.5,Net exports of goods and services,53635.2,63580.4
+2005-01-01,1.5.1,Exports of goods and services,432462.8,478966.4
+2005-01-01,1.5.1.1,Exports of goods,338182.5,403061.6
+2005-01-01,1.5.1.2,Exports of services,86725.4,75904.8
+2005-01-01,1.5.2,Imports of goods and services,378827.6,415386
+2005-01-01,1.5.2.1,Imports of goods,270867.7,323758
+2005-01-01,1.5.2.2,Imports of services,101286,91628
+2005-01-01,1.6,Statistical discrepancy,8781.8,-2426.7
+2006-01-01,1,GDP,267213.3,236158.8
+2006-01-01,1.1,Total consumption,140062.9,113387
+2006-01-01,1.1.1,Private consumption,112193.7,89990.9
+2006-01-01,1.1.2,Government consumption,27811.6,23396.1
+2006-01-01,1.2,Gross capital formation,60103.1,52850.6
+2006-01-01,1.2.1,Gross fixed capital formation,61390,54521.3
+2006-01-01,1.2.2,Changes in inventories,-1459.8,-1670.7
+2006-01-01,1.5,Net exports of goods and services,61990,72528.7
+2006-01-01,1.5.1,Exports of goods and services,479835.9,538530.9
+2006-01-01,1.5.1.1,Exports of goods,368819.9,445856.1
+2006-01-01,1.5.1.2,Exports of services,104951.7,92674.8
+2006-01-01,1.5.2,Imports of goods and services,417845.9,466002.2
+2006-01-01,1.5.2.1,Imports of goods,296638.3,362711
+2006-01-01,1.5.2.2,Imports of services,114529.9,103291.2
+2006-01-01,1.6,Statistical discrepancy,7143.5,-2607.5
+2007-01-01,1,GDP,291320,272697.6
+2007-01-01,1.1,Total consumption,148553.4,125173.9
+2007-01-01,1.1.1,Private consumption,120052.9,100259.9
+2007-01-01,1.1.2,Government consumption,28488.7,24914
+2007-01-01,1.2,Gross capital formation,67036.6,62900.3
+2007-01-01,1.2.1,Gross fixed capital formation,70908.4,66471.9
+2007-01-01,1.2.2,Changes in inventories,-3611,-3571.6
+2007-01-01,1.5,Net exports of goods and services,71771.1,85273.4
+2007-01-01,1.5.1,Exports of goods and services,520804.8,580244.3
+2007-01-01,1.5.1.1,Exports of goods,397309.4,469447.7
+2007-01-01,1.5.1.2,Exports of services,118020.5,110796.6
+2007-01-01,1.5.2,Imports of goods and services,449033.7,494970.9
+2007-01-01,1.5.2.1,Imports of goods,321575,381831.1
+2007-01-01,1.5.2.2,Imports of services,119287.9,113139.8
+2007-01-01,1.6,Statistical discrepancy,4925.3,-650.0
+2008-01-01,1,GDP,296748.7,273941.6
+2008-01-01,1.1,Total consumption,155512.9,137146.5
+2008-01-01,1.1.1,Private consumption,125186.7,109442.2
+2008-01-01,1.1.2,Government consumption,30291.8,27704.3
+2008-01-01,1.2,Gross capital formation,86362.1,82619.9
+2008-01-01,1.2.1,Gross fixed capital formation,78535.2,76645.9
+2008-01-01,1.2.2,Changes in inventories,5779.1,5974
+2008-01-01,1.5,Net exports of goods and services,50333.2,56598.6
+2008-01-01,1.5.1,Exports of goods and services,548205.4,627309.2
+2008-01-01,1.5.1.1,Exports of goods,410681.1,501154.2
+2008-01-01,1.5.1.2,Exports of services,133709.1,126155
+2008-01-01,1.5.2,Imports of goods and services,497872.2,570710.6
+2008-01-01,1.5.2.1,Imports of goods,355138.1,442583.6
+2008-01-01,1.5.2.2,Imports of services,134030.4,128127
+2008-01-01,1.6,Statistical discrepancy,9630.8,-2423.4
+2009-01-01,1,GDP,297128.4,282394.5
+2009-01-01,1.1,Total consumption,156696.4,138466.2
+2009-01-01,1.1.1,Private consumption,124841.5,110424.5
+2009-01-01,1.1.2,Government consumption,31763,28041.7
+2009-01-01,1.2,Gross capital formation,78432.3,77291.7
+2009-01-01,1.2.1,Gross fixed capital formation,82844.4,81435.4
+2009-01-01,1.2.2,Changes in inventories,-4131.5,-4143.7
+2009-01-01,1.5,Net exports of goods and services,60357.6,66354.4
+2009-01-01,1.5.1,Exports of goods and services,508713.2,538935.6
+2009-01-01,1.5.1.1,Exports of goods,377504.5,421103.6
+2009-01-01,1.5.1.2,Exports of services,128722,117832
+2009-01-01,1.5.2,Imports of goods and services,448355.6,472581.2
+2009-01-01,1.5.2.1,Imports of goods,312657,351450.6
+2009-01-01,1.5.2.2,Imports of services,130034.8,121130.6
+2009-01-01,1.6,Statistical discrepancy,4787.2,282.2
+2010-01-01,1,GDP,340270.7,326980.1
+2010-01-01,1.1,Total consumption,165375.9,150507.1
+2010-01-01,1.1.1,Private consumption,130273.1,118817.5
+2010-01-01,1.1.2,Government consumption,35008.6,31689.5
+2010-01-01,1.2,Gross capital formation,96096.2,90436.9
+2010-01-01,1.2.1,Gross fixed capital formation,88436.8,83607.9
+2010-01-01,1.2.2,Changes in inventories,6020.2,6829
+2010-01-01,1.5,Net exports of goods and services,77733.6,86036.2
+2010-01-01,1.5.1,Exports of goods and services,599201.4,647417.2
+2010-01-01,1.5.1.1,Exports of goods,452183.4,510544.9
+2010-01-01,1.5.1.2,Exports of services,142443.1,136872.3
+2010-01-01,1.5.2,Imports of goods and services,521467.7,561381
+2010-01-01,1.5.2.1,Imports of goods,371870.2,424323.6
+2010-01-01,1.5.2.2,Imports of services,141309.1,137057.4
+2010-01-01,1.6,Statistical discrepancy,2460.4,0.0
+2011-01-01,1,GDP,361418.3,351367.9
+2011-01-01,1.1,Total consumption,170483.3,161110.8
+2011-01-01,1.1.1,Private consumption,135432.8,128655.5
+2011-01-01,1.1.2,Government consumption,34944.7,32455.3
+2011-01-01,1.2,Gross capital formation,99566.8,93787.1
+2011-01-01,1.2.1,Gross fixed capital formation,94066.2,88772.8
+2011-01-01,1.2.2,Changes in inventories,4185.6,5014.3
+2011-01-01,1.5,Net exports of goods and services,94156.6,96825.7
+2011-01-01,1.5.1,Exports of goods and services,645282.9,714428.3
+2011-01-01,1.5.1.1,Exports of goods,478294.5,564415.3
+2011-01-01,1.5.1.2,Exports of services,163578.1,150013
+2011-01-01,1.5.2,Imports of goods and services,551126.4,617602.6
+2011-01-01,1.5.2.1,Imports of goods,384171.5,469387.8
+2011-01-01,1.5.2.2,Imports of services,159756.4,148214.8
+2011-01-01,1.6,Statistical discrepancy,-3021.1,-355.7
+2012-01-01,1,GDP,377449,368770.5
+2012-01-01,1.1,Total consumption,175847.6,170239
+2012-01-01,1.1.1,Private consumption,140475.5,137573.7
+2012-01-01,1.1.2,Government consumption,35245.3,32665.2
+2012-01-01,1.2,Gross capital formation,113550.2,107913.1
+2012-01-01,1.2.1,Gross fixed capital formation,102183.8,97466
+2012-01-01,1.2.2,Changes in inventories,8869.8,10447.1
+2012-01-01,1.5,Net exports of goods and services,88942.5,89339.3
+2012-01-01,1.5.1,Exports of goods and services,654298.5,725443.9
+2012-01-01,1.5.1.1,Exports of goods,479348.2,563674.7
+2012-01-01,1.5.1.2,Exports of services,173106.5,161769.2
+2012-01-01,1.5.2,Imports of goods and services,565356,636104.6
+2012-01-01,1.5.2.1,Imports of goods,384230.7,470007.5
+2012-01-01,1.5.2.2,Imports of services,176866.3,166097.1
+2012-01-01,1.6,Statistical discrepancy,289.0,1279.1
+2013-01-01,1,GDP,395633.1,384870.3
+2013-01-01,1.1,Total consumption,183806.3,181188
+2013-01-01,1.1.1,Private consumption,144430.3,143685.4
+2013-01-01,1.1.2,Government consumption,39379.6,37502.6
+2013-01-01,1.2,Gross capital formation,118771.2,115382.2
+2013-01-01,1.2.1,Gross fixed capital formation,108477.2,106024.9
+2013-01-01,1.2.2,Changes in inventories,7996.6,9357.3
+2013-01-01,1.5,Net exports of goods and services,92296.2,88958.2
+2013-01-01,1.5.1,Exports of goods and services,694471.4,750796.5
+2013-01-01,1.5.1.1,Exports of goods,504505.8,573077.2
+2013-01-01,1.5.1.2,Exports of services,189112.6,177719.3
+2013-01-01,1.5.2,Imports of goods and services,602175.2,661838.3
+2013-01-01,1.5.2.1,Imports of goods,402160.1,474502.6
+2013-01-01,1.5.2.2,Imports of services,197624.9,187335.7
+2013-01-01,1.6,Statistical discrepancy,2276.9,-658.1
+2014-01-01,1,GDP,411203.4,398947.9
+2014-01-01,1.1,Total consumption,189298.4,188365
+2014-01-01,1.1.1,Private consumption,149636.9,149942.1
+2014-01-01,1.1.2,Government consumption,39625.3,38422.8
+2014-01-01,1.2,Gross capital formation,119007.6,117410.4
+2014-01-01,1.2.1,Gross fixed capital formation,113055.2,112216.9
+2014-01-01,1.2.2,Changes in inventories,4351.9,5193.5
+2014-01-01,1.5,Net exports of goods and services,100764.5,93512.4
+2014-01-01,1.5.1,Exports of goods and services,719611,765794.6
+2014-01-01,1.5.1.1,Exports of goods,517574.2,570951.4
+2014-01-01,1.5.1.2,Exports of services,202237.2,194843.2
+2014-01-01,1.5.2,Imports of goods and services,618846.5,672282.2
+2014-01-01,1.5.2.1,Imports of goods,401564.9,461104.6
+2014-01-01,1.5.2.2,Imports of services,217695.3,211177.6
+2014-01-01,1.6,Statistical discrepancy,3053.9,-339.9
+2015-01-01,1,GDP,423444.1,423444.1
+2015-01-01,1.1,Total consumption,200496.4,200496.4
+2015-01-01,1.1.1,Private consumption,157343.7,157343.7
+2015-01-01,1.1.2,Government consumption,43152.8,43152.8
+2015-01-01,1.2,Gross capital formation,107356.7,107356.7
+2015-01-01,1.2.1,Gross fixed capital formation,115271.1,115271.1
+2015-01-01,1.2.2,Changes in inventories,-7914.5,-7914.5
+2015-01-01,1.5,Net exports of goods and services,115591,115591
+2015-01-01,1.5.1,Exports of goods and services,755359.1,755359.1
+2015-01-01,1.5.1.1,Exports of goods,544736.4,544736.4
+2015-01-01,1.5.1.2,Exports of services,210622.7,210622.7
+2015-01-01,1.5.2,Imports of goods and services,639768.1,639768.1
+2015-01-01,1.5.2.1,Imports of goods,417468.5,417468.5
+2015-01-01,1.5.2.2,Imports of services,222299.6,222299.6
+2015-01-01,1.6,Statistical discrepancy,0.0,0.0
+2016-01-01,1,GDP,440004.8,443143.6
+2016-01-01,1.1,Total consumption,207129.2,206226.3
+2016-01-01,1.1.1,Private consumption,162397.9,161024
+2016-01-01,1.1.2,Government consumption,44731.3,45202.3
+2016-01-01,1.2,Gross capital formation,117837.1,116736.8
+2016-01-01,1.2.1,Gross fixed capital formation,115997.8,114672.4
+2016-01-01,1.2.2,Changes in inventories,1839.3,2064.4
+2016-01-01,1.5,Net exports of goods and services,116832.4,116341.9
+2016-01-01,1.5.1,Exports of goods and services,755586.2,725852.9
+2016-01-01,1.5.1.1,Exports of goods,542441.3,514472.6
+2016-01-01,1.5.1.2,Exports of services,213144.9,211380.3
+2016-01-01,1.5.2,Imports of goods and services,638753.8,609511
+2016-01-01,1.5.2.1,Imports of goods,414750.5,390238.4
+2016-01-01,1.5.2.2,Imports of services,224003.3,219272.6
+2016-01-01,1.6,Statistical discrepancy,-1793.9,3838.6
+2017-01-01,1,GDP,459042.9,476136.2
+2017-01-01,1.1,Total consumption,214049.5,215807.5
+2017-01-01,1.1.1,Private consumption,167814.7,167527.2
+2017-01-01,1.1.2,Government consumption,46234.6,48280.3
+2017-01-01,1.2,Gross capital formation,130628.7,129415.3
+2017-01-01,1.2.1,Gross fixed capital formation,121751.1,119584.7
+2017-01-01,1.2.2,Changes in inventories,8691,9830.6
+2017-01-01,1.5,Net exports of goods and services,119132.4,126393.2
+2017-01-01,1.5.1,Exports of goods and services,811565.7,814066.8
+2017-01-01,1.5.1.1,Exports of goods,575956,573294.8
+2017-01-01,1.5.1.2,Exports of services,235318.4,240772
+2017-01-01,1.5.2,Imports of goods and services,692433.3,687673.6
+2017-01-01,1.5.2.1,Imports of goods,442039.8,435897
+2017-01-01,1.5.2.2,Imports of services,250099.9,251776.6
+2017-01-01,1.6,Statistical discrepancy,-4998.3,4520.2
+2018-01-01,1,GDP,473670.8,509830.4
+2018-01-01,1.1,Total consumption,222765.4,227151.5
+2018-01-01,1.1.1,Private consumption,175213.5,176475.2
+2018-01-01,1.1.2,Government consumption,47576.6,50676.3
+2018-01-01,1.2,Gross capital formation,126087.5,125749.7
+2018-01-01,1.2.1,Gross fixed capital formation,115813.2,113956.3
+2018-01-01,1.2.2,Changes in inventories,9873.3,11793.4
+2018-01-01,1.5,Net exports of goods and services,129496.7,151421
+2018-01-01,1.5.1,Exports of goods and services,878000,906035.1
+2018-01-01,1.5.1.1,Exports of goods,598891.7,619170
+2018-01-01,1.5.1.2,Exports of services,278135.5,286865.1
+2018-01-01,1.5.2,Imports of goods and services,748503.4,754614.1
+2018-01-01,1.5.2.1,Imports of goods,474396.8,480444
+2018-01-01,1.5.2.2,Imports of services,273718.9,274170.1
+2018-01-01,1.6,Statistical discrepancy,-5368.4,5508.2
+2019-01-01,1,GDP,479159.6,514052.1
+2019-01-01,1.1,Total consumption,230665.2,236971.9
+2019-01-01,1.1.1,Private consumption,181445,184264
+2019-01-01,1.1.2,Government consumption,49246.7,52707.8
+2019-01-01,1.2,Gross capital formation,124977.6,125127.9
+2019-01-01,1.2.1,Gross fixed capital formation,118387.1,117201.2
+2019-01-01,1.2.2,Changes in inventories,6775.6,7926.7
+2019-01-01,1.5,Net exports of goods and services,129989.1,150966.8
+2019-01-01,1.5.1,Exports of goods and services,880173.9,908942
+2019-01-01,1.5.1.1,Exports of goods,581900.3,598452.7
+2019-01-01,1.5.1.2,Exports of services,297342.6,310489.3
+2019-01-01,1.5.2,Imports of goods and services,750184.8,757975.2
+2019-01-01,1.5.2.1,Imports of goods,465841.3,471430.2
+2019-01-01,1.5.2.2,Imports of services,284061.6,286545
+2019-01-01,1.6,Statistical discrepancy,-7000.3,985.5
+2020-01-01,1,GDP,461857.9,484602
+2020-01-01,1.1,Total consumption,212965.3,214860.8
+2020-01-01,1.1.1,Private consumption,156638.6,155787.1
+2020-01-01,1.1.2,Government consumption,55794.5,59073.7
+2020-01-01,1.2,Gross capital formation,110785.6,111121.9
+2020-01-01,1.2.1,Gross fixed capital formation,102372.3,101763.8
+2020-01-01,1.2.2,Changes in inventories,8185.7,9358.1
+2020-01-01,1.5,Net exports of goods and services,140122.6,151580.6
+2020-01-01,1.5.1,Exports of goods and services,874542.8,878001.8
+2020-01-01,1.5.1.1,Exports of goods,589293.8,574036.1
+2020-01-01,1.5.1.2,Exports of services,284491.9,303965.7
+2020-01-01,1.5.2,Imports of goods and services,734420.2,726421.2
+2020-01-01,1.5.2.1,Imports of goods,455044.4,433322.5
+2020-01-01,1.5.2.2,Imports of services,279103,293098.7
+2020-01-01,1.6,Statistical discrepancy,-3190.7,7038.6
+2021-01-01,1,GDP,508695.3,592625
+2021-01-01,1.1,Total consumption,227266.8,232978.3
+2021-01-01,1.1.1,Private consumption,168732.3,170558.9
+2021-01-01,1.1.2,Government consumption,58062.1,62419.4
+2021-01-01,1.2,Gross capital formation,136503,142928
+2021-01-01,1.2.1,Gross fixed capital formation,126378.1,130841.1
+2021-01-01,1.2.2,Changes in inventories,9884.4,12086.9
+2021-01-01,1.5,Net exports of goods and services,152243.5,212072.9
+2021-01-01,1.5.1,Exports of goods and services,948068.7,1073595.3
+2021-01-01,1.5.1.1,Exports of goods,646239.3,687394.4
+2021-01-01,1.5.1.2,Exports of services,301662.1,386200.9
+2021-01-01,1.5.2,Imports of goods and services,795825.2,861522.4
+2021-01-01,1.5.2.1,Imports of goods,523268.7,526344.4
+2021-01-01,1.5.2.2,Imports of services,275073.8,335178
+2021-01-01,1.6,Statistical discrepancy,-8261.2,4645.8
+2022-01-01,1,GDP,529095.4,708983
+2022-01-01,1.1,Total consumption,242649,263940.6
+2022-01-01,1.1.1,Private consumption,185880,199217.9
+2022-01-01,1.1.2,Government consumption,56606.8,64722.7
+2022-01-01,1.2,Gross capital formation,137506.6,155119.8
+2022-01-01,1.2.1,Gross fixed capital formation,129158.6,144199.8
+2022-01-01,1.2.2,Changes in inventories,8371.2,10920
+2022-01-01,1.5,Net exports of goods and services,153096.6,281993.7
+2022-01-01,1.5.1,Exports of goods and services,998333.5,1311694.1
+2022-01-01,1.5.1.1,Exports of goods,690898.6,838790.6
+2022-01-01,1.5.1.2,Exports of services,309017.5,472903.5
+2022-01-01,1.5.2,Imports of goods and services,845237,1029700.4
+2022-01-01,1.5.2.1,Imports of goods,554171.7,616201.2
+2022-01-01,1.5.2.2,Imports of services,293462.1,413499.2
+2022-01-01,1.6,Statistical discrepancy,-5664.1,7928.9
+2023-01-01,1,GDP,536768.7,686398
+2023-01-01,1.1,Total consumption,250115.3,283861.5
+2023-01-01,1.1.1,Private consumption,192770.8,216305.4
+2023-01-01,1.1.2,Government consumption,57250.6,67556
+2023-01-01,1.2,Gross capital formation,122103.9,145039.8
+2023-01-01,1.2.1,Gross fixed capital formation,128126.7,150136
+2023-01-01,1.2.2,Changes in inventories,-4222.5,-5096.2
+2023-01-01,1.5,Net exports of goods and services,162594.9,255057.3
+2023-01-01,1.5.1,Exports of goods and services,1042334.4,1238468
+2023-01-01,1.5.1.1,Exports of goods,679383.6,767158.7
+2023-01-01,1.5.1.2,Exports of services,355929.7,471309.3
+2023-01-01,1.5.2,Imports of goods and services,879739.5,983410.7
+2023-01-01,1.5.2.1,Imports of goods,510256.2,550820.1
+2023-01-01,1.5.2.2,Imports of services,357948.2,432590.6
+2023-01-01,1.6,Statistical discrepancy,-2968.4,2439.5
+2024-01-01,1,GDP,565451,765497.5
+2024-01-01,1.1,Total consumption,265812.9,311844.2
+2024-01-01,1.1.1,Private consumption,203878.8,234887.4
+2024-01-01,1.1.2,Government consumption,61785.7,76956.9
+2024-01-01,1.2,Gross capital formation,139729.8,167254.2
+2024-01-01,1.2.1,Gross fixed capital formation,136136.4,161041.2
+2024-01-01,1.2.2,Changes in inventories,5193.1,6213
+2024-01-01,1.5,Net exports of goods and services,162238.5,275673.5
+2024-01-01,1.5.1,Exports of goods and services,1101301,1336986.2
+2024-01-01,1.5.1.1,Exports of goods,731954.1,803253
+2024-01-01,1.5.1.2,Exports of services,364010.1,533733.2
+2024-01-01,1.5.2,Imports of goods and services,939062.5,1061312.7
+2024-01-01,1.5.2.1,Imports of goods,558791.3,573673.2
+2024-01-01,1.5.2.2,Imports of services,369466.6,487639.5
+2024-01-01,1.6,Statistical discrepancy,-7824.9,10725.6
+2025-01-01,1,GDP,593869.9,789529.2
+2025-01-01,1.1,Total consumption,274726.2,326396.7
+2025-01-01,1.1.1,Private consumption,211793.4,245455.8
+2025-01-01,1.1.2,Government consumption,62860.4,80940.9
+2025-01-01,1.2,Gross capital formation,145492.2,177536.9
+2025-01-01,1.2.1,Gross fixed capital formation,144505,174363.9
+2025-01-01,1.2.2,Changes in inventories,2689,3173
+2025-01-01,1.5,Net exports of goods and services,169686.1,279469.2
+2025-01-01,1.5.1,Exports of goods and services,1220096.5,1404189.4
+2025-01-01,1.5.1.1,Exports of goods,811230.3,851991.3
+2025-01-01,1.5.1.2,Exports of services,403034.6,552198.1
+2025-01-01,1.5.2,Imports of goods and services,1050410.4,1124720.2
+2025-01-01,1.5.2.1,Imports of goods,629455.1,621625.1
+2025-01-01,1.5.2.2,Imports of services,409848.3,503095.1
+2025-01-01,1.6,Statistical discrepancy,-6543.7,6126.3
