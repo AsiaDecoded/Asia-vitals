@@ -280,9 +280,9 @@ dash.calc('gdp_table_4q', {
       { key: 'v', color: RED, rows: main, dots: true },
       { key: 'trend', color: RED, dash: '6 3', rows: trendOf(main, s.Y + H) },
       { key: 'a', color: NAVY, rows: path(s.a) },
-      { key: 'up', color: BLUE, rows: path(s.a + band) },
-      { key: 'dn', color: GREY, rows: path(s.a - band) },
-      { key: 'cus', color: YELLOW, rows: cx == null ? null : path(s.a + cx / 100), suffix: cx == null ? '' : ` ${ppt(cx)}` },
+      { key: 'up', color: GREEN, rows: path(s.a + band) },
+      { key: 'dn', color: YELLOW, rows: path(s.a - band) },
+      { key: 'cus', color: BLUE, rows: cx == null ? null : path(s.a + cx / 100), suffix: cx == null ? '' : ` ${ppt(cx)}` },
     ];
     const series = all.filter((x) => on[x.key] && x.rows).map((x) => ({ key: x.key, name: scenName(x.key, x.key) + (x.suffix || ''), color: x.color, dash: x.dash, dec: 1, nodots: !x.dots, rows: x.rows }));
     const u = document.getElementById('g-scen-unit'); if (u) u.style.visibility = 'hidden';
