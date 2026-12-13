@@ -88,7 +88,7 @@ dash.calc('gdp_latest', {
 
 dash.calc('components_latest', {
   title: 'GDP by industry and expenditure, latest quarter',
-  description: 'The industry rows (17 categories, gross value added, taxes less subsidies; src id_gdp_industry), then every expenditure row (src id_gdp), latest quarter; latest = real y/y, or share of nominal GDP for change in inventories and statistical discrepancy: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated; for inventories and the discrepancy, which have no published contribution, the change in the 2010-price level over a year divided by GDP a year earlier).',
+  description: 'The industry rows (17 categories, gross value added, taxes less subsidies; src id_gdp_industry), then every expenditure row (src id_gdp), latest quarter; latest = real y/y, or share of nominal GDP for change in inventories and statistical discrepancy: real level in Rp trillion (Rp billion ÷ 1,000, one decimal), the published rates and contributions, the published share of nominal GDP and its 4-quarter moving average (share_4q, calculated), the 5-year CAGR of the real level summed over the latest 4 quarters against the same quarters five years earlier (cagr5, calculated; none for inventories and the discrepancy), and the 4-quarter moving average of the published contribution to GDP y/y (contrib_4q, calculated; for inventories and the discrepancy, which have no published contribution, the change in the 2010-price level over a year divided by GDP a year earlier).',
   inputs: ['id_gdp', 'id_gdp_industry'],
   fn: (id_gdp, id_gdp_industry) => {
     const last = id_gdp.reduce((m, r) => (r.date > m ? r.date : m), '');
@@ -102,6 +102,17 @@ dash.calc('components_latest', {
     const yb = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
     const cc4 = (code) => { const v = q4.map((d) => { const a = lvl.get(`${code}|${d}`), b = lvl.get(`${code}|${yb(d)}`), g = lvl.get(`800|${yb(d)}`);
       return a == null || b == null || !g ? null : ((a - b) / g) * 100; }); return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0) / 4; };
+    // 5-year CAGR (calculated): real level (2010 prices) summed over the latest 4 quarters against the same 4 quarters
+    // five years earlier, ((latest / earlier)^(1/5) - 1) x 100; none for inventories and the discrepancy
+    const y5 = (d) => `${+d.slice(0, 4) - 5}${d.slice(4)}`;
+    const cagr5 = (code, D = id_gdp) => {
+      if (['500', '790'].includes(String(code))) return null;
+      const L = new Map(D.filter((r) => String(r.code) === String(code) && r.real_level !== '').map((r) => [r.date, Number(r.real_level)]));
+      const a = q4.map((d) => L.get(d)), b = q4.map((d) => L.get(y5(d)));
+      if (a.concat(b).some((x) => x == null)) return null;
+      const sa = a.reduce((x, y) => x + y, 0), sb = b.reduce((x, y) => x + y, 0);
+      return sb > 0 && sa > 0 ? (Math.pow(sa / sb, 1 / 5) - 1) * 100 : null;
+    };
     const ma4 = (code, f = 'share_nominal', D = id_gdp) => { const v = q4.map((d) => D.find((r) => r.date === d && r.code === code)).map((r) => (r ? n(r[f]) : null));
       return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0) / 4; };
     // GDP by industry first (the 17 categories, gross value added, taxes less subsidies on products; BPS order; its
@@ -109,7 +120,7 @@ dash.calc('components_latest', {
     const ind = id_gdp_industry.filter((r) => r.date === last && Number(r.level) === 1).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
       component: r.component, code: Number(r.code), level: 1, date: r.date, src: 'id_gdp_industry',
       real_yoy: n(r.real_yoy), share_nominal: n(r.share_nominal), share_4q: ma4(r.code, 'share_nominal', id_gdp_industry),
-      contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy', id_gdp_industry), latest: n(r.real_yoy),
+      contrib_yoy: n(r.contrib_yoy), contrib_4q: ma4(r.code, 'contrib_yoy', id_gdp_industry), latest: n(r.real_yoy), cagr5: cagr5(r.code, id_gdp_industry),
     }));
     return ind.concat(id_gdp.filter((r) => r.date === last).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
       component: r.component, code: Number(r.code), level: Number(r.level), date: r.date, src: 'id_gdp',
@@ -118,6 +129,7 @@ dash.calc('components_latest', {
       share_nominal: n(r.share_nominal), share_4q: ma4(r.code), contrib_yoy: n(r.contrib_yoy), contrib_4q: ['500', '790'].includes(String(r.code)) ? cc4(Number(r.code)) : ma4(r.code, 'contrib_yoy'),
       // the table's "Latest" column: real y/y, or the share of nominal GDP for inventories and the discrepancy
       latest: ['500', '790'].includes(String(r.code)) ? n(r.share_nominal) : n(r.real_yoy),
+      cagr5: cagr5(r.code),
     })));
   },
 });
@@ -586,7 +598,7 @@ dash.calc('components_latest', {
 
   // Table titles' quarter and the tables' rows
   J.drawing('g-table-q', (el) => { const C = dash.data('components_latest'); el.textContent = C.status === 'ok' && C.data.length ? qlab(C.data[0].date).split(' ')[0] : ''; });
-  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'latest', 'rng', 'share_4q', 'contrib_4q'],
+  J.drawing('g-comp-table', () => table('g-comp-table', 'components_latest', ['component', 'spark', 'latest', 'contrib_4q', 'share_4q', 'cagr5', 'rng'],
     (r) => (r.code === 800 ? 'gdp' : r.src === 'id_gdp_industry' ? '' : r.level >= 2 ? 'sub' + (r.level === 3 ? ' sub2' : '') : '')));
 
   J.drawing('g-growth-chart', growthChart);
