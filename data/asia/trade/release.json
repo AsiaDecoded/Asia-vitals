@@ -1,9 +1,9 @@
 {
- "code": "R2e0f2585df",
+ "code": "R0be4be2728",
  "label": "453 of 627 CEIC series filled",
  "source": "core.asia_trade",
- "processed_at": "2026-12-13T05:07:43Z",
- "rows": 238486,
+ "processed_at": "2026-12-13T13:58:58Z",
+ "rows": 238505,
  "warnings": [],
  "history": [
   {
@@ -197,6 +197,10 @@
   {
    "code": "R2e0f2585df",
    "processed_at": "2026-12-13T05:07:43Z"
+  },
+  {
+   "code": "R0be4be2728",
+   "processed_at": "2026-12-13T13:58:58Z"
   }
  ]
 }
