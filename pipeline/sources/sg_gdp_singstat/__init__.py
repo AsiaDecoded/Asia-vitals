@@ -24,6 +24,10 @@ data/sg/gdp/sg_gdp_annual.csv, annual GDP and GDP per capita from 1960, one row 
   pc_real / pc_real_usd   per capita GDP in chained 2015 dollars, S$ and US$ (M015891 rows 1 and 2)
   pc_nominal / pc_usd     per capita GDP at current prices, S$ and US$ (M015121 rows 2 and 92)
 
+data/sg/gdp/sg_gdp_ind_annual.csv, annual GDP by broad industry from 1960 (date YYYY-01-01, component: GDP, goods, services,
+  dwellings, taxes): real_level (chained 2015 dollars, M015721), nominal_level (current prices, M015731), contrib
+  (contribution to real GDP growth, ppt, M015741, from 1961)
+
 SingStat does not publish nominal q/q, deflator growth rates or q/q contributions; they are left out rather
 than calculated. The release code is the date SingStat last updated the tables (G<yyyy-mm-dd>), so a revision to
 the same quarter (advance estimate, then the full release) gets a new code.
@@ -56,6 +60,9 @@ ANNUAL = {  # field: (table, seriesNo)
     "pc_real": ("M015891", "1"), "pc_real_usd": ("M015891", "2"), "pc_nominal": ("M015121", "2"), "pc_usd": ("M015121", "92"),
 }
 ANN_COLS = ["date"] + list(ANNUAL)
+ANN_IND = {"real_level": "M015721", "nominal_level": "M015731", "contrib": "M015741"}
+ANN_IND_ROWS = {"gdp": "GDP", "goods producing industries": "goods", "services producing industries": "services",
+                "ownership of dwellings": "dwellings", "taxes on products": "taxes"}
 EXPEND = {"real_level_orig": "M014811", "real_level": "M014812", "nominal_level_orig": "M014871", "deflator_index": "M015111"}
 IND_COLS = ["date", "component", "series_no", "order", "depth", "real_level", "nominal_level", "real_level_orig",
             "nominal_level_orig", "real_qoq", "real_qoq_ann", "real_yoy", "nominal_yoy", "contrib_yoy", "deflator_index"]
@@ -132,7 +139,7 @@ def _num(v):
 def update(from_dir=None, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()})
+    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()))
     if from_dir:
         raw = _load(tables, from_dir)
         metas = {t: raw[t]["meta"] for t in tables}
@@ -212,8 +219,38 @@ def update(from_dir=None, **_):
         a = ann[y]
         if a.get("gdp_nominal") and a.get("gdp_usd") and not 0.2 < a["gdp_nominal"] / a["gdp_usd"] < 4:
             errors.append(f"annual {y}: S$ / US$ GDP ratio {a['gdp_nominal'] / a['gdp_usd']:.2f}")
+    # ---- annual broad industries
+    aind = {}
+    for f, t in ANN_IND.items():
+        for r in raw[t]["rows"]:
+            txt = (r.get("rowText") or "").lower().replace("add: ", "").strip()
+            key = "GDP" if txt.startswith("gdp") else ANN_IND_ROWS.get(txt)
+            if not key:
+                continue
+            for c in r["columns"]:
+                try:
+                    v = float(str(c["value"]).replace(",", ""))
+                except (TypeError, ValueError):
+                    continue
+                if c["key"].isdigit():
+                    aind.setdefault((c["key"], key), {})[f] = v
+    ly = max((y for y, _ in aind), default="")
+    for key in ("GDP", "goods", "services", "dwellings", "taxes"):
+        got = aind.get((ly, key), {})
+        if set(got) != set(ANN_IND):
+            errors.append(f"annual industry {key} {ly}: has {sorted(got)}")
+    for (y, key), a in aind.items():
+        if key == "GDP" and "contrib" in a:
+            parts = sum(aind.get((y, k), {}).get("contrib", 0) for k in ("goods", "services", "dwellings", "taxes"))
+            if abs(parts - a["contrib"]) > 0.3:
+                errors.append(f"annual contributions {y}: parts {parts:.2f} vs GDP {a['contrib']:.2f}")
     if errors:
         raise CheckFailed(errors)
+    with open(OUT / "sg_gdp_ind_annual.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["date", "component"] + list(ANN_IND))
+        for (y, key) in sorted(aind):
+            w.writerow([f"{y}-01-01", key] + ["" if aind[(y, key)].get(c) is None else _num(aind[(y, key)][c]) for c in ANN_IND])
     with open(OUT / "sg_gdp_annual.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(ANN_COLS)

@@ -4,6 +4,7 @@
 // Titles, labels and table rows are in index.html (pencil editor); colours are in each chart's code.
 window.JG_SETTINGS = {
   // GDP tab
+  'g-scen': { start: '1996-01-01', base: 1996, horizon: 5, band: 1 },   // base: year indexed to 100; horizon: years ahead; band: ppt for the +/- lines
   'g-gdplv': { start: '1960-01-01' },
   'g-gdppc': { start: '1960-01-01', view: 'level' },
   'g-gdppc-cur': { view: 'sgd' },
@@ -11,7 +12,7 @@ window.JG_SETTINGS = {
   'g-orig': { start: '1995-01-01', view: 'real' },
   'g-levels': { start: '1995-01-01', view: 'real' },
   'g-defl': { start: '1995-01-01' },
-  'g-contrib': { start: '1995-01-01', view: 'broad' },
+  'g-contrib': { start: '2005-01-01', view: 'A', show: 'G' },
   // Inflation tab
   'ppi-cpi': { start: '2016-01-01' },
   'cpi-measures': { start: '2016-01-01' },

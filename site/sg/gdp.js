@@ -65,16 +65,19 @@ dash.calc('expenditure_latest', {
 
   // one pass over sg_gdp (J.memo caches by dataset): GDP series by field (g) and contributions to real y/y by industry (c), [{date, v}]
   const M = () => J.memo('sg_gdp', (d) => {
-    const g = {}, c = {};
+    const g = {}, c = {}, b = {};
+    const BROAD = ['GDP', 'Goods producing industries', 'Services producing industries', 'Ownership of dwellings', 'Taxes on products'];
     d.forEach((r) => {
+      if (BROAD.includes(r.component)) ['real_yoy', 'real_level_orig', 'nominal_level_orig', 'contrib_yoy'].forEach((k) => { const v = J.num(r[k]); if (v == null) return; const o = (b[r.component] = b[r.component] || {}); (o[k] = o[k] || []).push({ date: r.date, v }); });
       if (r.component === 'GDP') Object.keys(r).forEach((k) => { const v = J.num(r[k]); if (v == null || ['order', 'depth'].includes(k)) return; (g[k] = g[k] || []).push({ date: r.date, v }); });
       const v = J.num(r.contrib_yoy); if (v != null) (c[r.component] = c[r.component] || []).push({ date: r.date, v });
     });
-    [g, c].forEach((o) => Object.values(o).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
+    [g, c].concat(Object.values(b)).forEach((o) => Object.values(o).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
     // levels in S$ billion (the published S$ million divided by 1,000) so the axis labels fit
     ['real_level', 'nominal_level', 'real_level_orig', 'nominal_level_orig'].forEach((k) => { g[`${k}_bn`] = (g[k] || []).map((r) => ({ date: r.date, v: r.v / 1000 })); });
-    return { g, c };
+    return { g, c, b };
   });
+  const B = () => { const m = M(); return m && m !== 'bad' ? m.b : m; };
   const G = () => { const m = M(); return m && m !== 'bad' ? m.g : m; };
   const C = () => { const m = M(); return m && m !== 'bad' ? m.c : m; };
 
@@ -165,26 +168,6 @@ dash.calc('expenditure_latest', {
       { key: 'v', name: 'Deflator', color: NAVY, rows: ix },
       { key: 'y', name: 'y/y (RHS)', color: RED, right: true, suf: '%', rows: yoy }] });
   });
-  // Chart 7: SingStat's published contributions to real GDP y/y by industry (stacked) and real GDP y/y (line)
-  const SETS = {
-    broad: [['Goods producing industries', 'Goods', BLUE], ['Services producing industries', 'Services', YELLOW], ['Ownership of dwellings', 'Dwellings', GREEN], ['Taxes on products', 'Taxes', GREY]],
-    goods: [['Manufacturing', 'Manufacturing', BLUE], ['Construction', 'Construction', NAVY], ['Utilities', 'Utilities', PURPLE], ['Other goods industries', 'Other goods', LGREY],
-      ['Services producing industries', 'Services', YELLOW], ['Ownership of dwellings', 'Dwellings', GREEN], ['Taxes on products', 'Taxes', GREY]],
-    services: [['Goods producing industries', 'Goods', BLUE], ['Wholesale & retail trade', 'Wholesale & retail', YELLOW], ['Transportation & storage', 'Transport', NAVY],
-      ['Accommodation & food services', 'Accomm. & food', LRED], ['Information & communications', 'Info & comms', PURPLE], ['Finance & insurance', 'Finance', GREEN],
-      ['Real estate, professional services and administrative & support services', 'Real estate & business', LGREY], ['Other services industries', 'Other services', DBLUE],
-      ['Ownership of dwellings', 'Dwellings', GREY], ['Taxes on products', 'Taxes', MGREY]],
-  };
-  J.seg('g-contrib', 'g-contrib');
-  J.drawing('g-contrib-chart', () => {
-    const c = C(), g = G(); if (!J.ready('g-contrib', c, g)) return;
-    const set = SETS[J.state['g-contrib']] || SETS.broad;
-    const d0 = (c[set[0][0]] || [{ date: '9999' }])[0].date;
-    J.chart('g-contrib', { unit: 'ppt', q: true, zero: true, aria: 'Contributions to real GDP growth, y/y', series:
-      [{ key: 'gdp', name: 'Real GDP, y/y', color: RED, suf: '%', top: true, rows: (g.real_yoy || []).filter((r) => r.date >= d0) }]
-        .concat(set.slice().reverse().map(([k, n, col], i) => ({ key: k, name: n, color: col, bar: true, z: set.length - i, dec: 1, suf: 'ppt', rows: c[k] || [] }))) });
-  });
-
   // Tables 1 and 2: rows and labels in index.html (<tr data-k="series_no">); this fills the cells and the quarter
   const fill = (calc, tid, fmt) => {
     const tbl = document.getElementById(tid); if (!tbl) return;
@@ -211,10 +194,10 @@ dash.calc('expenditure_latest', {
     Object.values(o).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1)));
     return o;
   });
-  function trendOf(main) {
+  function trendOf(main, to) {
     const at = (y) => main.find((r) => r.date.startsWith(String(y)));
     const b0 = at(2014), b1 = at(2019); if (!b0 || !b1) return null;
-    const g = Math.pow(b1.v / b0.v, 1 / 5), last = +main[main.length - 1].date.slice(0, 4);
+    const g = Math.pow(b1.v / b0.v, 1 / 5), last = to || +main[main.length - 1].date.slice(0, 4);
     const rows = []; for (let y = 2019; y <= last; y++) rows.push({ date: `${y}-01-01`, v: b1.v * Math.pow(g, y - 2019) });
     return rows;
   }
@@ -309,4 +292,106 @@ dash.calc('expenditure_latest', {
       aria: `Singapore GDP per capita, ${usd ? 'US$' : 'S$'}, ${chg ? 'annual change' : 'level'}`, series });
     trendLabel('g-gdppc', 'g-gdppc-trendlbl', !!tr && !(J.state.extOff[`g-gdppc-l`] || {}).real);
   });
+  // Chart 5, GDP by broad industry: goods producing, services producing, ownership of dwellings, taxes on products.
+  // Growth: real y/y, quarterly as published (M015631), annual from the chained annual levels (M015721; calculated, with a
+  // YTD point from the quarterly levels, not seasonally adjusted). Shares: % of nominal GDP (calculated; M015651 quarterly,
+  // M015731 annual, YTD from the quarters). Contribution: SingStat's published contributions to real GDP growth (M015671
+  // quarterly, M015741 annual): the levels are chained, so the parts are not added up here; no YTD for that reason.
+  const AI = () => J.memo('sg_gdp_ind_annual', (d) => {
+    const o = {};
+    d.forEach((r) => ['real_level', 'nominal_level', 'contrib'].forEach((k) => { const v = J.num(r[k]); if (v == null) return; const c = (o[r.component] = o[r.component] || {}); (c[k] = c[k] || []).push({ date: String(r.date).slice(0, 10), v }); }));
+    Object.values(o).forEach((c) => Object.values(c).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
+    return o;
+  });
+  const BPARTS = [['goods', 'Goods producing industries', 'Goods', BLUE], ['services', 'Services producing industries', 'Services', YELLOW],
+    ['dwellings', 'Ownership of dwellings', 'Dwellings', GREEN], ['taxes', 'Taxes on products', 'Taxes', GREY]];
+  { const el = document.getElementById('g-contrib-vseg');
+    if (el) {
+      const btns = Array.from(el.querySelectorAll('button'));
+      J.state['g-contribV'] = J.setting('g-contrib', 'show', (btns.find((x) => x.getAttribute('aria-pressed') === 'true') || btns[0]).dataset.v);
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === J.state['g-contribV'])));
+      el.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; J.state['g-contribV'] = x.dataset.v; btns.forEach((y) => y.setAttribute('aria-pressed', String(y === x))); dash.draw('g-contrib-chart'); });
+    } }
+  J.seg('g-contrib', 'g-contrib');
+  J.drawing('g-contrib-chart', () => {
+    const view = J.state['g-contribV'] || 'G', An = J.state['g-contrib'] === 'A', b = B(), ai = AI();
+    if (!J.ready('g-contrib', b, ai)) return;
+    J.state.annual['g-contrib'] = An;
+    const qv = (comp, f) => ((b[comp] || {})[f] || []);
+    const av = (key, f) => ((ai[key] || {})[f] || []);
+    const shareRows = (num, den) => { const m = new Map(den.map((r) => [r.date, r.v])); return num.filter((r) => m.get(r.date)).map((r) => ({ date: r.date, v: (r.v / m.get(r.date)) * 100 })); };
+    // annual rows for a part (or GDP): key = file key, comp = sg_gdp component name
+    const annRows = (key, comp) => {
+      if (view === 'C') return av(key, 'contrib');
+      if (view === 'S') {
+        const rows = shareRows(av(key, 'nominal_level'), av('GDP', 'nominal_level'));
+        const y = ytdQ(rows, () => { const s2 = (c, prev) => { const g = qv(c, 'nominal_level_orig'), Y = +((G().real_level_orig || []).slice(-1)[0] || { date: '0' }).date.slice(0, 4), n = (+((G().real_level_orig || []).slice(-1)[0] || { date: '0000-00' }).date.slice(5, 7) + 2) / 3; const v = g.filter((r) => +r.date.slice(0, 4) === (prev ? Y - 1 : Y) && +r.date.slice(5, 7) <= 3 * n); return v.length === n ? d3.sum(v, (r) => r.v) : null; }; const a = s2(comp), t = s2('GDP'); return a != null && t ? (a / t) * 100 : null; });
+        if (y) rows.push(y);
+        return rows;
+      }
+      const rows = annChange(av(key, 'real_level'));
+      const y = ytdQ(rows, () => { const s2 = (c, prev) => { const g = qv(c, 'real_level_orig'), last = (G().real_level_orig || []).slice(-1)[0], Y = +last.date.slice(0, 4), n = (+last.date.slice(5, 7) + 2) / 3; const v = g.filter((r) => +r.date.slice(0, 4) === (prev ? Y - 1 : Y) && +r.date.slice(5, 7) <= 3 * n); return v.length === n ? d3.sum(v, (r) => r.v) : null; }; return pct(s2(comp), s2(comp, true)); });
+      if (y) rows.push(y);
+      return rows;
+    };
+    const qRows = (comp) => (view === 'C' ? qv(comp, 'contrib_yoy') : view === 'S' ? shareRows(qv(comp, 'nominal_level_orig'), qv('GDP', 'nominal_level_orig')) : qv(comp, 'real_yoy'));
+    const rows = (key, comp) => (An ? annRows(key, comp) : qRows(comp));
+    const gdpLine = An ? (view === 'C' ? av('GDP', 'contrib') : annRows('GDP', 'GDP')) : qv('GDP', 'real_yoy');
+    const aria = `Singapore GDP by broad industry, ${view === 'S' ? 'shares of nominal GDP' : view === 'C' ? 'contributions to real growth' : 'real growth'}, ${An ? 'annual' : 'quarterly'}`;
+    if (view === 'S') {
+      J.chart('g-contrib', { off: `g-contrib-S${An ? 'A' : 'Q'}`, unit: '% of GDP', cap: 100, q: !An, a: An, aria,
+        series: BPARTS.slice().reverse().map(([k, c, name, color], i) => ({ key: k, name, color, bar: true, z: BPARTS.length - 1 - i, suf: '%', rows: rows(k, c) })) });
+    } else if (view === 'C') {
+      const d0 = (qv('Goods producing industries', 'contrib_yoy')[0] || { date: '9999' }).date;
+      J.chart('g-contrib', { off: `g-contrib-C${An ? 'A' : 'Q'}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
+        series: [{ key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: An ? gdpLine : gdpLine.filter((r) => r.date >= d0) }]
+          .concat(BPARTS.slice().reverse().map(([k, c, name, color], i) => ({ key: k, name, color, bar: true, z: BPARTS.length - 1 - i, suf: ' ppt', rows: rows(k, c) }))) });
+    } else {
+      J.chart('g-contrib', { off: `g-contrib-G${An ? 'A' : 'Q'}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
+        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }]
+          .concat(BPARTS.map(([k, c, name, color]) => ({ key: k, name, color, suf: '%', rows: rows(k, c) }))) });
+    }
+  });
+
+  // Chart 8, real GDP scenarios (calculated), on the Malaysia page's model: from the last year of SingStat's annual real
+  // GDP (M015721), five years at the CAGR of the last five years, that CAGR +/- 1ppt, and a typed alternative; with the
+  // pre-Covid trend to the same year. Indexed, 1996 = 100 (settings.js 'g-scen': base, horizon, band). The series are
+  // chosen in the card's drop-down; their names, the unit and the custom box are the page's words, read here.
+  const scenBase = () => {
+    const a = A(); if (!a || a === 'bad') return null;
+    const m = a.gdp_real || []; if (!m.length) return null;
+    const z = m[m.length - 1], Y = +z.date.slice(0, 4), b = m.find((r) => +r.date.slice(0, 4) === Y - 5);
+    return b ? { m, z, Y, a: Math.pow(z.v / b.v, 1 / 5) - 1 } : null;
+  };
+  const scenOn = () => { const on = {}; document.querySelectorAll('#g-scen-dd input[data-k]').forEach((c) => { on[c.dataset.k] = c.checked; }); return on; };
+  const scenName = (k, d) => { const c = document.querySelector(`#g-scen-dd input[data-k="${k}"]`), t = c && c.parentElement ? c.parentElement.textContent.trim() : ''; return t || d; };
+  const scenX = () => { const el = document.getElementById('g-scen-x'), v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : null; };
+  document.querySelectorAll('#g-scen-x').forEach((el) => el.addEventListener('input', () => { document.querySelectorAll('#g-scen-dd input[data-k="cus"]').forEach((c) => { c.checked = true; }); dash.draw('g-scen-chart'); }));
+  document.querySelectorAll('#g-scen-dd input[data-k]').forEach((el) => el.addEventListener('change', () => dash.draw('g-scen-chart')));
+  { const dd = document.getElementById('g-scen-dd'); if (dd) document.addEventListener('click', (e) => { if (dd.hasAttribute('open') && !dd.contains(e.target)) dd.removeAttribute('open'); }); }
+  J.drawing('g-scen-chart', () => {
+    const a = A(); if (!J.ready('g-scen', a)) return;
+    J.state.annual['g-scen'] = true;
+    const s = scenBase(); if (!s) return;
+    const H = J.setting('g-scen', 'horizon', 5), band = J.setting('g-scen', 'band', 1) / 100, on = scenOn(), cx = scenX();
+    const by = String(J.setting('g-scen', 'base', 1996)), b0 = s.m.find((r) => r.date.startsWith(by));
+    const k = b0 ? 100 / b0.v : 1 / 1000;
+    const main = s.m.map((r) => ({ date: r.date, v: r.v * k }));
+    const last = main[main.length - 1];
+    const path = (g) => [{ date: last.date, v: last.v }].concat(d3.range(1, H + 1).map((i) => ({ date: `${s.Y + i}-01-01`, v: last.v * Math.pow(1 + g, i), f: true, t: `${s.Y + i}F` })));
+    const ppt = (v) => `${v < 0 ? '-' : '+'}${d3.format('.1f')(Math.abs(v))}ppt`;
+    const all = [
+      { key: 'v', color: RED, rows: main, dots: true },
+      { key: 'trend', color: RED, dash: '6 3', rows: trendOf(main, s.Y + H) },
+      { key: 'a', color: GREEN, rows: path(s.a) },          // colours: her choice, 14 Dec 2026
+      { key: 'up', color: NAVY, rows: path(s.a + band) },
+      { key: 'dn', color: YELLOW, rows: path(s.a - band) },
+      { key: 'cus', color: BLUE, rows: cx == null ? null : path(s.a + cx / 100), suffix: cx == null ? '' : ` ${ppt(cx)}` },
+    ];
+    const series = all.filter((x) => on[x.key] && x.rows).map((x) => ({ key: x.key, name: scenName(x.key, x.key) + (x.suffix || ''), color: x.color, dash: x.dash, dec: 1, nodots: !x.dots, rows: x.rows }));
+    const u = document.getElementById('g-scen-unit'); if (u) u.style.visibility = 'hidden';
+    J.chart('g-scen', { unit: u ? u.textContent.trim() : '', a: true, fmark: true, plain: true, aria: 'Singapore real GDP and scenarios for the next five years', series });
+  });
+  J.drawing('g-scen-cagr', (el) => { const s = scenBase(); el.textContent = s ? `${d3.format('.1f')(s.a * 100)}%` : '—'; });
+
 })();
