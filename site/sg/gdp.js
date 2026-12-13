@@ -383,8 +383,8 @@ dash.calc('expenditure_latest', {
     const all = [
       { key: 'v', color: RED, rows: main, dots: true },
       { key: 'trend', color: RED, dash: '6 3', rows: trendOf(main, s.Y + H) },
-      { key: 'a', color: GREEN, rows: path(s.a) },          // colours: her choice, 14 Dec 2026
-      { key: 'up', color: NAVY, rows: path(s.a + band) },
+      { key: 'a', color: NAVY, rows: path(s.a) },           // colours as on the Malaysia chart (her request, 14 Dec 2026)
+      { key: 'up', color: GREEN, rows: path(s.a + band) },
       { key: 'dn', color: YELLOW, rows: path(s.a - band) },
       { key: 'cus', color: BLUE, rows: cx == null ? null : path(s.a + cx / 100), suffix: cx == null ? '' : ` ${ppt(cx)}` },
     ];
