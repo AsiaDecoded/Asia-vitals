@@ -269,7 +269,10 @@ dash.calc('gdp_table_4q', {
     J.state.annual['g-scen'] = true;
     const s = scenBase(); if (!s) return;
     const H = J.setting('g-scen', 'horizon', 5), band = J.setting('g-scen', 'band', 1) / 100, on = scenOn(), cx = scenX();
-    const main = s.m.map((r) => ({ date: r.date, v: r.gdp_real_level / 1000 }));
+    // indexed: real GDP in the base year (settings.js 'g-scen' base) = 100
+    const by = String(J.setting('g-scen', 'base', 1996)), b0 = s.m.find((r) => r.date.startsWith(by));
+    const k = b0 ? 100 / b0.gdp_real_level : 1 / 1000;
+    const main = s.m.map((r) => ({ date: r.date, v: r.gdp_real_level * k }));
     const last = main[main.length - 1];
     const path = (g) => [{ date: last.date, v: last.v }].concat(d3.range(1, H + 1).map((i) => ({ date: `${s.Y + i}-01-01`, v: last.v * Math.pow(1 + g, i), f: true, t: `${s.Y + i}F` })));
     const ppt = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${d3.format('.1f')(Math.abs(v))} ppt`;
@@ -281,7 +284,7 @@ dash.calc('gdp_table_4q', {
       { key: 'dn', color: GREY, rows: path(s.a - band) },
       { key: 'cus', color: YELLOW, rows: cx == null ? null : path(s.a + cx / 100), suffix: cx == null ? '' : ` ${ppt(cx)}` },
     ];
-    const series = all.filter((x) => on[x.key] && x.rows).map((x) => ({ key: x.key, name: scenName(x.key, x.key) + (x.suffix || ''), color: x.color, dash: x.dash, dec: 0, nodots: !x.dots, rows: x.rows }));
+    const series = all.filter((x) => on[x.key] && x.rows).map((x) => ({ key: x.key, name: scenName(x.key, x.key) + (x.suffix || ''), color: x.color, dash: x.dash, dec: 1, nodots: !x.dots, rows: x.rows }));
     const u = document.getElementById('g-scen-unit'); if (u) u.style.visibility = 'hidden';
     J.chart('g-scen', { unit: u ? u.textContent.trim() : '', a: true, fmark: true, plain: true, aria: 'Real GDP and scenarios for the next five years', series });
   });
