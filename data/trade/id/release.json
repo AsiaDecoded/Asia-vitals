@@ -4,7 +4,7 @@
  "latest_month": "2026-10-01",
  "source": "trade_id",
  "table": "BPS totals (id_trade_bps); BI SEKI V.11, V.20 partners; BPS WebAPI dataexim",
- "processed_at": "2026-12-11T06:14:59Z",
+ "processed_at": "2026-12-13T05:02:22Z",
  "rows": 7644,
  "warnings": [],
  "fetched": 6,
@@ -23,7 +23,7 @@
   },
   {
    "code": "T2026-10h45",
-   "processed_at": "2026-12-11T06:14:59Z"
+   "processed_at": "2026-12-13T05:02:22Z"
   }
  ]
 }
