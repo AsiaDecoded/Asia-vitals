@@ -254,24 +254,35 @@ dash.calc('gdp_table_4q', {
     const z = m[m.length - 1], Y = +z.date.slice(0, 4), b = m.find((r) => +r.date.slice(0, 4) === Y - 5);
     return b ? { m, z, Y, a: Math.pow(z.gdp_real_level / b.gdp_real_level, 1 / 5) - 1 } : null;
   };
-  const scenX = () => { const el = document.getElementById('g-scen-x'), v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : 0; };
+  // The series are chosen in the card's drop-down (<input type="checkbox" data-k> in index.html); their names, the
+  // unit and the custom box are the page's words, read here, so the pencil edits them. The +/- step for the two fixed
+  // alternatives is settings.js 'g-scen' band (ppt).
+  const scenOn = () => { const on = {}; document.querySelectorAll('#g-scen-dd input[data-k]').forEach((c) => { on[c.dataset.k] = c.checked; }); return on; };
+  const scenName = (k, d) => { const c = document.querySelector(`#g-scen-dd input[data-k="${k}"]`), t = c && c.parentElement ? c.parentElement.textContent.trim() : ''; return t || d; };
+  const scenX = () => { const el = document.getElementById('g-scen-x'), v = el ? parseFloat(el.value) : NaN; return Number.isFinite(v) ? v : null; };
   document.querySelectorAll('#g-scen-x').forEach((el) => el.addEventListener('input', () => dash.draw('g-scen-chart')));
-  J.drawing('g-scen-cagr', (el) => { const s = scenBase(); el.textContent = s ? `${d3.format('.1f')(s.a * 100)}%` : '\u2014'; });
+  document.querySelectorAll('#g-scen-dd input[data-k]').forEach((el) => el.addEventListener('change', () => dash.draw('g-scen-chart')));
+  J.drawing('g-scen-cagr', (el) => { const s = scenBase(); el.textContent = s ? `${d3.format('.1f')(s.a * 100)}%` : '—'; });
   J.drawing('g-scen-chart', () => {
     const l = L(); if (!J.ready('g-scen', l)) return;
     J.state.annual['g-scen'] = true;
     const s = scenBase(); if (!s) return;
-    const H = J.setting('g-scen', 'horizon', 5), x = scenX() / 100;
+    const H = J.setting('g-scen', 'horizon', 5), band = J.setting('g-scen', 'band', 1) / 100, on = scenOn(), cx = scenX();
     const main = s.m.map((r) => ({ date: r.date, v: r.gdp_real_level / 1000 }));
     const last = main[main.length - 1];
     const path = (g) => [{ date: last.date, v: last.v }].concat(d3.range(1, H + 1).map((i) => ({ date: `${s.Y + i}-01-01`, v: last.v * Math.pow(1 + g, i), f: true, t: `${s.Y + i}F` })));
-    const ppt = (v) => `${v > 0 ? '+' : '\u2212'}${d3.format('.1f')(Math.abs(v * 100))} ppt`;
-    const series = [{ key: 'v', name: 'Real GDP', color: RED, dec: 0, rows: main }];
-    const tr = trendOf(main, s.Y + H);
-    if (tr) series.push({ key: 'trend', name: 'Pre-Covid trend', color: RED, dash: '6 3', dec: 0, nodots: true, rows: tr });
-    series.push({ key: 'a', name: "Last 5 years' CAGR", color: NAVY, dec: 0, nodots: true, rows: path(s.a) });
-    if (x) series.push({ key: 'alt', name: `Last 5 years' CAGR ${ppt(x)}`, color: BLUE, dec: 0, nodots: true, rows: path(s.a + x) });
-    J.chart('g-scen', { unit: 'RM bn, 2015 prices', a: true, fmark: true, aria: 'Real GDP and scenarios for the next five years, RM bn', series });
+    const ppt = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${d3.format('.1f')(Math.abs(v))} ppt`;
+    const all = [
+      { key: 'v', color: RED, rows: main, dots: true },
+      { key: 'trend', color: RED, dash: '6 3', rows: trendOf(main, s.Y + H) },
+      { key: 'a', color: NAVY, rows: path(s.a) },
+      { key: 'up', color: BLUE, rows: path(s.a + band) },
+      { key: 'dn', color: GREY, rows: path(s.a - band) },
+      { key: 'cus', color: YELLOW, rows: cx == null ? null : path(s.a + cx / 100), suffix: cx == null ? '' : ` (${ppt(cx)})` },
+    ];
+    const series = all.filter((x) => on[x.key] && x.rows).map((x) => ({ key: x.key, name: scenName(x.key, x.key) + (x.suffix || ''), color: x.color, dash: x.dash, dec: 0, nodots: !x.dots, rows: x.rows }));
+    const u = document.getElementById('g-scen-unit'); if (u) u.style.visibility = 'hidden';
+    J.chart('g-scen', { unit: u ? u.textContent.trim() : '', a: true, fmark: true, plain: true, aria: 'Real GDP and scenarios for the next five years', series });
   });
 
   J.drawing('g-level-t', (el) => { el.textContent = J.state['g-level'] === 'real' ? 'real' : 'nominal'; });
