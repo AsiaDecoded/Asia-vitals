@@ -275,7 +275,7 @@ dash.calc('gdp_table_4q', {
     const main = s.m.map((r) => ({ date: r.date, v: r.gdp_real_level * k }));
     const last = main[main.length - 1];
     const path = (g) => [{ date: last.date, v: last.v }].concat(d3.range(1, H + 1).map((i) => ({ date: `${s.Y + i}-01-01`, v: last.v * Math.pow(1 + g, i), f: true, t: `${s.Y + i}F` })));
-    const ppt = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${d3.format('.1f')(Math.abs(v))} ppt`;
+    const ppt = (v) => `${v < 0 ? '-' : '+'}${d3.format('.1f')(Math.abs(v))}ppt`;   // as the legend's own '+1ppt'
     const all = [
       { key: 'v', color: RED, rows: main, dots: true },
       { key: 'trend', color: RED, dash: '6 3', rows: trendOf(main, s.Y + H) },

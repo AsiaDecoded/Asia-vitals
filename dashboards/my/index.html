@@ -117,33 +117,34 @@
     </section>
 
     <div class="jg-grid">
-<section class="jg-card ad-hasx" id="g-level">
-<div class="jg-cardhead ad-titlerow"><h2>Malaysia <span data-draw="g-level-t"></span> GDP level</h2><div class="ad-tr"><div class="jg-seg" id="g-level-seg" role="group" aria-label="View"><button data-f="real" aria-pressed="true">Real</button><button data-f="nominal" aria-pressed="false">Nominal</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-level-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="g-chartwrap"><div class="jg-chart" id="g-level-chart" data-source="my_gdp_gni_annual" data-draw="g-level-chart"></div><span class="g-lbl" id="g-level-trendlbl">Pre-Covid trend</span></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<section class="jg-card ad-hasx" id="g-growth">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia GDP growth</h2><div class="ad-tr"><div class="jg-seg" id="g-growth-seg" role="group" aria-label="View"><button data-f="Q" aria-pressed="true">Quarterly</button><button data-f="S" aria-pressed="false">q/q SA</button><button data-f="A" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-growth-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="g-growth-chart" data-source="my_gdp my_gdp_gni_annual" data-draw="g-growth-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
-<section class="jg-card ad-hasx" id="g-pc">
-<div class="jg-cardhead ad-titlerow"><h2>Malaysia <span data-draw="g-pc-t"></span> GDP per capita</h2><div class="ad-tr"><div class="jg-seg" id="g-pc-seg" role="group" aria-label="View"><button data-f="real" aria-pressed="true">Real</button><button data-f="nominal" aria-pressed="false">Nominal</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-pc-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="g-chartwrap"><div class="jg-chart" id="g-pc-chart" data-source="my_gdp_gni_annual" data-draw="g-pc-chart"></div><span class="g-lbl" id="g-pc-trendlbl">Pre-Covid trend</span></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<section class="jg-card ad-hasx" id="g-gni">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia real GDP and GNI growth</h2><div class="ad-tr"><div class="jg-seg" id="g-gni-seg" role="group" aria-label="View"><button data-f="gdp" aria-pressed="true">Total</button><button data-f="pc" aria-pressed="false">Per capita</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-gni-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="g-gni-chart" data-source="my_gdp_gni_annual" data-draw="g-gni-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
     </div>
 
-    <section class="jg-card ad-hasx" id="g-scen">
-<div class="jg-cardhead ad-titlerow"><h2>Malaysia real GDP scenarios</h2><div class="ad-tr"><details class="ad-dd" id="g-scen-dd"><summary>Series</summary><div class="ad-dd-menu">
-<label><input type="checkbox" data-k="v" checked=""> Real GDP</label>
-<label><input type="checkbox" data-k="trend" checked=""> Pre-Covid trend</label>
-<label><input type="checkbox" data-k="a" checked=""> 5-year CAGR</label>
-<label><input type="checkbox" data-k="up" checked=""> 5-year CAGR +1ppt</label>
-<label><input type="checkbox" data-k="dn" checked=""> 5-year CAGR -1ppt</label>
-<div class="g-scen-cus"><label><input type="checkbox" data-k="cus"> 5-year CAGR</label> +/- <input type="number" id="g-scen-x" value="0.5" step="0.1" min="-10" max="10" aria-label="Percentage points added to the last five years' CAGR, negative to subtract"> ppt</div>
-</div></details><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-scen-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="g-chartwrap"><div class="jg-chart" id="g-scen-chart" data-source="my_gdp_gni_annual" data-draw="g-scen-chart"></div><span class="g-lbl" id="g-scen-unit">Index, 1996 = 100</span></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="g-ind">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia GDP by industry</h2><div class="ad-tr"><div class="jg-seg" id="g-ind-vseg" role="group" aria-label="View"><button data-v="G" aria-pressed="true">Growth</button><button data-v="S" aria-pressed="false">Shares</button><button data-v="C" aria-pressed="false">Contribution</button></div><div class="jg-seg" id="g-ind-seg" role="group" aria-label="View"><button data-f="A" aria-pressed="true">Annual</button><button data-f="Q" aria-pressed="false">Quarterly</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-ind-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="g-ind-chart" data-source="my_gdp my_gdp_annual" data-draw="g-ind-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
-    </section>
+</section>
+<section class="jg-card ad-hasx" id="g-comp">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia GDP by expenditure</h2><div class="ad-tr"><div class="jg-seg" id="g-comp-vseg" role="group" aria-label="View"><button data-v="G" aria-pressed="true">Growth</button><button data-v="S" aria-pressed="false">Shares</button><button data-v="C" aria-pressed="false">Contribution</button></div><div class="jg-seg" id="g-comp-seg" role="group" aria-label="View"><button data-f="A" aria-pressed="true">Annual</button><button data-f="Q" aria-pressed="false">Quarterly</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-comp-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="g-comp-chart" data-source="my_gdp my_gdp_annual" data-draw="g-comp-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
 
     <section class="jg-card ad-hasx" id="g-components">
 <div class="jg-tiphost" data-draw="g-comp-table"></div>
@@ -187,34 +188,33 @@
     </section>
 
     <div class="jg-grid">
-<section class="jg-card ad-hasx" id="g-growth">
-<div class="jg-cardhead ad-titlerow"><h2>Malaysia GDP growth</h2><div class="ad-tr"><div class="jg-seg" id="g-growth-seg" role="group" aria-label="View"><button data-f="Q" aria-pressed="true">Quarterly</button><button data-f="S" aria-pressed="false">q/q SA</button><button data-f="A" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-growth-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart" id="g-growth-chart" data-source="my_gdp my_gdp_gni_annual" data-draw="g-growth-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<section class="jg-card ad-hasx" id="g-level">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia <span data-draw="g-level-t"></span> GDP level</h2><div class="ad-tr"><div class="jg-seg" id="g-level-seg" role="group" aria-label="View"><button data-f="real" aria-pressed="true">Real</button><button data-f="nominal" aria-pressed="false">Nominal</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-level-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="g-chartwrap"><div class="jg-chart" id="g-level-chart" data-source="my_gdp_gni_annual" data-draw="g-level-chart"></div><span class="g-lbl" id="g-level-trendlbl">Pre-Covid trend</span></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
-<section class="jg-card ad-hasx" id="g-gni">
-<div class="jg-cardhead ad-titlerow"><h2>Malaysia real GDP and GNI growth</h2><div class="ad-tr"><div class="jg-seg" id="g-gni-seg" role="group" aria-label="View"><button data-f="gdp" aria-pressed="true">Total</button><button data-f="pc" aria-pressed="false">Per capita</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-gni-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart" id="g-gni-chart" data-source="my_gdp_gni_annual" data-draw="g-gni-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<section class="jg-card ad-hasx" id="g-pc">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia <span data-draw="g-pc-t"></span> GDP per capita</h2><div class="ad-tr"><div class="jg-seg" id="g-pc-seg" role="group" aria-label="View"><button data-f="real" aria-pressed="true">Real</button><button data-f="nominal" aria-pressed="false">Nominal</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-pc-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="g-chartwrap"><div class="jg-chart" id="g-pc-chart" data-source="my_gdp_gni_annual" data-draw="g-pc-chart"></div><span class="g-lbl" id="g-pc-trendlbl">Pre-Covid trend</span></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
     </div>
 
-    <div class="jg-grid">
-<section class="jg-card ad-hasx" id="g-ind">
-<div class="jg-cardhead ad-titlerow"><h2>Malaysia GDP by industry</h2><div class="ad-tr"><div class="jg-seg" id="g-ind-vseg" role="group" aria-label="View"><button data-v="G" aria-pressed="true">Growth</button><button data-v="S" aria-pressed="false">Shares</button><button data-v="C" aria-pressed="false">Contribution</button></div><div class="jg-seg" id="g-ind-seg" role="group" aria-label="View"><button data-f="A" aria-pressed="true">Annual</button><button data-f="Q" aria-pressed="false">Quarterly</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-ind-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart" id="g-ind-chart" data-source="my_gdp my_gdp_annual" data-draw="g-ind-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+    <section class="jg-card ad-hasx" id="g-scen">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia real GDP scenarios</h2><div class="ad-tr"><details class="ad-dd" id="g-scen-dd"><summary>Series</summary><div class="ad-dd-menu">
+<label><input type="checkbox" data-k="v" checked=""> Real GDP</label>
+<label><input type="checkbox" data-k="trend" checked=""> Pre-Covid trend</label>
+<label><input type="checkbox" data-k="a" checked=""> 5-year CAGR</label>
+<label><input type="checkbox" data-k="up" checked=""> 5-year CAGR +1ppt</label>
+<label><input type="checkbox" data-k="dn" checked=""> 5-year CAGR -1ppt</label>
+<div class="g-scen-cus"><label><input type="checkbox" data-k="cus"> 5-year CAGR</label> +/- <input type="number" id="g-scen-x" value="0.5" step="0.1" min="-10" max="10" aria-label="Percentage points added to the last five years' CAGR, negative to subtract"> ppt</div>
+</div></details><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-scen-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="g-chartwrap"><div class="jg-chart" id="g-scen-chart" data-source="my_gdp_gni_annual" data-draw="g-scen-chart"></div><span class="g-lbl" id="g-scen-unit">Index, 1996 = 100</span></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
 <div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
-</section>
-<section class="jg-card ad-hasx" id="g-comp">
-<div class="jg-cardhead ad-titlerow"><h2>Malaysia GDP by expenditure</h2><div class="ad-tr"><div class="jg-seg" id="g-comp-vseg" role="group" aria-label="View"><button data-v="G" aria-pressed="true">Growth</button><button data-v="S" aria-pressed="false">Shares</button><button data-v="C" aria-pressed="false">Contribution</button></div><div class="jg-seg" id="g-comp-seg" role="group" aria-label="View"><button data-f="A" aria-pressed="true">Annual</button><button data-f="Q" aria-pressed="false">Quarterly</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
-<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="g-comp-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
-<div class="jg-chart" id="g-comp-chart" data-source="my_gdp my_gdp_annual" data-draw="g-comp-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
-<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
-</section>
-    </div>
+    </section>
 
     <section class="jg-card ad-notes" id="g-notes">
 <h2>Chart notes</h2>
