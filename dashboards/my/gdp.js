@@ -78,6 +78,22 @@ dash.calc('gdp_table', {
   },
 });
 
+dash.calc('gdp_cagr5', {
+  title: 'Five-year compound growth, real',
+  description: 'Per DOSM code (calculated): compound annual growth of the real level (2015 prices) over the five years to the latest year in the annual accounts, (latest / five years earlier)^(1/5) - 1, in %. Not for change in inventories and valuables (e4), which can be negative.',
+  inputs: ['my_gdp_annual'],
+  fn: (my_gdp_annual) => {
+    const A = gIndex(my_gdp_annual);
+    const ys = Array.from(new Set(my_gdp_annual.filter((r) => r.code === 'e0' && r.real_level !== '').map((r) => r.date))).sort();
+    const y1 = ys[ys.length - 1], y0 = ys.find((d) => +d.slice(0, 4) === +y1.slice(0, 4) - 5);
+    if (!y0) return [];
+    return Array.from(new Set(my_gdp_annual.map((r) => r.code))).filter((c) => c !== 'e4').map((c) => {
+      const a = gv(A, c, y1, 'real_level'), b = gv(A, c, y0, 'real_level');
+      return { code: c, cagr: a > 0 && b > 0 ? (Math.pow(a / b, 0.2) - 1) * 100 : null, from: y0.slice(0, 4), to: y1.slice(0, 4) };
+    });
+  },
+});
+
 dash.calc('gdp_table_4q', {
   title: 'Shares and contributions, latest four quarters',
   description: 'Per DOSM code (calculated): share of nominal GDP, the mean of the latest four quarters of (nominal value / nominal GDP x 100); contribution to real GDP y/y, the mean of the latest four quarters of ((real value - real value a year earlier) / real GDP a year earlier x 100), imports with the sign reversed (they are subtracted from GDP).',
@@ -404,7 +420,15 @@ dash.calc('gdp_table_4q', {
         td.textContent = v == null ? '' : J.f1(v).replace(/^-0\.0$/, '0.0');
       });
     });
+    // five-year CAGR column (data-c="cagr") and its years in the heading (data-draw g-cagr-yrs is its own drawing)
+    const C = dash.data('gdp_cagr5');
+    const cg = C.status === 'ok' ? new Map(C.data.map((r) => [r.code, r.cagr])) : new Map();
+    document.querySelectorAll('#g-components-table tbody tr[data-k] [data-c="cagr"]').forEach((td) => {
+      const v = cg.get(td.closest('tr').dataset.k);
+      td.textContent = v == null ? '' : J.f1(v).replace(/^-0\.0$/, '0.0');
+    });
   });
+  J.drawing('g-cagr-yrs', (el) => { const C = dash.data('gdp_cagr5'); el.textContent = C.status === 'ok' && C.data.length ? `${C.data[0].from}\u2013${C.data[0].to.slice(2)}` : '\u2014'; });
   J.drawing('g-table-q', (el) => { const D = dash.data('gdp_latest'); el.textContent = D.status === 'ok' && D.data.length ? `Q${gQ(D.data[0].date)} ${D.data[0].date.slice(0, 4)}` : ''; });
   // collapsible group headings (Industry, Expenditure): the button is in the HTML; only aria-expanded and hidden change
   document.querySelectorAll('#g-components-table tr.g-grp').forEach((g) => {
