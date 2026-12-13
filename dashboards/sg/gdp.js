@@ -28,30 +28,40 @@ dash.calc('gdp_latest', {
   },
 });
 
+// 5-year CAGR (calculated, her request 14 Dec 2026): real level, not seasonally adjusted (chained 2015 dollars), in the
+// latest quarter against the same quarter five years earlier, (latest / earlier)^(1/5) - 1, in %.
+const SG_CAGR5 = (rows, last) => {
+  const was = `${+last.slice(0, 4) - 5}${last.slice(4)}`, m = new Map();
+  rows.forEach((r) => { if (r.date === was) m.set(r.series_no, SG_N(r.real_level_orig)); });
+  // none for balancing items (changes in inventories, net exports, statistical discrepancy) or non-positive levels
+  const SKIP = /inventories|net exports|discrepancy/i;
+  return (r) => { const a = SG_N(r.real_level_orig), b = m.get(r.series_no); return a > 0 && b > 0 && !SKIP.test(r.component) ? (Math.pow(a / b, 1 / 5) - 1) * 100 : null; };
+};
+
 dash.calc('components_latest', {
   title: 'Industries, latest quarter',
-  description: 'Every industry row of sg_gdp in the latest quarter, as published.',
+  description: 'Every industry row of sg_gdp in the latest quarter, as published, and the 5-year CAGR of real GDP (calculated: real level, not seasonally adjusted, against the same quarter five years earlier).',
   inputs: ['sg_gdp'],
   fn: (sg_gdp) => {
-    const last = sg_gdp.reduce((m, r) => (r.date > m ? r.date : m), '');
+    const last = sg_gdp.reduce((m, r) => (r.date > m ? r.date : m), ''), cagr = SG_CAGR5(sg_gdp, last);
     return sg_gdp.filter((r) => r.date === last).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
       component: r.component, series_no: r.series_no, date: r.date, depth: Number(r.depth),
       real_level: SG_N(r.real_level), real_qoq: SG_N(r.real_qoq), real_qoq_ann: SG_N(r.real_qoq_ann), real_yoy: SG_N(r.real_yoy),
-      nominal_yoy: SG_N(r.nominal_yoy), contrib_yoy: SG_N(r.contrib_yoy), deflator_index: SG_N(r.deflator_index),
+      nominal_yoy: SG_N(r.nominal_yoy), contrib_yoy: SG_N(r.contrib_yoy), deflator_index: SG_N(r.deflator_index), cagr5: cagr(r),
     }));
   },
 });
 
 dash.calc('expenditure_latest', {
   title: 'Expenditure, latest quarter',
-  description: 'Every expenditure component of sg_gdp_exp in the latest quarter, as published.',
+  description: 'Every expenditure component of sg_gdp_exp in the latest quarter, as published, and the 5-year CAGR of the real level (calculated: not seasonally adjusted, against the same quarter five years earlier).',
   inputs: ['sg_gdp_exp'],
   fn: (sg_gdp_exp) => {
-    const last = sg_gdp_exp.reduce((m, r) => (r.date > m ? r.date : m), '');
+    const last = sg_gdp_exp.reduce((m, r) => (r.date > m ? r.date : m), ''), cagr = SG_CAGR5(sg_gdp_exp, last);
     return sg_gdp_exp.filter((r) => r.date === last).sort((x, y) => Number(x.order) - Number(y.order)).map((r) => ({
       component: r.component, series_no: r.series_no, date: r.date, depth: Number(r.depth),
       real_level_orig: SG_N(r.real_level_orig), real_level: SG_N(r.real_level), nominal_level_orig: SG_N(r.nominal_level_orig),
-      deflator_index: SG_N(r.deflator_index),
+      deflator_index: SG_N(r.deflator_index), cagr5: cagr(r),
     }));
   },
 });
@@ -180,7 +190,7 @@ dash.calc('expenditure_latest', {
     }));
   };
   J.drawing('g-comp-table', () => fill('components_latest', 'g-comp-tbl', (c, v) => (c === 'real_level' ? d3.format(',.1f')(v) : J.f1(v))));
-  J.drawing('g-exp-table', () => fill('expenditure_latest', 'g-exp-tbl', (c, v) => (c === 'deflator_index' ? J.f1(v) : d3.format(',.1f')(v))));
+  J.drawing('g-exp-table', () => fill('expenditure_latest', 'g-exp-tbl', (c, v) => (c === 'cagr5' ? J.f1(v) : d3.format(',.1f')(v))));
   J.drawing('g-table-q', (el) => { const c = one('components_latest'); el.textContent = c ? qName(c[0].date) : '—'; });
   J.drawing('g-exp-q', (el) => { const c = one('expenditure_latest'); el.textContent = c ? qName(c[0].date) : '—'; });
 
