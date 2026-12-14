@@ -39,6 +39,11 @@ data/sg/gdp/sg_gdp_exp_detail.csv, quarterly detail under private consumption an
   by purpose (chained M014851, current M014881); block gfcf = GFCF by asset type and by public and private sector
   (chained M014841; current prices M014891 by asset type only, none by sector)
 
+data/sg/gdp/sg_gdp_wts.csv, Wholesale Trade Series sales volume, y/y % as published, not seasonally adjusted, from Q1
+  2025 (date, block foreign/domestic, series_no, component, real_yoy): foreign (M602541) and domestic (M602481), total,
+  total excluding petroleum and 12 product groups. Replaces the discontinued wholesale trade indices (M601962 etc.,
+  to Q4 2024), which are not joined to it.
+
 SingStat does not publish nominal q/q, deflator growth rates or q/q contributions; they are left out rather
 than calculated. The release code is the date SingStat last updated the tables (G<yyyy-mm-dd>), so a revision to
 the same quarter (advance estimate, then the full release) gets a new code.
@@ -75,6 +80,7 @@ ANN_IND = {"real_level": "M015721", "nominal_level": "M015731", "contrib": "M015
 EXP_ANN = {"real_level": "M014911", "nominal_level": "M015021"}
 TD_CONTRIB = {"Q": "M014831", "A": "M014941"}
 EXP_DETAIL = {"pce": ("M014851", "M014881"), "gfcf": ("M014841", "M014891")}
+WTS = {"foreign": "M602541", "domestic": "M602481"}
 TD_NAMES = {"1": "Total demand", "1.1": "Total domestic demand", "1.1.1": "Final domestic demand",
             "1.1.1.1": "Consumption", "1.1.1.1.1": "Public consumption", "1.1.1.1.2": "Private consumption",
             "1.1.1.2": "Gross fixed capital formation", "1.1.1.2.1": "Public GFCF", "1.1.1.2.2": "Private GFCF",
@@ -157,7 +163,7 @@ def _num(v):
 def update(from_dir=None, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()) | {t for pair in EXP_DETAIL.values() for t in pair})
+    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()) | {t for pair in EXP_DETAIL.values() for t in pair} | set(WTS.values()))
     if from_dir:
         raw = _load(tables, from_dir)
         metas = {t: raw[t]["meta"] for t in tables}
@@ -318,6 +324,24 @@ def update(from_dir=None, **_):
             a = det[(block, sn, d)]
             w.writerow([d, block, sn, a["component"], "" if a.get("real_level_orig") is None else _num(a["real_level_orig"]),
                         "" if a.get("nominal_level_orig") is None else _num(a["nominal_level_orig"])])
+    # ---- Wholesale Trade Series, sales volume y/y as published
+    wts = {}
+    for block, t in WTS.items():
+        for r in raw[t]["rows"]:
+            for k, v in _cells(r):
+                if " " in k and v is not None:
+                    wts[(block, r["seriesNo"], _date(k))] = (_name(r["rowText"]), v)
+    wlast = max(d for (_, _, d) in wts) if wts else ""
+    for block in WTS:
+        if (block, "1", wlast) not in wts:
+            errors.append(f"wholesale trade {block}: no total for {wlast}")
+    if errors:
+        raise CheckFailed(errors)
+    with open(OUT / "sg_gdp_wts.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["date", "block", "series_no", "component", "real_yoy"])
+        for (block, sn, d) in sorted(wts, key=lambda x: (x[2], x[0], [int(p) for p in x[1].split(".")])):
+            w.writerow([d, block, sn, wts[(block, sn, d)][0], _num(wts[(block, sn, d)][1])])
     with open(OUT / "sg_gdp_exp_annual.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["date", "series_no", "component", "real_level", "nominal_level"])

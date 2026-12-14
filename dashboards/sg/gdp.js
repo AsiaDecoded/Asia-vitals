@@ -11,9 +11,10 @@ const SG_BACK = (d, y) => `${+d.slice(0, 4) - y}${d.slice(4)}`;
 dash.calc('gdp_table', {
   title: 'GDP by industry and expenditure, quarterly',
   description: 'One row per component and quarter: industries real y/y as published (M015631); expenditure components real y/y calculated from the chained real level, not seasonally adjusted (M014811); changes in inventories, net exports and the statistical discrepancy as % of nominal GDP (calculated). Imports have no better direction.',
-  inputs: ['sg_gdp', 'sg_gdp_exp', 'sg_gdp_exp_detail'],
-  fn: (sg_gdp, sg_gdp_exp, sg_gdp_exp_detail) => {
+  inputs: ['sg_gdp', 'sg_gdp_exp', 'sg_gdp_exp_detail', 'sg_gdp_wts'],
+  fn: (sg_gdp, sg_gdp_exp, sg_gdp_exp_detail, sg_gdp_wts) => {
     const out = [];
+    sg_gdp_wts.forEach((r) => { const v = SG_N(r.real_yoy); if (v != null) out.push({ indicator: `w${r.block[0]}${r.series_no}`, measure: 'yoy', better: 'up', dec: 1, freq: 'Q', date: r.date, value: v }); });
     const DR = SG_IDX(sg_gdp_exp_detail.map((r) => ({ ...r, series_no: `${r.block}|${r.series_no}` })), 'real_level_orig');
     sg_gdp_exp_detail.forEach((r) => {
       const sn = `${r.block}|${r.series_no}`, a = DR.get(`${sn}|${r.date}`), b = DR.get(`${sn}|${SG_BACK(r.date, 1)}`);
