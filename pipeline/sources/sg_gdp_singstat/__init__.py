@@ -39,6 +39,9 @@ data/sg/gdp/sg_gdp_exp_detail.csv, quarterly detail under private consumption an
   by purpose (chained M014851, current M014881); block gfcf = GFCF by asset type and by public and private sector
   (chained M014841; current prices M014891 by asset type only, none by sector)
 
+data/sg/gdp/sg_gdp_pce_annual.csv, annual private consumption by purpose from 1960 (date, series_no, component, real_level
+  chained 2015 dollars M014951, nominal_level current prices M015041), S$ million, as published.
+
 data/sg/gdp/sg_gdp_iip.csv, EDB index of industrial production by industry cluster (2025 = 100), y/y % as published, not
   seasonally adjusted, quarterly from 1984 (M355451; date, series_no, component, yoy): total, six clusters and segments.
 
@@ -85,7 +88,8 @@ TD_CONTRIB = {"Q": "M014831", "A": "M014941"}
 EXP_DETAIL = {"pce": ("M014851", "M014881"), "gfcf": ("M014841", "M014891")}
 WTS = {"foreign": "M602541", "domestic": "M602481"}
 IIP = "M355451"
-FORMAT = 2  # bump when the files written change (15 Dec 2026: annual GVA added)
+PCE_ANN = {"real_level": "M014951", "nominal_level": "M015041"}
+FORMAT = 3  # bump when the files written change (15 Dec 2026: annual private consumption by purpose added)
 TD_NAMES = {"1": "Total demand", "1.1": "Total domestic demand", "1.1.1": "Final domestic demand",
             "1.1.1.1": "Consumption", "1.1.1.1.1": "Public consumption", "1.1.1.1.2": "Private consumption",
             "1.1.1.2": "Gross fixed capital formation", "1.1.1.2.1": "Public GFCF", "1.1.1.2.2": "Private GFCF",
@@ -170,7 +174,7 @@ def _num(v):
 def update(from_dir=None, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()) | {t for pair in EXP_DETAIL.values() for t in pair} | set(WTS.values()) | {IIP})
+    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()) | {t for pair in EXP_DETAIL.values() for t in pair} | set(WTS.values()) | {IIP} | set(PCE_ANN.values()))
     if from_dir:
         raw = _load(tables, from_dir)
         metas = {t: raw[t]["meta"] for t in tables}
@@ -332,6 +336,24 @@ def update(from_dir=None, **_):
             a = det[(block, sn, d)]
             w.writerow([d, block, sn, a["component"], "" if a.get("real_level_orig") is None else _num(a["real_level_orig"]),
                         "" if a.get("nominal_level_orig") is None else _num(a["nominal_level_orig"])])
+    # ---- annual private consumption by purpose, as published
+    pann = {}
+    for f, t in PCE_ANN.items():
+        for r in raw[t]["rows"]:
+            for k, v in _cells(r):
+                if k.isdigit():
+                    pann.setdefault((int(k), r["seriesNo"]), {"component": _name(r["rowText"])})[f] = v
+    py = max((y for (y, sn) in pann if sn == "1" and pann[(y, sn)].get("real_level") is not None), default=None)
+    if py is None or (py, "1.1") not in pann:
+        errors.append("annual private consumption: no latest year")
+    if errors:
+        raise CheckFailed(errors)
+    with open(OUT / "sg_gdp_pce_annual.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["date", "series_no", "component", "real_level", "nominal_level"])
+        for (y, sn) in sorted(pann, key=lambda x: (x[0], [int(p) for p in x[1].split(".")])):
+            d = pann[(y, sn)]
+            w.writerow([f"{y}-01-01", sn, d["component"], _num(d.get("real_level")), _num(d.get("nominal_level"))])
     # ---- Wholesale Trade Series, sales volume y/y as published
     wts = {}
     for block, t in WTS.items():
