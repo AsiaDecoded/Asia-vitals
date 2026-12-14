@@ -25,7 +25,7 @@ data/sg/gdp/sg_gdp_annual.csv, annual GDP and GDP per capita from 1960, one row 
   pc_nominal / pc_usd     per capita GDP at current prices, S$ and US$ (M015121 rows 2 and 92)
 
 data/sg/gdp/sg_gdp_ind_annual.csv, annual GDP by broad industry from 1960 (date YYYY-01-01, component: GDP, goods, services,
-  dwellings, taxes, and the key industries mfg, construction, wholesale (from 2005), transport, finance): real_level (chained 2015 dollars, M015721), nominal_level (current prices, M015731), contrib
+  dwellings, taxes, and the key industries mfg, construction, wholesale (from 2005), transport, finance, and gross value added at basic prices, gva): real_level (chained 2015 dollars, M015721), nominal_level (current prices, M015731), contrib
   (contribution to real GDP growth, ppt, M015741, from 1961)
 
 data/sg/gdp/sg_gdp_exp_annual.csv, annual expenditure on GDP from 1960 (date YYYY-01-01, series_no, component):
@@ -92,7 +92,7 @@ TD_NAMES = {"1": "Total demand", "1.1": "Total domestic demand", "1.1.1": "Final
 ANN_IND_ROWS = {"gdp": "GDP", "goods producing industries": "goods", "services producing industries": "services",
                 "ownership of dwellings": "dwellings", "taxes on products": "taxes", "manufacturing": "mfg",
                 "construction": "construction", "wholesale trade": "wholesale", "transportation & storage": "transport",
-                "finance & insurance": "finance"}
+                "finance & insurance": "finance", "gross value added at basic prices": "gva"}
 EXPEND = {"real_level_orig": "M014811", "real_level": "M014812", "nominal_level_orig": "M014871", "deflator_index": "M015111"}
 IND_COLS = ["date", "component", "series_no", "order", "depth", "real_level", "nominal_level", "real_level_orig",
             "nominal_level_orig", "real_qoq", "real_qoq_ann", "real_yoy", "nominal_yoy", "contrib_yoy", "deflator_index"]
