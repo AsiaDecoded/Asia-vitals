@@ -2,7 +2,7 @@
 
   python -I pipeline/tools/singstat_discover.py OUTDIR
 
-Round 10 (Dec 2026): consumption and services trade detail for the expenditure breakdown. Round 9 (Dec 2026): GFCF by public and private sector. Round 8 (Dec 2026): GDP contributions, growth and current-price tables by industry and expenditure, annual and quarterly. Round 7 (Dec 2026): annual GDP, GNI and per capita (S$ and US$) for the GDP level and per capita charts. Round 6 (Dec 2026): merchandise trade tables (NODX, oil, re-exports, SA, 2023 prices) for the External tab. Round 4 (Dec 2026): series for a Singapore "State of the economy" table: unemployment, interest rates (SORA,
+Round 11 (Dec 2026): most detailed GDP / value added by industry. Round 10 (Dec 2026): consumption and services trade detail for the expenditure breakdown. Round 9 (Dec 2026): GFCF by public and private sector. Round 8 (Dec 2026): GDP contributions, growth and current-price tables by industry and expenditure, annual and quarterly. Round 7 (Dec 2026): annual GDP, GNI and per capita (S$ and US$) for the GDP level and per capita charts. Round 6 (Dec 2026): merchandise trade tables (NODX, oil, re-exports, SA, 2023 prices) for the External tab. Round 4 (Dec 2026): series for a Singapore "State of the economy" table: unemployment, interest rates (SORA,
 SGS yields), balance of payments (current account, goods), official foreign reserves, external debt, plus IMF
 WEO general government balance and debt and IMF IRFCL reserves for Singapore. Keyword searches, then the full
 data of every matching table, gzipped, with an index of ids, titles, periods and row names.
@@ -16,8 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core import singstat  # noqa: E402
 
-KEYWORDS = ["Private Consumption Expenditure", "Government Consumption Expenditure", "Household Final Consumption", "Exports Of Services", "Imports Of Services", "Consumption Expenditure By Purpose"]
-WANT = ["consumption", "services by", "exports of services", "imports of services"]
+KEYWORDS = ["Value Added", "Gross Value Added", "Detailed Industry", "Manufacturing Activities", "Principal Statistics", "Gross Output", "Nominal Value Added", "Industry (SSIC 2020)"]
+WANT = ["value added", "detailed industry", "by industry", "principal statistics", "gross output"]
 IMF = {}
 
 
