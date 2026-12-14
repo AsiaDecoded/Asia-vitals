@@ -1,0 +1,1265 @@
+{
+ "M014841": {
+  "title": "Gross Fixed Capital Formation In Chained (2015) Dollars, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Non-Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Other Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Transport Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Machinery & Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Intellectual Property Products",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Gross Fixed Capital Formation (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Construction & Works (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.1",
+    "Residential Buildings (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.2",
+    "Non-Residential Buildings (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.3",
+    "Other Construction & Works (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Transport Equipment (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Machinery & Equipment (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.4",
+    "Intellectual Property Products (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Gross Fixed Capital Formation (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1",
+    "Construction & Works (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.1",
+    "Residential Buildings (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.2",
+    "Non-Residential Buildings (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.3",
+    "Other Construction & Works (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.2",
+    "Transport Equipment (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.3",
+    "Machinery & Equipment (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.4",
+    "Intellectual Property Products (Private Sector)",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M014842": {
+  "title": "Gross Fixed Capital Formation In Chained (2015) Dollars, Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Non-Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Other Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Transport Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Machinery & Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Intellectual Property Products",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Gross Fixed Capital Formation (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Construction & Works (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.1",
+    "Residential Buildings (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.2",
+    "Non-Residential Buildings (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.3",
+    "Other Construction & Works (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Transport Equipment (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Machinery & Equipment (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.4",
+    "Intellectual Property Products (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Gross Fixed Capital Formation (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1",
+    "Construction & Works (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.1",
+    "Residential Buildings (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.2",
+    "Non-Residential Buildings (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.3",
+    "Other Construction & Works (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.2",
+    "Transport Equipment (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.3",
+    "Machinery & Equipment (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.4",
+    "Intellectual Property Products (Private Sector)",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M014891": {
+  "title": "Gross Fixed Capital Formation At Current Prices, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Non-Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Other Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Transport Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Machinery & Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Intellectual Property Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M014961": {
+  "title": "Gross Fixed Capital Formation In Chained (2015) Dollars, Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Non-Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Other Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Transport Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Machinery & Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Intellectual Property Products",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Gross Fixed Capital Formation (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Construction & Works (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.1",
+    "Residential Buildings (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.2",
+    "Non-Residential Buildings (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.3",
+    "Other Construction & Works (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Transport Equipment (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Machinery & Equipment (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.4",
+    "Intellectual Property Products (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Gross Fixed Capital Formation (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1",
+    "Construction & Works (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.1",
+    "Residential Buildings (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.2",
+    "Non-Residential Buildings (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.3",
+    "Other Construction & Works (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.2",
+    "Transport Equipment (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.3",
+    "Machinery & Equipment (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.4",
+    "Intellectual Property Products (Private Sector)",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015051": {
+  "title": "Gross Fixed Capital Formation At Current Prices, Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Gross Fixed Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Non-Residential Buildings",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Other Construction & Works",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Transport Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Machinery & Equipment",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Intellectual Property Products",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Gross Fixed Capital Formation (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Construction & Works (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.1",
+    "Residential Buildings (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.2",
+    "Non-Residential Buildings (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.1.3",
+    "Other Construction & Works (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Transport Equipment (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Machinery & Equipment (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "2.4",
+    "Intellectual Property Products (Public Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Gross Fixed Capital Formation (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1",
+    "Construction & Works (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.1",
+    "Residential Buildings (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.2",
+    "Non-Residential Buildings (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.1.3",
+    "Other Construction & Works (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.2",
+    "Transport Equipment (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.3",
+    "Machinery & Equipment (Private Sector)",
+    "Million Dollars"
+   ],
+   [
+    "3.4",
+    "Intellectual Property Products (Private Sector)",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M400691": {
+  "title": "Supply Of Commercial And Industrial Properties In The Pipeline By Development Status, (Private And Public Sectors) (End Of Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1991 1Q",
+  "end": "2026 3Q",
+  "updated": "23/10/2026",
+  "rows": [
+   [
+    "1",
+    "Total Office Space",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "1.1",
+    "Under Construction",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "1.2",
+    "Planned - Written Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "1.3",
+    "Planned - Provisional Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "1.4",
+    "Planned - Others",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "4",
+    "Total Business Park Space",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "4.1",
+    "Under Construction",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "4.2",
+    "Planned - Written Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "4.3",
+    "Planned - Provisional Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "4.4",
+    "Planned - Others",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "5",
+    "Total Multiple-User Factory Space",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "5.1",
+    "Under Construction",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "5.2",
+    "Planned - Written Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "5.3",
+    "Planned - Provisional Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "5.4",
+    "Planned - Others",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "6",
+    "Total Single-User Factory Space",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "6.1",
+    "Under Construction",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "6.2",
+    "Planned - Written Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "6.3",
+    "Planned - Provisional Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "6.4",
+    "Planned - Others",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "7",
+    "Total Warehouse Space",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "7.1",
+    "Under Construction",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "7.2",
+    "Planned - Written Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "7.3",
+    "Planned - Provisional Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "7.4",
+    "Planned - Others",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "8",
+    "Total Retail Space",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "8.1",
+    "Under Construction",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "8.2",
+    "Planned - Written Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "8.3",
+    "Planned - Provisional Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "8.4",
+    "Planned - Others",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "9",
+    "Total Hotel Rooms",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "9.1",
+    "Under Construction",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "9.2",
+    "Planned - Written Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "9.3",
+    "Planned - Provisional Permission",
+    "Thousand Square Metres Gross"
+   ],
+   [
+    "9.4",
+    "Planned - Others",
+    "Thousand Square Metres Gross"
+   ]
+  ]
+ },
+ "M602041": {
+  "title": "Enterprise Landscape (Excludes Public Sector) By Revenue Size, Annual",
+  "frequency": "Annual",
+  "start": "2010",
+  "end": "2024",
+  "updated": "30/03/2026",
+  "rows": [
+   [
+    "1",
+    "Enterprise Count, Total",
+    "Thousand"
+   ],
+   [
+    "1.1",
+    "Enterprises With Revenue Less Than Or Equals To S$1Mil",
+    "Thousand"
+   ],
+   [
+    "1.2",
+    "Enterprises With Revenue Between S$1Mil And S$10Mil",
+    "Thousand"
+   ],
+   [
+    "1.3",
+    "Enterprises With Revenue Between S$10Mil And S$100Mil",
+    "Thousand"
+   ],
+   [
+    "1.4",
+    "Enterprises With Revenue Above S$100Mil",
+    "Thousand"
+   ],
+   [
+    "2",
+    "Employment Of Enterprises, Total",
+    "Million"
+   ],
+   [
+    "2.1",
+    "Enterprises With Revenue Less Than Or Equals To S$1Mil",
+    "Million"
+   ],
+   [
+    "2.2",
+    "Enterprises With Revenue Between S$1Mil And S$10Mil",
+    "Million"
+   ],
+   [
+    "2.3",
+    "Enterprises With Revenue Between S$10Mil And S$100Mil",
+    "Million"
+   ],
+   [
+    "2.4",
+    "Enterprises With Revenue Above S$100Mil",
+    "Million"
+   ],
+   [
+    "3",
+    "Nominal Value Added Of Enterprises, Total",
+    "Billion Dollars"
+   ],
+   [
+    "3.1",
+    "Enterprises With Revenue Less Than Or Equals To S$1Mil",
+    "Billion Dollars"
+   ],
+   [
+    "3.2",
+    "Enterprises With Revenue Between S$1Mil And S$10Mil",
+    "Billion Dollars"
+   ],
+   [
+    "3.3",
+    "Enterprises With Revenue Between S$10Mil And S$100Mil",
+    "Billion Dollars"
+   ],
+   [
+    "3.4",
+    "Enterprises With Revenue Above S$100Mil",
+    "Billion Dollars"
+   ],
+   [
+    "4",
+    "Share Of Enterprise Count, Total",
+    "Per Cent"
+   ],
+   [
+    "4.1",
+    "Enterprises With Revenue Less Than Or Equals To S$1Mil",
+    "Per Cent"
+   ],
+   [
+    "4.2",
+    "Enterprises With Revenue Between S$1Mil And S$10Mil",
+    "Per Cent"
+   ],
+   [
+    "4.3",
+    "Enterprises With Revenue Between S$10Mil And S$100Mil",
+    "Per Cent"
+   ],
+   [
+    "4.4",
+    "Enterprises With Revenue Above S$100Mil",
+    "Per Cent"
+   ],
+   [
+    "5",
+    "Share Of Employment Of Enterprises, Total",
+    "Per Cent"
+   ],
+   [
+    "5.1",
+    "Enterprises With Revenue Less Than Or Equals To S$1Mil",
+    "Per Cent"
+   ],
+   [
+    "5.2",
+    "Enterprises With Revenue Between S$1Mil And S$10Mil",
+    "Per Cent"
+   ],
+   [
+    "5.3",
+    "Enterprises With Revenue Between S$10Mil And S$100Mil",
+    "Per Cent"
+   ],
+   [
+    "5.4",
+    "Enterprises With Revenue Above S$100Mil",
+    "Per Cent"
+   ],
+   [
+    "6",
+    "Share Of Nominal Value Added Of Enterprises, Total",
+    "Per Cent"
+   ],
+   [
+    "6.1",
+    "Enterprises With Revenue Less Than Or Equals To S$1Mil",
+    "Per Cent"
+   ],
+   [
+    "6.2",
+    "Enterprises With Revenue Between S$1Mil And S$10Mil",
+    "Per Cent"
+   ],
+   [
+    "6.3",
+    "Enterprises With Revenue Between S$10Mil And S$100Mil",
+    "Per Cent"
+   ],
+   [
+    "6.4",
+    "Enterprises With Revenue Above S$100Mil",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M870041": {
+  "title": "Admissions To Public Sector Hospitals, Monthly",
+  "frequency": "Monthly",
+  "start": "1987 Jan",
+  "end": "2026 Sep",
+  "updated": "29/10/2026",
+  "rows": [
+   [
+    "1",
+    "Public Sector Hospital Admissions",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Alexandra Hospital",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Changi General Hospital",
+    "Number"
+   ],
+   [
+    "1.3",
+    "Khoo Teck Puat Hospital",
+    "Number"
+   ],
+   [
+    "1.4",
+    "National University Hospital",
+    "Number"
+   ],
+   [
+    "1.5",
+    "Ng Teng Fong General Hospital",
+    "Number"
+   ],
+   [
+    "1.6",
+    "Sengkang General Hospital",
+    "Number"
+   ],
+   [
+    "1.7",
+    "Singapore General Hospital",
+    "Number"
+   ],
+   [
+    "1.8",
+    "Woodlands Health Campus",
+    "Number"
+   ],
+   [
+    "1.9",
+    "Tan Tock Seng Hospital",
+    "Number"
+   ],
+   [
+    "1.10",
+    "Communicable Disease Centre",
+    "Number"
+   ],
+   [
+    "1.11",
+    "National Centre For Infectious Diseases",
+    "Number"
+   ],
+   [
+    "1.12",
+    "Institute Of Mental Health / Woodbridge Hospital",
+    "Number"
+   ],
+   [
+    "1.13",
+    "Kandang Kerbau Women's & Children's Hospital",
+    "Number"
+   ],
+   [
+    "1.14",
+    "National Heart Centre",
+    "Number"
+   ]
+  ]
+ },
+ "M870191": {
+  "title": "Number Of Vaccinated Children At 2 Years Of Age At Public And Non-Public Sector, Annual",
+  "frequency": "Annual",
+  "start": "2012",
+  "end": "2024",
+  "updated": "12/01/2026",
+  "rows": [
+   [
+    "1",
+    "Vaccination Against Tuberculosis (BCG) - National",
+    "Number Of Children"
+   ],
+   [
+    "1.1",
+    "Vaccination Against Tuberculosis (BCG) - Public",
+    "Number Of Children"
+   ],
+   [
+    "1.2",
+    "Vaccination Against Tuberculosis (BCG) - Non-Public",
+    "Number Of Children"
+   ],
+   [
+    "2",
+    "Vaccination Against Diphtheria (DPT/DT) - National",
+    "Number Of Children"
+   ],
+   [
+    "2.1",
+    "Vaccination Against Diphtheria (DPT/DT) - Public",
+    "Number Of Children"
+   ],
+   [
+    "2.2",
+    "Vaccination Against Diphtheria (DPT/DT) - Non-Public",
+    "Number Of Children"
+   ],
+   [
+    "3",
+    "Vaccination Against Poliomyelitis - National",
+    "Number Of Children"
+   ],
+   [
+    "3.1",
+    "Vaccination Against Poliomyelitis - Public",
+    "Number Of Children"
+   ],
+   [
+    "3.2",
+    "Vaccination Against Poliomyelitis - Non-Public",
+    "Number Of Children"
+   ],
+   [
+    "4",
+    "Vaccination Against Hepatitis B - National",
+    "Number Of Children"
+   ],
+   [
+    "4.1",
+    "Vaccination Against Hepatitis B - Public",
+    "Number Of Children"
+   ],
+   [
+    "4.2",
+    "Vaccination Against Hepatitis B - Non-Public",
+    "Number Of Children"
+   ],
+   [
+    "5",
+    "Vaccination Against Measles - National",
+    "Number Of Children"
+   ],
+   [
+    "5.1",
+    "Vaccination Against Measles - Public",
+    "Number Of Children"
+   ],
+   [
+    "5.2",
+    "Vaccination Against Measles - Non-Public",
+    "Number Of Children"
+   ]
+  ]
+ },
+ "M870311": {
+  "title": "Hospital Admissions, Public Sector Outpatient Attendances And Day Surgeries, Annual",
+  "frequency": "Annual",
+  "start": "1984",
+  "end": "2025",
+  "updated": "06/04/2026",
+  "rows": [
+   [
+    "1",
+    "Acute Hospitals Admissions",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Public",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Non-Public",
+    "Number"
+   ],
+   [
+    "2",
+    "Psychiatric Hospitals Admissions",
+    "Number"
+   ],
+   [
+    "2.1",
+    "Public",
+    "Number"
+   ],
+   [
+    "2.2",
+    "Non-Public",
+    "Number"
+   ],
+   [
+    "3",
+    "Community Hospitals Admissions",
+    "Number"
+   ],
+   [
+    "3.1",
+    "Public",
+    "Number"
+   ],
+   [
+    "3.2",
+    "Non-Public",
+    "Number"
+   ],
+   [
+    "4",
+    "Specialist Outpatient Clinics",
+    "Number"
+   ],
+   [
+    "5",
+    "Accident & Emergency Departments",
+    "Number"
+   ],
+   [
+    "6",
+    "Polyclinics",
+    "Number"
+   ],
+   [
+    "7",
+    "Dental Clinics",
+    "Number"
+   ],
+   [
+    "8",
+    "Day Surgeries",
+    "Number"
+   ]
+  ]
+ },
+ "M870331": {
+  "title": "Visits To Public Sector Dental Clinics, Annual",
+  "frequency": "Annual",
+  "start": "2006",
+  "end": "2025",
+  "updated": "23/11/2026",
+  "rows": [
+   [
+    "1",
+    "Dental Clinics",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Schools",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Hospitals/Institutions",
+    "Number"
+   ],
+   [
+    "1.3",
+    "Polyclinics",
+    "Number"
+   ]
+  ]
+ },
+ "M870341": {
+  "title": "Hospital Admissions, Public Sector Outpatient Attendances And Day Surgeries, Monthly",
+  "frequency": "Monthly",
+  "start": "1987 Jan",
+  "end": "2026 Sep",
+  "updated": "23/11/2026",
+  "rows": [
+   [
+    "1",
+    "Acute Hospitals Admissions",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Public",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Non-Public",
+    "Number"
+   ],
+   [
+    "2",
+    "Psychiatric Hospitals Admissions",
+    "Number"
+   ],
+   [
+    "2.1",
+    "Public",
+    "Number"
+   ],
+   [
+    "2.2",
+    "Non-Public",
+    "Number"
+   ],
+   [
+    "3",
+    "Community Hospitals Admissions",
+    "Number"
+   ],
+   [
+    "3.1",
+    "Public",
+    "Number"
+   ],
+   [
+    "3.2",
+    "Non-Public",
+    "Number"
+   ],
+   [
+    "4",
+    "Specialist Outpatient Clinics",
+    "Number"
+   ],
+   [
+    "5",
+    "Accident & Emergency Departments",
+    "Number"
+   ],
+   [
+    "6",
+    "Polyclinics",
+    "Number"
+   ],
+   [
+    "7",
+    "Dental Clinics",
+    "Number"
+   ],
+   [
+    "8",
+    "Day Surgeries",
+    "Number"
+   ]
+  ]
+ }
+}
