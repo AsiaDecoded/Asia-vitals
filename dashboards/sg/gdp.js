@@ -488,6 +488,65 @@ dash.calc('expenditure_latest', {
       aria: `Singapore real GDP and GVA growth, ${v === 'S' ? 'q/q seasonally adjusted' : 'y/y'}, quarterly`, series: leg(qv('GDP', f), qv(GV, f), '%') });
   });
 
+  // Chart 6, private consumption by purpose: Growth (real y/y from chained levels; quarterly NSA, annual with YTD) and
+  // Shares (% of total private consumption at current prices; food = food & non-alcoholic beverages + alcoholic beverages
+  // & tobacco + food serving services), all calculated from SingStat's published levels. Series dropdown picks the lines.
+  const PCE = [['food', ['1.1'], 'Food', BLUE], ['fsvc', ['1.11'], 'Food svcs', RED], ['housing', ['1.4'], 'Housing', YELLOW], ['transport', ['1.7'], 'Transport', GREEN],
+    ['recreation', ['1.9'], 'Recreation', GREY], ['abroad', ['1.14'], 'Abroad', NAVY], ['nonres', ['1.15'], 'Non-res', LGREY]];
+  const PCE_FOOD_S = ['1.1', '1.2', '1.11'];
+  const PQ = () => J.memo('sg_gdp_exp_detail', (d) => {      // quarterly pce rows: {sn: {r: Map, n: Map}}
+    const o = {};
+    d.forEach((r) => { if (r.block !== 'pce') return; const x = (o[r.series_no] = o[r.series_no] || { r: new Map(), n: new Map() }); const a = J.num(r.real_level_orig), b = J.num(r.nominal_level_orig); if (a != null) x.r.set(r.date, a); if (b != null) x.n.set(r.date, b); });
+    return o;
+  });
+  const PA = () => J.memo('sg_gdp_pce_annual', (d) => {
+    const o = {};
+    d.forEach((r) => { const x = (o[r.series_no] = o[r.series_no] || { r: new Map(), n: new Map() }); const a = J.num(r.real_level), b = J.num(r.nominal_level); if (a != null) x.r.set(r.date, a); if (b != null) x.n.set(r.date, b); });
+    return o;
+  });
+  const pceOff = () => J.state.extOff['g-pce-dd'] || (J.state.extOff['g-pce-dd'] = {});
+  { const el = document.getElementById('g-pce-vseg');
+    if (el) {
+      const btns = Array.from(el.querySelectorAll('button'));
+      J.state['g-pceV'] = J.setting('g-pce', 'show', (btns.find((x) => x.getAttribute('aria-pressed') === 'true') || btns[0]).dataset.v);
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === J.state['g-pceV'])));
+      el.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; J.state['g-pceV'] = x.dataset.v; btns.forEach((y) => y.setAttribute('aria-pressed', String(y === x))); dash.draw('g-pce-chart'); });
+    }
+    const dd = document.getElementById('g-pce-dd');
+    if (dd) {
+      dd.addEventListener('change', (e) => { const x = e.target.closest('input[data-k]'); if (!x) return; pceOff()[`${J.state['g-pceV'] || 'G'}:${x.dataset.k}`] = !x.checked; dash.draw('g-pce-chart'); });
+      document.addEventListener('click', (e) => { if (dd.hasAttribute('open') && !dd.contains(e.target)) dd.removeAttribute('open'); });
+    } }
+  J.seg('g-pce', 'g-pce');
+  J.drawing('g-pce-chart', () => {
+    const view = J.state['g-pceV'] || 'G', An = J.state['g-pce'] === 'A', q = PQ(), a = PA();
+    if (!J.ready('g-pce', q, a)) return;
+    J.state.annual['g-pce'] = An;
+    const off = pceOff();
+    document.querySelectorAll('#g-pce-dd label[data-v]').forEach((l) => { l.hidden = l.dataset.v !== view; const x = l.querySelector('input[data-k]'); if (x && !l.hidden) x.checked = !off[`${view}:${x.dataset.k}`]; });
+    const sum = (src, sns, f, d) => { let t = 0; for (const sn of sns) { const v = src[sn] && src[sn][f].get(d); if (v == null) return null; t += v; } return t; };
+    // quarters of the latest year so far, and the same quarters a year earlier, from the quarterly levels
+    const dates = Array.from((q['1'] || { r: new Map() }).r.keys()).sort(), last = dates[dates.length - 1] || '0000-00', Y = +last.slice(0, 4), n = (+last.slice(5, 7) + 2) / 3;
+    const ytdSum = (sns, f, yr) => { let t = 0; for (let i = 1; i <= n; i += 1) { const v = sum(q, sns, f, `${yr}-${String(3 * i - 2).padStart(2, '0')}-01`); if (v == null) return null; t += v; } return t; };
+    const growthRows = (sns) => {
+      const src = An ? a : q, ds = Array.from((src[sns[0]] || { r: new Map() }).r.keys()).sort();
+      const prev = (d) => (An ? `${+d.slice(0, 4) - 1}-01-01` : `${+d.slice(0, 4) - 1}${d.slice(4)}`);
+      const rows = ds.map((d) => { const x = sum(src, sns, 'r', d), y = sum(src, sns, 'r', prev(d)); return x != null && y ? { date: d, v: pct(x, y) } : null; }).filter(Boolean);
+      if (An) { const yr = ytdQ(rows, () => pct(ytdSum(sns, 'r', Y), ytdSum(sns, 'r', Y - 1))); if (yr) rows.push(yr); }
+      return rows;
+    };
+    const shareRows = (sns) => {
+      const src = An ? a : q, ds = Array.from((src['1'] || { n: new Map() }).n.keys()).sort();
+      const rows = ds.map((d) => { const x = sum(src, sns, 'n', d), t = sum(src, ['1'], 'n', d); return x != null && t ? { date: d, v: (x / t) * 100 } : null; }).filter(Boolean);
+      if (An) { const yr = ytdQ(rows, () => { const x = ytdSum(sns, 'n', Y), t = ytdSum(['1'], 'n', Y); return x != null && t ? (x / t) * 100 : null; }); if (yr) rows.push(yr); }
+      return rows;
+    };
+    const list = view === 'S' ? PCE.filter(([k]) => k !== 'fsvc').map(([k, sns, name, color]) => [k, k === 'food' ? PCE_FOOD_S : sns, name, color]) : PCE;
+    const series = list.filter(([k]) => !off[`${view}:${k}`]).map(([k, sns, name, color]) => ({ key: k, name, color, suf: '%', rows: view === 'S' ? shareRows(sns) : growthRows(sns) }));
+    J.chart('g-pce', { off: `g-pce-${view}${An ? 'A' : 'Q'}`, unit: view === 'S' ? '% of private consumption' : '% y/y', zero: view !== 'S', q: !An, a: An, plain: true,
+      aria: `Singapore private consumption, ${view === 'S' ? 'shares' : 'real growth'}, ${An ? 'annual' : 'quarterly'}`, series });
+  });
+
   // Chart 7 (on the page), GDP by key industries: manufacturing, construction, wholesale trade, finance & insurance,
   // transportation & storage and the rest of GDP. As chart 5, with shares as lines. Rest: shares 100 less the five
   // (calculated); contributions GDP y/y less the five published contributions (calculated); no growth (chained levels).
