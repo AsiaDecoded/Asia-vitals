@@ -45,7 +45,8 @@
   }
   const chart = J.chart;
   J.chart = (id, o) => {
-    if (!o.plain) apply(id, o.series, J.state.extOff[o.off || id] || (J.state.extOff[o.off || id] = {}), `${id}-chart`, false);
+    if (o.plain) apply(id, o.series, null, `${id}-chart`, true);      // a colour key, no tick boxes
+    else apply(id, o.series, J.state.extOff[o.off || id] || (J.state.extOff[o.off || id] = {}), `${id}-chart`, false);
     return chart(id, o);
   };
   const legend = J.legend;
