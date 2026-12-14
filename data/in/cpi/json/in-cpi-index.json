@@ -3,8 +3,8 @@
  "title": "India consumer price index",
  "units": "index, 2024 = 100",
  "freq": "monthly",
- "source": "MoSPI, Consumer Price Index (2024 base; 2013-2024 back series; 2011-2012 2010 base, linked by Asia Decoded), Oct 2026.",
- "release": "M2026-10",
+ "source": "MoSPI, Consumer Price Index (2024 base; 2013-2024 back series; 2011-2012 2010 base, linked by Asia Decoded), Nov 2026.",
+ "release": "M2026-11",
  "columns": [
   "combined",
   "rural",
@@ -1147,9 +1147,15 @@
   },
   {
    "date": "2026-10-01",
-   "combined": 110.05,
+   "combined": 110.06,
    "rural": 110.73,
    "urban": 109.22
+  },
+  {
+   "date": "2026-11-01",
+   "combined": 110.43,
+   "rural": 111.18,
+   "urban": 109.5
   }
  ]
 }

@@ -85,6 +85,7 @@ HK,Q,2025-07-01,mfg,116.0,5.3,,"C&SD 610-65001, manufacturing, quarterly"
 HK,Q,2025-10-01,mfg,113.2,5.8,,"C&SD 610-65001, manufacturing, quarterly"
 HK,Q,2026-01-01,mfg,101.3,3.1,,"C&SD 610-65001, manufacturing, quarterly"
 HK,Q,2026-04-01,mfg,112.2,2.3,,"C&SD 610-65001, manufacturing, quarterly"
+HK,Q,2026-07-01,mfg,119.1,2.7,,"C&SD 610-65001, manufacturing, quarterly"
 JP,M,2018-01-01,19,128.7,,,石油・石炭製品工業
 JP,M,2018-02-01,19,117.5,,,石油・石炭製品工業
 JP,M,2018-03-01,19,128.6,,,石油・石炭製品工業
@@ -190,6 +191,7 @@ JP,M,2026-06-01,19,87.6,2.94,y,石油・石炭製品工業
 JP,M,2026-07-01,19,99.6,11.53,y,石油・石炭製品工業
 JP,M,2026-08-01,19,94.8,-2.27,y,石油・石炭製品工業
 JP,M,2026-09-01,19,91.2,-2.67,y,石油・石炭製品工業
+JP,M,2026-10-01,19,97.8,-0.51,y,石油・石炭製品工業
 JP,M,2018-01-01,20,110.7,,,化学工業（除．医薬品）
 JP,M,2018-02-01,20,112.2,,,化学工業（除．医薬品）
 JP,M,2018-03-01,20,118.4,,,化学工業（除．医薬品）
@@ -295,6 +297,7 @@ JP,M,2026-06-01,20,83.6,-2.68,y,化学工業（除．医薬品）
 JP,M,2026-07-01,20,93.7,-1.78,y,化学工業（除．医薬品）
 JP,M,2026-08-01,20,82.4,-0.36,y,化学工業（除．医薬品）
 JP,M,2026-09-01,20,88.4,-4.64,y,化学工業（除．医薬品）
+JP,M,2026-10-01,20,91.1,-5.1,y,化学工業（除．医薬品）
 JP,M,2018-01-01,21,84.766,,,"医薬品 = 化学工業 less 化学工業（除．医薬品）, METI weights (calculated)"
 JP,M,2018-02-01,21,89.085,,,"医薬品 = 化学工業 less 化学工業（除．医薬品）, METI weights (calculated)"
 JP,M,2018-03-01,21,92.466,,,"医薬品 = 化学工業 less 化学工業（除．医薬品）, METI weights (calculated)"
@@ -400,6 +403,7 @@ JP,M,2026-06-01,21,164.221,21.18,y,"医薬品 = 化学工業 less 化学工業�
 JP,M,2026-07-01,21,165.865,10.1,y,"医薬品 = 化学工業 less 化学工業（除．医薬品）, METI weights (calculated)"
 JP,M,2026-08-01,21,120.174,3.13,y,"医薬品 = 化学工業 less 化学工業（除．医薬品）, METI weights (calculated)"
 JP,M,2026-09-01,21,135.758,-10.63,y,"医薬品 = 化学工業 less 化学工業（除．医薬品）, METI weights (calculated)"
+JP,M,2026-10-01,21,146.351,-1.4,y,"医薬品 = 化学工業 less 化学工業（除．医薬品）, METI weights (calculated)"
 JP,M,2018-01-01,23,107.4,,,窯業・土石製品工業
 JP,M,2018-02-01,23,108.8,,,窯業・土石製品工業
 JP,M,2018-03-01,23,122.3,,,窯業・土石製品工業
@@ -505,6 +509,7 @@ JP,M,2026-06-01,23,90.4,1.23,y,窯業・土石製品工業
 JP,M,2026-07-01,23,91.6,-0.22,y,窯業・土石製品工業
 JP,M,2026-08-01,23,76.7,-0.78,y,窯業・土石製品工業
 JP,M,2026-09-01,23,87.5,-3.21,y,窯業・土石製品工業
+JP,M,2026-10-01,23,93.1,-2.92,y,窯業・土石製品工業
 JP,M,2018-01-01,24,119.5,,,鉄鋼・非鉄金属工業 (ISIC 24)
 JP,M,2018-02-01,24,119.2,,,鉄鋼・非鉄金属工業 (ISIC 24)
 JP,M,2018-03-01,24,130.9,,,鉄鋼・非鉄金属工業 (ISIC 24)
@@ -610,6 +615,7 @@ JP,M,2026-06-01,24,103.8,2.06,y,鉄鋼・非鉄金属工業 (ISIC 24)
 JP,M,2026-07-01,24,107.1,1.23,y,鉄鋼・非鉄金属工業 (ISIC 24)
 JP,M,2026-08-01,24,91.9,0.33,y,鉄鋼・非鉄金属工業 (ISIC 24)
 JP,M,2026-09-01,24,100.0,-0.99,y,鉄鋼・非鉄金属工業 (ISIC 24)
+JP,M,2026-10-01,24,100.7,-3.82,y,鉄鋼・非鉄金属工業 (ISIC 24)
 JP,M,2018-01-01,27,105.0,,,"電気機械工業 (JSIC 29; ~ISIC 27, includes electrical measuring instruments)"
 JP,M,2018-02-01,27,113.6,,,"電気機械工業 (JSIC 29; ~ISIC 27, includes electrical measuring instruments)"
 JP,M,2018-03-01,27,146.3,,,"電気機械工業 (JSIC 29; ~ISIC 27, includes electrical measuring instruments)"
@@ -715,6 +721,7 @@ JP,M,2026-06-01,27,119.4,8.64,y,"電気機械工業 (JSIC 29; ~ISIC 27, includes
 JP,M,2026-07-01,27,114.7,5.52,y,"電気機械工業 (JSIC 29; ~ISIC 27, includes electrical measuring instruments)"
 JP,M,2026-08-01,27,87.3,7.25,y,"電気機械工業 (JSIC 29; ~ISIC 27, includes electrical measuring instruments)"
 JP,M,2026-09-01,27,115.7,5.09,y,"電気機械工業 (JSIC 29; ~ISIC 27, includes electrical measuring instruments)"
+JP,M,2026-10-01,27,113.4,2.44,y,"電気機械工業 (JSIC 29; ~ISIC 27, includes electrical measuring instruments)"
 JP,M,2018-01-01,elec,99.106,,,"ISIC 26: 電子部品・デバイス + 情報通信機械, METI weights (calculated)"
 JP,M,2018-02-01,elec,98.146,,,"ISIC 26: 電子部品・デバイス + 情報通信機械, METI weights (calculated)"
 JP,M,2018-03-01,elec,118.433,,,"ISIC 26: 電子部品・デバイス + 情報通信機械, METI weights (calculated)"
@@ -820,6 +827,7 @@ JP,M,2026-06-01,elec,99.262,-0.4,y,"ISIC 26: 電子部品・デバイス + 情�
 JP,M,2026-07-01,elec,107.88,0.17,y,"ISIC 26: 電子部品・デバイス + 情報通信機械, METI weights (calculated)"
 JP,M,2026-08-01,elec,93.782,-4.06,y,"ISIC 26: 電子部品・デバイス + 情報通信機械, METI weights (calculated)"
 JP,M,2026-09-01,elec,112.093,-3.06,y,"ISIC 26: 電子部品・デバイス + 情報通信機械, METI weights (calculated)"
+JP,M,2026-10-01,elec,114.611,4.42,y,"ISIC 26: 電子部品・デバイス + 情報通信機械, METI weights (calculated)"
 JP,M,2018-01-01,mfg,105.6,,,製造工業
 JP,M,2018-02-01,mfg,111.0,,,製造工業
 JP,M,2018-03-01,mfg,128.1,,,製造工業
@@ -925,6 +933,7 @@ JP,M,2026-06-01,mfg,107.7,4.77,y,製造工業
 JP,M,2026-07-01,mfg,110.4,3.95,y,製造工業
 JP,M,2026-08-01,mfg,90.8,2.71,y,製造工業
 JP,M,2026-09-01,mfg,107.8,1.7,y,製造工業
+JP,M,2026-10-01,mfg,106.3,-0.93,y,製造工業
 JP,M,2018-01-01,nonelec,106.234,,,"製造工業 less ISIC 26 electronics and 電気機械工業 (27), METI weights (calculated)"
 JP,M,2018-02-01,nonelec,111.956,,,"製造工業 less ISIC 26 electronics and 電気機械工業 (27), METI weights (calculated)"
 JP,M,2018-03-01,nonelec,127.536,,,"製造工業 less ISIC 26 electronics and 電気機械工業 (27), METI weights (calculated)"
@@ -1030,6 +1039,7 @@ JP,M,2026-06-01,nonelec,107.539,4.89,y,"製造工業 less ISIC 26 electronics an
 JP,M,2026-07-01,nonelec,110.288,4.18,y,"製造工業 less ISIC 26 electronics and 電気機械工業 (27), METI weights (calculated)"
 JP,M,2026-08-01,nonelec,90.807,3.06,y,"製造工業 less ISIC 26 electronics and 電気機械工業 (27), METI weights (calculated)"
 JP,M,2026-09-01,nonelec,106.788,1.89,y,"製造工業 less ISIC 26 electronics and 電気機械工業 (27), METI weights (calculated)"
+JP,M,2026-10-01,nonelec,104.988,-1.7,y,"製造工業 less ISIC 26 electronics and 電気機械工業 (27), METI weights (calculated)"
 KR,M,2015-01-01,19,98.017,,,"코크스, 연탄 및 석유정제품"
 KR,M,2015-02-01,19,89.991,,,"코크스, 연탄 및 석유정제품"
 KR,M,2015-03-01,19,93.579,,,"코크스, 연탄 및 석유정제품"

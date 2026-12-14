@@ -1,7 +1,7 @@
 {
- "code": "M2026-10",
- "label": "Oct 2026",
- "latest_month": "2026-10-01",
+ "code": "M2026-11",
+ "label": "Nov 2026",
+ "latest_month": "2026-11-01",
  "table": "MoSPI CPI, 2024 base (getCPIData: Current from Jan 2025, Back Jan 2013-Dec 2024); 2010 base (getCPIIndex) Jan 2011-Dec 2012, linked",
  "link_factors_2010": {
   "rural": 0.431664,
@@ -9,22 +9,22 @@
   "combined": 0.437915
  },
  "link_year": "2013",
- "processed_at": "2026-11-13T01:26:05Z",
- "rows": 570,
+ "processed_at": "2026-12-14T14:13:11Z",
+ "rows": 573,
  "warnings": [],
- "fingerprint": "866322225cdd936a",
- "long_rows": 1638,
+ "fingerprint": "05659ed6b0831b38",
+ "long_rows": 1647,
  "back_components": 0,
  "calculated_vs_published": {
   "combined": {
    "max_gap_pp": -0.54,
    "month": "2013-05",
-   "mean_abs_gap_pp": 0.073
+   "mean_abs_gap_pp": 0.072
   },
   "rural": {
    "max_gap_pp": -0.49,
    "month": "2025-01",
-   "mean_abs_gap_pp": 0.056
+   "mean_abs_gap_pp": 0.055
   },
   "urban": {
    "max_gap_pp": -1.11,
@@ -40,6 +40,10 @@
   {
    "code": "M2026-10",
    "processed_at": "2026-11-13T01:26:05Z"
+  },
+  {
+   "code": "M2026-11",
+   "processed_at": "2026-12-14T14:13:11Z"
   }
  ]
 }

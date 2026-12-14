@@ -1,7 +1,7 @@
 {
- "code": "M2026-10",
- "label": "Oct 2026",
- "latest_month": "2026-10-01",
+ "code": "M2026-11",
+ "label": "Nov 2026",
+ "latest_month": "2026-11-01",
  "table": "Calculated from MoSPI CPI 2024 item indices (all-India, combined) and Annex 5.3d item weights; 2012-base residual core linked over 2025",
  "weights": {
   "core1": 53.04,
@@ -16,12 +16,12 @@
   "core2": 0.53691
  },
  "link_year": "2025",
- "processed_at": "2026-11-13T01:33:21Z",
- "rows": 308,
+ "processed_at": "2026-12-14T14:20:48Z",
+ "rows": 310,
  "warnings": [],
- "fingerprint": "759cef44cf3a471f",
- "headline_fingerprint": "866322225cdd936a",
- "long_rows": 592,
+ "fingerprint": "5b11580c1356a0b9",
+ "headline_fingerprint": "05659ed6b0831b38",
+ "long_rows": 596,
  "calc_version": 14,
  "history": [
   {
@@ -31,6 +31,10 @@
   {
    "code": "M2026-10",
    "processed_at": "2026-11-13T01:33:21Z"
+  },
+  {
+   "code": "M2026-11",
+   "processed_at": "2026-12-14T14:20:48Z"
   }
  ]
 }

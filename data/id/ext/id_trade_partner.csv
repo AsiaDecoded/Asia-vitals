@@ -2047,14 +2047,14 @@ date,flow,partner,label,value,yoy,status
 2026-04-01,exports,rest_asia,Rest of Asia,4863.523,30.844,
 2026-04-01,exports,row,RoW,2698.5,12.582,
 2026-04-01,exports,total,Total,25072.384,22.166,
-2026-05-01,exports,us,US,2541.003,-6.356,provisional
-2026-05-01,exports,china,China,5937.364,7.749,provisional
-2026-05-01,exports,asean,ASEAN,4905.741,2.857,provisional
-2026-05-01,exports,eu,EU,1577.378,-14.448,provisional
-2026-05-01,exports,japan,Japan,1271.651,-3.669,provisional
-2026-05-01,exports,rest_asia,Rest of Asia,4364.603,-7.759,provisional
-2026-05-01,exports,row,RoW,2432.318,-26.195,provisional
-2026-05-01,exports,total,Total,23030.059,-4.774,provisional
+2026-05-01,exports,us,US,2541.003,-6.356,
+2026-05-01,exports,china,China,5937.364,7.749,
+2026-05-01,exports,asean,ASEAN,4905.741,2.857,
+2026-05-01,exports,eu,EU,1577.378,-14.448,
+2026-05-01,exports,japan,Japan,1271.651,-3.669,
+2026-05-01,exports,rest_asia,Rest of Asia,4364.603,-7.759,
+2026-05-01,exports,row,RoW,2432.318,-26.195,
+2026-05-01,exports,total,Total,23030.059,-4.774,
 2026-06-01,exports,us,US,3085.641,16.103,provisional
 2026-06-01,exports,china,China,6139.287,16.642,provisional
 2026-06-01,exports,asean,ASEAN,5055.332,10.591,provisional
@@ -2072,21 +2072,29 @@ date,flow,partner,label,value,yoy,status
 2026-07-01,exports,row,RoW,2782.874,-8.864,provisional
 2026-07-01,exports,total,Total,26082.941,6.753,provisional
 2026-08-01,exports,us,US,3209.751,19.184,provisional
-2026-08-01,exports,china,China,7019.491,14.648,provisional
-2026-08-01,exports,asean,ASEAN,5088.854,7.807,provisional
+2026-08-01,exports,china,China,7090.98,15.815,provisional
+2026-08-01,exports,asean,ASEAN,5074.439,7.502,provisional
 2026-08-01,exports,eu,EU,1573.022,-4.777,provisional
 2026-08-01,exports,japan,Japan,1470.151,-16.529,provisional
-2026-08-01,exports,rest_asia,Rest of Asia,5602.637,12.792,provisional
+2026-08-01,exports,rest_asia,Rest of Asia,5545.563,11.643,provisional
 2026-08-01,exports,row,RoW,2813.066,-4.781,provisional
 2026-08-01,exports,total,Total,26776.972,7.664,provisional
-2026-09-01,exports,us,US,2967.954,23.316,very provisional
-2026-09-01,exports,china,China,6933.275,13.218,very provisional
-2026-09-01,exports,asean,ASEAN,5216.975,9.217,very provisional
-2026-09-01,exports,eu,EU,1753.824,2.79,very provisional
-2026-09-01,exports,japan,Japan,1469.342,0.843,very provisional
-2026-09-01,exports,rest_asia,Rest of Asia,6317.282,33.269,very provisional
-2026-09-01,exports,row,RoW,2924.338,-14.3,very provisional
-2026-09-01,exports,total,Total,27582.99,12.021,very provisional
+2026-09-01,exports,us,US,2967.954,23.316,provisional
+2026-09-01,exports,china,China,6892.743,12.556,provisional
+2026-09-01,exports,asean,ASEAN,5230.424,9.499,provisional
+2026-09-01,exports,eu,EU,1753.824,2.79,provisional
+2026-09-01,exports,japan,Japan,1459.55,0.171,provisional
+2026-09-01,exports,rest_asia,Rest of Asia,6354.157,34.047,provisional
+2026-09-01,exports,row,RoW,2924.338,-14.3,provisional
+2026-09-01,exports,total,Total,27582.99,12.021,provisional
+2026-10-01,exports,us,US,3057.637,21.406,very provisional
+2026-10-01,exports,china,China,6987.151,13.933,very provisional
+2026-10-01,exports,asean,ASEAN,5524.193,15.808,very provisional
+2026-10-01,exports,eu,EU,2025.334,3.852,very provisional
+2026-10-01,exports,japan,Japan,1578.443,2.901,very provisional
+2026-10-01,exports,rest_asia,Rest of Asia,6159.571,35.281,very provisional
+2026-10-01,exports,row,RoW,2645.38,-0.758,very provisional
+2026-10-01,exports,total,Total,27977.71,15.973,very provisional
 2005-01-01,imports,us,US,321.979,,
 2005-01-01,imports,china,China,482.806,,
 2005-01-01,imports,asean,ASEAN,1562.087,,
@@ -4135,14 +4143,14 @@ date,flow,partner,label,value,yoy,status
 2026-04-01,imports,rest_asia,Rest of Asia,2391.788,-14.498,
 2026-04-01,imports,row,RoW,4638.275,53.381,
 2026-04-01,imports,total,Total,25074.187,22.085,
-2026-05-01,imports,us,US,1260.719,16.311,provisional
-2026-05-01,imports,china,China,8478.422,14.854,provisional
-2026-05-01,imports,asean,ASEAN,5707.764,44.019,provisional
-2026-05-01,imports,eu,EU,1760.516,92.781,provisional
-2026-05-01,imports,japan,Japan,1028.97,-19.074,provisional
-2026-05-01,imports,rest_asia,Rest of Asia,3212.407,22.084,provisional
-2026-05-01,imports,row,RoW,3545.456,18.179,provisional
-2026-05-01,imports,total,Total,24994.253,23.458,provisional
+2026-05-01,imports,us,US,1260.719,16.311,
+2026-05-01,imports,china,China,8478.422,14.854,
+2026-05-01,imports,asean,ASEAN,5707.764,44.019,
+2026-05-01,imports,eu,EU,1760.516,92.781,
+2026-05-01,imports,japan,Japan,1028.97,-19.074,
+2026-05-01,imports,rest_asia,Rest of Asia,3212.407,22.084,
+2026-05-01,imports,row,RoW,3545.456,18.179,
+2026-05-01,imports,total,Total,24994.253,23.458,
 2026-06-01,imports,us,US,1663.943,33.275,provisional
 2026-06-01,imports,china,China,9577.231,39.226,provisional
 2026-06-01,imports,asean,ASEAN,4951.985,33.855,provisional
@@ -4167,14 +4175,22 @@ date,flow,partner,label,value,yoy,status
 2026-08-01,imports,rest_asia,Rest of Asia,3094.391,33.013,provisional
 2026-08-01,imports,row,RoW,3531.415,9.538,provisional
 2026-08-01,imports,total,Total,23261.261,18.484,provisional
-2026-09-01,imports,us,US,1161.484,-13.807,very provisional
-2026-09-01,imports,china,China,9555.401,30.468,very provisional
-2026-09-01,imports,asean,ASEAN,4587.848,16.083,very provisional
-2026-09-01,imports,eu,EU,1276.223,18.319,very provisional
-2026-09-01,imports,japan,Japan,1163.773,6.469,very provisional
-2026-09-01,imports,rest_asia,Rest of Asia,2615.569,7.094,very provisional
-2026-09-01,imports,row,RoW,3353.722,-2.596,very provisional
-2026-09-01,imports,total,Total,23714.02,14.667,very provisional
+2026-09-01,imports,us,US,1161.484,-13.807,provisional
+2026-09-01,imports,china,China,9555.401,30.468,provisional
+2026-09-01,imports,asean,ASEAN,4587.848,16.083,provisional
+2026-09-01,imports,eu,EU,1276.223,18.319,provisional
+2026-09-01,imports,japan,Japan,1163.773,6.469,provisional
+2026-09-01,imports,rest_asia,Rest of Asia,2615.569,7.094,provisional
+2026-09-01,imports,row,RoW,3353.722,-2.596,provisional
+2026-09-01,imports,total,Total,23714.02,14.667,provisional
+2026-10-01,imports,us,US,1425.736,34.991,very provisional
+2026-10-01,imports,china,China,9429.062,15.676,very provisional
+2026-10-01,imports,asean,ASEAN,6321.567,53.084,very provisional
+2026-10-01,imports,eu,EU,982.72,-8.119,very provisional
+2026-10-01,imports,japan,Japan,1274.035,10.13,very provisional
+2026-10-01,imports,rest_asia,Rest of Asia,3601.45,35.743,very provisional
+2026-10-01,imports,row,RoW,3752.558,12.526,very provisional
+2026-10-01,imports,total,Total,26787.127,24.295,very provisional
 2005-01-01,balance,us,US,410.352,,
 2005-01-01,balance,china,China,-63.756,,
 2005-01-01,balance,asean,ASEAN,-461.791,,
@@ -6223,14 +6239,14 @@ date,flow,partner,label,value,yoy,status
 2026-04-01,balance,rest_asia,Rest of Asia,2471.735,,
 2026-04-01,balance,row,RoW,-1939.775,,
 2026-04-01,balance,total,Total,-1.803,,
-2026-05-01,balance,us,US,1280.284,,provisional
-2026-05-01,balance,china,China,-2541.057,,provisional
-2026-05-01,balance,asean,ASEAN,-802.022,,provisional
-2026-05-01,balance,eu,EU,-183.138,,provisional
-2026-05-01,balance,japan,Japan,242.681,,provisional
-2026-05-01,balance,rest_asia,Rest of Asia,1152.196,,provisional
-2026-05-01,balance,row,RoW,-1113.138,,provisional
-2026-05-01,balance,total,Total,-1964.194,,provisional
+2026-05-01,balance,us,US,1280.284,,
+2026-05-01,balance,china,China,-2541.057,,
+2026-05-01,balance,asean,ASEAN,-802.022,,
+2026-05-01,balance,eu,EU,-183.138,,
+2026-05-01,balance,japan,Japan,242.681,,
+2026-05-01,balance,rest_asia,Rest of Asia,1152.196,,
+2026-05-01,balance,row,RoW,-1113.138,,
+2026-05-01,balance,total,Total,-1964.194,,
 2026-06-01,balance,us,US,1421.698,,provisional
 2026-06-01,balance,china,China,-3437.943,,provisional
 2026-06-01,balance,asean,ASEAN,103.347,,provisional
@@ -6248,18 +6264,26 @@ date,flow,partner,label,value,yoy,status
 2026-07-01,balance,row,RoW,-1563.451,,provisional
 2026-07-01,balance,total,Total,-419.861,,provisional
 2026-08-01,balance,us,US,1963.876,,provisional
-2026-08-01,balance,china,China,-1466.521,,provisional
-2026-08-01,balance,asean,ASEAN,559.043,,provisional
+2026-08-01,balance,china,China,-1395.032,,provisional
+2026-08-01,balance,asean,ASEAN,544.627,,provisional
 2026-08-01,balance,eu,EU,361.641,,provisional
 2026-08-01,balance,japan,Japan,307.775,,provisional
-2026-08-01,balance,rest_asia,Rest of Asia,2508.246,,provisional
+2026-08-01,balance,rest_asia,Rest of Asia,2451.172,,provisional
 2026-08-01,balance,row,RoW,-718.349,,provisional
 2026-08-01,balance,total,Total,3515.712,,provisional
-2026-09-01,balance,us,US,1806.47,,very provisional
-2026-09-01,balance,china,China,-2622.126,,very provisional
-2026-09-01,balance,asean,ASEAN,629.127,,very provisional
-2026-09-01,balance,eu,EU,477.601,,very provisional
-2026-09-01,balance,japan,Japan,305.57,,very provisional
-2026-09-01,balance,rest_asia,Rest of Asia,3701.713,,very provisional
-2026-09-01,balance,row,RoW,-429.384,,very provisional
-2026-09-01,balance,total,Total,3868.97,,very provisional
+2026-09-01,balance,us,US,1806.47,,provisional
+2026-09-01,balance,china,China,-2662.658,,provisional
+2026-09-01,balance,asean,ASEAN,642.576,,provisional
+2026-09-01,balance,eu,EU,477.601,,provisional
+2026-09-01,balance,japan,Japan,295.778,,provisional
+2026-09-01,balance,rest_asia,Rest of Asia,3738.587,,provisional
+2026-09-01,balance,row,RoW,-429.384,,provisional
+2026-09-01,balance,total,Total,3868.97,,provisional
+2026-10-01,balance,us,US,1631.901,,very provisional
+2026-10-01,balance,china,China,-2441.911,,very provisional
+2026-10-01,balance,asean,ASEAN,-797.374,,very provisional
+2026-10-01,balance,eu,EU,1042.614,,very provisional
+2026-10-01,balance,japan,Japan,304.408,,very provisional
+2026-10-01,balance,rest_asia,Rest of Asia,2558.122,,very provisional
+2026-10-01,balance,row,RoW,-1107.178,,very provisional
+2026-10-01,balance,total,Total,1190.582,,very provisional
