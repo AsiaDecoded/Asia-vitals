@@ -1,0 +1,314 @@
+{
+ "M015021": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015021",
+  "title": "Expenditure On Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M014871": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014871",
+  "title": "Expenditure On Gross Domestic Product At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M014921": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014921",
+  "title": "Expenditure On Gross Domestic Product Deflators (2015 = 100), Annual",
+  "tableType": "time series"
+ },
+ "M015111": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015111",
+  "title": "Expenditure On Gross Domestic Product Deflators (2015 = 100), Quarterly",
+  "tableType": "time series"
+ },
+ "M014911": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014911",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014811": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014811",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M014812": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M014812",
+  "title": "Expenditure On Gross Domestic Product In Chained (2015) Dollars, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M015041": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Private Consumption Expenditure",
+  "id": "M015041",
+  "title": "Private Consumption Expenditure At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M014881": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Private Consumption Expenditure",
+  "id": "M014881",
+  "title": "Private Consumption Expenditure At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M014951": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Private Consumption Expenditure",
+  "id": "M014951",
+  "title": "Private Consumption Expenditure In Chained (2015) Dollars, Annual",
+  "tableType": "time series"
+ },
+ "M014851": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Private Consumption Expenditure",
+  "id": "M014851",
+  "title": "Private Consumption Expenditure In Chained (2015) Dollars, Quarterly",
+  "tableType": "time series"
+ },
+ "M015531": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Expenditure on Gross Domestic Product (GDP)",
+  "id": "M015531",
+  "title": "Share Of Expenditure On Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M015101": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross National Income, National Saving and Investment",
+  "id": "M015101",
+  "title": "Gross National Income, National Saving And Investment At Current Prices In USD, Annual",
+  "tableType": "time series"
+ },
+ "M015031": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross National Income, National Saving and Investment",
+  "id": "M015031",
+  "title": "Gross National Income, National Saving And Investment At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M016111": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Government Consumption Expenditure",
+  "id": "M016111",
+  "title": "Individual And Collective Government Consumption Expenditure At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M016121": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Government Consumption Expenditure",
+  "id": "M016121",
+  "title": "Individual And Collective Government Consumption Expenditure At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M060391": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060391",
+  "title": "Singapore's Balance Of Payments Services Trade By Modes Of Supply, Annual",
+  "tableType": "time series"
+ },
+ "M060301": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060301",
+  "title": "Singapore's Balance Of Payments, Additional Details Of The Current Account, Annual",
+  "tableType": "time series"
+ },
+ "M060181": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060181",
+  "title": "Singapore's Balance Of Payments, Annual",
+  "tableType": "time series"
+ },
+ "M060171": {
+  "theme": "Economy & Prices",
+  "subject": "International Accounts",
+  "topic": "Balance of Payments (BOP)",
+  "id": "M060171",
+  "title": "Singapore's Balance Of Payments, Quarterly",
+  "tableType": "time series"
+ },
+ "M060481": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "International Trade in Services (TIS)",
+  "id": "M060481",
+  "title": "Singapore's Share Of Global Trade In Services, Annual",
+  "tableType": "time series"
+ },
+ "M060311": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "International Trade in Services (TIS)",
+  "id": "M060311",
+  "title": "Trade In Services By Detailed Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060251": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "International Trade in Services (TIS)",
+  "id": "M060251",
+  "title": "Trade In Services By Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060421": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Export of Services",
+  "id": "M060421",
+  "title": "Exports Of Services By Enterprise Size And Major Trading Partner, Annual",
+  "tableType": "time series"
+ },
+ "M060401": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Export of Services",
+  "id": "M060401",
+  "title": "Exports Of Services By Enterprise Size And Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060361": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Export of Services",
+  "id": "M060361",
+  "title": "Exports Of Services By Industry And Major Trading Partner, Annual",
+  "tableType": "time series"
+ },
+ "M060341": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Export of Services",
+  "id": "M060341",
+  "title": "Exports Of Services By Industry And Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060261": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Export of Services",
+  "id": "M060261",
+  "title": "Exports Of Services By Major Trading Partner And Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060201": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Export of Services",
+  "id": "M060201",
+  "title": "Exports Of Services By Major Trading Partner, Annual",
+  "tableType": "time series"
+ },
+ "M060461": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Export of Services",
+  "id": "M060461",
+  "title": "Exports Of Services By Ownership And Major Trading Partner, Annual",
+  "tableType": "time series"
+ },
+ "M060441": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Export of Services",
+  "id": "M060441",
+  "title": "Exports Of Services By Ownership And Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060431": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Import of Services",
+  "id": "M060431",
+  "title": "Imports Of Services By Enterprise Size And Major Trading Partner, Annual",
+  "tableType": "time series"
+ },
+ "M060411": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Import of Services",
+  "id": "M060411",
+  "title": "Imports Of Services By Enterprise Size And Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060371": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Import of Services",
+  "id": "M060371",
+  "title": "Imports Of Services By Industry And Major Trading Partner, Annual",
+  "tableType": "time series"
+ },
+ "M060351": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Import of Services",
+  "id": "M060351",
+  "title": "Imports Of Services By Industry And Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060271": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Import of Services",
+  "id": "M060271",
+  "title": "Imports Of Services By Major Trading Partner And Services Category, Annual",
+  "tableType": "time series"
+ },
+ "M060211": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Import of Services",
+  "id": "M060211",
+  "title": "Imports Of Services By Major Trading Partner, Annual",
+  "tableType": "time series"
+ },
+ "M060471": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Import of Services",
+  "id": "M060471",
+  "title": "Imports Of Services By Ownership And Major Trading Partner, Annual",
+  "tableType": "time series"
+ },
+ "M060451": {
+  "theme": "Trade & Investment",
+  "subject": "Trade in Services (TIS)",
+  "topic": "Import of Services",
+  "id": "M060451",
+  "title": "Imports Of Services By Ownership And Services Category, Annual",
+  "tableType": "time series"
+ }
+}
