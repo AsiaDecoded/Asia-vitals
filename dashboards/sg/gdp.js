@@ -447,14 +447,27 @@ dash.calc('expenditure_latest', {
     const rows = (key, comp) => (An ? annRows(key, comp) : qRows(comp));
     const gdpLine = An ? (view === 'C' ? av('GDP', 'contrib') : annRows('GDP', 'GDP')) : qv('GDP', 'real_yoy');
     const aria = `Singapore GDP by broad industry, ${view === 'S' ? 'shares of nominal GDP' : view === 'C' ? 'contributions to real growth' : 'real growth'}, ${An ? 'annual' : 'quarterly'}`;
+    // Shares and Contribution split services into wholesale trade and services excluding wholesale trade (services less
+    // wholesale: shares of nominal GDP and published contributions both add up), from the first date wholesale trade
+    // is published (shares 2005, annual contributions 2006, quarterly contributions 2007)
+    const splitParts = () => {
+      const ws = rows('wholesale', 'Wholesale trade'), wm = new Map(ws.map((r) => [r.date, r.v])), d0 = (ws[0] || { date: '9999' }).date;
+      const svx = rows('services', 'Services producing industries').filter((r) => wm.has(r.date)).map((r) => ({ ...r, v: r.v - wm.get(r.date) }));
+      const on = (rs) => rs.filter((r) => r.date >= d0);
+      const parts = [['goods', 'Goods', BLUE, on(rows('goods', 'Goods producing industries'))], ['wholesale', 'Wholesale', NAVY, ws],
+        ['svx', 'Services ex WT', YELLOW, svx], ['dwellings', 'Dwellings', GREEN, on(rows('dwellings', 'Ownership of dwellings'))],
+        ['taxes', 'Taxes', GREY, on(rows('taxes', 'Taxes on products'))]];
+      return { parts, d0 };
+    };
     if (view === 'S') {
+      const { parts } = splitParts();
       J.chart('g-contrib', { off: `g-contrib-S${An ? 'A' : 'Q'}`, unit: '% of GDP', cap: 100, q: !An, a: An, aria,
-        series: BPARTS.slice().reverse().map(([k, c, name, color], i) => ({ key: k, name, color, bar: true, z: BPARTS.length - 1 - i, suf: '%', rows: rows(k, c) })) });
+        series: parts.slice().reverse().map(([k, name, color, rs], i) => ({ key: k, name, color, bar: true, z: parts.length - 1 - i, suf: '%', rows: rs })) });
     } else if (view === 'C') {
-      const d0 = (qv('Goods producing industries', 'contrib_yoy')[0] || { date: '9999' }).date;
+      const { parts, d0 } = splitParts();
       J.chart('g-contrib', { off: `g-contrib-C${An ? 'A' : 'Q'}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: An ? gdpLine : gdpLine.filter((r) => r.date >= d0) }]
-          .concat(BPARTS.slice().reverse().map(([k, c, name, color], i) => ({ key: k, name, color, bar: true, z: BPARTS.length - 1 - i, suf: ' ppt', rows: rows(k, c) }))) });
+        series: [{ key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: gdpLine.filter((r) => r.date >= d0) }]
+          .concat(parts.slice().reverse().map(([k, name, color, rs], i) => ({ key: k, name, color, bar: true, z: parts.length - 1 - i, suf: ' ppt', rows: rs }))) });
     } else {
       J.chart('g-contrib', { off: `g-contrib-G${An ? 'A' : 'Q'}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
         series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }]
