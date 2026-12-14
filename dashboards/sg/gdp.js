@@ -502,8 +502,8 @@ dash.calc('expenditure_latest', {
   });
   const EXP_G = [['1.1.1', 'Private', 'Private consumption', BLUE], ['1.1.2', 'Govt', 'Government consumption', NAVY], ['1.2.1', 'GFCF', 'Gross fixed capital formation', YELLOW],
     ['1.5.1', 'Exports', 'Exports of goods and services', GREEN], ['1.5.2', 'Imports', 'Imports of goods and services', LRED]];
-  const EXP_S = [['1.1.1', 'Private', 'Private consumption', BLUE], ['1.1.2', 'Govt', 'Government consumption', NAVY], ['1.2.1', 'GFCF', 'Gross fixed capital formation', YELLOW],
-    ['1.2.2', 'Stocks', 'Changes in inventories', LGREY], ['1.5', 'Net exports', 'Net exports of goods and services', GREEN], ['1.6', 'Discrep.', 'Statistical discrepancy', MGREY, true]];
+  // shares: lines for private and government consumption and investment (GFCF) only (her request, 14 Dec 2026)
+  const EXP_S = [['1.1.1', 'Private', 'Private consumption', BLUE], ['1.1.2', 'Govt', 'Government consumption', NAVY], ['1.2.1', 'Investment', 'Gross fixed capital formation', YELLOW]];
   const EXP_C = [['1.1.1.1.2', 'Private', 'Private consumption', BLUE], ['1.1.1.1.1', 'Govt', 'Public consumption', NAVY], ['1.1.1.2', 'GFCF', 'Gross fixed capital formation', YELLOW],
     ['1.1.2', 'Stocks', 'Changes in inventories', LGREY], ['1.2', 'Exports', 'External demand (exports of goods and services)', GREEN]];
   { const el = document.getElementById('g-expc-vseg');
@@ -547,7 +547,7 @@ dash.calc('expenditure_latest', {
     const tag = `${view}${An ? 'A' : 'Q'}`;
     if (view === 'S') {
       J.chart('g-expc', { off: `g-expc-${tag}`, unit: '% of GDP', zero: true, q: !An, a: An, aria,
-        series: EXP_S.slice().reverse().map(([sn, name, tip, color, nol], i) => ({ key: sn, name, tip, color, nolegend: !!nol, bar: true, z: EXP_S.length - 1 - i, suf: '%', rows: share(sn) })) });
+        series: EXP_S.map(([sn, name, tip, color]) => ({ key: sn, name, tip, color, suf: '%', rows: share(sn) })) });
     } else if (view === 'C') {
       const T = td[An ? 'A' : 'Q'];
       J.chart('g-expc', { off: `g-expc-${tag}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
