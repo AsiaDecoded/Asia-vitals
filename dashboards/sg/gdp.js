@@ -470,7 +470,7 @@ dash.calc('expenditure_latest', {
     } else {
       const P = BPARTS.map(([k, c, name, color]) => ({ key: k, name, color, suf: '%', rows: rows(k, c) }));
       J.chart('g-contrib', { off: `g-contrib-G${An ? 'A' : 'Q'}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }].concat(P) });
+        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }].concat(P.filter((x) => x.key !== 'taxes')) });
     }
   });
 
