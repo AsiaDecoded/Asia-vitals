@@ -13,6 +13,7 @@ window.JG_SETTINGS = {
   'g-levels': { start: '1995-01-01', view: 'real' },
   'g-defl': { start: '1995-01-01' },
   'g-contrib': { start: '2005-01-01', view: 'A', show: 'G' },
+  'g-keyind': { start: '2005-01-01', view: 'A', show: 'G' },
   'g-expc': { start: '2005-01-01', view: 'A', show: 'G' },
   // Inflation tab
   'ppi-cpi': { start: '2016-01-01' },
