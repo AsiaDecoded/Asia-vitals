@@ -25,7 +25,7 @@ data/sg/gdp/sg_gdp_annual.csv, annual GDP and GDP per capita from 1960, one row 
   pc_nominal / pc_usd     per capita GDP at current prices, S$ and US$ (M015121 rows 2 and 92)
 
 data/sg/gdp/sg_gdp_ind_annual.csv, annual GDP by broad industry from 1960 (date YYYY-01-01, component: GDP, goods, services,
-  dwellings, taxes): real_level (chained 2015 dollars, M015721), nominal_level (current prices, M015731), contrib
+  dwellings, taxes, and the key industries mfg, construction, wholesale (from 2005), transport, finance): real_level (chained 2015 dollars, M015721), nominal_level (current prices, M015731), contrib
   (contribution to real GDP growth, ppt, M015741, from 1961)
 
 data/sg/gdp/sg_gdp_exp_annual.csv, annual expenditure on GDP from 1960 (date YYYY-01-01, series_no, component):
@@ -38,6 +38,9 @@ data/sg/gdp/sg_gdp_exp_detail.csv, quarterly detail under private consumption an
   component, real_level_orig, nominal_level_orig; not seasonally adjusted, S$ million): block pce = private consumption
   by purpose (chained M014851, current M014881); block gfcf = GFCF by asset type and by public and private sector
   (chained M014841; current prices M014891 by asset type only, none by sector)
+
+data/sg/gdp/sg_gdp_iip.csv, EDB index of industrial production by industry cluster (2025 = 100), y/y % as published, not
+  seasonally adjusted, quarterly from 1984 (M355451; date, series_no, component, yoy): total, six clusters and segments.
 
 data/sg/gdp/sg_gdp_wts.csv, Wholesale Trade Series sales volume, y/y % as published, not seasonally adjusted, from Q1
   2025 (date, block foreign/domestic, series_no, component, real_yoy): foreign (M602541) and domestic (M602481), total,
@@ -81,12 +84,15 @@ EXP_ANN = {"real_level": "M014911", "nominal_level": "M015021"}
 TD_CONTRIB = {"Q": "M014831", "A": "M014941"}
 EXP_DETAIL = {"pce": ("M014851", "M014881"), "gfcf": ("M014841", "M014891")}
 WTS = {"foreign": "M602541", "domestic": "M602481"}
+IIP = "M355451"
 TD_NAMES = {"1": "Total demand", "1.1": "Total domestic demand", "1.1.1": "Final domestic demand",
             "1.1.1.1": "Consumption", "1.1.1.1.1": "Public consumption", "1.1.1.1.2": "Private consumption",
             "1.1.1.2": "Gross fixed capital formation", "1.1.1.2.1": "Public GFCF", "1.1.1.2.2": "Private GFCF",
             "1.1.2": "Changes in inventories", "1.2": "External demand"}
 ANN_IND_ROWS = {"gdp": "GDP", "goods producing industries": "goods", "services producing industries": "services",
-                "ownership of dwellings": "dwellings", "taxes on products": "taxes"}
+                "ownership of dwellings": "dwellings", "taxes on products": "taxes", "manufacturing": "mfg",
+                "construction": "construction", "wholesale trade": "wholesale", "transportation & storage": "transport",
+                "finance & insurance": "finance"}
 EXPEND = {"real_level_orig": "M014811", "real_level": "M014812", "nominal_level_orig": "M014871", "deflator_index": "M015111"}
 IND_COLS = ["date", "component", "series_no", "order", "depth", "real_level", "nominal_level", "real_level_orig",
             "nominal_level_orig", "real_qoq", "real_qoq_ann", "real_yoy", "nominal_yoy", "contrib_yoy", "deflator_index"]
@@ -163,7 +169,7 @@ def _num(v):
 def update(from_dir=None, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()) | {t for pair in EXP_DETAIL.values() for t in pair} | set(WTS.values()))
+    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()) | {t for pair in EXP_DETAIL.values() for t in pair} | set(WTS.values()) | {IIP})
     if from_dir:
         raw = _load(tables, from_dir)
         metas = {t: raw[t]["meta"] for t in tables}
@@ -259,7 +265,7 @@ def update(from_dir=None, **_):
                 if c["key"].isdigit():
                     aind.setdefault((c["key"], key), {})[f] = v
     ly = max((y for y, _ in aind), default="")
-    for key in ("GDP", "goods", "services", "dwellings", "taxes"):
+    for key in ("GDP", "goods", "services", "dwellings", "taxes", "mfg", "construction", "wholesale", "transport", "finance"):
         got = aind.get((ly, key), {})
         if set(got) != set(ANN_IND):
             errors.append(f"annual industry {key} {ly}: has {sorted(got)}")
@@ -337,6 +343,23 @@ def update(from_dir=None, **_):
             errors.append(f"wholesale trade {block}: no total for {wlast}")
     if errors:
         raise CheckFailed(errors)
+    # ---- EDB index of industrial production by cluster, y/y as published
+    iip = {}
+    for r in raw[IIP]["rows"]:
+        for k, v in _cells(r):
+            if " " in k:
+                iip[(r["seriesNo"], _date(k))] = (_name(r["rowText"]), v)
+    ilast = max(d for (_, d) in iip) if iip else ""
+    for sn in ("1", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"):
+        if (sn, ilast) not in iip:
+            errors.append(f"IIP {sn}: no y/y for {ilast}")
+    if errors:
+        raise CheckFailed(errors)
+    with open(OUT / "sg_gdp_iip.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["date", "series_no", "component", "yoy"])
+        for (sn, d) in sorted(iip, key=lambda x: (x[1], [int(p) for p in x[0].split(".")])):
+            w.writerow([d, sn, iip[(sn, d)][0], _num(iip[(sn, d)][1])])
     with open(OUT / "sg_gdp_wts.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["date", "block", "series_no", "component", "real_yoy"])
