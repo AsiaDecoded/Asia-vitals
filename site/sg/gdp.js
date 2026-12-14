@@ -164,7 +164,7 @@ dash.calc('expenditure_latest', {
   // one pass over sg_gdp (J.memo caches by dataset): GDP series by field (g) and contributions to real y/y by industry (c), [{date, v}]
   const M = () => J.memo('sg_gdp', (d) => {
     const g = {}, c = {}, b = {};
-    const BROAD = ['GDP', 'Goods producing industries', 'Services producing industries', 'Ownership of dwellings', 'Taxes on products', 'Manufacturing', 'Construction', 'Wholesale trade', 'Transportation & storage', 'Finance & insurance'];
+    const BROAD = ['GDP', 'Goods producing industries', 'Services producing industries', 'Ownership of dwellings', 'Taxes on products', 'Manufacturing', 'Construction', 'Wholesale trade', 'Transportation & storage', 'Finance & insurance', 'Gross value added at basic prices'];
     d.forEach((r) => {
       if (BROAD.includes(r.component)) ['real_yoy', 'real_level_orig', 'nominal_level_orig', 'contrib_yoy'].forEach((k) => { const v = J.num(r[k]); if (v == null) return; const o = (b[r.component] = b[r.component] || {}); (o[k] = o[k] || []).push({ date: r.date, v }); });
       if (r.component === 'GDP') Object.keys(r).forEach((k) => { const v = J.num(r[k]); if (v == null || ['order', 'depth'].includes(k)) return; (g[k] = g[k] || []).push({ date: r.date, v }); });
@@ -244,6 +244,7 @@ dash.calc('expenditure_latest', {
       { key: 'nom', name: 'Nominal GDP', color: RED, suf: '%', rows: g.nominal_yoy || [] },
       { key: 'defl', name: 'GDP deflator', color: YELLOW, suf: '%', rows: defl }] });
   });
+
   // Chart 4: GDP deflator, 2015 = 100 (published as an index), and its y/y change on the right axis (calculated: the index
   // against the same quarter a year earlier; SingStat publishes no deflator growth rate)
   J.drawing('g-defl-chart', () => {
@@ -460,6 +461,30 @@ dash.calc('expenditure_latest', {
       J.chart('g-contrib', { off: `g-contrib-G${An ? 'A' : 'Q'}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
         series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }].concat(P.filter((x) => x.key !== 'taxes')) });
     }
+  });
+
+  // Chart 2, real GDP and real GVA growth: Quarterly (y/y as published, M015631), q/q SA (as published, M015902) and Annual
+  // (y/y of SingStat's annual chained levels from 1961, calculated, with a YTD point from the quarterly NSA levels).
+  J.seg('g-gva', 'g-gva');
+  J.drawing('g-gva-chart', () => {
+    const v = J.state['g-gva'], b = B(), GV = 'Gross value added at basic prices';
+    J.startOver['g-gva'] = v === 'A' ? J.setting('g-gva', 'startAnnual', '1961-01-01') : J.setting('g-gva', 'start', '2016-01-01');
+    const qv = (c, f) => ((b[c] || {})[f] || []);
+    const leg = (gdp, gva, suf) => [{ key: 'gdp', name: 'Real GDP', color: BLUE, suf, rows: gdp }, { key: 'gva', name: 'Real GVA', color: NAVY, suf, rows: gva }];
+    if (v === 'A') {
+      const ai = AI(); if (!J.ready('g-gva', b, ai)) return;
+      J.state.annual['g-gva'] = true;
+      const last = (qv('GDP', 'real_level_orig').slice(-1)[0] || { date: '0000-00' }), Y = +last.date.slice(0, 4), n = (+last.date.slice(5, 7) + 2) / 3;
+      const s2 = (c, prev) => { const v2 = qv(c, 'real_level_orig').filter((r) => +r.date.slice(0, 4) === (prev ? Y - 1 : Y) && +r.date.slice(5, 7) <= 3 * n); return v2.length === n ? d3.sum(v2, (r) => r.v) : null; };
+      const ann = (key, c) => { const rows = annChange(((ai[key] || {}).real_level) || []); const y = ytdQ(rows, () => pct(s2(c), s2(c, true))); if (y) rows.push(y); return rows; };
+      J.chart('g-gva', { off: 'g-gva-A', unit: '% y/y', zero: true, a: true, plain: true, aria: 'Singapore real GDP and GVA growth, annual', series: leg(ann('GDP', 'GDP'), ann('gva', GV), '%') });
+      return;
+    }
+    if (!J.ready('g-gva', b)) return;
+    J.state.annual['g-gva'] = false;
+    const f = v === 'S' ? 'real_qoq' : 'real_yoy';
+    J.chart('g-gva', { off: `g-gva-${v}`, unit: v === 'S' ? '% q/q, seasonally adjusted' : '% y/y', zero: true, q: true, plain: true,
+      aria: `Singapore real GDP and GVA growth, ${v === 'S' ? 'q/q seasonally adjusted' : 'y/y'}, quarterly`, series: leg(qv('GDP', f), qv(GV, f), '%') });
   });
 
   // Chart 7 (on the page), GDP by key industries: manufacturing, construction, wholesale trade, finance & insurance,
