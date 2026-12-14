@@ -9,8 +9,6 @@ window.JG_SETTINGS = {
   'g-gdppc': { start: '1960-01-01', view: 'level' },
   'g-gdppc-cur': { view: 'sgd' },
   'g-growth': { start: '2016-01-01', startAnnual: '1961-01-01', view: 'Q' },
-  'g-orig': { start: '1995-01-01', view: 'real' },
-  'g-levels': { start: '1995-01-01', view: 'real' },
   'g-defl': { start: '1995-01-01' },
   'g-contrib': { start: '2005-01-01', view: 'A', show: 'G' },
   'g-keyind': { start: '2005-01-01', view: 'A', show: 'G' },

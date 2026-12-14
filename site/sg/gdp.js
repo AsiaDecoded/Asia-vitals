@@ -244,18 +244,6 @@ dash.calc('expenditure_latest', {
       { key: 'nom', name: 'Nominal GDP', color: RED, suf: '%', rows: g.nominal_yoy || [] },
       { key: 'defl', name: 'GDP deflator', color: YELLOW, suf: '%', rows: defl }] });
   });
-  // Charts 5 and 6: GDP level, not seasonally adjusted and seasonally adjusted, S$ million per quarter
-  const level = (card, field) => {
-    J.seg(card, card);
-    J.drawing(`${card}-chart`, () => {
-      const g = G(); if (!J.ready(card, g)) return;
-      const real = J.state[card] !== 'nominal';
-      J.chart(card, { unit: 'S$ bn per quarter', q: true, aria: 'Singapore GDP level', series: [
-        { key: 'v', name: real ? 'Real, chained 2015 dollars' : 'Nominal, current prices', color: real ? BLUE : RED, dec: 1, nolegend: true, rows: g[`${real ? 'real' : 'nominal'}_${field}_bn`] || [] }] });
-    });
-  };
-  level('g-orig', 'level_orig');
-  level('g-levels', 'level');
   // Chart 4: GDP deflator, 2015 = 100 (published as an index), and its y/y change on the right axis (calculated: the index
   // against the same quarter a year earlier; SingStat publishes no deflator growth rate)
   J.drawing('g-defl-chart', () => {
