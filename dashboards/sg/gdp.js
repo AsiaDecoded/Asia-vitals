@@ -447,31 +447,45 @@ dash.calc('expenditure_latest', {
     const rows = (key, comp) => (An ? annRows(key, comp) : qRows(comp));
     const gdpLine = An ? (view === 'C' ? av('GDP', 'contrib') : annRows('GDP', 'GDP')) : qv('GDP', 'real_yoy');
     const aria = `Singapore GDP by broad industry, ${view === 'S' ? 'shares of nominal GDP' : view === 'C' ? 'contributions to real growth' : 'real growth'}, ${An ? 'annual' : 'quarterly'}`;
-    // Shares and Contribution split services into wholesale trade and services excluding wholesale trade (services less
-    // wholesale: shares of nominal GDP and published contributions both add up), from the first date wholesale trade
-    // is published (shares 2005, annual contributions 2006, quarterly contributions 2007)
-    const splitParts = () => {
-      const ws = rows('wholesale', 'Wholesale trade'), wm = new Map(ws.map((r) => [r.date, r.v])), d0 = (ws[0] || { date: '9999' }).date;
-      const svx = rows('services', 'Services producing industries').filter((r) => wm.has(r.date)).map((r) => ({ ...r, v: r.v - wm.get(r.date) }));
-      const on = (rs) => rs.filter((r) => r.date >= d0);
-      const parts = [['goods', 'Goods', BLUE, on(rows('goods', 'Goods producing industries'))], ['wholesale', 'Wholesale', NAVY, ws],
-        ['svx', 'Services ex WT', YELLOW, svx], ['dwellings', 'Dwellings', GREEN, on(rows('dwellings', 'Ownership of dwellings'))],
-        ['taxes', 'Taxes', GREY, on(rows('taxes', 'Taxes on products'))]];
-      return { parts, d0 };
+    // Services ex WT (services less wholesale trade). Shares and contributions subtract exactly (nominal shares and
+    // SingStat's published contributions add up); growth is from chained levels less wholesale, which do not add up,
+    // so it is approximate. Wholesale trade is published from 2005 (contributions 2006 annual, 2007 quarterly).
+    const ws = rows('wholesale', 'Wholesale trade'), wm = new Map(ws.map((r) => [r.date, r.v])), d0 = (ws[0] || { date: '9999' }).date;
+    const minus = (rs) => rs.filter((r) => wm.has(r.date)).map((r) => ({ ...r, v: r.v - wm.get(r.date) }));
+    // growth of services less wholesale, from levels (quarterly NSA chained levels; annual chained levels with YTD)
+    const svxGrowth = () => {
+      if (!An) {
+        const S = qv('Services producing industries', 'real_level_orig'), W = new Map(qv('Wholesale trade', 'real_level_orig').map((r) => [r.date, r.v]));
+        const L = new Map(S.filter((r) => W.has(r.date)).map((r) => [r.date, r.v - W.get(r.date)]));
+        return Array.from(L).filter(([d]) => L.has(`${+d.slice(0, 4) - 1}${d.slice(4)}`)).map(([d, v]) => ({ date: d, v: pct(v, L.get(`${+d.slice(0, 4) - 1}${d.slice(4)}`)) }));
+      }
+      const W = new Map(av('wholesale', 'real_level').map((r) => [r.date, r.v]));
+      const out = annChange(av('services', 'real_level').filter((r) => W.has(r.date)).map((r) => ({ ...r, v: r.v - W.get(r.date) })));
+      const y = ytdQ(out, () => { const s2 = (c, prev) => { const g = qv(c, 'real_level_orig'), last = (G().real_level_orig || []).slice(-1)[0], Y = +last.date.slice(0, 4), n = (+last.date.slice(5, 7) + 2) / 3; const v = g.filter((r) => +r.date.slice(0, 4) === (prev ? Y - 1 : Y) && +r.date.slice(5, 7) <= 3 * n); return v.length === n ? d3.sum(v, (r) => r.v) : null; };
+        const a = s2('Services producing industries'), b0 = s2('Wholesale trade'), c = s2('Services producing industries', true), d = s2('Wholesale trade', true);
+        return [a, b0, c, d].every((x) => x != null) ? pct(a - b0, c - d) : null; });
+      if (y) out.push(y);
+      return out;
     };
+    const SVX = ['svx', 'Services ex WT', PURPLE], WT = ['wholesale', 'Wholesale', NAVY];
+    // legend order: GDP, Goods, Services, Services ex WT, WT, Dwellings, Taxes (each where the view has it)
     if (view === 'S') {
-      const { parts } = splitParts();
-      J.chart('g-contrib', { off: `g-contrib-S${An ? 'A' : 'Q'}`, unit: '% of GDP', cap: 100, q: !An, a: An, aria,
-        series: parts.slice().reverse().map(([k, name, color, rs], i) => ({ key: k, name, color, bar: true, z: parts.length - 1 - i, suf: '%', rows: rs })) });
+      J.chart('g-contrib', { off: `g-contrib-S${An ? 'A' : 'Q'}`, unit: '% of GDP', q: !An, a: An, aria,
+        series: [['goods', 'Goods', BLUE, rows('goods', 'Goods producing industries')], ['services', 'Services', YELLOW, rows('services', 'Services producing industries')],
+          [...SVX, minus(rows('services', 'Services producing industries'))], [...WT, ws]]
+          .map(([k, name, color, rs]) => ({ key: k, name, color, suf: '%', rows: rs })) });
     } else if (view === 'C') {
-      const { parts, d0 } = splitParts();
+      const on = (rs) => rs.filter((r) => r.date >= d0);
+      // stack from the bottom: goods, services ex WT, WT, dwellings, taxes
+      const parts = [['goods', 'Goods', BLUE, on(rows('goods', 'Goods producing industries'))], [...SVX, minus(rows('services', 'Services producing industries'))],
+        [...WT, ws], ['dwellings', 'Dwellings', GREEN, on(rows('dwellings', 'Ownership of dwellings'))], ['taxes', 'Taxes', GREY, on(rows('taxes', 'Taxes on products'))]];
       J.chart('g-contrib', { off: `g-contrib-C${An ? 'A' : 'Q'}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
         series: [{ key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: gdpLine.filter((r) => r.date >= d0) }]
-          .concat(parts.slice().reverse().map(([k, name, color, rs], i) => ({ key: k, name, color, bar: true, z: parts.length - 1 - i, suf: ' ppt', rows: rs }))) });
+          .concat(parts.map(([k, name, color, rs], i) => ({ key: k, name, color, bar: true, z: i, suf: ' ppt', rows: rs }))) });
     } else {
+      const P = BPARTS.map(([k, c, name, color]) => ({ key: k, name, color, suf: '%', rows: rows(k, c) }));
       J.chart('g-contrib', { off: `g-contrib-G${An ? 'A' : 'Q'}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }]
-          .concat(BPARTS.map(([k, c, name, color]) => ({ key: k, name, color, suf: '%', rows: rows(k, c) }))) });
+        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }, P[0], P[1], { key: 'svx', name: 'Services ex WT', color: PURPLE, suf: '%', rows: svxGrowth() }, P[2], P[3]] });
     }
   });
 
