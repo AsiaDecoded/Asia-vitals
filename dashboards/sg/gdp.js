@@ -401,8 +401,9 @@ dash.calc('expenditure_latest', {
     Object.values(o).forEach((c) => Object.values(c).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
     return o;
   });
-  const BPARTS = [['goods', 'Goods producing industries', 'Goods', BLUE], ['services', 'Services producing industries', 'Services', YELLOW],
-    ['dwellings', 'Ownership of dwellings', 'Dwellings', GREEN], ['taxes', 'Taxes on products', 'Taxes', GREY]];
+  // colours in the template's order by legend position: blue, red, yellow, green, grey, navy, light grey
+  const BPARTS = [['goods', 'Goods producing industries', 'Goods', RED], ['services', 'Services producing industries', 'Services', YELLOW],
+    ['dwellings', 'Ownership of dwellings', 'Dwellings', NAVY], ['taxes', 'Taxes on products', 'Taxes', LGREY]];
   { const el = document.getElementById('g-contrib-vseg');
     if (el) {
       const btns = Array.from(el.querySelectorAll('button'));
@@ -441,25 +442,25 @@ dash.calc('expenditure_latest', {
     // 2006 annual, 2007 quarterly). Not in growth (chained levels do not add up; her choice 15 Dec).
     const ws = rows('wholesale', 'Wholesale trade'), wm = new Map(ws.map((r) => [r.date, r.v])), d0 = (ws[0] || { date: '9999' }).date;
     const minus = (rs) => rs.filter((r) => wm.has(r.date)).map((r) => ({ ...r, v: r.v - wm.get(r.date) }));
-    const SVX = ['svx', 'Services ex WT', PURPLE], WT = ['wholesale', 'Wholesale', NAVY];
+    const SVX = ['svx', 'Services ex WT', GREEN], WT = ['wholesale', 'Wholesale', GREY];
     // legend order: GDP, Goods, Services, Services ex WT, WT, Dwellings, Taxes (each where the view has it)
     if (view === 'S') {
       J.chart('g-contrib', { off: `g-contrib-S${An ? 'A' : 'Q'}`, unit: '% of GDP', q: !An, a: An, aria,
-        series: [['goods', 'Goods', BLUE, rows('goods', 'Goods producing industries')], ['services', 'Services', YELLOW, rows('services', 'Services producing industries')],
+        series: [['goods', 'Goods', RED, rows('goods', 'Goods producing industries')], ['services', 'Services', YELLOW, rows('services', 'Services producing industries')],
           [...SVX, minus(rows('services', 'Services producing industries'))]]
           .map(([k, name, color, rs]) => ({ key: k, name, color, suf: '%', rows: rs })) });
     } else if (view === 'C') {
       const on = (rs) => rs.filter((r) => r.date >= d0);
       // stack from the bottom: goods, services ex WT, WT, dwellings, taxes
-      const parts = [['goods', 'Goods', BLUE, on(rows('goods', 'Goods producing industries'))], [...SVX, minus(rows('services', 'Services producing industries'))],
-        [...WT, ws], ['dwellings', 'Dwellings', GREEN, on(rows('dwellings', 'Ownership of dwellings'))], ['taxes', 'Taxes', GREY, on(rows('taxes', 'Taxes on products'))]];
+      const parts = [['goods', 'Goods', RED, on(rows('goods', 'Goods producing industries'))], [...SVX, minus(rows('services', 'Services producing industries'))],
+        [...WT, ws], ['dwellings', 'Dwellings', NAVY, on(rows('dwellings', 'Ownership of dwellings'))], ['taxes', 'Taxes', LGREY, on(rows('taxes', 'Taxes on products'))]];
       J.chart('g-contrib', { off: `g-contrib-C${An ? 'A' : 'Q'}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: gdpLine.filter((r) => r.date >= d0) }]
+        series: [{ key: 'gdp', name: 'GDP y/y', color: BLUE, top: true, suf: '%', rows: gdpLine.filter((r) => r.date >= d0) }]
           .concat(parts.map(([k, name, color, rs], i) => ({ key: k, name, color, bar: true, z: i, suf: ' ppt', rows: rs }))) });
     } else {
       const P = BPARTS.map(([k, c, name, color]) => ({ key: k, name, color, suf: '%', rows: rows(k, c) }));
       J.chart('g-contrib', { off: `g-contrib-G${An ? 'A' : 'Q'}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }].concat(P.filter((x) => x.key !== 'taxes')) });
+        series: [{ key: 'gdp', name: 'GDP', color: BLUE, suf: '%', rows: gdpLine }].concat(P.filter((x) => x.key !== 'taxes')) });
     }
   });
 
@@ -470,7 +471,7 @@ dash.calc('expenditure_latest', {
     const v = J.state['g-gva'], b = B(), GV = 'Gross value added at basic prices';
     J.startOver['g-gva'] = v === 'A' ? J.setting('g-gva', 'startAnnual', '1961-01-01') : J.setting('g-gva', 'start', '2016-01-01');
     const qv = (c, f) => ((b[c] || {})[f] || []);
-    const leg = (gdp, gva, suf) => [{ key: 'gdp', name: 'Real GDP', color: BLUE, suf, rows: gdp }, { key: 'gva', name: 'Real GVA', color: NAVY, suf, rows: gva }];
+    const leg = (gdp, gva, suf) => [{ key: 'gdp', name: 'Real GDP', color: BLUE, suf, rows: gdp }, { key: 'gva', name: 'Real GVA', color: RED, suf, rows: gva }];
     if (v === 'A') {
       const ai = AI(); if (!J.ready('g-gva', b, ai)) return;
       J.state.annual['g-gva'] = true;
@@ -490,8 +491,8 @@ dash.calc('expenditure_latest', {
   // Chart 7 (on the page), GDP by key industries: manufacturing, construction, wholesale trade, finance & insurance,
   // transportation & storage and the rest of GDP. As chart 5, with shares as lines. Rest: shares 100 less the five
   // (calculated); contributions GDP y/y less the five published contributions (calculated); no growth (chained levels).
-  const KPARTS = [['mfg', 'Manufacturing', 'Mfg', NAVY], ['construction', 'Construction', 'Construction', YELLOW], ['wholesale', 'Wholesale trade', 'Wholesale', BLUE],
-    ['finance', 'Finance & insurance', 'Finance', GREEN], ['transport', 'Transportation & storage', 'Transport', PURPLE]];
+  const KPARTS = [['mfg', 'Manufacturing', 'Mfg', RED], ['construction', 'Construction', 'Construction', YELLOW], ['wholesale', 'Wholesale trade', 'Wholesale', GREEN],
+    ['finance', 'Finance & insurance', 'Finance', GREY], ['transport', 'Transportation & storage', 'Transport', NAVY]];
   { const el = document.getElementById('g-keyind-vseg');
     if (el) {
       const btns = Array.from(el.querySelectorAll('button'));
@@ -541,11 +542,11 @@ dash.calc('expenditure_latest', {
       const rest = restOf(gdpLine), d0 = (rest[0] || { date: '9999' }).date;
       const stack = [{ k: 'rest', name: 'Rest', color: LGREY, rows: rest }].concat(parts.slice().reverse());
       J.chart('g-keyind', { off: `g-keyind-C${An ? 'A' : 'Q'}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: gdpLine.filter((r) => r.date >= d0) }]
+        series: [{ key: 'gdp', name: 'GDP y/y', color: BLUE, top: true, suf: '%', rows: gdpLine.filter((r) => r.date >= d0) }]
           .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: stack.length - 1 - i, suf: ' ppt', rows: p.rows.filter((r) => r.date >= d0) }))) });
     } else {
       J.chart('g-keyind', { off: `g-keyind-G${An ? 'A' : 'Q'}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }]
+        series: [{ key: 'gdp', name: 'GDP', color: BLUE, suf: '%', rows: gdpLine }]
           .concat(parts.map((p) => ({ key: p.k, name: p.name, color: p.color, suf: '%', rows: p.rows }))) });
     }
   });
@@ -612,12 +613,12 @@ dash.calc('expenditure_latest', {
     ['Q', 'A'].forEach((f) => Object.values(o[f]).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1))));
     return o;
   });
-  const EXP_G = [['1.1.1', 'Private', 'Private consumption', BLUE], ['1.1.2', 'Govt', 'Government consumption', NAVY], ['1.2.1', 'GFCF', 'Gross fixed capital formation', YELLOW],
-    ['1.5.1', 'Exports', 'Exports of goods and services', GREEN], ['1.5.2', 'Imports', 'Imports of goods and services', LRED]];
+  const EXP_G = [['1.1.1', 'Private', 'Private consumption', RED], ['1.1.2', 'Govt', 'Government consumption', YELLOW], ['1.2.1', 'GFCF', 'Gross fixed capital formation', GREEN],
+    ['1.5.1', 'Exports', 'Exports of goods and services', GREY], ['1.5.2', 'Imports', 'Imports of goods and services', NAVY]];
   // shares: lines for private and government consumption and investment (GFCF) only (her request, 14 Dec 2026)
-  const EXP_S = [['1.1.1', 'Private', 'Private consumption', BLUE], ['1.1.2', 'Govt', 'Government consumption', NAVY], ['1.2.1', 'Investment', 'Gross fixed capital formation', YELLOW]];
-  const EXP_C = [['1.1.1.1.2', 'Private', 'Private consumption', BLUE], ['1.1.1.1.1', 'Govt', 'Public consumption', NAVY], ['1.1.1.2', 'GFCF', 'Gross fixed capital formation', YELLOW],
-    ['1.1.2', 'Stocks', 'Changes in inventories', LGREY], ['1.2', 'Exports', 'External demand (exports of goods and services)', GREEN]];
+  const EXP_S = [['1.1.1', 'Private', 'Private consumption', RED], ['1.1.2', 'Govt', 'Government consumption', YELLOW], ['1.2.1', 'Investment', 'Gross fixed capital formation', GREEN]];
+  const EXP_C = [['1.1.1.1.2', 'Private', 'Private consumption', RED], ['1.1.1.1.1', 'Govt', 'Public consumption', YELLOW], ['1.1.1.2', 'GFCF', 'Gross fixed capital formation', GREEN],
+    ['1.1.2', 'Stocks', 'Changes in inventories', LGREY], ['1.2', 'Exports', 'External demand (exports of goods and services)', GREY]];
   { const el = document.getElementById('g-expc-vseg');
     if (el) {
       const btns = Array.from(el.querySelectorAll('button'));
@@ -663,11 +664,11 @@ dash.calc('expenditure_latest', {
     } else if (view === 'C') {
       const T = td[An ? 'A' : 'Q'];
       J.chart('g-expc', { off: `g-expc-${tag}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'td', name: 'Total', tip: 'Total demand', color: RED, top: true, suf: '%', rows: T['1'] || [] }]
+        series: [{ key: 'td', name: 'Total', tip: 'Total demand', color: BLUE, top: true, suf: '%', rows: T['1'] || [] }]
           .concat(EXP_C.slice().reverse().map(([sn, name, tip, color], i) => ({ key: sn, name, tip, color, bar: true, z: EXP_C.length - 1 - i, suf: ' ppt', rows: T[sn] || [] }))) });
     } else {
       J.chart('g-expc', { off: `g-expc-${tag}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
-        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: growth('1') }]
+        series: [{ key: 'gdp', name: 'GDP', color: BLUE, suf: '%', rows: growth('1') }]
           .concat(EXP_G.map(([sn, name, tip, color]) => ({ key: sn, name, tip, color, suf: '%', rows: growth(sn) }))) });
     }
   });
