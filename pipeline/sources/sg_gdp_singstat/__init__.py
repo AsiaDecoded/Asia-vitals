@@ -34,6 +34,11 @@ data/sg/gdp/sg_gdp_td_contrib.csv, contributions to growth in total demand (not 
   (M014831, from 1977) and A (M014941, from 1961); date, series_no, component (consumption and GFCF split into public
   and private), contrib
 
+data/sg/gdp/sg_gdp_exp_detail.csv, quarterly detail under private consumption and GFCF (date, block, series_no,
+  component, real_level_orig, nominal_level_orig; not seasonally adjusted, S$ million): block pce = private consumption
+  by purpose (chained M014851, current M014881); block gfcf = GFCF by asset type and by public and private sector
+  (chained M014841; current prices M014891 by asset type only, none by sector)
+
 SingStat does not publish nominal q/q, deflator growth rates or q/q contributions; they are left out rather
 than calculated. The release code is the date SingStat last updated the tables (G<yyyy-mm-dd>), so a revision to
 the same quarter (advance estimate, then the full release) gets a new code.
@@ -69,6 +74,7 @@ ANN_COLS = ["date"] + list(ANNUAL)
 ANN_IND = {"real_level": "M015721", "nominal_level": "M015731", "contrib": "M015741"}
 EXP_ANN = {"real_level": "M014911", "nominal_level": "M015021"}
 TD_CONTRIB = {"Q": "M014831", "A": "M014941"}
+EXP_DETAIL = {"pce": ("M014851", "M014881"), "gfcf": ("M014841", "M014891")}
 TD_NAMES = {"1": "Total demand", "1.1": "Total domestic demand", "1.1.1": "Final domestic demand",
             "1.1.1.1": "Consumption", "1.1.1.1.1": "Public consumption", "1.1.1.1.2": "Private consumption",
             "1.1.1.2": "Gross fixed capital formation", "1.1.1.2.1": "Public GFCF", "1.1.1.2.2": "Private GFCF",
@@ -151,7 +157,7 @@ def _num(v):
 def update(from_dir=None, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()))
+    tables = sorted(set(INDUSTRY.values()) | set(EXPEND.values()) | {YOY} | {t for t, _ in ANNUAL.values()} | set(ANN_IND.values()) | set(EXP_ANN.values()) | set(TD_CONTRIB.values()) | {t for pair in EXP_DETAIL.values() for t in pair})
     if from_dir:
         raw = _load(tables, from_dir)
         metas = {t: raw[t]["meta"] for t in tables}
@@ -291,6 +297,27 @@ def update(from_dir=None, **_):
             errors.append(f"total demand contributions {fq} {last}: parts {sub:.1f} vs total {tot}")
     if errors:
         raise CheckFailed(errors)
+    # ---- quarterly detail under private consumption and GFCF
+    det = {}
+    for block, (tr, tn) in EXP_DETAIL.items():
+        for f, t in (("real_level_orig", tr), ("nominal_level_orig", tn)):
+            for r in raw[t]["rows"]:
+                for k, v in _cells(r):
+                    if " " in k:
+                        det.setdefault((block, r["seriesNo"], _date(k)), {"component": _name(r["rowText"])})[f] = v
+    lastq = max(d for (_, _, d) in det) if det else ""
+    for block, sn in (("pce", "1"), ("gfcf", "1"), ("gfcf", "2"), ("gfcf", "3")):
+        if "real_level_orig" not in det.get((block, sn, lastq), {}):
+            errors.append(f"expenditure detail {block} {sn}: no real level for {lastq}")
+    if errors:
+        raise CheckFailed(errors)
+    with open(OUT / "sg_gdp_exp_detail.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["date", "block", "series_no", "component", "real_level_orig", "nominal_level_orig"])
+        for (block, sn, d) in sorted(det, key=lambda x: (x[2], x[0], [int(p) for p in x[1].split(".")])):
+            a = det[(block, sn, d)]
+            w.writerow([d, block, sn, a["component"], "" if a.get("real_level_orig") is None else _num(a["real_level_orig"]),
+                        "" if a.get("nominal_level_orig") is None else _num(a["nominal_level_orig"])])
     with open(OUT / "sg_gdp_exp_annual.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["date", "series_no", "component", "real_level", "nominal_level"])

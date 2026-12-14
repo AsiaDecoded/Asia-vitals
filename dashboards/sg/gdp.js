@@ -11,9 +11,14 @@ const SG_BACK = (d, y) => `${+d.slice(0, 4) - y}${d.slice(4)}`;
 dash.calc('gdp_table', {
   title: 'GDP by industry and expenditure, quarterly',
   description: 'One row per component and quarter: industries real y/y as published (M015631); expenditure components real y/y calculated from the chained real level, not seasonally adjusted (M014811); changes in inventories, net exports and the statistical discrepancy as % of nominal GDP (calculated). Imports have no better direction.',
-  inputs: ['sg_gdp', 'sg_gdp_exp'],
-  fn: (sg_gdp, sg_gdp_exp) => {
+  inputs: ['sg_gdp', 'sg_gdp_exp', 'sg_gdp_exp_detail'],
+  fn: (sg_gdp, sg_gdp_exp, sg_gdp_exp_detail) => {
     const out = [];
+    const DR = SG_IDX(sg_gdp_exp_detail.map((r) => ({ ...r, series_no: `${r.block}|${r.series_no}` })), 'real_level_orig');
+    sg_gdp_exp_detail.forEach((r) => {
+      const sn = `${r.block}|${r.series_no}`, a = DR.get(`${sn}|${r.date}`), b = DR.get(`${sn}|${SG_BACK(r.date, 1)}`);
+      if (a > 0 && b > 0) out.push({ indicator: `${r.block === 'pce' ? 'p' : 'f'}${r.series_no}`, measure: 'yoy', better: 'up', dec: 1, freq: 'Q', date: r.date, value: (a / b - 1) * 100 });
+    });
     sg_gdp.forEach((r) => { const v = SG_N(r.real_yoy); if (v != null) out.push({ indicator: `i${r.series_no}`, measure: 'yoy', better: 'up', dec: 1, freq: 'Q', date: r.date, value: v }); });
     const R = SG_IDX(sg_gdp_exp, 'real_level_orig'), N = SG_IDX(sg_gdp_exp, 'nominal_level_orig');
     sg_gdp_exp.forEach((r) => {
@@ -32,10 +37,20 @@ dash.calc('gdp_table', {
 dash.calc('gdp_table_4q', {
   title: 'Shares and contributions, latest four quarters',
   description: 'Per component (calculated): share of nominal GDP, the mean of the latest four quarters of nominal value / nominal GDP x 100 (current prices, not seasonally adjusted); contribution to real GDP y/y, the mean of the latest four quarters of SingStat\'s published contributions (industries only: the levels are chained, so none is calculated for expenditure).',
-  inputs: ['sg_gdp', 'sg_gdp_exp'],
-  fn: (sg_gdp, sg_gdp_exp) => {
+  inputs: ['sg_gdp', 'sg_gdp_exp', 'sg_gdp_exp_detail'],
+  fn: (sg_gdp, sg_gdp_exp, sg_gdp_exp_detail) => {
     const mean = (v) => (v.length === 4 && v.every((x) => x != null) ? v.reduce((a, x) => a + x, 0) / 4 : null);
     const out = [];
+    { // detail under private consumption and GFCF: shares of the expenditure-side nominal GDP
+      const G = SG_IDX(sg_gdp_exp, 'nominal_level_orig');
+      const q4 = Array.from(new Set(sg_gdp_exp.filter((r) => r.series_no === '1' && SG_N(r.nominal_level_orig) != null).map((r) => r.date))).sort().slice(-4);
+      const N = SG_IDX(sg_gdp_exp_detail.map((r) => ({ ...r, series_no: `${r.block}|${r.series_no}` })), 'nominal_level_orig');
+      Array.from(new Set(sg_gdp_exp_detail.map((r) => `${r.block}|${r.series_no}`))).forEach((sn) => {
+        const share = mean(q4.map((d) => { const v = N.get(`${sn}|${d}`), g = G.get(`1|${d}`); return v == null || !g ? null : (v / g) * 100; }));
+        const [blk, no] = sn.split('|');
+        out.push({ code: `${blk === 'pce' ? 'p' : 'f'}${no}`, share_4q: share, contrib_4q: null });
+      });
+    }
     [['i', sg_gdp, true], ['e', sg_gdp_exp, false]].forEach(([pre, rows, ind]) => {
       const q4 = Array.from(new Set(rows.filter((r) => r.series_no === '1' && SG_N(r.nominal_level_orig) != null).map((r) => r.date))).sort().slice(-4);
       const N = SG_IDX(rows, 'nominal_level_orig'), C = ind ? SG_IDX(rows, 'contrib_yoy') : null;
@@ -51,9 +66,17 @@ dash.calc('gdp_table_4q', {
 dash.calc('gdp_cagr5', {
   title: 'Five-year compound growth, real',
   description: 'Per component (calculated): compound annual growth of the real level, chained 2015 dollars, not seasonally adjusted, in the latest quarter against the same quarter five years earlier, (latest / earlier)^(1/5) - 1, in %. None for balancing items or non-positive levels.',
-  inputs: ['sg_gdp', 'sg_gdp_exp'],
-  fn: (sg_gdp, sg_gdp_exp) => {
+  inputs: ['sg_gdp', 'sg_gdp_exp', 'sg_gdp_exp_detail'],
+  fn: (sg_gdp, sg_gdp_exp, sg_gdp_exp_detail) => {
     const out = [];
+    { // detail under private consumption and GFCF
+      const R = SG_IDX(sg_gdp_exp_detail.map((r) => ({ ...r, series_no: `${r.block}|${r.series_no}` })), 'real_level_orig');
+      const last = sg_gdp_exp_detail.reduce((m, r) => (r.date > m ? r.date : m), '');
+      Array.from(new Set(sg_gdp_exp_detail.map((r) => `${r.block}|${r.series_no}`))).forEach((sn) => {
+        const a = R.get(`${sn}|${last}`), b = R.get(`${sn}|${SG_BACK(last, 5)}`), [blk, no] = sn.split('|');
+        out.push({ code: `${blk === 'pce' ? 'p' : 'f'}${no}`, cagr: a > 0 && b > 0 ? (Math.pow(a / b, 0.2) - 1) * 100 : null });
+      });
+    }
     [['i', sg_gdp], ['e', sg_gdp_exp]].forEach(([pre, rows]) => {
       const last = rows.filter((r) => r.series_no === '1' && SG_N(r.real_level_orig) != null).reduce((m, r) => (r.date > m ? r.date : m), '');
       const R = SG_IDX(rows, 'real_level_orig'), names = new Map(rows.map((r) => [r.series_no, r.component]));
