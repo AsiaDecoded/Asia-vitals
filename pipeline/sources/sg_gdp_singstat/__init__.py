@@ -85,6 +85,7 @@ TD_CONTRIB = {"Q": "M014831", "A": "M014941"}
 EXP_DETAIL = {"pce": ("M014851", "M014881"), "gfcf": ("M014841", "M014891")}
 WTS = {"foreign": "M602541", "domestic": "M602481"}
 IIP = "M355451"
+FORMAT = 2  # bump when the files written change (15 Dec 2026: annual GVA added)
 TD_NAMES = {"1": "Total demand", "1.1": "Total domestic demand", "1.1.1": "Final domestic demand",
             "1.1.1.1": "Consumption", "1.1.1.1.1": "Public consumption", "1.1.1.1.2": "Private consumption",
             "1.1.1.2": "Gross fixed capital formation", "1.1.1.2.1": "Public GFCF", "1.1.1.2.2": "Private GFCF",
@@ -175,7 +176,8 @@ def update(from_dir=None, **_):
         metas = {t: raw[t]["meta"] for t in tables}
     else:
         metas = {t: singstat.metadata(t) for t in tables}
-    stamp = json.dumps({t: [m.get("dataLastUpdated"), m.get("endPeriod")] for t, m in metas.items()}, sort_keys=True)
+    # FORMAT goes in the fingerprint so a change to the output files reruns the source without a new release
+    stamp = json.dumps({"format": FORMAT, **{t: [m.get("dataLastUpdated"), m.get("endPeriod")] for t, m in metas.items()}}, sort_keys=True)
     fingerprint = hashlib.sha256(stamp.encode()).hexdigest()[:16]
     if fingerprint == state.get("fingerprint"):
         return {"updated": False, "code": state.get("code"), "summary": f"no change (latest {state.get('label')})"}
