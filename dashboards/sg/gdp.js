@@ -166,7 +166,7 @@ dash.calc('expenditure_latest', {
     const g = {}, c = {}, b = {};
     const BROAD = ['GDP', 'Goods producing industries', 'Services producing industries', 'Ownership of dwellings', 'Taxes on products', 'Manufacturing', 'Construction', 'Wholesale trade', 'Transportation & storage', 'Finance & insurance', 'Gross value added at basic prices'];
     d.forEach((r) => {
-      if (BROAD.includes(r.component)) ['real_yoy', 'real_level_orig', 'nominal_level_orig', 'contrib_yoy'].forEach((k) => { const v = J.num(r[k]); if (v == null) return; const o = (b[r.component] = b[r.component] || {}); (o[k] = o[k] || []).push({ date: r.date, v }); });
+      if (BROAD.includes(r.component)) ['real_yoy', 'real_qoq', 'real_level_orig', 'nominal_level_orig', 'contrib_yoy'].forEach((k) => { const v = J.num(r[k]); if (v == null) return; const o = (b[r.component] = b[r.component] || {}); (o[k] = o[k] || []).push({ date: r.date, v }); });
       if (r.component === 'GDP') Object.keys(r).forEach((k) => { const v = J.num(r[k]); if (v == null || ['order', 'depth'].includes(k)) return; (g[k] = g[k] || []).push({ date: r.date, v }); });
       const v = J.num(r.contrib_yoy); if (v != null) (c[r.component] = c[r.component] || []).push({ date: r.date, v });
     });
