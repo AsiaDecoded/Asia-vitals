@@ -1,0 +1,6637 @@
+{
+ "M015651": {
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015652": {
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015661": {
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015662": {
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015671": {
+  "title": "Contribution To Growth In Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1977 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Add: Taxes On Products",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015681": {
+  "title": "Gross Domestic Product Deflators (2015 = 100), By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP",
+    "Index"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Index"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Index"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Index"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Index"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Index"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Index"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Index"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Index"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Index"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Index"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Index"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Index"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Index"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Index"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Index"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Index"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Index"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Index"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Index"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Index"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Index"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Index"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Index"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Index"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Index"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Index"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Index"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Index"
+   ]
+  ]
+ },
+ "M015691": {
+  "title": "Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1991 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP In Chained (2015) Dollars)",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015701": {
+  "title": "Changes In Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1992 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP In Chained (2015) Dollars)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015721": {
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "14/04/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015731": {
+  "title": "Gross Domestic Product At Current Prices, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "GDP At Current Market Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015741": {
+  "title": "Contribution To Growth In Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1961",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Add: Taxes On Products",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015751": {
+  "title": "Gross Domestic Product Deflators (2015 = 100), By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "14/04/2026",
+  "rows": [
+   [
+    "1",
+    "GDP",
+    "Index"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Index"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Index"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Index"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Index"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Index"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Index"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Index"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Index"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Index"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Index"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Index"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Index"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Index"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Index"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Index"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Index"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Index"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Index"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Index"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Index"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Index"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Index"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Index"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Index"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Index"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Index"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Index"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Index"
+   ]
+  ]
+ },
+ "M015761": {
+  "title": "Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1983",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP In Chained (2015) Dollars)",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015771": {
+  "title": "Changes In Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1984",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP In Chained (2015) Dollars)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015781": {
+  "title": "Share Of Nominal Gross Value Added, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "2.7",
+    "Other Services",
+    "Per Cent"
+   ],
+   [
+    "2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015792": {
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Seasonally Adjusted, Annualised Growth Rate, Quarter On Quarter",
+  "frequency": "Quarterly",
+  "start": "1975 2Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Per Cent"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015801": {
+  "title": "Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1991 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP At Current Market Prices)",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015811": {
+  "title": "Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1983",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP At Current Market Prices)",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015821": {
+  "title": "Changes In Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1992 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP At Current Market Prices)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015831": {
+  "title": "Changes In Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1984",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP At Current Market Prices)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015841": {
+  "title": "Changes In Value Added Per Actual Hour Worked In Chained (2015) Dollars By Industry, Annual",
+  "frequency": "Annual",
+  "start": "2010",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015851": {
+  "title": "Value Added Per Actual Hour Worked In Chained (2015) Dollars By Industry, Annual",
+  "frequency": "Annual",
+  "start": "2009",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Dollar"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015861": {
+  "title": "Changes In Value Added Per Actual Hour Worked In Chained (2015) Dollars By Industry, Quarterly",
+  "frequency": "Quarterly",
+  "start": "2018 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015871": {
+  "title": "Value Added Per Actual Hour Worked In Chained (2015) Dollars By Industry, Quarterly",
+  "frequency": "Quarterly",
+  "start": "2017 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Dollar"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015902": {
+  "title": "Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Seasonally Adjusted, Quarter On Quarter Growth",
+  "frequency": "Quarterly",
+  "start": "1975 2Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.1.3",
+    "Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.1.4",
+    "Other Goods Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.2.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.2.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Ownership Of Dwellings",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Gross Value Added At Basic Prices",
+    "Per Cent"
+   ],
+   [
+    "1.5",
+    "Add: Taxes On Products",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015911": {
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Year On Year Growth Rate, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1976 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade And Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Information & Communications, Finance & Insurance And Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services, Real Estate, Administrative & Support Services And Other Services Industries",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015922": {
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Seasonally Adjusted, Quarter On Quarter",
+  "frequency": "Quarterly",
+  "start": "1975 2Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade And Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Information & Communications, Finance & Insurance And Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services, Real Estate, Administrative & Support Services And Other Services Industries",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015932": {
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Seasonally Adjusted, Annualised Growth Rate, Quarter On Quarter",
+  "frequency": "Quarterly",
+  "start": "1975 2Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade And Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.2.2",
+    "Information & Communications, Finance & Insurance And Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services, Real Estate, Administrative & Support Services And Other Services Industries",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015941": {
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade And Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Information & Communications, Finance & Insurance And Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services, Real Estate, Administrative & Support Services And Other Services Industries",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015942": {
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1975 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade And Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Information & Communications, Finance & Insurance And Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services, Real Estate, Administrative & Support Services And Other Services Industries",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015951": {
+  "title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "14/04/2026",
+  "rows": [
+   [
+    "1",
+    "GDP In Chained (2015) Dollars",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade And Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Information & Communications, Finance & Insurance And Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services, Real Estate, Administrative & Support Services And Other Services Industries",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M016201": {
+  "title": "Manufacturing Share Of Gross Value Added In Chained (2015) Dollars, Annual",
+  "frequency": "Annual",
+  "start": "2015",
+  "end": "2025",
+  "updated": "23/02/2026",
+  "rows": [
+   [
+    "1",
+    "Manufacturing Share Of Gross Value Added In Chained (2015) Dollars",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M083791": {
+  "title": "Principal Statistics Of Foreign Direct Investment In Singapore, Annual",
+  "frequency": "Annual",
+  "start": "1970",
+  "end": "2024",
+  "updated": "23/03/2026",
+  "rows": [
+   [
+    "2",
+    "Foreign Direct Investment In Singapore (Stock As At Year-End)",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "2.1",
+    "Foreign Direct Equity Investment In Singapore (Stock As At Year-End)",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "2.2",
+    "Net Inter-Company Lending (Stock As At Year End)",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "4",
+    "Income Of Foreign Direct Investment (During The Year)",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "5",
+    "Dividends Of Foreign Direct Investment (During The Year)",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "10",
+    "Return On Foreign Direct Investment (For The Year)",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M084811": {
+  "title": "Foreign Direct Equity Investment In Singapore By Detailed Industry (Stock As At Year-End), Annual",
+  "frequency": "Annual",
+  "start": "1990",
+  "end": "2024",
+  "updated": "23/03/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.1",
+    "Food, Beverages & Tobacco",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.2",
+    "Paper, Paper Products & Printing",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.3",
+    "Refined Petroleum Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.4",
+    "Chemical & Chemical Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.5",
+    "Pharmaceutical & Biological Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.6",
+    "Rubber & Plastic Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.7",
+    "Basic Metals",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.8",
+    "Fabricated Metal Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.9",
+    "Machinery & Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.10",
+    "Electrical Machinery & Apparatus",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11",
+    "Computer, Electronic And Optical Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.1",
+    "Semiconductor Devices",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.2",
+    "Computers & Peripheral Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.3",
+    "Instrumentation, Photographic & Optical Goods",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.4",
+    "Other Electronics Nec",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.12",
+    "Transport Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3",
+    "Wholesale & Retail Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3.1",
+    "Wholesale Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3.2",
+    "Retail Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.4",
+    "Accommodation & Food Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5",
+    "Transportation & Storage",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1",
+    "Water Transport & Supporting Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1.1",
+    "Freight Water Transport",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1.2",
+    "Other Water Transport Nec",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.2",
+    "Land & Air Transport & Supporting Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.3",
+    "Warehousing, Post & Courier Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.6",
+    "Information & Communications",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7",
+    "Finance & Insurance",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1",
+    "Financial Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.1",
+    "Banks",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.2",
+    "Holding Companies",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.3",
+    "Other Financial Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.2",
+    "Insurance Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.8",
+    "Real Estate",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.9",
+    "Professional And Administrative & Support Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.10",
+    "Others",
+    "Millions Of Singapore Dollars"
+   ]
+  ]
+ },
+ "M084831": {
+  "title": "Foreign Direct Investment In Singapore By Detailed Industry (Stock As At Year-End), Annual",
+  "frequency": "Annual",
+  "start": "1998",
+  "end": "2024",
+  "updated": "23/03/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.1",
+    "Food, Beverages & Tobacco",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.2",
+    "Paper, Paper Products & Printing",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.3",
+    "Refined Petroleum Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.4",
+    "Chemical & Chemical Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.5",
+    "Pharmaceutical & Biological Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.6",
+    "Rubber & Plastic Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.7",
+    "Basic Metals",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.8",
+    "Fabricated Metal Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.9",
+    "Machinery & Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.10",
+    "Electrical Machinery & Apparatus",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11",
+    "Computer, Electronic And Optical Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.1",
+    "Semiconductor Devices",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.2",
+    "Computers & Peripheral Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.3",
+    "Instrumentation, Photographic & Optical Goods",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.4",
+    "Other Electronics Nec",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.12",
+    "Transport Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3",
+    "Wholesale & Retail Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3.1",
+    "Wholesale Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3.2",
+    "Retail Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.4",
+    "Accommodation & Food Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5",
+    "Transportation & Storage",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1",
+    "Water Transport & Supporting Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1.1",
+    "Freight Water Transport",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1.2",
+    "Other Water Transport Nec",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.2",
+    "Land & Air Transport & Supporting Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.3",
+    "Warehousing, Post & Courier Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.6",
+    "Information & Communications",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7",
+    "Finance & Insurance",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1",
+    "Financial Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.1",
+    "Banks",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.2",
+    "Holding Companies",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.3",
+    "Other Financial Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.2",
+    "Insurance Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.8",
+    "Real Estate",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.9",
+    "Professional And Administrative & Support Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.10",
+    "Others",
+    "Millions Of Singapore Dollars"
+   ]
+  ]
+ },
+ "M084871": {
+  "title": "Income Of Foreign Direct Investment In Singapore By Detailed Industry (During The Year), Annual",
+  "frequency": "Annual",
+  "start": "1998",
+  "end": "2024",
+  "updated": "23/03/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.1",
+    "Food, Beverages & Tobacco",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.2",
+    "Paper, Paper Products & Printing",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.3",
+    "Refined Petroleum Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.4",
+    "Chemical & Chemical Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.5",
+    "Pharmaceutical & Biological Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.6",
+    "Rubber & Plastic Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.7",
+    "Basic Metals",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.8",
+    "Fabricated Metal Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.9",
+    "Machinery & Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.10",
+    "Electrical Machinery & Apparatus",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11",
+    "Computer, Electronic And Optical Products",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.1",
+    "Semiconductor Devices",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.2",
+    "Computers & Peripheral Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.3",
+    "Instrumentation, Photographic & Optical Goods",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.11.4",
+    "Other Electronics Nec",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.1.12",
+    "Transport Equipment",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3",
+    "Wholesale & Retail Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3.1",
+    "Wholesale Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.3.2",
+    "Retail Trade",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.4",
+    "Accommodation & Food Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5",
+    "Transportation & Storage",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1",
+    "Water Transport & Supporting Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1.1",
+    "Freight Water Transport",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.1.2",
+    "Other Water Transport Nec",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.2",
+    "Land & Air Transport & Supporting Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.5.3",
+    "Warehousing, Post & Courier Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.6",
+    "Information & Communications",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7",
+    "Finance & Insurance",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1",
+    "Financial Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.1",
+    "Banks",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.2",
+    "Holding Companies",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.1.3",
+    "Other Financial Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.7.2",
+    "Insurance Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.8",
+    "Real Estate",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.9",
+    "Professional And Administrative & Support Services",
+    "Millions Of Singapore Dollars"
+   ],
+   [
+    "1.10",
+    "Others",
+    "Millions Of Singapore Dollars"
+   ]
+  ]
+ },
+ "M084911": {
+  "title": "Return On Foreign Direct Investment In Singapore By Detailed Industry (During The Year), Annual",
+  "frequency": "Annual",
+  "start": "1999",
+  "end": "2024",
+  "updated": "23/03/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Food, Beverages & Tobacco",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Paper, Paper Products & Printing",
+    "Per Cent"
+   ],
+   [
+    "1.1.3",
+    "Refined Petroleum Products",
+    "Per Cent"
+   ],
+   [
+    "1.1.4",
+    "Chemical & Chemical Products",
+    "Per Cent"
+   ],
+   [
+    "1.1.5",
+    "Pharmaceutical & Biological Products",
+    "Per Cent"
+   ],
+   [
+    "1.1.6",
+    "Rubber & Plastic Products",
+    "Per Cent"
+   ],
+   [
+    "1.1.7",
+    "Basic Metals",
+    "Per Cent"
+   ],
+   [
+    "1.1.8",
+    "Fabricated Metal Products",
+    "Per Cent"
+   ],
+   [
+    "1.1.9",
+    "Machinery & Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.1.10",
+    "Electrical Machinery & Apparatus",
+    "Per Cent"
+   ],
+   [
+    "1.1.11",
+    "Computer, Electronic And Optical Products",
+    "Per Cent"
+   ],
+   [
+    "1.1.11.1",
+    "Semiconductor Devices",
+    "Per Cent"
+   ],
+   [
+    "1.1.11.2",
+    "Computers & Peripheral Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.1.11.3",
+    "Instrumentation, Photographic & Optical Goods",
+    "Per Cent"
+   ],
+   [
+    "1.1.11.4",
+    "Other Electronics Nec",
+    "Per Cent"
+   ],
+   [
+    "1.1.12",
+    "Transport Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.5",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.5.1",
+    "Water Transport & Supporting Services",
+    "Per Cent"
+   ],
+   [
+    "1.5.1.1",
+    "Freight Water Transport",
+    "Per Cent"
+   ],
+   [
+    "1.5.1.2",
+    "Other Water Transport Nec",
+    "Per Cent"
+   ],
+   [
+    "1.5.2",
+    "Land & Air Transport & Supporting Services",
+    "Per Cent"
+   ],
+   [
+    "1.5.3",
+    "Warehousing, Post & Courier Services",
+    "Per Cent"
+   ],
+   [
+    "1.6",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.7",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.7.1",
+    "Financial Services",
+    "Per Cent"
+   ],
+   [
+    "1.7.1.1",
+    "Banks",
+    "Per Cent"
+   ],
+   [
+    "1.7.1.2",
+    "Holding Companies",
+    "Per Cent"
+   ],
+   [
+    "1.7.1.3",
+    "Other Financial Services",
+    "Per Cent"
+   ],
+   [
+    "1.7.2",
+    "Insurance Services",
+    "Per Cent"
+   ],
+   [
+    "1.8",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.9",
+    "Professional And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M085831": {
+  "title": "Formation Of All Business Entities By Detailed Industry, Monthly",
+  "frequency": "Monthly",
+  "start": "1990 Jan",
+  "end": "2026 Nov",
+  "updated": "04/12/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Number"
+   ],
+   [
+    "1.1",
+    "SSIC 10-32 - Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "SSIC 10 - Manufacture Of Food Products",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "SSIC 11 - Manufacture Of Beverages",
+    "Number"
+   ],
+   [
+    "1.1.3",
+    "SSIC 12 - Manufacture Of Tobacco Products",
+    "Number"
+   ],
+   [
+    "1.1.4",
+    "SSIC 13 - Manufacture Of Textiles",
+    "Number"
+   ],
+   [
+    "1.1.5",
+    "SSIC 14 - Manufacture Of Wearing Apparel; Manufacture Of Articles Of Fur; Manufacture Of Kinitted And Crochetted Apparel",
+    "Number"
+   ],
+   [
+    "1.1.6",
+    "SSIC 15 - Tanning And Dressing Of Leather; Dressing And Dyeing Of Fur; Manufacturing Of Footwear",
+    "Number"
+   ],
+   [
+    "1.1.7",
+    "SSIC 16 - Manufacture Of Wood And Of Products Of Wood And Cork, Except Furniture; Manufacture Of Articles And Straw And Plaiting Materials",
+    "Number"
+   ],
+   [
+    "1.1.8",
+    "SSIC 17 - Manufacture Of Paper And Paper Products",
+    "Number"
+   ],
+   [
+    "1.1.9",
+    "SSIC 18 - Printing And Reproduction Of Recorded Media",
+    "Number"
+   ],
+   [
+    "1.1.10",
+    "SSIC 19 - Manufacture Of Coke And Refined Petroleum Products",
+    "Number"
+   ],
+   [
+    "1.1.11",
+    "SSIC 20 - Manufacture Of Chemicals And Chemical Products",
+    "Number"
+   ],
+   [
+    "1.1.12",
+    "SSIC 21 - Manufacture Of Pharmaceuticals And Biological Products",
+    "Number"
+   ],
+   [
+    "1.1.13",
+    "SSIC 22 - Manufacture Of Rubber And Plastic Products",
+    "Number"
+   ],
+   [
+    "1.1.14",
+    "SSIC 23 - Manufacture Of Other Non-Metallic Mineral Products",
+    "Number"
+   ],
+   [
+    "1.1.15",
+    "SSIC 24 - Manufacture Of Basic Metals",
+    "Number"
+   ],
+   [
+    "1.1.16",
+    "SSIC 25 - Manufacture Of Fabricated Metal Products Except Machinery And Equipment",
+    "Number"
+   ],
+   [
+    "1.1.17",
+    "SSIC 26 - Manufacture Of Computer, Electronic And Optical Products",
+    "Number"
+   ],
+   [
+    "1.1.18",
+    "SSIC 27 - Manufacture Of Electrical Equipment",
+    "Number"
+   ],
+   [
+    "1.1.19",
+    "SSIC 28 - Manufacture Of Machinery And Equipment",
+    "Number"
+   ],
+   [
+    "1.1.20",
+    "SSIC 29 - Manufacture Of Motor Vehicles, Trailers And Semi-Trailers",
+    "Number"
+   ],
+   [
+    "1.1.21",
+    "SSIC 30 - Manufacture Of Other Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.1.22",
+    "SSIC 31 - Manufacture Of Furniture",
+    "Number"
+   ],
+   [
+    "1.1.23",
+    "SSIC 32 - Other Manufacturing",
+    "Number"
+   ],
+   [
+    "1.2",
+    "SSIC 41-43 - Construction",
+    "Number"
+   ],
+   [
+    "1.2.1",
+    "SSIC 41 - Construction Of Buildings",
+    "Number"
+   ],
+   [
+    "1.2.2",
+    "SSIC 42 - Civil Engineering",
+    "Number"
+   ],
+   [
+    "1.2.3",
+    "SSIC 43 - Specialised Construction Activities",
+    "Number"
+   ],
+   [
+    "1.3",
+    "SSIC 46 - Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.3.1",
+    "SSIC 462/463 - Agricultural Materials",
+    "Number"
+   ],
+   [
+    "1.3.2",
+    "SSIC 464 - Household Goods",
+    "Number"
+   ],
+   [
+    "1.3.3",
+    "SSIC 4661 - Petroleum & Petroleum Products",
+    "Number"
+   ],
+   [
+    "1.3.4",
+    "SSIC 4664 - Chemicals & Chemical Products",
+    "Number"
+   ],
+   [
+    "1.3.5",
+    "SSIC 46521/46522 - Electronic Components",
+    "Number"
+   ],
+   [
+    "1.3.6",
+    "SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Number"
+   ],
+   [
+    "1.3.7",
+    "SSIC 4651/46523/46591 - Telecommunications & Computers",
+    "Number"
+   ],
+   [
+    "1.3.8",
+    "SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Number"
+   ],
+   [
+    "1.3.9",
+    "SSIC 4655/4656 - Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.3.10",
+    "SSIC 46 Excl Those Defined Above - Others & General Merchandise",
+    "Number"
+   ],
+   [
+    "1.4",
+    "SSIC 47 - Retail Trade",
+    "Number"
+   ],
+   [
+    "1.4.1",
+    "SSIC 47103 - Department Stores",
+    "Number"
+   ],
+   [
+    "1.4.2",
+    "SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Number"
+   ],
+   [
+    "1.4.3",
+    "SSIC 472 - Food & Alcohol",
+    "Number"
+   ],
+   [
+    "1.4.4",
+    "SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Number"
+   ],
+   [
+    "1.4.5",
+    "SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Number"
+   ],
+   [
+    "1.4.6",
+    "SSIC 4771 - Wearing Apparel & Footwear",
+    "Number"
+   ],
+   [
+    "1.4.7",
+    "SSIC 4751/4753 - Furniture & Household Equipment",
+    "Number"
+   ],
+   [
+    "1.4.8",
+    "SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Number"
+   ],
+   [
+    "1.4.9",
+    "SSIC 4773 - Watches & Jewellery",
+    "Number"
+   ],
+   [
+    "1.4.10",
+    "SSIC 4741 - Computer & Telecomm Equipment",
+    "Number"
+   ],
+   [
+    "1.4.11",
+    "SSIC 4775/4761 - Optical Goods & Books",
+    "Number"
+   ],
+   [
+    "1.4.12",
+    "SSIC 47 Excl Those Defined Above - Other Retail Trade",
+    "Number"
+   ],
+   [
+    "1.5",
+    "SSIC 49-53 - Transportation & Storage",
+    "Number"
+   ],
+   [
+    "1.5.1",
+    "SSIC 49 - Land Transport And Transport Via Pipelines",
+    "Number"
+   ],
+   [
+    "1.5.2",
+    "SSIC 50 - Water Transport",
+    "Number"
+   ],
+   [
+    "1.5.3",
+    "SSIC 51 - Air Transport",
+    "Number"
+   ],
+   [
+    "1.5.4",
+    "SSIC 52 - Warehousing And Support Activities For Transportation",
+    "Number"
+   ],
+   [
+    "1.5.5",
+    "SSIC 53 - Postal And Courier Activities",
+    "Number"
+   ],
+   [
+    "1.6",
+    "SSIC 55 - Accommodation",
+    "Number"
+   ],
+   [
+    "1.7",
+    "SSIC 56 - Food & Beverage",
+    "Number"
+   ],
+   [
+    "1.7.1",
+    "SSIC 56111 - Restaurants",
+    "Number"
+   ],
+   [
+    "1.7.2",
+    "SSIC 56112 - Cafes",
+    "Number"
+   ],
+   [
+    "1.7.3",
+    "SSIC 56121 - Fast Food Outlets",
+    "Number"
+   ],
+   [
+    "1.7.4",
+    "SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Number"
+   ],
+   [
+    "1.7.5",
+    "SSIC 56200 - Food Caterers",
+    "Number"
+   ],
+   [
+    "1.7.6",
+    "SSIC 56 Excl Those Defined Above - Other Food And Beverage Services",
+    "Number"
+   ],
+   [
+    "1.8",
+    "SSIC 58-63 Information & Communications",
+    "Number"
+   ],
+   [
+    "1.8.1",
+    "SSIC 58 - Publishing Activities",
+    "Number"
+   ],
+   [
+    "1.8.2",
+    "SSIC 59 - Movie, Video, Television And Other Programme Production, Sound Recording And Music Publishing Activities",
+    "Number"
+   ],
+   [
+    "1.8.3",
+    "SSIC 60 - Radio And Television Broadcasting Activities",
+    "Number"
+   ],
+   [
+    "1.8.4",
+    "SSIC 61 - Telecommunications",
+    "Number"
+   ],
+   [
+    "1.8.5",
+    "SSIC 62 - Computer Programming, Information Technology Consultancy And Related Activities",
+    "Number"
+   ],
+   [
+    "1.8.6",
+    "SSIC 63 - Information Service Activities And Online Marketplaces",
+    "Number"
+   ],
+   [
+    "1.9",
+    "SSIC 64-66 Financial & Insurance Activities",
+    "Number"
+   ],
+   [
+    "1.9.1",
+    "SSIC 64 - Financial Service Activities, Except Insurance And Pension Funding",
+    "Number"
+   ],
+   [
+    "1.9.2",
+    "SSIC 65 - Insurance, Reinsurance, Provident Funding And Pension Funding",
+    "Number"
+   ],
+   [
+    "1.9.3",
+    "SSIC 66 - Activities Auxiliary To Financial Service And Insurance Activities",
+    "Number"
+   ],
+   [
+    "1.10",
+    "SSIC 68 - Real Estate Activities",
+    "Number"
+   ],
+   [
+    "1.11",
+    "SSIC 69-75 - Professional, Scientific & Technical Activities",
+    "Number"
+   ],
+   [
+    "1.11.1",
+    "SSIC 69 - Legal And Accounting Activities",
+    "Number"
+   ],
+   [
+    "1.11.2",
+    "SSIC 70 - Activities Of Head Offices; Management Consultancy Activities",
+    "Number"
+   ],
+   [
+    "1.11.3",
+    "SSIC 71 - Architectural And Engineering Activities; Technical Testing And Testing",
+    "Number"
+   ],
+   [
+    "1.11.4",
+    "SSIC 72 - Scientific Research And Development",
+    "Number"
+   ],
+   [
+    "1.11.5",
+    "SSIC 73 - Advertising And Market Research",
+    "Number"
+   ],
+   [
+    "1.11.6",
+    "SSIC 74 - Other Professional, Scientific And Technical Activities",
+    "Number"
+   ],
+   [
+    "1.11.7",
+    "SSIC 75 - Veterinary Activities",
+    "Number"
+   ],
+   [
+    "1.12",
+    "SSIC 77-82 - Administrative & Support Services Activities",
+    "Number"
+   ],
+   [
+    "1.12.1",
+    "SSIC 77 - Rental And Leasing Activities",
+    "Number"
+   ],
+   [
+    "1.12.2",
+    "SSIC 78 - Employment Activities",
+    "Number"
+   ],
+   [
+    "1.12.3",
+    "SSIC 79 - Travel Agencies And Tour Operators Activities",
+    "Number"
+   ],
+   [
+    "1.12.4",
+    "SSIC 80 - Security And Investigation Activities",
+    "Number"
+   ],
+   [
+    "1.12.5",
+    "SSIC 81 - Cleaning And Landscape Maintenance Activities",
+    "Number"
+   ],
+   [
+    "1.12.6",
+    "SSIC 82 - Office Administrative, Office Support And Other Business Support Activities",
+    "Number"
+   ],
+   [
+    "1.13",
+    "SSIC 85-88 - Education, Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.13.1",
+    "SSIC 85 - Education",
+    "Number"
+   ],
+   [
+    "1.13.2",
+    "SSIC 85501 - Training Courses For Construction, Real Estate, Security And Investigation Services, Cleaning, Landscaping, Waste Management And Pest Management",
+    "Number"
+   ],
+   [
+    "1.13.3",
+    "SSIC 85502 - Training Courses For Healthcare, Education, Community And Social Services",
+    "Number"
+   ],
+   [
+    "1.13.4",
+    "SSIC 85503 - Training Courses For Food And Beverage, Retail And Accommodation, Tour Operators, Travel Agencies & Travel-Related Reservation Services",
+    "Number"
+   ],
+   [
+    "1.13.5",
+    "SSIC 85504 - Training Courses For Manufacturing",
+    "Number"
+   ],
+   [
+    "1.13.6",
+    "SSIC 85505 - Training Courses For Information And Communications, Finance And Professional Services",
+    "Number"
+   ],
+   [
+    "1.13.7",
+    "SSIC 85506 - Training Courses For Wholesale Trade, Logistics And Transport",
+    "Number"
+   ],
+   [
+    "1.13.8",
+    "SSIC 85507 - Training Courses For Sports And Games",
+    "Number"
+   ],
+   [
+    "1.13.9",
+    "SSIC 85508 - Training Courses For Music, Dancing, Art, Speech And Drama",
+    "Number"
+   ],
+   [
+    "1.13.10",
+    "SSIC 85509 - Training Courses N.E.C.",
+    "Number"
+   ],
+   [
+    "1.13.11",
+    "SSIC 85 Excl Those Defined Above - Other Education",
+    "Number"
+   ],
+   [
+    "1.13.12",
+    "SSIC 86 - Health Services",
+    "Number"
+   ],
+   [
+    "1.13.13",
+    "SSIC 87 - Residential Care Services",
+    "Number"
+   ],
+   [
+    "1.13.14",
+    "SSIC 88 - Social Services Without Accommodation",
+    "Number"
+   ],
+   [
+    "1.14",
+    "SSIC 90-96 - Arts, Entertainment, Recreation & Other Service Activities",
+    "Number"
+   ],
+   [
+    "1.14.1",
+    "SSIC 90 - Arts Creation And Performing Arts Activities",
+    "Number"
+   ],
+   [
+    "1.14.2",
+    "SSIC 91 - Libraries, Archives, Museums And Other Cultural Activities",
+    "Number"
+   ],
+   [
+    "1.14.3",
+    "SSIC 92 - Gambling And Betting Activities",
+    "Number"
+   ],
+   [
+    "1.14.4",
+    "SSIC 93 - Sports Activities And Amusement And Recreation Activities",
+    "Number"
+   ],
+   [
+    "1.14.5",
+    "SSIC 94 - Activities Of Membership Organisations",
+    "Number"
+   ],
+   [
+    "1.14.6",
+    "SSIC 95 - Repair Of Computers, Personal And Household Goods And Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.6.1",
+    "SSIC 951/9521 - Repair Of Digital And Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Number"
+   ],
+   [
+    "1.14.6.2",
+    "SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Number"
+   ],
+   [
+    "1.14.6.3",
+    "SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.6.4",
+    "SSIC 95302 - Car Washing & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.6.5",
+    "SSIC 95 Excl Those Defined Above - Repair Of Computers, Personal And Household Goods And Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.7",
+    "SSIC 96 - Other Personal Service Activities",
+    "Number"
+   ],
+   [
+    "1.14.7.1",
+    "SSIC 9601 - Laundry And Dry-Cleaning",
+    "Number"
+   ],
+   [
+    "1.14.7.2",
+    "SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Number"
+   ],
+   [
+    "1.14.7.3",
+    "SSIC 9603 - Funeral & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.7.4",
+    "SSIC 9604 - Wedding & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.7.5",
+    "SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Number"
+   ],
+   [
+    "1.15",
+    "Others",
+    "Number"
+   ]
+  ]
+ },
+ "M085841": {
+  "title": "Cessation Of All Business Entities By Detailed Industry, Monthly",
+  "frequency": "Monthly",
+  "start": "1990 Jan",
+  "end": "2026 Nov",
+  "updated": "04/12/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Number"
+   ],
+   [
+    "1.1",
+    "SSIC 10-32 - Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "SSIC 10 - Manufacture Of Food Products",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "SSIC 11 - Manufacture Of Beverages",
+    "Number"
+   ],
+   [
+    "1.1.3",
+    "SSIC 12 - Manufacture Of Tobacco Products",
+    "Number"
+   ],
+   [
+    "1.1.4",
+    "SSIC 13 - Manufacture Of Textiles",
+    "Number"
+   ],
+   [
+    "1.1.5",
+    "SSIC 14 - Manufacture Of Wearing Apparel; Manufacture Of Articles Of Fur; Manufacture Of Kinitted And Crochetted Apparel",
+    "Number"
+   ],
+   [
+    "1.1.6",
+    "SSIC 15 - Tanning And Dressing Of Leather; Dressing And Dyeing Of Fur; Manufacturing Of Footwear",
+    "Number"
+   ],
+   [
+    "1.1.7",
+    "SSIC 16 - Manufacture Of Wood And Of Products Of Wood And Cork, Except Furniture; Manufacture Of Articles And Straw And Plaiting Materials",
+    "Number"
+   ],
+   [
+    "1.1.8",
+    "SSIC 17 - Manufacture Of Paper And Paper Products",
+    "Number"
+   ],
+   [
+    "1.1.9",
+    "SSIC 18 - Printing And Reproduction Of Recorded Media",
+    "Number"
+   ],
+   [
+    "1.1.10",
+    "SSIC 19 - Manufacture Of Coke And Refined Petroleum Products",
+    "Number"
+   ],
+   [
+    "1.1.11",
+    "SSIC 20 - Manufacture Of Chemicals And Chemical Products",
+    "Number"
+   ],
+   [
+    "1.1.12",
+    "SSIC 21 - Manufacture Of Pharmaceuticals And Biological Products",
+    "Number"
+   ],
+   [
+    "1.1.13",
+    "SSIC 22 - Manufacture Of Rubber And Plastic Products",
+    "Number"
+   ],
+   [
+    "1.1.14",
+    "SSIC 23 - Manufacture Of Other Non-Metallic Mineral Products",
+    "Number"
+   ],
+   [
+    "1.1.15",
+    "SSIC 24 - Manufacture Of Basic Metals",
+    "Number"
+   ],
+   [
+    "1.1.16",
+    "SSIC 25 - Manufacture Of Fabricated Metal Products Except Machinery And Equipment",
+    "Number"
+   ],
+   [
+    "1.1.17",
+    "SSIC 26 - Manufacture Of Computer, Electronic And Optical Products",
+    "Number"
+   ],
+   [
+    "1.1.18",
+    "SSIC 27 - Manufacture Of Electrical Equipment",
+    "Number"
+   ],
+   [
+    "1.1.19",
+    "SSIC 28 - Manufacture Of Machinery And Equipment",
+    "Number"
+   ],
+   [
+    "1.1.20",
+    "SSIC 29 - Manufacture Of Motor Vehicles, Trailers And Semi-Trailers",
+    "Number"
+   ],
+   [
+    "1.1.21",
+    "SSIC 30 - Manufacture Of Other Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.1.22",
+    "SSIC 31 - Manufacture Of Furniture",
+    "Number"
+   ],
+   [
+    "1.1.23",
+    "SSIC 32 - Other Manufacturing",
+    "Number"
+   ],
+   [
+    "1.2",
+    "SSIC 41-43 - Construction",
+    "Number"
+   ],
+   [
+    "1.2.1",
+    "SSIC 41 - Construction Of Buildings",
+    "Number"
+   ],
+   [
+    "1.2.2",
+    "SSIC 42 - Civil Engineering",
+    "Number"
+   ],
+   [
+    "1.2.3",
+    "SSIC 43 - Specialised Construction Activities",
+    "Number"
+   ],
+   [
+    "1.3",
+    "SSIC 46 - Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.3.1",
+    "SSIC 462/463 - Agricultural Materials",
+    "Number"
+   ],
+   [
+    "1.3.2",
+    "SSIC 464 - Household Goods",
+    "Number"
+   ],
+   [
+    "1.3.3",
+    "SSIC 4661 - Petroleum & Petroleum Products",
+    "Number"
+   ],
+   [
+    "1.3.4",
+    "SSIC 4664 - Chemicals & Chemical Products",
+    "Number"
+   ],
+   [
+    "1.3.5",
+    "SSIC 46521/46522 - Electronic Components",
+    "Number"
+   ],
+   [
+    "1.3.6",
+    "SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Number"
+   ],
+   [
+    "1.3.7",
+    "SSIC 4651/46523/46591 - Telecommunications & Computers",
+    "Number"
+   ],
+   [
+    "1.3.8",
+    "SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Number"
+   ],
+   [
+    "1.3.9",
+    "SSIC 4655/4656 - Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.3.10",
+    "SSIC 46 Excl Those Defined Above - Others & General Merchandise",
+    "Number"
+   ],
+   [
+    "1.4",
+    "SSIC 47 - Retail Trade",
+    "Number"
+   ],
+   [
+    "1.4.1",
+    "SSIC 47103 - Department Stores",
+    "Number"
+   ],
+   [
+    "1.4.2",
+    "SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Number"
+   ],
+   [
+    "1.4.3",
+    "SSIC 472 - Food & Alcohol",
+    "Number"
+   ],
+   [
+    "1.4.4",
+    "SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Number"
+   ],
+   [
+    "1.4.5",
+    "SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Number"
+   ],
+   [
+    "1.4.6",
+    "SSIC 4771 - Wearing Apparel & Footwear",
+    "Number"
+   ],
+   [
+    "1.4.7",
+    "SSIC 4751/4753 - Furniture & Household Equipment",
+    "Number"
+   ],
+   [
+    "1.4.8",
+    "SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Number"
+   ],
+   [
+    "1.4.9",
+    "SSIC 4773 - Watches & Jewellery",
+    "Number"
+   ],
+   [
+    "1.4.10",
+    "SSIC 4741 - Computer & Telecomm Equipment",
+    "Number"
+   ],
+   [
+    "1.4.11",
+    "SSIC 4775/4761 - Optical Goods & Books",
+    "Number"
+   ],
+   [
+    "1.4.12",
+    "SSIC 47 Excl Those Defined Above - Other Retail Trade",
+    "Number"
+   ],
+   [
+    "1.5",
+    "SSIC 49-53 - Transportation & Storage",
+    "Number"
+   ],
+   [
+    "1.5.1",
+    "SSIC 49 - Land Transport And Transport Via Pipelines",
+    "Number"
+   ],
+   [
+    "1.5.2",
+    "SSIC 50 - Water Transport",
+    "Number"
+   ],
+   [
+    "1.5.3",
+    "SSIC 51 - Air Transport",
+    "Number"
+   ],
+   [
+    "1.5.4",
+    "SSIC 52 - Warehousing And Support Activities For Transportation",
+    "Number"
+   ],
+   [
+    "1.5.5",
+    "SSIC 53 - Postal And Courier Activities",
+    "Number"
+   ],
+   [
+    "1.6",
+    "SSIC 55 - Accommodation",
+    "Number"
+   ],
+   [
+    "1.7",
+    "SSIC 56 - Food & Beverage",
+    "Number"
+   ],
+   [
+    "1.7.1",
+    "SSIC 56111 - Restaurants",
+    "Number"
+   ],
+   [
+    "1.7.2",
+    "SSIC 56112 - Cafes",
+    "Number"
+   ],
+   [
+    "1.7.3",
+    "SSIC 56121 - Fast Food Outlets",
+    "Number"
+   ],
+   [
+    "1.7.4",
+    "SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Number"
+   ],
+   [
+    "1.7.5",
+    "SSIC 56200 - Food Caterers",
+    "Number"
+   ],
+   [
+    "1.7.6",
+    "SSIC 56 Excl Those Defined Above - Other Food And Beverage Services",
+    "Number"
+   ],
+   [
+    "1.8",
+    "SSIC 58-63 Information & Communications",
+    "Number"
+   ],
+   [
+    "1.8.1",
+    "SSIC 58 - Publishing Activities",
+    "Number"
+   ],
+   [
+    "1.8.2",
+    "SSIC 59 - Movie, Video, Television And Other Programme Production, Sound Recording And Music Publishing Activities",
+    "Number"
+   ],
+   [
+    "1.8.3",
+    "SSIC 60 - Radio And Television Broadcasting Activities",
+    "Number"
+   ],
+   [
+    "1.8.4",
+    "SSIC 61 - Telecommunications",
+    "Number"
+   ],
+   [
+    "1.8.5",
+    "SSIC 62 - Computer Programming, Information Technology Consultancy And Related Activities",
+    "Number"
+   ],
+   [
+    "1.8.6",
+    "SSIC 63 - Information Service Activities And Online Marketplaces",
+    "Number"
+   ],
+   [
+    "1.9",
+    "SSIC 64-66 Financial & Insurance Activities",
+    "Number"
+   ],
+   [
+    "1.9.1",
+    "SSIC 64 - Financial Service Activities, Except Insurance And Pension Funding",
+    "Number"
+   ],
+   [
+    "1.9.2",
+    "SSIC 65 - Insurance, Reinsurance, Provident Funding And Pension Funding",
+    "Number"
+   ],
+   [
+    "1.9.3",
+    "SSIC 66 - Activities Auxiliary To Financial Service And Insurance Activities",
+    "Number"
+   ],
+   [
+    "1.10",
+    "SSIC 68 - Real Estate Activities",
+    "Number"
+   ],
+   [
+    "1.11",
+    "SSIC 69-75 - Professional, Scientific & Technical Activities",
+    "Number"
+   ],
+   [
+    "1.11.1",
+    "SSIC 69 - Legal And Accounting Activities",
+    "Number"
+   ],
+   [
+    "1.11.2",
+    "SSIC 70 - Activities Of Head Offices; Management Consultancy Activities",
+    "Number"
+   ],
+   [
+    "1.11.3",
+    "SSIC 71 - Architectural And Engineering Activities; Technical Testing And Testing",
+    "Number"
+   ],
+   [
+    "1.11.4",
+    "SSIC 72 - Scientific Research And Development",
+    "Number"
+   ],
+   [
+    "1.11.5",
+    "SSIC 73 - Advertising And Market Research",
+    "Number"
+   ],
+   [
+    "1.11.6",
+    "SSIC 74 - Other Professional, Scientific And Technical Activities",
+    "Number"
+   ],
+   [
+    "1.11.7",
+    "SSIC 75 - Veterinary Activities",
+    "Number"
+   ],
+   [
+    "1.12",
+    "SSIC 77-82 - Administrative & Support Services Activities",
+    "Number"
+   ],
+   [
+    "1.12.1",
+    "SSIC 77 - Rental And Leasing Activities",
+    "Number"
+   ],
+   [
+    "1.12.2",
+    "SSIC 78 - Employment Activities",
+    "Number"
+   ],
+   [
+    "1.12.3",
+    "SSIC 79 - Travel Agencies And Tour Operators Activities",
+    "Number"
+   ],
+   [
+    "1.12.4",
+    "SSIC 80 - Security And Investigation Activities",
+    "Number"
+   ],
+   [
+    "1.12.5",
+    "SSIC 81 - Cleaning And Landscape Maintenance Activities",
+    "Number"
+   ],
+   [
+    "1.12.6",
+    "SSIC 82 - Office Administrative, Office Support And Other Business Support Activities",
+    "Number"
+   ],
+   [
+    "1.13",
+    "SSIC 85-88 - Education, Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.13.1",
+    "SSIC 85 - Education",
+    "Number"
+   ],
+   [
+    "1.13.2",
+    "SSIC 85501 - Training Courses For Construction, Real Estate, Security And Investigation Services, Cleaning, Landscaping, Waste Management And Pest Management",
+    "Number"
+   ],
+   [
+    "1.13.3",
+    "SSIC 85502 - Training Courses For Healthcare, Education, Community And Social Services",
+    "Number"
+   ],
+   [
+    "1.13.4",
+    "SSIC 85503 - Training Courses For Food And Beverage, Retail And Accommodation, Tour Operators, Travel Agencies & Travel-Related Reservation Services",
+    "Number"
+   ],
+   [
+    "1.13.5",
+    "SSIC 85504 - Training Courses For Manufacturing",
+    "Number"
+   ],
+   [
+    "1.13.6",
+    "SSIC 85505 - Training Courses For Information And Communications, Finance And Professional Services",
+    "Number"
+   ],
+   [
+    "1.13.7",
+    "SSIC 85506 - Training Courses For Wholesale Trade, Logistics And Transport",
+    "Number"
+   ],
+   [
+    "1.13.8",
+    "SSIC 85507 - Training Courses For Sports And Games",
+    "Number"
+   ],
+   [
+    "1.13.9",
+    "SSIC 85508 - Training Courses For Music, Dancing, Art, Speech And Drama",
+    "Number"
+   ],
+   [
+    "1.13.10",
+    "SSIC 85509 - Training Courses N.E.C.",
+    "Number"
+   ],
+   [
+    "1.13.11",
+    "SSIC 85 Excl Those Defined Above - Other Education",
+    "Number"
+   ],
+   [
+    "1.13.12",
+    "SSIC 86 - Health Services",
+    "Number"
+   ],
+   [
+    "1.13.13",
+    "SSIC 87 - Residential Care Services",
+    "Number"
+   ],
+   [
+    "1.13.14",
+    "SSIC 88 - Social Services Without Accommodation",
+    "Number"
+   ],
+   [
+    "1.14",
+    "SSIC 90-96 - Arts, Entertainment, Recreation & Other Service Activities",
+    "Number"
+   ],
+   [
+    "1.14.1",
+    "SSIC 90 - Arts Creation And Performing Arts Activities",
+    "Number"
+   ],
+   [
+    "1.14.2",
+    "SSIC 91 - Libraries, Archives, Museums And Other Cultural Activities",
+    "Number"
+   ],
+   [
+    "1.14.3",
+    "SSIC 92 - Gambling And Betting Activities",
+    "Number"
+   ],
+   [
+    "1.14.4",
+    "SSIC 93 - Sports Activities And Amusement And Recreation Activities",
+    "Number"
+   ],
+   [
+    "1.14.5",
+    "SSIC 94 - Activities Of Membership Organisations",
+    "Number"
+   ],
+   [
+    "1.14.6",
+    "SSIC 95 - Repair Of Computers, Personal And Household Goods And Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.6.1",
+    "SSIC 951/9521 - Repair Of Digital And Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Number"
+   ],
+   [
+    "1.14.6.2",
+    "SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Number"
+   ],
+   [
+    "1.14.6.3",
+    "SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.6.4",
+    "SSIC 95302 - Car Washing & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.6.5",
+    "SSIC 95 Excl Those Defined Above - Repair Of Computers, Personal And Household Goods And Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.7",
+    "SSIC 96 - Other Personal Service Activities",
+    "Number"
+   ],
+   [
+    "1.14.7.1",
+    "SSIC 9601 - Laundry And Dry-Cleaning",
+    "Number"
+   ],
+   [
+    "1.14.7.2",
+    "SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Number"
+   ],
+   [
+    "1.14.7.3",
+    "SSIC 9603 - Funeral & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.7.4",
+    "SSIC 9604 - Wedding & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.7.5",
+    "SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Number"
+   ],
+   [
+    "1.15",
+    "Others",
+    "Number"
+   ]
+  ]
+ },
+ "M085851": {
+  "title": "Formation Of All Business Entities By Detailed Industry, Annual",
+  "frequency": "Annual",
+  "start": "1990",
+  "end": "2025",
+  "updated": "09/07/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Number"
+   ],
+   [
+    "1.1",
+    "SSIC 10-32 - Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "SSIC 10 - Manufacture Of Food Products",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "SSIC 11 - Manufacture Of Beverages",
+    "Number"
+   ],
+   [
+    "1.1.3",
+    "SSIC 12 - Manufacture Of Tobacco Products",
+    "Number"
+   ],
+   [
+    "1.1.4",
+    "SSIC 13 - Manufacture Of Textiles",
+    "Number"
+   ],
+   [
+    "1.1.5",
+    "SSIC 14 - Manufacture Of Wearing Apparel; Manufacture Of Articles Of Fur; Manufacture Of Kinitted And Crochetted Apparel",
+    "Number"
+   ],
+   [
+    "1.1.6",
+    "SSIC 15 - Tanning And Dressing Of Leather; Dressing And Dyeing Of Fur; Manufacturing Of Footwear",
+    "Number"
+   ],
+   [
+    "1.1.7",
+    "SSIC 16 - Manufacture Of Wood And Of Products Of Wood And Cork, Except Furniture; Manufacture Of Articles And Straw And Plaiting Materials",
+    "Number"
+   ],
+   [
+    "1.1.8",
+    "SSIC 17 - Manufacture Of Paper And Paper Products",
+    "Number"
+   ],
+   [
+    "1.1.9",
+    "SSIC 18 - Printing And Reproduction Of Recorded Media",
+    "Number"
+   ],
+   [
+    "1.1.10",
+    "SSIC 19 - Manufacture Of Coke And Refined Petroleum Products",
+    "Number"
+   ],
+   [
+    "1.1.11",
+    "SSIC 20 - Manufacture Of Chemicals And Chemical Products",
+    "Number"
+   ],
+   [
+    "1.1.12",
+    "SSIC 21 - Manufacture Of Pharmaceuticals And Biological Products",
+    "Number"
+   ],
+   [
+    "1.1.13",
+    "SSIC 22 - Manufacture Of Rubber And Plastic Products",
+    "Number"
+   ],
+   [
+    "1.1.14",
+    "SSIC 23 - Manufacture Of Other Non-Metallic Mineral Products",
+    "Number"
+   ],
+   [
+    "1.1.15",
+    "SSIC 24 - Manufacture Of Basic Metals",
+    "Number"
+   ],
+   [
+    "1.1.16",
+    "SSIC 25 - Manufacture Of Fabricated Metal Products Except Machinery And Equipment",
+    "Number"
+   ],
+   [
+    "1.1.17",
+    "SSIC 26 - Manufacture Of Computer, Electronic And Optical Products",
+    "Number"
+   ],
+   [
+    "1.1.18",
+    "SSIC 27 - Manufacture Of Electrical Equipment",
+    "Number"
+   ],
+   [
+    "1.1.19",
+    "SSIC 28 - Manufacture Of Machinery And Equipment",
+    "Number"
+   ],
+   [
+    "1.1.20",
+    "SSIC 29 - Manufacture Of Motor Vehicles, Trailers And Semi-Trailers",
+    "Number"
+   ],
+   [
+    "1.1.21",
+    "SSIC 30 - Manufacture Of Other Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.1.22",
+    "SSIC 31 - Manufacture Of Furniture",
+    "Number"
+   ],
+   [
+    "1.1.23",
+    "SSIC 32 - Other Manufacturing",
+    "Number"
+   ],
+   [
+    "1.2",
+    "SSIC 41-43 - Construction",
+    "Number"
+   ],
+   [
+    "1.2.1",
+    "SSIC 41 - Construction Of Buildings",
+    "Number"
+   ],
+   [
+    "1.2.2",
+    "SSIC 42 - Civil Engineering",
+    "Number"
+   ],
+   [
+    "1.2.3",
+    "SSIC 43 - Specialised Construction Activities",
+    "Number"
+   ],
+   [
+    "1.3",
+    "SSIC 46 - Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.3.1",
+    "SSIC 462/463 - Agricultural Materials",
+    "Number"
+   ],
+   [
+    "1.3.2",
+    "SSIC 464 - Household Goods",
+    "Number"
+   ],
+   [
+    "1.3.3",
+    "SSIC 4661 - Petroleum & Petroleum Products",
+    "Number"
+   ],
+   [
+    "1.3.4",
+    "SSIC 4664 - Chemicals & Chemical Products",
+    "Number"
+   ],
+   [
+    "1.3.5",
+    "SSIC 46521/46522 - Electronic Components",
+    "Number"
+   ],
+   [
+    "1.3.6",
+    "SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Number"
+   ],
+   [
+    "1.3.7",
+    "SSIC 4651/46523/46591 - Telecommunications & Computers",
+    "Number"
+   ],
+   [
+    "1.3.8",
+    "SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Number"
+   ],
+   [
+    "1.3.9",
+    "SSIC 4655/4656 - Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.3.10",
+    "SSIC 46 Excl Those Defined Above - Others & General Merchandise",
+    "Number"
+   ],
+   [
+    "1.4",
+    "SSIC 47 - Retail Trade",
+    "Number"
+   ],
+   [
+    "1.4.1",
+    "SSIC 47103 - Department Stores",
+    "Number"
+   ],
+   [
+    "1.4.2",
+    "SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Number"
+   ],
+   [
+    "1.4.3",
+    "SSIC 472 - Food & Alcohol",
+    "Number"
+   ],
+   [
+    "1.4.4",
+    "SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Number"
+   ],
+   [
+    "1.4.5",
+    "SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Number"
+   ],
+   [
+    "1.4.6",
+    "SSIC 4771 - Wearing Apparel & Footwear",
+    "Number"
+   ],
+   [
+    "1.4.7",
+    "SSIC 4751/4753 - Furniture & Household Equipment",
+    "Number"
+   ],
+   [
+    "1.4.8",
+    "SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Number"
+   ],
+   [
+    "1.4.9",
+    "SSIC 4773 - Watches & Jewellery",
+    "Number"
+   ],
+   [
+    "1.4.10",
+    "SSIC 4741 - Computer & Telecomm Equipment",
+    "Number"
+   ],
+   [
+    "1.4.11",
+    "SSIC 4775/4761 - Optical Goods & Books",
+    "Number"
+   ],
+   [
+    "1.4.12",
+    "SSIC 47 Excl Those Defined Above - Other Retail Trade",
+    "Number"
+   ],
+   [
+    "1.5",
+    "SSIC 49-53 - Transportation & Storage",
+    "Number"
+   ],
+   [
+    "1.5.1",
+    "SSIC 49 - Land Transport And Transport Via Pipelines",
+    "Number"
+   ],
+   [
+    "1.5.2",
+    "SSIC 50 - Water Transport",
+    "Number"
+   ],
+   [
+    "1.5.3",
+    "SSIC 51 - Air Transport",
+    "Number"
+   ],
+   [
+    "1.5.4",
+    "SSIC 52 - Warehousing And Support Activities For Transportation",
+    "Number"
+   ],
+   [
+    "1.5.5",
+    "SSIC 53 - Postal And Courier Activities",
+    "Number"
+   ],
+   [
+    "1.6",
+    "SSIC 55 - Accommodation",
+    "Number"
+   ],
+   [
+    "1.7",
+    "SSIC 56 - Food & Beverage",
+    "Number"
+   ],
+   [
+    "1.7.1",
+    "SSIC 56111 - Restaurants",
+    "Number"
+   ],
+   [
+    "1.7.2",
+    "SSIC 56112 - Cafes",
+    "Number"
+   ],
+   [
+    "1.7.3",
+    "SSIC 56121 - Fast Food Outlets",
+    "Number"
+   ],
+   [
+    "1.7.4",
+    "SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Number"
+   ],
+   [
+    "1.7.5",
+    "SSIC 56200 - Food Caterers",
+    "Number"
+   ],
+   [
+    "1.7.6",
+    "SSIC 56 Excl Those Defined Above - Other Food And Beverage Services",
+    "Number"
+   ],
+   [
+    "1.8",
+    "SSIC 58-63 Information & Communications",
+    "Number"
+   ],
+   [
+    "1.8.1",
+    "SSIC 58 - Publishing Activities",
+    "Number"
+   ],
+   [
+    "1.8.2",
+    "SSIC 59 - Movie, Video, Television And Other Programme Production, Sound Recording And Music Publishing Activities",
+    "Number"
+   ],
+   [
+    "1.8.3",
+    "SSIC 60 - Radio And Television Broadcasting Activities",
+    "Number"
+   ],
+   [
+    "1.8.4",
+    "SSIC 61 - Telecommunications",
+    "Number"
+   ],
+   [
+    "1.8.5",
+    "SSIC 62 - Computer Programming, Information Technology Consultancy And Related Activities",
+    "Number"
+   ],
+   [
+    "1.8.6",
+    "SSIC 63 - Information Service Activities And Online Marketplaces",
+    "Number"
+   ],
+   [
+    "1.9",
+    "SSIC 64-66 Financial & Insurance Activities",
+    "Number"
+   ],
+   [
+    "1.9.1",
+    "SSIC 64 - Financial Service Activities, Except Insurance And Pension Funding",
+    "Number"
+   ],
+   [
+    "1.9.2",
+    "SSIC 65 - Insurance, Reinsurance, Provident Funding And Pension Funding",
+    "Number"
+   ],
+   [
+    "1.9.3",
+    "SSIC 66 - Activities Auxiliary To Financial Service And Insurance Activities",
+    "Number"
+   ],
+   [
+    "1.10",
+    "SSIC 68 - Real Estate Activities",
+    "Number"
+   ],
+   [
+    "1.11",
+    "SSIC 69-75 - Professional, Scientific & Technical Activities",
+    "Number"
+   ],
+   [
+    "1.11.1",
+    "SSIC 69 - Legal And Accounting Activities",
+    "Number"
+   ],
+   [
+    "1.11.2",
+    "SSIC 70 - Activities Of Head Offices; Management Consultancy Activities",
+    "Number"
+   ],
+   [
+    "1.11.3",
+    "SSIC 71 - Architectural And Engineering Activities; Technical Testing And Testing",
+    "Number"
+   ],
+   [
+    "1.11.4",
+    "SSIC 72 - Scientific Research And Development",
+    "Number"
+   ],
+   [
+    "1.11.5",
+    "SSIC 73 - Advertising And Market Research",
+    "Number"
+   ],
+   [
+    "1.11.6",
+    "SSIC 74 - Other Professional, Scientific And Technical Activities",
+    "Number"
+   ],
+   [
+    "1.11.7",
+    "SSIC 75 - Veterinary Activities",
+    "Number"
+   ],
+   [
+    "1.12",
+    "SSIC 77-82 - Administrative & Support Services Activities",
+    "Number"
+   ],
+   [
+    "1.12.1",
+    "SSIC 77 - Rental And Leasing Activities",
+    "Number"
+   ],
+   [
+    "1.12.2",
+    "SSIC 78 - Employment Activities",
+    "Number"
+   ],
+   [
+    "1.12.3",
+    "SSIC 79 - Travel Agencies And Tour Operators Activities",
+    "Number"
+   ],
+   [
+    "1.12.4",
+    "SSIC 80 - Security And Investigation Activities",
+    "Number"
+   ],
+   [
+    "1.12.5",
+    "SSIC 81 - Cleaning And Landscape Maintenance Activities",
+    "Number"
+   ],
+   [
+    "1.12.6",
+    "SSIC 82 - Office Administrative, Office Support And Other Business Support Activities",
+    "Number"
+   ],
+   [
+    "1.13",
+    "SSIC 85-88 - Education, Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.13.1",
+    "SSIC 85 - Education",
+    "Number"
+   ],
+   [
+    "1.13.2",
+    "SSIC 85501 - Training Courses For Construction, Real Estate, Security And Investigation Services, Cleaning, Landscaping, Waste Management And Pest Management",
+    "Number"
+   ],
+   [
+    "1.13.3",
+    "SSIC 85502 - Training Courses For Healthcare, Education, Community And Social Services",
+    "Number"
+   ],
+   [
+    "1.13.4",
+    "SSIC 85503 - Training Courses For Food And Beverage, Retail And Accommodation, Tour Operators, Travel Agencies & Travel-Related Reservation Services",
+    "Number"
+   ],
+   [
+    "1.13.5",
+    "SSIC 85504 - Training Courses For Manufacturing",
+    "Number"
+   ],
+   [
+    "1.13.6",
+    "SSIC 85505 - Training Courses For Information And Communications, Finance And Professional Services",
+    "Number"
+   ],
+   [
+    "1.13.7",
+    "SSIC 85506 - Training Courses For Wholesale Trade, Logistics And Transport",
+    "Number"
+   ],
+   [
+    "1.13.8",
+    "SSIC 85507 - Training Courses For Sports And Games",
+    "Number"
+   ],
+   [
+    "1.13.9",
+    "SSIC 85508 - Training Courses For Music, Dancing, Art, Speech And Drama",
+    "Number"
+   ],
+   [
+    "1.13.10",
+    "SSIC 85509 - Training Courses N.E.C.",
+    "Number"
+   ],
+   [
+    "1.13.11",
+    "SSIC 85 Excl Those Defined Above - Other Education",
+    "Number"
+   ],
+   [
+    "1.13.12",
+    "SSIC 86 - Health Services",
+    "Number"
+   ],
+   [
+    "1.13.13",
+    "SSIC 87 - Residential Care Services",
+    "Number"
+   ],
+   [
+    "1.13.14",
+    "SSIC 88 - Social Services Without Accommodation",
+    "Number"
+   ],
+   [
+    "1.14",
+    "SSIC 90-96 - Arts, Entertainment, Recreation & Other Service Activities",
+    "Number"
+   ],
+   [
+    "1.14.1",
+    "SSIC 90 - Arts Creation And Performing Arts Activities",
+    "Number"
+   ],
+   [
+    "1.14.2",
+    "SSIC 91 - Libraries, Archives, Museums And Other Cultural Activities",
+    "Number"
+   ],
+   [
+    "1.14.3",
+    "SSIC 92 - Gambling And Betting Activities",
+    "Number"
+   ],
+   [
+    "1.14.4",
+    "SSIC 93 - Sports Activities And Amusement And Recreation Activities",
+    "Number"
+   ],
+   [
+    "1.14.5",
+    "SSIC 94 - Activities Of Membership Organisations",
+    "Number"
+   ],
+   [
+    "1.14.6",
+    "SSIC 95 - Repair Of Computers, Personal And Household Goods And Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.6.1",
+    "SSIC 951/9521 - Repair Of Digital And Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Number"
+   ],
+   [
+    "1.14.6.2",
+    "SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Number"
+   ],
+   [
+    "1.14.6.3",
+    "SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.6.4",
+    "SSIC 95302 - Car Washing & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.6.5",
+    "SSIC 95 Excl Those Defined Above - Repair Of Computers, Personal And Household Goods And Vehicles",
+    "Number"
+   ],
+   [
+    "1.14.7",
+    "SSIC 96 - Other Personal Service Activities",
+    "Number"
+   ],
+   [
+    "1.14.7.1",
+    "SSIC 9601 - Laundry And Dry-Cleaning",
+    "Number"
+   ],
+   [
+    "1.14.7.2",
+    "SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Number"
+   ],
+   [
+    "1.14.7.3",
+    "SSIC 9603 - Funeral & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.7.4",
+    "SSIC 9604 - Wedding & Related Services",
+    "Number"
+   ],
+   [
+    "1.14.7.5",
+    "SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Number"
+   ],
+   [
+    "1.15",
+    "Others",
+    "Number"
+   ]
+  ]
+ }
+}
