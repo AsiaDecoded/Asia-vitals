@@ -11,9 +11,10 @@ const SG_BACK = (d, y) => `${+d.slice(0, 4) - y}${d.slice(4)}`;
 dash.calc('gdp_table', {
   title: 'GDP by industry and expenditure, quarterly',
   description: 'One row per component and quarter: industries real y/y as published (M015631); expenditure components real y/y calculated from the chained real level, not seasonally adjusted (M014811); changes in inventories, net exports and the statistical discrepancy as % of nominal GDP (calculated). Imports have no better direction.',
-  inputs: ['sg_gdp', 'sg_gdp_exp', 'sg_gdp_exp_detail', 'sg_gdp_wts'],
-  fn: (sg_gdp, sg_gdp_exp, sg_gdp_exp_detail, sg_gdp_wts) => {
+  inputs: ['sg_gdp', 'sg_gdp_exp', 'sg_gdp_exp_detail', 'sg_gdp_wts', 'sg_gdp_iip'],
+  fn: (sg_gdp, sg_gdp_exp, sg_gdp_exp_detail, sg_gdp_wts, sg_gdp_iip) => {
     const out = [];
+    sg_gdp_iip.forEach((r) => { const v = SG_N(r.yoy); if (v != null) out.push({ indicator: `m${r.series_no}`, measure: 'yoy', better: 'up', dec: 1, freq: 'Q', date: r.date, value: v }); });
     sg_gdp_wts.forEach((r) => { const v = SG_N(r.real_yoy); if (v != null) out.push({ indicator: `w${r.block[0]}${r.series_no}`, measure: 'yoy', better: 'up', dec: 1, freq: 'Q', date: r.date, value: v }); });
     const DR = SG_IDX(sg_gdp_exp_detail.map((r) => ({ ...r, series_no: `${r.block}|${r.series_no}` })), 'real_level_orig');
     sg_gdp_exp_detail.forEach((r) => {
@@ -163,7 +164,7 @@ dash.calc('expenditure_latest', {
   // one pass over sg_gdp (J.memo caches by dataset): GDP series by field (g) and contributions to real y/y by industry (c), [{date, v}]
   const M = () => J.memo('sg_gdp', (d) => {
     const g = {}, c = {}, b = {};
-    const BROAD = ['GDP', 'Goods producing industries', 'Services producing industries', 'Ownership of dwellings', 'Taxes on products'];
+    const BROAD = ['GDP', 'Goods producing industries', 'Services producing industries', 'Ownership of dwellings', 'Taxes on products', 'Manufacturing', 'Construction', 'Wholesale trade', 'Transportation & storage', 'Finance & insurance'];
     d.forEach((r) => {
       if (BROAD.includes(r.component)) ['real_yoy', 'real_level_orig', 'nominal_level_orig', 'contrib_yoy'].forEach((k) => { const v = J.num(r[k]); if (v == null) return; const o = (b[r.component] = b[r.component] || {}); (o[k] = o[k] || []).push({ date: r.date, v }); });
       if (r.component === 'GDP') Object.keys(r).forEach((k) => { const v = J.num(r[k]); if (v == null || ['order', 'depth'].includes(k)) return; (g[k] = g[k] || []).push({ date: r.date, v }); });
@@ -461,6 +462,68 @@ dash.calc('expenditure_latest', {
     }
   });
 
+  // Chart 7 (on the page), GDP by key industries: manufacturing, construction, wholesale trade, finance & insurance,
+  // transportation & storage and the rest of GDP. As chart 5, with shares as lines. Rest: shares 100 less the five
+  // (calculated); contributions GDP y/y less the five published contributions (calculated); no growth (chained levels).
+  const KPARTS = [['mfg', 'Manufacturing', 'Mfg', NAVY], ['construction', 'Construction', 'Construction', YELLOW], ['wholesale', 'Wholesale trade', 'Wholesale', BLUE],
+    ['finance', 'Finance & insurance', 'Finance', GREEN], ['transport', 'Transportation & storage', 'Transport', PURPLE]];
+  { const el = document.getElementById('g-keyind-vseg');
+    if (el) {
+      const btns = Array.from(el.querySelectorAll('button'));
+      J.state['g-keyindV'] = J.setting('g-keyind', 'show', (btns.find((x) => x.getAttribute('aria-pressed') === 'true') || btns[0]).dataset.v);
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === J.state['g-keyindV'])));
+      el.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; J.state['g-keyindV'] = x.dataset.v; btns.forEach((y) => y.setAttribute('aria-pressed', String(y === x))); dash.draw('g-keyind-chart'); });
+    } }
+  J.seg('g-keyind', 'g-keyind');
+  J.drawing('g-keyind-chart', () => {
+    const view = J.state['g-keyindV'] || 'G', An = J.state['g-keyind'] === 'A', b = B(), ai = AI();
+    if (!J.ready('g-keyind', b, ai)) return;
+    J.state.annual['g-keyind'] = An;
+    const qv = (comp, f) => ((b[comp] || {})[f] || []);
+    const av = (key, f) => ((ai[key] || {})[f] || []);
+    const shareRows = (num, den) => { const m = new Map(den.map((r) => [r.date, r.v])); return num.filter((r) => m.get(r.date)).map((r) => ({ date: r.date, v: (r.v / m.get(r.date)) * 100 })); };
+    const lastQ = () => (G().real_level_orig || []).slice(-1)[0] || { date: '0000-00' };
+    const s2 = (c, f, prev) => { const g = qv(c, f), l = lastQ(), Y = +l.date.slice(0, 4), n = (+l.date.slice(5, 7) + 2) / 3; const v = g.filter((r) => +r.date.slice(0, 4) === (prev ? Y - 1 : Y) && +r.date.slice(5, 7) <= 3 * n); return v.length === n ? d3.sum(v, (r) => r.v) : null; };
+    const annRows = (key, comp) => {
+      if (view === 'C') return av(key, 'contrib');
+      if (view === 'S') {
+        const rows = shareRows(av(key, 'nominal_level'), av('GDP', 'nominal_level'));
+        const y = ytdQ(rows, () => { const a = s2(comp, 'nominal_level_orig'), t = s2('GDP', 'nominal_level_orig'); return a != null && t ? (a / t) * 100 : null; });
+        if (y) rows.push(y);
+        return rows;
+      }
+      const rows = annChange(av(key, 'real_level'));
+      const y = ytdQ(rows, () => pct(s2(comp, 'real_level_orig'), s2(comp, 'real_level_orig', true)));
+      if (y) rows.push(y);
+      return rows;
+    };
+    const qRows = (comp) => (view === 'C' ? qv(comp, 'contrib_yoy') : view === 'S' ? shareRows(qv(comp, 'nominal_level_orig'), qv('GDP', 'nominal_level_orig')) : qv(comp, 'real_yoy'));
+    const rows = (key, comp) => (An ? annRows(key, comp) : qRows(comp));
+    const gdpLine = An ? (view === 'C' ? av('GDP', 'contrib') : annRows('GDP', 'GDP')) : qv('GDP', 'real_yoy');
+    const parts = KPARTS.map(([k, c, name, color]) => ({ k, name, color, rows: rows(k, c) }));
+    // the rest: the total (100 for shares, GDP y/y for contributions) less the five, where all five are published
+    const restOf = (total) => {
+      const maps = parts.map((p) => new Map(p.rows.map((r) => [r.date, r.v])));
+      return total.filter((r) => maps.every((m) => m.has(r.date))).map((r) => ({ ...r, v: r.v - d3.sum(maps, (m) => m.get(r.date)) }));
+    };
+    const aria = `Singapore GDP by key industries, ${view === 'S' ? 'shares of nominal GDP' : view === 'C' ? 'contributions to real growth' : 'real growth'}, ${An ? 'annual' : 'quarterly'}`;
+    if (view === 'S') {
+      const tot = parts[0].rows.map((r) => ({ ...r, v: 100 }));
+      J.chart('g-keyind', { off: `g-keyind-S${An ? 'A' : 'Q'}`, unit: '% of GDP', q: !An, a: An, aria,
+        series: parts.map((p) => ({ key: p.k, name: p.name, color: p.color, suf: '%', rows: p.rows }))
+          .concat([{ key: 'rest', name: 'Rest', color: LGREY, suf: '%', rows: restOf(tot) }]) });
+    } else if (view === 'C') {
+      const rest = restOf(gdpLine), d0 = (rest[0] || { date: '9999' }).date;
+      const stack = [{ k: 'rest', name: 'Rest', color: LGREY, rows: rest }].concat(parts.slice().reverse());
+      J.chart('g-keyind', { off: `g-keyind-C${An ? 'A' : 'Q'}`, unit: 'ppt', zero: true, q: !An, a: An, aria,
+        series: [{ key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: gdpLine.filter((r) => r.date >= d0) }]
+          .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: stack.length - 1 - i, suf: ' ppt', rows: p.rows.filter((r) => r.date >= d0) }))) });
+    } else {
+      J.chart('g-keyind', { off: `g-keyind-G${An ? 'A' : 'Q'}`, unit: '% y/y', zero: true, q: !An, a: An, aria,
+        series: [{ key: 'gdp', name: 'GDP', color: RED, suf: '%', rows: gdpLine }]
+          .concat(parts.map((p) => ({ key: p.k, name: p.name, color: p.color, suf: '%', rows: p.rows }))) });
+    }
+  });
   // Chart 8, real GDP scenarios (calculated), on the Malaysia page's model: from the last year of SingStat's annual real
   // GDP (M015721), five years at the CAGR of the last five years, that CAGR +/- 1ppt, and a typed alternative; with the
   // pre-Covid trend to the same year. Indexed, 1996 = 100 (settings.js 'g-scen': base, horizon, band). The series are
