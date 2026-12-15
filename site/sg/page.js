@@ -371,6 +371,14 @@
     J.chart('l-vu', { off: 'l-vu-Q', unit: 'vacancies per unemployed person', q: true, aria: 'Singapore job vacancy to unemployed person ratio, quarterly, seasonally adjusted', series: [
       { key: 'vu', name: 'Ratio', color: BLUE, rows: h.vu || [] }] });
   });
+  // Average weekly total paid hours worked per employee, all industries, quarterly, as published (MOM via data.gov.sg;
+  // her request 15 Dec 2026)
+  J.drawing('l-hrs-chart', () => {
+    const h = HH(); if (!J.ready('l-hrs', h)) return;
+    { const lg = document.getElementById('l-hrs-lg'); if (lg && !lg.hidden) lg.hidden = true; }
+    J.chart('l-hrs', { off: 'l-hrs-Q', unit: 'hours a week', q: true, aria: 'Singapore average weekly paid hours worked per employee, quarterly', series: [
+      { key: 'hrs', name: 'Paid hours', color: BLUE, rows: h.hours || [] }] });
+  });
   // Chart 7: resident labour force participation rate by age, end June, as published (M182201)
   J.drawing('l-lfpr-chart', () => {
     const h = HH(); if (!J.ready('l-lfpr', h)) return;
