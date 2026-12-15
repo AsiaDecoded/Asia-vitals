@@ -155,6 +155,8 @@ def update(**_):
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM paid hours not read: {e!r}")
     # TEMPORARY layout dump (16 Dec 2026): long-term unemployment and under-employment tables
+    _d = []
+    print = lambda *a: _d.append(" ".join(str(x) for x in a))  # noqa: A001
     try:
         from sources.sg_labour import mom
         ul = mom.links(mom.PAGE_UR)
@@ -179,6 +181,7 @@ def update(**_):
                 break
     except Exception as e:  # noqa: BLE001
         print("dump failed", repr(e))
+    raise CheckFailed(["LAYOUT DUMP"] + "\n".join(_d).split("\n"))
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
     if errors:
         raise CheckFailed(errors)
