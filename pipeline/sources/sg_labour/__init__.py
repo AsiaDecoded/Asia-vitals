@@ -12,7 +12,9 @@ Downloaded here:
     MOM splits wholesale and retail trade, and accommodation and food & beverage services;
     both parts are kept (part = wholesale/retail, accommodation/fnb). data.gov.sg allowed by her, 15 Dec 2026.
 
-Output data/sg/labour/sg_labour.csv: date (YYYY-01-01), sector, part, measure (gva_real, prod_yoy, emp, wage_nominal),
+Kept in this folder: median_income.csv, MOM's median income by industry (see update()).
+
+Output data/sg/labour/sg_labour.csv: date (YYYY-01-01), sector, part, measure (gva_real, prod_yoy, emp, wage_nominal, median_income),
 value. Sectors: mfg, con, wr, ts, af, ic, fi, re, prof, adm, csp (community, social & personal services =
 other services industries in the national accounts).
 """
@@ -21,6 +23,7 @@ import hashlib
 import json
 import time
 import urllib.request
+from pathlib import Path
 
 from core import singstat
 from core.common import DATA, CheckFailed, read_json, write_release
@@ -132,6 +135,13 @@ def update(**_):
             wage[(m, REPORT["year"])] = v
         warnings.append(f"wage change {REPORT['year']}: from MOM's report ({REPORT['url']}), not yet on data.gov.sg")
     rows += [{"date": f"{y}-01-01", "sector": m[0], "part": m[1], "measure": "wage_nominal", "value": v} for (m, y), v in wage.items()]
+    # median gross monthly income from employment incl. employer CPF, full-time employed residents, by industry, June
+    # (MOM Comprehensive Labour Force Survey, table mrsd_50_Res_Ind_income.xlsx, sheet "Incl CPF", as published). MOM
+    # hosts the file on a site the pipeline does not reach, so it is kept here (median_income.csv, from the file she
+    # attached on 15 Dec 2026, 2001-2025) and replaced by hand after MOM's January release. Community, social & personal
+    # services has no combined median: its parts are kept (pubedu, health, arts, other).
+    with open(Path(__file__).with_name("median_income.csv"), newline="") as f:
+        rows += [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
     missing = set(WAGE_IND.values()) - seen
     if missing:
         errors.append(f"wage change: no data for {sorted(missing)}")
