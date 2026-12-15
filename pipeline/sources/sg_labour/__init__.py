@@ -47,7 +47,15 @@ SECTORS = {
     "prof": ("professional services", "professional services", "professional services"),
     "adm": ("administrative & support services", "administrative & support services", "administrative and support services"),
     "csp": ("other services industries", "other services industries", "community, social and personal services"),
+    # overall: GVA at basic prices and total productivity as published; employment is the sum of the published
+    # manufacturing, construction, services and others rows (calculated, M182841 has no total row)
+    "tot": ("gross value added at basic prices", "total (based on gdp in chained (2015) dollars)", None),
 }
+EMP_PARTS = ("manufacturing", "construction", "services", "others")
+# MOM Report on Wage Practices 2025, Chart A1: total wage change incl. employer CPF, all industries, % (data.gov.sg's
+# industry table has no total)
+WAGE_TOTAL = {2015: 4.9, 2016: 3.1, 2017: 3.8, 2018: 4.6, 2019: 3.9, 2020: 1.2, 2021: 3.9, 2022: 6.5, 2023: 5.2,
+              2024: 5.6, 2025: 4.9}
 # MOM ind2 (normalised: lower case, single spaces) -> (sector, part)
 WAGE_IND = {
     "manufacturing": ("mfg", ""), "construction": ("con", ""), "wholesale trade": ("wr", "wholesale"),
@@ -105,7 +113,11 @@ def update(**_):
     rows, errors = [], []
     for k, (gt, pt, et) in SECTORS.items():
         for meas, src, txt in (("gva_real", g, gt), ("prod_yoy", p, pt), ("emp", e, et)):
-            d = src.get(txt)
+            if txt is None:     # overall employment: sum of the four sector rows, years where all four are published
+                parts = [e.get(x) or {} for x in EMP_PARTS]
+                d = {y: round(sum(q[y] for q in parts), 1) for y in parts[0] if all(y in q for q in parts)}
+            else:
+                d = src.get(txt)
             if not d:
                 errors.append(f"{k}: no row '{txt}' for {meas}")
                 continue
@@ -130,6 +142,8 @@ def update(**_):
                 warnings.append(f"wage change: {m[0]}{'/' + m[1] if m[1] else ''} {y} given twice on data.gov.sg; second value ({v}) used for {y + 1}")
                 y += 1
             wage[(m, y)] = v
+    for y, v in WAGE_TOTAL.items():
+        wage[(("tot", ""), y)] = v
     if not any(y == REPORT["year"] for (_, y) in wage):
         for m, v in REPORT["values"].items():
             wage[(m, REPORT["year"])] = v

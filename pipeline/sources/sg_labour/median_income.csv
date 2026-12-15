@@ -11,6 +11,7 @@ date,sector,part,measure,value
 2001-01-01,mfg,,median_income,2471
 2001-01-01,prof,,median_income,3500
 2001-01-01,re,,median_income,3000
+2001-01-01,tot,,median_income,2387
 2001-01-01,ts,,median_income,2030
 2001-01-01,wr,,median_income,2067
 2002-01-01,adm,,median_income,1508
@@ -25,6 +26,7 @@ date,sector,part,measure,value
 2002-01-01,mfg,,median_income,2500
 2002-01-01,prof,,median_income,3480
 2002-01-01,re,,median_income,2784
+2002-01-01,tot,,median_income,2380
 2002-01-01,ts,,median_income,2000
 2002-01-01,wr,,median_income,2030
 2003-01-01,adm,,median_income,1484
@@ -39,6 +41,7 @@ date,sector,part,measure,value
 2003-01-01,mfg,,median_income,2514
 2003-01-01,prof,,median_income,3480
 2003-01-01,re,,median_income,2764
+2003-01-01,tot,,median_income,2410
 2003-01-01,ts,,median_income,2000
 2003-01-01,wr,,median_income,2088
 2004-01-01,adm,,median_income,1469
@@ -53,6 +56,7 @@ date,sector,part,measure,value
 2004-01-01,mfg,,median_income,2449
 2004-01-01,prof,,median_income,3390
 2004-01-01,re,,median_income,2571
+2004-01-01,tot,,median_income,2326
 2004-01-01,ts,,median_income,1921
 2004-01-01,wr,,median_income,2034
 2006-01-01,adm,,median_income,1356
@@ -67,6 +71,7 @@ date,sector,part,measure,value
 2006-01-01,mfg,,median_income,2588
 2006-01-01,prof,,median_income,3500
 2006-01-01,re,,median_income,2500
+2006-01-01,tot,,median_income,2449
 2006-01-01,ts,,median_income,1900
 2006-01-01,wr,,median_income,2204
 2007-01-01,adm,,median_income,1526
@@ -81,6 +86,7 @@ date,sector,part,measure,value
 2007-01-01,mfg,,median_income,2825
 2007-01-01,prof,,median_income,3673
 2007-01-01,re,,median_income,2691
+2007-01-01,tot,,median_income,2543
 2007-01-01,ts,,median_income,2000
 2007-01-01,wr,,median_income,2184
 2008-01-01,adm,,median_income,1603
@@ -95,6 +101,7 @@ date,sector,part,measure,value
 2008-01-01,mfg,,median_income,3206
 2008-01-01,prof,,median_income,4008
 2008-01-01,re,,median_income,3221
+2008-01-01,tot,,median_income,2897
 2008-01-01,ts,,median_income,2233
 2008-01-01,wr,,median_income,2395
 2009-01-01,adm,,median_income,1664
@@ -109,6 +116,7 @@ date,sector,part,measure,value
 2009-01-01,mfg,,median_income,3225
 2009-01-01,prof,,median_income,4151
 2009-01-01,re,,median_income,3101
+2009-01-01,tot,,median_income,2927
 2009-01-01,ts,,median_income,2210
 2009-01-01,wr,,median_income,2481
 2010-01-01,adm,,median_income,1680
@@ -123,6 +131,7 @@ date,sector,part,measure,value
 2010-01-01,mfg,,median_income,3467
 2010-01-01,prof,,median_income,4000
 2010-01-01,re,,median_income,3435
+2010-01-01,tot,,median_income,3000
 2010-01-01,ts,,median_income,2291
 2010-01-01,wr,,median_income,2481
 2011-01-01,adm,,median_income,1733
@@ -137,6 +146,7 @@ date,sector,part,measure,value
 2011-01-01,mfg,,median_income,3578
 2011-01-01,prof,,median_income,4423
 2011-01-01,re,,median_income,3500
+2011-01-01,tot,,median_income,3249
 2011-01-01,ts,,median_income,2416
 2011-01-01,wr,,median_income,2830
 2012-01-01,adm,,median_income,1799
@@ -151,6 +161,7 @@ date,sector,part,measure,value
 2012-01-01,mfg,,median_income,3770
 2012-01-01,prof,,median_income,4640
 2012-01-01,re,,median_income,3915
+2012-01-01,tot,,median_income,3480
 2012-01-01,ts,,median_income,2500
 2012-01-01,wr,,median_income,3000
 2013-01-01,adm,,median_income,1972
@@ -165,6 +176,7 @@ date,sector,part,measure,value
 2013-01-01,mfg,,median_income,4162
 2013-01-01,prof,,median_income,5000
 2013-01-01,re,,median_income,3857
+2013-01-01,tot,,median_income,3705
 2013-01-01,ts,,median_income,2675
 2013-01-01,wr,,median_income,3141
 2014-01-01,adm,,median_income,2036
@@ -179,6 +191,7 @@ date,sector,part,measure,value
 2014-01-01,mfg,,median_income,4210
 2014-01-01,prof,,median_income,5026
 2014-01-01,re,,median_income,3500
+2014-01-01,tot,,median_income,3770
 2014-01-01,ts,,median_income,2797
 2014-01-01,wr,,median_income,3420
 2015-01-01,adm,,median_income,2238
@@ -193,6 +206,7 @@ date,sector,part,measure,value
 2015-01-01,mfg,,median_income,4437
 2015-01-01,prof,,median_income,5075
 2015-01-01,re,,median_income,3611
+2015-01-01,tot,,median_income,3949
 2015-01-01,ts,,median_income,2916
 2015-01-01,wr,,median_income,3549
 2016-01-01,adm,,median_income,2362
@@ -207,6 +221,7 @@ date,sector,part,measure,value
 2016-01-01,mfg,,median_income,4571
 2016-01-01,prof,,median_income,5265
 2016-01-01,re,,median_income,3390
+2016-01-01,tot,,median_income,4056
 2016-01-01,ts,,median_income,2925
 2016-01-01,wr,,median_income,3591
 2017-01-01,adm,,median_income,2311
@@ -221,6 +236,7 @@ date,sector,part,measure,value
 2017-01-01,mfg,,median_income,4500
 2017-01-01,prof,,median_income,5558
 2017-01-01,re,,median_income,4183
+2017-01-01,tot,,median_income,4232
 2017-01-01,ts,,median_income,2925
 2017-01-01,wr,,median_income,3861
 2018-01-01,adm,,median_income,2535
@@ -235,6 +251,7 @@ date,sector,part,measure,value
 2018-01-01,mfg,,median_income,4680
 2018-01-01,prof,,median_income,5558
 2018-01-01,re,,median_income,4475
+2018-01-01,tot,,median_income,4437
 2018-01-01,ts,,median_income,3161
 2018-01-01,wr,,median_income,4070
 2019-01-01,adm,,median_income,2808
@@ -249,6 +266,7 @@ date,sector,part,measure,value
 2019-01-01,mfg,,median_income,5000
 2019-01-01,prof,,median_income,5704
 2019-01-01,re,,median_income,4520
+2019-01-01,tot,,median_income,4563
 2019-01-01,ts,,median_income,3225
 2019-01-01,wr,,median_income,4118
 2020-01-01,adm,,median_income,2748
@@ -263,6 +281,7 @@ date,sector,part,measure,value
 2020-01-01,mfg,,median_income,4885
 2020-01-01,prof,,median_income,5850
 2020-01-01,re,,median_income,4437
+2020-01-01,tot,,median_income,4534
 2020-01-01,ts,,median_income,2925
 2020-01-01,wr,,median_income,4212
 2021-01-01,adm,,median_income,2725
@@ -277,6 +296,7 @@ date,sector,part,measure,value
 2021-01-01,mfg,,median_income,4896
 2021-01-01,prof,,median_income,5850
 2021-01-01,re,,median_income,4095
+2021-01-01,tot,,median_income,4680
 2021-01-01,ts,,median_income,3168
 2021-01-01,wr,,median_income,4285
 2022-01-01,adm,,median_income,2925
@@ -291,6 +311,7 @@ date,sector,part,measure,value
 2022-01-01,mfg,,median_income,5460
 2022-01-01,prof,,median_income,6581
 2022-01-01,re,,median_income,5000
+2022-01-01,tot,,median_income,5070
 2022-01-01,ts,,median_income,3510
 2022-01-01,wr,,median_income,4817
 2023-01-01,adm,,median_income,3168
@@ -305,6 +326,7 @@ date,sector,part,measure,value
 2023-01-01,mfg,,median_income,5460
 2023-01-01,prof,,median_income,6435
 2023-01-01,re,,median_income,4777
+2023-01-01,tot,,median_income,5197
 2023-01-01,ts,,median_income,3554
 2023-01-01,wr,,median_income,4875
 2024-01-01,adm,,median_income,3296
@@ -319,6 +341,7 @@ date,sector,part,measure,value
 2024-01-01,mfg,,median_income,5850
 2024-01-01,prof,,median_income,6900
 2024-01-01,re,,median_income,4908
+2024-01-01,tot,,median_income,5500
 2024-01-01,ts,,median_income,3900
 2024-01-01,wr,,median_income,5070
 2025-01-01,adm,,median_income,3397
@@ -333,5 +356,6 @@ date,sector,part,measure,value
 2025-01-01,mfg,,median_income,6131
 2025-01-01,prof,,median_income,7254
 2025-01-01,re,,median_income,5000
+2025-01-01,tot,,median_income,5775
 2025-01-01,ts,,median_income,4000
 2025-01-01,wr,,median_income,5197
