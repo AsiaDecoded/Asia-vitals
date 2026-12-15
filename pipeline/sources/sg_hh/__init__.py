@@ -159,11 +159,6 @@ def update(**_):
     print = lambda *a: _d.append(" ".join(str(x) for x in a))  # noqa: A001
     try:
         from sources.sg_labour import mom
-        ul = mom.links(mom.PAGE_UR)
-        print("UR page files:", sorted(ul))
-        for k in ("mrsd_31_Res_LTU.xlsx", "mrsd_41_Annual_avg_res_LTU_rate.xlsx"):
-            if k in ul:
-                print("=== DUMP", k); print(mom._unused_dump(mom._get(ul[k]), 60))
         for y in (2025, 2024):
             try:
                 ll = mom.links(mom.PAGE_LFR.format(year=y))
@@ -173,11 +168,15 @@ def update(**_):
             ke = next((k for k in ll if "SectionE" in k), None)
             if ke:
                 wb = mom._book(mom._get(ll[ke]))
+                print("sheets", [ws.title for ws in wb.worksheets])
                 for ws in wb.worksheets:
-                    print("== sheet", ws.title)
-                    for i, row in enumerate(ws.iter_rows(values_only=True)):
-                        if i >= 45: break
-                        if any(x is not None for x in row): print(repr(list(row)[:16]))
+                    rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
+                    t0 = " ".join(str(x) for r in rows_[:4] for x in r if x)
+                    if "under" not in t0.lower():
+                        continue
+                    print("== sheet", ws.title, t0[:200])
+                    for row in rows_[:30]:
+                        if any(x is not None for x in row): print(repr(row[:14])[:300])
                 break
     except Exception as e:  # noqa: BLE001
         print("dump failed", repr(e))
