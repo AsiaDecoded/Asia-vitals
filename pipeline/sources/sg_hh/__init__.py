@@ -190,6 +190,27 @@ def update(**_):
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM unemployment, long-term unemployment or under-employment not read: {e!r}")
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
+    # TEMPORARY layout dump (16 Dec 2026): employment tables, residential status
+    _d = []
+    try:
+        from sources.sg_labour import mom
+        el = mom.links("https://stats.mom.gov.sg/publications/statistical-tables-employment/")
+        _d.append("EMP files: " + ", ".join(sorted(el)))
+        for k in sorted(el):
+            if not (k.startswith("mrsd_3_") or k.startswith("mrsd_39")) or not k.endswith(".xlsx"):
+                continue
+            wb = mom._book(mom._get(el[k]))
+            _d.append(f"=== {k} sheets {[ws.title for ws in wb.worksheets]}")
+            for ws in wb.worksheets:
+                rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
+                _d.append(f"== {ws.title} ({len(rows_)} rows)")
+                for r in rows_[:14]:
+                    if any(x is not None for x in r): _d.append(repr(r[:10])[:240])
+                labs = [str(r[0]).strip() for r in rows_ if r and r[0] is not None]
+                _d.append("labels: " + " | ".join(labs[:60])[:900])
+    except Exception as e:  # noqa: BLE001
+        _d.append(f"dump failed {e!r}")
+    raise CheckFailed(["LAYOUT DUMP"] + _d)
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
