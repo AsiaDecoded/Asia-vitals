@@ -230,6 +230,60 @@ def paid_hours(raw):
     return out
 
 
+def monthly_ur(raw):
+    """[(series, date, value)] unemployment rate, monthly, seasonally adjusted, from mrsd_82_monthly_sa_ur_line.csv:
+    overall (urm_tot), residents (urm_res) and citizens (urm_cit), %."""
+    import csv as _csv
+    cols = {"seasonally_adjusted_overall_unemployment_rate": "urm_tot", "seasonally_adjusted_resident_unemployment_rate": "urm_res",
+            "seasonally_adjusted_citizen_unemployment_rate": "urm_cit"}
+    out = []
+    for r in _csv.DictReader(io.StringIO(raw.decode("utf-8-sig", "replace"))):
+        m = str(r.get("month") or "").strip()
+        if not re.fullmatch(r"\d{4}-\d{2}", m):
+            continue
+        for c, k in cols.items():
+            try:
+                out.append((k, m + "-01", float(r[c])))
+            except (KeyError, TypeError, ValueError):
+                continue
+    return out
+
+
+def ltu_rate(raw):
+    """{year: rate} resident long-term unemployment rate (at least 25 weeks), annual average, %, from mrsd_31_Res_LTU.xlsx
+    (first sheet: years across, row "Rate (%)")."""
+    ws = _book(raw).worksheets[0]
+    years, out = None, {}
+    for row in ws.iter_rows(values_only=True):
+        cells = list(row)
+        ys = {i: int(c) for i, c in enumerate(cells) if isinstance(c, (int, float)) and 1990 <= c <= 2100}
+        if len(ys) > 5:
+            years = ys
+            continue
+        if years and _norm(cells[0]).startswith("rate"):
+            for i, y in years.items():
+                v = cells[i] if i < len(cells) else None
+                if isinstance(v, (int, float)):
+                    out[y] = float(v)
+    return out
+
+
+def underemployment(raw):
+    """{year: rate} resident time-related under-employment rate, June, % of employed residents, from the Labour Force in
+    Singapore report, Section E, table E12 (years down, Total rate in the third column)."""
+    for ws in _book(raw).worksheets:
+        rows = [list(r) for r in ws.iter_rows(values_only=True)]
+        head = " ".join(str(x) for r in rows[:6] for x in r if x).lower()
+        if "time-related under-employed" not in head or "by sex" not in head:
+            continue
+        out = {}
+        for r in rows:
+            if r and isinstance(r[0], (int, float)) and 1990 <= r[0] <= 2100 and len(r) > 2 and isinstance(r[2], (int, float)):
+                out[int(r[0])] = float(r[2])
+        return out
+    return {}
+
+
 def _unused_dump(raw, n=40):
     """First rows of every sheet, for a first look at a file's layout (printed to the run log)."""
     out = []

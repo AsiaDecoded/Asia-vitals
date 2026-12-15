@@ -17,6 +17,9 @@ Downloaded here (SingStat Table Builder):
   M015701 / M015691 value added per worker in chained 2015 dollars, whole economy, quarterly: change on a year earlier
     (%) and level.
   MOM mrsd_36_JVUEMP.xlsx (stats.mom.gov.sg job vacancy tables page): job vacancy to unemployed person ratio, SA.
+  MOM mrsd_82_monthly_sa_ur_line.csv (unemployment tables page): unemployment rate, monthly, SA, overall/resident/citizen.
+  MOM mrsd_31_Res_LTU.xlsx: resident long-term unemployment rate (at least 25 weeks), annual average.
+  MOM Labour Force in Singapore report, Section E table E12: resident time-related under-employment rate, June.
   MOM mrsd_22 (stats.mom.gov.sg hours worked tables page): average weekly total paid hours worked per employee, all
     industries, quarterly (her request 15 Dec 2026): series hours.
   17920 average annual government transfers per household member among resident households by type of dwelling
@@ -27,6 +30,7 @@ Kept here: TRANSFER_TYPES, transfers per household member by type (Key Household
 Output data/sg/hh/sg_hh.csv: date (first month of the period; YYYY-01-01 for annual), series, value.
 """
 import csv
+import datetime
 import hashlib
 import json
 
@@ -154,33 +158,37 @@ def update(**_):
         rows += [{"date": d, "series": "hours", "value": v} for d, v in sorted(ph.items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM paid hours not read: {e!r}")
-    # TEMPORARY layout dump (16 Dec 2026): long-term unemployment and under-employment tables
-    _d = []
-    print = lambda *a: _d.append(" ".join(str(x) for x in a))  # noqa: A001
+    # unemployment, monthly, seasonally adjusted: overall, residents and citizens, as published (MOM mrsd_82, from April
+    # 2020); resident long-term unemployment rate (unemployed at least 25 weeks), annual average (mrsd_31, from 1992);
+    # resident time-related under-employment rate, June (Labour Force in Singapore report, table E12, from 2015). Her
+    # request, 16 Dec 2026 (Labour tab, new chart next to Chart 1).
     try:
         from sources.sg_labour import mom
-        for y in (2025, 2024):
+        ul = mom.links(mom.PAGE_UR)
+        n0 = len(rows)
+        rows += [{"date": d, "series": k, "value": v} for k, d, v in mom.monthly_ur(mom._get(ul["mrsd_82_monthly_sa_ur_line.csv"]))]
+        if len(rows) - n0 < 60:
+            errors.append(f"mrsd_82: {len(rows) - n0} monthly unemployment values read")
+        ltu = mom.ltu_rate(mom._get(ul["mrsd_31_Res_LTU.xlsx"]))
+        if len(ltu) < 25:
+            errors.append(f"mrsd_31: {len(ltu)} years of long-term unemployment read")
+        rows += [{"date": f"{y}-07-01", "series": "ltu", "value": v} for y, v in sorted(ltu.items())]
+        ue = {}
+        for y in range(datetime.date.today().year, datetime.date.today().year - 3, -1):
             try:
                 ll = mom.links(mom.PAGE_LFR.format(year=y))
-            except Exception as e:  # noqa: BLE001
-                print("LFR", y, e); continue
-            print("LFR", y, sorted(ll))
+            except Exception:  # noqa: BLE001
+                continue
             ke = next((k for k in ll if "SectionE" in k), None)
             if ke:
-                wb = mom._book(mom._get(ll[ke]))
-                print("sheets", [ws.title for ws in wb.worksheets])
-                for ws in wb.worksheets:
-                    rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
-                    t0 = " ".join(str(x) for r in rows_[:4] for x in r if x)
-                    if "under" not in t0.lower():
-                        continue
-                    print("== sheet", ws.title, t0[:200])
-                    for row in rows_[:30]:
-                        if any(x is not None for x in row): print(repr(row[:14])[:300])
-                break
+                ue = mom.underemployment(mom._get(ll[ke]))
+                if ue:
+                    break
+        if len(ue) < 10:
+            errors.append(f"Labour Force report table E12: {len(ue)} years of under-employment read")
+        rows += [{"date": f"{y}-06-01", "series": "ue", "value": v} for y, v in sorted(ue.items())]
     except Exception as e:  # noqa: BLE001
-        print("dump failed", repr(e))
-    raise CheckFailed(["LAYOUT DUMP"] + "\n".join(_d).split("\n"))
+        errors.append(f"MOM unemployment, long-term unemployment or under-employment not read: {e!r}")
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
     if errors:
         raise CheckFailed(errors)
