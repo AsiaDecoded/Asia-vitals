@@ -141,10 +141,9 @@
   // date when MOM's annual figure is not out: the sum of its quarterly changes so far (M183891, calculated).
   const MONQ = ['Mar', 'Jun', 'Sep', 'Dec'];
   const EPARTS = [['con', '#0C84FF', 'Construction'], ['csp', RED, 'Community, social & personal services'], ['adm', '#FFC000', 'Administrative & support'], ['mfg', '#92D050', 'Manufacturing']];
-  // Chart 3, employment change by sector as a range chart (her requests 15 Dec 2026, on Econvitals' model): bar and dot
-  // use the change on a year earlier (sum of four quarterly changes, M183891, '000, calculated): bar = typical range
-  // (15th-85th percentile of the quarters from Q1 2024 to the one before the latest), dot = latest quarter; sparkline =
-  // quarterly changes as published, with hover; last column = latest change on a year earlier
+  // Chart 3, employment change by sector (her requests 15 Dec 2026): table of MOM's quarterly employment change
+  // (M183891, '000): sparkline from Q1 2024 with hover, latest quarter as published, year to date and change on a year
+  // earlier (sums of quarterly changes, calculated)
   const ER0 = '2024-01';
   const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
   J.drawing('l-emp-table', () => {
@@ -152,69 +151,48 @@
     if (!tbl || !L || L === 'bad') return;
     const tip = J.tip(card);
     const allq = (k) => Array.from((L[`${k}||emp_chg_q`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ d, v: v / 1000 }));
-    // change on a year earlier at each quarter: the sum of that quarter's and the three before (calculated)
-    const yoy = (q) => q.map((p, i) => (i >= 3 && [1, 2, 3].every((j) => { const a = q[i - j], b = q[i - j + 1]; return (+b.d.slice(0, 4) * 12 + +b.d.slice(5, 7)) - (+a.d.slice(0, 4) * 12 + +a.d.slice(5, 7)) === 3; }) ? { d: p.d, v: d3.sum(q.slice(i - 3, i + 1), (x) => x.v) } : null)).filter(Boolean);
-    const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => {
-      const q = allq(tr.dataset.k), pts = q.filter((p) => p.d >= ER0), ya = yoy(q).filter((p) => p.d >= ER0);
-      const last = ya[ya.length - 1], prior = ya.slice(0, -1).map((p) => p.v).sort(d3.ascending);
-      const band = prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null;
-      return { tr, pts, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
-    });
-    const all = rows.flatMap((r) => (r.band || []).concat(r.last ? [r.last.v] : [])).concat([0]);
-    const x = d3.scaleLinear().domain(d3.extent(all)).nice(5), W = 200, H = 22, P = 8;
-    x.range([P, W - P]);
-    const lq = rows.map((r) => r.last && r.last.d).filter(Boolean).sort().pop();
-    tbl.querySelectorAll('[data-c="per"]').forEach((c) => { c.textContent = rows[0] && rows[0].pts.length ? `${qlab(rows[0].pts[0].d)} to ${qlab(lq)}` : ''; });
-    tbl.querySelectorAll('[data-c="lq"]').forEach((c) => { c.textContent = lq ? qlab(lq) : ''; });
+    const lq = allq('tot').map((p) => p.d).pop();
+    if (!lq) return;
+    const Y = lq.slice(0, 4), n = (+lq.slice(5, 7) + 2) / 3;
+    const back = (d, k) => { const m = +d.slice(0, 4) * 12 + (+d.slice(5, 7) - 1) - 3 * k; return `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`; };
     const fk = (v) => `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toFixed(1)}k`;
-    const showAt = (e, title, lines) => { const b = card.getBoundingClientRect(); J.showTip(card, tip, title, lines, e.clientX - b.left, e.clientY - b.top); };
-    const hide = () => { tip.style.display = 'none'; };
-    rows.forEach((r) => {
-      const c = r.tr.querySelector('[data-c="rng"]'), sp = r.tr.querySelector('[data-c="sp"]'), v = r.tr.querySelector('[data-c="v"]');
-      if (c) {
-        c.textContent = '';
-        const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${r.name}, typical range and latest quarter` });
-        svg.appendChild(mk('line', { x1: x(0), x2: x(0), y1: 0, y2: H, stroke: '#495057', 'stroke-width': 1 }));
-        if (r.band) svg.appendChild(mk('rect', { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: 5, height: H - 10, fill: GREY, 'fill-opacity': 0.55 }));
-        if (r.last) svg.appendChild(mk('circle', { cx: x(r.last.v), cy: H / 2, r: 4.5, fill: BLUE, stroke: '#fff', 'stroke-width': 1.2 }));
-        svg.style.cursor = 'default';
-        svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, change on a year earlier`, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `${r.last ? qlab(r.last.d) : 'Latest'}: `, r.last ? fk(r.last.v) : '—']]));
-        svg.addEventListener('mouseleave', hide);
-        c.append(svg);
-      }
-      if (sp) {
-        sp.textContent = '';
-        if (r.pts.length) {
-          const SW = 70, SH = 22, SP = 3, n = r.pts.length, xs = (i) => SP + (i / Math.max(1, n - 1)) * (SW - 2 * SP);
-          const vals = r.pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (val) => SH - SP - ((val - lo) / ((hi - lo) || 1)) * (SH - 2 * SP);
-          const svg = mk('svg', { width: SW, height: SH, viewBox: `0 0 ${SW} ${SH}`, role: 'img', 'aria-label': `${r.name}, quarterly employment change` });
-          svg.style.cursor = 'crosshair';
-          svg.appendChild(mk('line', { x1: SP, x2: SW - SP, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
-          svg.appendChild(mk('path', { d: r.pts.map((p, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: NAVY, 'stroke-width': 1.4 }));
-          svg.appendChild(mk('circle', { cx: xs(n - 1), cy: ys(r.pts[n - 1].v), r: 2.4, fill: RED }));
-          const hov = mk('circle', { r: 2.6, fill: '#495057', visibility: 'hidden' }); svg.appendChild(hov);
-          svg.addEventListener('mousemove', (e) => {
-            const b = svg.getBoundingClientRect(), mx = (e.clientX - b.left) * (SW / b.width);
-            let i = Math.round(((mx - SP) / (SW - 2 * SP)) * (n - 1)); i = Math.max(0, Math.min(n - 1, i));
-            hov.setAttribute('cx', xs(i)); hov.setAttribute('cy', ys(r.pts[i].v)); hov.setAttribute('visibility', 'visible');
-            showAt(e, qlab(r.pts[i].d), [[null, `${r.name}: `, fk(r.pts[i].v)]]);
-          });
-          svg.addEventListener('mouseleave', () => { hide(); hov.setAttribute('visibility', 'hidden'); });
-          sp.append(svg);
-        } else sp.textContent = '—';
-      }
-      if (v) v.textContent = r.last ? (r.last.d === lq ? fk(r.last.v) : `${fk(r.last.v)} (${qlab(r.last.d)})`) : '—';
-    });
-    tbl.querySelectorAll('[data-c="axis"]').forEach((c) => {
-      c.textContent = '';
-      const svg = mk('svg', { width: W, height: 18, viewBox: `0 0 ${W} 18` });
-      svg.appendChild(mk('line', { x1: P, x2: W - P, y1: 0.5, y2: 0.5, stroke: '#495057', 'stroke-width': 1 }));
-      c.append(svg);
-      const lab = document.createElement('div'); lab.style.cssText = `position: relative; width: ${W}px; height: 14px; font-size: 0.6875rem; color: #495057;`;
-      x.ticks(5).forEach((t) => { const s = document.createElement('span'); s.textContent = String(t); s.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(s); });
-      c.append(lab);
+    const MON = ['Mar', 'Jun', 'Sep', 'Dec'];
+    tbl.querySelectorAll('[data-c="per"]').forEach((c) => { c.textContent = `${qlab(ER0 + '-01')} to ${qlab(lq)}`; });
+    tbl.querySelectorAll('[data-c="lq"]').forEach((c) => { c.textContent = qlab(lq); });
+    tbl.querySelectorAll('[data-c="ytdp"]').forEach((c) => { c.textContent = `Jan–${MON[n - 1]} ${Y}`; });
+    tbl.querySelectorAll('[data-c="yyp"]').forEach((c) => { c.textContent = qlab(lq); });
+    tbl.querySelectorAll('tbody tr[data-k]').forEach((tr) => {
+      const q = allq(tr.dataset.k), m = new Map(q.map((p) => [p.d.slice(0, 7), p.v])), pts = q.filter((p) => p.d >= ER0);
+      const name = ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim();
+      const sumOf = (ds) => (ds.every((d) => m.has(d)) ? d3.sum(ds, (d) => m.get(d)) : null);
+      const cell = (c, v) => { const el = tr.querySelector(`[data-c="${c}"]`); if (el) el.textContent = v == null ? '—' : fk(v); };
+      cell('q', m.get(lq));
+      cell('ytd', sumOf([0, 1, 2, 3].slice(0, n).map((k) => back(lq, k))));
+      cell('v', sumOf([0, 1, 2, 3].map((k) => back(lq, k))));
+      const sp = tr.querySelector('[data-c="sp"]');
+      if (!sp) return;
+      sp.textContent = '';
+      if (!pts.length) { sp.textContent = '—'; return; }
+      const SW = 110, SH = 22, SP = 3, N = pts.length, xs = (i) => SP + (i / Math.max(1, N - 1)) * (SW - 2 * SP);
+      const vals = pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (val) => SH - SP - ((val - lo) / ((hi - lo) || 1)) * (SH - 2 * SP);
+      const svg = mk('svg', { width: SW, height: SH, viewBox: `0 0 ${SW} ${SH}`, role: 'img', 'aria-label': `${name}, quarterly employment change` });
+      svg.style.cursor = 'crosshair';
+      svg.appendChild(mk('line', { x1: SP, x2: SW - SP, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
+      svg.appendChild(mk('path', { d: pts.map((p, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: NAVY, 'stroke-width': 1.4 }));
+      svg.appendChild(mk('circle', { cx: xs(N - 1), cy: ys(pts[N - 1].v), r: 2.4, fill: RED }));
+      const hov = mk('circle', { r: 2.6, fill: '#495057', visibility: 'hidden' }); svg.appendChild(hov);
+      svg.addEventListener('mousemove', (e) => {
+        const b = svg.getBoundingClientRect(), mx = (e.clientX - b.left) * (SW / b.width);
+        const i = Math.max(0, Math.min(N - 1, Math.round(((mx - SP) / (SW - 2 * SP)) * (N - 1))));
+        hov.setAttribute('cx', xs(i)); hov.setAttribute('cy', ys(pts[i].v)); hov.setAttribute('visibility', 'visible');
+        const cb = card.getBoundingClientRect();
+        J.showTip(card, tip, qlab(pts[i].d), [[null, `${name}: `, fk(pts[i].v)]], e.clientX - cb.left, e.clientY - cb.top);
+      });
+      svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; hov.setAttribute('visibility', 'hidden'); });
+      sp.append(svg);
     });
   });
+
 
   // ---- Labour tab charts 1, 2, 4-8 (her requests and choices, 15 Dec 2026) ----
   const BLUE = '#0C84FF', YELLOW = '#FFC000', GREEN = '#92D050';
