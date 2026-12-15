@@ -24,9 +24,10 @@
   // growth from the base year (the ranking), real GVA growth y/y (settings.js 'm-sector'), employment growth y/y, real wage growth (MOM's nominal total
   // wage change deflated by the annual average CPI). Productivity growth is as published.
   const NAVY = '#1A2564', RED = '#BD1B21', GREY = '#ADB5BD';
-  const MEAS = { e: 'employment growth', w: 'real wage growth', p: 'productivity growth', g: 'real GVA growth' };
+  const MEAS = { e: 'employment growth', ek: 'jobs added', w: 'real wage growth', p: 'productivity growth', g: 'real GVA growth' };
   const SVG = 'http://www.w3.org/2000/svg';
   const mk = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); return n; };
+  const fmtK = (v) => `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toFixed(1)}k`;
   const fmt = (v) => { const t = (Math.round(v * 10) / 10).toFixed(1); return t === '-0.0' ? '0.0' : t; };
   const LAB = () => J.memo('sg_labour', (d) => {            // {sector|part|measure: Map(year -> value)}
     const o = {};
@@ -60,7 +61,7 @@
       const p = pts.reduce((a, b) => (Math.abs(xs(b.y) - mx) < Math.abs(xs(a.y) - mx) ? b : a));
       hov.setAttribute('cx', xs(p.y)); hov.setAttribute('cy', ys(p.v)); hov.setAttribute('visibility', 'visible');
       const b = card.getBoundingClientRect();
-      J.showTip(card, tip, String(p.y), [[null, `${label}: `, `${fmt(p.v)}%`]], e.clientX - b.left, e.clientY - b.top);
+      J.showTip(card, tip, String(p.y), [[null, `${label}: `, p.k ? fmtK(p.v) : `${fmt(p.v)}%`]], e.clientX - b.left, e.clientY - b.top);
     });
     svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; hov.setAttribute('visibility', 'hidden'); });
     host.append(svg);
@@ -84,7 +85,8 @@
     const mavg = (s, part) => { const m = mm(s, part), v = [ml - 2, ml - 1, ml].map((y) => m.get(y)); return v.every((x) => x != null) ? v.reduce((a, b) => a + b, 0) / 3 : null; };
     tbl.querySelectorAll('[data-c="miper"]').forEach((x) => { x.textContent = `${ml - 2}–${String(ml).slice(2)}`; });
     const series = {
-      e: (s) => { const m = get(s, '', 'emp'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
+      e: (s) => { if (s.startsWith('csp_')) { const m = get(s, '', 'emp_chg'); return Array.from(m.keys()).sort().filter((y) => y >= y0).map((y) => ({ y, v: m.get(y) / 1000, k: true })); }
+        const m = get(s, '', 'emp'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
       g: (s) => { const m = get(s, '', 'gva_real'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
       p: (s) => { const m = get(s, '', 'prod_yoy'); return Array.from(m.keys()).sort().filter((y) => y >= y0).map((y) => ({ y, v: m.get(y) })); },
       w: (s, part) => { const m = get(s, part || '', 'wage_nominal'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && C.has(y)).map((y) => ({ y, v: ((1 + m.get(y) / 100) / (1 + C.get(y) / 100) - 1) * 100 })); },
@@ -107,16 +109,18 @@
       const s = tr.dataset.k;
       tr.querySelectorAll('[data-c]').forEach((c) => {
         const k = c.dataset.c;
-        if (k === 'rank') { const r = ranked.indexOf(s); c.textContent = r < 0 ? '' : String(r + 1); }
+        if (k === 'eavg' && s.startsWith('csp_')) { const m = get(s, '', 'emp_chg'); let t = 0, ok = true; for (let y = base + 1; y <= elast; y += 1) { if (!m.has(y)) ok = false; else t += m.get(y); } c.textContent = ok ? fmtK(t / 1000) : '—'; }
+        else if (k === 'rank') { const r = ranked.indexOf(s); c.textContent = r < 0 ? '' : String(r + 1); }
         else if (k === 'eavg') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
-        else if (k === 'mi' || k.startsWith('mi:')) { const v = mavg(s, k === 'mi' ? '' : k.slice(3)); c.textContent = v == null ? '—' : d3.format(',.0f')(v); }
+        else if (k === 'mi' || k.startsWith('mi:')) { const q = k === 'mi' ? [s, ''] : k.split(':').length === 3 ? k.split(':').slice(1) : [s, k.slice(3)]; const v = mavg(q[0], q[1]); c.textContent = v == null ? '—' : d3.format(',.0f')(v); }
         else if (/^[egpw](:|$)/.test(k)) {
           const nm = (tr.querySelector('.a-ind') || {}).textContent || s, part = k.includes(':') ? ((c.closest('.sec-pt') || c).querySelector('.sec-pl') || {}).textContent : '';
-          spark(c, ser(k, s), y0, y1, `${nm.trim()}${part ? ` (${part.trim()})` : ''}, ${MEAS[k[0]]}`);
+          spark(c, ser(k, s), y0, y1, `${nm.trim()}${part ? ` (${part.trim()})` : ''}, ${k[0] === 'e' && s.startsWith('csp_') ? MEAS.ek : MEAS[k[0]]}`);
         }
         else if (k.startsWith('v:')) {
           const pts = ser(k.slice(2), s), l = pts[pts.length - 1], col = k[2];
-          c.textContent = !l ? '—' : l.y === latestYr[col] ? fmt(l.v) : `${fmt(l.v)} (${l.y})`;
+          const t = !l ? '—' : l.k ? fmtK(l.v) : fmt(l.v);
+          c.textContent = !l ? '—' : l.y === latestYr[col] ? t : `${t} (${l.y})`;
         }
       });
     });
