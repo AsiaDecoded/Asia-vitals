@@ -147,7 +147,8 @@ def update(**_):
         if not cols:
             errors.append(f"{k}: no row '{txt}' in M183891")
             continue
-        for key, v in cols.items():
+        for c in cols:
+            key, v = c.get("key", ""), c.get("value")
             try:
                 y, n, v = int(key[:4]), int(key.split()[1][0]), float(str(v).replace(",", ""))
             except (TypeError, ValueError, IndexError):
