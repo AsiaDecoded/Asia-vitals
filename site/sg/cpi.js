@@ -569,6 +569,13 @@ dash.calc('cpi_ctab', {
       return { ...r, t, mid, hi: mid == null ? null : mid * (1 + wid), lo: mid == null ? null : mid * (1 - wid), slope };
     });
   }
+  // the same weights on the Methodology tab, drawn there so they show without opening the chart's tab
+  J.drawing('neer-w-m', (el) => {
+    const N = NEER();
+    if (!J.ready('c-neer', N)) return;
+    const t = N.wts.length ? `${N.wts.map(([k, v]) => `${k} ${d3.format('.1f')(v)}`).join(', ')} (%; fit R\u00b2 ${N.r2})` : '';
+    if (el.textContent !== t) el.textContent = t;
+  });
   J.drawing('c-neer-chart', (box) => {
     const N = NEER();
     if (!J.ready('c-neer', N)) return;

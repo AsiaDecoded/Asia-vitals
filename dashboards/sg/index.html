@@ -870,6 +870,29 @@
 <p>The Financial tab shows Singapore dollar per US dollar, daily, from the BIS bilateral exchange rate series (WS_XRU), compiled from national sources, as published, with nothing calculated. Full history from 1981. A higher number means a weaker Singapore dollar.</p>
 <div class="ad-foot"><span>Source: BIS</span><span class="ad-brand">Asia Decoded</span></div>
 </article>
+<article class="jg-card ad-method" id="method-neer">
+<h2>S$NEER and MAS policy band</h2>
+<p>MAS conducts monetary policy through the Singapore dollar nominal effective exchange rate (S$NEER), managed within an undisclosed band: a slope (the rate of appreciation), a width and a mid-point. MAS publishes the S$NEER as a weekly index, and states its decisions in words (&ldquo;slightly&rdquo;, &ldquo;re-centre at the prevailing level&rdquo;). It does not publish the basket, the weights, the band or a daily S$NEER. Chart 12 on the Inflation &amp; monetary policy tab is therefore an estimate.</p>
+<h3>Daily S$NEER</h3>
+<ul>
+<li><b>MAS index:</b> MAS&rsquo;s published S$NEER, weekly averages, 8 Jan 1999 = 100.</li>
+<li><b>Basket:</b> 14 currencies, following UOB&rsquo;s published method (Singapore&rsquo;s main trading partners, less currencies pegged to the US dollar): USD, CNY, EUR, MYR, JPY, AUD, GBP, IDR, KRW, THB, CHF, TWD, INR, PHP. Daily rates are BIS bilateral exchange rates (WS_XRU), from 2015.</li>
+<li><b>Weights:</b> estimated by least squares on the weekly log changes in MAS&rsquo;s index over the latest three years (156 weeks), with each weight non-negative and the weights summing to 100%. Weeks run Saturday to Friday. Latest estimated weights: <span data-draw="neer-w-m"></span>.</li>
+<li><b>Benchmarking:</b> the daily line is scaled so that each week&rsquo;s daily values average to MAS&rsquo;s published figure for that week. Days after MAS&rsquo;s latest published week carry the basket&rsquo;s daily moves forward from that week.</li>
+</ul>
+<h3>Policy band</h3>
+<ul>
+<li><b>Decisions:</b> MAS&rsquo;s published decisions since the re-centring of 30 March 2020.</li>
+<li><b>Slope:</b> &ldquo;slightly&rdquo; is taken as 0.5 percentage point a year, &ldquo;very slightly&rdquo; as 0.25. Slope assumed: 0% from 30 Mar 2020, 0.5% a year from 14 Oct 2021, 1.0% from 25 Jan 2022, 1.5% from 14 Apr 2022, 1.0% from 24 Jan 2025, 0.5% from 14 Apr 2025, 1.0% from 14 Apr 2026, 1.25% from 27 Jul 2026. The mid-point rises at the slope, compounded over calendar days.</li>
+<li><b>Re-centring:</b> a re-centring &ldquo;at the prevailing level&rdquo; puts the mid-point at the estimated S$NEER that day (30 Mar 2020; 14 Apr, 14 Jul and 14 Oct 2022).</li>
+<li><b>Width:</b> &plusmn;2% around the mid-point.</li>
+</ul>
+<h3>Limits</h3>
+<p>The level of the line relative to the band depends on the assumed slope sizes and width, and on the re-centring points. Bank and broker versions of this chart use their own baskets and assumptions, so they differ.</p>
+<h3>Updates</h3>
+<p>BIS daily rates are updated weekly with a lag of about a week; MAS updates its weekly S$NEER about once a month.</p>
+<div class="ad-foot"><span>Source: MAS, BIS, UOB</span><span class="ad-brand">Asia Decoded</span></div>
+</article>
 </section>
 </div>
 
