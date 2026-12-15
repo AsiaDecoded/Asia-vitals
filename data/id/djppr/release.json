@@ -1,16 +1,16 @@
 {
- "code": "J2026-12-11",
- "label": "10-year yield to 2026-12-11; SBN ownership to 2026-12-11",
- "processed_at": "2026-12-14T14:27:02Z",
- "rows": 7997,
+ "code": "J2026-12-14",
+ "label": "10-year yield to 2026-12-11; SBN ownership to 2026-12-14",
+ "processed_at": "2026-12-15T19:41:49Z",
+ "rows": 7998,
  "warnings": [],
- "fingerprint": "824afa098b7efa4a",
+ "fingerprint": "064892fb1d456065",
  "long_rows": 718,
  "yield": "2026-12-11",
- "ownership": "2026-12-11",
+ "ownership": "2026-12-14",
  "notes": [
   "% / Daftar Kuotasi Harga SUN Seri Benchmark 2026 / per 11 Desember 2026: pdf: tenors [5, 10, 15, 20], 228 days",
-  "auto / Kepemilikan SBN Domestik yang Dapat Diperdagangkan 2026 / Data Harian s.d. 11 Desember 2026: pdf: 9 days",
+  "auto / Kepemilikan SBN Domestik yang Dapat Diperdagangkan 2026 / Data Harian s.d. 14 Desember 2026: pdf: 10 days",
   "undefined_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy / Kepemilikan SBN Domestik yang Dapat Diperdagangkan 2026 / Data Harian s.d. 30 November 2026: pdf: 21 days",
   "undefined_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy_copy / Kepemilikan SBN Domestik yang Dapat Diperdagangkan 2026 / Data Harian s.d. 30 Oktober 2026: pdf: 22 days"
  ],
@@ -30,6 +30,10 @@
   {
    "code": "J2026-12-11",
    "processed_at": "2026-12-14T14:27:02Z"
+  },
+  {
+   "code": "J2026-12-14",
+   "processed_at": "2026-12-15T19:41:49Z"
   }
  ]
 }
