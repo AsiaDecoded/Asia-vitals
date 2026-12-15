@@ -72,11 +72,13 @@ SUBS = {
     "csp_pad": "public administration & defence", "csp_edu": "education", "csp_hss": "health & social services",
     "csp_aer": "arts, entertainment & recreation", "csp_oth": "other services - others",
 }
-# MOM total wage change incl. employer CPF, all industries, %, nominal and real (real deflated by MOM with CPI all items),
-# 2009-2025, as published on MOM's StatShare (chart "Total Wage Change", wage-change-and-bonus-quantum, read 15 Dec 2026;
+# MOM total wage change incl. employer CPF, all industries, %: nominal 1998-2025 from MOM's table mrsd_16_Total_wage_change.xlsx
+# (she attached it 15 Dec 2026; row "Total (Including Employer CPF)", sheets SSIC2000 1998-1999, SSIC2015 2000, SSIC2020
+# 2001-2025), real (deflated by MOM with CPI all items) 2009-2025 as published on MOM's StatShare (chart "Total Wage Change", wage-change-and-bonus-quantum, read 15 Dec 2026;
 # the same figures as the Report on Wage Practices 2025, Chart A1, for 2015-2025). data.gov.sg's industry table has no
 # total. Typed in; update each May. Real is stored as sector tot, measure wage_real (her request 15 Dec 2026).
-WAGE_TOTAL = {2009: -0.4, 2010: 5.7, 2011: 6.1, 2012: 4.2, 2013: 5.3, 2014: 4.9, 2015: 4.9, 2016: 3.1, 2017: 3.8,
+WAGE_TOTAL = {1998: -0.4, 1999: -5.8, 2000: 8.1, 2001: 5.2, 2002: 0.0, 2003: 0.8, 2004: 1.6, 2005: 4.3, 2006: 4.5,
+              2007: 6.6, 2008: 4.9, 2009: -0.4, 2010: 5.7, 2011: 6.1, 2012: 4.2, 2013: 5.3, 2014: 4.9, 2015: 4.9, 2016: 3.1, 2017: 3.8,
               2018: 4.6, 2019: 3.9, 2020: 1.2, 2021: 3.9, 2022: 6.5, 2023: 5.2, 2024: 5.6, 2025: 4.9}
 WAGE_TOTAL_REAL = {2009: -1.0, 2010: 2.9, 2011: 0.8, 2012: -0.4, 2013: 2.9, 2014: 3.9, 2015: 5.4, 2016: 3.6, 2017: 3.2,
                    2018: 4.2, 2019: 3.3, 2020: 1.4, 2021: 1.6, 2022: 0.4, 2023: 0.4, 2024: 3.2, 2025: 4.0}

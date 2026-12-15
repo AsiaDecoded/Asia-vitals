@@ -197,12 +197,15 @@
   // Chart 2 (her change 15 Dec 2026: employment as y/y too): growth of MOM's year-end employment (sum of its four
   // sector rows, M182841, calculated); the latest year's point, when the year is not complete, is growth to the end of
   // the latest quarter on a year earlier, with the quarter-end levels built from the year-end level and MOM's quarterly
-  // changes (M183891, calculated). Line: MOM's real total wage change, as published (Report on Wage Practices, Chart A1;
-  // her request 15 Dec 2026; the earnings line was removed at her request).
+  // changes (M183891, calculated). Lines: MOM's total wage change incl. employer CPF, nominal (1998-) and real (2009-),
+  // as published (her requests 15 Dec 2026; the earnings line was removed at her request).
   J.drawing('l-ejw-chart', () => {
     const L = LAB(), h = HH(); if (!J.ready('l-ejw', L, h)) return;
     J.state.annual['l-ejw'] = true;
-    const lv = L['tot||emp'] || new Map(), q = L['tot||emp_chg_q'] || new Map();
+    const lv = new Map(L['tot||emp'] || []), q = L['tot||emp_chg_q'] || new Map(), ch = L['tot||emp_chg'] || new Map();
+    // before MOM's year-end levels start (2001), levels are carried back with MOM's published total changes (M183901,
+    // from 1991; her request 15 Dec 2026): level(y-1) = level(y) - change(y), calculated
+    for (let y = Math.min(...lv.keys()); ch.has(y) && lv.has(y) && !lv.has(y - 1); y -= 1) lv.set(y - 1, lv.get(y) - ch.get(y) / 1000);
     const ys = Array.from(lv.keys()).sort(), emp = [];
     ys.forEach((y) => { if (lv.has(y - 1)) emp.push({ date: `${y}-01-01`, v: (lv.get(y) / lv.get(y - 1) - 1) * 100 }); });
     const lq = Array.from(q.keys()).sort().pop();
@@ -217,7 +220,8 @@
     }
     J.chart('l-ejw', { off: 'l-ejw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore employment and earnings growth, annual', series: [
       { key: 'emp', name: 'Employment', color: BLUE, bar: true, suf: '%', rows: emp },
-      { key: 'rwage', name: 'Real wages', color: RED, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) }] });
+      { key: 'nwage', name: 'Nominal wage', color: YELLOW, top: true, suf: '%', rows: Array.from((L['tot||wage_nominal'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) },
+      { key: 'rwage', name: 'Real wage', color: RED, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) }] });
   });
 
   // Chart 4: contribution to real wage growth by sector (calculated, her choice of wage-bill weights): MOM wage change

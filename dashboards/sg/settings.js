@@ -6,7 +6,7 @@ window.JG_SETTINGS = {
   // GDP tab
   'g-scen': { start: '1996-01-01', base: 1996, horizon: 5, band: 1 },   // base: year indexed to 100; horizon: years ahead; band: ppt for the +/- lines
   'l-ur': { start: '2000-01-01' },
-  'l-ejw': { start: '2002-01-01' },
+  'l-ejw': { start: '1991-01-01' },
   'l-emp': { start: '2017-01-01' },
   'l-rwc': { start: '2016-01-01' },
   'l-inc': { start: '2015-01-01', view: 'L' },
