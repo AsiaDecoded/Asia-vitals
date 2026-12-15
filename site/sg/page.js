@@ -16,6 +16,10 @@
   if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
 
+  // reopen the tab in the page's link after an update: the shared tab code (jg.js) only knows its own list of tab ids,
+  // which lacks 'labour', so the page fell back to another tab (her report 15 Dec 2026)
+  { const h = (location.hash || '').slice(1); if (h && J.show && document.getElementById(h) && document.getElementById(h).classList.contains('jg-page')) J.show(h); }
+
   // macro indicators table: rows are in index.html (data-k = indicator in sg_macro)
   J.drawing('m-macro-table', () => J.sparkTable('m-macro', 'sg_macro'));
 
