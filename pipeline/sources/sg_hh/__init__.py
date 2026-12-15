@@ -148,8 +148,10 @@ def update(**_):
         from sources.sg_labour import mom
         hl = mom.links(mom.PAGE_HRS)
         k22 = next(k for k in hl if k.startswith("mrsd_22"))
-        print(mom._unused_dump(mom._get(hl[k22]), 30))
-        errors.append("paid hours: layout dump only")
+        ph = mom.paid_hours(mom._get(hl[k22]))
+        if len(ph) < 40:
+            errors.append(f"mrsd_22: {len(ph)} quarters of paid hours read")
+        rows += [{"date": d, "series": "hours", "value": v} for d, v in sorted(ph.items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM paid hours not read: {e!r}")
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]

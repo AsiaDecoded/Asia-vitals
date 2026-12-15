@@ -200,6 +200,34 @@ def statshare_real_ind():
     return out
 
 
+def paid_hours(raw):
+    """{date: hours} average weekly total paid hours worked per employee, all industries ("TOTAL" row), quarterly (date =
+    first month of the quarter), from mrsd_22: one sheet per SSIC edition, years across with Mar/Jun/Sep/Dec columns."""
+    qmon = {"mar": 1, "jun": 4, "sep": 7, "dec": 10}
+    out = {}
+    for ws in _book(raw).worksheets:
+        if ws.title.lower().startswith("contents"):
+            continue
+        cols = None
+        for row in ws.iter_rows(values_only=True):
+            cells = list(row)
+            if cols is None and any(isinstance(c, int) and 1990 <= c <= 2100 for c in cells) and any(str(c).strip().lower() in qmon for c in cells):
+                y, cols = None, {}
+                for i, c in enumerate(cells):
+                    if isinstance(c, int) and 1990 <= c <= 2100:
+                        y = c
+                    elif y and str(c).strip().lower() in qmon:
+                        cols[i] = f"{y}-{qmon[str(c).strip().lower()]:02d}-01"
+                continue
+            if cols and any(str(c).strip().upper() == "TOTAL" for c in cells[:3]):
+                for i, d in cols.items():
+                    v = cells[i] if i < len(cells) else None
+                    if isinstance(v, (int, float)):
+                        out[d] = float(v)
+                break
+    return out
+
+
 def _unused_dump(raw, n=40):
     """First rows of every sheet, for a first look at a file's layout (printed to the run log)."""
     out = []
