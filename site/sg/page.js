@@ -19,9 +19,8 @@
   // macro indicators table: rows are in index.html (data-k = indicator in sg_macro)
   J.drawing('m-macro-table', () => J.sparkTable('m-macro', 'sg_macro'));
 
-  // Fastest and slowest growing sectors (her request, 15 Dec 2026). Rows are in index.html: each sector twice, under
-  // "Fastest growing" (data-g="top") and "Slowest growing" (data-g="bottom"); this shows the ones the ranking picks
-  // (hidden is the only attribute it changes) and fills the empty cells. Calculated here: average annual employment
+  // Sectors by employment growth (Labour tab; her requests, 15 Dec 2026). Rows are in index.html, one per sector in rank
+  // order; this fills the empty cells, including the rank. Calculated here: average annual employment
   // growth from the base year (the ranking), real GVA growth y/y (settings.js 'm-sector'), employment growth y/y, real wage growth (MOM's nominal total
   // wage change deflated by the annual average CPI). Productivity growth is as published.
   const NAVY = '#1A2564', RED = '#BD1B21', GREY = '#ADB5BD';
@@ -71,7 +70,6 @@
     const L = LAB(), C = CPIY(), tbl = document.getElementById('m-sector-table');
     if (!tbl || !L || L === 'bad' || !C || C === 'bad') return;
     const base = +J.setting('m-sector', 'base', 2023), y0 = +J.setting('m-sector', 'start', 2015);
-    const nTop = +J.setting('m-sector', 'top', 2), nBot = +J.setting('m-sector', 'bottom', 3);
     const get = (s, p, m) => L[`${s}|${p}|${m}`] || new Map();
     const sectors = Array.from(new Set(Object.keys(L).map((k) => k.split('|')[0])));
     const last = Math.max(...sectors.map((s) => Math.max(...get(s, '', 'gva_real').keys())));
@@ -80,7 +78,6 @@
     const gva = {};
     sectors.forEach((s) => { const g = get(s, '', 'emp'), a = g.get(base), b = g.get(elast); if (a > 0 && b > 0 && elast > base) gva[s] = (Math.pow(b / a, 1 / (elast - base)) - 1) * 100; });
     const ranked = Object.keys(gva).sort((a, b) => gva[b] - gva[a]);
-    const pick = { top: ranked.slice(0, nTop), bottom: ranked.slice(-nBot).reverse() };
     const y1 = Math.max(last, ...sectors.map((s) => Math.max(...get(s, '', 'emp').keys())));
     tbl.querySelectorAll('[data-c="eper"]').forEach((x) => { x.textContent = `${base}–${String(elast).slice(2)}`; });
     const mm = (s, part) => get(s, part || '', 'median_income'), ml = Math.max(...Object.keys(L).filter((k) => k.endsWith('|median_income')).map((k) => Math.max(...L[k].keys())));
@@ -96,11 +93,9 @@
     // earlier year than the header keeps its year in brackets)
     const latestYr = {};
     const shown = [];
-    tbl.querySelectorAll('tr[data-k][data-g]').forEach((tr) => {
-      const s = tr.dataset.k, list = pick[tr.dataset.g] || [], on = list.includes(s);
-      tr.hidden = !on;
-      if (on) shown.push(tr);
-    });
+    // all 11 sectors (Labour tab, her request 15 Dec 2026); rows sit in rank order in index.html and the rank cell
+    // shows each sector's current rank
+    tbl.querySelectorAll('tr[data-k]').forEach((tr) => shown.push(tr));
     const ser = (k, s) => { const [m, part] = k.split(':'); return series[m](s, part); };
     shown.forEach((tr) => tr.querySelectorAll('[data-c]').forEach((c) => {
       const k = c.dataset.c; if (!/^[egpw](:|$)/.test(k)) return;
@@ -112,7 +107,8 @@
       const s = tr.dataset.k;
       tr.querySelectorAll('[data-c]').forEach((c) => {
         const k = c.dataset.c;
-        if (k === 'eavg') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
+        if (k === 'rank') { const r = ranked.indexOf(s); c.textContent = r < 0 ? '' : String(r + 1); }
+        else if (k === 'eavg') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
         else if (k === 'mi' || k.startsWith('mi:')) { const v = mavg(s, k === 'mi' ? '' : k.slice(3)); c.textContent = v == null ? '—' : d3.format(',.0f')(v); }
         else if (/^[egpw](:|$)/.test(k)) {
           const nm = (tr.querySelector('.a-ind') || {}).textContent || s, part = k.includes(':') ? ((c.closest('.sec-pt') || c).querySelector('.sec-pl') || {}).textContent : '';
