@@ -267,9 +267,9 @@
       real.unshift({ date: nom[i].date, v: lv });
       const g = rg.get(nom[i].date); lv = g == null ? null : lv / (1 + g / 100);
     }
-    J.chart('l-inc', { off: 'l-inc-L', unit: 'S$ a month', a: true, aria: 'Singapore median household income, annual', series: [
-      { key: 'nom', name: 'Nominal', color: BLUE, rows: nom },
-      { key: 'real', name: 'Real', color: RED, rows: real }] });
+    J.chart('l-inc', { off: 'l-inc-L', unit: "S$ '000 a month", a: true, aria: 'Singapore median household income, annual', series: [
+      { key: 'nom', name: 'Nominal', color: BLUE, rows: nom.map((r) => ({ ...r, v: r.v / 1000 })) },
+      { key: 'real', name: 'Real', color: RED, rows: real.map((r) => ({ ...r, v: r.v / 1000 })) }] });
   });
 
   // Chart 6: government transfers per household member, S$ a year (SingStat 17920), one type of dwelling at a time

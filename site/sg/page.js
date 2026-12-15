@@ -29,12 +29,22 @@
   const mk = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); return n; };
   const fmtK = (v) => `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toFixed(1)}k`;
   const fmt = (v) => { const t = (Math.round(v * 10) / 10).toFixed(1); return t === '-0.0' ? '0.0' : t; };
-  const LAB = () => J.memo('sg_labour', (d) => {            // {sector|part|measure: Map(year -> value)}
+  // memo keyed by dataset and tag (J.memo keys by dataset only, and cpi.js builds its own series from sg_cpi)
+  const MC = {};
+  const memo = (name, tag, build) => {
+    const D = dash.data(name);
+    if (D.status === 'error' || D.status === 'connect' || D.status === 'declined') return 'bad';
+    if (D.status !== 'ok' || !D.data.length) return null;
+    const k = `${name}|${tag}`, c = MC[k];
+    if (c && c.data === D.data) return c.v;
+    const v = build(D.data); MC[k] = { data: D.data, v }; return v;
+  };
+  const LAB = () => memo('sg_labour', 'lab', (d) => {            // {sector|part|measure: Map(year -> value)}
     const o = {};
     d.forEach((r) => { const v = J.num(r.value); if (v == null) return; const k = `${r.sector}|${r.part || ''}|${r.measure}`; (o[k] = o[k] || new Map()).set(r.measure.endsWith('_q') ? String(r.date).slice(0, 7) : +String(r.date).slice(0, 4), v); });
     return o;
   });
-  const CPIY = () => J.memo('sg_cpi', (d) => {             // annual average CPI, all items, y/y, full years only
+  const CPIY = () => memo('sg_cpi', 'y', (d) => {             // annual average CPI, all items, y/y, full years only
     const s = new Map(), n = new Map();
     d.forEach((r) => { if (r.series !== 'all' || r.area !== 'national') return; const v = J.num(r.index); if (v == null) return; const y = +String(r.date).slice(0, 4); s.set(y, (s.get(y) || 0) + v); n.set(y, (n.get(y) || 0) + 1); });
     const out = new Map();
@@ -157,5 +167,144 @@
     J.chart('l-emp', { off: 'l-emp-A', unit: "'000", zero: true, a: true, aria: 'Singapore employment change by sector, annual',
       series: [{ key: 'tot', name: 'Total', color: NAVY, top: true, suf: 'k', rows: tot.filter((r) => r.date >= d0) }]
         .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: i, suf: 'k', rows: p.rows.filter((r) => r.date >= d0) }))) });
+  });
+  // ---- Labour tab charts 1, 2, 4-8 (her requests and choices, 15 Dec 2026) ----
+  const BLUE = '#0C84FF', YELLOW = '#FFC000', GREEN = '#92D050';
+  const HH = () => memo('sg_hh', 'hh', (d) => {                 // {series: [{date, v}]} sorted
+    const o = {};
+    d.forEach((r) => { const v = J.num(r.value); if (v == null) return; (o[r.series] = o[r.series] || []).push({ date: String(r.date).slice(0, 10), v }); });
+    Object.values(o).forEach((a) => a.sort((x, y) => (x.date < y.date ? -1 : 1)));
+    return o;
+  });
+  const CPIQ = () => memo('sg_cpi', 'q', (d) => {             // quarterly average CPI, all items (date = first month of quarter), full quarters
+    const s = new Map(), n = new Map();
+    d.forEach((r) => { if (r.series !== 'all' || r.area !== 'national') return; const v = J.num(r.index); if (v == null) return;
+      const y = String(r.date).slice(0, 4), m = +String(r.date).slice(5, 7), k = `${y}-${String(3 * Math.ceil(m / 3) - 2).padStart(2, '0')}-01`;
+      s.set(k, (s.get(k) || 0) + v); n.set(k, (n.get(k) || 0) + 1); });
+    const out = new Map(); s.forEach((v, k) => { if (n.get(k) === 3) out.set(k, v / 3); }); return out;
+  });
+  const yoyQ = (rows) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
+
+  // Chart 1: unemployment rate, SA, end of quarter, as published (M182342)
+  J.drawing('l-ur-chart', () => {
+    const h = HH(); if (!J.ready('l-ur', h)) return;
+    J.chart('l-ur', { off: 'l-ur-Q', unit: '%', q: true, aria: 'Singapore unemployment rate, quarterly, seasonally adjusted', series: [
+      { key: 'tot', name: 'Overall', color: BLUE, suf: '%', rows: h.ur_tot || [] },
+      { key: 'res', name: 'Residents', color: RED, suf: '%', rows: h.ur_res || [] },
+      { key: 'cit', name: 'Citizens', color: YELLOW, suf: '%', rows: h.ur_cit || [] }] });
+  });
+
+  // Chart 2: employment change ('000, M183901; YTD from quarterly M183891, calculated) and earnings growth (M182581)
+  const empAnn = (L, k) => {
+    const a = L[`${k}||emp_chg`] || new Map(), q = L[`${k}||emp_chg_q`] || new Map();
+    const out = Array.from(a.keys()).sort().map((y) => ({ date: `${y}-01-01`, v: a.get(y) / 1000 }));
+    const lq = Array.from((L['tot||emp_chg_q'] || new Map()).keys()).sort().pop();
+    if (lq) {
+      const Y = +lq.slice(0, 4), n = (+lq.slice(5, 7) + 2) / 3;
+      if (n < 4 && !a.has(Y)) {
+        const v = [1, 2, 3, 4].slice(0, n).map((i) => q.get(`${Y}-${String(3 * i - 2).padStart(2, '0')}`));
+        if (v.every((x) => x != null)) out.push({ date: `${Y}-01-01`, v: d3.sum(v) / 1000, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` });
+      }
+    }
+    return out;
+  };
+  J.drawing('l-ejw-chart', () => {
+    const L = LAB(), h = HH(); if (!J.ready('l-ejw', L, h)) return;
+    J.state.annual['l-ejw'] = true;
+    J.chart('l-ejw', { off: 'l-ejw-A', unit: "'000", unitR: '% y/y', zero: true, a: true, aria: 'Singapore employment change and earnings growth, annual', series: [
+      { key: 'emp', name: 'Jobs added', color: BLUE, bar: true, suf: 'k', rows: empAnn(L, 'tot') },
+      { key: 'wage', name: 'Earnings growth (RHS)', color: RED, right: true, top: true, suf: '%', rows: h.earn_yoy || [] }] });
+  });
+
+  // Chart 4: contribution to real wage growth by sector (calculated, her choice of wage-bill weights): MOM wage change
+  // deflated by annual average CPI, times the unit's share of the previous year's compensation of employees (M016011)
+  const WUNITS = [['mfg', ''], ['con', ''], ['wr', 'wholesale'], ['wr', 'retail'], ['ts', ''], ['af', 'accommodation'], ['af', 'fnb'],
+    ['ic', ''], ['fi', ''], ['re', ''], ['prof', ''], ['adm', ''], ['csp', '']];
+  const WGROUPS = [['fi', 'Finance & insurance', BLUE], ['wr', 'Wholesale & retail trade', RED], ['csp', 'Community, social & personal services', YELLOW], ['mfg', 'Manufacturing', GREEN]];
+  J.drawing('l-rwc-chart', () => {
+    const L = LAB(), C = CPIY(); if (!J.ready('l-rwc', L, C)) return;
+    J.state.annual['l-rwc'] = true;
+    const g = (u, m) => L[`${u[0]}|${u[1]}|${m}`] || new Map();
+    const years = Array.from(g(['mfg', ''], 'wage_nominal').keys()).sort();
+    const byGroup = { fi: [], wr: [], csp: [], mfg: [], rest: [], tot: [] };
+    years.forEach((y) => {
+      if (!C.has(y)) return;
+      const ok = WUNITS.every((u) => g(u, 'wage_nominal').has(y) && g(u, 'coe').has(y - 1));
+      if (!ok) return;
+      const tot = d3.sum(WUNITS, (u) => g(u, 'coe').get(y - 1)), acc = { fi: 0, wr: 0, csp: 0, mfg: 0, rest: 0 };
+      WUNITS.forEach((u) => {
+        const real = ((1 + g(u, 'wage_nominal').get(y) / 100) / (1 + C.get(y) / 100) - 1) * 100;
+        const c = (g(u, 'coe').get(y - 1) / tot) * real, key = acc[u[0]] != null ? u[0] : 'rest';
+        acc[key] += c;
+      });
+      const date = `${y}-01-01`;
+      Object.entries(acc).forEach(([k, v]) => byGroup[k].push({ date, v }));
+      byGroup.tot.push({ date, v: d3.sum(Object.values(acc)) });
+    });
+    const stack = WGROUPS.map(([k, name, color]) => ({ k, name, color })).concat([{ k: 'rest', name: 'Rest', color: GREY }]);
+    J.chart('l-rwc', { off: 'l-rwc-A', unit: 'ppt', zero: true, a: true, aria: 'Contribution to Singapore real wage growth by sector, annual', series: [
+      { key: 'tot', name: 'Real wage growth', color: NAVY, top: true, suf: '%', rows: byGroup.tot }]
+      .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: i, suf: ' ppt', rows: byGroup[p.k] }))) });
+  });
+
+  // Chart 5: median household market income (M810871): level nominal (published) and real (latest year's prices,
+  // carried back with the published real changes, calculated); growth real (published) and nominal (calculated)
+  J.seg('l-inc', 'l-incV', 'v');
+  J.drawing('l-inc-chart', () => {
+    const h = HH(); if (!J.ready('l-inc', h)) return;
+    J.state.annual['l-inc'] = true;
+    const nom = h.inc_med || [], rg = new Map((h.inc_med_real || []).map((r) => [r.date, r.v]));
+    const view = J.state['l-incV'] || 'L';
+    if (view === 'G') {
+      const ng = nom.slice(1).map((r, i) => ({ date: r.date, v: (r.v / nom[i].v - 1) * 100 })).filter((r, i) => +r.date.slice(0, 4) - +nom[i].date.slice(0, 4) === 1);
+      J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
+        { key: 'nom', name: 'Nominal', color: BLUE, suf: '%', rows: ng },
+        { key: 'real', name: 'Real', color: RED, suf: '%', rows: h.inc_med_real || [] }] });
+      return;
+    }
+    const real = []; let lv = nom.length ? nom[nom.length - 1].v : null;
+    for (let i = nom.length - 1; i >= 0 && lv != null; i -= 1) {
+      real.unshift({ date: nom[i].date, v: lv });
+      const g = rg.get(nom[i].date); lv = g == null ? null : lv / (1 + g / 100);
+    }
+    J.chart('l-inc', { off: 'l-inc-L', unit: "S$ '000 a month", a: true, aria: 'Singapore median household income, annual', series: [
+      { key: 'nom', name: 'Nominal', color: BLUE, rows: nom.map((r) => ({ ...r, v: r.v / 1000 })) },
+      { key: 'real', name: 'Real', color: RED, rows: real.map((r) => ({ ...r, v: r.v / 1000 })) }] });
+  });
+
+  // Chart 6: government transfers per household member, S$ a year (SingStat 17920), one type of dwelling at a time
+  J.state['l-trK'] = J.state['l-trK'] || 'tot';
+  { const dd = document.getElementById('l-tr-dd');
+    if (dd) {
+      dd.addEventListener('change', (e) => { const x = e.target.closest('input[data-k]'); if (!x) return; J.state['l-trK'] = x.dataset.k; dash.draw('l-tr-chart'); });
+      document.addEventListener('click', (e) => { if (dd.hasAttribute('open') && !dd.contains(e.target)) dd.removeAttribute('open'); });
+    } }
+  J.drawing('l-tr-chart', () => {
+    const h = HH(); if (!J.ready('l-tr', h)) return;
+    J.state.annual['l-tr'] = true;
+    const k = J.state['l-trK'], lab = document.querySelector(`#l-tr-dd input[data-k="${k}"]`);
+    document.querySelectorAll('#l-tr-dd input[data-k]').forEach((x) => { x.checked = x.dataset.k === k; });
+    const nm = lab ? lab.parentElement.textContent.trim() : 'Transfers';
+    J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: `Government transfers per household member, ${nm}, annual`, series: [
+      { key: 'tr', name: 'Transfers', color: BLUE, bar: true, rows: h[`tr_${k}`] || [] }] });
+  });
+
+  // Chart 7: personal saving rate, quarterly, SA, as published (M016082)
+  J.drawing('l-sav-chart', () => {
+    const h = HH(); if (!J.ready('l-sav', h)) return;
+    J.chart('l-sav', { off: 'l-sav-Q', unit: '% of disposable income', q: true, aria: 'Singapore personal saving rate, quarterly, seasonally adjusted', series: [
+      { key: 'rate', name: 'Saving rate', color: BLUE, suf: '%', rows: h.saving_rate || [] }] });
+  });
+
+  // Chart 8: personal loans (household balance sheet, M700981) y/y, nominal and real (deflated by quarterly average CPI),
+  // both calculated
+  J.drawing('l-cred-chart', () => {
+    const h = HH(), Q = CPIQ(); if (!J.ready('l-cred', h, Q)) return;
+    const nom = yoyQ(h.personal || []), cq = yoyQ(Array.from(Q.entries()).sort().map(([date, v]) => ({ date, v })));
+    const cm = new Map(cq.map((r) => [r.date, r.v]));
+    const real = nom.filter((r) => cm.has(r.date)).map((r) => ({ date: r.date, v: ((1 + r.v / 100) / (1 + cm.get(r.date) / 100) - 1) * 100 }));
+    J.chart('l-cred', { off: 'l-cred-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore consumer credit growth, quarterly', series: [
+      { key: 'nom', name: 'Nominal', color: BLUE, suf: '%', rows: nom },
+      { key: 'real', name: 'Real', color: RED, suf: '%', rows: real }] });
   });
 })();
