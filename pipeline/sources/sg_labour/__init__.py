@@ -10,6 +10,7 @@ Downloaded here:
     personal services (SUBS) and the contribution chart's sectors (EMPC).
   SingStat Table Builder M016011: compensation of employees by industry, current prices, annual, S$ million (measure coe).
   SingStat Table Builder M183891: the same as M183901, quarterly (measure emp_chg_q, date = first month of the quarter), EMPC sectors.
+  SingStat Table Builder M183911: retrenched employees by industry, quarterly, persons (measure ret_q, RETQ sectors), as published.
   data.gov.sg d_e5848828d6a14d35a8b7eea7e15a149e: total wage (nominal) changes by industry, annual, % (MOM Survey on
     Annual Wage Changes: private establishments with at least 10 employees, full-time resident employees in
     continuous employment); a year not yet on data.gov.sg is taken from MOM's Report on Wage Practices (REPORT below).
@@ -68,6 +69,16 @@ EMPQ = {"tot": "total changes in employment", "mfg": "manufacturing", "con": "co
         "svc": "services producing industries", "wt": "wholesale trade", "rt": "retail trade", "acc": "accommodation",
         "fnb": "food & beverage services", "pad": "public administration & defence", "edu": "education",
         "hss": "health & social services", "aer": "arts, entertainment & recreation", "oth": "other services - others"}
+# retrenched employees by industry (M183911), quarterly, persons (her request 15 Dec 2026: retrenchments beside employment
+# change in the sector range chart); MOM combines public administration with education ("pae")
+RETQ = {"tot": "total", "mfg": "manufacturing", "con": "construction", "svc": "services",
+        "wt": "wholesale trade", "rt": "retail trade", "ts": "transportation and storage",
+        "af": "accommodation and food services", "acc": "accommodation", "fnb": "food & beverage services",
+        "ic": "information and communications", "fi": "financial and insurance services", "re": "real estate services",
+        "prof": "professional services", "adm": "administrative and support services",
+        "csp": "community, social and personal services", "pae": "public administration & education",
+        "hss": "health & social services", "aer": "arts, entertainment & recreation",
+        "oth": "other community, social & personal services"}
 # sectors in the employment contribution chart (her choice 15 Dec 2026: top three, manufacturing, rest = total less these)
 EMPC = {"tot": "total changes in employment", "mfg": "manufacturing", "con": "construction",
         "adm": "administrative & support services", "csp": "other services industries"}
@@ -175,6 +186,22 @@ def update(**_):
             except (TypeError, ValueError, IndexError):
                 continue
             rows.append({"date": f"{y}-{3 * n - 2:02d}-01", "sector": k, "part": "", "measure": "emp_chg_q", "value": v})
+    # retrenchments by industry (M183911), persons, as published; the first row of each name (industry rows only)
+    rq = {}
+    for r in singstat.table("M183911")["rows"]:
+        rq.setdefault(_norm(r["rowText"]), r["columns"])
+    for k, txt in RETQ.items():
+        cols = rq.get(txt)
+        if not cols:
+            errors.append(f"{k}: no row '{txt}' in M183911")
+            continue
+        for c in cols:
+            key, v = c.get("key", ""), c.get("value")
+            try:
+                y, n, v = int(key[:4]), int(key.split()[1][0]), float(str(v).replace(",", ""))
+            except (TypeError, ValueError, IndexError):
+                continue
+            rows.append({"date": f"{y}-{3 * n - 2:02d}-01", "sector": k, "part": "", "measure": "ret_q", "value": v})
     for k, txt in EMPC.items():
         d = ec.get(txt)
         if not d:
@@ -301,6 +328,6 @@ def update(**_):
     lq = max(r["date"] for r in rows if r["measure"] == "emp_chg_q")
     code = "L" + "-".join(ly[m] for m in ("gva_real", "emp", "wage_nominal")) + f"-Q{lq[:4]}{(int(lq[5:7]) + 2) // 3}"
     label = f"GVA and employment to {ly['gva_real']}, productivity to {ly['prod_yoy']}, wage change to {ly['wage_nominal']}"
-    write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841, M183901, M183891, M016011; MOM via data.gov.sg, MOM StatShare and MOM income tables"},
+    write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841, M183901, M183891, M183911, M016011; MOM via data.gov.sg, MOM StatShare and MOM income tables"},
                   warnings, len(rows), {"fingerprint": stamp})
     return {"updated": True, "code": code, "summary": f"{label}: {len(rows)} rows"}
