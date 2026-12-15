@@ -8,7 +8,8 @@ Downloaded here:
   SingStat Table Builder M182841: employment (persons) by sector, as at year-end, annual, '000 (Ministry of Manpower).
   data.gov.sg d_e5848828d6a14d35a8b7eea7e15a149e: total wage (nominal) changes by industry, annual, % (MOM Survey on
     Annual Wage Changes: private establishments with at least 10 employees, full-time resident employees in
-    continuous employment). MOM splits wholesale and retail trade, and accommodation and food & beverage services;
+    continuous employment); a year not yet on data.gov.sg is taken from MOM's Report on Wage Practices (REPORT below).
+    MOM splits wholesale and retail trade, and accommodation and food & beverage services;
     both parts are kept (part = wholesale/retail, accommodation/fnb). data.gov.sg allowed by her, 15 Dec 2026.
 
 Output data/sg/labour/sg_labour.csv: date (YYYY-01-01), sector, part, measure (gva_real, prod_yoy, emp, wage_nominal),
@@ -53,6 +54,14 @@ WAGE_IND = {
     "professional services": ("prof", ""), "administrative and support services": ("adm", ""),
     "community social and personal services": ("csp", ""),
 }
+
+# MOM Report on Wage Practices 2025 (released 28 May 2026), Table A2, total wage change incl. employer CPF, %: used for
+# a year data.gov.sg does not have yet (her request, 15 Dec 2026); data.gov.sg's own figures replace these once posted.
+# Finance & insurance is left out: MOM gives financial services (5.9) and insurance services (6.6) separately for 2025.
+REPORT = {"year": 2025, "url": "https://stats.mom.gov.sg/iMAS_PdfLibrary/mrsd-report-on-wage-practices-2025.pdf",
+          "values": {("mfg", ""): 4.1, ("con", ""): 4.0, ("wr", "wholesale"): 4.4, ("wr", "retail"): 4.4, ("ts", ""): 4.9,
+                     ("af", "accommodation"): 3.9, ("af", "fnb"): 3.9, ("ic", ""): 4.7, ("re", ""): 5.3,
+                     ("prof", ""): 5.1, ("adm", ""): 7.5, ("csp", ""): 5.0}}
 
 
 def _norm(t):
@@ -118,6 +127,10 @@ def update(**_):
                 warnings.append(f"wage change: {m[0]}{'/' + m[1] if m[1] else ''} {y} given twice on data.gov.sg; second value ({v}) used for {y + 1}")
                 y += 1
             wage[(m, y)] = v
+    if not any(y == REPORT["year"] for (_, y) in wage):
+        for m, v in REPORT["values"].items():
+            wage[(m, REPORT["year"])] = v
+        warnings.append(f"wage change {REPORT['year']}: from MOM's report ({REPORT['url']}), not yet on data.gov.sg")
     rows += [{"date": f"{y}-01-01", "sector": m[0], "part": m[1], "measure": "wage_nominal", "value": v} for (m, y), v in wage.items()]
     missing = set(WAGE_IND.values()) - seen
     if missing:
