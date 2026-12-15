@@ -175,6 +175,30 @@ def statshare():
     return real, ind
 
 
+def statshare_real_ind():
+    """{(sector, part), year): %} real total wage change by industry from MOM StatShare, if it publishes one; logs the
+    measurement/breakdown/wage-type combinations it has."""
+    d = json.loads(_get(STATSHARE).decode("utf-8"))["data"]
+    combos, out = {}, {}
+    for r in d:
+        c = (r.get("indicator"), r.get("breakdown"), r.get("measurement"), r.get("wageType"))
+        try:
+            y = int(r["period"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        lo, hi = combos.get(c, (y, y)); combos[c] = (min(lo, y), max(hi, y))
+        if c == ("Wage Change", "Industry", "Real", "Total"):
+            m = SS_IND.get(_norm(r.get("industry")))
+            try:
+                v = float(r["value"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if m:
+                out[(m, y)] = v
+    print("StatShare series:", "; ".join(f"{'/'.join(str(x) for x in c)} {a}-{b}" for c, (a, b) in sorted(combos.items(), key=str)))
+    return out
+
+
 def _unused_dump(raw, n=40):
     """First rows of every sheet, for a first look at a file's layout (printed to the run log)."""
     out = []

@@ -10,7 +10,6 @@ Downloaded here:
     personal services (SUBS) and the contribution chart's sectors (EMPC).
   SingStat Table Builder M016011: compensation of employees by industry, current prices, annual, S$ million (measure coe).
   SingStat Table Builder M183891: the same as M183901, quarterly (measure emp_chg_q, date = first month of the quarter), EMPC sectors.
-  data.gov.sg d_661bf51b24d91dff23c053fc461c0923: MOM's retrenched employees by industry, annual, persons (measure ret_a).
   SingStat Table Builder M183911: retrenched employees by industry, quarterly, persons (measure ret_q, RETQ sectors), as published.
   data.gov.sg d_e5848828d6a14d35a8b7eea7e15a149e: total wage (nominal) changes by industry, annual, % (MOM Survey on
     Annual Wage Changes: private establishments with at least 10 employees, full-time resident employees in
@@ -42,9 +41,6 @@ NAME = "sg_labour"
 DESCRIPTION = "Singapore sector labour table: GVA, employment, productivity, wage change by sector"
 OUT = DATA / "sg" / "labour"
 WAGES = "https://data.gov.sg/api/action/datastore_search?resource_id=d_e5848828d6a14d35a8b7eea7e15a149e&limit=5000"
-# MOM's number of retrenched employees by industry, annual (data.gov.sg d_661bf51b24d91dff23c053fc461c0923), persons, as
-# published: the annual view of the employment change and retrenchments chart (her request 15 Dec 2026); measure ret_a
-RETA = "https://data.gov.sg/api/action/datastore_search?resource_id=d_661bf51b24d91dff23c053fc461c0923&limit=5000"
 UA = {"User-Agent": "Mozilla/5.0 (asia-vitals data pipeline; github.com/AsiaDecoded)", "Accept": "application/json"}
 
 # sector: (row text in M015721, row text in M015771, row text in M182841)
@@ -206,28 +202,6 @@ def update(**_):
             except (TypeError, ValueError, IndexError):
                 continue
             rows.append({"date": f"{y}-{3 * n - 2:02d}-01", "sector": k, "part": "", "measure": "ret_q", "value": v})
-    # annual retrenchments (MOM via data.gov.sg), the total and the industries named as in RETQ
-    try:
-        names, odd = {v: k for k, v in RETQ.items()}, set()
-        for r in _wages(RETA):
-            ind, y, v = _norm(r.get("industry")), r.get("year"), str(r.get("retrench") or "").replace(",", "")
-            try:
-                y, v = int(y), float(v)
-            except (TypeError, ValueError):
-                continue
-            k = names.get(ind)
-            if not k:
-                odd.add(ind)
-                continue
-            rows.append({"date": f"{y}-01-01", "sector": k, "part": "", "measure": "ret_a", "value": v})
-        recs = _wages(RETA)
-        print("annual retrenchments sample:", [r for r in recs if _norm(r.get("industry")) in ("total", "manufacturing")][-4:], len(recs))
-        if not any(r["measure"] == "ret_a" and r["sector"] == "tot" for r in rows):
-            errors.append("annual retrenchments: no total row on data.gov.sg")
-        if odd:
-            print("annual retrenchments: industries not mapped:", "; ".join(sorted(odd)))
-    except RuntimeError as e:
-        errors.append(f"annual retrenchments: {e}")
     for k, txt in EMPC.items():
         d = ec.get(txt)
         if not d:
@@ -300,6 +274,13 @@ def update(**_):
     except Exception as e:  # noqa: BLE001
         real, ss_ind = {}, {}
         warnings.append(f"MOM StatShare not read ({e!r}); typed copies used")
+    # real total wage change by industry, as published on StatShare (her request 15 Dec 2026: real wage bars by sector)
+    try:
+        SPLIT = {("wr", "wholesale"): "wt", ("wr", "retail"): "rt", ("af", "accommodation"): "acc", ("af", "fnb"): "fnb"}
+        for (m, y), v in sorted(mom.statshare_real_ind().items(), key=lambda t: (t[0][0], t[0][1])):
+            rows.append({"date": f"{y}-01-01", "sector": SPLIT.get(m, m[0]), "part": "", "measure": "wage_real_x", "value": v})
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"StatShare real wage by industry not read ({e!r})")
     if not real:
         real = WAGE_TOTAL_REAL
     rows += [{"date": f"{y}-01-01", "sector": "tot", "part": "", "measure": "wage_real", "value": v} for y, v in sorted(real.items())]
