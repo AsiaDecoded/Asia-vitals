@@ -31,7 +31,7 @@
   const fmt = (v) => { const t = (Math.round(v * 10) / 10).toFixed(1); return t === '-0.0' ? '0.0' : t; };
   const LAB = () => J.memo('sg_labour', (d) => {            // {sector|part|measure: Map(year -> value)}
     const o = {};
-    d.forEach((r) => { const v = J.num(r.value); if (v == null) return; const k = `${r.sector}|${r.part || ''}|${r.measure}`; (o[k] = o[k] || new Map()).set(+String(r.date).slice(0, 4), v); });
+    d.forEach((r) => { const v = J.num(r.value); if (v == null) return; const k = `${r.sector}|${r.part || ''}|${r.measure}`; (o[k] = o[k] || new Map()).set(r.measure.endsWith('_q') ? String(r.date).slice(0, 7) : +String(r.date).slice(0, 4), v); });
     return o;
   });
   const CPIY = () => J.memo('sg_cpi', (d) => {             // annual average CPI, all items, y/y, full years only
@@ -124,5 +124,38 @@
         }
       });
     });
+  });
+  // Employment change by sector (Labour tab; her request and choices, 15 Dec 2026): MOM's annual change in employment
+  // (M183901, persons, as published, shown in '000) stacked for construction, community services, admin & support and
+  // manufacturing, with rest = total less those four (calculated) and the total as a line. The latest year is year to
+  // date when MOM's annual figure is not out: the sum of its quarterly changes so far (M183891, calculated).
+  const MONQ = ['Mar', 'Jun', 'Sep', 'Dec'];
+  const EPARTS = [['con', '#0C84FF', 'Construction'], ['csp', RED, 'Community, social & personal services'], ['adm', '#FFC000', 'Administrative & support'], ['mfg', '#92D050', 'Manufacturing']];
+  J.drawing('l-emp-chart', () => {
+    const L = LAB();
+    if (!J.ready('l-emp', L)) return;
+    J.state.annual['l-emp'] = true;
+    const get = (k, m) => L[`${k}||${m}`] || new Map();
+    const ann = (k) => {
+      const a = get(k, 'emp_chg'), q = get(k, 'emp_chg_q');
+      const out = Array.from(a.keys()).sort().map((y) => ({ date: `${y}-01-01`, v: a.get(y) / 1000 }));
+      const lq = Array.from(get('tot', 'emp_chg_q').keys()).sort().pop();
+      if (lq) {
+        const Y = +lq.slice(0, 4), n = (+lq.slice(5, 7) + 2) / 3;
+        if (n < 4 && !a.has(Y)) {
+          const v = [1, 2, 3, 4].slice(0, n).map((i) => q.get(`${Y}-${String(3 * i - 2).padStart(2, '0')}`));
+          if (v.every((x) => x != null)) out.push({ date: `${Y}-01-01`, v: d3.sum(v) / 1000, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` });
+        }
+      }
+      return out;
+    };
+    const tot = ann('tot'), parts = EPARTS.map(([k, color, name]) => ({ k, color, name, rows: ann(k) }));
+    const maps = parts.map((p) => new Map(p.rows.map((r) => [r.date, r.v])));
+    const rest = tot.filter((r) => maps.every((m) => m.has(r.date))).map((r) => ({ ...r, v: r.v - d3.sum(maps, (m) => m.get(r.date)) }));
+    const d0 = (rest[0] || { date: '9999' }).date;
+    const stack = parts.concat([{ k: 'rest', name: 'Rest', color: GREY, rows: rest }]);   // legend order; z puts rest at the bottom
+    J.chart('l-emp', { off: 'l-emp-A', unit: "'000", zero: true, a: true, aria: 'Singapore employment change by sector, annual',
+      series: [{ key: 'tot', name: 'Total', color: NAVY, top: true, suf: 'k', rows: tot.filter((r) => r.date >= d0) }]
+        .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: i, suf: 'k', rows: p.rows.filter((r) => r.date >= d0) }))) });
   });
 })();

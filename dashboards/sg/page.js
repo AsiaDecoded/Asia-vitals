@@ -130,7 +130,7 @@
   // manufacturing, with rest = total less those four (calculated) and the total as a line. The latest year is year to
   // date when MOM's annual figure is not out: the sum of its quarterly changes so far (M183891, calculated).
   const MONQ = ['Mar', 'Jun', 'Sep', 'Dec'];
-  const EPARTS = [['con', '#0C84FF'], ['csp', RED], ['adm', '#FFC000'], ['mfg', '#92D050']];
+  const EPARTS = [['con', '#0C84FF', 'Construction'], ['csp', RED, 'Community, social & personal services'], ['adm', '#FFC000', 'Administrative & support'], ['mfg', '#92D050', 'Manufacturing']];
   J.drawing('l-emp-chart', () => {
     const L = LAB();
     if (!J.ready('l-emp', L)) return;
@@ -149,13 +149,13 @@
       }
       return out;
     };
-    const tot = ann('tot'), parts = EPARTS.map(([k, color]) => ({ k, color, rows: ann(k) }));
+    const tot = ann('tot'), parts = EPARTS.map(([k, color, name]) => ({ k, color, name, rows: ann(k) }));
     const maps = parts.map((p) => new Map(p.rows.map((r) => [r.date, r.v])));
     const rest = tot.filter((r) => maps.every((m) => m.has(r.date))).map((r) => ({ ...r, v: r.v - d3.sum(maps, (m) => m.get(r.date)) }));
     const d0 = (rest[0] || { date: '9999' }).date;
-    const stack = [{ k: 'rest', color: GREY, rows: rest }].concat(parts.slice().reverse());
+    const stack = parts.concat([{ k: 'rest', name: 'Rest', color: GREY, rows: rest }]);   // legend order; z puts rest at the bottom
     J.chart('l-emp', { off: 'l-emp-A', unit: "'000", zero: true, a: true, aria: 'Singapore employment change by sector, annual',
       series: [{ key: 'tot', name: 'Total', color: NAVY, top: true, suf: 'k', rows: tot.filter((r) => r.date >= d0) }]
-        .concat(stack.map((p, i) => ({ key: p.k, name: p.k, color: p.color, bar: true, z: stack.length - 1 - i, suf: 'k', rows: p.rows.filter((r) => r.date >= d0) }))) });
+        .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: i, suf: 'k', rows: p.rows.filter((r) => r.date >= d0) }))) });
   });
 })();
