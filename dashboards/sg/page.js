@@ -423,7 +423,7 @@
       J.chart('l-ret', { off: 'l-ret-I', unit: 'per 1,000 employees', a: true, aria: 'Singapore incidence of retrenchment by residential status, annual', series: [
         { key: 'tot', name: 'Overall', color: '#495057', rows: s('ret_tot_i') },
         { key: 'res', name: 'Residents', color: BLUE, rows: s('ret_res_i') },
-        { key: 'nres', name: 'Non-residents', color: YELLOW, rows: s('ret_nres_i') }] });
+        { key: 'nres', name: 'Non-residents', color: GREEN, rows: s('ret_nres_i') }] });
       return;
     }
     const off = J.state.extOff['l-ret-N'] || {}, plain = off.res && off.nres;
@@ -437,7 +437,7 @@
     }
     J.chart('l-ret', { off: 'l-ret-N', unit: "'000", zero: true, a: true, aria: 'Singapore retrenchments by residential status, annual', series: [
       { key: 'res', name: 'Residents', color: BLUE, bar: true, suf: 'k', rows: s('ret_res_n', 1000) },
-      { key: 'nres', name: 'Non-residents', color: YELLOW, bar: true, suf: 'k', rows: s('ret_nres_n', 1000) },
+      { key: 'nres', name: 'Non-residents', color: GREEN, bar: true, suf: 'k', rows: s('ret_nres_n', 1000) },
       { key: 'tot', name: 'Retrenchments', color: GREY, bar: true, suf: 'k', rows: ann.filter((r) => plain || !split.has(r.date)) }] });
   });
 
@@ -474,8 +474,8 @@
     const tot = ytd(ann('tot||emp_chg'), qrows('tot||emp_chg_q')).filter((r) => plain || !split.has(r.date));
     J.chart('l-er', { off: 'l-er-A', unit: "'000", unitR: "'000", zero: true, a: true, aria: 'Singapore employment change by residential status and retrenchments, annual', series: [
       { key: 'res', name: 'Residents', color: BLUE, bar: true, suf: 'k', rows: yrs('emp_res_a') },
-      { key: 'nres', name: 'Non-residents', color: YELLOW, bar: true, suf: 'k', rows: yrs('emp_nres_a') },
-      { key: 'ytd', name: 'Employment change', color: GREY, bar: true, suf: 'k', rows: tot },
+      { key: 'nres', name: 'Non-residents', color: GREEN, bar: true, suf: 'k', rows: yrs('emp_nres_a') },
+      { key: 'ytd', name: 'Employment change', color: YELLOW, bar: true, suf: 'k', rows: tot },
       { key: 'ret', name: 'Retrenchments (RHS)', color: RED, right: true, top: true, suf: 'k', rows: ytd(qsum(m.map((r) => ({ date: r.date, v: r.v / 1000 }))), m.map((r) => ({ date: r.date, v: r.v / 1000 }))) }] });
   });
 })();
