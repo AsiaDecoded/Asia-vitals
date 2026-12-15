@@ -16,7 +16,9 @@ Downloaded here:
     MOM splits wholesale and retail trade, and accommodation and food & beverage services;
     both parts are kept (part = wholesale/retail, accommodation/fnb). data.gov.sg allowed by her, 15 Dec 2026.
 
-Kept in this folder: median_income.csv, MOM's median income by industry (see update()).
+Read from MOM each run (mom.py; her approval 15 Dec 2026): total wage change 1998- (mrsd_16), real total wage change
+2009- and the latest industry wage changes (StatShare), median income by industry (mrsd_50). Kept in this folder as
+fallbacks when MOM cannot be reached: WAGE_TOTAL, WAGE_TOTAL_REAL, REPORT, median_income.csv, mrsd_16_Total_wage_change.xlsx.
 
 Output data/sg/labour/sg_labour.csv: date (YYYY-01-01), sector, part, measure (gva_real, prod_yoy, emp, emp_chg, emp_chg_q, wage_nominal, median_income),
 value. Sectors: mfg, con, wr, ts, af, ic, fi, re, prof, adm, csp (community, social & personal services =
@@ -31,6 +33,8 @@ from pathlib import Path
 
 from core import singstat
 from core.common import DATA, CheckFailed, read_json, write_release
+
+from . import mom
 
 NAME = "sg_labour"
 DESCRIPTION = "Singapore sector labour table: GVA, employment, productivity, wage change by sector"
@@ -204,21 +208,61 @@ def update(**_):
                 warnings.append(f"wage change: {m[0]}{'/' + m[1] if m[1] else ''} {y} given twice on data.gov.sg; second value ({v}) used for {y + 1}")
                 y += 1
             wage[(m, y)] = v
-    for y, v in WAGE_TOTAL.items():
+    # MOM's own files (her approval 15 Dec 2026), read each run so that revisions come in; the typed copies in this file
+    # (WAGE_TOTAL, WAGE_TOTAL_REAL, REPORT, median_income.csv) are used only when MOM cannot be reached
+    try:
+        mlinks = mom.links()
+    except Exception as e:  # noqa: BLE001
+        mlinks = {}
+        warnings.append(f"MOM income tables page not read ({e!r}); kept copies used")
+    total = None
+    if "mrsd_16_Total_wage_change.xlsx" in mlinks:
+        try:
+            total = mom.total_wage(mom._get(mlinks["mrsd_16_Total_wage_change.xlsx"])) or None
+        except Exception as e:  # noqa: BLE001
+            warnings.append(f"MOM total wage change file not read ({e!r})")
+    if not total:
+        total = WAGE_TOTAL
+        warnings.append("total wage change: typed copy (WAGE_TOTAL) used, MOM file not read")
+    for y, v in total.items():
         wage[(("tot", ""), y)] = v
-    rows += [{"date": f"{y}-01-01", "sector": "tot", "part": "", "measure": "wage_real", "value": v} for y, v in WAGE_TOTAL_REAL.items()]
-    if not any(y == REPORT["year"] and m[0] != "tot" for (m, y) in wage):
-        for m, v in REPORT["values"].items():
-            wage[(m, REPORT["year"])] = v
-        warnings.append(f"wage change {REPORT['year']}: from MOM StatShare ({REPORT['url']}), not yet on data.gov.sg")
+    try:
+        real, ss_ind = mom.statshare()
+    except Exception as e:  # noqa: BLE001
+        real, ss_ind = {}, {}
+        warnings.append(f"MOM StatShare not read ({e!r}); typed copies used")
+    if not real:
+        real = WAGE_TOTAL_REAL
+    rows += [{"date": f"{y}-01-01", "sector": "tot", "part": "", "measure": "wage_real", "value": v} for y, v in sorted(real.items())]
+    if not ss_ind:
+        ss_ind = {(m, REPORT["year"]): v for m, v in REPORT["values"].items()}
+    # industry years StatShare has and data.gov.sg does not yet (data.gov.sg first; a year is filled only when
+    # data.gov.sg has no industry figure for it at all)
+    dg_years = {y for (m, y) in wage if m[0] != "tot"}
+    added = sorted({y for (m, y) in ss_ind if y not in dg_years})
+    for (m, y), v in ss_ind.items():
+        if y in added:
+            wage[(m, y)] = v
+    if added:
+        warnings.append(f"wage change by industry {added}: from MOM StatShare, not yet on data.gov.sg")
     rows += [{"date": f"{y}-01-01", "sector": m[0], "part": m[1], "measure": "wage_nominal", "value": v} for (m, y), v in wage.items()]
     # median gross monthly income from employment incl. employer CPF, full-time employed residents, by industry, June
     # (MOM Comprehensive Labour Force Survey, table mrsd_50_Res_Ind_income.xlsx, sheet "Incl CPF", as published). MOM
     # hosts the file on a site the pipeline does not reach, so it is kept here (median_income.csv, from the file she
     # attached on 15 Dec 2026, 2001-2025) and replaced by hand after MOM's January release. Community, social & personal
     # services has no combined median: its parts are kept (pubedu, health, arts, other).
-    with open(Path(__file__).with_name("median_income.csv"), newline="") as f:
-        rows += [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
+    med = None
+    if "mrsd_50_Res_Ind_income.xlsx" in mlinks:
+        try:
+            med = mom.median_income(mom._get(mlinks["mrsd_50_Res_Ind_income.xlsx"])) or None
+        except Exception as e:  # noqa: BLE001
+            warnings.append(f"MOM median income file not read ({e!r})")
+    if med:
+        rows += [{"date": f"{y}-01-01", "sector": sec, "part": part, "measure": "median_income", "value": v} for y, sec, part, v in med]
+    else:
+        warnings.append("median income: kept copy (median_income.csv) used, MOM file not read")
+        with open(Path(__file__).with_name("median_income.csv"), newline="") as f:
+            rows += [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
     unmapped = sorted({f"{_norm(r.get('ind1'))}|{_norm(r.get('ind2'))}" for r in recs if not WAGE_IND.get(_norm(r.get("ind2")))})
     if unmapped:
         warnings.append("wage change: data.gov.sg rows not used: " + "; ".join(unmapped))
@@ -239,6 +283,6 @@ def update(**_):
     lq = max(r["date"] for r in rows if r["measure"] == "emp_chg_q")
     code = "L" + "-".join(ly[m] for m in ("gva_real", "emp", "wage_nominal")) + f"-Q{lq[:4]}{(int(lq[5:7]) + 2) // 3}"
     label = f"GVA and employment to {ly['gva_real']}, productivity to {ly['prod_yoy']}, wage change to {ly['wage_nominal']}"
-    write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841, M183901, M183891, M016011; MOM via data.gov.sg"},
+    write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841, M183901, M183891, M016011; MOM via data.gov.sg, MOM StatShare and MOM income tables"},
                   warnings, len(rows), {"fingerprint": stamp})
     return {"updated": True, "code": code, "summary": f"{label}: {len(rows)} rows"}

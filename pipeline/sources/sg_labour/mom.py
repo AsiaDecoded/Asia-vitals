@@ -1,0 +1,140 @@
+"""MOM files read by sg_labour (her approval, 15 Dec 2026: the pipeline may fetch MOM's StatShare and MOM's statistics
+file host so that revisions come in on their own).
+
+  Income statistical tables page (stats.mom.gov.sg/publications/statistical-tables-income/): lists the current links
+    to MOM's xlsx files on isomer-user-content.by.gov.sg (the links change with each upload, so they are read from the
+    page every run).
+  mrsd_16_Total_wage_change.xlsx: total wage change, nominal, %, all industries including employer CPF (row "Total
+    (Including Employer CPF)", every sheet: SSIC2000 1998-1999, SSIC2015 2000, SSIC2020 2001-). Only the total is used:
+    the industry rows change classification in 2000 and 2001.
+  mrsd_50_Res_Ind_income.xlsx, sheet "Incl CPF", block "Total": median gross monthly income from employment including
+    employer CPF of full-time employed residents by industry, June, S$.
+  StatShare (eservices.mom.gov.sg/statshare/api/public/charts/wage-change-and-bonus-quantum): total wage change
+    including employer CPF, overall real (2009-), and nominal by industry (latest two years).
+
+Each reader returns None when the source cannot be read; update() then keeps the copy in this folder and records a
+warning.
+"""
+import io
+import json
+import re
+import time
+import urllib.request
+
+PAGE = "https://stats.mom.gov.sg/publications/statistical-tables-income/"
+STATSHARE = "https://eservices.mom.gov.sg/statshare/api/public/charts/wage-change-and-bonus-quantum"
+UA = {"User-Agent": "Mozilla/5.0 (asia-vitals data pipeline; github.com/AsiaDecoded)"}
+
+# mrsd_50 industry label (code before the name, lower case) -> (sector, part) in sg_labour
+MEDIAN_IND = {
+    "overall industry": ("tot", ""), "c": ("mfg", ""), "f": ("con", ""), "g": ("wr", ""), "h": ("ts", ""),
+    "i": ("af", ""), "j": ("ic", ""), "k": ("fi", ""), "l": ("re", ""), "m": ("prof", ""), "n": ("adm", ""),
+    "o,p": ("csp", "pubedu"), "q": ("csp", "health"), "r": ("csp", "arts"), "s-u": ("csp", "other"),
+}
+# StatShare industry name (lower case) -> (sector, part)
+SS_IND = {
+    "manufacturing": ("mfg", ""), "construction": ("con", ""), "wholesale trade": ("wr", "wholesale"),
+    "retail trade": ("wr", "retail"), "transport & storage": ("ts", ""), "accommodation": ("af", "accommodation"),
+    "food & beverage services": ("af", "fnb"), "information & communications": ("ic", ""),
+    "finance & insurance services": ("fi", ""), "real estate services": ("re", ""), "professional services": ("prof", ""),
+    "administrative & support services": ("adm", ""), "community, social & personal services": ("csp", ""),
+}
+
+
+def _get(url, tries=3):
+    err = None
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(3 * (i + 1))
+    raise RuntimeError(f"{url}: {err!r}")
+
+
+def _norm(t):
+    return " ".join(str(t or "").replace("\xa0", " ").lower().split())
+
+
+def links():
+    """{file name: url} of the xlsx files on MOM's income tables page."""
+    html = _get(PAGE).decode("utf-8", "replace")
+    out = {}
+    for m in re.finditer(r'https://isomer-user-content\.by\.gov\.sg/[^"\'\s<>]+?/([A-Za-z0-9_]+\.xlsx)', html):
+        out.setdefault(m.group(1), m.group(0))
+    return out
+
+
+def _book(raw):
+    import openpyxl
+    return openpyxl.load_workbook(io.BytesIO(raw), data_only=True, read_only=True)
+
+
+def total_wage(raw):
+    """{year: nominal total wage change incl. employer CPF} from mrsd_16_Total_wage_change.xlsx."""
+    out = {}
+    for ws in _book(raw).worksheets:
+        years = None
+        for row in ws.iter_rows(values_only=True):
+            cells = list(row)
+            ys = [c for c in cells[1:] if isinstance(c, (int, float)) and 1990 <= c <= 2100 and float(c).is_integer()]
+            if years is None and _norm(cells[0]).startswith("industry") and ys:
+                years = {i: int(c) for i, c in enumerate(cells) if i and isinstance(c, (int, float)) and 1990 <= c <= 2100}
+                continue
+            if years and _norm(cells[0]).startswith("total (including employer cpf)"):
+                for i, y in years.items():
+                    v = cells[i] if i < len(cells) else None
+                    if isinstance(v, (int, float)):
+                        out[y] = float(v)
+                break
+    return out
+
+
+def median_income(raw):
+    """[(year, sector, part, value)] from mrsd_50_Res_Ind_income.xlsx, sheet "Incl CPF", block "Total"."""
+    ws = _book(raw)["Incl CPF"]
+    years, block, out = None, None, []
+    for row in ws.iter_rows(values_only=True):
+        cells = list(row)
+        if years is None:
+            ys = {i: int(c) for i, c in enumerate(cells) if isinstance(c, (int, float)) and 1990 <= c <= 2100}
+            if len(ys) > 5:
+                years = ys
+            continue
+        if cells and cells[0] not in (None, ""):
+            block = _norm(cells[0])
+        if block != "total":
+            if out:
+                break
+            continue
+        label = _norm(cells[1] if len(cells) > 1 else "")
+        key = label if label == "overall industry" else label.split(" ")[0]
+        m = MEDIAN_IND.get(key)
+        if not m:
+            continue
+        for i, y in years.items():
+            v = cells[i] if i < len(cells) else None
+            if isinstance(v, (int, float)):
+                out.append((y, m[0], m[1], float(v)))
+    return out
+
+
+def statshare():
+    """(real total {year: %}, nominal by industry {((sector, part), year): %}) from MOM StatShare."""
+    d = json.loads(_get(STATSHARE).decode("utf-8"))["data"]
+    real, ind = {}, {}
+    for r in d:
+        if r.get("indicator") != "Wage Change" or r.get("wageType") != "Total":
+            continue
+        try:
+            y, v = int(r["period"]), float(r["value"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if r.get("breakdown") == "Overall" and r.get("measurement") == "Real":
+            real[y] = v
+        elif r.get("breakdown") == "Industry" and r.get("measurement") == "Nominal":
+            m = SS_IND.get(_norm(r.get("industry")))
+            if m:
+                ind[(m, y)] = v
+    return real, ind
