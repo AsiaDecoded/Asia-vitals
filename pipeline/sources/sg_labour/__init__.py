@@ -66,7 +66,8 @@ EMPQ = {"tot": "total changes in employment", "mfg": "manufacturing", "con": "co
         "ic": "information & communications", "fi": "financial & insurance services", "re": "real estate services",
         "prof": "professional services", "adm": "administrative & support services", "csp": "other services industries",
         "svc": "services producing industries", "wt": "wholesale trade", "rt": "retail trade", "acc": "accommodation",
-        "fnb": "food & beverage services"}
+        "fnb": "food & beverage services", "pad": "public administration & defence", "edu": "education",
+        "hss": "health & social services", "aer": "arts, entertainment & recreation", "oth": "other services - others"}
 # sectors in the employment contribution chart (her choice 15 Dec 2026: top three, manufacturing, rest = total less these)
 EMPC = {"tot": "total changes in employment", "mfg": "manufacturing", "con": "construction",
         "adm": "administrative & support services", "csp": "other services industries"}
