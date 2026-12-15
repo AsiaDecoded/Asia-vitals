@@ -418,22 +418,13 @@
       { key: 'mort', name: 'Mortgages', color: RED, suf: '%', rows: pct(h.mortgage) },
       { key: 'pers', name: 'Personal loans', color: YELLOW, suf: '%', rows: pct(h.personal) }] });
   });
-  // Chart 7: productivity and real wage growth (her requests 15 Dec 2026). Annual: productivity (M015771) and real wage
-  // (MOM) as published; productivity year to date from the quarterly levels (calculated). Quarterly: productivity y/y as
-  // published (M015701); MOM's real wage is annual only.
-  J.seg('l-pw', 'l-pwF');
+  // Chart 7: productivity and real wage growth, annual (her requests 15 Dec 2026): productivity (M015771) and real wage
+  // (MOM) as published; productivity year to date from the quarterly levels (calculated).
   J.drawing('l-pw-chart', () => {
     const L = LAB(), h = HH(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h)) return;
-    const An = (J.state['l-pwF'] || 'Q') === 'A';
-    J.state.annual['l-pw'] = An;
-    { const lg = document.getElementById('l-pw-lg'); if (lg && lg.hidden !== !An) lg.hidden = !An; }   // one series in the quarterly view: no legend
+    J.state.annual['l-pw'] = true;   // annual only (her request 15 Dec 2026)
     const ann = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
     const yoy = (rows, lag) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
-    if (!An) {
-      J.chart('l-pw', { off: 'l-pw-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore productivity growth, quarterly', series: [
-        { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: h.prod_q || [] }] });
-      return;
-    }
     // year to date: the quarters of the latest year so far against the same quarters a year earlier
     const ytd = (q, annRows) => {
       if (!q.length) return null;
