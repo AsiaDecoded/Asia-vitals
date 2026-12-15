@@ -220,6 +220,8 @@ def update(**_):
                 odd.add(ind)
                 continue
             rows.append({"date": f"{y}-01-01", "sector": k, "part": "", "measure": "ret_a", "value": v})
+        recs = _wages(RETA)
+        print("annual retrenchments sample:", [r for r in recs if _norm(r.get("industry")) in ("total", "manufacturing")][-4:], len(recs))
         if not any(r["measure"] == "ret_a" and r["sector"] == "tot" for r in rows):
             errors.append("annual retrenchments: no total row on data.gov.sg")
         if odd:
