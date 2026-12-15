@@ -161,7 +161,7 @@
       return { tr, pts, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
     });
     const all = rows.flatMap((r) => (r.band || []).concat(r.last ? [r.last.v] : [])).concat([0]);
-    const x = d3.scaleLinear().domain(d3.extent(all)).nice(5), W = 200, H = 22, P = 8;
+    const x = d3.scaleLinear().domain(d3.extent(all)).nice(6), W = 300, H = 22, P = 8;
     x.range([P, W - P]);
     const lq = rows.map((r) => r.last && r.last.d).filter(Boolean).sort().pop();
     tbl.querySelectorAll('[data-c="per"]').forEach((c) => { c.textContent = rows[0] && rows[0].pts.length ? `${qlab(rows[0].pts[0].d)} to ${qlab(lq)}` : ''; });
@@ -211,7 +211,7 @@
       svg.appendChild(mk('line', { x1: P, x2: W - P, y1: 0.5, y2: 0.5, stroke: '#495057', 'stroke-width': 1 }));
       c.append(svg);
       const lab = document.createElement('div'); lab.style.cssText = `position: relative; width: ${W}px; height: 14px; font-size: 0.6875rem; color: #495057;`;
-      x.ticks(5).forEach((t) => { const s = document.createElement('span'); s.textContent = String(t); s.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(s); });
+      x.ticks(6).forEach((t) => { const s = document.createElement('span'); s.textContent = String(t); s.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(s); });
       c.append(lab);
     });
   });
