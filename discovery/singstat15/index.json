@@ -1,0 +1,6262 @@
+{
+ "17920": {
+  "error": "KeyError('seriesNo')"
+ },
+ "17922": {
+  "error": "KeyError('seriesNo')"
+ },
+ "M015971": {
+  "title": "Compensation Of Employees By Industry At Current Prices, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.7",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.7.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.7.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.8",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.9",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.10",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.10.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.10.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.10.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.11",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.11.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.11.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.11.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.11.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.11.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015972": {
+  "title": "Compensation Of Employees By Industry At Current Prices, Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.7",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.7.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.7.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.8",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.9",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.10",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.10.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.10.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.10.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.11",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.11.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.11.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.11.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.11.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.11.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M016011": {
+  "title": "Compensation Of Employees By Industry At Current Prices, Annual",
+  "frequency": "Annual",
+  "start": "1980",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Other Goods Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Wholesale & Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.5.1",
+    "Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.5.2",
+    "Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.7",
+    "Accommodation & Food Services",
+    "Million Dollars"
+   ],
+   [
+    "1.7.1",
+    "Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "1.7.2",
+    "Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "1.8",
+    "Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.9",
+    "Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.10",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.10.1",
+    "Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "1.10.2",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.10.3",
+    "Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "1.11",
+    "Other Services Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.11.1",
+    "Public Administration & Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.11.2",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.11.3",
+    "Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "1.11.4",
+    "Arts, Entertainment & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "1.11.5",
+    "Other Services - Others",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M016081": {
+  "title": "Personal Disposable Income At Current Prices, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Personal Disposable Income (Nominal)",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Personal Saving",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Personal Saving Rate",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M016082": {
+  "title": "Personal Disposable Income At Current Prices, Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Personal Disposable Income (Nominal)",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Personal Saving",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Personal Saving Rate",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M016281": {
+  "title": "Personal Disposable Income At Constant Prices, Quarterly",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Personal Disposable Income (Real)",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M016282": {
+  "title": "Personal Disposable Income At Constant Prices, Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Personal Disposable Income (Real)",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M130581": {
+  "title": "Government Operating Expenditure By Sector, Annual",
+  "frequency": "Annual",
+  "start": "1997",
+  "end": "2026",
+  "updated": "20/03/2026",
+  "rows": [
+   [
+    "1",
+    "Total Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Social Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Health",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "National Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Sustainability And The Environment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Culture, Community And Youth",
+    "Million Dollars"
+   ],
+   [
+    "1.1.6",
+    "Social And Family Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.7",
+    "Digital Development And Information",
+    "Million Dollars"
+   ],
+   [
+    "1.1.8",
+    "Manpower (Financial Security)",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Security And External Relations",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Home Affairs",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Foreign Affairs",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Economic Development",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Trade And Industry",
+    "Million Dollars"
+   ],
+   [
+    "1.3.3",
+    "Manpower (Excluding Financial Security)",
+    "Million Dollars"
+   ],
+   [
+    "1.3.4",
+    "Digital Development And Information",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Government Administration",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1",
+    "Finance",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2",
+    "Law",
+    "Million Dollars"
+   ],
+   [
+    "1.4.3",
+    "Organs Of State",
+    "Million Dollars"
+   ],
+   [
+    "1.4.4",
+    "Prime Minister's Office",
+    "Million Dollars"
+   ],
+   [
+    "1.4.5",
+    "Digital Development And Information",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M130631": {
+  "title": "Government Operating Expenditure By Sector, Quarterly",
+  "frequency": "Quarterly",
+  "start": "2006 2Q",
+  "end": "2026 2Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Government Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Social Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Education",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Health",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "National Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Sustainability And The Environment",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Culture, Community And Youth",
+    "Million Dollars"
+   ],
+   [
+    "1.1.6",
+    "Social And Family Development",
+    "Million Dollars"
+   ],
+   [
+    "1.1.7",
+    "Digital Development And Information",
+    "Million Dollars"
+   ],
+   [
+    "1.1.8",
+    "Manpower (Financial Security)",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Security And External Relations",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Defence",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Home Affairs",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Foreign Affairs",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Economic Development",
+    "Million Dollars"
+   ],
+   [
+    "1.3.1",
+    "Transport",
+    "Million Dollars"
+   ],
+   [
+    "1.3.2",
+    "Trade And Industry",
+    "Million Dollars"
+   ],
+   [
+    "1.3.3",
+    "Manpower (Excluding Financial Security)",
+    "Million Dollars"
+   ],
+   [
+    "1.3.4",
+    "Digital Development And Information",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Government Administration",
+    "Million Dollars"
+   ],
+   [
+    "1.4.1",
+    "Finance",
+    "Million Dollars"
+   ],
+   [
+    "1.4.2",
+    "Law",
+    "Million Dollars"
+   ],
+   [
+    "1.4.3",
+    "Organs Of State",
+    "Million Dollars"
+   ],
+   [
+    "1.4.4",
+    "Prime Minister's Office",
+    "Million Dollars"
+   ],
+   [
+    "1.4.5",
+    "Digital Development And Information",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M182581": {
+  "title": "Changes In Average Monthly Nominal Earnings Per Employee, (Compared To The Same Period A Year Ago), Annual",
+  "frequency": "Annual",
+  "start": "2001",
+  "end": "2025",
+  "updated": "04/03/2026",
+  "rows": [
+   [
+    "1",
+    "Overall Economy",
+    "Index"
+   ]
+  ]
+ },
+ "M182941": {
+  "title": "Average Monthly Nominal Earnings Per Employee, Annual",
+  "frequency": "Annual",
+  "start": "2001",
+  "end": "2025",
+  "updated": "04/03/2026",
+  "rows": [
+   [
+    "1",
+    "Overall Economy",
+    "Dollar"
+   ]
+  ]
+ },
+ "M601501": {
+  "title": "Details Of Operating Expenditure For All Services Industries, Annual",
+  "frequency": "Annual",
+  "start": "2010",
+  "end": "2024",
+  "updated": "04/03/2026",
+  "rows": [
+   [
+    "1",
+    "Total Services Sector, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "1.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "1.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "1.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "1.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "1.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "1.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "1.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "1.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "1.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "1.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "1.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Wholesale Trade - SSIC 46, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "2.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "2.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "2.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "2.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "2.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "2.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "2.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "2.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "2.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "2.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "2.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "2.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "2.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "2.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "2.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Retail Trade - SSIC 47, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "3.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "3.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "3.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "3.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "3.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "3.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "3.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "3.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "3.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "3.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "3.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "3.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "3.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "3.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "3.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "3.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "3.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "3.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "4",
+    "Transportation & Storage - SSIC 49-53, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "4.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "4.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "4.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "4.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "4.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "4.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "4.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "4.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "4.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "4.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "4.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "4.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "4.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "4.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "4.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "4.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "4.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "4.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "5",
+    "Accommodations Services - SSIC 55, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "5.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "5.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "5.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "5.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "5.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "5.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "5.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "5.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "5.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "5.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "5.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "5.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "5.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "5.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "5.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "5.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "5.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "5.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "6",
+    "Food & Beverage Services - SSIC 56, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "6.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "6.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "6.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "6.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "6.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "6.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "6.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "6.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "6.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "6.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "6.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "6.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "6.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "6.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "6.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "6.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "6.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "6.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "7",
+    "Information & Communications - SSIC 58-63, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "7.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "7.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "7.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "7.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "7.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "7.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "7.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "7.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "7.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "7.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "7.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "7.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "7.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "7.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "7.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "7.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "7.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "7.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "8",
+    "Finance & Insurance SSIC 64-66, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "8.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "8.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "8.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "8.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "8.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "8.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "8.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "8.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "8.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "8.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "8.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "8.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "8.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "8.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "8.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "8.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "8.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "8.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "9",
+    "Real Estate, Professional And Administrative & Support Services SSIC 68-82, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "9.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "9.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "9.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "9.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "9.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "9.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "9.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "9.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "9.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "9.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "9.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "9.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "9.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "9.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "9.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "9.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "9.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "9.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "10",
+    "Recreation, Community & Personal Services - SSIC 85-96, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "10.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "10.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "10.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "10.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "10.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "10.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "10.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "10.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "10.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "10.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "10.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "10.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "10.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "10.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "10.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "10.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "10.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "10.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ],
+   [
+    "11",
+    "Health Services - SSIC 86, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "11.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "11.2",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "11.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "11.4",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "11.5",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "11.6",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "11.7",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "11.8",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "11.9",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "11.10",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "11.11",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "11.12",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "11.13",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "11.14",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "11.15",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "11.16",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "11.17",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "11.18",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M601631": {
+  "title": "Top 3 Operating Expenditure Items By Industry Group In All Services Industries, Annual",
+  "frequency": "Annual",
+  "start": "2018",
+  "end": "2024",
+  "updated": "04/03/2026",
+  "rows": [
+   [
+    "1",
+    "SSIC 46 - Total Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "SSIC 462/463 - Agricultural Materials",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "SSIC 464 - Household Goods",
+    "Million Dollars"
+   ],
+   [
+    "3.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "3.2",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "3.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "4",
+    "SSIC 4661/4664 - Fuels & Chemicals",
+    "Million Dollars"
+   ],
+   [
+    "4.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "4.2",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "4.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "5",
+    "SSIC 4651/4652/4653/4654/4659 - Machinery & Equipment",
+    "Million Dollars"
+   ],
+   [
+    "5.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "5.2",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "5.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "6",
+    "SSIC 4655/4656 - Transport Equipment",
+    "Million Dollars"
+   ],
+   [
+    "6.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "6.2",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "6.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "7",
+    "SSIC 461/4662/4663/4665/4666/469 - Others",
+    "Million Dollars"
+   ],
+   [
+    "7.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "7.2",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "7.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "8",
+    "SSIC 47 - Total Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "8.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "8.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "8.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "9",
+    "SSIC 471 - General Merchandise",
+    "Million Dollars"
+   ],
+   [
+    "9.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "9.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "9.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "10",
+    "SSIC 473 - Transport Equipment",
+    "Million Dollars"
+   ],
+   [
+    "10.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "10.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "10.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "11",
+    "SSIC 476/4771/4772/4773/4775 - Personal Goods",
+    "Million Dollars"
+   ],
+   [
+    "11.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "11.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "11.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "12",
+    "SSIC 474/4751/4753 - Household Equipment",
+    "Million Dollars"
+   ],
+   [
+    "12.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "12.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "12.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "13",
+    "SSIC 472/4752/4774/4776/4777 - Others",
+    "Million Dollars"
+   ],
+   [
+    "13.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "13.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "13.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "14",
+    "SSIC 49-53 - Total Transportation & Storage",
+    "Million Dollars"
+   ],
+   [
+    "14.1",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "14.2",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "14.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "15",
+    "SSIC 49/5221 - Land Transport And Supporting Services To Land Transport",
+    "Million Dollars"
+   ],
+   [
+    "15.1",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "15.2",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "15.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "16",
+    "SSIC 50/5222/5225 - Water Transport And Supporting Services To Water Transport",
+    "Million Dollars"
+   ],
+   [
+    "16.1",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "16.2",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "16.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "17",
+    "SSIC 51/5223 - Air Transport And Supporting Services To Air Transport",
+    "Million Dollars"
+   ],
+   [
+    "17.1",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "17.2",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "17.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "18",
+    "SSIC 521 - Warehousing & Storage",
+    "Million Dollars"
+   ],
+   [
+    "18.1",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "18.2",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "18.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "19",
+    "SSIC 5224/5229 - Others",
+    "Million Dollars"
+   ],
+   [
+    "19.1",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "19.2",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "19.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "20",
+    "SSIC 53 - Post & Courier",
+    "Million Dollars"
+   ],
+   [
+    "20.1",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "20.2",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "20.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "21",
+    "SSIC 55 - Total Accommodation Services",
+    "Million Dollars"
+   ],
+   [
+    "21.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "21.2",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "21.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "22",
+    "SSIC 55101 - Hotels",
+    "Million Dollars"
+   ],
+   [
+    "22.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "22.2",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "22.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "23",
+    "SSIC 55109/55900 - Other Accommodation",
+    "Million Dollars"
+   ],
+   [
+    "23.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "23.2",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "23.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "24",
+    "SSIC 56 - Total Food & Beverage Services",
+    "Million Dollars"
+   ],
+   [
+    "24.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "24.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "24.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "25",
+    "SSIC 56111 - Restaurants",
+    "Million Dollars"
+   ],
+   [
+    "25.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "25.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "25.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "26",
+    "SSIC 56112/56123 - Cafes & Food And Drinks Kiosks",
+    "Million Dollars"
+   ],
+   [
+    "26.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "26.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "26.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "27",
+    "SSIC 56121 - Fast Food Outlets",
+    "Million Dollars"
+   ],
+   [
+    "27.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "27.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "27.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "28",
+    "SSIC 56200 - Food Caterers",
+    "Million Dollars"
+   ],
+   [
+    "28.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "28.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "28.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "29",
+    "SSIC 56122/56130 - Operators Of Food Courts, Hawker Centres, Coffees Shops And Canteens (With Mainly Food And Beverage Income) & Pubs",
+    "Million Dollars"
+   ],
+   [
+    "29.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "29.2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "29.3",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "30",
+    "SSIC 58-63 - Total Information & Communications",
+    "Million Dollars"
+   ],
+   [
+    "30.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "30.2",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "30.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "31",
+    "SSIC 58-60 - Publishing, Broadcasting And Content Production",
+    "Million Dollars"
+   ],
+   [
+    "31.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "31.2",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "31.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "32",
+    "SSIC 61-63 - Telecommunications And Information Technology Services",
+    "Million Dollars"
+   ],
+   [
+    "32.1",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "32.2",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "32.3",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "33",
+    "SSIC 64-66 - Total Finance & Insurance",
+    "Million Dollars"
+   ],
+   [
+    "33.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "33.2",
+    "Administrative & Management Fees",
+    "Million Dollars"
+   ],
+   [
+    "33.3",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "34",
+    "SSIC 68-82 - Total Real Estate, Professional And Administrative & Support Services",
+    "Million Dollars"
+   ],
+   [
+    "34.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "34.2",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "34.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "35",
+    "SSIC 68 - Real Estate",
+    "Million Dollars"
+   ],
+   [
+    "35.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "35.2",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "35.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "36",
+    "SSIC 69/70 - Legal & Accounting / Head Offices & Management Consultancy",
+    "Million Dollars"
+   ],
+   [
+    "36.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "36.2",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "36.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "37",
+    "SSIC 71-75 - Architectural & Engineering Activities, Technical Testing & Analysis / Advertising & Market Research / Other Professional, Scientific & Technical Services / Veterinary Services",
+    "Million Dollars"
+   ],
+   [
+    "37.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "37.2",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "37.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "38",
+    "SSIC 77-82 - Administrative & Support Services Activities",
+    "Million Dollars"
+   ],
+   [
+    "38.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "38.2",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "38.3",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "39",
+    "SSIC 85-96 - Total Recreation, Community & Personal Services",
+    "Million Dollars"
+   ],
+   [
+    "39.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "39.2",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "39.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "40",
+    "SSIC 85 - Education",
+    "Million Dollars"
+   ],
+   [
+    "40.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "40.2",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "40.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "41",
+    "SSIC 86-88 - Health & Social Services",
+    "Million Dollars"
+   ],
+   [
+    "41.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "41.2",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "41.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "42",
+    "SSIC 90-93 - Arts, Sports & Recreation",
+    "Million Dollars"
+   ],
+   [
+    "42.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "42.2",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "42.3",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "43",
+    "SSIC 94-96 - Other Service Activities",
+    "Million Dollars"
+   ],
+   [
+    "43.1",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "43.2",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "43.3",
+    "Depreciation",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M602061": {
+  "title": "Details Of Operating Expenditure For The Utilities Sector, Annual",
+  "frequency": "Annual",
+  "start": "2010",
+  "end": "2024",
+  "updated": "19/03/2026",
+  "rows": [
+   [
+    "1",
+    "Total Utilities Sector, Operating Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Remuneration",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Changes In Inventory",
+    "Million Dollars"
+   ],
+   [
+    "4",
+    "Purchases Of Goods & Materials",
+    "Million Dollars"
+   ],
+   [
+    "5",
+    "Depreciation",
+    "Million Dollars"
+   ],
+   [
+    "6",
+    "Freight & Transport Charges",
+    "Million Dollars"
+   ],
+   [
+    "7",
+    "Renting Of Office, Shops & Other Premises",
+    "Million Dollars"
+   ],
+   [
+    "8",
+    "Professional Services",
+    "Million Dollars"
+   ],
+   [
+    "9",
+    "Utilities",
+    "Million Dollars"
+   ],
+   [
+    "10",
+    "Communications",
+    "Million Dollars"
+   ],
+   [
+    "11",
+    "Advertising & Entertainment",
+    "Million Dollars"
+   ],
+   [
+    "12",
+    "Administrative & Management Fee",
+    "Million Dollars"
+   ],
+   [
+    "13",
+    "Subcontract Charges/ Work Given Out",
+    "Million Dollars"
+   ],
+   [
+    "14",
+    "Commission & Agency Fees",
+    "Million Dollars"
+   ],
+   [
+    "15",
+    "Royalties",
+    "Million Dollars"
+   ],
+   [
+    "16",
+    "Maintenance & Repairs",
+    "Million Dollars"
+   ],
+   [
+    "17",
+    "Fuels",
+    "Million Dollars"
+   ],
+   [
+    "18",
+    "Financial Services",
+    "Million Dollars"
+   ],
+   [
+    "19",
+    "Others (Including Taxes Less Subsidies On Production)",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M602091": {
+  "title": "Ratio Of Top 3 Operating Expenditure Items For Selected Services Industries, Annual",
+  "frequency": "Annual",
+  "start": "2018",
+  "end": "2024",
+  "updated": "09/07/2026",
+  "rows": [
+   [
+    "1",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 46 - Wholesale Trade",
+    "Percent"
+   ],
+   [
+    "1.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "1.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "1.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "2",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 462/463 - Agricultural Materials",
+    "Percent"
+   ],
+   [
+    "2.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "2.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "2.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "3",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 464 - Household Goods",
+    "Percent"
+   ],
+   [
+    "3.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "3.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "3.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "4",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4661 - Petroleum & Petroleum Products",
+    "Percent"
+   ],
+   [
+    "4.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "4.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "4.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "5",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4664 - Chemicals & Chemical Products",
+    "Percent"
+   ],
+   [
+    "5.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "5.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "6",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 46521/46522 - Electronic Components",
+    "Percent"
+   ],
+   [
+    "6.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "6.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "7",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Percent"
+   ],
+   [
+    "7.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "7.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "7.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "8",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 46523/46591 - Telecommunications & Computers",
+    "Percent"
+   ],
+   [
+    "8.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "8.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "9",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Percent"
+   ],
+   [
+    "9.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "9.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "9.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "10",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4655/4656 - Transport Equipment",
+    "Percent"
+   ],
+   [
+    "10.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "10.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "10.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "11",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 461/4659/4665/4666/469 Excl 46591 - Others & General Merchandise",
+    "Percent"
+   ],
+   [
+    "11.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "11.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "12",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 47 - Retail Trade",
+    "Percent"
+   ],
+   [
+    "12.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "12.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "12.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "13",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 47103 - Department Stores",
+    "Percent"
+   ],
+   [
+    "14",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Percent"
+   ],
+   [
+    "14.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "14.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "14.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "15",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 472 - Food & Alcohol",
+    "Percent"
+   ],
+   [
+    "15.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "15.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "15.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "16",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Percent"
+   ],
+   [
+    "17",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Percent"
+   ],
+   [
+    "17.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "17.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "18",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4771 - Wearing Apparel & Footwear",
+    "Percent"
+   ],
+   [
+    "18.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "18.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "18.3",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "18.4",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "19",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4751/4753 - Furniture & Household Equipment",
+    "Percent"
+   ],
+   [
+    "19.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "19.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "19.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "20",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Percent"
+   ],
+   [
+    "20.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "20.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "20.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "21",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4773 - Watches & Jewellery",
+    "Percent"
+   ],
+   [
+    "21.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "21.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "22",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4741 - Computer & Telecommunications Equipment",
+    "Percent"
+   ],
+   [
+    "23",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 4761/4775 - Optical Goods & Books",
+    "Percent"
+   ],
+   [
+    "23.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "23.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "23.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "24",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 56 - Food & Beverage Services",
+    "Percent"
+   ],
+   [
+    "24.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "24.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "24.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "25",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 56111 - Restaurants",
+    "Percent"
+   ],
+   [
+    "25.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "25.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "26",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 56112 - Cafes",
+    "Percent"
+   ],
+   [
+    "26.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "26.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "27",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 56121 - Fast Food Outlets",
+    "Percent"
+   ],
+   [
+    "27.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "27.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "28",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Percent"
+   ],
+   [
+    "28.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "28.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "29",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 56200 - Food Caterers",
+    "Percent"
+   ],
+   [
+    "29.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "29.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "30",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 85-96 - Recreation, Community & Personal Services",
+    "Percent"
+   ],
+   [
+    "30.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "30.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "30.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "31",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 85501/85502/85503/85504/85505/85506 - Training Courses For Services, Construction & Manufacturing",
+    "Percent"
+   ],
+   [
+    "32",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 85507 - Training Courses For Sports & Games",
+    "Percent"
+   ],
+   [
+    "33",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 85508 - Training Courses For Music, Dancing, Art, Speech & Drama",
+    "Percent"
+   ],
+   [
+    "34",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 85509 - Other Training Courses For Others",
+    "Percent"
+   ],
+   [
+    "35",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 951/9521 - Repair Of Digital & Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Percent"
+   ],
+   [
+    "36",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Percent"
+   ],
+   [
+    "37",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Percent"
+   ],
+   [
+    "38",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 95302 - Car Washing & Related Services",
+    "Percent"
+   ],
+   [
+    "39",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 9601 - Laundry & Dry-Cleaning",
+    "Percent"
+   ],
+   [
+    "40",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Percent"
+   ],
+   [
+    "41",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 9603 - Funeral & Related Services",
+    "Percent"
+   ],
+   [
+    "42",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 9604 - Wedding & Related Services",
+    "Percent"
+   ],
+   [
+    "43",
+    "% Of Purchase Of Goods & Materials In Operating Expenditure, SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Percent"
+   ],
+   [
+    "44",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 46 - Wholesale Trade",
+    "Percent"
+   ],
+   [
+    "44.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "44.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "44.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "45",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 462/463 - Agricultural Materials",
+    "Percent"
+   ],
+   [
+    "45.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "45.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "45.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "46",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 464 - Household Goods",
+    "Percent"
+   ],
+   [
+    "46.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "46.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "46.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "47",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4661 - Petroleum & Petroleum Products",
+    "Percent"
+   ],
+   [
+    "47.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "47.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "47.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "48",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4664 - Chemicals & Chemical Products",
+    "Percent"
+   ],
+   [
+    "48.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "48.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "49",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 46521/46522 - Electronic Components",
+    "Percent"
+   ],
+   [
+    "49.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "49.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "50",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Percent"
+   ],
+   [
+    "50.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "50.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "50.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "51",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 46523/46591 - Telecommunications & Computers",
+    "Percent"
+   ],
+   [
+    "51.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "51.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "52",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Percent"
+   ],
+   [
+    "52.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "52.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "52.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "53",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4655/4656 - Transport Equipment",
+    "Percent"
+   ],
+   [
+    "53.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "53.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "53.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "54",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 461/4659/4665/4666/469 Excl 46591 - Others & General Merchandise",
+    "Percent"
+   ],
+   [
+    "54.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "54.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "55",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 47 - Retail Trade",
+    "Percent"
+   ],
+   [
+    "55.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "55.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "55.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "56",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 47103 - Department Stores",
+    "Percent"
+   ],
+   [
+    "57",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Percent"
+   ],
+   [
+    "57.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "57.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "57.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "58",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 472 - Food & Alcohol",
+    "Percent"
+   ],
+   [
+    "58.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "58.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "58.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "59",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Percent"
+   ],
+   [
+    "60",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Percent"
+   ],
+   [
+    "60.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "60.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "61",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4771 - Wearing Apparel & Footwear",
+    "Percent"
+   ],
+   [
+    "61.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "61.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "61.3",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "61.4",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "62",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4751/4753 - Furniture & Household Equipment",
+    "Percent"
+   ],
+   [
+    "62.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "62.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "62.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "63",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Percent"
+   ],
+   [
+    "63.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "63.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "63.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "64",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4773 - Watches & Jewellery",
+    "Percent"
+   ],
+   [
+    "64.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "64.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "65",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4741 - Computer & Telecommunications Equipment",
+    "Percent"
+   ],
+   [
+    "66",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 4761/4775 - Optical Goods & Books",
+    "Percent"
+   ],
+   [
+    "66.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "66.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "66.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "67",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 56 - Food & Beverage Services",
+    "Percent"
+   ],
+   [
+    "67.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "67.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "67.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "68",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 56111 - Restaurants",
+    "Percent"
+   ],
+   [
+    "68.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "68.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "69",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 56112 - Cafes",
+    "Percent"
+   ],
+   [
+    "69.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "69.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "70",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 56121 - Fast Food Outlets",
+    "Percent"
+   ],
+   [
+    "70.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "70.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "71",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Percent"
+   ],
+   [
+    "71.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "71.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "72",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 56200 - Food Caterers",
+    "Percent"
+   ],
+   [
+    "72.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "72.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "73",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 85-96 - Recreation, Community & Personal Services",
+    "Percent"
+   ],
+   [
+    "73.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "73.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "73.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "74",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 85501/85502/85503/85504/85505/85506 - Training Courses For Services, Construction & Manufacturing",
+    "Percent"
+   ],
+   [
+    "75",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 85507 - Training Courses For Sports & Games",
+    "Percent"
+   ],
+   [
+    "76",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 85508 - Training Courses For Music, Dancing, Art, Speech & Drama",
+    "Percent"
+   ],
+   [
+    "77",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 85509 - Other Training Courses For Others",
+    "Percent"
+   ],
+   [
+    "78",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 951/9521 - Repair Of Digital & Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Percent"
+   ],
+   [
+    "79",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Percent"
+   ],
+   [
+    "80",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Percent"
+   ],
+   [
+    "81",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 95302 - Car Washing & Related Services",
+    "Percent"
+   ],
+   [
+    "82",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 9601 - Laundry & Dry-Cleaning",
+    "Percent"
+   ],
+   [
+    "83",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Percent"
+   ],
+   [
+    "84",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 9603 - Funeral & Related Services",
+    "Percent"
+   ],
+   [
+    "85",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 9604 - Wedding & Related Services",
+    "Percent"
+   ],
+   [
+    "86",
+    "% Of Purchase Of Goods & Materials In Operating Revenue, SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Percent"
+   ],
+   [
+    "87",
+    "% Of Remuneration In Operating Expenditure, SSIC 46 - Wholesale Trade",
+    "Percent"
+   ],
+   [
+    "87.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "87.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "87.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "88",
+    "% Of Remuneration In Operating Expenditure, SSIC 462/463 - Agricultural Materials",
+    "Percent"
+   ],
+   [
+    "88.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "88.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "88.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "89",
+    "% Of Remuneration In Operating Expenditure, SSIC 464 - Household Goods",
+    "Percent"
+   ],
+   [
+    "89.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "89.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "89.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "90",
+    "% Of Remuneration In Operating Expenditure, SSIC 4661 - Petroleum & Petroleum Products",
+    "Percent"
+   ],
+   [
+    "90.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "90.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "90.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "91",
+    "% Of Remuneration In Operating Expenditure, SSIC 4664 - Chemicals & Chemical Products",
+    "Percent"
+   ],
+   [
+    "91.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "91.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "92",
+    "% Of Remuneration In Operating Expenditure, SSIC 46521/46522 - Electronic Components",
+    "Percent"
+   ],
+   [
+    "92.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "92.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "93",
+    "% Of Remuneration In Operating Expenditure, SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Percent"
+   ],
+   [
+    "93.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "93.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "93.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "94",
+    "% Of Remuneration In Operating Expenditure, SSIC 46523/46591 - Telecommunications & Computers",
+    "Percent"
+   ],
+   [
+    "94.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "94.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "95",
+    "% Of Remuneration In Operating Expenditure, SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Percent"
+   ],
+   [
+    "95.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "95.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "95.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "96",
+    "% Of Remuneration In Operating Expenditure, SSIC 4655/4656 - Transport Equipment",
+    "Percent"
+   ],
+   [
+    "96.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "96.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "96.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "97",
+    "% Of Remuneration In Operating Expenditure, SSIC 461/4659/4665/4666/469 Excl 46591 - Others & General Merchandise",
+    "Percent"
+   ],
+   [
+    "97.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "97.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "98",
+    "% Of Remuneration In Operating Expenditure, SSIC 47 - Retail Trade",
+    "Percent"
+   ],
+   [
+    "98.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "98.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "98.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "99",
+    "% Of Remuneration In Operating Expenditure, SSIC 47103 - Department Stores",
+    "Percent"
+   ],
+   [
+    "100",
+    "% Of Remuneration In Operating Expenditure, SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Percent"
+   ],
+   [
+    "100.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "100.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "100.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "101",
+    "% Of Remuneration In Operating Expenditure, SSIC 472 - Food & Alcohol",
+    "Percent"
+   ],
+   [
+    "101.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "101.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "101.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "102",
+    "% Of Remuneration In Operating Expenditure, SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Percent"
+   ],
+   [
+    "103",
+    "% Of Remuneration In Operating Expenditure, SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Percent"
+   ],
+   [
+    "103.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "103.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "104",
+    "% Of Remuneration In Operating Expenditure, SSIC 4771 - Wearing Apparel & Footwear",
+    "Percent"
+   ],
+   [
+    "104.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "104.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "104.3",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "104.4",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "105",
+    "% Of Remuneration In Operating Expenditure, SSIC 4751/4753 - Furniture & Household Equipment",
+    "Percent"
+   ],
+   [
+    "105.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "105.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "105.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "106",
+    "% Of Remuneration In Operating Expenditure, SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Percent"
+   ],
+   [
+    "106.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "106.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "106.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "107",
+    "% Of Remuneration In Operating Expenditure, SSIC 4773 - Watches & Jewellery",
+    "Percent"
+   ],
+   [
+    "107.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "107.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "108",
+    "% Of Remuneration In Operating Expenditure, SSIC 4741 - Computer & Telecommunications Equipment",
+    "Percent"
+   ],
+   [
+    "109",
+    "% Of Remuneration In Operating Expenditure, SSIC 4761/4775 - Optical Goods & Books",
+    "Percent"
+   ],
+   [
+    "109.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "109.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "109.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "110",
+    "% Of Remuneration In Operating Expenditure, SSIC 56 - Food & Beverage Services",
+    "Percent"
+   ],
+   [
+    "110.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "110.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "110.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "111",
+    "% Of Remuneration In Operating Expenditure, SSIC 56111 - Restaurants",
+    "Percent"
+   ],
+   [
+    "111.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "111.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "112",
+    "% Of Remuneration In Operating Expenditure, SSIC 56112 - Cafes",
+    "Percent"
+   ],
+   [
+    "112.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "112.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "113",
+    "% Of Remuneration In Operating Expenditure, SSIC 56121 - Fast Food Outlets",
+    "Percent"
+   ],
+   [
+    "113.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "113.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "114",
+    "% Of Remuneration In Operating Expenditure, SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Percent"
+   ],
+   [
+    "114.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "114.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "115",
+    "% Of Remuneration In Operating Expenditure, SSIC 56200 - Food Caterers",
+    "Percent"
+   ],
+   [
+    "115.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "115.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "116",
+    "% Of Remuneration In Operating Expenditure, SSIC 85-96 - Recreation, Community & Personal Services",
+    "Percent"
+   ],
+   [
+    "116.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "116.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "116.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "117",
+    "% Of Remuneration In Operating Expenditure, SSIC 85501/85502/85503/85504/85505/85506 - Training Courses For Services, Construction & Manufacturing",
+    "Percent"
+   ],
+   [
+    "118",
+    "% Of Remuneration In Operating Expenditure, SSIC 85507 - Training Courses For Sports & Games",
+    "Percent"
+   ],
+   [
+    "119",
+    "% Of Remuneration In Operating Expenditure, SSIC 85508 - Training Courses For Music, Dancing, Art, Speech & Drama",
+    "Percent"
+   ],
+   [
+    "120",
+    "% Of Remuneration In Operating Expenditure, SSIC 85509 - Other Training Courses For Others",
+    "Percent"
+   ],
+   [
+    "121",
+    "% Of Remuneration In Operating Expenditure, SSIC 951/9521 - Repair Of Digital & Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Percent"
+   ],
+   [
+    "122",
+    "% Of Remuneration In Operating Expenditure, SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Percent"
+   ],
+   [
+    "123",
+    "% Of Remuneration In Operating Expenditure, SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Percent"
+   ],
+   [
+    "124",
+    "% Of Remuneration In Operating Expenditure, SSIC 95302 - Car Washing & Related Services",
+    "Percent"
+   ],
+   [
+    "125",
+    "% Of Remuneration In Operating Expenditure, SSIC 9601 - Laundry & Dry-Cleaning",
+    "Percent"
+   ],
+   [
+    "126",
+    "% Of Remuneration In Operating Expenditure, SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Percent"
+   ],
+   [
+    "127",
+    "% Of Remuneration In Operating Expenditure, SSIC 9603 - Funeral & Related Services",
+    "Percent"
+   ],
+   [
+    "128",
+    "% Of Remuneration In Operating Expenditure, SSIC 9604 - Wedding & Related Services",
+    "Percent"
+   ],
+   [
+    "129",
+    "% Of Remuneration In Operating Expenditure, SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Percent"
+   ],
+   [
+    "130",
+    "% Of Remuneration In Operating Revenue, SSIC 46 - Wholesale Trade",
+    "Percent"
+   ],
+   [
+    "130.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "130.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "130.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "131",
+    "% Of Remuneration In Operating Revenue, SSIC 462/463 - Agricultural Materials",
+    "Percent"
+   ],
+   [
+    "131.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "131.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "131.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "132",
+    "% Of Remuneration In Operating Revenue, SSIC 464 - Household Goods",
+    "Percent"
+   ],
+   [
+    "132.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "132.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "132.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "133",
+    "% Of Remuneration In Operating Revenue, SSIC 4661 - Petroleum & Petroleum Products",
+    "Percent"
+   ],
+   [
+    "133.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "133.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "133.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "134",
+    "% Of Remuneration In Operating Revenue, SSIC 4664 - Chemicals & Chemical Products",
+    "Percent"
+   ],
+   [
+    "134.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "134.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "135",
+    "% Of Remuneration In Operating Revenue, SSIC 46521/46522 - Electronic Components",
+    "Percent"
+   ],
+   [
+    "135.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "135.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "136",
+    "% Of Remuneration In Operating Revenue, SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Percent"
+   ],
+   [
+    "136.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "136.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "136.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "137",
+    "% Of Remuneration In Operating Revenue, SSIC 46523/46591 - Telecommunications & Computers",
+    "Percent"
+   ],
+   [
+    "137.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "137.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "138",
+    "% Of Remuneration In Operating Revenue, SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Percent"
+   ],
+   [
+    "138.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "138.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "138.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "139",
+    "% Of Remuneration In Operating Revenue, SSIC 4655/4656 - Transport Equipment",
+    "Percent"
+   ],
+   [
+    "139.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "139.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "139.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "140",
+    "% Of Remuneration In Operating Revenue, SSIC 461/4659/4665/4666/469 Excl 46591 - Others & General Merchandise",
+    "Percent"
+   ],
+   [
+    "140.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "140.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "141",
+    "% Of Remuneration In Operating Revenue, SSIC 47 - Retail Trade",
+    "Percent"
+   ],
+   [
+    "141.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "141.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "141.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "142",
+    "% Of Remuneration In Operating Revenue, SSIC 47103 - Department Stores",
+    "Percent"
+   ],
+   [
+    "143",
+    "% Of Remuneration In Operating Revenue, SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Percent"
+   ],
+   [
+    "143.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "143.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "143.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "144",
+    "% Of Remuneration In Operating Revenue, SSIC 472 - Food & Alcohol",
+    "Percent"
+   ],
+   [
+    "144.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "144.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "144.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "145",
+    "% Of Remuneration In Operating Revenue, SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Percent"
+   ],
+   [
+    "146",
+    "% Of Remuneration In Operating Revenue, SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Percent"
+   ],
+   [
+    "146.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "146.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "147",
+    "% Of Remuneration In Operating Revenue, SSIC 4771 - Wearing Apparel & Footwear",
+    "Percent"
+   ],
+   [
+    "147.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "147.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "147.3",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "147.4",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "148",
+    "% Of Remuneration In Operating Revenue, SSIC 4751/4753 - Furniture & Household Equipment",
+    "Percent"
+   ],
+   [
+    "148.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "148.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "148.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "149",
+    "% Of Remuneration In Operating Revenue, SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Percent"
+   ],
+   [
+    "149.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "149.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "149.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "151",
+    "% Of Remuneration In Operating Revenue, SSIC 4773 - Watches & Jewellery",
+    "Percent"
+   ],
+   [
+    "151.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "151.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "152",
+    "% Of Remuneration In Operating Revenue, SSIC 4741 - Computer & Telecommunications Equipment",
+    "Percent"
+   ],
+   [
+    "153",
+    "% Of Remuneration In Operating Revenue, SSIC 4761/4775 - Optical Goods & Books",
+    "Percent"
+   ],
+   [
+    "153.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "153.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "153.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "154",
+    "% Of Remuneration In Operating Revenue, SSIC 56 - Food & Beverage Services",
+    "Percent"
+   ],
+   [
+    "154.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "154.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "154.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "155",
+    "% Of Remuneration In Operating Revenue, SSIC 56111 - Restaurants",
+    "Percent"
+   ],
+   [
+    "155.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "155.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "156",
+    "% Of Remuneration In Operating Revenue, SSIC 56112 - Cafes",
+    "Percent"
+   ],
+   [
+    "156.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "156.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "157",
+    "% Of Remuneration In Operating Revenue, SSIC 56121 - Fast Food Outlets",
+    "Percent"
+   ],
+   [
+    "157.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "157.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "158",
+    "% Of Remuneration In Operating Revenue, SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Percent"
+   ],
+   [
+    "158.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "158.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "159",
+    "% Of Remuneration In Operating Revenue, SSIC 56200 - Food Caterers",
+    "Percent"
+   ],
+   [
+    "159.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "159.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "160",
+    "% Of Remuneration In Operating Revenue, SSIC 85-96 - Recreation, Community & Personal Services",
+    "Percent"
+   ],
+   [
+    "160.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "160.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "160.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "161",
+    "% Of Remuneration In Operating Revenue, SSIC 85501/85502/85503/85504/85505/85506 - Training Courses For Services, Construction & Manufacturing",
+    "Percent"
+   ],
+   [
+    "162",
+    "% Of Remuneration In Operating Revenue, SSIC 85507 - Training Courses For Sports & Games",
+    "Percent"
+   ],
+   [
+    "163",
+    "% Of Remuneration In Operating Revenue, SSIC 85508 - Training Courses For Music, Dancing, Art, Speech & Drama",
+    "Percent"
+   ],
+   [
+    "164",
+    "% Of Remuneration In Operating Revenue, SSIC 85509 - Other Training Courses For Others",
+    "Percent"
+   ],
+   [
+    "165",
+    "% Of Remuneration In Operating Revenue, SSIC 951/9521 - Repair Of Digital & Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Percent"
+   ],
+   [
+    "166",
+    "% Of Remuneration In Operating Revenue, SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Percent"
+   ],
+   [
+    "167",
+    "% Of Remuneration In Operating Revenue, SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Percent"
+   ],
+   [
+    "168",
+    "% Of Remuneration In Operating Revenue, SSIC 95302 - Car Washing & Related Services",
+    "Percent"
+   ],
+   [
+    "169",
+    "% Of Remuneration In Operating Revenue, SSIC 9601 - Laundry & Dry-Cleaning",
+    "Percent"
+   ],
+   [
+    "170",
+    "% Of Remuneration In Operating Revenue, SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Percent"
+   ],
+   [
+    "171",
+    "% Of Remuneration In Operating Revenue, SSIC 9603 - Funeral & Related Services",
+    "Percent"
+   ],
+   [
+    "172",
+    "% Of Remuneration In Operating Revenue, SSIC 9604 - Wedding & Related Services",
+    "Percent"
+   ],
+   [
+    "173",
+    "% Of Remuneration In Operating Revenue, SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Percent"
+   ],
+   [
+    "174",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 47 - Retail Trade",
+    "Percent"
+   ],
+   [
+    "174.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "174.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "174.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "175",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 47103 - Department Stores",
+    "Percent"
+   ],
+   [
+    "176",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Percent"
+   ],
+   [
+    "176.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "176.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "176.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "177",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 472 - Food & Alcohol",
+    "Percent"
+   ],
+   [
+    "177.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "177.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "177.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "178",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Percent"
+   ],
+   [
+    "179",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Percent"
+   ],
+   [
+    "179.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "179.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "180",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 4771 - Wearing Apparel & Footwear",
+    "Percent"
+   ],
+   [
+    "180.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "180.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "180.3",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "180.4",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "181",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 4751/4753 - Furniture & Household Equipment",
+    "Percent"
+   ],
+   [
+    "181.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "181.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "181.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "182",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Percent"
+   ],
+   [
+    "182.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "182.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "182.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "183",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 4773 - Watches & Jewellery",
+    "Percent"
+   ],
+   [
+    "183.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "183.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "184",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 4741 - Computer & Telecommunications Equipment",
+    "Percent"
+   ],
+   [
+    "185",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 4761/4775 - Optical Goods & Books",
+    "Percent"
+   ],
+   [
+    "185.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "185.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "185.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "186",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 56 - Food & Beverage Services",
+    "Percent"
+   ],
+   [
+    "186.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "186.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "186.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "187",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 56111 - Restaurants",
+    "Percent"
+   ],
+   [
+    "187.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "187.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "188",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 56112 - Cafes",
+    "Percent"
+   ],
+   [
+    "188.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "188.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "189",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 56121 - Fast Food Outlets",
+    "Percent"
+   ],
+   [
+    "189.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "189.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "190",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Percent"
+   ],
+   [
+    "190.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "190.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "191",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Expenditure, SSIC 56200 - Food Caterers",
+    "Percent"
+   ],
+   [
+    "191.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "191.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "192",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 47 - Retail Trade",
+    "Percent"
+   ],
+   [
+    "192.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "192.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "192.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "193",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 47103 - Department Stores",
+    "Percent"
+   ],
+   [
+    "194",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 47101/47102 - Supermarkets & Hypermarkets And Minimarts & Convenience Stores",
+    "Percent"
+   ],
+   [
+    "194.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "194.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "194.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "195",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 472 - Food & Alcohol",
+    "Percent"
+   ],
+   [
+    "195.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "195.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "195.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "196",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 4731 - Motor Vehicles, Parts & Accessories",
+    "Percent"
+   ],
+   [
+    "197",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 4772 - Cosmetics, Toiletries & Medical Goods",
+    "Percent"
+   ],
+   [
+    "197.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "197.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "198",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 4771 - Wearing Apparel & Footwear",
+    "Percent"
+   ],
+   [
+    "198.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "198.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "198.3",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "198.4",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "199",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 4751/4753 - Furniture & Household Equipment",
+    "Percent"
+   ],
+   [
+    "199.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "199.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "199.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "200",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 4762/4763/4764/4765 - Recreational Goods",
+    "Percent"
+   ],
+   [
+    "200.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "200.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "200.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "201",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 4773 - Watches & Jewellery",
+    "Percent"
+   ],
+   [
+    "201.1",
+    "10,000000 & Below",
+    "Percent"
+   ],
+   [
+    "201.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "202",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 4741 - Computer & Telecommunications Equipment",
+    "Percent"
+   ],
+   [
+    "203",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 4761/4775 - Optical Goods & Books",
+    "Percent"
+   ],
+   [
+    "203.1",
+    "1,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "203.2",
+    "1,000,001 To 10,000,000",
+    "Percent"
+   ],
+   [
+    "203.3",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "204",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 56 - Food & Beverage Services",
+    "Percent"
+   ],
+   [
+    "204.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "204.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "204.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "205",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 56111 - Restaurants",
+    "Percent"
+   ],
+   [
+    "205.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "205.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "206",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 56112 - Cafes",
+    "Percent"
+   ],
+   [
+    "206.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "206.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "207",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 56121 - Fast Food Outlets",
+    "Percent"
+   ],
+   [
+    "207.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "207.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "208",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 56123 - Food & Drink Kiosks Mainly For Takeaway And Delivery",
+    "Percent"
+   ],
+   [
+    "208.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "208.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "209",
+    "% Of Rental Of Office, Shops & Other Premises In Operating Revenue, SSIC 56200 - Food Caterers",
+    "Percent"
+   ],
+   [
+    "209.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "209.2",
+    "Above 10,000,000",
+    "Percent"
+   ],
+   [
+    "210",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 46 - Wholesale Trade",
+    "Percent"
+   ],
+   [
+    "210.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "210.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "210.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "211",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 462/463 - Agricultural Materials",
+    "Percent"
+   ],
+   [
+    "211.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "211.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "211.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "212",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 464 - Household Goods",
+    "Percent"
+   ],
+   [
+    "212.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "212.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "212.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "213",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 4661 - Petroleum & Petroleum Products",
+    "Percent"
+   ],
+   [
+    "213.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "213.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "213.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "214",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 4664 - Chemicals & Chemical Products",
+    "Percent"
+   ],
+   [
+    "214.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "214.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "215",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 46521/46522 - Electronic Components",
+    "Percent"
+   ],
+   [
+    "215.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "215.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "216",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Percent"
+   ],
+   [
+    "216.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "216.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "216.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "217",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 46523/46591 - Telecommunications & Computers",
+    "Percent"
+   ],
+   [
+    "217.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "217.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "218",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Percent"
+   ],
+   [
+    "218.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "218.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "218.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "219",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 4655/4656 - Transport Equipment",
+    "Percent"
+   ],
+   [
+    "219.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "219.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "219.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "220",
+    "% Of Freight & Transport Charges In Operating Expenditure, SSIC 461/4659/4665/4666/469 Excl 46591 - Others & General Merchandise",
+    "Percent"
+   ],
+   [
+    "220.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "220.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "221",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 46 - Wholesale Trade",
+    "Percent"
+   ],
+   [
+    "221.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "221.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "221.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "222",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 462/463 - Agricultural Materials",
+    "Percent"
+   ],
+   [
+    "222.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "222.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "222.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "223",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 464 - Household Goods",
+    "Percent"
+   ],
+   [
+    "223.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "223.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "223.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "224",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 4661 - Petroleum & Petroleum Products",
+    "Percent"
+   ],
+   [
+    "224.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "224.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "224.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "225",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 4664 - Chemicals & Chemical Products",
+    "Percent"
+   ],
+   [
+    "225.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "225.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "226",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 46521/46522 - Electronic Components",
+    "Percent"
+   ],
+   [
+    "226.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "226.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "227",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 4653/4654 - Industrial & Construction Machinery",
+    "Percent"
+   ],
+   [
+    "227.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "227.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "227.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "228",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 46523/46591 - Telecommunications & Computers",
+    "Percent"
+   ],
+   [
+    "228.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "228.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "229",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 4662/4663 - Metals, Timber & Construction Materials",
+    "Percent"
+   ],
+   [
+    "229.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "229.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "229.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "230",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 4655/4656 - Transport Equipment",
+    "Percent"
+   ],
+   [
+    "230.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "230.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "230.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "231",
+    "% Of Freight & Transport Charges In Operating Revenue, SSIC 461/4659/4665/4666/469 Excl 46591 - Others & General Merchandise",
+    "Percent"
+   ],
+   [
+    "231.1",
+    "100,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "231.2",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "232",
+    "% Of Depreciation In Operating Expenditure, SSIC 85-96 - Recreation, Community & Personal Services",
+    "Percent"
+   ],
+   [
+    "232.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "232.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "232.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "233",
+    "% Of Depreciation In Operating Expenditure, SSIC 85501/85502/85503/85504/85505/85506 - Training Courses For Services, Construction & Manufacturing",
+    "Percent"
+   ],
+   [
+    "234",
+    "% Of Depreciation In Operating Expenditure, SSIC 85507 - Training Courses For Sports & Games",
+    "Percent"
+   ],
+   [
+    "235",
+    "% Of Depreciation In Operating Expenditure, SSIC 85508 - Training Courses For Music, Dancing, Art, Speech & Drama",
+    "Percent"
+   ],
+   [
+    "236",
+    "% Of Depreciation In Operating Expenditure, SSIC 85509 - Other Training Courses For Others",
+    "Percent"
+   ],
+   [
+    "237",
+    "% Of Depreciation In Operating Expenditure, SSIC 951/9521 - Repair Of Digital & Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Percent"
+   ],
+   [
+    "238",
+    "% Of Depreciation In Operating Expenditure, SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Percent"
+   ],
+   [
+    "239",
+    "% Of Depreciation In Operating Expenditure,, SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Percent"
+   ],
+   [
+    "240",
+    "% Of Depreciation In Operating Expenditure, SSIC 95302 - Car Washing & Related Services",
+    "Percent"
+   ],
+   [
+    "241",
+    "% Of Depreciation In Operating Expenditure, SSIC 9601 - Laundry & Dry-Cleaning",
+    "Percent"
+   ],
+   [
+    "242",
+    "% Of Depreciation In Operating Expenditure, SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Percent"
+   ],
+   [
+    "243",
+    "% Of Depreciation In Operating Expenditure, SSIC 9603 - Funeral & Related Services",
+    "Percent"
+   ],
+   [
+    "244",
+    "% Of Depreciation In Operating Expenditure, SSIC 9604 - Wedding & Related Services",
+    "Percent"
+   ],
+   [
+    "245",
+    "% Of Depreciation In Operating Expenditure, SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Percent"
+   ],
+   [
+    "246",
+    "% Of Depreciation In Operating Revenue, SSIC 85-96 - Recreation, Community & Personal Services",
+    "Percent"
+   ],
+   [
+    "246.1",
+    "10,000,000 & Below",
+    "Percent"
+   ],
+   [
+    "246.2",
+    "10,000,001 To 100,000,000",
+    "Percent"
+   ],
+   [
+    "246.3",
+    "Above 100,000,000",
+    "Percent"
+   ],
+   [
+    "247",
+    "% Of Depreciation In Operating Revenue, SSIC 85501/85502/85503/85504/85505/85506 - Training Courses For Services, Construction & Manufacturing",
+    "Percent"
+   ],
+   [
+    "248",
+    "% Of Depreciation In Operating Revenue, SSIC 85507 - Training Courses For Sports & Games",
+    "Percent"
+   ],
+   [
+    "249",
+    "% Of Depreciation In Operating Revenue, SSIC 85508 - Training Courses For Music, Dancing, Art, Speech & Drama",
+    "Percent"
+   ],
+   [
+    "250",
+    "% Of Depreciation In Operating Revenue, SSIC 85509 - Other Training Courses For Others",
+    "Percent"
+   ],
+   [
+    "251",
+    "% Of Depreciation In Operating Revenue, SSIC 951/9521 - Repair Of Digital & Electronic Equipment (e.g. Phones, Computers, Audio-Visual Equipment)",
+    "Percent"
+   ],
+   [
+    "252",
+    "% Of Depreciation In Operating Revenue, SSIC 9522 - Repair Of Household Appliances (e.g. Refrigerators, Washing Machines, Air-Conditioners)",
+    "Percent"
+   ],
+   [
+    "253",
+    "% Of Depreciation In Operating Revenue, SSIC 95301 - Repair & Maintenance Of Motor Vehicles",
+    "Percent"
+   ],
+   [
+    "254",
+    "% Of Depreciation In Operating Revenue, SSIC 95302 - Car Washing & Related Services",
+    "Percent"
+   ],
+   [
+    "255",
+    "% Of Depreciation In Operating Revenue, SSIC 9601 - Laundry & Dry-Cleaning",
+    "Percent"
+   ],
+   [
+    "256",
+    "% Of Depreciation In Operating Revenue, SSIC 9602 - Hairdressing, Beauty And Other Personal Care Services",
+    "Percent"
+   ],
+   [
+    "257",
+    "% Of Depreciation In Operating Revenue, SSIC 9603 - Funeral & Related Services",
+    "Percent"
+   ],
+   [
+    "258",
+    "% Of Depreciation In Operating Revenue, SSIC 9604 - Wedding & Related Services",
+    "Percent"
+   ],
+   [
+    "259",
+    "% Of Depreciation In Operating Revenue, SSIC 9609 - Other Personal Service Nec (e.g. Pet Care And Fortune Telling Services)",
+    "Percent"
+   ]
+  ]
+ },
+ "M850291": {
+  "title": "Government Recurrent Operating Expenditure On Education Per Student, Annual",
+  "frequency": "Annual",
+  "start": "1986",
+  "end": "2026",
+  "updated": "23/03/2026",
+  "rows": [
+   [
+    "1",
+    "Primary Schools",
+    "Dollars"
+   ],
+   [
+    "2",
+    "Secondary Schools",
+    "Dollars"
+   ],
+   [
+    "3",
+    "Junior Colleges",
+    "Dollars"
+   ],
+   [
+    "4",
+    "Full-Time Nitec/ Higher Nitec Courses",
+    "Dollars"
+   ],
+   [
+    "5",
+    "Publicly-Funded Full-Time Diploma Courses",
+    "Dollars"
+   ],
+   [
+    "6",
+    "Publicly-Funded Full-Time Degree Courses",
+    "Dollars"
+   ]
+  ]
+ }
+}

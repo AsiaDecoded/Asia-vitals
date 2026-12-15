@@ -1,0 +1,1218 @@
+{
+ "M016281": {
+  "theme": "Economy & Prices",
+  "subject": "Household Sector Economic Indicators",
+  "topic": "Personal Disposable Income and Personal Saving",
+  "id": "M016281",
+  "title": "Personal Disposable Income At Constant Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M016282": {
+  "theme": "Economy & Prices",
+  "subject": "Household Sector Economic Indicators",
+  "topic": "Personal Disposable Income and Personal Saving",
+  "id": "M016282",
+  "title": "Personal Disposable Income At Constant Prices, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016081": {
+  "theme": "Economy & Prices",
+  "subject": "Household Sector Economic Indicators",
+  "topic": "Personal Disposable Income and Personal Saving",
+  "id": "M016081",
+  "title": "Personal Disposable Income At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M016082": {
+  "theme": "Economy & Prices",
+  "subject": "Household Sector Economic Indicators",
+  "topic": "Personal Disposable Income and Personal Saving",
+  "id": "M016082",
+  "title": "Personal Disposable Income At Current Prices, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M810361": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Key Indicators On Household Income",
+  "id": "M810361",
+  "title": "Key Indicators On Household Employment Income Among Resident Employed Households, Annual",
+  "tableType": "time series"
+ },
+ "M810871": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Key Indicators On Household Income",
+  "id": "M810871",
+  "title": "Key Indicators On Household Market Income Among Resident Households, Annual",
+  "tableType": "time series"
+ },
+ "17922": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Government Transfers and Taxes",
+  "id": "17922",
+  "title": "Average Annual Government Transfers And Taxes Per Household Member Among Resident Households, 2003 - 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "C030034": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Government Transfers and Taxes",
+  "id": "C030034",
+  "title": "Average Annual Government Transfers Per Household Member Among Resident Households by Deciles (Ranked by Household Market Income (Including Regular Government Contributions)), 2015 - 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "C030032": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Government Transfers and Taxes",
+  "id": "C030032",
+  "title": "Average Annual Government Transfers Per Household Member Among Resident Households by Deciles (Ranked by Household Market Income), 2015 - 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "C030001": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Government Transfers and Taxes",
+  "id": "C030001",
+  "title": "Average Annual Government Transfers Per Household Member Among Resident Households by Transfer Type, 2015 – 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "17920": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Government Transfers and Taxes",
+  "id": "17920",
+  "title": "Average Annual Government Transfers Per Household Member Among Resident Households by Type of Dwelling, 2003 - 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "17892": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Income Inequality",
+  "id": "17892",
+  "title": "Gini Coefficient Among Resident Employed Households (Including Employer CPF Contributions), 2000 - 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "C030036": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Income Inequality",
+  "id": "C030036",
+  "title": "Gini Coefficient Among Resident Households, 2015 - 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "17893": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Income Inequality",
+  "id": "17893",
+  "title": "Ratio of Monthly Household Employment Income Per Household Member (Including Employer CPF Contributions) at the 90th Percentile to 10th Percentile Among Resident Employed Households, 2000 - 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "C030037": {
+  "theme": "Households",
+  "subject": "Household Income",
+  "topic": "Income Inequality",
+  "id": "C030037",
+  "title": "Ratio of Monthly Household Market Income Per Household Member at the 90th Percentile to 10th Percentile Among Resident Households, 2015 - 2025",
+  "tableType": "Household Income, Annual"
+ },
+ "M182941": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Wages and Income from Employment",
+  "id": "M182941",
+  "title": "Average Monthly Nominal Earnings Per Employee, Annual",
+  "tableType": "time series"
+ },
+ "M182581": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Wages and Income from Employment",
+  "id": "M182581",
+  "title": "Changes In Average Monthly Nominal Earnings Per Employee, (Compared To The Same Period A Year Ago), Annual",
+  "tableType": "time series"
+ },
+ "M016011": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Compensation of Employees",
+  "id": "M016011",
+  "title": "Compensation Of Employees By Industry At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M015971": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Compensation of Employees",
+  "id": "M015971",
+  "title": "Compensation Of Employees By Industry At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M015972": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Compensation of Employees",
+  "id": "M015972",
+  "title": "Compensation Of Employees By Industry At Current Prices, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016091": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Value Added (GVA) by Institutional Sector",
+  "id": "M016091",
+  "title": "Generation Of Income Account At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M016001": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016001",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "M015961": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015961",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Quarterly",
+  "tableType": "time series"
+ },
+ "M015962": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M015962",
+  "title": "Income Components Of Gross Domestic Product At Current Prices, Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M016071": {
+  "theme": "Economy & Prices",
+  "subject": "National Accounts",
+  "topic": "Gross Domestic Product (GDP)",
+  "id": "M016071",
+  "title": "Share Of Income Components Of Gross Domestic Product At Current Prices, Annual",
+  "tableType": "time series"
+ },
+ "C060036": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060036",
+  "title": "Direct Requirement Coefficients By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060051": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060051",
+  "title": "Direct Requirement Coefficients By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060066": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060066",
+  "title": "Direct Requirement Coefficients By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060081": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060081",
+  "title": "Direct Requirement Coefficients By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060096": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060096",
+  "title": "Direct Requirement Coefficients By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060111": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060111",
+  "title": "Direct Requirement Coefficients By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060126": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060126",
+  "title": "Direct Requirement Coefficients By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060141": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060141",
+  "title": "Direct Requirement Coefficients By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16310": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16310",
+  "title": "Direct Requirement Coefficients, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16370": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16370",
+  "title": "Direct Requirement Coefficients, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17297": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17297",
+  "title": "Direct Requirement Coefficients, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17280": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17280",
+  "title": "Direct Requirement Coefficients, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17847": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17847",
+  "title": "Direct Requirement Coefficients, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17933": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17933",
+  "title": "Direct Requirement Coefficients, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060006": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060006",
+  "title": "Direct Requirement Coefficients, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060021": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060021",
+  "title": "Direct Requirement Coefficients, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060033": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060033",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060048": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060048",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060063": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060063",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060078": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060078",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060093": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060093",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060108": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060108",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060123": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060123",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060138": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060138",
+  "title": "Domestic Use Table At Basic Prices By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17680": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17680",
+  "title": "Domestic Use Table At Basic Prices, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17692": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17692",
+  "title": "Domestic Use Table At Basic Prices, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17703": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17703",
+  "title": "Domestic Use Table At Basic Prices, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17697": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17697",
+  "title": "Domestic Use Table At Basic Prices, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17834": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17834",
+  "title": "Domestic Use Table At Basic Prices, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17930": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17930",
+  "title": "Domestic Use Table At Basic Prices, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060003": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060003",
+  "title": "Domestic Use Table At Basic Prices, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060018": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060018",
+  "title": "Domestic Use Table At Basic Prices, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060035": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060035",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060050": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060050",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060065": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060065",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060080": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060080",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060095": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060095",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060110": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060110",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060125": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060125",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060140": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060140",
+  "title": "Industry By Industry Input-Output Table By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17682": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17682",
+  "title": "Industry By Industry Input-Output Table, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17693": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17693",
+  "title": "Industry By Industry Input-Output Table, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17704": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17704",
+  "title": "Industry By Industry Input-Output Table, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17698": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17698",
+  "title": "Industry By Industry Input-Output Table, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17836": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17836",
+  "title": "Industry By Industry Input-Output Table, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17932": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17932",
+  "title": "Industry By Industry Input-Output Table, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060005": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060005",
+  "title": "Industry By Industry Input-Output Table, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060020": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060020",
+  "title": "Industry By Industry Input-Output Table, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060045": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060045",
+  "title": "Input-Output Multipliers By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060060": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060060",
+  "title": "Input-Output Multipliers By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060075": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060075",
+  "title": "Input-Output Multipliers By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060090": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060090",
+  "title": "Input-Output Multipliers By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060105": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060105",
+  "title": "Input-Output Multipliers By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060120": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060120",
+  "title": "Input-Output Multipliers By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060135": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060135",
+  "title": "Input-Output Multipliers By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060150": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060150",
+  "title": "Input-Output Multipliers By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16304": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16304",
+  "title": "Input-Output Multipliers, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16364": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16364",
+  "title": "Input-Output Multipliers, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17291": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17291",
+  "title": "Input-Output Multipliers, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17289": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17289",
+  "title": "Input-Output Multipliers, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17846": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17846",
+  "title": "Input-Output Multipliers, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17942": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17942",
+  "title": "Input-Output Multipliers, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060015": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060015",
+  "title": "Input-Output Multipliers, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060030": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060030",
+  "title": "Input-Output Multipliers, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060039": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060039",
+  "title": "Primary Input Requirement Coefficients Of Final Demand By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060054": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060054",
+  "title": "Primary Input Requirement Coefficients Of Final Demand By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060069": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060069",
+  "title": "Primary Input Requirement Coefficients Of Final Demand By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060084": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060084",
+  "title": "Primary Input Requirement Coefficients Of Final Demand By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060099": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060099",
+  "title": "Primary Input Requirement Coefficients Of Final Demand By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060114": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060114",
+  "title": "Primary Input Requirement Coefficients Of Final Demand By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060129": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060129",
+  "title": "Primary Input Requirement Coefficients Of Final Demand By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060144": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060144",
+  "title": "Primary Input Requirement Coefficients Of Final Demand By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16313": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16313",
+  "title": "Primary Input Requirement Coefficients Of Final Demand, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "16373": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "16373",
+  "title": "Primary Input Requirement Coefficients Of Final Demand, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17306": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17306",
+  "title": "Primary Input Requirement Coefficients Of Final Demand, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17307": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17307",
+  "title": "Primary Input Requirement Coefficients Of Final Demand, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17840": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17840",
+  "title": "Primary Input Requirement Coefficients Of Final Demand, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17936": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17936",
+  "title": "Primary Input Requirement Coefficients Of Final Demand, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060009": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060009",
+  "title": "Primary Input Requirement Coefficients Of Final Demand, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060024": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060024",
+  "title": "Primary Input Requirement Coefficients Of Final Demand, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060043": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060043",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060058": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060058",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060073": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060073",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060088": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060088",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060103": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060103",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060118": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060118",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060133": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060133",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060148": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060148",
+  "title": "Primary Inputs By Final Demand By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17678": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17678",
+  "title": "Primary Inputs By Final Demand, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17690": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17690",
+  "title": "Primary Inputs By Final Demand, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17701": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17701",
+  "title": "Primary Inputs By Final Demand, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17287": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17287",
+  "title": "Primary Inputs By Final Demand, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17844": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17844",
+  "title": "Primary Inputs By Final Demand, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17940": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17940",
+  "title": "Primary Inputs By Final Demand, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060013": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060013",
+  "title": "Primary Inputs By Final Demand, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060028": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060028",
+  "title": "Primary Inputs By Final Demand, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060032": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060032",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060047": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060047",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060062": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060062",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060077": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060077",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060092": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060092",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060107": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060107",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060122": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060122",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060137": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs) by Broad Sectors",
+  "id": "C060137",
+  "title": "Total Use Table At Purchasers' Prices By Broad Sector, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17679": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17679",
+  "title": "Total Use Table At Purchasers' Prices, 2010",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17691": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17691",
+  "title": "Total Use Table At Purchasers' Prices, 2015",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17702": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17702",
+  "title": "Total Use Table At Purchasers' Prices, 2016",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17696": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17696",
+  "title": "Total Use Table At Purchasers' Prices, 2017",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17833": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17833",
+  "title": "Total Use Table At Purchasers' Prices, 2019",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "17929": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "17929",
+  "title": "Total Use Table At Purchasers' Prices, 2021",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060002": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060002",
+  "title": "Total Use Table At Purchasers' Prices, 2022",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "C060017": {
+  "theme": "Economy & Prices",
+  "subject": "Supply, Use and Input-Output Tables",
+  "topic": "Supply, Use and Input-Output Tables (SU-IOTs)",
+  "id": "C060017",
+  "title": "Total Use Table At Purchasers' Prices, 2023",
+  "tableType": "Supply, Use and Input-Output Tables"
+ },
+ "M130581": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Revenue and Expenditure",
+  "id": "M130581",
+  "title": "Government Operating Expenditure By Sector, Annual",
+  "tableType": "time series"
+ },
+ "M130631": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Revenue and Expenditure",
+  "id": "M130631",
+  "title": "Government Operating Expenditure By Sector, Quarterly",
+  "tableType": "time series"
+ },
+ "M130661": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Revenue and Expenditure",
+  "id": "M130661",
+  "title": "Government Overall Fiscal Position (% Of GDP), Annual",
+  "tableType": "time series"
+ },
+ "M601501": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Annual Services Statistics - All Services Industries",
+  "id": "M601501",
+  "title": "Details Of Operating Expenditure For All Services Industries, Annual",
+  "tableType": "time series"
+ },
+ "M602061": {
+  "theme": "Industry",
+  "subject": "Energy and Utilities",
+  "topic": "Overall Utilities",
+  "id": "M602061",
+  "title": "Details Of Operating Expenditure For The Utilities Sector, Annual",
+  "tableType": "time series"
+ },
+ "M601481": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Annual Services Statistics - All Services Industries",
+  "id": "M601481",
+  "title": "Key Indicators By Detailed Industry In All Services Industries, Annual",
+  "tableType": "time series"
+ },
+ "M601471": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Annual Services Statistics - All Services Industries",
+  "id": "M601471",
+  "title": "Key Indicators By Industry Group In All Services Industries, Annual",
+  "tableType": "time series"
+ },
+ "M602051": {
+  "theme": "Industry",
+  "subject": "Energy and Utilities",
+  "topic": "Overall Utilities",
+  "id": "M602051",
+  "title": "Key Indicators Of The Utilities Sector, Annual",
+  "tableType": "time series"
+ },
+ "M601631": {
+  "theme": "Industry",
+  "subject": "Services",
+  "topic": "Annual Services Statistics - All Services Industries",
+  "id": "M601631",
+  "title": "Top 3 Operating Expenditure Items By Industry Group In All Services Industries, Annual",
+  "tableType": "time series"
+ },
+ "M602081": {
+  "theme": "Industry",
+  "subject": "Enterprises and Corporate Sector",
+  "topic": "Enterprises in Services Industries",
+  "id": "M602081",
+  "title": "Key Indicators Of The Services Industries By Size Of Operating Revenue, Annual",
+  "tableType": "time series"
+ },
+ "M602091": {
+  "theme": "Industry",
+  "subject": "Enterprises and Corporate Sector",
+  "topic": "Enterprises in Services Industries",
+  "id": "M602091",
+  "title": "Ratio Of Top 3 Operating Expenditure Items For Selected Services Industries, Annual",
+  "tableType": "time series"
+ },
+ "M850011": {
+  "theme": "Population",
+  "subject": "Education, Language Spoken and Literacy",
+  "topic": "Government Expenditure on Education",
+  "id": "M850011",
+  "title": "Government Expenditure On Education, Annual",
+  "tableType": "time series"
+ },
+ "M850291": {
+  "theme": "Population",
+  "subject": "Education, Language Spoken and Literacy",
+  "topic": "Government Expenditure on Education",
+  "id": "M850291",
+  "title": "Government Recurrent Operating Expenditure On Education Per Student, Annual",
+  "tableType": "time series"
+ },
+ "M870391": {
+  "theme": "Society",
+  "subject": "Health",
+  "topic": "Government Health Expenditure",
+  "id": "M870391",
+  "title": "Government Health Expenditure, Annual",
+  "tableType": "time series"
+ },
+ "M130561": {
+  "theme": "Economy & Prices",
+  "subject": "Public Finance",
+  "topic": "Government Revenue and Expenditure",
+  "id": "M130561",
+  "title": "Overall Fiscal Position, Annual",
+  "tableType": "time series"
+ }
+}
