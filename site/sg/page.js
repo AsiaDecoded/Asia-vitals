@@ -194,26 +194,29 @@
       { key: 'cit', name: 'Citizens', color: YELLOW, suf: '%', rows: h.ur_cit || [] }] });
   });
 
-  // Chart 2: employment change ('000, M183901; YTD from quarterly M183891, calculated) and earnings growth (M182581)
-  const empAnn = (L, k) => {
-    const a = L[`${k}||emp_chg`] || new Map(), q = L[`${k}||emp_chg_q`] || new Map();
-    const out = Array.from(a.keys()).sort().map((y) => ({ date: `${y}-01-01`, v: a.get(y) / 1000 }));
-    const lq = Array.from((L['tot||emp_chg_q'] || new Map()).keys()).sort().pop();
-    if (lq) {
-      const Y = +lq.slice(0, 4), n = (+lq.slice(5, 7) + 2) / 3;
-      if (n < 4 && !a.has(Y)) {
-        const v = [1, 2, 3, 4].slice(0, n).map((i) => q.get(`${Y}-${String(3 * i - 2).padStart(2, '0')}`));
-        if (v.every((x) => x != null)) out.push({ date: `${Y}-01-01`, v: d3.sum(v) / 1000, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` });
-      }
-    }
-    return out;
-  };
+  // Chart 2 (her change 15 Dec 2026: employment as y/y too): growth of MOM's year-end employment (sum of its four
+  // sector rows, M182841, calculated); the latest year's point, when the year is not complete, is growth to the end of
+  // the latest quarter on a year earlier, with the quarter-end levels built from the year-end level and MOM's quarterly
+  // changes (M183891, calculated). Line: average monthly nominal earnings y/y, as published (M182581).
   J.drawing('l-ejw-chart', () => {
     const L = LAB(), h = HH(); if (!J.ready('l-ejw', L, h)) return;
     J.state.annual['l-ejw'] = true;
-    J.chart('l-ejw', { off: 'l-ejw-A', unit: "'000", unitR: '% y/y', zero: true, a: true, aria: 'Singapore employment change and earnings growth, annual', series: [
-      { key: 'emp', name: 'Jobs added', color: BLUE, bar: true, suf: 'k', rows: empAnn(L, 'tot') },
-      { key: 'wage', name: 'Earnings growth (RHS)', color: RED, right: true, top: true, suf: '%', rows: h.earn_yoy || [] }] });
+    const lv = L['tot||emp'] || new Map(), q = L['tot||emp_chg_q'] || new Map();
+    const ys = Array.from(lv.keys()).sort(), emp = [];
+    ys.forEach((y) => { if (lv.has(y - 1)) emp.push({ date: `${y}-01-01`, v: (lv.get(y) / lv.get(y - 1) - 1) * 100 }); });
+    const lq = Array.from(q.keys()).sort().pop();
+    if (lq) {
+      const Y = +lq.slice(0, 4), n = (+lq.slice(5, 7) + 2) / 3;
+      const qs = (yr) => [1, 2, 3, 4].slice(0, n).map((i) => q.get(`${yr}-${String(3 * i - 2).padStart(2, '0')}`));
+      const a = qs(Y), b = qs(Y - 1);
+      if (n < 4 && !lv.has(Y) && lv.has(Y - 1) && lv.has(Y - 2) && a.concat(b).every((x) => x != null)) {
+        const now = lv.get(Y - 1) * 1000 + d3.sum(a), then = lv.get(Y - 2) * 1000 + d3.sum(b);
+        emp.push({ date: `${Y}-01-01`, v: (now / then - 1) * 100, h: true, t: `${MONQ[n - 1]} ${Y}` });
+      }
+    }
+    J.chart('l-ejw', { off: 'l-ejw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore employment and earnings growth, annual', series: [
+      { key: 'emp', name: 'Employment', color: BLUE, bar: true, suf: '%', rows: emp },
+      { key: 'wage', name: 'Earnings', color: RED, top: true, suf: '%', rows: h.earn_yoy || [] }] });
   });
 
   // Chart 4: contribution to real wage growth by sector (calculated, her choice of wage-bill weights): MOM wage change
@@ -247,46 +250,36 @@
       .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: i, suf: ' ppt', rows: byGroup[p.k] }))) });
   });
 
-  // Chart 5: median household market income (M810871): level nominal (published) and real (latest year's prices,
-  // carried back with the published real changes, calculated); growth real (published) and nominal (calculated)
+  // Chart 5: median monthly household market income (M810871), per household and per household member. Level: as
+  // published (nominal; SingStat publishes no real levels). Growth: real, as published; nominal, y/y of the
+  // published levels (calculated)
   J.seg('l-inc', 'l-incV', 'v');
   J.drawing('l-inc-chart', () => {
     const h = HH(); if (!J.ready('l-inc', h)) return;
     J.state.annual['l-inc'] = true;
-    const nom = h.inc_med || [], rg = new Map((h.inc_med_real || []).map((r) => [r.date, r.v]));
-    const view = J.state['l-incV'] || 'L';
-    if (view === 'G') {
-      const ng = nom.slice(1).map((r, i) => ({ date: r.date, v: (r.v / nom[i].v - 1) * 100 })).filter((r, i) => +r.date.slice(0, 4) - +nom[i].date.slice(0, 4) === 1);
+    const hh = h.inc_med || [], pm = h.inc_pm || [];
+    const ng = (rows) => rows.slice(1).map((r, i) => (+r.date.slice(0, 4) - +rows[i].date.slice(0, 4) === 1 ? { date: r.date, v: (r.v / rows[i].v - 1) * 100 } : null)).filter(Boolean);
+    if ((J.state['l-incV'] || 'L') === 'G') {
       J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
-        { key: 'nom', name: 'Nominal', color: BLUE, suf: '%', rows: ng },
-        { key: 'real', name: 'Real', color: RED, suf: '%', rows: h.inc_med_real || [] }] });
+        { key: 'hhr', name: 'HH real', color: BLUE, suf: '%', rows: h.inc_med_real || [] },
+        { key: 'pmr', name: 'Member real', color: RED, suf: '%', rows: h.inc_pm_real || [] },
+        { key: 'hhn', name: 'HH nominal', color: YELLOW, suf: '%', rows: ng(hh) },
+        { key: 'pmn', name: 'Member nominal', color: GREEN, suf: '%', rows: ng(pm) }] });
       return;
     }
-    const real = []; let lv = nom.length ? nom[nom.length - 1].v : null;
-    for (let i = nom.length - 1; i >= 0 && lv != null; i -= 1) {
-      real.unshift({ date: nom[i].date, v: lv });
-      const g = rg.get(nom[i].date); lv = g == null ? null : lv / (1 + g / 100);
-    }
     J.chart('l-inc', { off: 'l-inc-L', unit: "S$ '000 a month", a: true, aria: 'Singapore median household income, annual', series: [
-      { key: 'nom', name: 'Nominal', color: BLUE, rows: nom.map((r) => ({ ...r, v: r.v / 1000 })) },
-      { key: 'real', name: 'Real', color: RED, rows: real.map((r) => ({ ...r, v: r.v / 1000 })) }] });
+      { key: 'hh', name: 'Per household', color: BLUE, rows: hh.map((r) => ({ ...r, v: r.v / 1000 })) },
+      { key: 'pm', name: 'Per member', color: RED, rows: pm.map((r) => ({ ...r, v: r.v / 1000 })) }] });
   });
 
-  // Chart 6: government transfers per household member, S$ a year (SingStat 17920), one type of dwelling at a time
-  J.state['l-trK'] = J.state['l-trK'] || 'tot';
-  { const dd = document.getElementById('l-tr-dd');
-    if (dd) {
-      dd.addEventListener('change', (e) => { const x = e.target.closest('input[data-k]'); if (!x) return; J.state['l-trK'] = x.dataset.k; dash.draw('l-tr-chart'); });
-      document.addEventListener('click', (e) => { if (dd.hasAttribute('open') && !dd.contains(e.target)) dd.removeAttribute('open'); });
-    } }
+  // Chart 6: government transfers per household member by type, S$ a year, as published (Key Household Income Trends
+  // 2025, Chart 7: 2024 and 2025 only), stacked
   J.drawing('l-tr-chart', () => {
     const h = HH(); if (!J.ready('l-tr', h)) return;
     J.state.annual['l-tr'] = true;
-    const k = J.state['l-trK'], lab = document.querySelector(`#l-tr-dd input[data-k="${k}"]`);
-    document.querySelectorAll('#l-tr-dd input[data-k]').forEach((x) => { x.checked = x.dataset.k === k; });
-    const nm = lab ? lab.parentElement.textContent.trim() : 'Transfers';
-    J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: `Government transfers per household member, ${nm}, annual`, series: [
-      { key: 'tr', name: 'Transfers', color: BLUE, bar: true, rows: h[`tr_${k}`] || [] }] });
+    const parts = [['reg', 'Regular contributions', BLUE, 'trt_reg'], ['adhoc', 'Ad-hoc contributions', RED, 'trt_adhoc'], ['kind', 'In-kind', YELLOW, 'trt_kind']];
+    J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member by type, annual',
+      series: parts.map(([key, name, color, sk], i) => ({ key, name, color, bar: true, z: i, rows: h[sk] || [] })) });
   });
 
   // Chart 7: personal saving rate, quarterly, SA, as published (M016082)
