@@ -145,82 +145,60 @@
   // date when MOM's annual figure is not out: the sum of its quarterly changes so far (M183891, calculated).
   const MONQ = ['Mar', 'Jun', 'Sep', 'Dec'];
   const EPARTS = [['con', '#0C84FF', 'Construction'], ['csp', RED, 'Community, social & personal services'], ['adm', '#FFC000', 'Administrative & support'], ['mfg', '#92D050', 'Manufacturing']];
-  // Chart 3, employment change by sector as a range chart (her requests 15 Dec 2026, on Econvitals' model): bar and dot
-  // use the change on a year earlier (sum of four quarterly changes, M183891, '000, calculated): bar = typical range
-  // (15th-85th percentile of the quarters from Q1 2024 to the one before the latest), dot = latest quarter; sparkline =
-  // quarterly changes as published, with hover; last column = latest change on a year earlier
+  // Range charts (her requests 15 Dec 2026, on Econvitals' model): one row per sector in index.html; bar = typical
+  // range (15th-85th percentile of the values in the 10 years before the latest period, calculated, as in the sparkline
+  // tables), dot = latest period; a row with no data is left blank
   const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
-  J.drawing('l-emp-table', () => {
-    const L = LAB(), tbl = document.getElementById('l-emp-table'), card = document.getElementById('l-emp');
-    if (!tbl || !L || L === 'bad') return;
+  function rangeChart(cardId, tableId, series, plab, fmt, what) {
+    const tbl = document.getElementById(tableId), card = document.getElementById(cardId);
+    if (!tbl || !card) return;
     const tip = J.tip(card);
-    const allq = (k) => Array.from((L[`${k}||emp_chg_q`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ d, v: v / 1000 }));
-    // change on a year earlier at each quarter: the sum of that quarter's and the three before (calculated)
-    const yoy = (q) => q.map((p, i) => (i >= 3 && [1, 2, 3].every((j) => { const a = q[i - j], b = q[i - j + 1]; return (+b.d.slice(0, 4) * 12 + +b.d.slice(5, 7)) - (+a.d.slice(0, 4) * 12 + +a.d.slice(5, 7)) === 3; }) ? { d: p.d, v: d3.sum(q.slice(i - 3, i + 1), (x) => x.v) } : null)).filter(Boolean);
     const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => {
-      // quarterly changes (her choice 15 Dec 2026: latest quarter); typical range over the 10 years before the latest
-      // quarter, as in the sparkline tables (her choice 15 Dec 2026), or from the series' start if later
-      const q = allq(tr.dataset.k), lastD = q.length ? q[q.length - 1].d : '', from = lastD ? `${+lastD.slice(0, 4) - 10}${lastD.slice(4)}` : '';
-      const ya = q.filter((p) => p.d >= from), pts = ya;
-      const last = ya[ya.length - 1], prior = ya.slice(0, -1).map((p) => p.v).sort(d3.ascending);
+      const q = series(tr.dataset.k), lastD = q.length ? q[q.length - 1].d : '', from = lastD ? `${+lastD.slice(0, 4) - 10}${lastD.slice(4)}` : '';
+      const w = q.filter((p) => p.d >= from), last = w[w.length - 1], prior = w.slice(0, -1).map((p) => p.v).sort(d3.ascending);
       const band = prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null;
-      return { tr, pts, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
+      return { tr, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
     });
     const all = rows.flatMap((r) => (r.band || []).concat(r.last ? [r.last.v] : [])).concat([0]);
-    const x = d3.scaleLinear().domain(d3.extent(all)).nice(6), W = 300, H = 22, P = 8;
-    x.range([P, W - P]);
-    const lq = rows.map((r) => r.last && r.last.d).filter(Boolean).sort().pop();
-    tbl.querySelectorAll('[data-c="per"]').forEach((c) => { c.textContent = rows[0] && rows[0].pts.length ? `${qlab(rows[0].pts[0].d)} to ${qlab(lq)}` : ''; });
-    tbl.querySelectorAll('[data-c="lq"]').forEach((c) => { c.textContent = lq ? qlab(lq) : ''; });
-    const fk = (v) => `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toFixed(1)}k`;
+    const W = 300, H = 22, P = 8, x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([P, W - P]);
     const showAt = (e, title, lines) => { const b = card.getBoundingClientRect(); J.showTip(card, tip, title, lines, e.clientX - b.left, e.clientY - b.top); };
-    const hide = () => { tip.style.display = 'none'; };
     rows.forEach((r) => {
-      const c = r.tr.querySelector('[data-c="rng"]'), sp = r.tr.querySelector('[data-c="sp"]'), v = r.tr.querySelector('[data-c="v"]');
-      if (c) {
-        c.textContent = '';
-        const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${r.name}, typical range and latest quarter` });
-        svg.appendChild(mk('line', { x1: x(0), x2: x(0), y1: 0, y2: H, stroke: '#495057', 'stroke-width': 1 }));
-        if (r.band) svg.appendChild(mk('rect', { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: 5, height: H - 10, fill: GREY, 'fill-opacity': 0.55 }));
-        if (r.last) svg.appendChild(mk('circle', { cx: x(r.last.v), cy: H / 2, r: 4.5, fill: BLUE, stroke: '#fff', 'stroke-width': 1.2 }));
-        svg.style.cursor = 'default';
-        svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, change`, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `${r.last ? qlab(r.last.d) : 'Latest quarter'}: `, r.last ? fk(r.last.v) : '—']]));
-        svg.addEventListener('mouseleave', hide);
-        c.append(svg);
-      }
-      if (sp) {
-        sp.textContent = '';
-        if (r.pts.length) {
-          const SW = 70, SH = 22, SP = 3, n = r.pts.length, xs = (i) => SP + (i / Math.max(1, n - 1)) * (SW - 2 * SP);
-          const vals = r.pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (val) => SH - SP - ((val - lo) / ((hi - lo) || 1)) * (SH - 2 * SP);
-          const svg = mk('svg', { width: SW, height: SH, viewBox: `0 0 ${SW} ${SH}`, role: 'img', 'aria-label': `${r.name}, quarterly employment change` });
-          svg.style.cursor = 'crosshair';
-          svg.appendChild(mk('line', { x1: SP, x2: SW - SP, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
-          svg.appendChild(mk('path', { d: r.pts.map((p, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: NAVY, 'stroke-width': 1.4 }));
-          svg.appendChild(mk('circle', { cx: xs(n - 1), cy: ys(r.pts[n - 1].v), r: 2.4, fill: RED }));
-          const hov = mk('circle', { r: 2.6, fill: '#495057', visibility: 'hidden' }); svg.appendChild(hov);
-          svg.addEventListener('mousemove', (e) => {
-            const b = svg.getBoundingClientRect(), mx = (e.clientX - b.left) * (SW / b.width);
-            let i = Math.round(((mx - SP) / (SW - 2 * SP)) * (n - 1)); i = Math.max(0, Math.min(n - 1, i));
-            hov.setAttribute('cx', xs(i)); hov.setAttribute('cy', ys(r.pts[i].v)); hov.setAttribute('visibility', 'visible');
-            showAt(e, qlab(r.pts[i].d), [[null, `${r.name}: `, fk(r.pts[i].v)]]);
-          });
-          svg.addEventListener('mouseleave', () => { hide(); hov.setAttribute('visibility', 'hidden'); });
-          sp.append(svg);
-        } else sp.textContent = '—';
-      }
-      if (v) v.textContent = r.last ? (r.last.d === lq ? fk(r.last.v) : `${fk(r.last.v)} (${qlab(r.last.d)})`) : '—';
+      const c = r.tr.querySelector('[data-c="rng"]'); if (!c) return;
+      c.textContent = '';
+      const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${r.name}, typical range and latest` });
+      svg.appendChild(mk('line', { x1: x(0), x2: x(0), y1: 0, y2: H, stroke: '#495057', 'stroke-width': 1 }));
+      if (!r.last && !r.band) { c.append(svg); return; }        // no data: bar and dot left blank (her request), zero line kept
+      if (r.band) svg.appendChild(mk('rect', { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: 5, height: H - 10, fill: GREY, 'fill-opacity': 0.55 }));
+      if (r.last) svg.appendChild(mk('circle', { cx: x(r.last.v), cy: H / 2, r: 4.5, fill: BLUE, stroke: '#fff', 'stroke-width': 1.2 }));
+      svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, ${what}`, [[null, 'Typical range: ', r.band ? `${fmt(r.band[0])} to ${fmt(r.band[1])}` : '—'], [null, `${r.last ? plab(r.last.d) : 'Latest'}: `, r.last ? fmt(r.last.v) : '—']]));
+      svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+      c.append(svg);
     });
     tbl.querySelectorAll('[data-c="axis"]').forEach((c) => {
       c.textContent = '';
       const svg = mk('svg', { width: W, height: 18, viewBox: `0 0 ${W} 18` });
       svg.appendChild(mk('line', { x1: P, x2: W - P, y1: 0.5, y2: 0.5, stroke: '#495057', 'stroke-width': 1 }));
+      x.ticks(6).forEach((t) => svg.appendChild(mk('line', { x1: x(t), x2: x(t), y1: 0.5, y2: 4, stroke: '#495057', 'stroke-width': 1 })));
       c.append(svg);
       const lab = document.createElement('div'); lab.style.cssText = `position: relative; width: ${W}px; height: 14px; font-size: 0.6875rem; color: #495057;`;
-      x.ticks(6).forEach((t) => { const s = document.createElement('span'); s.textContent = String(t); s.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(s); });
+      x.ticks(6).forEach((t) => { const sp = document.createElement('span'); sp.textContent = String(t); sp.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(sp); });
       c.append(lab);
     });
+  }
+  const fk = (v) => `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toFixed(1)}k`;
+  const fp = (v) => `${(Math.round(v * 10) / 10).toFixed(1)}%`;
+  // Chart 3: MOM's quarterly employment change by sector, '000 (M183891, as published)
+  J.drawing('l-emp-table', () => {
+    const L = LAB(); if (!L || L === 'bad') return;
+    rangeChart('l-emp', 'l-emp-table', (k) => Array.from((L[`${k}||emp_chg_q`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ d, v: v / 1000 })), qlab, fk, 'change');
   });
+  // Chart 4: MOM's total wage change by industry, excluding employer CPF, % (Survey on Annual Wage Changes, MOM table
+  // mrsd_16, as published), annual
+  J.drawing('l-wage-table', () => {
+    const L = LAB(); if (!L || L === 'bad') return;
+    rangeChart('l-wage', 'l-wage-table', (k) => Array.from((L[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ d: `${y}-01`, v })), (d) => d.slice(0, 4), fp, 'nominal wage growth');
+  });
+
 
 
   // ---- Labour tab charts 1, 2, 4-8 (her requests and choices, 15 Dec 2026) ----
