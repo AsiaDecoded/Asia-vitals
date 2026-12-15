@@ -145,7 +145,7 @@
   // use the change on a year earlier (sum of four quarterly changes, M183891, '000, calculated): bar = typical range
   // (15th-85th percentile of the quarters from Q1 2024 to the one before the latest), dot = latest quarter; sparkline =
   // quarterly changes as published, with hover; last column = latest change on a year earlier
-  const ER0 = '2024-01';
+  const ER0 = '2023-01';   // typical range from Q1 2023 (her choice 15 Dec 2026)
   const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
   J.drawing('l-emp-table', () => {
     const L = LAB(), tbl = document.getElementById('l-emp-table'), card = document.getElementById('l-emp');
