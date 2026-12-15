@@ -271,21 +271,30 @@
       { key: 'nom', name: 'Nominal', color: BLUE, rows: nom.map((r) => ({ ...r, v: r.v / 1000 })) }] });
   });
 
-  // Chart 6: government transfers per household member by type, S$ a year, as published (Key Household Income Trends
-  // 2025, Chart 7: 2024 and 2025 only), stacked
+  // Chart 6: average annual government transfers per household member, all resident households, S$ a year, as
+  // published (SingStat 17920; her choice 15 Dec 2026: the total, from 2003)
   J.drawing('l-tr-chart', () => {
     const h = HH(); if (!J.ready('l-tr', h)) return;
     J.state.annual['l-tr'] = true;
-    const parts = [['reg', 'Regular contributions', BLUE, 'trt_reg'], ['adhoc', 'Ad-hoc contributions', RED, 'trt_adhoc'], ['kind', 'In-kind', YELLOW, 'trt_kind']];
-    J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member by type, annual',
-      series: parts.map(([key, name, color, sk], i) => ({ key, name, color, bar: true, z: i, rows: h[sk] || [] })) });
+    const lg = document.getElementById('l-tr-lg'); if (lg) lg.hidden = true;
+    J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member, annual', series: [
+      { key: 'tr', name: 'Transfers', color: BLUE, bar: true, rows: h.tr_tot || [] }] });
   });
 
-  // Chart 7: personal saving rate, quarterly, SA, as published (M016082)
+  // Chart 7: personal saving rate, annual (her change 15 Dec 2026): the year's personal saving over its personal
+  // disposable income, both summed over the four seasonally adjusted quarters (M016082), calculated; the latest year
+  // is year to date (the quarters so far)
   J.drawing('l-sav-chart', () => {
     const h = HH(); if (!J.ready('l-sav', h)) return;
-    J.chart('l-sav', { off: 'l-sav-Q', unit: '% of disposable income', q: true, aria: 'Singapore personal saving rate, quarterly, seasonally adjusted', series: [
-      { key: 'rate', name: 'Saving rate', color: BLUE, suf: '%', rows: h.saving_rate || [] }] });
+    J.state.annual['l-sav'] = true;
+    { const lg = document.getElementById('l-sav-lg'); if (lg) lg.hidden = true; }
+    const P = new Map((h.pdi || []).map((r) => [r.date, r.v])), A = new Map();
+    (h.saving || []).forEach((r) => { if (!P.has(r.date)) return; const y = +r.date.slice(0, 4), a = A.get(y) || { s: 0, p: 0, n: 0 }; a.s += r.v; a.p += P.get(r.date); a.n += 1; A.set(y, a); });
+    const ys = Array.from(A.keys()).sort(), last = ys[ys.length - 1], rows = [];
+    ys.forEach((y) => { const a = A.get(y); if (a.n === 4) rows.push({ date: `${y}-01-01`, v: (a.s / a.p) * 100 });
+      else if (y === last) rows.push({ date: `${y}-01-01`, v: (a.s / a.p) * 100, h: true, t: `Jan–${MONQ[a.n - 1]} ${y}` }); });
+    J.chart('l-sav', { off: 'l-sav-A', unit: '% of disposable income', a: true, aria: 'Singapore personal saving rate, annual', series: [
+      { key: 'rate', name: 'Saving rate', color: BLUE, suf: '%', rows }] });
   });
 
   // Chart 8: personal loans (household balance sheet, M700981) y/y, nominal and real (deflated by quarterly average CPI),
@@ -298,5 +307,22 @@
     J.chart('l-cred', { off: 'l-cred-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore consumer credit growth, quarterly', series: [
       { key: 'nom', name: 'Nominal', color: BLUE, suf: '%', rows: nom },
       { key: 'real', name: 'Real', color: RED, suf: '%', rows: real }] });
+  });
+  // Chart 9: household debt as % of GDP (her request 15 Dec 2026): household liabilities, mortgages and personal loans
+  // at the end of each quarter (M700981) divided by the last four quarters' nominal GDP (M015651, not seasonally
+  // adjusted, via sg_gdp), calculated
+  const GDPQ = () => memo('sg_gdp', 'nom4', (d) => {
+    const q = d.filter((r) => r.component === 'GDP').map((r) => ({ date: String(r.date).slice(0, 10), v: J.num(r.nominal_level_orig) })).filter((r) => r.v != null).sort((a, b) => (a.date < b.date ? -1 : 1));
+    const out = new Map();
+    q.forEach((r, i) => { if (i >= 3) out.set(r.date, d3.sum(q.slice(i - 3, i + 1), (x) => x.v)); });
+    return out;
+  });
+  J.drawing('l-hdebt-chart', () => {
+    const h = HH(), G4 = GDPQ(); if (!J.ready('l-hdebt', h, G4)) return;
+    const pct = (rows) => (rows || []).filter((r) => G4.has(r.date)).map((r) => ({ date: r.date, v: (r.v / G4.get(r.date)) * 100 }));
+    J.chart('l-hdebt', { off: 'l-hdebt-Q', unit: '% of GDP', q: true, aria: 'Singapore household debt as a share of GDP, quarterly', series: [
+      { key: 'tot', name: 'Total', color: BLUE, suf: '%', rows: pct(h.liab) },
+      { key: 'mort', name: 'Mortgages', color: RED, suf: '%', rows: pct(h.mortgage) },
+      { key: 'pers', name: 'Personal loans', color: YELLOW, suf: '%', rows: pct(h.personal) }] });
   });
 })();
