@@ -72,14 +72,14 @@ SUBS = {
     "csp_pad": "public administration & defence", "csp_edu": "education", "csp_hss": "health & social services",
     "csp_aer": "arts, entertainment & recreation", "csp_oth": "other services - others",
 }
-# MOM Report on Wage Practices 2025, Chart A1: total wage change incl. employer CPF, all industries, % (data.gov.sg's
-# industry table has no total)
-WAGE_TOTAL = {2015: 4.9, 2016: 3.1, 2017: 3.8, 2018: 4.6, 2019: 3.9, 2020: 1.2, 2021: 3.9, 2022: 6.5, 2023: 5.2,
-              2024: 5.6, 2025: 4.9}
-# Same chart, real total wage change, % (deflated by MOM with CPI all items): stored as sector tot, measure wage_real
-# (her request 15 Dec 2026, for the Labour tab's chart 2)
-WAGE_TOTAL_REAL = {2015: 5.4, 2016: 3.6, 2017: 3.2, 2018: 4.2, 2019: 3.3, 2020: 1.4, 2021: 1.6, 2022: 0.4, 2023: 0.4,
-                   2024: 3.2, 2025: 4.0}
+# MOM total wage change incl. employer CPF, all industries, %, nominal and real (real deflated by MOM with CPI all items),
+# 2009-2025, as published on MOM's StatShare (chart "Total Wage Change", wage-change-and-bonus-quantum, read 15 Dec 2026;
+# the same figures as the Report on Wage Practices 2025, Chart A1, for 2015-2025). data.gov.sg's industry table has no
+# total. Typed in; update each May. Real is stored as sector tot, measure wage_real (her request 15 Dec 2026).
+WAGE_TOTAL = {2009: -0.4, 2010: 5.7, 2011: 6.1, 2012: 4.2, 2013: 5.3, 2014: 4.9, 2015: 4.9, 2016: 3.1, 2017: 3.8,
+              2018: 4.6, 2019: 3.9, 2020: 1.2, 2021: 3.9, 2022: 6.5, 2023: 5.2, 2024: 5.6, 2025: 4.9}
+WAGE_TOTAL_REAL = {2009: -1.0, 2010: 2.9, 2011: 0.8, 2012: -0.4, 2013: 2.9, 2014: 3.9, 2015: 5.4, 2016: 3.6, 2017: 3.2,
+                   2018: 4.2, 2019: 3.3, 2020: 1.4, 2021: 1.6, 2022: 0.4, 2023: 0.4, 2024: 3.2, 2025: 4.0}
 # MOM ind2 (normalised: lower case, single spaces) -> (sector, part)
 WAGE_IND = {
     "manufacturing": ("mfg", ""), "construction": ("con", ""), "wholesale trade": ("wr", "wholesale"),
@@ -90,12 +90,12 @@ WAGE_IND = {
     "community social and personal services": ("csp", ""),
 }
 
-# MOM Report on Wage Practices 2025 (released 28 May 2026), Table A2, total wage change incl. employer CPF, %: used for
-# a year data.gov.sg does not have yet (her request, 15 Dec 2026); data.gov.sg's own figures replace these once posted.
-# Finance & insurance is left out: MOM gives financial services (5.9) and insurance services (6.6) separately for 2025.
-REPORT = {"year": 2025, "url": "https://stats.mom.gov.sg/iMAS_PdfLibrary/mrsd-report-on-wage-practices-2025.pdf",
-          "values": {("mfg", ""): 4.1, ("con", ""): 4.0, ("wr", "wholesale"): 4.4, ("wr", "retail"): 4.4, ("ts", ""): 4.9,
-                     ("af", "accommodation"): 3.9, ("af", "fnb"): 3.9, ("ic", ""): 4.7, ("re", ""): 5.3,
+# MOM total wage change incl. employer CPF by industry, %, for a year data.gov.sg does not have yet (her request, 15 Dec
+# 2026), as published on MOM's StatShare (Total Wage Change, Industry breakdown, read 15 Dec 2026; it gives finance &
+# insurance 6.0 and retail 4.2 for 2025); data.gov.sg's own figures replace these once posted.
+REPORT = {"year": 2025, "url": "https://eservices.mom.gov.sg/statshare (Total Wage Change, by industry)",
+          "values": {("mfg", ""): 4.1, ("con", ""): 4.0, ("wr", "wholesale"): 4.4, ("wr", "retail"): 4.2, ("ts", ""): 4.9,
+                     ("af", "accommodation"): 3.9, ("af", "fnb"): 3.9, ("ic", ""): 4.7, ("fi", ""): 6.0, ("re", ""): 5.3,
                      ("prof", ""): 5.1, ("adm", ""): 7.5, ("csp", ""): 5.0}}
 
 
@@ -208,7 +208,7 @@ def update(**_):
     if not any(y == REPORT["year"] and m[0] != "tot" for (m, y) in wage):
         for m, v in REPORT["values"].items():
             wage[(m, REPORT["year"])] = v
-        warnings.append(f"wage change {REPORT['year']}: from MOM's report ({REPORT['url']}), not yet on data.gov.sg")
+        warnings.append(f"wage change {REPORT['year']}: from MOM StatShare ({REPORT['url']}), not yet on data.gov.sg")
     rows += [{"date": f"{y}-01-01", "sector": m[0], "part": m[1], "measure": "wage_nominal", "value": v} for (m, y), v in wage.items()]
     # median gross monthly income from employment incl. employer CPF, full-time employed residents, by industry, June
     # (MOM Comprehensive Labour Force Survey, table mrsd_50_Res_Ind_income.xlsx, sheet "Incl CPF", as published). MOM
