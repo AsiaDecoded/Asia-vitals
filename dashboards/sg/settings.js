@@ -8,7 +8,6 @@ window.JG_SETTINGS = {
   'l-ur': { start: '2000-01-01' },
   'l-ejw': { start: '1991-01-01' },
   'l-emp': { start: '2017-01-01' },
-  'l-rwc': { start: '2016-01-01' },
   'l-inc': { start: '2015-01-01', view: 'L' },
   'l-tr': { start: '2003-01-01' },
   'l-hdebt': { start: '2000-01-01' },

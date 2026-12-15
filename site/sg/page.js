@@ -275,36 +275,7 @@
       { key: 'rwage', name: 'Real wage', color: RED, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) }] });
   });
 
-  // Chart 4: contribution to real wage growth by sector (calculated, her choice of wage-bill weights): MOM wage change
-  // deflated by annual average CPI, times the unit's share of the previous year's compensation of employees (M016011)
-  const WUNITS = [['mfg', ''], ['con', ''], ['wr', 'wholesale'], ['wr', 'retail'], ['ts', ''], ['af', 'accommodation'], ['af', 'fnb'],
-    ['ic', ''], ['fi', ''], ['re', ''], ['prof', ''], ['adm', ''], ['csp', '']];
-  const WGROUPS = [['fi', 'Finance & insurance', BLUE], ['wr', 'Wholesale & retail trade', RED], ['csp', 'Community, social & personal services', YELLOW], ['mfg', 'Manufacturing', GREEN]];
-  J.drawing('l-rwc-chart', () => {
-    const L = LAB(), C = CPIY(); if (!J.ready('l-rwc', L, C)) return;
-    J.state.annual['l-rwc'] = true;
-    const g = (u, m) => L[`${u[0]}|${u[1]}|${m}`] || new Map();
-    const years = Array.from(g(['mfg', ''], 'wage_nominal').keys()).sort();
-    const byGroup = { fi: [], wr: [], csp: [], mfg: [], rest: [], tot: [] };
-    years.forEach((y) => {
-      if (!C.has(y)) return;
-      const ok = WUNITS.every((u) => g(u, 'wage_nominal').has(y) && g(u, 'coe').has(y - 1));
-      if (!ok) return;
-      const tot = d3.sum(WUNITS, (u) => g(u, 'coe').get(y - 1)), acc = { fi: 0, wr: 0, csp: 0, mfg: 0, rest: 0 };
-      WUNITS.forEach((u) => {
-        const real = ((1 + g(u, 'wage_nominal').get(y) / 100) / (1 + C.get(y) / 100) - 1) * 100;
-        const c = (g(u, 'coe').get(y - 1) / tot) * real, key = acc[u[0]] != null ? u[0] : 'rest';
-        acc[key] += c;
-      });
-      const date = `${y}-01-01`;
-      Object.entries(acc).forEach(([k, v]) => byGroup[k].push({ date, v }));
-      byGroup.tot.push({ date, v: d3.sum(Object.values(acc)) });
-    });
-    const stack = WGROUPS.map(([k, name, color]) => ({ k, name, color })).concat([{ k: 'rest', name: 'Rest', color: GREY }]);
-    J.chart('l-rwc', { off: 'l-rwc-A', unit: 'ppt', zero: true, a: true, aria: 'Contribution to Singapore real wage growth by sector, annual', series: [
-      { key: 'tot', name: 'Real wage growth', color: NAVY, top: true, suf: '%', rows: byGroup.tot }]
-      .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: i, suf: ' ppt', rows: byGroup[p.k] }))) });
-  });
+
 
   // Chart 5: median monthly household market income per household (M810871). Level: nominal as published (no real
   // level: SingStat publishes none; her choice 15 Dec 2026). Growth: real as published; nominal, y/y of the published
