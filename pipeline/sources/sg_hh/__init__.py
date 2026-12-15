@@ -12,7 +12,7 @@ Downloaded here (SingStat Table Builder):
   M700981 household sector balance sheet, end of quarter (S$ million): liabilities, mortgage loans, personal loans
     (motor vehicle, credit/charge cards, others).
   17920 average annual government transfers per household member among resident households by type of dwelling
-    (S$; Key Household Income Trends), added once its layout is checked.
+    (S$ a year; Key Household Income Trends; rows are years, columns dwelling types): series tr_<dwelling>.
 
 Output data/sg/hh/sg_hh.csv: date (first month of the period; YYYY-01-01 for annual), series, value.
 """
@@ -57,6 +57,30 @@ def _date(key):
     return f"{int(y)}-{3 * int(q[0]) - 2:02d}-01"
 
 
+# 17920 column (lower case, footnote marks dropped) -> series
+DWELL = {"total": "tr_tot", "hdb 1- & 2- room flats": "tr_h12", "hdb 3-room flats": "tr_h3", "hdb 4-room flats": "tr_h4",
+         "hdb 5-room & executive flats": "tr_h5", "condominiums & other apartments": "tr_condo", "landed properties": "tr_landed"}
+
+
+def _transfers(errors):
+    d = (singstat._get(f"{singstat.BASE}/tabledata/17920?limit=5000").get("Data") or {}).get("row") or []
+    out = []
+    for r in d:
+        y = str(r.get("rowText", "")).strip()
+        if not (len(y) == 4 and y.isdigit()):
+            continue
+        for c in r.get("columns") or []:
+            k = _norm(str(c.get("key", "")).split("/")[0].rstrip("0123456789"))
+            if k in DWELL:
+                try:
+                    out.append({"date": f"{y}-01-01", "series": DWELL[k], "value": float(str(c["value"]).replace(",", ""))})
+                except (TypeError, ValueError):
+                    pass
+    got = {r["series"] for r in out}
+    errors += [f"17920: no column for {v}" for v in DWELL.values() if v not in got]
+    return out
+
+
 def update(**_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
@@ -76,6 +100,7 @@ def update(**_):
                 rows.append({"date": _date(c.get("key")), "series": k, "value": v})
             except (TypeError, ValueError, IndexError):
                 continue
+    rows += _transfers(errors)
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
@@ -90,6 +115,6 @@ def update(**_):
     code = "H" + "-".join(last[k][:7] for k in ("ur_tot", "saving_rate", "liab")) + "-" + last["inc_med"][:4]
     label = (f"unemployment to {last['ur_tot'][:7]}, saving rate to {last['saving_rate'][:7]}, household balance sheet to "
              f"{last['liab'][:7]}, household income to {last['inc_med'][:4]}")
-    write_release(OUT, {"code": code, "label": label, "table": "SingStat " + ", ".join(sorted(tables))}, [], len(rows),
+    write_release(OUT, {"code": code, "label": label, "table": "SingStat " + ", ".join(sorted(tables) + ["17920"])}, [], len(rows),
                   {"fingerprint": stamp})
     return {"updated": True, "code": code, "summary": f"{label}: {len(rows)} rows"}
