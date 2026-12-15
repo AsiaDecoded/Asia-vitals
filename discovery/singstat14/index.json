@@ -1,0 +1,6364 @@
+{
+ "M015031": {
+  "title": "Gross National Income, National Saving And Investment At Current Prices, Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Gross National Income",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Net Income From Abroad",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Gross Domestic Product",
+    "Million Dollars"
+   ],
+   [
+    "2",
+    "Gross National Saving",
+    "Million Dollars"
+   ],
+   [
+    "2.1",
+    "Gross Domestic Saving",
+    "Million Dollars"
+   ],
+   [
+    "2.1.1",
+    "Gross Domestic Product",
+    "Million Dollars"
+   ],
+   [
+    "2.1.2",
+    "Private & Government Consumption Expenditure",
+    "Million Dollars"
+   ],
+   [
+    "2.1.3",
+    "Statistical Discrepancy",
+    "Million Dollars"
+   ],
+   [
+    "2.2",
+    "Net Income From Abroad",
+    "Million Dollars"
+   ],
+   [
+    "2.3",
+    "Net Current Transfers From Abroad",
+    "Million Dollars"
+   ],
+   [
+    "3",
+    "Gross Capital Formation",
+    "Million Dollars"
+   ],
+   [
+    "3.1",
+    "Gross National Saving",
+    "Million Dollars"
+   ],
+   [
+    "3.4",
+    "Net Borrowing From/Lending To Abroad & Net Capital Transfers From Abroad",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M015101": {
+  "title": "Gross National Income, National Saving And Investment At Current Prices In USD, Annual",
+  "frequency": "Annual",
+  "start": "1960",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "91",
+    "Gross National Income",
+    "Million US Dollars"
+   ],
+   [
+    "91.3",
+    "Net Income From Abroad",
+    "Million US Dollars"
+   ],
+   [
+    "91.4",
+    "Gross Domestic Product",
+    "Million US Dollars"
+   ],
+   [
+    "92",
+    "Gross National Saving",
+    "Million US Dollars"
+   ],
+   [
+    "92.1",
+    "Gross Domestic Saving",
+    "Million US Dollars"
+   ],
+   [
+    "92.1.1",
+    "Gross Domestic Product",
+    "Million US Dollars"
+   ],
+   [
+    "92.1.2",
+    "Private & Government Consumption Expenditure",
+    "Million US Dollars"
+   ],
+   [
+    "92.1.3",
+    "Statistical Discrepancy",
+    "Million US Dollars"
+   ],
+   [
+    "92.2",
+    "Net Income From Abroad",
+    "Million US Dollars"
+   ],
+   [
+    "92.3",
+    "Net Current Transfers From Abroad",
+    "Million US Dollars"
+   ],
+   [
+    "93",
+    "Gross Capital Formation",
+    "Million US Dollars"
+   ],
+   [
+    "93.1",
+    "Gross National Saving",
+    "Million US Dollars"
+   ],
+   [
+    "93.4",
+    "Net Borrowing From/ Lending '-' To Abroad & Net Capital Transfers From Abroad",
+    "Million US Dollars"
+   ],
+   [
+    "999",
+    "Exchange Rate - Average For Period",
+    "Singapore Dollar Per US Dollar"
+   ]
+  ]
+ },
+ "M182332": {
+  "title": "Unemployment Rate Aged 15 Years And Over, End June, Annual, Seasonally Adjusted",
+  "frequency": "Annual",
+  "start": "1992",
+  "end": "2026",
+  "updated": "22/09/2026",
+  "rows": [
+   [
+    "4",
+    "Total Unemployment Rate, (SA)",
+    "Per Cent"
+   ],
+   [
+    "5",
+    "Resident Unemployment Rate, (SA)",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M182341": {
+  "title": "Unemployment Rate (End Of Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1992 1Q",
+  "end": "2026 3Q",
+  "updated": "30/10/2026",
+  "rows": [
+   [
+    "1",
+    "Total Unemployment Rate",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Resident Unemployment Rate",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Citizen Unemployment Rate",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M182342": {
+  "title": "Unemployment Rate (End Of Period), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1992 1Q",
+  "end": "2026 3Q",
+  "updated": "30/10/2026",
+  "rows": [
+   [
+    "1",
+    "Total Unemployment Rate, (SA)",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Resident Unemployment Rate, (SA)",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Citizen Unemployment Rate, (SA)",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M182581": {
+  "title": "Changes In Average Monthly Nominal Earnings Per Employee, (Compared To The Same Period A Year Ago), Annual",
+  "frequency": "Annual",
+  "start": "2001",
+  "end": "2025",
+  "updated": "04/03/2026",
+  "rows": [
+   [
+    "1",
+    "Overall Economy",
+    "Index"
+   ]
+  ]
+ },
+ "M182941": {
+  "title": "Average Monthly Nominal Earnings Per Employee, Annual",
+  "frequency": "Annual",
+  "start": "2001",
+  "end": "2025",
+  "updated": "04/03/2026",
+  "rows": [
+   [
+    "1",
+    "Overall Economy",
+    "Dollar"
+   ]
+  ]
+ },
+ "M183401": {
+  "title": "Average Resident Unemployment Rate By Sex, Age And Highest Qualification Attained (HQA), Annual",
+  "frequency": "Annual",
+  "start": "1992",
+  "end": "2025",
+  "updated": "07/12/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Sex: Male",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Sex: Female",
+    "Per Cent"
+   ],
+   [
+    "4",
+    "Age Group (Years): Below 30",
+    "Per Cent"
+   ],
+   [
+    "6",
+    "Age Group (Years): 25 - 29",
+    "Per Cent"
+   ],
+   [
+    "7",
+    "Age Group (Years): 30 - 39",
+    "Per Cent"
+   ],
+   [
+    "8",
+    "Age Group (Years): 40 - 49",
+    "Per Cent"
+   ],
+   [
+    "9",
+    "Age Group (Years): 50 & Over",
+    "Per Cent"
+   ],
+   [
+    "9.1",
+    "Age Group (Years): 50 - 59",
+    "Per Cent"
+   ],
+   [
+    "9.2",
+    "Age Group (Years): 60 & Over",
+    "Per Cent"
+   ],
+   [
+    "10",
+    "Age Group (Years): 25 & Over",
+    "Per Cent"
+   ],
+   [
+    "11",
+    "Age Group (Years): 15 - 24",
+    "Per Cent"
+   ],
+   [
+    "11.1",
+    "Sex: Male",
+    "Per Cent"
+   ],
+   [
+    "11.2",
+    "Sex: Female",
+    "Per Cent"
+   ],
+   [
+    "21",
+    "Highest Qualification Attained: Below Secondary",
+    "Per Cent"
+   ],
+   [
+    "22",
+    "Highest Qualification Attained: Secondary",
+    "Per Cent"
+   ],
+   [
+    "23",
+    "Highest Qualification Attained: Post-Secondary (Non-Tertiary)",
+    "Per Cent"
+   ],
+   [
+    "24",
+    "Highest Qualification Attained: Diploma & Professional Qualification",
+    "Per Cent"
+   ],
+   [
+    "25",
+    "Highest Qualification Attained: Degree",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M184121": {
+  "title": "Resident Unemployment Rate Of Persons With Disabilities Aged 15 - 64 Years, Annual",
+  "frequency": "Annual",
+  "start": "2019",
+  "end": "2025",
+  "updated": "11/05/2026",
+  "rows": [
+   [
+    "1",
+    "Resident Unemployment Rate Of Persons With Disabilities Aged 15 - 64 Years",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M184141": {
+  "title": "Resident Long-Term Unemployment (At Least 25 Weeks) (Annual Average), Annual",
+  "frequency": "Annual",
+  "start": "1992",
+  "end": "2024",
+  "updated": "03/04/2025",
+  "rows": [
+   [
+    "1",
+    "Long-Term Unemployment Rate",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Long-Term Unemployed",
+    "Thousand"
+   ]
+  ]
+ },
+ "M184151": {
+  "title": "Average Resident Long-Term Unemployment Rate By Sex, Age And Highest Qualification Attained (HQA), Annual",
+  "frequency": "Annual",
+  "start": "1992",
+  "end": "2024",
+  "updated": "24/03/2025",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Male",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Female",
+    "Per Cent"
+   ],
+   [
+    "4",
+    "Below 30 Years",
+    "Per Cent"
+   ],
+   [
+    "4.1",
+    "15 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "6",
+    "30 - 39 Years",
+    "Per Cent"
+   ],
+   [
+    "7",
+    "40 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "7.1",
+    "40 - 49 Years",
+    "Per Cent"
+   ],
+   [
+    "7.2",
+    "50 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "7.2.1",
+    "50 - 59 Years",
+    "Per Cent"
+   ],
+   [
+    "7.2.2",
+    "60 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "8",
+    "Below Secondary",
+    "Per Cent"
+   ],
+   [
+    "9",
+    "Secondary",
+    "Per Cent"
+   ],
+   [
+    "10",
+    "Post-Secondary (Non-Tertiary)",
+    "Per Cent"
+   ],
+   [
+    "11",
+    "Diploma & Professional Qualification",
+    "Per Cent"
+   ],
+   [
+    "12",
+    "Degree",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M212151": {
+  "title": "Distribution Of Monthly Household Expenditure By Type Of Goods And Services, Quinquennial",
+  "frequency": "Quinquennial",
+  "start": "1993",
+  "end": "2023",
+  "updated": "28/11/2024",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Food And Food Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.1.1",
+    "Food And Non-Alcoholic Beverages",
+    "Per Cent"
+   ],
+   [
+    "1.1.2",
+    "Food And Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Clothing And Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Housing And Related Expenditure",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Housing And Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.3.1.1",
+    "Imputed Rental Of Owner-Occupied Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Furnishing, Household Equipment And Routine Household Maintenance",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Health",
+    "Per Cent"
+   ],
+   [
+    "1.5",
+    "Transport",
+    "Per Cent"
+   ],
+   [
+    "1.6",
+    "Information And Communication",
+    "Per Cent"
+   ],
+   [
+    "1.7",
+    "Recreation, Sport And Culture",
+    "Per Cent"
+   ],
+   [
+    "1.8",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.9",
+    "Accommodation Services",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "Insurance And Financial Services",
+    "Per Cent"
+   ],
+   [
+    "1.99",
+    "Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M212981": {
+  "title": "Average Monthly Household Expenditure Among Resident Households By Type Of Goods And Services, Quinquennial",
+  "frequency": "Quinquennial",
+  "start": "1993",
+  "end": "2023",
+  "updated": "28/11/2024",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Dollar"
+   ],
+   [
+    "1.1",
+    "Food And Food Serving Services",
+    "Dollar"
+   ],
+   [
+    "1.1.1",
+    "Food And Non-Alcoholic Beverages",
+    "Dollar"
+   ],
+   [
+    "1.1.2",
+    "Food And Beverage Serving Services",
+    "Dollar"
+   ],
+   [
+    "1.2",
+    "Clothing And Footwear",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Housing And Related Expenditure",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Housing And Utilities",
+    "Dollar"
+   ],
+   [
+    "1.3.1.1",
+    "Imputed Rental Of Owner-Occupied Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Furnishing, Household Equipment And Routine Household Maintenance",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Health",
+    "Dollar"
+   ],
+   [
+    "1.5",
+    "Transport",
+    "Dollar"
+   ],
+   [
+    "1.6",
+    "Information And Communication",
+    "Dollar"
+   ],
+   [
+    "1.7",
+    "Recreation, Sport And Culture",
+    "Dollar"
+   ],
+   [
+    "1.8",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.9",
+    "Accommodation Services",
+    "Dollar"
+   ],
+   [
+    "1.10",
+    "Insurance And Financial Services",
+    "Dollar"
+   ],
+   [
+    "1.99",
+    "Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M213911": {
+  "title": "Consumer Price Index (CPI) By Household Income Group, Lowest 20%, 2024 As Base Year, Annual",
+  "frequency": "Annual",
+  "start": "1993",
+  "end": "2025",
+  "updated": "23/01/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Index"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Index"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Index"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Index"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Index"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Index"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Index"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Index"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Index"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Index"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Index"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Index"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Index"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Index"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Index"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Index"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Index"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Index"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Index"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Index"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Index"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Index"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Index"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Index"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Index"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Index"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Index"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Index"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Index"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Index"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Index"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Index"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Index"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Index"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Index"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Index"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Index"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Index"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Index"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Index"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Index"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Index"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Index"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Index"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Index"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Index"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Index"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Index"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Index"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Index"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Index"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Index"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Index"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Index"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Index"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Index"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Index"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Index"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Index"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Index"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Index"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Index"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Index"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Index"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Index"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Index"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Index"
+   ]
+  ]
+ },
+ "M213921": {
+  "title": "Consumer Price Index (CPI) By Household Income Group, Middle 60%, 2024 As Base Year, Annual",
+  "frequency": "Annual",
+  "start": "1993",
+  "end": "2025",
+  "updated": "23/01/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Index"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Index"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Index"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Index"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Index"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Index"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Index"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Index"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Index"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Index"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Index"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Index"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Index"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Index"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Index"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Index"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Index"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Index"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Index"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Index"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Index"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Index"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Index"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Index"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Index"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Index"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Index"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Index"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Index"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Index"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Index"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Index"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Index"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Index"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Index"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Index"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Index"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Index"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Index"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Index"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Index"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Index"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Index"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Index"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Index"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Index"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Index"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Index"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Index"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Index"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Index"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Index"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Index"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Index"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Index"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Index"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Index"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Index"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Index"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Index"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Index"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Index"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Index"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Index"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Index"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Index"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Index"
+   ]
+  ]
+ },
+ "M213931": {
+  "title": "Consumer Price Index (CPI) By Household Income Group, Highest 20%, 2024 As Base Year, Annual",
+  "frequency": "Annual",
+  "start": "1993",
+  "end": "2025",
+  "updated": "23/01/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Index"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Index"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Index"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Index"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Index"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Index"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Index"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Index"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Index"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Index"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Index"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Index"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Index"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Index"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Index"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Index"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Index"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Index"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Index"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Index"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Index"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Index"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Index"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Index"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Index"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Index"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Index"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Index"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Index"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Index"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Index"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Index"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Index"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Index"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Index"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Index"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Index"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Index"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Index"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Index"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Index"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Index"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Index"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Index"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Index"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Index"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Index"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Index"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Index"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Index"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Index"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Index"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Index"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Index"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Index"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Index"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Index"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Index"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Index"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Index"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Index"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Index"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Index"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Index"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Index"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Index"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Index"
+   ]
+  ]
+ },
+ "M213941": {
+  "title": "Consumer Price Index (CPI) By Household Income Group, Lowest 20%, 2024 As Base Year, Half-Yearly",
+  "frequency": "Half-Yearly",
+  "start": "1993 1H",
+  "end": "2026 1H",
+  "updated": "23/07/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Index"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Index"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Index"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Index"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Index"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Index"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Index"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Index"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Index"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Index"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Index"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Index"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Index"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Index"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Index"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Index"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Index"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Index"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Index"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Index"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Index"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Index"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Index"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Index"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Index"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Index"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Index"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Index"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Index"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Index"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Index"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Index"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Index"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Index"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Index"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Index"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Index"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Index"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Index"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Index"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Index"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Index"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Index"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Index"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Index"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Index"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Index"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Index"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Index"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Index"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Index"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Index"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Index"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Index"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Index"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Index"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Index"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Index"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Index"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Index"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Index"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Index"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Index"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Index"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Index"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Index"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Index"
+   ]
+  ]
+ },
+ "M213951": {
+  "title": "Consumer Price Index (CPI) By Household Income Group, Middle 60%, 2024 As Base Year, Half-Yearly",
+  "frequency": "Half-Yearly",
+  "start": "1993 1H",
+  "end": "2026 1H",
+  "updated": "23/07/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Index"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Index"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Index"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Index"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Index"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Index"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Index"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Index"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Index"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Index"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Index"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Index"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Index"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Index"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Index"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Index"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Index"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Index"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Index"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Index"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Index"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Index"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Index"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Index"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Index"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Index"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Index"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Index"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Index"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Index"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Index"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Index"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Index"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Index"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Index"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Index"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Index"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Index"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Index"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Index"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Index"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Index"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Index"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Index"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Index"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Index"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Index"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Index"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Index"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Index"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Index"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Index"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Index"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Index"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Index"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Index"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Index"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Index"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Index"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Index"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Index"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Index"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Index"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Index"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Index"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Index"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Index"
+   ]
+  ]
+ },
+ "M213961": {
+  "title": "Consumer Price Index (CPI) By Household Income Group, Highest 20%, 2024 As Base Year, Half-Yearly",
+  "frequency": "Half-Yearly",
+  "start": "1993 1H",
+  "end": "2026 1H",
+  "updated": "23/07/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Index"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Index"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Index"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Index"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Index"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Index"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Index"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Index"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Index"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Index"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Index"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Index"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Index"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Index"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Index"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Index"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Index"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Index"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Index"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Index"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Index"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Index"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Index"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Index"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Index"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Index"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Index"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Index"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Index"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Index"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Index"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Index"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Index"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Index"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Index"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Index"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Index"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Index"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Index"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Index"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Index"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Index"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Index"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Index"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Index"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Index"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Index"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Index"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Index"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Index"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Index"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Index"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Index"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Index"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Index"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Index"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Index"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Index"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Index"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Index"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Index"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Index"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Index"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Index"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Index"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Index"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Index"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Index"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Index"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Index"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Index"
+   ]
+  ]
+ },
+ "M213971": {
+  "title": "Percent Change In Consumer Price Index (CPI) By Household Income Group Over Corresponding Period Of Previous Year, Lowest 20%, 2024 As Base Year, Annual",
+  "frequency": "Annual",
+  "start": "1994",
+  "end": "2025",
+  "updated": "23/01/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Per Cent"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Per Cent"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Per Cent"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Per Cent"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Per Cent"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Per Cent"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Per Cent"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Per Cent"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Per Cent"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Per Cent"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Per Cent"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Per Cent"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Per Cent"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Per Cent"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Per Cent"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Per Cent"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Per Cent"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Per Cent"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Per Cent"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Per Cent"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Per Cent"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Per Cent"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Per Cent"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Per Cent"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Per Cent"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Per Cent"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Per Cent"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Per Cent"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Per Cent"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Per Cent"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Per Cent"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Per Cent"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Per Cent"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Per Cent"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Per Cent"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Per Cent"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Per Cent"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Per Cent"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Per Cent"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Per Cent"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M213981": {
+  "title": "Percent Change In Consumer Price Index (CPI) By Household Income Group Over Corresponding Period Of Previous Year, Middle 60%, 2024 As Base Year, Annual",
+  "frequency": "Annual",
+  "start": "1994",
+  "end": "2025",
+  "updated": "23/01/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Per Cent"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Per Cent"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Per Cent"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Per Cent"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Per Cent"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Per Cent"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Per Cent"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Per Cent"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Per Cent"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Per Cent"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Per Cent"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Per Cent"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Per Cent"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Per Cent"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Per Cent"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Per Cent"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Per Cent"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Per Cent"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Per Cent"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Per Cent"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Per Cent"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Per Cent"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Per Cent"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Per Cent"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Per Cent"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Per Cent"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Per Cent"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Per Cent"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Per Cent"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Per Cent"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Per Cent"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Per Cent"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Per Cent"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Per Cent"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Per Cent"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Per Cent"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Per Cent"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Per Cent"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Per Cent"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Per Cent"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M213991": {
+  "title": "Percent Change In Consumer Price Index (CPI) By Household Income Group Over Corresponding Period Of Previous Year, Highest 20%, 2024 As Base Year, Annual",
+  "frequency": "Annual",
+  "start": "1994",
+  "end": "2025",
+  "updated": "23/01/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Per Cent"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Per Cent"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Per Cent"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Per Cent"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Per Cent"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Per Cent"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Per Cent"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Per Cent"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Per Cent"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Per Cent"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Per Cent"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Per Cent"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Per Cent"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Per Cent"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Per Cent"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Per Cent"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Per Cent"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Per Cent"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Per Cent"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Per Cent"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Per Cent"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Per Cent"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Per Cent"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Per Cent"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Per Cent"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Per Cent"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Per Cent"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Per Cent"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Per Cent"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Per Cent"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Per Cent"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Per Cent"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Per Cent"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Per Cent"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Per Cent"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Per Cent"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Per Cent"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Per Cent"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Per Cent"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Per Cent"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M214001": {
+  "title": "Percent Change In Consumer Price Index (CPI) By Household Income Group Over Corresponding Period Of Previous Year, Lowest 20%, 2024 As Base Year, Half-Yearly",
+  "frequency": "Half-Yearly",
+  "start": "1994 1H",
+  "end": "2026 1H",
+  "updated": "23/07/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Per Cent"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Per Cent"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Per Cent"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Per Cent"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Per Cent"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Per Cent"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Per Cent"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Per Cent"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Per Cent"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Per Cent"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Per Cent"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Per Cent"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Per Cent"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Per Cent"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Per Cent"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Per Cent"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Per Cent"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Per Cent"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Per Cent"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Per Cent"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Per Cent"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Per Cent"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Per Cent"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Per Cent"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Per Cent"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Per Cent"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Per Cent"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Per Cent"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Per Cent"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Per Cent"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Per Cent"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Per Cent"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Per Cent"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Per Cent"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Per Cent"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Per Cent"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Per Cent"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Per Cent"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Per Cent"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Per Cent"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M214011": {
+  "title": "Percent Change In Consumer Price Index (CPI) By Household Income Group Over Corresponding Period Of Previous Year, Middle 60%, 2024 As Base Year, Half-Yearly",
+  "frequency": "Half-Yearly",
+  "start": "1994 1H",
+  "end": "2026 1H",
+  "updated": "23/07/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Per Cent"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Per Cent"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Per Cent"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Per Cent"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Per Cent"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Per Cent"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Per Cent"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Per Cent"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Per Cent"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Per Cent"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Per Cent"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Per Cent"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Per Cent"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Per Cent"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Per Cent"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Per Cent"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Per Cent"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Per Cent"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Per Cent"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Per Cent"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Per Cent"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Per Cent"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Per Cent"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Per Cent"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Per Cent"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Per Cent"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Per Cent"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Per Cent"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Per Cent"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Per Cent"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Per Cent"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Per Cent"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Per Cent"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Per Cent"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Per Cent"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Per Cent"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Per Cent"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Per Cent"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Per Cent"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Per Cent"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M214021": {
+  "title": "Percent Change In Consumer Price Index (CPI) By Household Income Group Over Corresponding Period Of Previous Year, Highest 20%, 2024 As Base Year, Half-Yearly",
+  "frequency": "Half-Yearly",
+  "start": "1994 1H",
+  "end": "2026 1H",
+  "updated": "23/07/2026",
+  "rows": [
+   [
+    "1",
+    "All Items",
+    "Per Cent"
+   ],
+   [
+    "1.0",
+    "Food",
+    "Per Cent"
+   ],
+   [
+    "1.01",
+    "Food Excl Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.01.1",
+    "Rice & Cereal Products",
+    "Per Cent"
+   ],
+   [
+    "1.01.2",
+    "Meat",
+    "Per Cent"
+   ],
+   [
+    "1.01.3",
+    "Fish & Other Seafood",
+    "Per Cent"
+   ],
+   [
+    "1.01.4",
+    "Milk, Other Dairy Products & Eggs",
+    "Per Cent"
+   ],
+   [
+    "1.01.5",
+    "Oils & Fats",
+    "Per Cent"
+   ],
+   [
+    "1.01.6",
+    "Fruits & Nuts",
+    "Per Cent"
+   ],
+   [
+    "1.01.7",
+    "Vegetables",
+    "Per Cent"
+   ],
+   [
+    "1.01.8",
+    "Sugar, Confectionery & Desserts",
+    "Per Cent"
+   ],
+   [
+    "1.01.9",
+    "Ready-Made Food & Other Food Products Nec",
+    "Per Cent"
+   ],
+   [
+    "1.01.10",
+    "Non-Alcoholic Beverages",
+    "Per Cent"
+   ],
+   [
+    "1.02",
+    "Clothing & Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.02.1",
+    "Clothing",
+    "Per Cent"
+   ],
+   [
+    "1.02.2",
+    "Footwear",
+    "Per Cent"
+   ],
+   [
+    "1.03",
+    "Housing & Utilities",
+    "Per Cent"
+   ],
+   [
+    "1.03.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.03.2",
+    "Utilities & Other Fuels",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.1",
+    "Water Supply",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.2",
+    "Electricity",
+    "Per Cent"
+   ],
+   [
+    "1.03.2.3",
+    "Gas",
+    "Per Cent"
+   ],
+   [
+    "1.04",
+    "Household Durables & Services",
+    "Per Cent"
+   ],
+   [
+    "1.04.1",
+    "Furniture & Furnishings",
+    "Per Cent"
+   ],
+   [
+    "1.04.2",
+    "Household Textiles",
+    "Per Cent"
+   ],
+   [
+    "1.04.3",
+    "Household Appliances",
+    "Per Cent"
+   ],
+   [
+    "1.04.4",
+    "Glassware, Tableware & Household Utensils",
+    "Per Cent"
+   ],
+   [
+    "1.04.5",
+    "Tools & Equipment For House & Garden",
+    "Per Cent"
+   ],
+   [
+    "1.04.6",
+    "Household Services & Supplies",
+    "Per Cent"
+   ],
+   [
+    "1.05",
+    "Health",
+    "Per Cent"
+   ],
+   [
+    "1.05.1",
+    "Medicines & Health Products",
+    "Per Cent"
+   ],
+   [
+    "1.05.2",
+    "Outpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.3",
+    "Inpatient Care Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.4",
+    "Other Health Services",
+    "Per Cent"
+   ],
+   [
+    "1.05.5",
+    "Health Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.06",
+    "Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1",
+    "Private Transport",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.1",
+    "Motor Cars",
+    "Per Cent"
+   ],
+   [
+    "1.06.1.2",
+    "Petrol",
+    "Per Cent"
+   ],
+   [
+    "1.06.2",
+    "Land Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.1",
+    "Bus & Train Fares",
+    "Per Cent"
+   ],
+   [
+    "1.06.2.2",
+    "Point-To-Point Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3",
+    "Other Transport Services",
+    "Per Cent"
+   ],
+   [
+    "1.06.3.1",
+    "Airfares",
+    "Per Cent"
+   ],
+   [
+    "1.06.4",
+    "Transport Services Of Goods",
+    "Per Cent"
+   ],
+   [
+    "1.07",
+    "Information & Communication",
+    "Per Cent"
+   ],
+   [
+    "1.07.1",
+    "Information & Communication Equipment",
+    "Per Cent"
+   ],
+   [
+    "1.07.2",
+    "Software Excl Games",
+    "Per Cent"
+   ],
+   [
+    "1.07.3",
+    "Information & Communication Services",
+    "Per Cent"
+   ],
+   [
+    "1.08",
+    "Recreation, Sport & Culture",
+    "Per Cent"
+   ],
+   [
+    "1.08.1",
+    "Recreation & Cultural Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.2",
+    "Other Recreational Goods",
+    "Per Cent"
+   ],
+   [
+    "1.08.3",
+    "Garden Products & Pets",
+    "Per Cent"
+   ],
+   [
+    "1.08.4",
+    "Recreational Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.5",
+    "Cultural Services",
+    "Per Cent"
+   ],
+   [
+    "1.08.6",
+    "Newspapers, Books & Stationery",
+    "Per Cent"
+   ],
+   [
+    "1.08.7",
+    "Holiday Expenses",
+    "Per Cent"
+   ],
+   [
+    "1.09",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.1",
+    "General, Vocational & Higher Education",
+    "Per Cent"
+   ],
+   [
+    "1.09.2",
+    "Private Tuition & Other Educational Courses",
+    "Per Cent"
+   ],
+   [
+    "1.09.3",
+    "School Textbooks & Study Guides",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "Miscellaneous Goods & Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.1",
+    "Personal Care",
+    "Per Cent"
+   ],
+   [
+    "1.10.2",
+    "Alcoholic Beverages & Tobacco",
+    "Per Cent"
+   ],
+   [
+    "1.10.3",
+    "Other Personal Effects",
+    "Per Cent"
+   ],
+   [
+    "1.10.4",
+    "Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.10.5",
+    "Other Miscellaneous Services",
+    "Per Cent"
+   ],
+   [
+    "1.11",
+    "Food & Beverage Serving Services",
+    "Per Cent"
+   ],
+   [
+    "1.11.1",
+    "Restaurants, Cafes & Pubs",
+    "Per Cent"
+   ],
+   [
+    "1.11.2",
+    "Fast Food Restaurants",
+    "Per Cent"
+   ],
+   [
+    "1.11.3",
+    "Hawker Centres, And Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.1",
+    "Hawker Centres",
+    "Per Cent"
+   ],
+   [
+    "1.11.3.2",
+    "Food Courts, Coffee Shops & Kiosks",
+    "Per Cent"
+   ],
+   [
+    "1.11.4",
+    "Other Catering Services, Incl Vending Machines",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "All Items Less Accommodation",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "All Items Less Imputed Rentals For Housing",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M700161": {
+  "title": "Loans And Advances Of Finance Companies (End Of Period), Monthly",
+  "frequency": "Monthly",
+  "start": "1991 Jan",
+  "end": "2026 Oct",
+  "updated": "30/11/2026",
+  "rows": [
+   [
+    "1",
+    "Loans & Advances Of Finance Companies",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Hire Purchase Finance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Hire Purchase On Motor Vehicles",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Hire Purchase On Consumer Durables",
+    "Million Dollars"
+   ],
+   [
+    "1.1.999",
+    "Hire Purchase On Other Goods",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "Housing Loans",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M700171": {
+  "title": "Finance Companies' Loans And Advances By Industry (End Of Period), Annual",
+  "frequency": "Annual",
+  "start": "1975",
+  "end": "2025",
+  "updated": "06/07/2026",
+  "rows": [
+   [
+    "1",
+    "Finance Companies Loans & Advances",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Agriculture, Mining & Quarrying",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.3",
+    "Building & Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.4",
+    "General Commerce",
+    "Million Dollars"
+   ],
+   [
+    "1.5",
+    "Transport, Storage & Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.6",
+    "Financial Institutions",
+    "Million Dollars"
+   ],
+   [
+    "1.7",
+    "Professional & Private Individuals",
+    "Million Dollars"
+   ],
+   [
+    "1.8",
+    "Others",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M700981": {
+  "title": "Household Sector Balance Sheet (End Of Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1995 1Q",
+  "end": "2026 3Q",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Household Net Worth",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Financial Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.1",
+    "Currency & Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2",
+    "Shares & Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2.1",
+    "Listed Shares & Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2.2",
+    "Unlisted Shares & Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2.3",
+    "Unit Trusts & Investment Funds",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.3",
+    "Life Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.4",
+    "Central Provident Fund (CPF)",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.5",
+    "Pension Funds",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Residential Property Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1",
+    "Public Housing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2",
+    "Private Housing",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Mortgage Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Financial Institutions",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Housing & Development Board (HDB)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Personal Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Motor Vehicle",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Credit/Charge Cards",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3",
+    "Others",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M700982": {
+  "title": "Household Sector Balance Sheet (End Of Period), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1995 1Q",
+  "end": "2026 3Q",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Household Net Worth",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Financial Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.1",
+    "Currency & Deposits",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2",
+    "Shares & Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2.1",
+    "Listed Shares & Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2.2",
+    "Unlisted Shares & Securities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2.3",
+    "Unit Trusts & Investment Funds",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.3",
+    "Life Insurance",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.4",
+    "Central Provident Fund (CPF)",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.5",
+    "Pension Funds",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Residential Property Assets",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.1",
+    "Public Housing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2.2",
+    "Private Housing",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Liabilities",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Mortgage Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.1",
+    "Financial Institutions",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1.2",
+    "Housing & Development Board (HDB)",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Personal Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.1",
+    "Motor Vehicle",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.2",
+    "Credit/Charge Cards",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2.3",
+    "Others",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M701091": {
+  "title": "Commercial Banks: Loans And Advances To Residents By Industry (End Of Period), Monthly",
+  "frequency": "Monthly",
+  "start": "2021 Jul",
+  "end": "2026 Oct",
+  "updated": "30/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Loans And Advances Including Bills Financing",
+    "Million Dollars"
+   ],
+   [
+    "1.1",
+    "Loans To Businesses - Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1",
+    "Loans To Businesses - Agriculture, Mining And Quarrying - Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.1",
+    "Loans To Businesses - Agriculture, Mining And Quarrying - Agriculture And Fishing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.1.2",
+    "Loans To Businesses - Agriculture, Mining And Quarrying - Mining And Quarrying",
+    "Million Dollars"
+   ],
+   [
+    "1.1.2",
+    "Loans To Businesses - Manufacturing",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3",
+    "Loans To Businesses - Building And Construction - Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3.1",
+    "Loans To Businesses - Building And Construction - Construction",
+    "Million Dollars"
+   ],
+   [
+    "1.1.3.2",
+    "Loans To Businesses - Building And Construction - Real Property And Development Of Land",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4",
+    "Loans To Businesses - General Commerce - Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.1",
+    "Loans To Businesses - General Commerce - Wholesale Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.2",
+    "Loans To Businesses - General Commerce - Retail Trade",
+    "Million Dollars"
+   ],
+   [
+    "1.1.4.3",
+    "Loans To Businesses - General Commerce - Accommodation And Food Services Activities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5",
+    "Loans To Businesses - Transport, Storage And Communication - Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5.1",
+    "Loans To Businesses - Transport, Storage And Communication - Transport And Storage",
+    "Million Dollars"
+   ],
+   [
+    "1.1.5.2",
+    "Loans To Businesses - Transport, Storage And Communication - Information And Communications",
+    "Million Dollars"
+   ],
+   [
+    "1.1.6",
+    "Loans To Businesses - Financial And Insurance Activities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.7",
+    "Loans To Businesses - Professional, Scientific, Technical, Administrative, Support Service Activities",
+    "Million Dollars"
+   ],
+   [
+    "1.1.999",
+    "Loans To Businesses - Others - Total",
+    "Million Dollars"
+   ],
+   [
+    "1.1.999.1",
+    "Loans To Businesses - Others - Electricity, Gas And Water Supply",
+    "Million Dollars"
+   ],
+   [
+    "1.1.999.2",
+    "Loans To Businesses - Others - Other Industries",
+    "Million Dollars"
+   ],
+   [
+    "1.2",
+    "Consumer Loans - Total",
+    "Million Dollars"
+   ],
+   [
+    "1.2.1",
+    "Consumer Loans - Housing And Bridging Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.2",
+    "Consumer Loans - Natural Persons - Car Loans",
+    "Million Dollars"
+   ],
+   [
+    "1.2.3",
+    "Consumer Loans - Natural Persons - Credit Cards",
+    "Million Dollars"
+   ],
+   [
+    "1.2.4",
+    "Consumer Loans - Natural Persons - Share Financing",
+    "Million Dollars"
+   ],
+   [
+    "1.2.999",
+    "Consumer Loans - Natural Persons - Others",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M701161": {
+  "title": "Commercial Banks: Loans And Advances To Residents By Industry (End Of Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "2021 3Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Consumer Loans - Housing And Bridging Loans",
+    "Million Dollars"
+   ]
+  ]
+ },
+ "M810361": {
+  "title": "Key Indicators On Household Employment Income Among Resident Employed Households, Annual",
+  "frequency": "Annual",
+  "start": "2000",
+  "end": "2025",
+  "updated": "09/02/2026",
+  "rows": [
+   [
+    "5",
+    "Median Monthly Household Employment Income Including Employer CPF Contributions",
+    "Dollar"
+   ],
+   [
+    "6",
+    "Real Change In Median Monthly Household Employment Income Including Employer CPF Contributions",
+    "Per Cent"
+   ],
+   [
+    "7",
+    "Median Monthly Household Employment Income Per Household Member (Including Employer CPF Contributions)",
+    "Dollar"
+   ],
+   [
+    "8",
+    "Real Change In Median Monthly Household Employment Income Per Household Member (Including Employer CPF Contributions)",
+    "Per Cent"
+   ],
+   [
+    "9",
+    "Monthly Household Employment Income Per Household Member (Including Employer CPF Contributions) At 20th Percentile",
+    "Dollar"
+   ],
+   [
+    "10",
+    "Real Change In Monthly Household Employment Income Per Household Member (Including Employer CPF Contributions) At 20th Percentile",
+    "Per Cent"
+   ],
+   [
+    "11",
+    "Average Monthly Household Employment Income Per Household Member (Including Employer CPF Contributions)",
+    "Dollar"
+   ],
+   [
+    "11.1",
+    "1st Decile (Lowest)",
+    "Dollar"
+   ],
+   [
+    "11.2",
+    "2nd Decile",
+    "Dollar"
+   ],
+   [
+    "11.3",
+    "3rd Decile",
+    "Dollar"
+   ],
+   [
+    "11.4",
+    "4th Decile",
+    "Dollar"
+   ],
+   [
+    "11.5",
+    "5th Decile",
+    "Dollar"
+   ],
+   [
+    "11.6",
+    "6th Decile",
+    "Dollar"
+   ],
+   [
+    "11.7",
+    "7th Decile",
+    "Dollar"
+   ],
+   [
+    "11.8",
+    "8th Decile",
+    "Dollar"
+   ],
+   [
+    "11.9",
+    "9th Decile",
+    "Dollar"
+   ],
+   [
+    "11.10",
+    "10th Decile (Highest)",
+    "Dollar"
+   ],
+   [
+    "12",
+    "Real Change In Average Monthly Household Employment Income Per Household Member (Including Employer CPF Contributions)",
+    "Per Cent"
+   ],
+   [
+    "12.1",
+    "1st Decile (Lowest)",
+    "Per Cent"
+   ],
+   [
+    "12.2",
+    "2nd Decile",
+    "Per Cent"
+   ],
+   [
+    "12.3",
+    "3rd Decile",
+    "Per Cent"
+   ],
+   [
+    "12.4",
+    "4th Decile",
+    "Per Cent"
+   ],
+   [
+    "12.5",
+    "5th Decile",
+    "Per Cent"
+   ],
+   [
+    "12.6",
+    "6th Decile",
+    "Per Cent"
+   ],
+   [
+    "12.7",
+    "7th Decile",
+    "Per Cent"
+   ],
+   [
+    "12.8",
+    "8th Decile",
+    "Per Cent"
+   ],
+   [
+    "12.9",
+    "9th Decile",
+    "Per Cent"
+   ],
+   [
+    "12.10",
+    "10th Decile (Highest)",
+    "Per Cent"
+   ],
+   [
+    "13",
+    "Annualised Real Change In Average Monthly Household Employment Income Per Household Member Among Resident Employed Households",
+    "Dollar"
+   ],
+   [
+    "13.1",
+    "Annualised Real Change In Average Monthly Household Employment Income Per Household Member Among Resident Employed Households In The 1st - 40th Percentiles",
+    "Dollar"
+   ],
+   [
+    "16",
+    "Gini Coefficient Based On Household Employment Income Per Household Member (Including Employer CPF Contributions) Before Accounting For Government Transfers And Taxes",
+    ""
+   ],
+   [
+    "17",
+    "Gini Coefficient Based On Equivalised Household Employment Income (Including Employer CPF Contributions) Before Accounting For Government Transfers And Taxes (Based On Modified OECD Scale)",
+    ""
+   ],
+   [
+    "18",
+    "Gini Coefficient Based On Equivalised Household Employment Income (Including Employer CPF Contributions) Before Accounting For Government Transfers And Taxes (Based On Square Root Scale)",
+    ""
+   ],
+   [
+    "19",
+    "Gini Coefficient Based On Household Employment Income Per Household Member (Including Employer CPF Contributions) After Accounting For Government Transfers And Taxes",
+    ""
+   ],
+   [
+    "20",
+    "Gini Coefficient Based On Equivalised Household Employment Income (Including Employer CPF Contributions) After Accounting For Government Transfers And Taxes (Based On Modified OECD Scale)",
+    ""
+   ],
+   [
+    "21",
+    "Gini Coefficient Based On Equivalised Household Employment Income (Including Employer CPF Contributions) After Accounting For Government Transfers And Taxes (Based On Square Root Scale)",
+    ""
+   ]
+  ]
+ },
+ "M810871": {
+  "title": "Key Indicators On Household Market Income Among Resident Households, Annual",
+  "frequency": "Annual",
+  "start": "2015",
+  "end": "2025",
+  "updated": "07/12/2026",
+  "rows": [
+   [
+    "1",
+    "Median Monthly Household Market Income",
+    "Dollar"
+   ],
+   [
+    "2",
+    "Median Monthly Household Market Income (Including Regular Government Contributions)",
+    "Dollar"
+   ],
+   [
+    "3",
+    "Real Change In Median Monthly Household Market Income",
+    "Per Cent"
+   ],
+   [
+    "4",
+    "Real Change In Median Monthly Household Market Income (Including Regular Government Contributions)",
+    "Per Cent"
+   ],
+   [
+    "5",
+    "Median Monthly Household Market Income Per Household Member",
+    "Dollar"
+   ],
+   [
+    "6",
+    "Median Monthly Household Market Income (Including Regular Government Contributions) Per Household Member",
+    "Dollar"
+   ],
+   [
+    "7",
+    "Real Change In Median Monthly Household Market Income Per Household Member",
+    "Per Cent"
+   ],
+   [
+    "8",
+    "Real Change In Median Monthly Household Market Income (Including Regular Government Contributions) Per Household Member",
+    "Per Cent"
+   ],
+   [
+    "9",
+    "Monthly Household Market Income Per Household Member At 20th Percentile",
+    "Dollar"
+   ],
+   [
+    "10",
+    "Monthly Household Market Income (Including Regular Government Contributions) Per Household Member At 20th Percentile",
+    "Dollar"
+   ],
+   [
+    "11",
+    "Real Change In Monthly Household Market Income Per Household Member At 20th Percentile",
+    "Per Cent"
+   ],
+   [
+    "12",
+    "Real Change In Monthly Household Market Income (Including Regular Government Contriubutions) Per Household Member At 20th Percentile",
+    "Per Cent"
+   ],
+   [
+    "13",
+    "Average Monthly Household Market Income Per Household Member",
+    "Dollar"
+   ],
+   [
+    "13.1",
+    "1st Decile (Lowest)",
+    "Dollar"
+   ],
+   [
+    "13.2",
+    "2nd Decile",
+    "Dollar"
+   ],
+   [
+    "13.3",
+    "3rd Decile",
+    "Dollar"
+   ],
+   [
+    "13.4",
+    "4th Decile",
+    "Dollar"
+   ],
+   [
+    "13.5",
+    "5th Decile",
+    "Dollar"
+   ],
+   [
+    "13.6",
+    "6th Decile",
+    "Dollar"
+   ],
+   [
+    "13.7",
+    "7th Decile",
+    "Dollar"
+   ],
+   [
+    "13.8",
+    "8th Decile",
+    "Dollar"
+   ],
+   [
+    "13.9",
+    "9th Decile",
+    "Dollar"
+   ],
+   [
+    "13.10",
+    "10th Decile (Highest)",
+    "Dollar"
+   ],
+   [
+    "14",
+    "Average Monthly Household Market Income (Including Regular Government Contributions) Per Household Member",
+    "Dollar"
+   ],
+   [
+    "14.1",
+    "1st Decile (Lowest)",
+    "Dollar"
+   ],
+   [
+    "14.2",
+    "2nd Decile",
+    "Dollar"
+   ],
+   [
+    "14.3",
+    "3rd Decile",
+    "Dollar"
+   ],
+   [
+    "14.4",
+    "4th Decile",
+    "Dollar"
+   ],
+   [
+    "14.5",
+    "5th Decile",
+    "Dollar"
+   ],
+   [
+    "14.6",
+    "6th Decile",
+    "Dollar"
+   ],
+   [
+    "14.7",
+    "7th Decile",
+    "Dollar"
+   ],
+   [
+    "14.8",
+    "8th Decile",
+    "Dollar"
+   ],
+   [
+    "14.9",
+    "9th Decile",
+    "Dollar"
+   ],
+   [
+    "14.10",
+    "10th Decile (Highest)",
+    "Dollar"
+   ],
+   [
+    "15",
+    "Real Change In Average Monthly Household Market Income Per Household Member",
+    "Per Cent"
+   ],
+   [
+    "15.1",
+    "1st Decile (Lowest)",
+    "Per Cent"
+   ],
+   [
+    "15.2",
+    "2nd Decile",
+    "Per Cent"
+   ],
+   [
+    "15.3",
+    "3rd Decile",
+    "Per Cent"
+   ],
+   [
+    "15.4",
+    "4th Decile",
+    "Per Cent"
+   ],
+   [
+    "15.5",
+    "5th Decile",
+    "Per Cent"
+   ],
+   [
+    "15.6",
+    "6th Decile",
+    "Per Cent"
+   ],
+   [
+    "15.7",
+    "7th Decile",
+    "Per Cent"
+   ],
+   [
+    "15.8",
+    "8th Decile",
+    "Per Cent"
+   ],
+   [
+    "15.9",
+    "9th Decile",
+    "Per Cent"
+   ],
+   [
+    "15.10",
+    "10th Decile (Highest)",
+    "Per Cent"
+   ],
+   [
+    "16",
+    "Real Change In Average Monthly Household Market Income (Including Regular Government Contributions) Per Household Member",
+    "Per Cent"
+   ],
+   [
+    "16.1",
+    "1st Decile (Lowest)",
+    "Per Cent"
+   ],
+   [
+    "16.2",
+    "2nd Decile",
+    "Per Cent"
+   ],
+   [
+    "16.3",
+    "3rd Decile",
+    "Per Cent"
+   ],
+   [
+    "16.4",
+    "4th Decile",
+    "Per Cent"
+   ],
+   [
+    "16.5",
+    "5th Decile",
+    "Per Cent"
+   ],
+   [
+    "16.6",
+    "6th Decile",
+    "Per Cent"
+   ],
+   [
+    "16.7",
+    "7th Decile",
+    "Per Cent"
+   ],
+   [
+    "16.8",
+    "8th Decile",
+    "Per Cent"
+   ],
+   [
+    "16.9",
+    "9th Decile",
+    "Per Cent"
+   ],
+   [
+    "16.10",
+    "10th Decile (Highest)",
+    "Per Cent"
+   ],
+   [
+    "17",
+    "Annualised Real Change In Average Monthly Household Market Income Per Household Member Among Resident Households",
+    "Per Cent"
+   ],
+   [
+    "17.1",
+    "Annualised Real Change In Average Monthly Household Market Income Per Household Member Among Resident Households In The 1st - 40th Percentiles",
+    "Per Cent"
+   ],
+   [
+    "18",
+    "Annualised Real Change In Average Monthly Household Market Income (Including Regular Government Contributions) Per Household Member Among Resident Households",
+    "Per Cent"
+   ],
+   [
+    "18.1",
+    "Annualised Real Change In Average Monthly Household Market Income (Including Regular Government Contributions) Per Household Member Among Resident Households In The 1st - 40th Percentiles",
+    "Per Cent"
+   ],
+   [
+    "19",
+    "Gini Coefficient Based On Household Market Income Per Household Member",
+    ""
+   ],
+   [
+    "20",
+    "Gini Coefficient Based On Equivalised Household Market Income (Based On Modified OECD Scale)",
+    ""
+   ],
+   [
+    "21",
+    "Gini Coefficient Based On Equivalised Household Market Income (Based On Square Root Scale)",
+    ""
+   ],
+   [
+    "22",
+    "Gini Coefficient Based On Household Market Income Per Household Member (After Government Transfers And Taxes)",
+    ""
+   ],
+   [
+    "23",
+    "Gini Coefficient Based On Equivalised Household Market Income (After Government Transfers And Taxes)(Based On Modified OECD Scale)",
+    ""
+   ],
+   [
+    "24",
+    "Gini Coefficient Based On Equivalised Household Market Income (After Government Transfers And Taxes)(Based On Square Root Scale)",
+    ""
+   ],
+   [
+    "25",
+    "Gini Coefficient Based On Household Market Income Per Household Member (Including Regular Government Contributions)",
+    ""
+   ],
+   [
+    "26",
+    "Gini Coefficient Based On Equivalised Household Market Income (Including Regular Government Contributions)(Based On Modified OECD Scale)",
+    ""
+   ],
+   [
+    "27",
+    "Gini Coefficient Based On Equivalised Household Market Income (Including Regular Government Contributions)(Based On Square Root Scale)",
+    ""
+   ]
+  ]
+ }
+}
