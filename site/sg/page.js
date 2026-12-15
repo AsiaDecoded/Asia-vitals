@@ -7,8 +7,8 @@
 
   // Fastest and slowest growing sectors (her request, 15 Dec 2026). Rows are in index.html: each sector twice, under
   // "Fastest growing" (data-g="top") and "Slowest growing" (data-g="bottom"); this shows the ones the ranking picks
-  // (hidden is the only attribute it changes) and fills the empty cells. Calculated here: average annual real GVA
-  // growth from the base year (settings.js 'm-sector'), employment growth y/y, real wage growth (MOM's nominal total
+  // (hidden is the only attribute it changes) and fills the empty cells. Calculated here: average annual employment
+  // growth from the base year (the ranking), real GVA growth y/y (settings.js 'm-sector'), employment growth y/y, real wage growth (MOM's nominal total
   // wage change deflated by the annual average CPI). Productivity growth is as published.
   const NAVY = '#1A2564', RED = '#BD1B21', GREY = '#ADB5BD';
   const SVG = 'http://www.w3.org/2000/svg';
@@ -48,15 +48,18 @@
     const get = (s, p, m) => L[`${s}|${p}|${m}`] || new Map();
     const sectors = Array.from(new Set(Object.keys(L).map((k) => k.split('|')[0])));
     const last = Math.max(...sectors.map((s) => Math.max(...get(s, '', 'gva_real').keys())));
+    // ranking: average annual growth of year-end employment from the base year (her choice, 15 Dec 2026)
+    const elast = Math.max(...sectors.map((s) => Math.max(...get(s, '', 'emp').keys())));
     const gva = {};
-    sectors.forEach((s) => { const g = get(s, '', 'gva_real'), a = g.get(base), b = g.get(last); if (a > 0 && b > 0 && last > base) gva[s] = (Math.pow(b / a, 1 / (last - base)) - 1) * 100; });
+    sectors.forEach((s) => { const g = get(s, '', 'emp'), a = g.get(base), b = g.get(elast); if (a > 0 && b > 0 && elast > base) gva[s] = (Math.pow(b / a, 1 / (elast - base)) - 1) * 100; });
     const ranked = Object.keys(gva).sort((a, b) => gva[b] - gva[a]);
     const pick = { top: ranked.slice(0, nTop), bottom: ranked.slice(-nBot).reverse() };
     const y1 = Math.max(last, ...sectors.map((s) => Math.max(...get(s, '', 'emp').keys())));
-    tbl.querySelectorAll('[data-c="gvaper"]').forEach((x) => { x.textContent = `${base}–${String(last).slice(2)}`; });
+    tbl.querySelectorAll('[data-c="gvaper"]').forEach((x) => { x.textContent = `${base}–${String(elast).slice(2)}`; });
     tbl.querySelectorAll('[data-c="span"]').forEach((x) => { x.textContent = `${y0}–${y1}`; });
     const series = {
       e: (s) => { const m = get(s, '', 'emp'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
+      g: (s) => { const m = get(s, '', 'gva_real'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
       p: (s) => { const m = get(s, '', 'prod_yoy'); return Array.from(m.keys()).sort().filter((y) => y >= y0).map((y) => ({ y, v: m.get(y) })); },
       w: (s, part) => { const m = get(s, part || '', 'wage_nominal'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && C.has(y)).map((y) => ({ y, v: ((1 + m.get(y) / 100) / (1 + C.get(y) / 100) - 1) * 100 })); },
     };
@@ -67,7 +70,7 @@
       tr.querySelectorAll('[data-c]').forEach((c) => {
         const k = c.dataset.c;
         if (k === 'gva') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
-        else if (k === 'e' || k === 'p' || k === 'w') spark(c, series[k](s), y0, y1);
+        else if (k === 'e' || k === 'g' || k === 'p' || k === 'w') spark(c, series[k](s), y0, y1);
         else if (k.startsWith('w:')) spark(c, series.w(s, k.slice(2)), y0, y1);
       });
     });
