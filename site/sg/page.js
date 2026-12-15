@@ -363,7 +363,7 @@
   J.seg('l-pw', 'l-pwF');
   J.drawing('l-pw-chart', () => {
     const L = LAB(), h = HH(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h)) return;
-    const An = (J.state['l-pwF'] || 'A') === 'A';
+    const An = (J.state['l-pwF'] || 'Q') === 'A';
     J.state.annual['l-pw'] = An;
     const ann = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
     const yoy = (rows, lag) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
@@ -407,4 +407,14 @@
       { key: 'o', name: '65 & over', color: GREEN, suf: '%', rows: h.lfpr_65 || [] }] });
   });
 
+  // Chart 3: MOM's quarterly change in total employment ('000, M183891) and retrenchments ('000, M183911 via sg_macro),
+  // both as published (her request 15 Dec 2026)
+  const MAC = () => memo('sg_macro', 'ret', (d) => d.filter((r) => r.indicator === 'layoffs').map((r) => ({ date: String(r.date).slice(0, 10), v: J.num(r.value) })).filter((r) => r.v != null).sort((a, b) => (a.date < b.date ? -1 : 1)));
+  J.drawing('l-er-chart', () => {
+    const L = LAB(), m = MAC(); if (!J.ready('l-er', L && L !== 'bad' ? L : null, m)) return;
+    const emp = Array.from((L['tot||emp_chg_q'] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ date: `${d}-01`, v: v / 1000 }));
+    J.chart('l-er', { off: 'l-er-Q', unit: "'000", unitR: "'000", zero: true, q: true, aria: 'Singapore employment change and retrenchments, quarterly', series: [
+      { key: 'emp', name: 'Employment change', color: YELLOW, bar: true, suf: 'k', rows: emp },
+      { key: 'ret', name: 'Retrenchments (RHS)', color: RED, right: true, top: true, suf: 'k', rows: m.map((r) => ({ date: r.date, v: r.v / 1000 })) }] });
+  });
 })();
