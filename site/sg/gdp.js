@@ -492,7 +492,7 @@ dash.calc('expenditure_latest', {
   // Shares (% of total private consumption at current prices; food = food & non-alcoholic beverages + alcoholic beverages
   // & tobacco + food serving services), all calculated from SingStat's published levels. Series dropdown picks the lines.
   const PCE = [['food', ['1.1'], 'Food', BLUE], ['fsvc', ['1.11'], 'Food svcs', RED], ['housing', ['1.4'], 'Housing', YELLOW], ['transport', ['1.7'], 'Transport', GREEN],
-    ['recreation', ['1.9'], 'Recreation', GREY], ['abroad', ['1.14'], 'Abroad', NAVY], ['nonres', ['1.15'], 'Non-res', LGREY]];
+    ['recreation', ['1.9'], 'Recreation', GREY], ['abroad', ['1.14'], 'Abroad', NAVY]];
   const PCE_FOOD_S = ['1.1', '1.2', '1.11'];
   const PQ = () => J.memo('sg_gdp_exp_detail', (d) => {      // quarterly pce rows: {sn: {r: Map, n: Map}}
     const o = {};
