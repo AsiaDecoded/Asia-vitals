@@ -141,33 +141,78 @@
   // date when MOM's annual figure is not out: the sum of its quarterly changes so far (M183891, calculated).
   const MONQ = ['Mar', 'Jun', 'Sep', 'Dec'];
   const EPARTS = [['con', '#0C84FF', 'Construction'], ['csp', RED, 'Community, social & personal services'], ['adm', '#FFC000', 'Administrative & support'], ['mfg', '#92D050', 'Manufacturing']];
-  J.drawing('l-emp-chart', () => {
-    const L = LAB();
-    if (!J.ready('l-emp', L)) return;
-    J.state.annual['l-emp'] = true;
-    const get = (k, m) => L[`${k}||${m}`] || new Map();
-    const ann = (k) => {
-      const a = get(k, 'emp_chg'), q = get(k, 'emp_chg_q');
-      const out = Array.from(a.keys()).sort().map((y) => ({ date: `${y}-01-01`, v: a.get(y) / 1000 }));
-      const lq = Array.from(get('tot', 'emp_chg_q').keys()).sort().pop();
-      if (lq) {
-        const Y = +lq.slice(0, 4), n = (+lq.slice(5, 7) + 2) / 3;
-        if (n < 4 && !a.has(Y)) {
-          const v = [1, 2, 3, 4].slice(0, n).map((i) => q.get(`${Y}-${String(3 * i - 2).padStart(2, '0')}`));
-          if (v.every((x) => x != null)) out.push({ date: `${Y}-01-01`, v: d3.sum(v) / 1000, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` });
-        }
+  // Chart 3, employment change by sector as a range chart (her request 15 Dec 2026, on Econvitals' model): for each
+  // sector, MOM's quarterly employment change from Q1 2024 (M183891, '000): bar = typical range (15th-85th percentile
+  // of the quarters from Q1 2024 to the one before the latest, calculated, as in the sparkline tables), dot = latest
+  // quarter, sparkline with hover, latest value
+  const ER0 = '2024-01';
+  const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
+  J.drawing('l-emp-table', () => {
+    const L = LAB(), tbl = document.getElementById('l-emp-table'), card = document.getElementById('l-emp');
+    if (!tbl || !L || L === 'bad') return;
+    const tip = J.tip(card);
+    const ser = (k) => Array.from((L[`${k}||emp_chg_q`] || new Map()).entries()).filter(([d]) => d >= ER0).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ d, v: v / 1000 }));
+    const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => {
+      const pts = ser(tr.dataset.k), last = pts[pts.length - 1], prior = pts.slice(0, -1).map((p) => p.v).sort(d3.ascending);
+      const band = prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null;
+      return { tr, pts, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
+    });
+    const all = rows.flatMap((r) => (r.band || []).concat(r.last ? [r.last.v] : [])).concat([0]);
+    const x = d3.scaleLinear().domain(d3.extent(all)).nice(6), W = 300, H = 22, P = 8;
+    x.range([P, W - P]);
+    const lq = rows.map((r) => r.last && r.last.d).filter(Boolean).sort().pop();
+    tbl.querySelectorAll('[data-c="per"]').forEach((c) => { c.textContent = rows[0] && rows[0].pts.length ? `${qlab(rows[0].pts[0].d)} to ${qlab(lq)}` : ''; });
+    tbl.querySelectorAll('[data-c="lq"]').forEach((c) => { c.textContent = lq ? qlab(lq) : ''; });
+    const fk = (v) => `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toFixed(1)}k`;
+    const showAt = (e, title, lines) => { const b = card.getBoundingClientRect(); J.showTip(card, tip, title, lines, e.clientX - b.left, e.clientY - b.top); };
+    const hide = () => { tip.style.display = 'none'; };
+    rows.forEach((r) => {
+      const c = r.tr.querySelector('[data-c="rng"]'), sp = r.tr.querySelector('[data-c="sp"]'), v = r.tr.querySelector('[data-c="v"]');
+      if (c) {
+        c.textContent = '';
+        const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${r.name}, typical range and latest quarter` });
+        svg.appendChild(mk('line', { x1: x(0), x2: x(0), y1: 0, y2: H, stroke: '#495057', 'stroke-width': 1 }));
+        if (r.band) svg.appendChild(mk('rect', { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: 5, height: H - 10, fill: GREY, 'fill-opacity': 0.55 }));
+        if (r.last) svg.appendChild(mk('circle', { cx: x(r.last.v), cy: H / 2, r: 4.5, fill: BLUE, stroke: '#fff', 'stroke-width': 1.2 }));
+        svg.style.cursor = 'default';
+        svg.addEventListener('mousemove', (e) => showAt(e, r.name, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `${r.last ? qlab(r.last.d) : 'Latest'}: `, r.last ? fk(r.last.v) : '—']]));
+        svg.addEventListener('mouseleave', hide);
+        c.append(svg);
       }
-      return out;
-    };
-    const tot = ann('tot'), parts = EPARTS.map(([k, color, name]) => ({ k, color, name, rows: ann(k) }));
-    const maps = parts.map((p) => new Map(p.rows.map((r) => [r.date, r.v])));
-    const rest = tot.filter((r) => maps.every((m) => m.has(r.date))).map((r) => ({ ...r, v: r.v - d3.sum(maps, (m) => m.get(r.date)) }));
-    const d0 = (rest[0] || { date: '9999' }).date;
-    const stack = parts.concat([{ k: 'rest', name: 'Rest', color: GREY, rows: rest }]);   // legend order; z puts rest at the bottom
-    J.chart('l-emp', { off: 'l-emp-A', unit: "'000", zero: true, a: true, aria: 'Singapore employment change by sector, annual',
-      series: [{ key: 'tot', name: 'Total', color: NAVY, top: true, suf: 'k', rows: tot.filter((r) => r.date >= d0) }]
-        .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: i, suf: 'k', rows: p.rows.filter((r) => r.date >= d0) }))) });
+      if (sp) {
+        sp.textContent = '';
+        if (r.pts.length) {
+          const SW = 90, SH = 22, SP = 3, n = r.pts.length, xs = (i) => SP + (i / Math.max(1, n - 1)) * (SW - 2 * SP);
+          const vals = r.pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (val) => SH - SP - ((val - lo) / ((hi - lo) || 1)) * (SH - 2 * SP);
+          const svg = mk('svg', { width: SW, height: SH, viewBox: `0 0 ${SW} ${SH}`, role: 'img', 'aria-label': `${r.name}, quarterly employment change` });
+          svg.style.cursor = 'crosshair';
+          svg.appendChild(mk('line', { x1: SP, x2: SW - SP, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
+          svg.appendChild(mk('path', { d: r.pts.map((p, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: NAVY, 'stroke-width': 1.4 }));
+          svg.appendChild(mk('circle', { cx: xs(n - 1), cy: ys(r.pts[n - 1].v), r: 2.4, fill: RED }));
+          const hov = mk('circle', { r: 2.6, fill: '#495057', visibility: 'hidden' }); svg.appendChild(hov);
+          svg.addEventListener('mousemove', (e) => {
+            const b = svg.getBoundingClientRect(), mx = (e.clientX - b.left) * (SW / b.width);
+            let i = Math.round(((mx - SP) / (SW - 2 * SP)) * (n - 1)); i = Math.max(0, Math.min(n - 1, i));
+            hov.setAttribute('cx', xs(i)); hov.setAttribute('cy', ys(r.pts[i].v)); hov.setAttribute('visibility', 'visible');
+            showAt(e, qlab(r.pts[i].d), [[null, `${r.name}: `, fk(r.pts[i].v)]]);
+          });
+          svg.addEventListener('mouseleave', () => { hide(); hov.setAttribute('visibility', 'hidden'); });
+          sp.append(svg);
+        } else sp.textContent = '—';
+      }
+      if (v) v.textContent = r.last ? (r.last.d === lq ? fk(r.last.v) : `${fk(r.last.v)} (${qlab(r.last.d)})`) : '—';
+    });
+    tbl.querySelectorAll('[data-c="axis"]').forEach((c) => {
+      c.textContent = '';
+      const svg = mk('svg', { width: W, height: 18, viewBox: `0 0 ${W} 18` });
+      svg.appendChild(mk('line', { x1: P, x2: W - P, y1: 0.5, y2: 0.5, stroke: '#495057', 'stroke-width': 1 }));
+      c.append(svg);
+      const lab = document.createElement('div'); lab.style.cssText = `position: relative; width: ${W}px; height: 14px; font-size: 0.6875rem; color: #495057;`;
+      x.ticks(6).forEach((t) => { const s = document.createElement('span'); s.textContent = String(t); s.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(s); });
+      c.append(lab);
+    });
   });
+
   // ---- Labour tab charts 1, 2, 4-8 (her requests and choices, 15 Dec 2026) ----
   const BLUE = '#0C84FF', YELLOW = '#FFC000', GREEN = '#92D050';
   const HH = () => memo('sg_hh', 'hh', (d) => {                 // {series: [{date, v}]} sorted
@@ -264,7 +309,7 @@
     J.state.annual['l-inc'] = true;
     const nom = h.inc_med || [];
     const lg = document.getElementById('l-inc-lg'), isG = (J.state['l-incV'] || 'L') === 'G';
-    if (lg) lg.hidden = !isG;                                  // one series in the Level view: no legend (her request)
+    if (lg && lg.hidden !== !isG) lg.hidden = !isG;                                  // one series in the Level view: no legend (her request)
     if (isG) {
       const ng = nom.slice(1).map((r, i) => (+r.date.slice(0, 4) - +nom[i].date.slice(0, 4) === 1 ? { date: r.date, v: (r.v / nom[i].v - 1) * 100 } : null)).filter(Boolean);
       J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
@@ -281,7 +326,7 @@
   J.drawing('l-tr-chart', () => {
     const h = HH(); if (!J.ready('l-tr', h)) return;
     J.state.annual['l-tr'] = true;
-    const lg = document.getElementById('l-tr-lg'); if (lg) lg.hidden = true;
+    const lg = document.getElementById('l-tr-lg'); if (lg && !lg.hidden) lg.hidden = true;
     J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member, annual', series: [
       { key: 'tr', name: 'Transfers', color: BLUE, bar: true, rows: h.tr_tot || [] }] });
   });
@@ -292,7 +337,7 @@
   J.drawing('l-sav-chart', () => {
     const h = HH(); if (!J.ready('l-sav', h)) return;
     J.state.annual['l-sav'] = true;
-    { const lg = document.getElementById('l-sav-lg'); if (lg) lg.hidden = true; }
+    { const lg = document.getElementById('l-sav-lg'); if (lg && !lg.hidden) lg.hidden = true; }
     const P = new Map((h.pdi || []).map((r) => [r.date, r.v])), A = new Map();
     (h.saving || []).forEach((r) => { if (!P.has(r.date)) return; const y = +r.date.slice(0, 4), a = A.get(y) || { s: 0, p: 0, n: 0 }; a.s += r.v; a.p += P.get(r.date); a.n += 1; A.set(y, a); });
     const ys = Array.from(A.keys()).sort(), last = ys[ys.length - 1], rows = [];
