@@ -60,6 +60,11 @@ SECTORS = {
     "tot": ("gross value added at basic prices", "total (based on gdp in chained (2015) dollars)", None),
 }
 EMP_PARTS = ("manufacturing", "construction", "services", "others")
+# quarterly employment change (M183891) for every sector and the total (her request 15 Dec 2026: the sector range chart)
+EMPQ = {"tot": "total changes in employment", "mfg": "manufacturing", "con": "construction",
+        "wr": "wholesale & retail trade", "ts": "transportation & storage", "af": "accommodation & food services",
+        "ic": "information & communications", "fi": "financial & insurance services", "re": "real estate services",
+        "prof": "professional services", "adm": "administrative & support services", "csp": "other services industries"}
 # sectors in the employment contribution chart (her choice 15 Dec 2026: top three, manufacturing, rest = total less these)
 EMPC = {"tot": "total changes in employment", "mfg": "manufacturing", "con": "construction",
         "adm": "administrative & support services", "csp": "other services industries"}
@@ -155,12 +160,7 @@ def update(**_):
     # employment change by sector for the contribution chart (her request, 15 Dec 2026): annual M183901 and quarterly
     # M183891, persons, as published (industry rows from 2017)
     q = {_norm(r["rowText"]): r["columns"] for r in singstat.table("M183891")["rows"]}
-    for k, txt in EMPC.items():
-        d = ec.get(txt)
-        if not d:
-            errors.append(f"{k}: no row '{txt}' in M183901")
-        else:
-            rows += [{"date": f"{y}-01-01", "sector": k, "part": "", "measure": "emp_chg", "value": v} for y, v in sorted(d.items())]
+    for k, txt in EMPQ.items():
         cols = q.get(txt)
         if not cols:
             errors.append(f"{k}: no row '{txt}' in M183891")
@@ -172,6 +172,12 @@ def update(**_):
             except (TypeError, ValueError, IndexError):
                 continue
             rows.append({"date": f"{y}-{3 * n - 2:02d}-01", "sector": k, "part": "", "measure": "emp_chg_q", "value": v})
+    for k, txt in EMPC.items():
+        d = ec.get(txt)
+        if not d:
+            errors.append(f"{k}: no row '{txt}' in M183901")
+        else:
+            rows += [{"date": f"{y}-01-01", "sector": k, "part": "", "measure": "emp_chg", "value": v} for y, v in sorted(d.items())]
     # compensation of employees by industry, current prices, annual, S$ million (M016011), as published: the weights for
     # the contribution to real wage growth chart (her choice 15 Dec 2026: wage-bill shares)
     coe = _annual(singstat.table("M016011"), "M016011")
