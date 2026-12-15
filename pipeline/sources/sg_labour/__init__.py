@@ -76,6 +76,10 @@ SUBS = {
 # industry table has no total)
 WAGE_TOTAL = {2015: 4.9, 2016: 3.1, 2017: 3.8, 2018: 4.6, 2019: 3.9, 2020: 1.2, 2021: 3.9, 2022: 6.5, 2023: 5.2,
               2024: 5.6, 2025: 4.9}
+# Same chart, real total wage change, % (deflated by MOM with CPI all items): stored as sector tot, measure wage_real
+# (her request 15 Dec 2026, for the Labour tab's chart 2)
+WAGE_TOTAL_REAL = {2015: 5.4, 2016: 3.6, 2017: 3.2, 2018: 4.2, 2019: 3.3, 2020: 1.4, 2021: 1.6, 2022: 0.4, 2023: 0.4,
+                   2024: 3.2, 2025: 4.0}
 # MOM ind2 (normalised: lower case, single spaces) -> (sector, part)
 WAGE_IND = {
     "manufacturing": ("mfg", ""), "construction": ("con", ""), "wholesale trade": ("wr", "wholesale"),
@@ -200,6 +204,7 @@ def update(**_):
             wage[(m, y)] = v
     for y, v in WAGE_TOTAL.items():
         wage[(("tot", ""), y)] = v
+    rows += [{"date": f"{y}-01-01", "sector": "tot", "part": "", "measure": "wage_real", "value": v} for y, v in WAGE_TOTAL_REAL.items()]
     if not any(y == REPORT["year"] and m[0] != "tot" for (m, y) in wage):
         for m, v in REPORT["values"].items():
             wage[(m, REPORT["year"])] = v
