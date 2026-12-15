@@ -271,6 +271,8 @@ def update(**_):
         errors.append(f"wage change: no data for {sorted(missing)}")
     if errors:
         raise CheckFailed(errors)
+    momsrc = [w for w in warnings if "MOM" in w and ("not read" in w or "copy" in w)]
+    print("   MOM sources:", "read (income tables page, mrsd_16, mrsd_50, StatShare)" if not momsrc else "; ".join(momsrc))
     rows.sort(key=lambda r: (r["measure"], r["sector"], r["part"], r["date"]))
     stamp = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()[:16]
     if stamp == state.get("fingerprint"):
