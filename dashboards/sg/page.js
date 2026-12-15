@@ -155,7 +155,7 @@
     // change on a year earlier at each quarter: the sum of that quarter's and the three before (calculated)
     const yoy = (q) => q.map((p, i) => (i >= 3 && [1, 2, 3].every((j) => { const a = q[i - j], b = q[i - j + 1]; return (+b.d.slice(0, 4) * 12 + +b.d.slice(5, 7)) - (+a.d.slice(0, 4) * 12 + +a.d.slice(5, 7)) === 3; }) ? { d: p.d, v: d3.sum(q.slice(i - 3, i + 1), (x) => x.v) } : null)).filter(Boolean);
     const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => {
-      const q = allq(tr.dataset.k), pts = q.filter((p) => p.d >= ER0), ya = yoy(q).filter((p) => p.d >= ER0);
+      const q = allq(tr.dataset.k), pts = q.filter((p) => p.d >= ER0), ya = pts;   // quarterly changes (her choice 15 Dec 2026: latest quarter)
       const last = ya[ya.length - 1], prior = ya.slice(0, -1).map((p) => p.v).sort(d3.ascending);
       const band = prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null;
       return { tr, pts, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
@@ -178,7 +178,7 @@
         if (r.band) svg.appendChild(mk('rect', { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: 5, height: H - 10, fill: GREY, 'fill-opacity': 0.55 }));
         if (r.last) svg.appendChild(mk('circle', { cx: x(r.last.v), cy: H / 2, r: 4.5, fill: BLUE, stroke: '#fff', 'stroke-width': 1.2 }));
         svg.style.cursor = 'default';
-        svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, change on a year earlier`, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `Year to ${r.last ? qlab(r.last.d) : 'latest quarter'}: `, r.last ? fk(r.last.v) : '—']]));
+        svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, change on previous quarter`, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `${r.last ? qlab(r.last.d) : 'Latest quarter'}: `, r.last ? fk(r.last.v) : '—']]));
         svg.addEventListener('mouseleave', hide);
         c.append(svg);
       }
