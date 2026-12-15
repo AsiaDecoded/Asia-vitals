@@ -98,8 +98,8 @@ def update(**_):
                 errors.append(f"{k}: no row '{txt}' for {meas}")
                 continue
             rows += [{"date": f"{y}-01-01", "sector": k, "part": "", "measure": meas, "value": v} for y, v in sorted(d.items())]
-    seen = set()
-    for r in recs:
+    seen, wage, warnings = set(), {}, []
+    for r in sorted(recs, key=lambda r: int(r.get("_id") or 0)):
         m = WAGE_IND.get(_norm(r.get("ind2")))
         try:
             v = float(r.get("twc"))
@@ -107,7 +107,18 @@ def update(**_):
             continue
         if m:
             seen.add(m)
-            rows.append({"date": f"{int(r['year'])}-01-01", "sector": m[0], "part": m[1], "measure": "wage_nominal", "value": v})
+            y = int(r["year"])
+            if (m, y) in wage:
+                # data.gov.sg repeats a year for an industry and skips the next (construction: 2023 twice, no 2024,
+                # 15 Dec 2026; the second value, 5.5, is MOM's 2024 figure in its Report on Wage Practices 2024, Table A2).
+                # The later record goes to the missing next year, and the release records a warning.
+                if (m, y + 1) in wage or not any(int(x.get("year")) == y + 1 for x in recs):
+                    errors.append(f"wage change: {m} {y} given twice")
+                    continue
+                warnings.append(f"wage change: {m[0]}{'/' + m[1] if m[1] else ''} {y} given twice on data.gov.sg; second value ({v}) used for {y + 1}")
+                y += 1
+            wage[(m, y)] = v
+    rows += [{"date": f"{y}-01-01", "sector": m[0], "part": m[1], "measure": "wage_nominal", "value": v} for (m, y), v in wage.items()]
     missing = set(WAGE_IND.values()) - seen
     if missing:
         errors.append(f"wage change: no data for {sorted(missing)}")
@@ -125,5 +136,5 @@ def update(**_):
     code = "L" + "-".join(ly[m] for m in ("gva_real", "emp", "wage_nominal"))
     label = f"GVA and employment to {ly['gva_real']}, productivity to {ly['prod_yoy']}, wage change to {ly['wage_nominal']}"
     write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841; MOM via data.gov.sg"},
-                  [], len(rows), {"fingerprint": stamp})
+                  warnings, len(rows), {"fingerprint": stamp})
     return {"updated": True, "code": code, "summary": f"{label}: {len(rows)} rows"}
