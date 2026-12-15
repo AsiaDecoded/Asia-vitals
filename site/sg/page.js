@@ -149,33 +149,41 @@
   // range (15th-85th percentile of the values in the 10 years before the latest period, calculated, as in the sparkline
   // tables), dot = latest period; a row with no data is left blank
   const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
-  function rangeChart(cardId, tableId, series, plab, fmt, what, width) {
+  // sets: one or more series per row ({ series(k) -> [{d, v}], what, color }), each drawn in its own lane of the row
+  function rangeChart(cardId, tableId, sets, plab, fmt) {
     const tbl = document.getElementById(tableId), card = document.getElementById(cardId);
     if (!tbl || !card) return;
     const tip = J.tip(card);
-    const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => {
-      const q = series(tr.dataset.k), lastD = q.length ? q[q.length - 1].d : '', from = lastD ? `${+lastD.slice(0, 4) - 10}${lastD.slice(4)}` : '';
+    const one = (q) => {
+      const lastD = q.length ? q[q.length - 1].d : '', from = lastD ? `${+lastD.slice(0, 4) - 10}${lastD.slice(4)}` : '';
       const w = q.filter((p) => p.d >= from), last = w[w.length - 1], prior = w.slice(0, -1).map((p) => p.v).sort(d3.ascending);
-      const band = prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null;
-      return { tr, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
-    });
-    const all = rows.flatMap((r) => (r.band || []).concat(r.last ? [r.last.v] : [])).concat([0]);
+      return { last, band: prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null };
+    };
+    const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => ({
+      tr, lanes: sets.map((st) => ({ st, ...one(st.series(tr.dataset.k)) })),
+      name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() }));
+    const all = rows.flatMap((r) => r.lanes.flatMap((l) => (l.band || []).concat(l.last ? [l.last.v] : []))).concat([0]);
     // positions in % of the bar column, which takes whatever width the card leaves (so every column stays visible)
     const x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([2, 98]);
     const div = (css) => { const d = document.createElement('div'); d.style.cssText = css; return d; };
     const showAt = (e, title, lines) => { const b = card.getBoundingClientRect(); J.showTip(card, tip, title, lines, e.clientX - b.left, e.clientY - b.top); };
+    const n = sets.length, H = n > 1 ? 30 : 22, lh = H / n, inset = n > 1 ? 3 : 5, ds = n > 1 ? 8 : 9;
     rows.forEach((r) => {
       const c = r.tr.querySelector('[data-c="rng"]'); if (!c) return;
       c.textContent = '';
-      const box = div('position: relative; height: 22px;');
+      const box = div(`position: relative; height: ${H}px;`);
       box.setAttribute('role', 'img'); box.setAttribute('aria-label', `${r.name}, typical range and latest`);
       box.append(div(`position: absolute; left: ${x(0)}%; top: 0; bottom: 0; width: 1px; background: #495057;`));
-      if (r.band) box.append(div(`position: absolute; left: ${x(r.band[0])}%; width: max(1px, ${x(r.band[1]) - x(r.band[0])}%); top: 5px; bottom: 5px; background: ${GREY}; opacity: 0.55;`));
-      if (r.last) box.append(div(`position: absolute; left: ${x(r.last.v)}%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: ${BLUE}; box-shadow: 0 0 0 1.2px #fff;`));
-      if (r.last || r.band) {
-        box.addEventListener('mousemove', (e) => showAt(e, `${r.name}, ${what}`, [[null, 'Typical range: ', r.band ? `${fmt(r.band[0])} to ${fmt(r.band[1])}` : '—'], [null, `${r.last ? plab(r.last.d) : 'Latest'}: `, r.last ? fmt(r.last.v) : '—']]));
-        box.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
-      }
+      r.lanes.forEach((l, i) => {
+        const lane = div(`position: absolute; left: 0; right: 0; top: ${i * lh}px; height: ${lh}px;`);
+        if (l.band) lane.append(div(`position: absolute; left: ${x(l.band[0])}%; width: max(1px, ${x(l.band[1]) - x(l.band[0])}%); top: ${inset}px; bottom: ${inset}px; background: ${GREY}; opacity: 0.55;`));
+        if (l.last) lane.append(div(`position: absolute; left: ${x(l.last.v)}%; top: 50%; width: ${ds}px; height: ${ds}px; margin: ${-ds / 2}px 0 0 ${-ds / 2}px; border-radius: 50%; background: ${l.st.color || BLUE}; box-shadow: 0 0 0 1.2px #fff;`));
+        if (l.last || l.band) {
+          lane.addEventListener('mousemove', (e) => showAt(e, `${r.name}, ${l.st.what}`, [[null, 'Typical range: ', l.band ? `${fmt(l.band[0])} to ${fmt(l.band[1])}` : '—'], [null, `${l.last ? plab(l.last.d) : 'Latest'}: `, l.last ? fmt(l.last.v) : '—']]));
+          lane.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+        }
+        box.append(lane);
+      });
       c.append(box);
     });
     tbl.querySelectorAll('[data-c="axis"]').forEach((c) => {
@@ -193,13 +201,22 @@
   // Chart 3: MOM's quarterly employment change by sector, '000 (M183891, as published)
   J.drawing('l-emp-table', () => {
     const L = LAB(); if (!L || L === 'bad') return;
-    rangeChart('l-emp', 'l-emp-table', (k) => Array.from((L[`${k}||emp_chg_q`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ d, v: v / 1000 })), qlab, fk, 'change');
+    // series view (her request 15 Dec 2026): employment change, retrenchments (M183911, as published) or both
+    const v = J.state['l-empS'] || 'b', card = document.getElementById('l-emp');
+    card.querySelectorAll('[data-v]').forEach((el) => { const h = !el.dataset.v.includes(v); if (el.hidden !== h) el.hidden = h; });
+    const qs = (m) => (k) => Array.from((L[`${k}||${m}`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, x]) => ({ d, v: x / 1000 }));
+    const sets = [];
+    if (v !== 'r') sets.push({ series: qs('emp_chg_q'), what: 'employment change', color: BLUE });
+    if (v !== 'e') sets.push({ series: qs('ret_q'), what: 'retrenchments', color: RED });
+    rangeChart('l-emp', 'l-emp-table', sets, qlab, fk);
   });
+  { const el = document.getElementById('l-emp-view');
+    if (el) { el.value = J.state['l-empS'] || 'b'; el.addEventListener('change', () => { J.state['l-empS'] = el.value; dash.draw('l-emp-table'); }); } }
   // Chart 4: MOM's total wage change excluding employer CPF, % (Survey on Annual Wage Changes, MOM table mrsd_16, as
   // published), annual, and the latest median monthly income
   J.drawing('l-wage-table', () => {
     const L = LAB(); if (!L || L === 'bad') return;
-    rangeChart('l-wage', 'l-wage-table', (k) => Array.from((L[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ d: `${y}-01`, v })), (d) => d.slice(0, 4), fp, 'nominal wage growth', 180);
+    rangeChart('l-wage', 'l-wage-table', [{ series: (k) => Array.from((L[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ d: `${y}-01`, v })), what: 'nominal wage growth', color: BLUE }], (d) => d.slice(0, 4), fp);
     // median monthly income incl. employer CPF, latest year (MOM mrsd_50, as published); blank where MOM has no median
     const MIK = { pad: 'csp|pubedu', hss: 'csp|health', aer: 'csp|arts', oth: 'csp|other' };   // parts of other services: MOM's medians (pubedu = public administration and education combined)
     const tbl = document.getElementById('l-wage-table'), med = (k) => L[MIK[k] ? `${MIK[k]}|median_income` : `${k}||median_income`] || new Map();

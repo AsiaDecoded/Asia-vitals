@@ -53,6 +53,9 @@
 .er-card .er-key { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: #495057; margin-top: 4px; }
 .er-card .er-sw { display: inline-block; width: 16px; height: 10px; background: rgba(173, 181, 189, 0.55); }
 .er-card .er-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #0C84FF; margin-left: 12px; }
+.er-card .er-dot.er-red { background: #BD1B21; }
+.er-card .er-key > span[data-v] { display: inline-flex; align-items: center; gap: 6px; }
+.er-card .er-key > span[hidden], .er-card [data-v][hidden] { display: none; }
 #m-sector-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 #m-sector-table th, #m-sector-table td { padding: 4px 6px; border-bottom: 1px solid #E9ECEF; vertical-align: middle; }
 #m-sector-table th { font-weight: 400; color: var(--color-fg-muted); text-align: center; vertical-align: bottom; line-height: 1.25; }
