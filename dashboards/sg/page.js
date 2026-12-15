@@ -412,7 +412,7 @@
   // published quarters (calculated).
   J.seg('l-er', 'l-erF');
   J.drawing('l-er-chart', () => {
-    const L = LAB(), m = MAC(); if (!J.ready('l-er', L && L !== 'bad' ? L : null, m)) return;
+    const L = LAB(), m = MAC(), hh0 = HH(); if (!J.ready('l-er', L && L !== 'bad' ? L : null, m, hh0)) return;
     const qrows = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ date: `${d}-01`, v: v / 1000 }));
     const An = (J.state['l-erF'] || 'Q') === 'A';
     J.state.annual['l-er'] = An;
@@ -433,8 +433,15 @@
       const qs = q.filter((r) => +r.date.slice(0, 4) === Y);
       return qs.length === n ? rows.concat([{ date: `${Y}-01-01`, v: d3.sum(qs, (r) => r.v), h: true, t: `Jan–${MONQ[n - 1]} ${Y}` }]) : rows;
     };
-    J.chart('l-er', { off: 'l-er-A', unit: "'000", unitR: "'000", zero: true, a: true, aria: 'Singapore employment change and retrenchments, annual', series: [
-      { key: 'emp', name: 'Employment change', color: YELLOW, bar: true, suf: 'k', rows: ytd(ann('tot||emp_chg'), qrows('tot||emp_chg_q')) },
+    // annual employment change split by residential status (MOM mrsd_39, as published, her request 16 Dec 2026); the
+    // year to date, which MOM does not split, is the total alone
+    const hh = HH(), yrs = (k) => (hh && hh !== 'bad' ? hh[k] || [] : []).map((r) => ({ date: r.date, v: r.v }));
+    const split = new Set(yrs('emp_res_a').map((r) => r.date));
+    const tot = ytd(ann('tot||emp_chg'), qrows('tot||emp_chg_q')).filter((r) => !split.has(r.date));
+    J.chart('l-er', { off: 'l-er-A', unit: "'000", unitR: "'000", zero: true, a: true, aria: 'Singapore employment change by residential status and retrenchments, annual', series: [
+      { key: 'res', name: 'Residents', color: BLUE, bar: true, suf: 'k', rows: yrs('emp_res_a') },
+      { key: 'nres', name: 'Non-residents', color: YELLOW, bar: true, suf: 'k', rows: yrs('emp_nres_a') },
+      { key: 'ytd', name: 'Total, year to date', color: GREY, bar: true, suf: 'k', rows: tot },
       { key: 'ret', name: 'Retrenchments (RHS)', color: RED, right: true, top: true, suf: 'k', rows: ytd(qsum(m.map((r) => ({ date: r.date, v: r.v / 1000 }))), m.map((r) => ({ date: r.date, v: r.v / 1000 }))) }] });
   });
 })();
