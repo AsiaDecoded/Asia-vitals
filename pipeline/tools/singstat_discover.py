@@ -16,8 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core import singstat  # noqa: E402
 
-KEYWORDS = ["Personal Disposable Income", "Government Transfers", "Nominal Earnings", "Compensation Of Employees", "Operating Expenditure", "Special Transfers"]
-WANT = ["disposable", "transfers", "earnings", "compensation", "expenditure by", "operating expenditure"]
+KEYWORDS = ["Unit Labour Cost", "Unit Business Cost", "Job Vacancies", "Vacancy", "Labour Force Participation", "Value Added Per Worker", "Productivity"]
+WANT = ["unit labour", "unit business", "vacanc", "participation", "per worker", "productivity"]
 IMF = {}
 
 
