@@ -25,6 +25,7 @@ PAGE = "https://stats.mom.gov.sg/publications/statistical-tables-income/"
 PAGE_JV = "https://stats.mom.gov.sg/publications/statistical-tables-job-vacancy/"
 PAGE_HRS = "https://stats.mom.gov.sg/publications/statistical-tables-hours-worked/"
 PAGE_EMP = "https://stats.mom.gov.sg/publications/statistical-tables-employment/"
+PAGE_RET = "https://stats.mom.gov.sg/publications/statistical-tables-retrenchment/"
 PAGE_UR = "https://stats.mom.gov.sg/publications/statistical-tables-unemployment/"
 PAGE_LFR = "https://stats.mom.gov.sg/Pages/Labour-Force-In-Singapore-{year}.aspx"
 STATSHARE = "https://eservices.mom.gov.sg/statshare/api/public/charts/wage-change-and-bonus-quantum"
@@ -308,6 +309,30 @@ def emp_by_residence(raw):
                 v = cells[i] if i < len(cells) else None
                 if isinstance(v, (int, float)):
                     out[key][y] = float(v)
+    return out
+
+
+def retrench_by_residence(raw):
+    """{"ret_<tot|res|nres>_<n|i>": {year: value}} retrenched employees by residential status, annual: number (sheet
+    "Number") and incidence per 1,000 employees (sheet "Incidence"), from mrsd_71 (years down; columns TOTAL, RESIDENT,
+    NON-RESIDENT under a "YEAR" header)."""
+    out = {}
+    for ws in _book(raw).worksheets:
+        suf = {"number": "n", "incidence": "i"}.get(ws.title.strip().lower())
+        if not suf:
+            continue
+        cols = None
+        for row in ws.iter_rows(values_only=True):
+            cells = list(row)
+            labs = [_norm(c) for c in cells]
+            if cols is None and "year" in labs:
+                cols = {i: {"total": "tot", "resident": "res", "non-resident": "nres"}[l] for i, l in enumerate(labs) if l in ("total", "resident", "non-resident")}
+                continue
+            if cols and cells and isinstance(cells[0], (int, float)) and 1990 <= cells[0] <= 2100:
+                for i, k in cols.items():
+                    v = cells[i] if i < len(cells) else None
+                    if isinstance(v, (int, float)):
+                        out.setdefault(f"ret_{k}_{suf}", {})[int(cells[0])] = float(v)
     return out
 
 

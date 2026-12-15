@@ -21,6 +21,7 @@ Downloaded here (SingStat Table Builder):
   MOM mrsd_31_Res_LTU.xlsx: resident long-term unemployment rate (at least 25 weeks), annual average.
   MOM Labour Force in Singapore report, Section E table E12: resident time-related under-employment rate, June.
   MOM mrsd_39 (employment tables page): annual employment change by residential status, '000.
+  MOM mrsd_71 (retrenchment tables page): retrenchments by residential status, annual, number and incidence.
   MOM mrsd_22 (stats.mom.gov.sg hours worked tables page): average weekly total paid hours worked per employee, all
     industries, quarterly (her request 15 Dec 2026): series hours.
   17920 average annual government transfers per household member among resident households by type of dwelling
@@ -205,24 +206,19 @@ def update(**_):
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(rs.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM employment change by residential status not read: {e!r}")
-    # TEMPORARY layout dump (16 Dec 2026): retrenchment by residential status
-    _d = []
+    # retrenchments by residential status, annual, number and incidence (per 1,000 employees): total, residents,
+    # non-residents (MOM mrsd_71, from 2007, as published; her request 16 Dec 2026)
     try:
         from sources.sg_labour import mom
-        rl = mom.links("https://stats.mom.gov.sg/publications/statistical-tables-retrenchment/")
+        rl = mom.links(mom.PAGE_RET)
         k71 = next(k for k in rl if k.startswith("mrsd_71") and k.endswith(".xlsx"))
-        wb = mom._book(mom._get(rl[k71]))
-        _d.append(f"=== {k71} sheets {[ws.title for ws in wb.worksheets]}")
-        for ws in wb.worksheets:
-            rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
-            _d.append(f"== {ws.title} ({len(rows_)} rows, {max((len(r) for r in rows_), default=0)} cols)")
-            for r in rows_[:40]:
-                if any(x is not None for x in r): _d.append(repr(r[:12])[:260])
-            for r in rows_[-6:]:
-                if any(x is not None for x in r): _d.append("TAIL " + repr(r[-8:])[:260])
+        rr = mom.retrench_by_residence(mom._get(rl[k71]))
+        for k in ("ret_tot_n", "ret_res_n", "ret_nres_n", "ret_tot_i", "ret_res_i", "ret_nres_i"):
+            if len(rr.get(k, {})) < 15:
+                errors.append(f"mrsd_71: {len(rr.get(k, {}))} years of {k}")
+            rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(rr.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
-        _d.append(f"dump failed {e!r}")
-    raise CheckFailed(["LAYOUT DUMP"] + _d)
+        errors.append(f"MOM retrenchment by residential status not read: {e!r}")
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
