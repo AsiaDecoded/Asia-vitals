@@ -144,7 +144,7 @@ def update(**_):
             wage[(m, y)] = v
     for y, v in WAGE_TOTAL.items():
         wage[(("tot", ""), y)] = v
-    if not any(y == REPORT["year"] for (_, y) in wage):
+    if not any(y == REPORT["year"] and m[0] != "tot" for (m, y) in wage):
         for m, v in REPORT["values"].items():
             wage[(m, REPORT["year"])] = v
         warnings.append(f"wage change {REPORT['year']}: from MOM's report ({REPORT['url']}), not yet on data.gov.sg")
