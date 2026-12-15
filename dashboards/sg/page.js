@@ -149,7 +149,7 @@
   // range (15th-85th percentile of the values in the 10 years before the latest period, calculated, as in the sparkline
   // tables), dot = latest period; a row with no data is left blank
   const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
-  function rangeChart(cardId, tableId, series, plab, fmt, what) {
+  function rangeChart(cardId, tableId, series, plab, fmt, what, width) {
     const tbl = document.getElementById(tableId), card = document.getElementById(cardId);
     if (!tbl || !card) return;
     const tip = J.tip(card);
@@ -160,7 +160,7 @@
       return { tr, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
     });
     const all = rows.flatMap((r) => (r.band || []).concat(r.last ? [r.last.v] : [])).concat([0]);
-    const W = 300, H = 22, P = 8, x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([P, W - P]);
+    const W = width || 300, H = 22, P = 8, x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([P, W - P]);
     const showAt = (e, title, lines) => { const b = card.getBoundingClientRect(); J.showTip(card, tip, title, lines, e.clientX - b.left, e.clientY - b.top); };
     rows.forEach((r) => {
       const c = r.tr.querySelector('[data-c="rng"]'); if (!c) return;
@@ -196,9 +196,10 @@
   // published), annual, and the latest median monthly income
   J.drawing('l-wage-table', () => {
     const L = LAB(); if (!L || L === 'bad') return;
-    rangeChart('l-wage', 'l-wage-table', (k) => Array.from((L[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ d: `${y}-01`, v })), (d) => d.slice(0, 4), fp, 'nominal wage growth');
+    rangeChart('l-wage', 'l-wage-table', (k) => Array.from((L[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ d: `${y}-01`, v })), (d) => d.slice(0, 4), fp, 'nominal wage growth', 220);
     // median monthly income incl. employer CPF, latest year (MOM mrsd_50, as published); blank where MOM has no median
-    const tbl = document.getElementById('l-wage-table'), med = (k) => L[`${k}||median_income`] || new Map();
+    const MIK = { pad: 'csp|pubedu', hss: 'csp|health', aer: 'csp|arts', oth: 'csp|other' };   // parts of other services: MOM's medians (pubedu = public administration and education combined)
+    const tbl = document.getElementById('l-wage-table'), med = (k) => L[MIK[k] ? `${MIK[k]}|median_income` : `${k}||median_income`] || new Map();
     const my = Math.max(...Array.from(med('tot').keys()));
     if (tbl) {
       tbl.querySelectorAll('[data-c="miy"]').forEach((c) => { c.textContent = isFinite(my) ? String(my) : ''; });
