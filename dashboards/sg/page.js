@@ -258,7 +258,9 @@
     const h = HH(); if (!J.ready('l-inc', h)) return;
     J.state.annual['l-inc'] = true;
     const nom = h.inc_med || [];
-    if ((J.state['l-incV'] || 'L') === 'G') {
+    const lg = document.getElementById('l-inc-lg'), isG = (J.state['l-incV'] || 'L') === 'G';
+    if (lg) lg.hidden = !isG;                                  // one series in the Level view: no legend (her request)
+    if (isG) {
       const ng = nom.slice(1).map((r, i) => (+r.date.slice(0, 4) - +nom[i].date.slice(0, 4) === 1 ? { date: r.date, v: (r.v / nom[i].v - 1) * 100 } : null)).filter(Boolean);
       J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
         { key: 'nom', name: 'Nominal', color: BLUE, suf: '%', rows: ng },
