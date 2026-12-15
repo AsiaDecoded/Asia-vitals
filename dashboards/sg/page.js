@@ -219,8 +219,8 @@
       }
     }
     J.chart('l-ejw', { off: 'l-ejw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore employment and earnings growth, annual', series: [
-      { key: 'emp', name: 'Employment', color: BLUE, bar: true, suf: '%', rows: emp },
-      { key: 'nwage', name: 'Nominal wage', color: YELLOW, top: true, suf: '%', rows: Array.from((L['tot||wage_nominal'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) },
+      { key: 'emp', name: 'Employment', color: YELLOW, bar: true, suf: '%', rows: emp },
+      { key: 'nwage', name: 'Nominal wage', color: BLUE, top: true, suf: '%', rows: Array.from((L['tot||wage_nominal'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) },
       { key: 'rwage', name: 'Real wage', color: RED, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) }] });
   });
 
