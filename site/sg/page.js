@@ -141,19 +141,22 @@
   // date when MOM's annual figure is not out: the sum of its quarterly changes so far (M183891, calculated).
   const MONQ = ['Mar', 'Jun', 'Sep', 'Dec'];
   const EPARTS = [['con', '#0C84FF', 'Construction'], ['csp', RED, 'Community, social & personal services'], ['adm', '#FFC000', 'Administrative & support'], ['mfg', '#92D050', 'Manufacturing']];
-  // Chart 3, employment change by sector as a range chart (her request 15 Dec 2026, on Econvitals' model): for each
-  // sector, MOM's quarterly employment change from Q1 2024 (M183891, '000): bar = typical range (15th-85th percentile
-  // of the quarters from Q1 2024 to the one before the latest, calculated, as in the sparkline tables), dot = latest
-  // quarter, sparkline with hover, latest value
+  // Chart 3, employment change by sector as a range chart (her requests 15 Dec 2026, on Econvitals' model): bar and dot
+  // use the change on a year earlier (sum of four quarterly changes, M183891, '000, calculated): bar = typical range
+  // (15th-85th percentile of the quarters from Q1 2024 to the one before the latest), dot = latest quarter; sparkline =
+  // quarterly changes as published, with hover; last column = latest change on a year earlier
   const ER0 = '2024-01';
   const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
   J.drawing('l-emp-table', () => {
     const L = LAB(), tbl = document.getElementById('l-emp-table'), card = document.getElementById('l-emp');
     if (!tbl || !L || L === 'bad') return;
     const tip = J.tip(card);
-    const ser = (k) => Array.from((L[`${k}||emp_chg_q`] || new Map()).entries()).filter(([d]) => d >= ER0).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ d, v: v / 1000 }));
+    const allq = (k) => Array.from((L[`${k}||emp_chg_q`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ d, v: v / 1000 }));
+    // change on a year earlier at each quarter: the sum of that quarter's and the three before (calculated)
+    const yoy = (q) => q.map((p, i) => (i >= 3 && [1, 2, 3].every((j) => { const a = q[i - j], b = q[i - j + 1]; return (+b.d.slice(0, 4) * 12 + +b.d.slice(5, 7)) - (+a.d.slice(0, 4) * 12 + +a.d.slice(5, 7)) === 3; }) ? { d: p.d, v: d3.sum(q.slice(i - 3, i + 1), (x) => x.v) } : null)).filter(Boolean);
     const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => {
-      const pts = ser(tr.dataset.k), last = pts[pts.length - 1], prior = pts.slice(0, -1).map((p) => p.v).sort(d3.ascending);
+      const q = allq(tr.dataset.k), pts = q.filter((p) => p.d >= ER0), ya = yoy(q).filter((p) => p.d >= ER0);
+      const last = ya[ya.length - 1], prior = ya.slice(0, -1).map((p) => p.v).sort(d3.ascending);
       const band = prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null;
       return { tr, pts, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
     });
@@ -175,7 +178,7 @@
         if (r.band) svg.appendChild(mk('rect', { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: 5, height: H - 10, fill: GREY, 'fill-opacity': 0.55 }));
         if (r.last) svg.appendChild(mk('circle', { cx: x(r.last.v), cy: H / 2, r: 4.5, fill: BLUE, stroke: '#fff', 'stroke-width': 1.2 }));
         svg.style.cursor = 'default';
-        svg.addEventListener('mousemove', (e) => showAt(e, r.name, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `${r.last ? qlab(r.last.d) : 'Latest'}: `, r.last ? fk(r.last.v) : '—']]));
+        svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, change on a year earlier`, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `${r.last ? qlab(r.last.d) : 'Latest'}: `, r.last ? fk(r.last.v) : '—']]));
         svg.addEventListener('mouseleave', hide);
         c.append(svg);
       }
