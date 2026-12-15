@@ -1,0 +1,170 @@
+{
+ "M183761": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unit Labour Cost (ULC)",
+  "id": "M183761",
+  "title": "Unit Labour Cost Index (2015 = 100), Annual",
+  "tableType": "time series"
+ },
+ "M183741": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unit Labour Cost (ULC)",
+  "id": "M183741",
+  "title": "Unit Labour Cost Index (2015 = 100), Quarterly",
+  "tableType": "time series"
+ },
+ "M183742": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Unit Labour Cost (ULC)",
+  "id": "M183742",
+  "title": "Unit Labour Cost Index (2015 = 100), Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M183751": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Unit Business Cost (UBC)",
+  "id": "M183751",
+  "title": "Unit Business Cost Index Of Manufacturing (2015 = 100), Annual",
+  "tableType": "time series"
+ },
+ "M183691": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Unit Business Cost (UBC)",
+  "id": "M183691",
+  "title": "Unit Business Cost Index Of Manufacturing (2015 = 100), Quarterly",
+  "tableType": "time series"
+ },
+ "M183692": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Unit Business Cost (UBC)",
+  "id": "M183692",
+  "title": "Unit Business Cost Index Of Manufacturing (2015 = 100), Quarterly, Seasonally Adjusted",
+  "tableType": "time series"
+ },
+ "M184071": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Job Vacancies",
+  "id": "M184071",
+  "title": "Job Vacancies By Industry And Occupational Group (SSIC 2020) (End Of Period), Quarterly",
+  "tableType": "time series"
+ },
+ "M181641": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Employment",
+  "id": "M181641",
+  "title": "Labour Market Statistics, Quarterly",
+  "tableType": "time series"
+ },
+ "M182201": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Labour Force",
+  "id": "M182201",
+  "title": "Resident Labour Force Participation Rate Aged 15 Years And Over By Age And Sex, End June, Annual",
+  "tableType": "time series"
+ },
+ "M015831": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015831",
+  "title": "Changes In Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015821": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015821",
+  "title": "Changes In Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015771": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015771",
+  "title": "Changes In Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015701": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015701",
+  "title": "Changes In Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015811": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015811",
+  "title": "Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015801": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015801",
+  "title": "Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M015761": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015761",
+  "title": "Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "tableType": "time series"
+ },
+ "M015691": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M015691",
+  "title": "Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "tableType": "time series"
+ },
+ "M355201": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Principal Manufacturing Statistics",
+  "id": "M355201",
+  "title": "Principal Statistics Of Manufacturing By Industry Cluster - Value Added Per Worker, Annual",
+  "tableType": "time series"
+ },
+ "M351381": {
+  "theme": "Industry",
+  "subject": "Manufacturing",
+  "topic": "Principal Manufacturing Statistics",
+  "id": "M351381",
+  "title": "Selected Averages And Ratios In The Manufacturing Sector, (Excluding Rubber Processing And Granite Quarrying), Annual",
+  "tableType": "time series"
+ },
+ "M016291": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M016291",
+  "title": "Multifactor Productivity Using Total Actual Hours Worked As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "tableType": "time series"
+ },
+ "M014981": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Productivity",
+  "id": "M014981",
+  "title": "Multifactor Productivity Using Total Employment As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "tableType": "time series"
+ }
+}

@@ -1,0 +1,2113 @@
+{
+ "M014981": {
+  "title": "Multifactor Productivity Using Total Employment As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "frequency": "Annual",
+  "start": "1974",
+  "end": "2025",
+  "updated": "25/05/2026",
+  "rows": [
+   [
+    "1",
+    "Percentage Change In Real GDP",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Capital Input",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Labour Input (Total Employment)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Multifactor Productivity Growth (Labour Input: Total Employment)",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015691": {
+  "title": "Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1991 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP In Chained (2015) Dollars)",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015701": {
+  "title": "Changes In Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1992 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP In Chained (2015) Dollars)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015761": {
+  "title": "Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1983",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP In Chained (2015) Dollars)",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015771": {
+  "title": "Changes In Value Added Per Worker In Chained (2015) Dollars, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1984",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP In Chained (2015) Dollars)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015801": {
+  "title": "Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1991 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP At Current Market Prices)",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015811": {
+  "title": "Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1983",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP At Current Market Prices)",
+    "Dollar"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Dollar"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Dollar"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Dollar"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Dollar"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Dollar"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Dollar"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Dollar"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Dollar"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Dollar"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Dollar"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Dollar"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Dollar"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Dollar"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Dollar"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Dollar"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Dollar"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Dollar"
+   ]
+  ]
+ },
+ "M015821": {
+  "title": "Changes In Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1992 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP At Current Market Prices)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M015831": {
+  "title": "Changes In Value Added Per Worker At Current Prices, By Industry (SSIC 2020), Annual",
+  "frequency": "Annual",
+  "start": "1984",
+  "end": "2025",
+  "updated": "11/08/2026",
+  "rows": [
+   [
+    "1",
+    "Total (Based On GDP At Current Market Prices)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Goods Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.3.1",
+    "Manufacturing",
+    "Per Cent"
+   ],
+   [
+    "1.3.2",
+    "Construction",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "Services Producing Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.1",
+    "Wholesale & Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.1",
+    "Wholesale Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.1.2",
+    "Retail Trade",
+    "Per Cent"
+   ],
+   [
+    "1.4.2",
+    "Transportation & Storage",
+    "Per Cent"
+   ],
+   [
+    "1.4.3",
+    "Accommodation & Food Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.1",
+    "Accommodation",
+    "Per Cent"
+   ],
+   [
+    "1.4.3.2",
+    "Food & Beverage Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.4",
+    "Information & Communications",
+    "Per Cent"
+   ],
+   [
+    "1.4.5",
+    "Finance & Insurance",
+    "Per Cent"
+   ],
+   [
+    "1.4.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.1",
+    "Real Estate",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.2",
+    "Professional Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.6.3",
+    "Administrative & Support Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7",
+    "Other Services Industries",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.1",
+    "Public Administration & Defence",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.2",
+    "Education",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.3",
+    "Health & Social Services",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.4",
+    "Arts, Entertainment & Recreation",
+    "Per Cent"
+   ],
+   [
+    "1.4.7.5",
+    "Other Services - Others",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M016291": {
+  "title": "Multifactor Productivity Using Total Actual Hours Worked As Labour Input: Contributions To Growth In Real GDP, Annual",
+  "frequency": "Annual",
+  "start": "2010",
+  "end": "2025",
+  "updated": "25/05/2026",
+  "rows": [
+   [
+    "1",
+    "Percentage Change In Real GDP",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "Capital Input",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "Labour Input (Total Actual Hours Worked)",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "Multifactor Productivity Growth (Labour Input: Total Actual Hours Worked)",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M182201": {
+  "title": "Resident Labour Force Participation Rate Aged 15 Years And Over By Age And Sex, End June, Annual",
+  "frequency": "Annual",
+  "start": "1990",
+  "end": "2026",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Resident Participation Rate",
+    "Per Cent"
+   ],
+   [
+    "1.1",
+    "15 - 19 Years",
+    "Per Cent"
+   ],
+   [
+    "1.2",
+    "20 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "1.3",
+    "25 - 29 Years",
+    "Per Cent"
+   ],
+   [
+    "1.4",
+    "30 - 34 Years",
+    "Per Cent"
+   ],
+   [
+    "1.5",
+    "35 - 39 Years",
+    "Per Cent"
+   ],
+   [
+    "1.6",
+    "40 - 44 Years",
+    "Per Cent"
+   ],
+   [
+    "1.7",
+    "45 - 49 Years",
+    "Per Cent"
+   ],
+   [
+    "1.8",
+    "50 - 54 Years",
+    "Per Cent"
+   ],
+   [
+    "1.9",
+    "55 - 59 Years",
+    "Per Cent"
+   ],
+   [
+    "1.10",
+    "60 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "1.11",
+    "65 - 69 Years",
+    "Per Cent"
+   ],
+   [
+    "1.12",
+    "70 - 74 Years",
+    "Per Cent"
+   ],
+   [
+    "1.13",
+    "75 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "1.999",
+    "65 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "1.1000",
+    "15 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "1.1001",
+    "25 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "2",
+    "Male Resident Participation Rate",
+    "Per Cent"
+   ],
+   [
+    "2.1",
+    "15 - 19 Years",
+    "Per Cent"
+   ],
+   [
+    "2.2",
+    "20 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "2.3",
+    "25 - 29 Years",
+    "Per Cent"
+   ],
+   [
+    "2.4",
+    "30 - 34 Years",
+    "Per Cent"
+   ],
+   [
+    "2.5",
+    "35 - 39 Years",
+    "Per Cent"
+   ],
+   [
+    "2.6",
+    "40 - 44 Years",
+    "Per Cent"
+   ],
+   [
+    "2.7",
+    "45 - 49 Years",
+    "Per Cent"
+   ],
+   [
+    "2.8",
+    "50 - 54 Years",
+    "Per Cent"
+   ],
+   [
+    "2.9",
+    "55 - 59 Years",
+    "Per Cent"
+   ],
+   [
+    "2.10",
+    "60 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "2.11",
+    "65 - 69 Years",
+    "Per Cent"
+   ],
+   [
+    "2.12",
+    "70 - 74 Years",
+    "Per Cent"
+   ],
+   [
+    "2.13",
+    "75 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "2.999",
+    "65 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "2.1000",
+    "15 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "2.1001",
+    "25 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "3",
+    "Female Resident Participation Rate",
+    "Per Cent"
+   ],
+   [
+    "3.1",
+    "15 - 19 Years",
+    "Per Cent"
+   ],
+   [
+    "3.2",
+    "20 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "3.3",
+    "25 - 29 Years",
+    "Per Cent"
+   ],
+   [
+    "3.4",
+    "30 - 34 Years",
+    "Per Cent"
+   ],
+   [
+    "3.5",
+    "35 - 39 Years",
+    "Per Cent"
+   ],
+   [
+    "3.6",
+    "40 - 44 Years",
+    "Per Cent"
+   ],
+   [
+    "3.7",
+    "45 - 49 Years",
+    "Per Cent"
+   ],
+   [
+    "3.8",
+    "50 - 54 Years",
+    "Per Cent"
+   ],
+   [
+    "3.9",
+    "55 - 59 Years",
+    "Per Cent"
+   ],
+   [
+    "3.10",
+    "60 - 64 Years",
+    "Per Cent"
+   ],
+   [
+    "3.11",
+    "65 - 69 Years",
+    "Per Cent"
+   ],
+   [
+    "3.12",
+    "70 - 74 Years",
+    "Per Cent"
+   ],
+   [
+    "3.13",
+    "75 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "3.999",
+    "65 Years & Over",
+    "Per Cent"
+   ],
+   [
+    "3.1000",
+    "15 - 24 Years",
+    "Per Cent"
+   ],
+   [
+    "3.1001",
+    "25 - 64 Years",
+    "Per Cent"
+   ]
+  ]
+ },
+ "M183691": {
+  "title": "Unit Business Cost Index Of Manufacturing (2015 = 100), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Overall Unit Business Cost Index Of Manufacturing",
+    "Index"
+   ],
+   [
+    "1.1",
+    "Unit Labour Cost Of Manufacturing",
+    "Index"
+   ],
+   [
+    "1.2",
+    "Unit Services Cost",
+    "Index"
+   ],
+   [
+    "1.3",
+    "Unit Non-Labour Production Taxes",
+    "Index"
+   ]
+  ]
+ },
+ "M183692": {
+  "title": "Unit Business Cost Index Of Manufacturing (2015 = 100), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Overall Unit Business Cost Index Of Manufacturing",
+    "Index"
+   ],
+   [
+    "1.1",
+    "Unit Labour Cost Of Manufacturing",
+    "Index"
+   ],
+   [
+    "1.2",
+    "Unit Services Cost",
+    "Index"
+   ],
+   [
+    "1.3",
+    "Unit Non-Labour Production Taxes",
+    "Index"
+   ]
+  ]
+ },
+ "M183741": {
+  "title": "Unit Labour Cost Index (2015 = 100), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Unit Labour Cost Of Overall Economy",
+    "Index"
+   ],
+   [
+    "1.1",
+    "Unit Labour Cost Of Goods Producing Industries",
+    "Index"
+   ],
+   [
+    "1.1.1",
+    "Unit Labour Cost Of Manufacturing",
+    "Index"
+   ],
+   [
+    "1.1.2",
+    "Unit Labour Cost Of Construction",
+    "Index"
+   ],
+   [
+    "1.1.3",
+    "Unit Labour Cost Of Utilities",
+    "Index"
+   ],
+   [
+    "1.1.4",
+    "Unit Labour Cost Of Other Goods Industries",
+    "Index"
+   ],
+   [
+    "1.2",
+    "Unit Labour Cost Of Services Producing Industries",
+    "Index"
+   ],
+   [
+    "1.2.1",
+    "Unit Labour Cost Of Wholesale & Retail Trade",
+    "Index"
+   ],
+   [
+    "1.2.1.1",
+    "Unit Labour Cost Of Wholesale Trade",
+    "Index"
+   ],
+   [
+    "1.2.1.2",
+    "Unit Labour Cost Of Retail Trade",
+    "Index"
+   ],
+   [
+    "1.2.2",
+    "Unit Labour Cost Of Transportation & Storage",
+    "Index"
+   ],
+   [
+    "1.2.3",
+    "Unit Labour Cost Of Accommodation & Food Services",
+    "Index"
+   ],
+   [
+    "1.2.3.1",
+    "Unit Labour Cost Of Accommodation",
+    "Index"
+   ],
+   [
+    "1.2.3.2",
+    "Unit Labour Cost Of Food & Beverage Services",
+    "Index"
+   ],
+   [
+    "1.2.4",
+    "Unit Labour Cost Of Information & Communications",
+    "Index"
+   ],
+   [
+    "1.2.5",
+    "Unit Labour Cost Of Finance & Insurance",
+    "Index"
+   ],
+   [
+    "1.2.6",
+    "Unit Labour Cost Of Real Estate, Professional Services And Administrative & Support Services",
+    "Index"
+   ],
+   [
+    "1.2.6.1",
+    "Unit Labour Cost Of Real Estate",
+    "Index"
+   ],
+   [
+    "1.2.6.2",
+    "Unit Labour Cost Of Professional Services",
+    "Index"
+   ],
+   [
+    "1.2.6.3",
+    "Unit Labour Cost Of Administrative & Support Services",
+    "Index"
+   ],
+   [
+    "1.2.7",
+    "Unit Labour Cost Of Other Services Industries",
+    "Index"
+   ],
+   [
+    "1.2.7.1",
+    "Unit Labour Cost Of Public Administration & Defence",
+    "Index"
+   ],
+   [
+    "1.2.7.2",
+    "Unit Labour Cost Of Education",
+    "Index"
+   ],
+   [
+    "1.2.7.3",
+    "Unit Labour Cost Of Health & Social Services",
+    "Index"
+   ],
+   [
+    "1.2.7.4",
+    "Unit Labour Cost Of Arts, Entertainment & Recreation",
+    "Index"
+   ],
+   [
+    "1.2.7.5",
+    "Unit Labour Cost Of Other Services - Others",
+    "Index"
+   ]
+  ]
+ },
+ "M183742": {
+  "title": "Unit Labour Cost Index (2015 = 100), Quarterly, Seasonally Adjusted",
+  "frequency": "Quarterly",
+  "start": "1980 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Unit Labour Cost Of Overall Economy",
+    "Index"
+   ]
+  ]
+ },
+ "M183751": {
+  "title": "Unit Business Cost Index Of Manufacturing (2015 = 100), Annual",
+  "frequency": "Annual",
+  "start": "1980",
+  "end": "2025",
+  "updated": "14/04/2026",
+  "rows": [
+   [
+    "1",
+    "Overall Unit Business Cost Index Of Manufacturing",
+    "Index"
+   ],
+   [
+    "1.1",
+    "Unit Labour Cost Of Manufacturing",
+    "Index"
+   ],
+   [
+    "1.2",
+    "Unit Services Cost",
+    "Index"
+   ],
+   [
+    "1.3",
+    "Unit Non-Labour Production Taxes",
+    "Index"
+   ]
+  ]
+ },
+ "M183761": {
+  "title": "Unit Labour Cost Index (2015 = 100), Annual",
+  "frequency": "Annual",
+  "start": "1980",
+  "end": "2025",
+  "updated": "10/02/2026",
+  "rows": [
+   [
+    "1",
+    "Unit Labour Cost Of Overall Economy",
+    "Index"
+   ],
+   [
+    "1.1",
+    "Unit Labour Cost Of Goods Producing Industries",
+    "Index"
+   ],
+   [
+    "1.1.1",
+    "Unit Labour Cost Of Manufacturing",
+    "Index"
+   ],
+   [
+    "1.1.2",
+    "Unit Labour Cost Of Construction",
+    "Index"
+   ],
+   [
+    "1.1.3",
+    "Unit Labour Cost Of Utilities",
+    "Index"
+   ],
+   [
+    "1.1.4",
+    "Unit Labour Cost Of Other Goods Industries",
+    "Index"
+   ],
+   [
+    "1.2",
+    "Unit Labour Cost Of Services Producing Industries",
+    "Index"
+   ],
+   [
+    "1.2.1",
+    "Unit Labour Cost Of Wholesale & Retail Trade",
+    "Index"
+   ],
+   [
+    "1.2.1.1",
+    "Unit Labour Cost Of Wholesale Trade",
+    "Index"
+   ],
+   [
+    "1.2.1.2",
+    "Unit Labour Cost Of Retail Trade",
+    "Index"
+   ],
+   [
+    "1.2.2",
+    "Unit Labour Cost Of Transportation & Storage",
+    "Index"
+   ],
+   [
+    "1.2.3",
+    "Unit Labour Cost Of Accommodation & Food Services",
+    "Index"
+   ],
+   [
+    "1.2.3.1",
+    "Unit Labour Cost Of Accommodation",
+    "Index"
+   ],
+   [
+    "1.2.3.2",
+    "Unit Labour Cost Of Food & Beverage Services",
+    "Index"
+   ],
+   [
+    "1.2.4",
+    "Unit Labour Cost Of Information & Communications",
+    "Index"
+   ],
+   [
+    "1.2.5",
+    "Unit Labour Cost Of Finance & Insurance",
+    "Index"
+   ],
+   [
+    "1.2.6",
+    "Unit Labour Cost Of Real Estate, Professional Services And Administrative & Support Services",
+    "Index"
+   ],
+   [
+    "1.2.6.1",
+    "Unit Labour Cost Of Real Estate",
+    "Index"
+   ],
+   [
+    "1.2.6.2",
+    "Unit Labour Cost Of Professional Services",
+    "Index"
+   ],
+   [
+    "1.2.6.3",
+    "Unit Labour Cost Of Administrative & Support Services",
+    "Index"
+   ],
+   [
+    "1.2.7",
+    "Unit Labour Cost Of Other Services Industries",
+    "Index"
+   ],
+   [
+    "1.2.7.1",
+    "Unit Labour Cost Of Public Administration & Defence",
+    "Index"
+   ],
+   [
+    "1.2.7.2",
+    "Unit Labour Cost Of Education",
+    "Index"
+   ],
+   [
+    "1.2.7.3",
+    "Unit Labour Cost Of Health & Social Services",
+    "Index"
+   ],
+   [
+    "1.2.7.4",
+    "Unit Labour Cost Of Arts, Entertainment & Recreation",
+    "Index"
+   ],
+   [
+    "1.2.7.5",
+    "Unit Labour Cost Of Other Services - Others",
+    "Index"
+   ]
+  ]
+ },
+ "M184071": {
+  "title": "Job Vacancies By Industry And Occupational Group (SSIC 2020) (End Of Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1990 1Q",
+  "end": "2026 2Q",
+  "updated": "22/09/2026",
+  "rows": [
+   [
+    "1",
+    "Total",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.1.1",
+    "Food, Beverages & Tobacco",
+    "Number"
+   ],
+   [
+    "1.1.1.2",
+    "Paper/Rubber/Plastic Products & Printing",
+    "Number"
+   ],
+   [
+    "1.1.1.3",
+    "Petroleum, Chemical & Pharmaceutical Products",
+    "Number"
+   ],
+   [
+    "1.1.1.4",
+    "Fabricated Metal Products, Machinery & Equipment",
+    "Number"
+   ],
+   [
+    "1.1.1.5",
+    "Electronic, Computer & Optical Products",
+    "Number"
+   ],
+   [
+    "1.1.1.6",
+    "Transport Equipment",
+    "Number"
+   ],
+   [
+    "1.1.1.7",
+    "Other Manufacturing Industries",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Services",
+    "Number"
+   ],
+   [
+    "1.2.1",
+    "Wholesale And Retail Trade",
+    "Number"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Number"
+   ],
+   [
+    "1.2.2",
+    "Transportation And Storage",
+    "Number"
+   ],
+   [
+    "1.2.2.1",
+    "Land Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.2.2.2",
+    "Water Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.2.2.3",
+    "Air Transport & Supporting Services",
+    "Number"
+   ],
+   [
+    "1.2.2.4",
+    "Other Transportation & Storage Services",
+    "Number"
+   ],
+   [
+    "1.2.3",
+    "Accommodation And Food Services",
+    "Number"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Number"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Number"
+   ],
+   [
+    "1.2.4",
+    "Information And Communications",
+    "Number"
+   ],
+   [
+    "1.2.4.1",
+    "Telecommunications, Broadcasting & Publishing",
+    "Number"
+   ],
+   [
+    "1.2.4.2",
+    "IT & Other Information Services",
+    "Number"
+   ],
+   [
+    "1.2.5",
+    "Financial And Insurance Services",
+    "Number"
+   ],
+   [
+    "1.2.5.1",
+    "Financial Services",
+    "Number"
+   ],
+   [
+    "1.2.5.2",
+    "Insurance Services",
+    "Number"
+   ],
+   [
+    "1.2.6",
+    "Real Estate Services",
+    "Number"
+   ],
+   [
+    "1.2.7",
+    "Professional Services",
+    "Number"
+   ],
+   [
+    "1.2.7.1",
+    "Legal, Accounting & Management Services",
+    "Number"
+   ],
+   [
+    "1.2.7.2",
+    "Architectural & Engineering Services",
+    "Number"
+   ],
+   [
+    "1.2.7.3",
+    "Other Professional Services",
+    "Number"
+   ],
+   [
+    "1.2.8",
+    "Administrative And Support Services",
+    "Number"
+   ],
+   [
+    "1.2.8.1",
+    "Security & Investigation",
+    "Number"
+   ],
+   [
+    "1.2.8.2",
+    "Cleaning & Landscaping",
+    "Number"
+   ],
+   [
+    "1.2.8.3",
+    "Other Administrative & Support Services",
+    "Number"
+   ],
+   [
+    "1.2.9",
+    "Community, Social And Personal Services",
+    "Number"
+   ],
+   [
+    "1.2.9.1",
+    "Public Administration & Education",
+    "Number"
+   ],
+   [
+    "1.2.9.2",
+    "Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.2.9.3",
+    "Arts, Entertainment & Recreation",
+    "Number"
+   ],
+   [
+    "1.2.9.4",
+    "Other Community, Social & Personal Services",
+    "Number"
+   ],
+   [
+    "1.3",
+    "Others",
+    "Number"
+   ],
+   [
+    "2",
+    "Professionals, Managers, Executives & Technicians",
+    "Number"
+   ],
+   [
+    "3",
+    "Clerical, Sales & Service Workers",
+    "Number"
+   ],
+   [
+    "4",
+    "Production & Transport Operators, Cleaners & Labourers",
+    "Number"
+   ]
+  ]
+ },
+ "M355201": {
+  "title": "Principal Statistics Of Manufacturing By Industry Cluster - Value Added Per Worker, Annual",
+  "frequency": "Annual",
+  "start": "2000",
+  "end": "2025",
+  "updated": "16/06/2026",
+  "rows": [
+   [
+    "1",
+    "Total Manufacturing",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1",
+    "Electronics",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1.1",
+    "Semiconductors",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1.4",
+    "Computer Peripherals & Data Storage",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1.5",
+    "Infocomms & Consumer Electronics",
+    "Thousand Dollars"
+   ],
+   [
+    "1.1.6",
+    "Other Electronic Modules & Components",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2",
+    "Chemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.1",
+    "Petroleum",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.2",
+    "Petrochemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.3",
+    "Specialty Chemicals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.2.4",
+    "Others",
+    "Thousand Dollars"
+   ],
+   [
+    "1.3",
+    "Biomedical Manufacturing",
+    "Thousand Dollars"
+   ],
+   [
+    "1.3.1",
+    "Pharmaceuticals",
+    "Thousand Dollars"
+   ],
+   [
+    "1.3.2",
+    "Medical Technology",
+    "Thousand Dollars"
+   ],
+   [
+    "1.4",
+    "Precision Engineering",
+    "Thousand Dollars"
+   ],
+   [
+    "1.4.1",
+    "Machinery & Systems",
+    "Thousand Dollars"
+   ],
+   [
+    "1.4.2",
+    "Precision Modules & Components",
+    "Thousand Dollars"
+   ],
+   [
+    "1.5",
+    "Transport Engineering",
+    "Thousand Dollars"
+   ],
+   [
+    "1.5.1",
+    "Marine & Offshore Engineering",
+    "Thousand Dollars"
+   ],
+   [
+    "1.5.2",
+    "Aerospace",
+    "Thousand Dollars"
+   ],
+   [
+    "1.5.3",
+    "Land",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6",
+    "General Manufacturing Industries",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6.1",
+    "Food, Beverages & Tobacco",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6.2",
+    "Printing",
+    "Thousand Dollars"
+   ],
+   [
+    "1.6.3",
+    "Miscellaneous Industries",
+    "Thousand Dollars"
+   ]
+  ]
+ }
+}
