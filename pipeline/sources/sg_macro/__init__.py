@@ -13,6 +13,8 @@ Read from this repo's own files (their sources run first):
 Downloaded here (SingStat Table Builder, IMF API):
   M182342 total unemployment rate, seasonally adjusted, quarterly (end of period), as published.
   M183911 retrenched employees, total, quarterly, persons (Ministry of Manpower), as published.
+  M183741 unit labour cost index of the overall economy (2015 = 100), quarterly: y/y on the same quarter a year earlier
+    (CALCULATED; her request 15 Dec 2026: in the monetary section below MAS core inflation).
   M700071 10-year Singapore Government Securities bond yield, month-end, as published.
   M701211 official foreign reserves, US$ million, month-end, shown in US$ billion.
   M060171 balance of payments, quarterly, S$ million: goods balance and current account balance, each divided by
@@ -41,7 +43,7 @@ DESCRIPTION = "Singapore macro table: headline series at published frequency"
 OUT = DATA / "sg" / "macro"
 RAWDIR = RAW / "sg" / "macro"
 WEO = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/+/SGP.{code}.A?attributes=all"
-TABLES = ["M182342", "M183911", "M700071", "M701211", "M060171", "M060221"]
+TABLES = ["M182342", "M183911", "M700071", "M701211", "M060171", "M060221", "M183741"]
 QM = {"1Q": "01", "2Q": "04", "3Q": "07", "4Q": "10"}
 MON = {m: i + 1 for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
 
@@ -55,6 +57,7 @@ META = {
     "serv": ("Services producing industries", "% y/y", "yoy", "up", 1),
     "cpi": ("CPI", "% y/y", "yoy", "none", 1),
     "core": ("MAS core inflation", "% y/y", "yoy", "none", 1),
+    "ulc": ("Unit labour cost", "% y/y", "yoy", "none", 1),
     "unemp": ("Unemployment rate", "%", "pct", "down", 1),
     "layoffs": ("Retrenchments", "Persons", "level", "down", 0),
     "gg_bal": ("General government balance", "% of GDP", "pct", "up", 1),
@@ -182,7 +185,7 @@ def update(force=False, from_dir=None, **_):
 
     # SingStat tables
     if from_dir:
-        tb = {t: json.load(gzip.open(Path(from_dir) / f"{t}.json.gz", "rt")) for t in TABLES}
+        tb = {t: json.load(gzip.open(Path(from_dir) / f"{t}.json.gz", "rt")) for t in TABLES if (Path(from_dir) / f"{t}.json.gz").exists()}
     else:
         tb = {t: singstat.table(t) for t in TABLES}
     un = row(tb["M182342"], lambda r: r["rowText"].lower().startswith("total unemployment rate"))
@@ -198,6 +201,13 @@ def update(force=False, from_dir=None, **_):
             errors.append(f"{name}: {len(s)} observations")
     for d, v in sorted(un.items()):
         pts.append(("unemp", "Q", d, v, "", "MOM via SingStat", "published"))
+    ulc = row(tb["M183741"], lambda r: r["seriesNo"] == "1") if "M183741" in tb else {}
+    if len(ulc) < 20:
+        errors.append(f"unit labour cost (M183741 1): {len(ulc)} observations")
+    for d, v in sorted(ulc.items()):
+        ago = ulc.get(f"{int(d[:4]) - 1}{d[4:]}")
+        if ago:
+            pts.append(("ulc", "Q", d, (v / ago - 1) * 100, "", "SingStat", "calculated"))
     for d, v in sorted(lay.items()):
         pts.append(("layoffs", "Q", d, v, "", "MOM via SingStat", "published"))
     for d, v in sorted(y10.items()):
