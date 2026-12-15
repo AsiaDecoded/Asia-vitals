@@ -16,8 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core import singstat  # noqa: E402
 
-KEYWORDS = ["Unemployment Rate", "Average Monthly Nominal Earnings", "Monthly Earnings", "Household Income", "Monthly Household", "Government Transfers", "Transfers", "Saving", "Household Sector", "Loans And Advances", "Consumer Loans", "Credit Card"]
-WANT = ["unemploy", "earnings", "household", "transfer", "saving", "loans", "credit", "consumer"]
+KEYWORDS = ["Personal Disposable Income", "Government Transfers", "Nominal Earnings", "Compensation Of Employees", "Operating Expenditure", "Special Transfers"]
+WANT = ["disposable", "transfers", "earnings", "compensation", "expenditure by", "operating expenditure"]
 IMF = {}
 
 
@@ -43,7 +43,7 @@ def main(out):
     (out / "search.json").write_text(json.dumps(found, indent=1, ensure_ascii=False))
     index = {}
     ids = [i for i, r in found.items() if isinstance(r, dict) and any(w in (r.get("title") or "").lower() for w in WANT)]
-    ids = [i for i in ids if i and i[0] == "M"]
+    ids = [i for i in ids if i and (i[0] == "M" or i.isdigit())]
     for t in sorted(ids)[:90]:
         try:
             d = singstat.table(t)
