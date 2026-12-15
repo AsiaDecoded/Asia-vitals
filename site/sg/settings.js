@@ -17,7 +17,6 @@ window.JG_SETTINGS = {
   'l-hdebt': { start: '2000-01-01' },
   'l-sav': { start: '2000-01-01' },
   'l-cred': { start: '2000-01-01' },
-  'm-sector': { base: 2023, start: 2015 },   // Labour sector table: ranking base year, first sparkline year
   'g-gdplv': { start: '1960-01-01' },
   'g-gdppc': { start: '1960-01-01', view: 'level' },
   'g-gdppc-cur': { view: 'sgd' },

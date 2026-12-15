@@ -56,30 +56,6 @@
 .er-card .er-dot.er-red { background: #BD1B21; }
 .er-card .er-key > span[data-v] { display: inline-flex; align-items: center; gap: 6px; }
 .er-card .er-key > span[hidden], .er-card [data-v][hidden] { display: none; }
-#m-sector-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
-#m-sector-table th, #m-sector-table td { padding: 4px 6px; border-bottom: 1px solid #E9ECEF; vertical-align: middle; }
-#m-sector-table th { font-weight: 400; color: var(--color-fg-muted); text-align: center; vertical-align: bottom; line-height: 1.25; }
-#m-sector-table tr.sec-band th { font-weight: 700; color: #1A2564; border-bottom: 2px solid #1A2564; padding-bottom: 3px; }
-#m-sector-table tr.sec-band th:nth-child(-n+2) { border-bottom: 0; }
-#m-sector-table td.a-ind { text-align: left; }
-#m-sector-table tr.sec-tot td { font-weight: 700; border-bottom: 1.5px solid #ADB5BD; }
-#m-sector-table tr.sec-subrow td { color: var(--color-fg-muted); }
-#m-sector-table tr.sec-subrow td.a-ind { padding-left: 1.4rem; font-size: 0.6875rem; }
-#m-sector-table .sec-note { font-size: 0.6875rem; }
-#m-sector-table .sec-b { border-left: 1px solid #DEE2E6; }
-#m-sector-table .sec-n, #m-sector-table .sec-v { text-align: right; white-space: nowrap; }
-#m-sector-table th.sec-n { text-align: right; white-space: normal; }
-#m-sector-table th { max-width: 9em; }
-#m-sector-table td.a-ind { min-width: 12em; }
-#m-sector-table td.sec-n .sec-pt { min-height: 0; }
-#m-sector-table .sec-sp { text-align: center; }
-#m-sector-table .sec-pt { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 26px; }
-#m-sector-table td.sec-sp .sec-pt { justify-content: center; }
-#m-sector-table td.sec-sp .sec-pl { width: 6em; text-align: right; }
-#m-sector-table .sec-pl { font-size: 0.6875rem; color: var(--color-fg-muted); white-space: nowrap; }
-#m-sector-table tr.sec-grp td { font-weight: 700; font-variant: small-caps; letter-spacing: 0.03em; color: #1A2564; padding-top: 10px; border-bottom: 1px solid #ADB5BD; }
-#m-sector-table tr[hidden] { display: none; }
-#m-sector-table .sec-r { width: 2.5em; text-align: right; color: var(--color-fg-muted); padding-right: 2px; }
 /* page title and tabs stay at the top while the page scrolls (her request, 15 Dec 2026) */
 .sg-sticky { position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; gap: var(--cds-gap-lg); background: var(--color-bg); box-shadow: 0 1px 0 var(--color-border-line); }
 .sg-sticky .jg-tabs { margin-bottom: 0; background: inherit; }
