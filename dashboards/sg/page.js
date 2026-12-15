@@ -239,7 +239,7 @@
       { key: 'cit', name: 'Citizens', color: YELLOW, suf: '%', rows: (M ? h.urm_cit : h.ur_cit) || [] }] });
   });
 
-  // Chart 3 (her request 16 Dec 2026): resident long-term unemployment rate, annual average (mrsd_31), and resident
+  // Chart 9 (her request 16 Dec 2026): resident long-term unemployment rate, annual average (mrsd_31), and resident
   // time-related under-employment rate, June (Labour Force in Singapore, table E12), annual, as published
   J.drawing('l-slack-chart', () => {
     const h = HH(); if (!J.ready('l-slack', h)) return;
