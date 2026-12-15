@@ -7,6 +7,7 @@ window.JG_SETTINGS = {
   'g-scen': { start: '1996-01-01', base: 1996, horizon: 5, band: 1 },   // base: year indexed to 100; horizon: years ahead; band: ppt for the +/- lines
   'l-ur': { start: '2000-01-01' },
   'l-slack': { start: '2015-01-01' },
+  'l-ret': { start: '2007-01-01' },
   'l-ejw': { start: '1991-01-01' },
   'l-pw': { start: '2001-01-01' },
   'l-er': { start: '2000-01-01' },
