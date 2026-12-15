@@ -89,6 +89,7 @@ SOURCES = [
     "trade_in",
     "trade_sg",
     "sg_macro",
+    "sg_labour",
     "sg_ext_singstat",
     "trade_kr",
     "trade_cn",
