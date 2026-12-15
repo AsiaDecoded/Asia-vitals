@@ -217,6 +217,9 @@ def update(**_):
     # services has no combined median: its parts are kept (pubedu, health, arts, other).
     with open(Path(__file__).with_name("median_income.csv"), newline="") as f:
         rows += [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
+    unmapped = sorted({f"{_norm(r.get('ind1'))}|{_norm(r.get('ind2'))}" for r in recs if not WAGE_IND.get(_norm(r.get("ind2")))})
+    if unmapped:
+        warnings.append("wage change: data.gov.sg rows not used: " + "; ".join(unmapped))
     missing = set(WAGE_IND.values()) - seen
     if missing:
         errors.append(f"wage change: no data for {sorted(missing)}")
