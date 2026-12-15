@@ -115,6 +115,14 @@ def update(**_):
             except (TypeError, ValueError, IndexError):
                 continue
     rows += _transfers(errors)
+    try:
+        from sources.sg_labour import mom
+        jl = mom.links(mom.PAGE_JV)
+        print("   JV files:", sorted(jl))
+        if "mrsd_36_JVUEMP.xlsx" in jl:
+            print(mom.dump(mom._get(jl["mrsd_36_JVUEMP.xlsx"])))
+    except Exception as e:  # noqa: BLE001
+        print("   JV look failed:", repr(e))
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
     if errors:
         raise CheckFailed(errors)

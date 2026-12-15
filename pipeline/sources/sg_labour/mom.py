@@ -22,6 +22,7 @@ import time
 import urllib.request
 
 PAGE = "https://stats.mom.gov.sg/publications/statistical-tables-income/"
+PAGE_JV = "https://stats.mom.gov.sg/publications/statistical-tables-job-vacancy/"
 STATSHARE = "https://eservices.mom.gov.sg/statshare/api/public/charts/wage-change-and-bonus-quantum"
 UA = {"User-Agent": "Mozilla/5.0 (asia-vitals data pipeline; github.com/AsiaDecoded)"}
 
@@ -57,9 +58,9 @@ def _norm(t):
     return " ".join(str(t or "").replace("\xa0", " ").lower().split())
 
 
-def links():
-    """{file name: url} of the xlsx files on MOM's income tables page."""
-    html = _get(PAGE).decode("utf-8", "replace")
+def links(page=PAGE):
+    """{file name: url} of the xlsx files on a MOM statistical tables page (default: income)."""
+    html = _get(page).decode("utf-8", "replace")
     out = {}
     for m in re.finditer(r'https://isomer-user-content\.by\.gov\.sg/[^"\'\s<>]+?/([A-Za-z0-9_]+\.xlsx)', html):
         out.setdefault(m.group(1), m.group(0))
@@ -172,3 +173,16 @@ def statshare():
             if m:
                 ind[(m, y)] = v
     return real, ind
+
+
+def dump(raw, n=40):
+    """First rows of every sheet, for a first look at a file's layout (printed to the run log)."""
+    out = []
+    for ws in _book(raw).worksheets:
+        out.append(f"== sheet {ws.title}")
+        for i, row in enumerate(ws.iter_rows(values_only=True)):
+            if i >= n:
+                break
+            if any(c is not None for c in row):
+                out.append(repr([c for c in row][:14]))
+    return "\n".join(out)
