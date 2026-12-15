@@ -81,8 +81,9 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 .er-table tfoot td { border-bottom: 0; }
 .er-table tr.er-agg td { font-weight: 700; border-bottom: 1.5px solid #ADB5BD; }
 .er-table tr.er-tot td { font-weight: 700; }
-#l-wage-table .er-rng { width: 220px; }
-#l-wage-table th.er-v { width: 84px; white-space: normal; font-size: 0.75rem; }
+#l-wage-table .er-rng { width: 180px; }
+#l-wage-table th { font-size: 0.6875rem; }
+#l-wage-table th.er-v { white-space: nowrap; }
 .er-table tr.er-sub td.a-ind { padding-left: 1.2rem; color: var(--color-fg-muted); }
 .er-table svg { display: block; }
 .er-card .er-key { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: #495057; margin-top: 4px; }
@@ -457,7 +458,7 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 <div class="er-key"><span class="er-sw"></span>Typical range<span class="er-dot"></span>Latest year</div>
 <div class="jg-tablewrap">
 <table class="er-table" id="l-wage-table">
-<thead><tr><th></th><th class="er-rng">Annual change, %</th><th class="er-v">Median income, S$/month, <span data-draw="sink" data-c="miy"></span></th></tr></thead>
+<thead><tr><th></th><th class="er-rng">Annual change, %</th><th class="er-v">Median income, S$, <span data-draw="sink" data-c="miy"></span></th></tr></thead>
 <tbody>
 <tr data-k="tot" class="er-agg"><td class="a-ind">Total (ex Employer CPF)</td><td class="er-rng" data-draw="sink" data-c="rng"></td><td class="er-v" data-draw="sink" data-c="mi"></td></tr>
 <tr data-k="mfg"><td class="a-ind">Manufacturing</td><td class="er-rng" data-draw="sink" data-c="rng"></td><td class="er-v" data-draw="sink" data-c="mi"></td></tr>
