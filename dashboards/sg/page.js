@@ -355,4 +355,14 @@
       { key: 'mort', name: 'Mortgages', color: RED, suf: '%', rows: pct(h.mortgage) },
       { key: 'pers', name: 'Personal loans', color: YELLOW, suf: '%', rows: pct(h.personal) }] });
   });
+  // Chart 5: productivity growth (SingStat M015771, whole economy, as published) and MOM's real total wage change (as
+  // published), annual (her request 15 Dec 2026)
+  J.drawing('l-pw-chart', () => {
+    const L = LAB(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null)) return;
+    J.state.annual['l-pw'] = true;
+    const ser = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
+    J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real wage growth, annual', series: [
+      { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: ser('tot||prod_yoy') },
+      { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ser('tot||wage_real') }] });
+  });
 })();
