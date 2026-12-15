@@ -421,9 +421,9 @@
     const s = (k, d = 1) => (h[k] || []).map((r) => ({ date: r.date, v: r.v / d }));
     if ((J.state['l-retF'] || 'N') === 'I') {
       J.chart('l-ret', { off: 'l-ret-I', unit: 'per 1,000 employees', a: true, aria: 'Singapore incidence of retrenchment by residential status, annual', series: [
-        { key: 'tot', name: 'Overall', color: '#495057', rows: s('ret_tot_i') },
-        { key: 'res', name: 'Residents', color: BLUE, rows: s('ret_res_i') },
-        { key: 'nres', name: 'Non-residents', color: GREEN, rows: s('ret_nres_i') }] });
+        { key: 'tot', name: 'Overall', color: BLUE, rows: s('ret_tot_i') },
+        { key: 'res', name: 'Residents', color: RED, rows: s('ret_res_i') },
+        { key: 'nres', name: 'Non-residents', color: YELLOW, rows: s('ret_nres_i') }] });
       return;
     }
     const off = J.state.extOff['l-ret-N'] || {}, plain = off.res && off.nres;
