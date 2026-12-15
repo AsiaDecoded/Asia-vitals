@@ -109,13 +109,32 @@
   J.drawing('l-emp-table', () => {
     const L = LAB(); if (!L || L === 'bad') return;
     // series view (her request 15 Dec 2026): employment change, retrenchments (M183911, as published) or both
-    const v = J.state['l-empS'] || 'b', card = document.getElementById('l-emp');
+    // series menu (her requests 15 Dec 2026; one or more): e employment change, r retrenchments, s share of employment,
+    // a average change 2023-25; the title, key and header follow e/r (b = both)
+    const sel = J.state['l-empS'] || ['e', 'r', 's', 'a'], card = document.getElementById('l-emp'), tb = document.getElementById('l-emp-table');
+    const hasE = sel.includes('e'), hasR = sel.includes('r'), v = hasE && hasR ? 'b' : hasR ? 'r' : hasE ? 'e' : 'n';
     card.querySelectorAll('[data-v]').forEach((el) => { const h = !el.dataset.v.includes(v); if (el.hidden !== h) el.hidden = h; });
+    if (tb) [['no-g', !hasE && !hasR], ['no-s', !sel.includes('s')], ['no-a', !sel.includes('a')]].forEach(([c, on]) => { if (tb.classList.contains(c) !== on) tb.classList.toggle(c, on); });
     const qs = (m) => (k) => Array.from((L[`${k}||${m}`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, x]) => ({ d, v: x / 1000 }));
     const sets = [];
-    if (v !== 'r') sets.push({ series: qs('emp_chg_q'), what: 'employment change', color: BLUE });
-    if (v !== 'e') sets.push({ series: qs('ret_q'), what: 'retrenchments', color: RED });
-    rangeChart('l-emp', 'l-emp-table', sets, qlab, fk);
+    if (hasE) sets.push({ series: qs('emp_chg_q'), what: 'employment change', color: BLUE });
+    if (hasR) sets.push({ series: qs('ret_q'), what: 'retrenchments', color: RED });
+    if (sets.length) rangeChart('l-emp', 'l-emp-table', sets, qlab, fk);
+    // share of employment at the latest year-end, % (calculated from MOM's levels, M182841); wholesale & retail is one
+    // sector in MOM's levels, shown on the line between its two rows
+    const lv = (k) => L[`${k}||emp`] || new Map(), sy = Math.max(...Array.from(lv('tot').keys())), tot = lv('tot').get(sy);
+    if (tb) {
+      tb.querySelectorAll('[data-c="shy"]').forEach((c) => { const t = isFinite(sy) ? String(sy) : ''; if (c.textContent !== t) c.textContent = t; });
+      tb.querySelectorAll('tbody tr[data-k]').forEach((tr) => {
+        const c = tr.querySelector('[data-c="sh"]'); if (!c) return;
+        const k = tr.dataset.k === 'rt' ? 'wr' : tr.dataset.k, x = lv(k).get(sy);
+        c.textContent = '';
+        if (x == null || !tot || tr.dataset.k === 'wt') return;
+        const sp = document.createElement('span'); sp.textContent = d3.format('.1f')(x / tot * 100);
+        if (k !== tr.dataset.k) sp.style.cssText = `display: inline-block; transform: translateY(${(tr.getBoundingClientRect().height || 29) / 2}px);`;
+        c.append(sp);
+      });
+    }
     // average yearly change over 2023-25: the sum of the twelve published quarterly changes / 3, '000 (calculated; her
     // request 15 Dec 2026)
     document.querySelectorAll('#l-emp-table tbody tr[data-k]').forEach((tr) => {
@@ -125,8 +144,17 @@
       if (c.textContent !== t) c.textContent = t;
     });
   });
-  { const el = document.getElementById('l-emp-view');
-    if (el) { el.value = J.state['l-empS'] || 'b'; el.addEventListener('change', () => { J.state['l-empS'] = el.value; dash.draw('l-emp-table'); }); } }
+  // series menus (checkboxes; at least one stays ticked)
+  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table']].forEach(([id, key, def, first, draw]) => {
+    const el = document.getElementById(id); if (!el) return;
+    const sel = J.state[key] || def;
+    el.querySelectorAll('input').forEach((i) => { i.checked = sel.includes(i.value); });
+    el.addEventListener('change', () => {
+      const v = Array.from(el.querySelectorAll('input')).filter((i) => i.checked).map((i) => i.value);
+      if (!v.length) { el.querySelector(`input[value="${first}"]`).checked = true; v.push(first); }
+      J.state[key] = v; dash.draw(draw);
+    });
+  });
   // Chart 4: MOM's total wage change excluding employer CPF, % (Survey on Annual Wage Changes, MOM table mrsd_16, as
   // published), annual, and the latest median monthly income
   J.drawing('l-wage-table', () => {
@@ -171,16 +199,6 @@
 
 
 
-  { const el = document.getElementById('l-wage-view');
-    if (el) {
-      const sel = J.state['l-wageS'] || ['n'];
-      el.querySelectorAll('input').forEach((i) => { i.checked = sel.includes(i.value); });
-      el.addEventListener('change', () => {
-        const v = Array.from(el.querySelectorAll('input')).filter((i) => i.checked).map((i) => i.value);
-        J.state['l-wageS'] = v.length ? v : ['n']; if (!v.length) el.querySelector('input[value="n"]').checked = true;
-        dash.draw('l-wage-table');
-      });
-    } }
   // Services rows collapse under their header row (her request 15 Dec 2026)
   ['l-emp-table', 'l-wage-table'].forEach((id) => {
     const tbl = document.getElementById(id); if (!tbl) return;
