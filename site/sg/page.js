@@ -77,7 +77,7 @@
     const elast = Math.max(...sectors.map((s) => Math.max(...get(s, '', 'emp').keys())));
     const gva = {};
     sectors.forEach((s) => { const g = get(s, '', 'emp'), a = g.get(base), b = g.get(elast); if (a > 0 && b > 0 && elast > base) gva[s] = (Math.pow(b / a, 1 / (elast - base)) - 1) * 100; });
-    const ranked = Object.keys(gva).sort((a, b) => gva[b] - gva[a]);
+    const ranked = Object.keys(gva).filter((k) => k !== 'tot').sort((a, b) => gva[b] - gva[a]);   // the overall row is not ranked
     const y1 = Math.max(last, ...sectors.map((s) => Math.max(...get(s, '', 'emp').keys())));
     tbl.querySelectorAll('[data-c="eper"]').forEach((x) => { x.textContent = `${base}–${String(elast).slice(2)}`; });
     const mm = (s, part) => get(s, part || '', 'median_income'), ml = Math.max(...Object.keys(L).filter((k) => k.endsWith('|median_income')).map((k) => Math.max(...L[k].keys())));
