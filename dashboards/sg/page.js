@@ -178,7 +178,7 @@
         if (r.band) svg.appendChild(mk('rect', { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: 5, height: H - 10, fill: GREY, 'fill-opacity': 0.55 }));
         if (r.last) svg.appendChild(mk('circle', { cx: x(r.last.v), cy: H / 2, r: 4.5, fill: BLUE, stroke: '#fff', 'stroke-width': 1.2 }));
         svg.style.cursor = 'default';
-        svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, change on previous quarter`, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `${r.last ? qlab(r.last.d) : 'Latest quarter'}: `, r.last ? fk(r.last.v) : '—']]));
+        svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, annual change`, [[null, 'Typical range: ', r.band ? `${fk(r.band[0])} to ${fk(r.band[1])}` : '—'], [null, `${r.last ? qlab(r.last.d) : 'Latest quarter'}: `, r.last ? fk(r.last.v) : '—']]));
         svg.addEventListener('mouseleave', hide);
         c.append(svg);
       }
