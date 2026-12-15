@@ -23,6 +23,7 @@ import urllib.request
 
 PAGE = "https://stats.mom.gov.sg/publications/statistical-tables-income/"
 PAGE_JV = "https://stats.mom.gov.sg/publications/statistical-tables-job-vacancy/"
+PAGE_HRS = "https://stats.mom.gov.sg/publications/statistical-tables-hours-worked/"
 STATSHARE = "https://eservices.mom.gov.sg/statshare/api/public/charts/wage-change-and-bonus-quantum"
 UA = {"User-Agent": "Mozilla/5.0 (asia-vitals data pipeline; github.com/AsiaDecoded)"}
 

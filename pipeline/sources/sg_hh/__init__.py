@@ -17,8 +17,8 @@ Downloaded here (SingStat Table Builder):
   M015701 / M015691 value added per worker in chained 2015 dollars, whole economy, quarterly: change on a year earlier
     (%) and level.
   MOM mrsd_36_JVUEMP.xlsx (stats.mom.gov.sg job vacancy tables page): job vacancy to unemployed person ratio, SA.
-  MOM average weekly total paid hours worked per employee, quarterly (data.gov.sg d_357028a04b32f526d0ce43b162fa8e23;
-    her request 15 Dec 2026): series hours (all industries).
+  MOM mrsd_22 (stats.mom.gov.sg hours worked tables page): average weekly total paid hours worked per employee, all
+    industries, quarterly (her request 15 Dec 2026): series hours.
   17920 average annual government transfers per household member among resident households by type of dwelling
     (S$ a year; Key Household Income Trends; rows are years, columns dwelling types): series tr_<dwelling>.
 
@@ -142,26 +142,14 @@ def update(**_):
         rows += [{"date": d, "series": k, "value": v} for k, d, v in vu]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM job vacancy to unemployed ratio not read: {e!r}")
-    # average weekly total paid hours worked per employee, quarterly, as published (MOM via data.gov.sg)
+    # average weekly total paid hours worked per employee, all industries, quarterly, as published (MOM table mrsd_22 on
+    # the hours worked tables page; data.gov.sg's copy has no total row)
     try:
-        import re
-        from sources.sg_labour import _wages
-        recs = _wages("https://data.gov.sg/api/action/datastore_search?resource_id=d_357028a04b32f526d0ce43b162fa8e23&limit=10000")
-        names = sorted({_norm(r.get("industry")) for r in recs})
-        print("paid hours industries:", "; ".join(names))
-        tot = next((n for n in ("total", "overall", "all industries") if n in names), None)
-        n = 0
-        for r in recs:
-            m = re.match(r"(\d{4})\D*Q?([1-4])", str(r.get("quarter", "")))
-            if not m or _norm(r.get("industry")) != tot:
-                continue
-            try:
-                v = float(str(r.get("total_paid_hours")).replace(",", ""))
-            except (TypeError, ValueError):
-                continue
-            rows.append({"date": f"{m.group(1)}-{3 * int(m.group(2)) - 2:02d}-01", "series": "hours", "value": v}); n += 1
-        if n < 40:
-            errors.append(f"paid hours: {n} quarters read (total row {tot!r}; first record {recs[:1]})")
+        from sources.sg_labour import mom
+        hl = mom.links(mom.PAGE_HRS)
+        k22 = next(k for k in hl if k.startswith("mrsd_22"))
+        print(mom._unused_dump(mom._get(hl[k22]), 30))
+        errors.append("paid hours: layout dump only")
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM paid hours not read: {e!r}")
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
