@@ -418,22 +418,20 @@
       { key: 'mort', name: 'Mortgages', color: RED, suf: '%', rows: pct(h.mortgage) },
       { key: 'pers', name: 'Personal loans', color: YELLOW, suf: '%', rows: pct(h.personal) }] });
   });
-  // Chart 6: productivity and real wage growth, with unit labour cost (her requests 15 Dec 2026). Annual: productivity
-  // (M015771) and real wage (MOM) as published, unit labour cost y/y of the annual index (calculated); year to date from
-  // the quarterly levels / index (calculated). Quarterly: productivity y/y as published (M015701), unit labour cost y/y
-  // of the quarterly index (calculated); MOM's real wage is annual only. In the quarterly view productivity is plotted
-  // four quarters ahead (her requests 15 Dec 2026: it leads unit labour cost by about three to five quarters).
+  // Chart 7: productivity and real wage growth (her requests 15 Dec 2026). Annual: productivity (M015771) and real wage
+  // (MOM) as published; productivity year to date from the quarterly levels (calculated). Quarterly: productivity y/y as
+  // published (M015701); MOM's real wage is annual only.
   J.seg('l-pw', 'l-pwF');
   J.drawing('l-pw-chart', () => {
     const L = LAB(), h = HH(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h)) return;
     const An = (J.state['l-pwF'] || 'Q') === 'A';
     J.state.annual['l-pw'] = An;
+    { const lg = document.getElementById('l-pw-lg'); if (lg && lg.hidden !== !An) lg.hidden = !An; }   // one series in the quarterly view: no legend
     const ann = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
     const yoy = (rows, lag) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
     if (!An) {
-      J.chart('l-pw', { off: 'l-pw-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore productivity and unit labour cost growth, quarterly', series: [
-        { key: 'prodl', name: 'Productivity, led 4 quarters', color: BLUE, suf: '%', rows: (h.prod_q || []).map((r) => { const m = +r.date.slice(0, 4) * 12 + (+r.date.slice(5, 7) - 1) + 12; return { date: `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}-01`, v: r.v, t: `${qlab(r.date)} (plotted at ${qlab(`${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`)})` }; }) },
-        { key: 'ulc', name: 'Unit labour cost', color: YELLOW, suf: '%', rows: yoy(h.ulc_q || []) }] });
+      J.chart('l-pw', { off: 'l-pw-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore productivity growth, quarterly', series: [
+        { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: h.prod_q || [] }] });
       return;
     }
     // year to date: the quarters of the latest year so far against the same quarters a year earlier
@@ -446,11 +444,35 @@
       return { date: `${Y}-01-01`, v: (d3.sum(a) / d3.sum(b) - 1) * 100, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` };
     };
     const prod = ann('tot||prod_yoy'), py = ytd(h.prod_q_lv || [], prod); if (py) prod.push(py);
-    const ulc = yoy(h.ulc_a || []), uy = ytd(h.ulc_q || [], ulc); if (uy) ulc.push(uy);
-    J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity, real wage and unit labour cost growth, annual', series: [
+    J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real wage growth, annual', series: [
       { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: prod },
-      { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') },
-      { key: 'ulc', name: 'Unit labour cost', color: YELLOW, suf: '%', rows: ulc }] });
+      { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') }] });
+  });
+  // Chart 14: unit labour cost, y/y of SingStat's index (M183741 quarterly, M183761 annual; calculated), moved out of
+  // chart 7 (her decision 15 Dec 2026); year to date from the quarterly index (calculated)
+  J.seg('l-ulc', 'l-ulcF');
+  J.drawing('l-ulc-chart', () => {
+    const h = HH(); if (!J.ready('l-ulc', h)) return;
+    { const lg = document.getElementById('l-ulc-lg'); if (lg && !lg.hidden) lg.hidden = true; }
+    const An = (J.state['l-ulcF'] || 'Q') === 'A';
+    J.state.annual['l-ulc'] = An;
+    const yoy = (rows) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
+    if (!An) {
+      J.chart('l-ulc', { off: 'l-ulc-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore unit labour cost growth, quarterly', series: [
+        { key: 'ulc', name: 'Unit labour cost', color: BLUE, suf: '%', rows: yoy(h.ulc_q || []) }] });
+      return;
+    }
+    const ulc = yoy(h.ulc_a || []), q = h.ulc_q || [];
+    if (q.length) {
+      const last = q[q.length - 1].date, Y = +last.slice(0, 4), n = (+last.slice(5, 7) + 2) / 3;
+      if (n < 4 && !ulc.some((r) => +r.date.slice(0, 4) === Y)) {
+        const m = new Map(q.map((r) => [r.date, r.v])), qs = (yr) => [1, 2, 3, 4].slice(0, n).map((i) => m.get(`${yr}-${String(3 * i - 2).padStart(2, '0')}-01`));
+        const a = qs(Y), b = qs(Y - 1);
+        if (!a.concat(b).some((v) => v == null)) ulc.push({ date: `${Y}-01-01`, v: (d3.sum(a) / d3.sum(b) - 1) * 100, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` });
+      }
+    }
+    J.chart('l-ulc', { off: 'l-ulc-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore unit labour cost growth, annual', series: [
+      { key: 'ulc', name: 'Unit labour cost', color: BLUE, suf: '%', rows: ulc }] });
   });
   // Chart 2: job vacancy to unemployed person ratio, SA, end of quarter, as published (MOM mrsd_36)
   J.drawing('l-vu-chart', () => {
