@@ -20,6 +20,7 @@ Downloaded here (SingStat Table Builder):
   MOM mrsd_82_monthly_sa_ur_line.csv (unemployment tables page): unemployment rate, monthly, SA, overall/resident/citizen.
   MOM mrsd_31_Res_LTU.xlsx: resident long-term unemployment rate (at least 25 weeks), annual average.
   MOM Labour Force in Singapore report, Section E table E12: resident time-related under-employment rate, June.
+  MOM mrsd_39 (employment tables page): annual employment change by residential status, '000.
   MOM mrsd_22 (stats.mom.gov.sg hours worked tables page): average weekly total paid hours worked per employee, all
     industries, quarterly (her request 15 Dec 2026): series hours.
   17920 average annual government transfers per household member among resident households by type of dwelling
@@ -190,27 +191,20 @@ def update(**_):
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM unemployment, long-term unemployment or under-employment not read: {e!r}")
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
-    # TEMPORARY layout dump (16 Dec 2026): employment tables, residential status
-    _d = []
+    # annual employment change by residential status, '000 (MOM mrsd_39, "Overall" block: Resident, Non-Resident incl.
+    # migrant domestic workers, which add to the total), from 1991, as published (her request 16 Dec 2026). MOM publishes
+    # no quarterly series of the split (only figures in the Labour Market Report text).
     try:
         from sources.sg_labour import mom
-        el = mom.links("https://stats.mom.gov.sg/publications/statistical-tables-employment/")
-        _d.append("EMP files: " + ", ".join(sorted(el)))
-        for k in sorted(el):
-            if not (k.startswith("mrsd_3_") or k.startswith("mrsd_39")) or not k.endswith(".xlsx"):
-                continue
-            wb = mom._book(mom._get(el[k]))
-            _d.append(f"=== {k} sheets {[ws.title for ws in wb.worksheets]}")
-            for ws in wb.worksheets:
-                rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
-                _d.append(f"== {ws.title} ({len(rows_)} rows)")
-                for r in rows_[:14]:
-                    if any(x is not None for x in r): _d.append(repr(r[:10])[:240])
-                labs = [str(r[0]).strip() for r in rows_ if r and r[0] is not None]
-                _d.append("labels: " + " | ".join(labs[:60])[:900])
+        el = mom.links(mom.PAGE_EMP)
+        k39 = next(k for k in el if k.startswith("mrsd_39") and k.endswith(".xlsx"))
+        rs = mom.emp_by_residence(mom._get(el[k39]))
+        for k in ("emp_res_a", "emp_nres_a"):
+            if len(rs.get(k, {})) < 30:
+                errors.append(f"mrsd_39: {len(rs.get(k, {}))} years of {k}")
+            rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(rs.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
-        _d.append(f"dump failed {e!r}")
-    raise CheckFailed(["LAYOUT DUMP"] + _d)
+        errors.append(f"MOM employment change by residential status not read: {e!r}")
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))

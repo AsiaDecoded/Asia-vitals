@@ -24,6 +24,7 @@ import urllib.request
 PAGE = "https://stats.mom.gov.sg/publications/statistical-tables-income/"
 PAGE_JV = "https://stats.mom.gov.sg/publications/statistical-tables-job-vacancy/"
 PAGE_HRS = "https://stats.mom.gov.sg/publications/statistical-tables-hours-worked/"
+PAGE_EMP = "https://stats.mom.gov.sg/publications/statistical-tables-employment/"
 PAGE_UR = "https://stats.mom.gov.sg/publications/statistical-tables-unemployment/"
 PAGE_LFR = "https://stats.mom.gov.sg/Pages/Labour-Force-In-Singapore-{year}.aspx"
 STATSHARE = "https://eservices.mom.gov.sg/statshare/api/public/charts/wage-change-and-bonus-quantum"
@@ -282,6 +283,32 @@ def underemployment(raw):
                 out[int(r[0])] = float(r[2])
         return out
     return {}
+
+
+def emp_by_residence(raw):
+    """{"emp_res_a": {year: '000}, "emp_nres_a": {...}} annual employment change, residents and non-residents (incl.
+    migrant domestic workers), from mrsd_39's "Overall" block (years across)."""
+    ws = _book(raw).worksheets[0]
+    years, block, out = None, None, {"emp_res_a": {}, "emp_nres_a": {}}
+    for row in ws.iter_rows(values_only=True):
+        cells = list(row)
+        ys = {i: int(c) for i, c in enumerate(cells) if isinstance(c, (int, float)) and 1990 <= c <= 2100}
+        if years is None and len(ys) > 5:
+            years = ys
+            continue
+        lab = _norm(cells[0] if cells else "")
+        if years and lab and all(c is None for c in cells[1:]):
+            block = lab
+            continue
+        if block != "overall":
+            continue
+        key = {"resident": "emp_res_a", "non-resident": "emp_nres_a"}.get(lab)
+        if key:
+            for i, y in years.items():
+                v = cells[i] if i < len(cells) else None
+                if isinstance(v, (int, float)):
+                    out[key][y] = float(v)
+    return out
 
 
 def _unused_dump(raw, n=40):
