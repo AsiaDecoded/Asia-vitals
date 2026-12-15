@@ -2,13 +2,13 @@
  "code": "L2025-2025-2025",
  "label": "GVA and employment to 2025, productivity to 2025, wage change to 2025",
  "table": "SingStat M015721, M015771, M182841; MOM via data.gov.sg",
- "processed_at": "2026-12-15T04:08:37Z",
- "rows": 2005,
+ "processed_at": "2026-12-15T04:20:36Z",
+ "rows": 2223,
  "warnings": [
   "wage change: con 2023 given twice on data.gov.sg; second value (5.5) used for 2024",
   "wage change 2025: from MOM's report (https://stats.mom.gov.sg/iMAS_PdfLibrary/mrsd-report-on-wage-practices-2025.pdf), not yet on data.gov.sg"
  ],
- "fingerprint": "3b4d12c579a9c9fb",
+ "fingerprint": "27fc458bcfbf4fdd",
  "history": [
   {
    "code": "L2025-2025-2024",
@@ -16,7 +16,7 @@
   },
   {
    "code": "L2025-2025-2025",
-   "processed_at": "2026-12-15T04:08:37Z"
+   "processed_at": "2026-12-15T04:20:36Z"
   }
  ]
 }
