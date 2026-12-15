@@ -149,7 +149,6 @@
   // use the change on a year earlier (sum of four quarterly changes, M183891, '000, calculated): bar = typical range
   // (15th-85th percentile of the quarters from Q1 2024 to the one before the latest), dot = latest quarter; sparkline =
   // quarterly changes as published, with hover; last column = latest change on a year earlier
-  const ER0 = '2023-01';   // typical range from Q1 2023 (her choice 15 Dec 2026)
   const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
   J.drawing('l-emp-table', () => {
     const L = LAB(), tbl = document.getElementById('l-emp-table'), card = document.getElementById('l-emp');
@@ -159,7 +158,10 @@
     // change on a year earlier at each quarter: the sum of that quarter's and the three before (calculated)
     const yoy = (q) => q.map((p, i) => (i >= 3 && [1, 2, 3].every((j) => { const a = q[i - j], b = q[i - j + 1]; return (+b.d.slice(0, 4) * 12 + +b.d.slice(5, 7)) - (+a.d.slice(0, 4) * 12 + +a.d.slice(5, 7)) === 3; }) ? { d: p.d, v: d3.sum(q.slice(i - 3, i + 1), (x) => x.v) } : null)).filter(Boolean);
     const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => {
-      const q = allq(tr.dataset.k), pts = q.filter((p) => p.d >= ER0), ya = pts;   // quarterly changes (her choice 15 Dec 2026: latest quarter)
+      // quarterly changes (her choice 15 Dec 2026: latest quarter); typical range over the 10 years before the latest
+      // quarter, as in the sparkline tables (her choice 15 Dec 2026), or from the series' start if later
+      const q = allq(tr.dataset.k), lastD = q.length ? q[q.length - 1].d : '', from = lastD ? `${+lastD.slice(0, 4) - 10}${lastD.slice(4)}` : '';
+      const ya = q.filter((p) => p.d >= from), pts = ya;
       const last = ya[ya.length - 1], prior = ya.slice(0, -1).map((p) => p.v).sort(d3.ascending);
       const band = prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null;
       return { tr, pts, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
