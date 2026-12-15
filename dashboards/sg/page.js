@@ -11,6 +11,7 @@
   // growth from the base year (the ranking), real GVA growth y/y (settings.js 'm-sector'), employment growth y/y, real wage growth (MOM's nominal total
   // wage change deflated by the annual average CPI). Productivity growth is as published.
   const NAVY = '#1A2564', RED = '#BD1B21', GREY = '#ADB5BD';
+  const MEAS = { e: 'employment growth', w: 'real wage growth', p: 'productivity growth', g: 'real GVA growth' };
   const SVG = 'http://www.w3.org/2000/svg';
   const mk = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); return n; };
   const fmt = (v) => { const t = (Math.round(v * 10) / 10).toFixed(1); return t === '-0.0' ? '0.0' : t; };
@@ -26,19 +27,32 @@
     s.forEach((v, y) => { if (n.get(y) === 12 && n.get(y - 1) === 12) out.set(y, (v / s.get(y - 1) - 1) * 100); });
     return out;
   });
-  function spark(host, pts, y0, y1) {
+  // sparkline with a hover readout in the card's tooltip (as the macro table): "<year>" over "<sector>, <measure>: x%"
+  function spark(host, pts, y0, y1, label) {
     host.textContent = '';
     if (!pts.length) { host.textContent = '—'; return; }
     const W = 90, H = 24, P = 3, xs = (y) => P + ((y - y0) / Math.max(1, y1 - y0)) * (W - 2 * P);
     const vals = pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (v) => H - P - ((v - lo) / ((hi - lo) || 1)) * (H - 2 * P);
-    const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img' });
+    const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label });
+    svg.style.cursor = 'crosshair';
     svg.appendChild(mk('line', { x1: P, x2: W - P, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
     svg.appendChild(mk('path', { d: pts.map((p, i) => `${i ? 'L' : 'M'}${xs(p.y).toFixed(1)},${ys(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: NAVY, 'stroke-width': 1.4 }));
-    pts.forEach((p) => { const c = mk('circle', { cx: xs(p.y), cy: ys(p.v), r: 6, fill: 'transparent' }); const t = mk('title', {}); t.textContent = `${p.y}: ${fmt(p.v)}%`; c.appendChild(t); svg.appendChild(c); });
     const l = pts[pts.length - 1];
     svg.appendChild(mk('circle', { cx: xs(l.y), cy: ys(l.v), r: 2.4, fill: RED }));
+    const hov = mk('circle', { r: 2.6, fill: '#495057', visibility: 'hidden' });
+    svg.appendChild(hov);
+    const card = document.getElementById('m-sector'), tip = J.tip(card);
+    svg.addEventListener('mousemove', (e) => {
+      const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) * (W / r.width);
+      const p = pts.reduce((a, b) => (Math.abs(xs(b.y) - mx) < Math.abs(xs(a.y) - mx) ? b : a));
+      hov.setAttribute('cx', xs(p.y)); hov.setAttribute('cy', ys(p.v)); hov.setAttribute('visibility', 'visible');
+      const b = card.getBoundingClientRect();
+      J.showTip(card, tip, String(p.y), [[null, `${label}: `, `${fmt(p.v)}%`]], e.clientX - b.left, e.clientY - b.top);
+    });
+    svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; hov.setAttribute('visibility', 'hidden'); });
     host.append(svg);
   }
+
   J.drawing('m-sector-table', () => {
     const L = LAB(), C = CPIY(), tbl = document.getElementById('m-sector-table');
     if (!tbl || !L || L === 'bad' || !C || C === 'bad') return;
@@ -86,7 +100,10 @@
         const k = c.dataset.c;
         if (k === 'eavg') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
         else if (k === 'mi' || k.startsWith('mi:')) { const v = mavg(s, k === 'mi' ? '' : k.slice(3)); c.textContent = v == null ? '—' : d3.format(',.0f')(v); }
-        else if (/^[egpw](:|$)/.test(k)) spark(c, ser(k, s), y0, y1);
+        else if (/^[egpw](:|$)/.test(k)) {
+          const nm = (tr.querySelector('.a-ind') || {}).textContent || s, part = k.includes(':') ? ((c.closest('.sec-pt') || c).querySelector('.sec-pl') || {}).textContent : '';
+          spark(c, ser(k, s), y0, y1, `${nm.trim()}${part ? ` (${part.trim()})` : ''}, ${MEAS[k[0]]}`);
+        }
         else if (k.startsWith('v:')) {
           const pts = ser(k.slice(2), s), l = pts[pts.length - 1], col = k[2];
           c.textContent = !l ? '—' : l.y === latestYr[col] ? fmt(l.v) : `${fmt(l.v)} (${l.y})`;
