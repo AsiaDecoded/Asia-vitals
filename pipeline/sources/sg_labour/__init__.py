@@ -171,6 +171,11 @@ def update(**_):
                 errors.append(f"{k}: no row '{txt}' for {meas}")
                 continue
             rows += [{"date": f"{y}-01-01", "sector": k, "part": "", "measure": meas, "value": v} for y, v in sorted(d.items())]
+    # services employment level, as published (M182841 "Services"; her request 15 Dec 2026: employment shares)
+    if e.get("services"):
+        rows += [{"date": f"{y}-01-01", "sector": "svc", "part": "", "measure": "emp", "value": v} for y, v in sorted(e["services"].items())]
+    else:
+        errors.append("svc: no row 'services' for emp")
     # employment change by sector for the contribution chart (her request, 15 Dec 2026): annual M183901 and quarterly
     # M183891, persons, as published (industry rows from 2017)
     q = {_norm(r["rowText"]): r["columns"] for r in singstat.table("M183891")["rows"]}
