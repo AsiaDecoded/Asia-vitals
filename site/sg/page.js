@@ -197,7 +197,8 @@
   // Chart 2 (her change 15 Dec 2026: employment as y/y too): growth of MOM's year-end employment (sum of its four
   // sector rows, M182841, calculated); the latest year's point, when the year is not complete, is growth to the end of
   // the latest quarter on a year earlier, with the quarter-end levels built from the year-end level and MOM's quarterly
-  // changes (M183891, calculated). Line: average monthly nominal earnings y/y, as published (M182581).
+  // changes (M183891, calculated). Lines: average monthly nominal earnings y/y, as published (M182581); MOM's real
+  // total wage change, as published (Report on Wage Practices, Chart A1; her request 15 Dec 2026).
   J.drawing('l-ejw-chart', () => {
     const L = LAB(), h = HH(); if (!J.ready('l-ejw', L, h)) return;
     J.state.annual['l-ejw'] = true;
@@ -216,7 +217,8 @@
     }
     J.chart('l-ejw', { off: 'l-ejw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore employment and earnings growth, annual', series: [
       { key: 'emp', name: 'Employment', color: BLUE, bar: true, suf: '%', rows: emp },
-      { key: 'wage', name: 'Earnings', color: RED, top: true, suf: '%', rows: h.earn_yoy || [] }] });
+      { key: 'wage', name: 'Earnings', color: RED, top: true, suf: '%', rows: h.earn_yoy || [] },
+      { key: 'rwage', name: 'Real wages', color: YELLOW, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) }] });
   });
 
   // Chart 4: contribution to real wage growth by sector (calculated, her choice of wage-bill weights): MOM wage change
