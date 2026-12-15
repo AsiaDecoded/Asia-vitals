@@ -91,6 +91,7 @@ SOURCES = [
     "sg_macro",
     "sg_labour",
     "sg_hh",
+    "sg_neer",
     "sg_ext_singstat",
     "trade_kr",
     "trade_cn",
