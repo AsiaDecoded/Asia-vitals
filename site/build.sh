@@ -13,6 +13,7 @@ cp data/sg/ppi/release_row.json public/sg/data/ppi_release.json
 cp data/sg/gdp/sg_gdp.csv data/sg/gdp/sg_gdp_exp.csv data/sg/gdp/sg_gdp_annual.csv data/sg/gdp/sg_gdp_ind_annual.csv data/sg/gdp/sg_gdp_exp_annual.csv data/sg/gdp/sg_gdp_td_contrib.csv data/sg/gdp/sg_gdp_exp_detail.csv data/sg/gdp/sg_gdp_wts.csv data/sg/gdp/sg_gdp_iip.csv data/sg/gdp/sg_gdp_pce_annual.csv data/sg/labour/sg_labour.csv data/sg/hh/sg_hh.csv public/sg/data/
 cp data/sg/gdp/release_row.json public/sg/data/gdp_release.json
 cp data/sg/fx/sg_fx_daily.csv public/sg/data/
+cp data/sg/neer/sg_neer.csv public/sg/data/
 cp data/sg/macro/sg_macro.csv public/sg/data/
 cp data/sg/ext/sg_ext_monthly.csv data/sg/ext/sg_ext_bop.csv data/sg/ext/sg_ext_partners.csv data/sg/ext/sg_ext_table.csv public/sg/data/
 cp data/sg/ext/release_row.json public/sg/data/ext_release.json
