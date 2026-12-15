@@ -158,7 +158,7 @@
       return { tr, pts, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
     });
     const all = rows.flatMap((r) => (r.band || []).concat(r.last ? [r.last.v] : [])).concat([0]);
-    const x = d3.scaleLinear().domain(d3.extent(all)).nice(6), W = 300, H = 22, P = 8;
+    const x = d3.scaleLinear().domain(d3.extent(all)).nice(5), W = 200, H = 22, P = 8;
     x.range([P, W - P]);
     const lq = rows.map((r) => r.last && r.last.d).filter(Boolean).sort().pop();
     tbl.querySelectorAll('[data-c="per"]').forEach((c) => { c.textContent = rows[0] && rows[0].pts.length ? `${qlab(rows[0].pts[0].d)} to ${qlab(lq)}` : ''; });
@@ -182,7 +182,7 @@
       if (sp) {
         sp.textContent = '';
         if (r.pts.length) {
-          const SW = 90, SH = 22, SP = 3, n = r.pts.length, xs = (i) => SP + (i / Math.max(1, n - 1)) * (SW - 2 * SP);
+          const SW = 70, SH = 22, SP = 3, n = r.pts.length, xs = (i) => SP + (i / Math.max(1, n - 1)) * (SW - 2 * SP);
           const vals = r.pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (val) => SH - SP - ((val - lo) / ((hi - lo) || 1)) * (SH - 2 * SP);
           const svg = mk('svg', { width: SW, height: SH, viewBox: `0 0 ${SW} ${SH}`, role: 'img', 'aria-label': `${r.name}, quarterly employment change` });
           svg.style.cursor = 'crosshair';
@@ -208,7 +208,7 @@
       svg.appendChild(mk('line', { x1: P, x2: W - P, y1: 0.5, y2: 0.5, stroke: '#495057', 'stroke-width': 1 }));
       c.append(svg);
       const lab = document.createElement('div'); lab.style.cssText = `position: relative; width: ${W}px; height: 14px; font-size: 0.6875rem; color: #495057;`;
-      x.ticks(6).forEach((t) => { const s = document.createElement('span'); s.textContent = String(t); s.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(s); });
+      x.ticks(5).forEach((t) => { const s = document.createElement('span'); s.textContent = String(t); s.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(s); });
       c.append(lab);
     });
   });
@@ -309,7 +309,7 @@
     J.state.annual['l-inc'] = true;
     const nom = h.inc_med || [];
     const lg = document.getElementById('l-inc-lg'), isG = (J.state['l-incV'] || 'L') === 'G';
-    if (lg) lg.hidden = !isG;                                  // one series in the Level view: no legend (her request)
+    if (lg && lg.hidden !== !isG) lg.hidden = !isG;                                  // one series in the Level view: no legend (her request)
     if (isG) {
       const ng = nom.slice(1).map((r, i) => (+r.date.slice(0, 4) - +nom[i].date.slice(0, 4) === 1 ? { date: r.date, v: (r.v / nom[i].v - 1) * 100 } : null)).filter(Boolean);
       J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
@@ -326,7 +326,7 @@
   J.drawing('l-tr-chart', () => {
     const h = HH(); if (!J.ready('l-tr', h)) return;
     J.state.annual['l-tr'] = true;
-    const lg = document.getElementById('l-tr-lg'); if (lg) lg.hidden = true;
+    const lg = document.getElementById('l-tr-lg'); if (lg && !lg.hidden) lg.hidden = true;
     J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member, annual', series: [
       { key: 'tr', name: 'Transfers', color: BLUE, bar: true, rows: h.tr_tot || [] }] });
   });
@@ -337,7 +337,7 @@
   J.drawing('l-sav-chart', () => {
     const h = HH(); if (!J.ready('l-sav', h)) return;
     J.state.annual['l-sav'] = true;
-    { const lg = document.getElementById('l-sav-lg'); if (lg) lg.hidden = true; }
+    { const lg = document.getElementById('l-sav-lg'); if (lg && !lg.hidden) lg.hidden = true; }
     const P = new Map((h.pdi || []).map((r) => [r.date, r.v])), A = new Map();
     (h.saving || []).forEach((r) => { if (!P.has(r.date)) return; const y = +r.date.slice(0, 4), a = A.get(y) || { s: 0, p: 0, n: 0 }; a.s += r.v; a.p += P.get(r.date); a.n += 1; A.set(y, a); });
     const ys = Array.from(A.keys()).sort(), last = ys[ys.length - 1], rows = [];

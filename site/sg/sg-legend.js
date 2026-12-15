@@ -24,7 +24,7 @@
     });
     items.forEach((b) => {
       const u = used.get(b), on = !!u, pressed = on && !(off && off[b.dataset.k]);
-      b.hidden = !on;
+      if (b.hidden !== !on) b.hidden = !on;
       b.style.order = on ? String(u.i) : '';
       if (!plain) b.setAttribute('aria-pressed', String(pressed));
       const tk = b.querySelector('.sg-tick'); if (tk) tk.style.display = pressed ? '' : 'none';
@@ -40,7 +40,7 @@
         dash.draw(st.draw);
       });
     }
-    const sink = document.getElementById(`${id}-legend`); if (sink) sink.hidden = rest.length === 0;
+    const sink = document.getElementById(`${id}-legend`); if (sink && sink.hidden !== (rest.length === 0)) sink.hidden = rest.length === 0;
     return rest;
   }
   const chart = J.chart;

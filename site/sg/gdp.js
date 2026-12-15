@@ -203,8 +203,9 @@ dash.calc('expenditure_latest', {
   J.drawing('g-tk-c', (el) => { const r = pick(el); el.textContent = r ? J.f1(r.contrib_yoy) : '—'; });
   dash.onData(() => {      // sentences the data rules out are hidden (not rewritten)
     const r = ranked(), up = document.getElementById('g-tk-up'), dr = document.getElementById('g-tk-drag');
-    if (up) up.hidden = !r || r.up.length < 2;
-    if (dr) dr.hidden = !r || !r.down.length;
+    const hu = !r || r.up.length < 2, hd = !r || !r.down.length;   // set only on change: a repeat set is a mutation
+    if (up && up.hidden !== hu) up.hidden = hu;
+    if (dr && dr.hidden !== hd) dr.hidden = hd;
   });
 
   // Chart 3, GDP growth, on the Malaysia page's model: Quarterly (real and nominal GDP y/y as published, M015631; deflator

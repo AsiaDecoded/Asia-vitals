@@ -180,8 +180,9 @@ dash.calc('cpi_ctab', {
   });
   dash.onData(() => {      // sentences the data rules out are hidden (not rewritten)
     const f = document.getElementById('cpi-tk-fc'), p = document.getElementById('cpi-tk-ppi'), P = one('ppi_latest');
-    if (f) f.hidden = !fc();
-    if (p) p.hidden = !(P && P.ppi_yoy != null);
+    const hf = !fc(), hp = !(P && P.ppi_yoy != null);     // set only on change: a repeat set is a mutation
+    if (f && f.hidden !== hf) f.hidden = hf;
+    if (p && p.hidden !== hp) p.hidden = hp;
   });
 
   // Chart 1: SMPPI, DSPI and CPI, % y/y
