@@ -167,7 +167,7 @@
     const x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([2, 98]);
     const div = (css) => { const d = document.createElement('div'); d.style.cssText = css; return d; };
     const showAt = (e, title, lines) => { const b = card.getBoundingClientRect(); J.showTip(card, tip, title, lines, e.clientX - b.left, e.clientY - b.top); };
-    const n = sets.length, H = n > 1 ? 30 : 22, lh = H / n, inset = n > 1 ? 3 : 5, ds = n > 1 ? 8 : 9;
+    const n = sets.length, H = n > 2 ? 39 : n > 1 ? 30 : 22, lh = H / n, inset = n > 1 ? 3 : 5, ds = n > 1 ? 8 : 9;
     rows.forEach((r) => {
       const c = r.tr.querySelector('[data-c="rng"]'); if (!c) return;
       c.textContent = '';
@@ -224,18 +224,24 @@
   // published), annual, and the latest median monthly income
   J.drawing('l-wage-table', () => {
     const L = LAB(); if (!L || L === 'bad') return;
-    // series view (her request 15 Dec 2026): nominal wage (MOM, ex employer CPF), real wage (MOM StatShare: total only,
-    // MOM publishes no real wage change by industry), productivity
-    // (SingStat M015771) growth, or the latest median monthly income, all as published
-    const v = J.state['l-wageV'] || 'n', card = document.getElementById('l-wage'), tb = document.getElementById('l-wage-table');
-    card.querySelectorAll('[data-v]').forEach((el) => { const h = !el.dataset.v.includes(v); if (el.hidden !== h) el.hidden = h; });
-    if (tb && tb.classList.contains('v-m') !== (v === 'm')) tb.classList.toggle('v-m', v === 'm');
-    const ys = (m, map) => (k) => Array.from((L[`${(map && map[k]) || k}||${m}`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, x]) => ({ d: `${y}-01`, v: x }));
+    // series menu (her requests 15 Dec 2026; one or more): nominal wage (MOM, ex employer CPF, as published), real wage
+    // (the nominal change deflated by annual average CPI all items, calculated as MOM derives its real total), productivity
+    // (SingStat M015771, as published) growth, and the latest median monthly income
+    const sel = J.state['l-wageS'] || ['n'], C = CPIY(), card = document.getElementById('l-wage'), tb = document.getElementById('l-wage-table');
+    card.querySelectorAll('[data-v]').forEach((el) => { const h = !sel.some((x) => el.dataset.v.includes(x)); if (el.hidden !== h) el.hidden = h; });
+    if (tb) {
+      const g = !sel.some((x) => x !== 'm'), m = sel.includes('m');
+      if (tb.classList.contains('no-g') !== g) tb.classList.toggle('no-g', g);
+      if (tb.classList.contains('v-m') !== m) tb.classList.toggle('v-m', m);
+    }
+    const ys = (ms, map) => (k) => Array.from((L[`${(map && map[k]) || k}||${ms}`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, x]) => ({ d: `${y}-01`, v: x }));
+    const real = (k) => ys('wage_x')(k).map((r) => { const c = C && C.get(+r.d.slice(0, 4)); return c == null ? null : { d: r.d, v: ((1 + r.v / 100) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean);
     // productivity: SingStat has wholesale & retail and accommodation & food services as one sector each, shown on the
     // line between their two rows; the parts of other services are SingStat's csp_ rows
-    const set = { n: { series: ys('wage_x'), what: 'nominal wage growth' }, r: { series: (k) => (k === 'tot' ? ys('wage_real')(k) : []), what: 'real wage growth' },
-      p: { series: ys('prod_yoy', { pad: 'csp_pad', hss: 'csp_hss', aer: 'csp_aer', oth: 'csp_oth' }), what: 'productivity growth', shared: { wt: 'wr', acc: 'af' } } }[v];
-    if (set) rangeChart('l-wage', 'l-wage-table', [{ ...set, color: BLUE }], (d) => d.slice(0, 4), fp);
+    const SETS = { n: { series: ys('wage_x'), what: 'nominal wage growth', color: BLUE }, r: { series: real, what: 'real wage growth', color: RED },
+      p: { series: ys('prod_yoy', { pad: 'csp_pad', hss: 'csp_hss', aer: 'csp_aer', oth: 'csp_oth' }), what: 'productivity growth', color: YELLOW, shared: { rt: 'wr', acc: 'af' } } };
+    const sets = ['n', 'r', 'p'].filter((x) => sel.includes(x)).map((x) => SETS[x]);
+    if (sets.length) rangeChart('l-wage', 'l-wage-table', sets, (d) => d.slice(0, 4), fp);
     // median monthly income incl. employer CPF, latest year (MOM mrsd_50, as published); blank where MOM has no median
     const MIK = { pad: 'csp|pubedu', hss: 'csp|health', aer: 'csp|arts', oth: 'csp|other' };   // parts of other services: MOM's medians (pubedu = public administration and education combined)
     const tbl = document.getElementById('l-wage-table'), med = (k) => L[MIK[k] ? `${MIK[k]}|median_income` : `${k}||median_income`] || new Map();
@@ -245,7 +251,7 @@
       tbl.querySelectorAll('tbody tr[data-k]').forEach((tr) => { const c = tr.querySelector('[data-c="mi"]'); if (!c) return; const v = med(tr.dataset.k).get(my); c.textContent = v == null ? '' : d3.format(',.0f')(v); });
       // MOM gives one median for wholesale & retail and one for accommodation & food services: shown on the line between
       // their two rows (her request 15 Dec 2026), in the first row's cell, moved down by half a row
-      [['wt', 'wr'], ['acc', 'af']].forEach(([k, src]) => {
+      [['rt', 'wr'], ['acc', 'af']].forEach(([k, src]) => {
         const tr = tbl.querySelector(`tbody tr[data-k="${k}"]`), c = tr && tr.querySelector('[data-c="mi"]'), v = med(src).get(my);
         if (!c || v == null) return;
         c.textContent = '';
@@ -259,7 +265,15 @@
 
 
   { const el = document.getElementById('l-wage-view');
-    if (el) { el.value = J.state['l-wageV'] || 'n'; el.addEventListener('change', () => { J.state['l-wageV'] = el.value; dash.draw('l-wage-table'); }); } }
+    if (el) {
+      const sel = J.state['l-wageS'] || ['n'];
+      el.querySelectorAll('input').forEach((i) => { i.checked = sel.includes(i.value); });
+      el.addEventListener('change', () => {
+        const v = Array.from(el.querySelectorAll('input')).filter((i) => i.checked).map((i) => i.value);
+        J.state['l-wageS'] = v.length ? v : ['n']; if (!v.length) el.querySelector('input[value="n"]').checked = true;
+        dash.draw('l-wage-table');
+      });
+    } }
   // Services rows collapse under their header row (her request 15 Dec 2026)
   ['l-emp-table', 'l-wage-table'].forEach((id) => {
     const tbl = document.getElementById(id); if (!tbl) return;
