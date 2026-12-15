@@ -250,26 +250,29 @@
       .concat(stack.map((p, i) => ({ key: p.k, name: p.name, color: p.color, bar: true, z: i, suf: ' ppt', rows: byGroup[p.k] }))) });
   });
 
-  // Chart 5: median monthly household market income (M810871), per household and per household member. Level: as
-  // published (nominal; SingStat publishes no real levels). Growth: real, as published; nominal, y/y of the
-  // published levels (calculated)
+  // Chart 5: median monthly household market income per household (M810871). Level: nominal as published; real in
+  // the latest year's prices, carried back with SingStat's published real changes (calculated; SingStat publishes no
+  // real level). Growth: real as published; nominal, y/y of the published levels (calculated)
   J.seg('l-inc', 'l-incV', 'v');
   J.drawing('l-inc-chart', () => {
     const h = HH(); if (!J.ready('l-inc', h)) return;
     J.state.annual['l-inc'] = true;
-    const hh = h.inc_med || [], pm = h.inc_pm || [];
-    const ng = (rows) => rows.slice(1).map((r, i) => (+r.date.slice(0, 4) - +rows[i].date.slice(0, 4) === 1 ? { date: r.date, v: (r.v / rows[i].v - 1) * 100 } : null)).filter(Boolean);
+    const nom = h.inc_med || [], rg = new Map((h.inc_med_real || []).map((r) => [r.date, r.v]));
     if ((J.state['l-incV'] || 'L') === 'G') {
+      const ng = nom.slice(1).map((r, i) => (+r.date.slice(0, 4) - +nom[i].date.slice(0, 4) === 1 ? { date: r.date, v: (r.v / nom[i].v - 1) * 100 } : null)).filter(Boolean);
       J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
-        { key: 'hhr', name: 'HH real', color: BLUE, suf: '%', rows: h.inc_med_real || [] },
-        { key: 'pmr', name: 'Member real', color: RED, suf: '%', rows: h.inc_pm_real || [] },
-        { key: 'hhn', name: 'HH nominal', color: YELLOW, suf: '%', rows: ng(hh) },
-        { key: 'pmn', name: 'Member nominal', color: GREEN, suf: '%', rows: ng(pm) }] });
+        { key: 'nom', name: 'Nominal', color: BLUE, suf: '%', rows: ng },
+        { key: 'real', name: 'Real', color: RED, suf: '%', rows: h.inc_med_real || [] }] });
       return;
     }
+    const real = []; let lv = nom.length ? nom[nom.length - 1].v : null;
+    for (let i = nom.length - 1; i >= 0 && lv != null; i -= 1) {
+      real.unshift({ date: nom[i].date, v: lv });
+      const g = rg.get(nom[i].date); lv = g == null ? null : lv / (1 + g / 100);
+    }
     J.chart('l-inc', { off: 'l-inc-L', unit: "S$ '000 a month", a: true, aria: 'Singapore median household income, annual', series: [
-      { key: 'hh', name: 'Per household', color: BLUE, rows: hh.map((r) => ({ ...r, v: r.v / 1000 })) },
-      { key: 'pm', name: 'Per member', color: RED, rows: pm.map((r) => ({ ...r, v: r.v / 1000 })) }] });
+      { key: 'nom', name: 'Nominal', color: BLUE, rows: nom.map((r) => ({ ...r, v: r.v / 1000 })) },
+      { key: 'real', name: 'Real', color: RED, rows: real.map((r) => ({ ...r, v: r.v / 1000 })) }] });
   });
 
   // Chart 6: government transfers per household member by type, S$ a year, as published (Key Household Income Trends
