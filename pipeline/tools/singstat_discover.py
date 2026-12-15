@@ -34,14 +34,6 @@ def main(out):
             (out / f"imf_{k}.error.txt").write_text(repr(e))
             print("IMF", k, "ERROR", e)
     found = {}
-    for t in ("17917", "17918", "17919", "17921", "17923", "17924", "17925", "17926"):
-        for kind in ("metadata", "tabledata"):
-            try:
-                (out / f"raw_{t}_{kind}.json").write_text(json.dumps(singstat._get(f"{singstat.BASE}/{kind}/{t}?limit=5000" if kind == "tabledata" else f"{singstat.BASE}/{kind}/{t}"), ensure_ascii=False))
-                print("raw", t, kind, "ok")
-            except Exception as e:  # noqa: BLE001
-                print("raw", t, kind, repr(e))
-    return
     for kw in KEYWORDS:
         try:
             for rec in singstat.search(kw):
