@@ -205,6 +205,24 @@ def update(**_):
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(rs.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM employment change by residential status not read: {e!r}")
+    # TEMPORARY layout dump (16 Dec 2026): retrenchment by residential status
+    _d = []
+    try:
+        from sources.sg_labour import mom
+        rl = mom.links("https://stats.mom.gov.sg/publications/statistical-tables-retrenchment/")
+        k71 = next(k for k in rl if k.startswith("mrsd_71") and k.endswith(".xlsx"))
+        wb = mom._book(mom._get(rl[k71]))
+        _d.append(f"=== {k71} sheets {[ws.title for ws in wb.worksheets]}")
+        for ws in wb.worksheets:
+            rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
+            _d.append(f"== {ws.title} ({len(rows_)} rows, {max((len(r) for r in rows_), default=0)} cols)")
+            for r in rows_[:40]:
+                if any(x is not None for x in r): _d.append(repr(r[:12])[:260])
+            for r in rows_[-6:]:
+                if any(x is not None for x in r): _d.append("TAIL " + repr(r[-8:])[:260])
+    except Exception as e:  # noqa: BLE001
+        _d.append(f"dump failed {e!r}")
+    raise CheckFailed(["LAYOUT DUMP"] + _d)
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
