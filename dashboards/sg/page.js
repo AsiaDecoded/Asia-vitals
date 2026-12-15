@@ -142,8 +142,8 @@
   const MONQ = ['Mar', 'Jun', 'Sep', 'Dec'];
   const EPARTS = [['con', '#0C84FF', 'Construction'], ['csp', RED, 'Community, social & personal services'], ['adm', '#FFC000', 'Administrative & support'], ['mfg', '#92D050', 'Manufacturing']];
   // Chart 3, employment change by sector (her requests 15 Dec 2026): table of MOM's quarterly employment change
-  // (M183891, '000): sparkline from Q1 2024 with hover, latest quarter as published, year to date and change on a year
-  // earlier (sums of quarterly changes, calculated)
+  // (M183891, '000): sparkline from Q1 2024 with hover and a typical-range band (15th-85th percentile of the 10 years
+  // before the latest quarter, as in the State of the economy table), and year to date (sum of quarters, calculated)
   const ER0 = '2024-01';
   const qlab = (d) => `Q${(+d.slice(5, 7) + 2) / 3} ${d.slice(0, 4)}`;
   J.drawing('l-emp-table', () => {
@@ -158,25 +158,26 @@
     const fk = (v) => `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toFixed(1)}k`;
     const MON = ['Mar', 'Jun', 'Sep', 'Dec'];
     tbl.querySelectorAll('[data-c="per"]').forEach((c) => { c.textContent = `${qlab(ER0 + '-01')} to ${qlab(lq)}`; });
-    tbl.querySelectorAll('[data-c="lq"]').forEach((c) => { c.textContent = qlab(lq); });
     tbl.querySelectorAll('[data-c="ytdp"]').forEach((c) => { c.textContent = `Jan–${MON[n - 1]} ${Y}`; });
-    tbl.querySelectorAll('[data-c="yyp"]').forEach((c) => { c.textContent = qlab(lq); });
     tbl.querySelectorAll('tbody tr[data-k]').forEach((tr) => {
       const q = allq(tr.dataset.k), m = new Map(q.map((p) => [p.d.slice(0, 7), p.v])), pts = q.filter((p) => p.d >= ER0);
       const name = ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim();
       const sumOf = (ds) => (ds.every((d) => m.has(d)) ? d3.sum(ds, (d) => m.get(d)) : null);
       const cell = (c, v) => { const el = tr.querySelector(`[data-c="${c}"]`); if (el) el.textContent = v == null ? '—' : fk(v); };
-      cell('q', m.get(lq));
       cell('ytd', sumOf([0, 1, 2, 3].slice(0, n).map((k) => back(lq, k))));
-      cell('v', sumOf([0, 1, 2, 3].map((k) => back(lq, k))));
       const sp = tr.querySelector('[data-c="sp"]');
       if (!sp) return;
       sp.textContent = '';
       if (!pts.length) { sp.textContent = '—'; return; }
       const SW = 110, SH = 22, SP = 3, N = pts.length, xs = (i) => SP + (i / Math.max(1, N - 1)) * (SW - 2 * SP);
-      const vals = pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (val) => SH - SP - ((val - lo) / ((hi - lo) || 1)) * (SH - 2 * SP);
+      // typical range: 15th-85th percentile of the quarterly changes in the 10 years before the latest quarter (as sparkTable)
+      const lastD = pts[pts.length - 1].d, from = `${+lastD.slice(0, 4) - 10}${lastD.slice(4)}`;
+      const prior = q.filter((p) => p.d >= from && p.d < lastD).map((p) => p.v).sort(d3.ascending);
+      const band = prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null;
+      const vals = pts.map((p) => p.v).concat(band || []), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (val) => SH - SP - ((val - lo) / ((hi - lo) || 1)) * (SH - 2 * SP);
       const svg = mk('svg', { width: SW, height: SH, viewBox: `0 0 ${SW} ${SH}`, role: 'img', 'aria-label': `${name}, quarterly employment change` });
       svg.style.cursor = 'crosshair';
+      if (band) svg.appendChild(mk('rect', { x: SP, width: SW - 2 * SP, y: ys(band[1]), height: Math.max(1, ys(band[0]) - ys(band[1])), fill: GREY, 'fill-opacity': 0.35 }));
       svg.appendChild(mk('line', { x1: SP, x2: SW - SP, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
       svg.appendChild(mk('path', { d: pts.map((p, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: NAVY, 'stroke-width': 1.4 }));
       svg.appendChild(mk('circle', { cx: xs(N - 1), cy: ys(pts[N - 1].v), r: 2.4, fill: RED }));
@@ -186,7 +187,7 @@
         const i = Math.max(0, Math.min(N - 1, Math.round(((mx - SP) / (SW - 2 * SP)) * (N - 1))));
         hov.setAttribute('cx', xs(i)); hov.setAttribute('cy', ys(pts[i].v)); hov.setAttribute('visibility', 'visible');
         const cb = card.getBoundingClientRect();
-        J.showTip(card, tip, qlab(pts[i].d), [[null, `${name}: `, fk(pts[i].v)]], e.clientX - cb.left, e.clientY - cb.top);
+        J.showTip(card, tip, qlab(pts[i].d), [[null, `${name}: `, fk(pts[i].v)]].concat(band ? [[null, 'Typical range: ', `${fk(band[0])} to ${fk(band[1])}`]] : []), e.clientX - cb.left, e.clientY - cb.top);
       });
       svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; hov.setAttribute('visibility', 'hidden'); });
       sp.append(svg);
