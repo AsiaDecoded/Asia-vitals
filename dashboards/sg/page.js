@@ -236,6 +236,82 @@
       { key: 'cit', name: 'Citizens', color: YELLOW, suf: '%', rows: h.ur_cit || [] }] });
   });
 
+  // Chart 3 (her request 16 Dec 2026): unemployment, monthly, SA, overall and residents (MOM mrsd_82, from Apr 2020);
+  // resident long-term unemployment rate, annual average (mrsd_31), at mid-year; resident time-related under-employment
+  // rate, June (Labour Force in Singapore, table E12). All as published. Mixed frequencies, so drawn here: each series
+  // is joined across its own gaps (a year apart for the annual ones), which the shared frame does not do.
+  J.drawing('l-slack-chart', (box) => {
+    const h = HH(); if (!J.ready('l-slack', h)) return;
+    const INK = '#495057', MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const S = [
+      { key: 'tot', name: 'Overall', color: BLUE, rows: h.urm_tot || [], per: 'm' },
+      { key: 'res', name: 'Residents', color: RED, rows: h.urm_res || [], per: 'm' },
+      { key: 'ltu', name: 'Long-term', color: YELLOW, rows: h.ltu || [], per: 'a' },
+      { key: 'ue', name: 'Under-employed', color: GREEN, rows: h.ue || [], per: 'j' }];
+    const off = J.state.extOff['l-slack'] || (J.state.extOff['l-slack'] = {});
+    J.legend('l-slack', S, off, 'l-slack-chart');
+    // names as edited on the page (pencil), for the tooltip
+    S.forEach((s) => { const nm = document.querySelector(`#l-slack-lg [data-k="${s.key}"] .sg-nm`); if (nm && nm.textContent.trim()) s.name = nm.textContent.trim(); });
+    const all = S.flatMap((s) => s.rows.map((r) => r.date)).sort();
+    if (!all.length) return;
+    const mi = (d) => +d.slice(0, 4) * 12 + (+d.slice(5, 7) - 1), md = (i) => `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}-01`;
+    const months = d3.range(mi(all[0]), mi(all[all.length - 1]) + 1).map((i) => ({ date: md(i) }));
+    const win = J.slice(months, 'l-slack');
+    box.replaceChildren();
+    if (!win.length) return;
+    const d0 = win[0].date, d1 = win[win.length - 1].date;
+    const ser = S.filter((s) => !off[s.key]).map((s) => ({ ...s, rows: s.rows.filter((r) => r.date >= d0 && r.date <= d1) })).filter((s) => s.rows.length);
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
+    if (W < 120 || !ser.length) return;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart').attr('role', 'img').attr('aria-label', 'Singapore unemployment, long-term unemployment and under-employment rates');
+    const vals = ser.flatMap((s) => s.rows.map((r) => r.v));
+    const y = d3.scaleLinear([Math.min(0, d3.min(vals)), d3.max(vals)], [H - m.b, m.t]).nice(6), ticks = y.ticks(6);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickPadding(8).tickFormat(d3.format(ticks[1] - ticks[0] < 1 ? '.1f' : ',.0f')));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', INK);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text('%');
+    const i0 = mi(d0), n = Math.max(1, mi(d1) - i0), bw = (W - m.l - m.r) / n, px = (d) => m.l + (mi(d) - i0) * bw;
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
+    const yy0 = +d0.slice(0, 4) + (d0.slice(5, 7) === '01' ? 0 : 1), yy1 = +d1.slice(0, 4);
+    const every = [1, 2, 5, 10].find((k) => k * 12 * bw >= 40) || 10;
+    if (d0.slice(5, 7) !== '01') {
+      xa.append('line').attr('x1', m.l).attr('x2', m.l).attr('y2', 5).attr('stroke', INK);
+      xa.append('text').attr('x', m.l).attr('y', 17).attr('text-anchor', 'middle').text(`${MON[+d0.slice(5, 7) - 1]} ${d0.slice(2, 4)}`);
+    }
+    d3.range(yy0, yy1 + 1).forEach((yy) => {
+      const p = px(`${yy}-01-01`), major = (yy - yy0) % every === 0 && !(d0.slice(5, 7) !== '01' && p - m.l < 40);
+      if (p > W - m.r + 0.5) return;
+      xa.append('line').attr('x1', p).attr('x2', p).attr('y2', major ? 5 : 2.5).attr('stroke', INK);
+      if (major) xa.append('text').attr('x', p).attr('y', 17).attr('text-anchor', 'middle').text(yy);
+    });
+    const line = d3.line().x((r) => px(r.date)).y((r) => y(r.v));
+    ser.slice().reverse().forEach((s) => {
+      // a year with no figure (long-term unemployment, 2000) breaks the line
+      const runs = [[]];
+      s.rows.forEach((r, i) => { if (i && mi(r.date) - mi(s.rows[i - 1].date) > (s.per === 'm' ? 1 : 12)) runs.push([]); runs[runs.length - 1].push(r); });
+      runs.forEach((p) => { if (p.length > 1) svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round'); });
+      if (s.per !== 'm' && 12 * bw >= 14) svg.append('g').selectAll('circle').data(s.rows).join('circle').attr('cx', (r) => px(r.date)).attr('cy', (r) => y(r.v)).attr('r', 2.5).attr('fill', s.color);
+      else if (s.per !== 'm') runs.filter((p) => p.length === 1).forEach((p) => svg.append('circle').attr('cx', px(p[0].date)).attr('cy', y(p[0].v)).attr('r', 2.5).attr('fill', s.color));
+    });
+    svg.selectAll('text').style('fill', INK).style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'Arial, var(--font-anthropic-sans), sans-serif');
+    const card = document.getElementById('l-slack'), tip = J.tip(card);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', INK).attr('stroke-dasharray', '5 3').attr('display', 'none');
+    const per = (s, d) => (s.per === 'a' ? d.slice(0, 4) : `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`);
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx, my] = d3.pointer(ev);
+        // the point nearest the pointer, of any series
+        let best = null;
+        ser.forEach((s) => s.rows.forEach((r) => { const dd = Math.hypot((px(r.date) - mx) / 2, y(r.v) - my); if (!best || dd < best.dd) best = { s, r, dd }; }));
+        if (!best) return;
+        rule.attr('display', null).attr('x1', px(best.r.date)).attr('x2', px(best.r.date));
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, '', [[best.s.color, `${best.s.name}, ${per(best.s, best.r.date)}: `, `${d3.format('.1f')(best.r.v)}%`]], ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
+  });
+
   // Chart 2 (her change 15 Dec 2026: employment as y/y too): growth of MOM's year-end employment (sum of its four
   // sector rows, M182841, calculated); the latest year's point, when the year is not complete, is growth to the end of
   // the latest quarter on a year earlier, with the quarter-end levels built from the year-end level and MOM's quarterly
