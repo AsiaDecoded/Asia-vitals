@@ -1,0 +1,354 @@
+{
+ "M182841": {
+  "title": "Employment (Persons) By Sector, (As At Year-End), Annual",
+  "frequency": "Annual",
+  "start": "2001",
+  "end": "2025",
+  "updated": "19/05/2026",
+  "rows": [
+   [
+    "1",
+    "Manufacturing",
+    "Thousand"
+   ],
+   [
+    "2",
+    "Construction",
+    "Thousand"
+   ],
+   [
+    "3",
+    "Services",
+    "Thousand"
+   ],
+   [
+    "3.1",
+    "Wholesale And Retail Trade",
+    "Thousand"
+   ],
+   [
+    "3.2",
+    "Transportation And Storage",
+    "Thousand"
+   ],
+   [
+    "3.3",
+    "Accommodation And Food Services",
+    "Thousand"
+   ],
+   [
+    "3.4",
+    "Information And Communications",
+    "Thousand"
+   ],
+   [
+    "3.5",
+    "Financial And Insurance Services",
+    "Thousand"
+   ],
+   [
+    "3.7",
+    "Real Estate Services",
+    "Thousand"
+   ],
+   [
+    "3.8",
+    "Professional Services",
+    "Thousand"
+   ],
+   [
+    "3.9",
+    "Administrative And Support Services",
+    "Thousand"
+   ],
+   [
+    "3.10",
+    "Community, Social And Personal Services",
+    "Thousand"
+   ],
+   [
+    "4",
+    "Others",
+    "Thousand"
+   ]
+  ]
+ },
+ "M183891": {
+  "title": "Changes In Employment By Sector, (Compared To The Previous Period), Quarterly",
+  "frequency": "Quarterly",
+  "start": "1991 1Q",
+  "end": "2026 3Q",
+  "updated": "24/11/2026",
+  "rows": [
+   [
+    "1",
+    "Total Changes In Employment",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Number"
+   ],
+   [
+    "1.1.9",
+    "Others",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Number"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Number"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Number"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Number"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Number"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Number"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Number"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Number"
+   ],
+   [
+    "1.2.5",
+    "Financial & Insurance Services",
+    "Number"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Number"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate Services",
+    "Number"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Number"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Number"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Number"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Education",
+    "Number"
+   ],
+   [
+    "1.2.7.1.1",
+    "Public Administration & Defence",
+    "Number"
+   ],
+   [
+    "1.2.7.1.2",
+    "Education",
+    "Number"
+   ],
+   [
+    "1.2.7.4",
+    "Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.2.7.5",
+    "Arts, Entertainment & Recreation",
+    "Number"
+   ],
+   [
+    "1.2.7.6",
+    "Other Services - Others",
+    "Number"
+   ]
+  ]
+ },
+ "M183901": {
+  "title": "Changes In Employment By Sector, (Compared To The Previous Period), Annual",
+  "frequency": "Annual",
+  "start": "1991",
+  "end": "2025",
+  "updated": "20/03/2026",
+  "rows": [
+   [
+    "1",
+    "Total Changes In Employment",
+    "Number"
+   ],
+   [
+    "1.1",
+    "Goods Producing Industries",
+    "Number"
+   ],
+   [
+    "1.1.1",
+    "Manufacturing",
+    "Number"
+   ],
+   [
+    "1.1.2",
+    "Construction",
+    "Number"
+   ],
+   [
+    "1.1.9",
+    "Others",
+    "Number"
+   ],
+   [
+    "1.2",
+    "Services Producing Industries",
+    "Number"
+   ],
+   [
+    "1.2.1",
+    "Wholesale & Retail Trade",
+    "Number"
+   ],
+   [
+    "1.2.1.1",
+    "Wholesale Trade",
+    "Number"
+   ],
+   [
+    "1.2.1.2",
+    "Retail Trade",
+    "Number"
+   ],
+   [
+    "1.2.2",
+    "Transportation & Storage",
+    "Number"
+   ],
+   [
+    "1.2.3",
+    "Accommodation & Food Services",
+    "Number"
+   ],
+   [
+    "1.2.3.1",
+    "Accommodation",
+    "Number"
+   ],
+   [
+    "1.2.3.2",
+    "Food & Beverage Services",
+    "Number"
+   ],
+   [
+    "1.2.4",
+    "Information & Communications",
+    "Number"
+   ],
+   [
+    "1.2.5",
+    "Financial & Insurance Services",
+    "Number"
+   ],
+   [
+    "1.2.6",
+    "Real Estate, Professional Services And Administrative & Support Services",
+    "Number"
+   ],
+   [
+    "1.2.6.1",
+    "Real Estate Services",
+    "Number"
+   ],
+   [
+    "1.2.6.2",
+    "Professional Services",
+    "Number"
+   ],
+   [
+    "1.2.6.3",
+    "Administrative & Support Services",
+    "Number"
+   ],
+   [
+    "1.2.7",
+    "Other Services Industries",
+    "Number"
+   ],
+   [
+    "1.2.7.1",
+    "Public Administration & Education",
+    "Number"
+   ],
+   [
+    "1.2.7.1.1",
+    "Public Administration & Defence",
+    "Number"
+   ],
+   [
+    "1.2.7.1.2",
+    "Education",
+    "Number"
+   ],
+   [
+    "1.2.7.4",
+    "Health & Social Services",
+    "Number"
+   ],
+   [
+    "1.2.7.5",
+    "Arts, Entertainment & Recreation",
+    "Number"
+   ],
+   [
+    "1.2.7.6",
+    "Other Services - Others",
+    "Number"
+   ]
+  ]
+ }
+}
