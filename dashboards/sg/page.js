@@ -359,7 +359,7 @@
   // (M015771) and real wage (MOM) as published, unit labour cost y/y of the annual index (calculated); year to date from
   // the quarterly levels / index (calculated). Quarterly: productivity y/y as published (M015701), unit labour cost y/y
   // of the quarterly index (calculated); MOM's real wage is annual only. In the quarterly view productivity is plotted
-  // three quarters ahead (her request 15 Dec 2026: it leads unit labour cost by about three to five quarters).
+  // four quarters ahead (her requests 15 Dec 2026: it leads unit labour cost by about three to five quarters).
   J.seg('l-pw', 'l-pwF');
   J.drawing('l-pw-chart', () => {
     const L = LAB(), h = HH(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h)) return;
@@ -369,7 +369,7 @@
     const yoy = (rows, lag) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
     if (!An) {
       J.chart('l-pw', { off: 'l-pw-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore productivity and unit labour cost growth, quarterly', series: [
-        { key: 'prodl', name: 'Productivity, led 3 quarters', color: BLUE, suf: '%', rows: (h.prod_q || []).map((r) => { const m = +r.date.slice(0, 4) * 12 + (+r.date.slice(5, 7) - 1) + 9; return { date: `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}-01`, v: r.v, t: `${qlab(r.date)} (plotted at ${qlab(`${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`)})` }; }) },
+        { key: 'prodl', name: 'Productivity, led 4 quarters', color: BLUE, suf: '%', rows: (h.prod_q || []).map((r) => { const m = +r.date.slice(0, 4) * 12 + (+r.date.slice(5, 7) - 1) + 12; return { date: `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}-01`, v: r.v, t: `${qlab(r.date)} (plotted at ${qlab(`${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`)})` }; }) },
         { key: 'ulc', name: 'Unit labour cost', color: YELLOW, suf: '%', rows: yoy(h.ulc_q || []) }] });
       return;
     }
