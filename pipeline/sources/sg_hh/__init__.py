@@ -6,7 +6,7 @@ Downloaded here (SingStat Table Builder):
   M182941 average monthly nominal earnings per employee, overall economy, annual (S$; MOM, from CPF data).
   M182581 change in average monthly nominal earnings per employee on a year earlier, annual (%).
   M810871 key indicators on household market income among resident households, annual: median monthly household
-    market income (S$) and its real change (%).
+    market income, per household and per household member (S$), and their real changes (%).
   M016082 personal disposable income at current prices, quarterly, seasonally adjusted: personal disposable income
     and personal saving (S$ million), personal saving rate (%).
   M700981 household sector balance sheet, end of quarter (S$ million): liabilities, mortgage loans, personal loans
@@ -36,6 +36,8 @@ SERIES = {
     "earn_yoy": ("M182581", "overall economy"),
     "inc_med": ("M810871", "median monthly household market income"),
     "inc_med_real": ("M810871", "real change in median monthly household market income"),
+    "inc_pm": ("M810871", "median monthly household market income per household member"),
+    "inc_pm_real": ("M810871", "real change in median monthly household market income per household member"),
     "pdi": ("M016082", "personal disposable income (nominal)"),
     "saving": ("M016082", "personal saving"),
     "saving_rate": ("M016082", "personal saving rate"),
