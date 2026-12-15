@@ -29,7 +29,7 @@
   function spark(host, pts, y0, y1) {
     host.textContent = '';
     if (!pts.length) { host.textContent = '—'; return; }
-    const W = 120, H = 26, P = 3, xs = (y) => P + ((y - y0) / Math.max(1, y1 - y0)) * (W - 2 * P);
+    const W = 84, H = 24, P = 3, xs = (y) => P + ((y - y0) / Math.max(1, y1 - y0)) * (W - 2 * P);
     const vals = pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (v) => H - P - ((v - lo) / ((hi - lo) || 1)) * (H - 2 * P);
     const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img' });
     svg.appendChild(mk('line', { x1: P, x2: W - P, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));

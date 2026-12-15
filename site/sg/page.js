@@ -29,7 +29,7 @@
   function spark(host, pts, y0, y1) {
     host.textContent = '';
     if (!pts.length) { host.textContent = '—'; return; }
-    const W = 120, H = 26, P = 3, xs = (y) => P + ((y - y0) / Math.max(1, y1 - y0)) * (W - 2 * P);
+    const W = 84, H = 24, P = 3, xs = (y) => P + ((y - y0) / Math.max(1, y1 - y0)) * (W - 2 * P);
     const vals = pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (v) => H - P - ((v - lo) / ((hi - lo) || 1)) * (H - 2 * P);
     const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img' });
     svg.appendChild(mk('line', { x1: P, x2: W - P, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
@@ -56,6 +56,9 @@
     const pick = { top: ranked.slice(0, nTop), bottom: ranked.slice(-nBot).reverse() };
     const y1 = Math.max(last, ...sectors.map((s) => Math.max(...get(s, '', 'emp').keys())));
     tbl.querySelectorAll('[data-c="gvaper"]').forEach((x) => { x.textContent = `${base}–${String(elast).slice(2)}`; });
+    const mm = (s, part) => get(s, part || '', 'median_income'), ml = Math.max(...Object.keys(L).filter((k) => k.endsWith('|median_income')).map((k) => Math.max(...L[k].keys())));
+    const mavg = (s, part) => { const m = mm(s, part), v = [ml - 2, ml - 1, ml].map((y) => m.get(y)); return v.every((x) => x != null) ? v.reduce((a, b) => a + b, 0) / 3 : null; };
+    tbl.querySelectorAll('[data-c="miper"]').forEach((x) => { x.textContent = `${ml - 2}–${String(ml).slice(2)}`; });
     tbl.querySelectorAll('[data-c="span"]').forEach((x) => { x.textContent = `${y0}–${y1}`; });
     const series = {
       e: (s) => { const m = get(s, '', 'emp'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
@@ -71,6 +74,7 @@
         const k = c.dataset.c;
         if (k === 'gva') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
         else if (k === 'e' || k === 'g' || k === 'p' || k === 'w') spark(c, series[k](s), y0, y1);
+        else if (k === 'mi' || k.startsWith('mi:')) { const v = mavg(s, k === 'mi' ? '' : k.slice(3)); c.textContent = v == null ? '—' : d3.format(',.0f')(v); }
         else if (k.startsWith('w:')) spark(c, series.w(s, k.slice(2)), y0, y1);
       });
     });
