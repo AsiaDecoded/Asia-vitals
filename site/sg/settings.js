@@ -55,4 +55,18 @@ window.JG_SETTINGS = {
   'x-iip': { start: '2013-10-01', view: 'pct' },
   // Financial tab
   'fx-daily': { start: '2016-01-01' },
+  // S$NEER policy band (estimates, approved 15 Dec 2026): MAS's decisions since the 30 Mar 2020 re-centring, with the
+  // assumed slope (% a year) after each; recentre: mid-point set to the estimated S$NEER that day; width: +/- % around it
+  'c-neer': { start: '2020-01-01', width: 2, decisions: [
+    { date: '2020-03-30', slope: 0, recentre: true },
+    { date: '2021-10-14', slope: 0.5 },
+    { date: '2022-01-25', slope: 1.0 },
+    { date: '2022-04-14', slope: 1.5, recentre: true },
+    { date: '2022-07-14', recentre: true },
+    { date: '2022-10-14', recentre: true },
+    { date: '2025-01-24', slope: 1.0 },
+    { date: '2025-04-14', slope: 0.5 },
+    { date: '2026-04-14', slope: 1.0 },
+    { date: '2026-07-27', slope: 1.25 },
+  ] },
 };

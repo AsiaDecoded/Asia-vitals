@@ -80,3 +80,4 @@
 #l-emp-table td.er-sh { font-size: 0.6875rem; width: 1%; white-space: nowrap; }
 #l-emp-table th.er-v { white-space: normal; min-width: 5.8em; }
 #l-emp-table:not(.no-g) th.er-rng { width: 45%; }
+.er-k { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; font-size: 0.75rem; color: #495057; }

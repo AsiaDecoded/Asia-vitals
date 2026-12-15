@@ -532,3 +532,100 @@ dash.calc('cpi_ctab', {
       .on('mouseleave', () => { rule.attr('display', 'none'); dot.attr('display', 'none'); tip.style.display = 'none'; });
   });
 })();
+
+// Inflation & monetary policy tab, Chart 12: S$NEER and the MAS policy band (ESTIMATES, her request and approval
+// 15 Dec 2026). The daily S$NEER (dataset sg_neer, neer_d) is estimated from a 14-currency basket benchmarked to MAS's
+// published weekly index; the band is built here from settings.js 'c-neer' (MAS's decisions with assumed slopes, a
+// +/- width, and re-centrings at the estimated S$NEER of the day). Daily points, so drawn here like the FX chart.
+(() => {
+  const J = window.JG;
+  const INK = '#495057', RED = '#BD1B21', GREY = '#ADB5BD';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const dt = (s) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) || 1));
+  const dLabel = (s) => `${+s.slice(8, 10)} ${MON[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
+  const NEER = () => J.memo('sg_neer', (d) => {
+    const o = { d: [], w: [], wts: [], r2: null };
+    d.forEach((r) => {
+      const v = Number(r.value), s = r.series, date = String(r.date).slice(0, 10);
+      if (!isFinite(v)) return;
+      if (s === 'neer_d') o.d.push({ date, v });
+      else if (s === 'neer_w') o.w.push({ date, v });
+      else if (s.startsWith('w_')) o.wts.push([s.slice(2), v]);
+      else if (s === 'fit_r2') o.r2 = v;
+    });
+    o.d.sort((a, b) => (a.date < b.date ? -1 : 1)); o.wts.sort((a, b) => b[1] - a[1]);
+    return o;
+  });
+  // band on every day: the mid-point grows at the slope in force (compounded over calendar days), re-set on re-centring
+  function band(days) {
+    const dec = (J.setting('c-neer', 'decisions', []) || []).slice().sort((a, b) => (a.date < b.date ? -1 : 1));
+    const wid = +J.setting('c-neer', 'width', 2) / 100;
+    let mid = null, slope = 0, prev = null, i = 0;
+    return days.map((r) => {
+      const t = dt(r.date);
+      if (mid != null) mid *= (1 + slope / 100) ** ((t - prev) / (365 * 864e5));
+      while (i < dec.length && dec[i].date <= r.date) { if (dec[i].slope != null) slope = +dec[i].slope; if (dec[i].recentre) mid = r.v; i += 1; }
+      prev = t;
+      return { ...r, t, mid, hi: mid == null ? null : mid * (1 + wid), lo: mid == null ? null : mid * (1 - wid), slope };
+    });
+  }
+  J.drawing('c-neer-chart', (box) => {
+    const N = NEER();
+    if (!J.ready('c-neer', N)) return;
+    const rows = J.slice(band(N.d), 'c-neer');
+    // the latest estimated weights and fit, into the chart note
+    document.querySelectorAll('[data-c="neer-w"]').forEach((c) => {
+      const t = N.wts.length ? `${N.wts.map(([k, v]) => `${k} ${d3.format('.1f')(v)}`).join(', ')} (%; fit R\u00b2 ${N.r2})` : '';
+      if (c.textContent !== t) c.textContent = t;
+    });
+    box.replaceChildren();
+    if (!rows.length) return;
+    const W = box.clientWidth, H = J.H(box, 340), m = { t: 28, r: 18, b: 26, l: 40 };
+    if (W < 120) return;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'ad-chart').attr('role', 'img').attr('aria-label', 'Singapore dollar NEER and estimated MAS policy band, daily');
+    const vals = rows.flatMap((r) => [r.v, r.hi, r.lo]).filter((v) => v != null);
+    const y = d3.scaleLinear([d3.min(vals), d3.max(vals)], [H - m.b, m.t]).nice(6), ticks = y.ticks(6);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--ad-grid)');
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickPadding(8).tickFormat(d3.format(',.0f')));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', INK);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text('Index, 8 Jan 1999 = 100');
+    const x = d3.scaleUtc([rows[0].t, rows[rows.length - 1].t], [m.l, W - m.r]);
+    const y0 = rows[0].t.getUTCFullYear() + (rows[0].date.slice(5) <= '01-05' ? 0 : 1), y1 = rows[rows.length - 1].t.getUTCFullYear();
+    const pxYear = (W - m.l - m.r) / Math.max(1, (rows[rows.length - 1].t - rows[0].t) / (365.25 * 864e5));
+    const every = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
+    if (rows[0].date.slice(5) > '01-05') {
+      xa.append('line').attr('x1', m.l).attr('x2', m.l).attr('y2', 5).attr('stroke', INK);
+      xa.append('text').attr('x', m.l).attr('y', 17).attr('text-anchor', 'middle').text(`${MON[+rows[0].date.slice(5, 7) - 1]} ${rows[0].date.slice(2, 4)}`);
+    }
+    d3.range(y0, y1 + 1).forEach((yy) => {
+      const p = x(new Date(Date.UTC(yy, 0, 1))), major = (yy - y0) % every === 0 && !(rows[0].date.slice(5) > '01-05' && p - m.l < 40);
+      if (p < m.l - 0.5) return;
+      xa.append('line').attr('x1', p).attr('x2', p).attr('y2', major ? 5 : 2.5).attr('stroke', INK);
+      if (major) xa.append('text').attr('x', p).attr('y', 17).attr('text-anchor', 'middle').text(yy);
+    });
+    const ln = (k) => d3.line().defined((r) => r[k] != null).x((r) => x(r.t)).y((r) => y(r[k]));
+    // a re-centring breaks the band lines (a vertical step, as in the banks' charts)
+    [['hi', INK, 1.5], ['lo', INK, 1.5], ['mid', GREY, 1.5]].forEach(([k, c, w]) => svg.append('path').attr('d', ln(k)(rows)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', w));
+    svg.append('path').attr('d', ln('v')(rows)).attr('fill', 'none').attr('stroke', RED).attr('stroke-width', 1.5).attr('stroke-linejoin', 'round');
+    svg.selectAll('text').style('fill', INK).style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'Arial, var(--font-anthropic-sans), sans-serif');
+    const card = document.getElementById('c-neer'), tip = J.tip(card);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', INK).attr('stroke-dasharray', '3 3').attr('display', 'none');
+    const dot = svg.append('circle').attr('r', 2.5).attr('fill', RED).attr('display', 'none');
+    const bis = d3.bisector((r) => r.t).center, f2 = d3.format('.2f');
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const r = rows[bis(rows, x.invert(d3.pointer(ev)[0]))]; if (!r) return;
+        rule.attr('display', null).attr('x1', x(r.t)).attr('x2', x(r.t)); dot.attr('display', null).attr('cx', x(r.t)).attr('cy', y(r.v));
+        const lines = [[RED, 'S$NEER (estimated): ', f2(r.v)]];
+        if (r.mid != null) {
+          lines.push([GREY, 'Band mid-point: ', f2(r.mid)], [INK, 'Band: ', `${f2(r.lo)} to ${f2(r.hi)}`],
+            [null, 'Above mid-point: ', `${d3.format('+.2f')((r.v / r.mid - 1) * 100)}%`], [null, 'Slope assumed: ', `${r.slope}% a year`]);
+        }
+        const cr = card.getBoundingClientRect();
+        J.showTip(card, tip, dLabel(r.date), lines, ev.clientX - cr.left, ev.clientY - cr.top);
+      })
+      .on('mouseleave', () => { rule.attr('display', 'none'); dot.attr('display', 'none'); tip.style.display = 'none'; });
+  });
+})();
