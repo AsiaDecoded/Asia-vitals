@@ -419,7 +419,7 @@
     const h = HH(), m = MAC(); if (!J.ready('l-ret', h, m)) return;
     J.state.annual['l-ret'] = true;
     const s = (k, d = 1) => (h[k] || []).map((r) => ({ date: r.date, v: r.v / d }));
-    if ((J.state['l-retF'] || 'N') === 'I') {
+    if ((J.state['l-retF'] || 'I') === 'I') {
       J.chart('l-ret', { off: 'l-ret-I', unit: 'per 1,000 employees', a: true, aria: 'Singapore incidence of retrenchment by residential status, annual', series: [
         { key: 'tot', name: 'Overall', color: BLUE, rows: s('ret_tot_i') },
         { key: 'res', name: 'Residents', color: RED, rows: s('ret_res_i') },
