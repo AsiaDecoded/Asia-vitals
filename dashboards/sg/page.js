@@ -4,4 +4,72 @@
   const J = window.JG;
   // macro indicators table: rows are in index.html (data-k = indicator in sg_macro)
   J.drawing('m-macro-table', () => J.sparkTable('m-macro', 'sg_macro'));
+
+  // Fastest and slowest growing sectors (her request, 15 Dec 2026). Rows are in index.html: each sector twice, under
+  // "Fastest growing" (data-g="top") and "Slowest growing" (data-g="bottom"); this shows the ones the ranking picks
+  // (hidden is the only attribute it changes) and fills the empty cells. Calculated here: average annual real GVA
+  // growth from the base year (settings.js 'm-sector'), employment growth y/y, real wage growth (MOM's nominal total
+  // wage change deflated by the annual average CPI). Productivity growth is as published.
+  const NAVY = '#1A2564', RED = '#BD1B21', GREY = '#ADB5BD';
+  const SVG = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); return n; };
+  const fmt = (v) => { const t = (Math.round(v * 10) / 10).toFixed(1); return t === '-0.0' ? '0.0' : t; };
+  const LAB = () => J.memo('sg_labour', (d) => {            // {sector|part|measure: Map(year -> value)}
+    const o = {};
+    d.forEach((r) => { const v = J.num(r.value); if (v == null) return; const k = `${r.sector}|${r.part || ''}|${r.measure}`; (o[k] = o[k] || new Map()).set(+String(r.date).slice(0, 4), v); });
+    return o;
+  });
+  const CPIY = () => J.memo('sg_cpi', (d) => {             // annual average CPI, all items, y/y, full years only
+    const s = new Map(), n = new Map();
+    d.forEach((r) => { if (r.series !== 'all' || r.area !== 'national') return; const v = J.num(r.index); if (v == null) return; const y = +String(r.date).slice(0, 4); s.set(y, (s.get(y) || 0) + v); n.set(y, (n.get(y) || 0) + 1); });
+    const out = new Map();
+    s.forEach((v, y) => { if (n.get(y) === 12 && n.get(y - 1) === 12) out.set(y, (v / s.get(y - 1) - 1) * 100); });
+    return out;
+  });
+  function spark(host, pts, y0, y1) {
+    host.textContent = '';
+    if (!pts.length) { host.textContent = '—'; return; }
+    const W = 120, H = 26, P = 3, xs = (y) => P + ((y - y0) / Math.max(1, y1 - y0)) * (W - 2 * P);
+    const vals = pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (v) => H - P - ((v - lo) / ((hi - lo) || 1)) * (H - 2 * P);
+    const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img' });
+    svg.appendChild(mk('line', { x1: P, x2: W - P, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
+    svg.appendChild(mk('path', { d: pts.map((p, i) => `${i ? 'L' : 'M'}${xs(p.y).toFixed(1)},${ys(p.v).toFixed(1)}`).join(''), fill: 'none', stroke: NAVY, 'stroke-width': 1.4 }));
+    pts.forEach((p) => { const c = mk('circle', { cx: xs(p.y), cy: ys(p.v), r: 6, fill: 'transparent' }); const t = mk('title', {}); t.textContent = `${p.y}: ${fmt(p.v)}%`; c.appendChild(t); svg.appendChild(c); });
+    const l = pts[pts.length - 1];
+    svg.appendChild(mk('circle', { cx: xs(l.y), cy: ys(l.v), r: 2.4, fill: RED }));
+    const lab = document.createElement('span'); lab.className = 'sec-v'; lab.textContent = `${fmt(l.v)} (${l.y})`;
+    host.append(svg, lab);
+  }
+  J.drawing('m-sector-table', () => {
+    const L = LAB(), C = CPIY(), tbl = document.getElementById('m-sector-table');
+    if (!tbl || !L || L === 'bad' || !C || C === 'bad') return;
+    const base = +J.setting('m-sector', 'base', 2023), y0 = +J.setting('m-sector', 'start', 2015);
+    const nTop = +J.setting('m-sector', 'top', 2), nBot = +J.setting('m-sector', 'bottom', 3);
+    const get = (s, p, m) => L[`${s}|${p}|${m}`] || new Map();
+    const sectors = Array.from(new Set(Object.keys(L).map((k) => k.split('|')[0])));
+    const last = Math.max(...sectors.map((s) => Math.max(...get(s, '', 'gva_real').keys())));
+    const gva = {};
+    sectors.forEach((s) => { const g = get(s, '', 'gva_real'), a = g.get(base), b = g.get(last); if (a > 0 && b > 0 && last > base) gva[s] = (Math.pow(b / a, 1 / (last - base)) - 1) * 100; });
+    const ranked = Object.keys(gva).sort((a, b) => gva[b] - gva[a]);
+    const pick = { top: ranked.slice(0, nTop), bottom: ranked.slice(-nBot).reverse() };
+    const y1 = Math.max(last, ...sectors.map((s) => Math.max(...get(s, '', 'emp').keys())));
+    tbl.querySelectorAll('[data-c="gvaper"]').forEach((x) => { x.textContent = `${base}–${String(last).slice(2)}`; });
+    tbl.querySelectorAll('[data-c="span"]').forEach((x) => { x.textContent = `${y0}–${y1}`; });
+    const series = {
+      e: (s) => { const m = get(s, '', 'emp'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
+      p: (s) => { const m = get(s, '', 'prod_yoy'); return Array.from(m.keys()).sort().filter((y) => y >= y0).map((y) => ({ y, v: m.get(y) })); },
+      w: (s, part) => { const m = get(s, part || '', 'wage_nominal'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && C.has(y)).map((y) => ({ y, v: ((1 + m.get(y) / 100) / (1 + C.get(y) / 100) - 1) * 100 })); },
+    };
+    tbl.querySelectorAll('tr[data-k][data-g]').forEach((tr) => {
+      const s = tr.dataset.k, list = pick[tr.dataset.g] || [], on = list.includes(s);
+      tr.hidden = !on;
+      if (!on) return;
+      tr.querySelectorAll('[data-c]').forEach((c) => {
+        const k = c.dataset.c;
+        if (k === 'gva') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
+        else if (k === 'e' || k === 'p' || k === 'w') spark(c, series[k](s), y0, y1);
+        else if (k.startsWith('w:')) spark(c, series.w(s, k.slice(2)), y0, y1);
+      });
+    });
+  });
 })();

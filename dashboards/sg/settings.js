@@ -5,6 +5,7 @@
 window.JG_SETTINGS = {
   // GDP tab
   'g-scen': { start: '1996-01-01', base: 1996, horizon: 5, band: 1 },   // base: year indexed to 100; horizon: years ahead; band: ppt for the +/- lines
+  'm-sector': { base: 2023, start: 2015, top: 2, bottom: 3 },   // sector table: ranking base year, first sparkline year, rows shown
   'g-gdplv': { start: '1960-01-01' },
   'g-gdppc': { start: '1960-01-01', view: 'level' },
   'g-gdppc-cur': { view: 'sgd' },
