@@ -160,8 +160,8 @@
       return { last, band: prior.length >= 4 ? [d3.quantile(prior, 0.15), d3.quantile(prior, 0.85)] : null };
     };
     const rows = Array.from(tbl.querySelectorAll('tbody tr[data-k]')).map((tr) => ({
-      tr, lanes: sets.map((st) => ({ st, ...one(st.series(tr.dataset.k)) })),
-      name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() }));
+      tr, lanes: sets.map((st) => { const sk = st.shared && st.shared[tr.dataset.k]; return { st, shift: !!sk, ...one(st.series(sk || tr.dataset.k)) }; }),
+      name: ((tr.querySelector('.a-ind') || {}).innerText || tr.dataset.k).trim() }));
     const all = rows.flatMap((r) => r.lanes.flatMap((l) => (l.band || []).concat(l.last ? [l.last.v] : []))).concat([0]);
     // positions in % of the bar column, which takes whatever width the card leaves (so every column stays visible)
     const x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([2, 98]);
@@ -175,7 +175,7 @@
       box.setAttribute('role', 'img'); box.setAttribute('aria-label', `${r.name}, typical range and latest`);
       box.append(div(`position: absolute; left: ${x(0)}%; top: 0; bottom: 0; width: 1px; background: #495057;`));
       r.lanes.forEach((l, i) => {
-        const lane = div(`position: absolute; left: 0; right: 0; top: ${i * lh}px; height: ${lh}px;`);
+        const lane = div(`position: absolute; left: 0; right: 0; top: ${i * lh}px; height: ${lh}px;${l.shift ? ` transform: translateY(${(r.tr.getBoundingClientRect().height || 29) / 2}px); z-index: 1;` : ''}`);
         if (l.band) lane.append(div(`position: absolute; left: ${x(l.band[0])}%; width: max(1px, ${x(l.band[1]) - x(l.band[0])}%); top: ${inset}px; bottom: ${inset}px; background: ${GREY}; opacity: 0.55;`));
         if (l.last) lane.append(div(`position: absolute; left: ${x(l.last.v)}%; top: 50%; width: ${ds}px; height: ${ds}px; margin: ${-ds / 2}px 0 0 ${-ds / 2}px; border-radius: 50%; background: ${l.st.color || BLUE}; box-shadow: 0 0 0 1.2px #fff;`));
         if (l.last || l.band) {
@@ -209,6 +209,14 @@
     if (v !== 'r') sets.push({ series: qs('emp_chg_q'), what: 'employment change', color: BLUE });
     if (v !== 'e') sets.push({ series: qs('ret_q'), what: 'retrenchments', color: RED });
     rangeChart('l-emp', 'l-emp-table', sets, qlab, fk);
+    // average yearly change over 2023-25: the sum of the twelve published quarterly changes / 3, '000 (calculated; her
+    // request 15 Dec 2026)
+    document.querySelectorAll('#l-emp-table tbody tr[data-k]').forEach((tr) => {
+      const c = tr.querySelector('[data-c="avg"]'); if (!c) return;
+      const q = Array.from((L[`${tr.dataset.k}||emp_chg_q`] || new Map()).entries()).filter(([d]) => d >= '2023' && d < '2026');
+      const t = q.length === 12 ? fk(d3.sum(q, ([, v]) => v) / 3000) : '';
+      if (c.textContent !== t) c.textContent = t;
+    });
   });
   { const el = document.getElementById('l-emp-view');
     if (el) { el.value = J.state['l-empS'] || 'b'; el.addEventListener('change', () => { J.state['l-empS'] = el.value; dash.draw('l-emp-table'); }); } }
@@ -216,7 +224,18 @@
   // published), annual, and the latest median monthly income
   J.drawing('l-wage-table', () => {
     const L = LAB(); if (!L || L === 'bad') return;
-    rangeChart('l-wage', 'l-wage-table', [{ series: (k) => Array.from((L[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ d: `${y}-01`, v })), what: 'nominal wage growth', color: BLUE }], (d) => d.slice(0, 4), fp);
+    // series view (her request 15 Dec 2026): nominal wage (MOM, ex employer CPF), real wage (MOM StatShare: total only,
+    // MOM publishes no real wage change by industry), productivity
+    // (SingStat M015771) growth, or the latest median monthly income, all as published
+    const v = J.state['l-wageV'] || 'n', card = document.getElementById('l-wage'), tb = document.getElementById('l-wage-table');
+    card.querySelectorAll('[data-v]').forEach((el) => { const h = !el.dataset.v.includes(v); if (el.hidden !== h) el.hidden = h; });
+    if (tb && tb.classList.contains('v-m') !== (v === 'm')) tb.classList.toggle('v-m', v === 'm');
+    const ys = (m, map) => (k) => Array.from((L[`${(map && map[k]) || k}||${m}`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, x]) => ({ d: `${y}-01`, v: x }));
+    // productivity: SingStat has wholesale & retail and accommodation & food services as one sector each, shown on the
+    // line between their two rows; the parts of other services are SingStat's csp_ rows
+    const set = { n: { series: ys('wage_x'), what: 'nominal wage growth' }, r: { series: (k) => (k === 'tot' ? ys('wage_real')(k) : []), what: 'real wage growth' },
+      p: { series: ys('prod_yoy', { pad: 'csp_pad', hss: 'csp_hss', aer: 'csp_aer', oth: 'csp_oth' }), what: 'productivity growth', shared: { wt: 'wr', acc: 'af' } } }[v];
+    if (set) rangeChart('l-wage', 'l-wage-table', [{ ...set, color: BLUE }], (d) => d.slice(0, 4), fp);
     // median monthly income incl. employer CPF, latest year (MOM mrsd_50, as published); blank where MOM has no median
     const MIK = { pad: 'csp|pubedu', hss: 'csp|health', aer: 'csp|arts', oth: 'csp|other' };   // parts of other services: MOM's medians (pubedu = public administration and education combined)
     const tbl = document.getElementById('l-wage-table'), med = (k) => L[MIK[k] ? `${MIK[k]}|median_income` : `${k}||median_income`] || new Map();
@@ -238,6 +257,19 @@
   });
 
 
+
+  { const el = document.getElementById('l-wage-view');
+    if (el) { el.value = J.state['l-wageV'] || 'n'; el.addEventListener('change', () => { J.state['l-wageV'] = el.value; dash.draw('l-wage-table'); }); } }
+  // Services rows collapse under their header row (her request 15 Dec 2026)
+  ['l-emp-table', 'l-wage-table'].forEach((id) => {
+    const tbl = document.getElementById(id); if (!tbl) return;
+    tbl.addEventListener('click', (e) => {
+      const b = e.target.closest('.er-tog'); if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      tbl.querySelectorAll('tbody tr.er-c').forEach((tr) => { if (tr.hidden !== !open) tr.hidden = !open; });
+    });
+  });
 
   // ---- Labour tab charts 1, 2, 4-8 (her requests and choices, 15 Dec 2026) ----
   const BLUE = '#0C84FF', YELLOW = '#FFC000', GREEN = '#92D050';
@@ -427,11 +459,34 @@
   // Chart 3: MOM's quarterly change in total employment ('000, M183891) and retrenchments ('000, M183911 via sg_macro),
   // both as published (her request 15 Dec 2026)
   const MAC = () => memo('sg_macro', 'ret', (d) => d.filter((r) => r.indicator === 'layoffs').map((r) => ({ date: String(r.date).slice(0, 10), v: J.num(r.value) })).filter((r) => r.v != null).sort((a, b) => (a.date < b.date ? -1 : 1)));
+  // Quarterly/annual toggle (her request 15 Dec 2026). Annual: MOM's employment change (M183901) as published, and
+  // retrenchments as the sum of the year's published quarters (calculated); the current year to date is the sum of its
+  // published quarters (calculated).
+  J.seg('l-er', 'l-erF');
   J.drawing('l-er-chart', () => {
     const L = LAB(), m = MAC(); if (!J.ready('l-er', L && L !== 'bad' ? L : null, m)) return;
-    const emp = Array.from((L['tot||emp_chg_q'] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ date: `${d}-01`, v: v / 1000 }));
-    J.chart('l-er', { off: 'l-er-Q', unit: "'000", unitR: "'000", zero: true, q: true, aria: 'Singapore employment change and retrenchments, quarterly', series: [
-      { key: 'emp', name: 'Employment change', color: YELLOW, bar: true, suf: 'k', rows: emp },
-      { key: 'ret', name: 'Retrenchments (RHS)', color: RED, right: true, top: true, suf: 'k', rows: m.map((r) => ({ date: r.date, v: r.v / 1000 })) }] });
+    const qrows = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ date: `${d}-01`, v: v / 1000 }));
+    const An = (J.state['l-erF'] || 'Q') === 'A';
+    J.state.annual['l-er'] = An;
+    if (!An) {
+      J.chart('l-er', { off: 'l-er-Q', unit: "'000", unitR: "'000", zero: true, q: true, aria: 'Singapore employment change and retrenchments, quarterly', series: [
+        { key: 'emp', name: 'Employment change', color: YELLOW, bar: true, suf: 'k', rows: qrows('tot||emp_chg_q') },
+        { key: 'ret', name: 'Retrenchments (RHS)', color: RED, right: true, top: true, suf: 'k', rows: m.map((r) => ({ date: r.date, v: r.v / 1000 })) }] });
+      return;
+    }
+    const ann = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v: v / 1000 }));
+    // retrenchments in a year: the sum of its four published quarters (calculated; MOM's annual table has no total)
+    const qsum = (q) => Array.from(d3.group(q, (r) => r.date.slice(0, 4))).filter(([, a]) => a.length === 4).map(([y, a]) => ({ date: `${y}-01-01`, v: d3.sum(a, (r) => r.v) })).sort((a, b) => (a.date < b.date ? -1 : 1));
+    // year to date: the latest year's quarters summed, when the year has no annual figure yet
+    const ytd = (rows, q) => {
+      if (!q.length) return rows;
+      const last = q[q.length - 1].date, Y = +last.slice(0, 4), n = (+last.slice(5, 7) + 2) / 3;
+      if (rows.some((r) => +r.date.slice(0, 4) === Y)) return rows;
+      const qs = q.filter((r) => +r.date.slice(0, 4) === Y);
+      return qs.length === n ? rows.concat([{ date: `${Y}-01-01`, v: d3.sum(qs, (r) => r.v), h: true, t: `Jan–${MONQ[n - 1]} ${Y}` }]) : rows;
+    };
+    J.chart('l-er', { off: 'l-er-A', unit: "'000", unitR: "'000", zero: true, a: true, aria: 'Singapore employment change and retrenchments, annual', series: [
+      { key: 'emp', name: 'Employment change', color: YELLOW, bar: true, suf: 'k', rows: ytd(ann('tot||emp_chg'), qrows('tot||emp_chg_q')) },
+      { key: 'ret', name: 'Retrenchments (RHS)', color: RED, right: true, top: true, suf: 'k', rows: ytd(qsum(m.map((r) => ({ date: r.date, v: r.v / 1000 }))), m.map((r) => ({ date: r.date, v: r.v / 1000 }))) }] });
   });
 })();
