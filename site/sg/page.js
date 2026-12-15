@@ -439,32 +439,6 @@
       { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: prod },
       { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') }] });
   });
-  // Chart 14: unit labour cost, y/y of SingStat's index (M183741 quarterly, M183761 annual; calculated), moved out of
-  // chart 7 (her decision 15 Dec 2026); year to date from the quarterly index (calculated)
-  J.seg('l-ulc', 'l-ulcF');
-  J.drawing('l-ulc-chart', () => {
-    const h = HH(); if (!J.ready('l-ulc', h)) return;
-    { const lg = document.getElementById('l-ulc-lg'); if (lg && !lg.hidden) lg.hidden = true; }
-    const An = (J.state['l-ulcF'] || 'Q') === 'A';
-    J.state.annual['l-ulc'] = An;
-    const yoy = (rows) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
-    if (!An) {
-      J.chart('l-ulc', { off: 'l-ulc-Q', unit: '% y/y', zero: true, q: true, aria: 'Singapore unit labour cost growth, quarterly', series: [
-        { key: 'ulc', name: 'Unit labour cost', color: BLUE, suf: '%', rows: yoy(h.ulc_q || []) }] });
-      return;
-    }
-    const ulc = yoy(h.ulc_a || []), q = h.ulc_q || [];
-    if (q.length) {
-      const last = q[q.length - 1].date, Y = +last.slice(0, 4), n = (+last.slice(5, 7) + 2) / 3;
-      if (n < 4 && !ulc.some((r) => +r.date.slice(0, 4) === Y)) {
-        const m = new Map(q.map((r) => [r.date, r.v])), qs = (yr) => [1, 2, 3, 4].slice(0, n).map((i) => m.get(`${yr}-${String(3 * i - 2).padStart(2, '0')}-01`));
-        const a = qs(Y), b = qs(Y - 1);
-        if (!a.concat(b).some((v) => v == null)) ulc.push({ date: `${Y}-01-01`, v: (d3.sum(a) / d3.sum(b) - 1) * 100, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` });
-      }
-    }
-    J.chart('l-ulc', { off: 'l-ulc-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore unit labour cost growth, annual', series: [
-      { key: 'ulc', name: 'Unit labour cost', color: BLUE, suf: '%', rows: ulc }] });
-  });
   // Chart 2: job vacancy to unemployed person ratio, SA, end of quarter, as published (MOM mrsd_36)
   J.drawing('l-vu-chart', () => {
     const h = HH(); if (!J.ready('l-vu', h)) return;

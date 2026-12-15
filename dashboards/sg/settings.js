@@ -15,7 +15,6 @@ window.JG_SETTINGS = {
   'l-inc': { start: '2015-01-01', view: 'L' },
   'l-tr': { start: '2003-01-01' },
   'l-hdebt': { start: '2000-01-01' },
-  'l-ulc': { start: '1992-01-01', view: 'Q' },
   'l-sav': { start: '2000-01-01' },
   'l-cred': { start: '2000-01-01' },
   'm-sector': { base: 2023, start: 2015 },   // Labour sector table: ranking base year, first sparkline year
