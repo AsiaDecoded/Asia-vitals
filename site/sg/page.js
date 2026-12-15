@@ -2,6 +2,20 @@
 // from dashboards/_shared/ and must not be edited here. Other tabs: gdp.js, cpi.js (inflation and financial).
 (() => {
   const J = window.JG;
+  // sticky title and tabs (her request, 15 Dec 2026): give the bar the page's own background, which the viewer sets on
+  // <body> (light or dark), so content scrolling under it is hidden; only the style attribute changes
+  const bar = document.querySelector('.sg-sticky');
+  const paint = () => {
+    if (!bar) return;
+    let e = bar.parentElement, bg = '';
+    while (e) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) { bg = c; break; } e = e.parentElement; }
+    bar.style.background = bg || '';
+  };
+  paint();
+  window.addEventListener('load', paint);
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+
   // macro indicators table: rows are in index.html (data-k = indicator in sg_macro)
   J.drawing('m-macro-table', () => J.sparkTable('m-macro', 'sg_macro'));
 

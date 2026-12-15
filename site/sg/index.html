@@ -85,9 +85,13 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 #m-sector-table .sec-pl { font-size: 0.6875rem; color: var(--color-fg-muted); white-space: nowrap; }
 #m-sector-table tr.sec-grp td { font-weight: 700; font-variant: small-caps; letter-spacing: 0.03em; color: #1A2564; padding-top: 10px; border-bottom: 1px solid #ADB5BD; }
 #m-sector-table tr[hidden] { display: none; }
+/* page title and tabs stay at the top while the page scrolls (her request, 15 Dec 2026) */
+.sg-sticky { position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; gap: var(--cds-gap-lg); background: var(--color-bg); box-shadow: 0 1px 0 var(--color-border-line); }
+.sg-sticky .jg-tabs { margin-bottom: 0; background: inherit; }
 </style>
 
 <div class="jg">
+  <div class="sg-sticky">
   <header class="jg-head" id="top">
     <h1>Singapore</h1>
   </header>
@@ -100,6 +104,7 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
   </nav>
+  </div>
 
   <section class="jg-page" id="momentum" role="tabpanel">
     <div class="jg-grid">
