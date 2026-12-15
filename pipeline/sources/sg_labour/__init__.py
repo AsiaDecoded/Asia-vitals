@@ -7,7 +7,8 @@ Downloaded here:
   SingStat Table Builder M015771: changes in value added per worker in chained (2015) dollars, by industry, annual, %.
   SingStat Table Builder M182841: employment (persons) by sector, as at year-end, annual, '000 (Ministry of Manpower).
   SingStat Table Builder M183901: changes in employment by sector, annual, persons (MOM): parts of community, social &
-    personal services only (SUBS).
+    personal services (SUBS) and the contribution chart's sectors (EMPC).
+  SingStat Table Builder M183891: the same, quarterly (measure emp_chg_q, date = first month of the quarter), EMPC sectors.
   data.gov.sg d_e5848828d6a14d35a8b7eea7e15a149e: total wage (nominal) changes by industry, annual, % (MOM Survey on
     Annual Wage Changes: private establishments with at least 10 employees, full-time resident employees in
     continuous employment); a year not yet on data.gov.sg is taken from MOM's Report on Wage Practices (REPORT below).
@@ -16,7 +17,7 @@ Downloaded here:
 
 Kept in this folder: median_income.csv, MOM's median income by industry (see update()).
 
-Output data/sg/labour/sg_labour.csv: date (YYYY-01-01), sector, part, measure (gva_real, prod_yoy, emp, emp_chg, wage_nominal, median_income),
+Output data/sg/labour/sg_labour.csv: date (YYYY-01-01), sector, part, measure (gva_real, prod_yoy, emp, emp_chg, emp_chg_q, wage_nominal, median_income),
 value. Sectors: mfg, con, wr, ts, af, ic, fi, re, prof, adm, csp (community, social & personal services =
 other services industries in the national accounts).
 """
@@ -54,6 +55,9 @@ SECTORS = {
     "tot": ("gross value added at basic prices", "total (based on gdp in chained (2015) dollars)", None),
 }
 EMP_PARTS = ("manufacturing", "construction", "services", "others")
+# sectors in the employment contribution chart (her choice 15 Dec 2026: top three, manufacturing, rest = total less these)
+EMPC = {"tot": "total changes in employment", "mfg": "manufacturing", "con": "construction",
+        "adm": "administrative & support services", "csp": "other services industries"}
 # parts of community, social & personal services (her request, 15 Dec 2026): GVA and productivity as published; MOM
 # publishes employment changes for them, not levels (M183901, persons, annual, as published: measure emp_chg)
 SUBS = {
@@ -130,6 +134,25 @@ def update(**_):
                 errors.append(f"{k}: no row '{txt}' for {meas}")
                 continue
             rows += [{"date": f"{y}-01-01", "sector": k, "part": "", "measure": meas, "value": v} for y, v in sorted(d.items())]
+    # employment change by sector for the contribution chart (her request, 15 Dec 2026): annual M183901 and quarterly
+    # M183891, persons, as published (industry rows from 2017)
+    q = {_norm(r["rowText"]): r["columns"] for r in singstat.table("M183891")["rows"]}
+    for k, txt in EMPC.items():
+        d = ec.get(txt)
+        if not d:
+            errors.append(f"{k}: no row '{txt}' in M183901")
+        else:
+            rows += [{"date": f"{y}-01-01", "sector": k, "part": "", "measure": "emp_chg", "value": v} for y, v in sorted(d.items())]
+        cols = q.get(txt)
+        if not cols:
+            errors.append(f"{k}: no row '{txt}' in M183891")
+            continue
+        for key, v in cols.items():
+            try:
+                y, n, v = int(key[:4]), int(key.split()[1][0]), float(str(v).replace(",", ""))
+            except (TypeError, ValueError, IndexError):
+                continue
+            rows.append({"date": f"{y}-{3 * n - 2:02d}-01", "sector": k, "part": "", "measure": "emp_chg_q", "value": v})
     for k, txt in SUBS.items():
         for meas, src in (("gva_real", g), ("prod_yoy", p), ("emp_chg", ec)):
             d = src.get(txt)
@@ -185,8 +208,9 @@ def update(**_):
         w = csv.DictWriter(f, fieldnames=["date", "sector", "part", "measure", "value"], lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    code = "L" + "-".join(ly[m] for m in ("gva_real", "emp", "wage_nominal"))
+    lq = max(r["date"] for r in rows if r["measure"] == "emp_chg_q")
+    code = "L" + "-".join(ly[m] for m in ("gva_real", "emp", "wage_nominal")) + f"-Q{lq[:4]}{(int(lq[5:7]) + 2) // 3}"
     label = f"GVA and employment to {ly['gva_real']}, productivity to {ly['prod_yoy']}, wage change to {ly['wage_nominal']}"
-    write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841; MOM via data.gov.sg"},
+    write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841, M183901, M183891; MOM via data.gov.sg"},
                   warnings, len(rows), {"fingerprint": stamp})
     return {"updated": True, "code": code, "summary": f"{label}: {len(rows)} rows"}
