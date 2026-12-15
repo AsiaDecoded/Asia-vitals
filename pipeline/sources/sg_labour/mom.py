@@ -24,6 +24,8 @@ import urllib.request
 PAGE = "https://stats.mom.gov.sg/publications/statistical-tables-income/"
 PAGE_JV = "https://stats.mom.gov.sg/publications/statistical-tables-job-vacancy/"
 PAGE_HRS = "https://stats.mom.gov.sg/publications/statistical-tables-hours-worked/"
+PAGE_UR = "https://stats.mom.gov.sg/publications/statistical-tables-unemployment/"
+PAGE_LFR = "https://stats.mom.gov.sg/Pages/Labour-Force-In-Singapore-{year}.aspx"
 STATSHARE = "https://eservices.mom.gov.sg/statshare/api/public/charts/wage-change-and-bonus-quantum"
 UA = {"User-Agent": "Mozilla/5.0 (asia-vitals data pipeline; github.com/AsiaDecoded)"}
 
@@ -63,7 +65,7 @@ def links(page=PAGE):
     """{file name: url} of the xlsx files on a MOM statistical tables page (default: income)."""
     html = _get(page).decode("utf-8", "replace")
     out = {}
-    for m in re.finditer(r'https://isomer-user-content\.by\.gov\.sg/[^"\'\s<>]+?/([A-Za-z0-9_]+\.xlsx)', html):
+    for m in re.finditer(r'https://isomer-user-content\.by\.gov\.sg/[^"\'\s<>]+?/([A-Za-z0-9_]+\.(?:xlsx|csv))', html):
         out.setdefault(m.group(1), m.group(0))
     return out
 

@@ -154,6 +154,31 @@ def update(**_):
         rows += [{"date": d, "series": "hours", "value": v} for d, v in sorted(ph.items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM paid hours not read: {e!r}")
+    # TEMPORARY layout dump (16 Dec 2026): long-term unemployment and under-employment tables
+    try:
+        from sources.sg_labour import mom
+        ul = mom.links(mom.PAGE_UR)
+        print("UR page files:", sorted(ul))
+        for k in ("mrsd_31_Res_LTU.xlsx", "mrsd_41_Annual_avg_res_LTU_rate.xlsx"):
+            if k in ul:
+                print("=== DUMP", k); print(mom._unused_dump(mom._get(ul[k]), 60))
+        for y in (2025, 2024):
+            try:
+                ll = mom.links(mom.PAGE_LFR.format(year=y))
+            except Exception as e:  # noqa: BLE001
+                print("LFR", y, e); continue
+            print("LFR", y, sorted(ll))
+            ke = next((k for k in ll if "SectionE" in k), None)
+            if ke:
+                wb = mom._book(mom._get(ll[ke]))
+                for ws in wb.worksheets:
+                    print("== sheet", ws.title)
+                    for i, row in enumerate(ws.iter_rows(values_only=True)):
+                        if i >= 45: break
+                        if any(x is not None for x in row): print(repr(list(row)[:16]))
+                break
+    except Exception as e:  # noqa: BLE001
+        print("dump failed", repr(e))
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
     if errors:
         raise CheckFailed(errors)
