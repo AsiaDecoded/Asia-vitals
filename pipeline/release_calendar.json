@@ -86,7 +86,7 @@
    {"ref": "2026-12", "date": "2027-01-28", "from": "2027-01-28", "to": "2027-02-02", "status": "expected"},
    {"ref": "2027-01", "date": "2027-03-01", "from": "2027-02-26", "to": "2027-03-05", "status": "expected", "note": "28 Feb is a Sunday"},
    {"ref": "2027-02", "date": "2027-03-29", "from": "2027-03-26", "to": "2027-04-02", "status": "expected", "note": "28 Mar is a Sunday"}]},
-  "sg_cpi": {"label": "Singapore CPI", "sources": ["sg_cpi_singstat", "sg_macro"], "time_sgt": "13:00", "dates": [
+  "sg_cpi": {"label": "Singapore CPI", "sources": ["sg_cpi_singstat", "sg_macro", "sg_hh"], "time_sgt": "13:00", "dates": [
    {"ref": "2026-10", "date": "2026-11-23", "from": "2026-11-23", "to": "2026-11-27", "status": "expected"},
    {"ref": "2026-11", "date": "2026-12-23", "from": "2026-12-23", "to": "2026-12-29", "status": "expected"},
    {"ref": "2026-12", "date": "2027-01-25", "from": "2027-01-22", "to": "2027-01-28", "status": "expected"},
@@ -95,7 +95,7 @@
   "sg_cpi_hh": {"label": "Singapore CPI by household income group (half-yearly)", "sources": ["sg_cpi_hh_singstat"], "time_sgt": "13:00", "dates": [
    {"ref": "2026-H2", "date": "2027-01-25", "from": "2027-01-22", "to": "2027-02-01", "status": "expected"},
    {"ref": "2027-H1", "date": "2027-07-23", "from": "2027-07-22", "to": "2027-07-30", "status": "expected"}]},
-  "sg_gdp": {"label": "Singapore GDP (advance estimate by the 14th, full release with the balance of payments by the 25th) and the macro table", "sources": ["sg_gdp_singstat", "sg_macro", "sg_labour"], "time_sgt": "08:00", "dates": [
+  "sg_gdp": {"label": "Singapore GDP (advance estimate by the 14th, full release with the balance of payments by the 25th) and the macro table", "sources": ["sg_gdp_singstat", "sg_macro", "sg_labour", "sg_hh"], "time_sgt": "08:00", "dates": [
    {"ref": "2026-Q4 advance", "date": "2027-01-02", "from": "2027-01-02", "to": "2027-01-14", "status": "expected"},
    {"ref": "2026-Q4 full", "date": "2027-02-13", "from": "2027-02-13", "to": "2027-02-25", "status": "expected"},
    {"ref": "2027-Q1 advance", "date": "2027-04-01", "from": "2027-04-01", "to": "2027-04-14", "status": "expected"},

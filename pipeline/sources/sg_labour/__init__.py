@@ -8,7 +8,8 @@ Downloaded here:
   SingStat Table Builder M182841: employment (persons) by sector, as at year-end, annual, '000 (Ministry of Manpower).
   SingStat Table Builder M183901: changes in employment by sector, annual, persons (MOM): parts of community, social &
     personal services (SUBS) and the contribution chart's sectors (EMPC).
-  SingStat Table Builder M183891: the same, quarterly (measure emp_chg_q, date = first month of the quarter), EMPC sectors.
+  SingStat Table Builder M016011: compensation of employees by industry, current prices, annual, S$ million (measure coe).
+  SingStat Table Builder M183891: the same as M183901, quarterly (measure emp_chg_q, date = first month of the quarter), EMPC sectors.
   data.gov.sg d_e5848828d6a14d35a8b7eea7e15a149e: total wage (nominal) changes by industry, annual, % (MOM Survey on
     Annual Wage Changes: private establishments with at least 10 employees, full-time resident employees in
     continuous employment); a year not yet on data.gov.sg is taken from MOM's Report on Wage Practices (REPORT below).
@@ -58,6 +59,13 @@ EMP_PARTS = ("manufacturing", "construction", "services", "others")
 # sectors in the employment contribution chart (her choice 15 Dec 2026: top three, manufacturing, rest = total less these)
 EMPC = {"tot": "total changes in employment", "mfg": "manufacturing", "con": "construction",
         "adm": "administrative & support services", "csp": "other services industries"}
+# compensation of employees rows (M016011) by (sector, part); wage parts as MOM splits them
+COE = {("tot", ""): "total", ("mfg", ""): "manufacturing", ("con", ""): "construction",
+       ("wr", "wholesale"): "wholesale trade", ("wr", "retail"): "retail trade", ("ts", ""): "transportation & storage",
+       ("af", "accommodation"): "accommodation", ("af", "fnb"): "food & beverage services",
+       ("ic", ""): "information & communications", ("fi", ""): "finance & insurance", ("re", ""): "real estate",
+       ("prof", ""): "professional services", ("adm", ""): "administrative & support services",
+       ("csp", ""): "other services industries"}
 # parts of community, social & personal services (her request, 15 Dec 2026): GVA and productivity as published; MOM
 # publishes employment changes for them, not levels (M183901, persons, annual, as published: measure emp_chg)
 SUBS = {
@@ -154,6 +162,15 @@ def update(**_):
             except (TypeError, ValueError, IndexError):
                 continue
             rows.append({"date": f"{y}-{3 * n - 2:02d}-01", "sector": k, "part": "", "measure": "emp_chg_q", "value": v})
+    # compensation of employees by industry, current prices, annual, S$ million (M016011), as published: the weights for
+    # the contribution to real wage growth chart (her choice 15 Dec 2026: wage-bill shares)
+    coe = _annual(singstat.table("M016011"), "M016011")
+    for (k, part), txt in COE.items():
+        d = coe.get(txt)
+        if not d:
+            errors.append(f"{k} {part}: no row '{txt}' in M016011")
+            continue
+        rows += [{"date": f"{y}-01-01", "sector": k, "part": part, "measure": "coe", "value": v} for y, v in sorted(d.items())]
     for k, txt in SUBS.items():
         for meas, src in (("gva_real", g), ("prod_yoy", p), ("emp_chg", ec)):
             d = src.get(txt)
@@ -212,6 +229,6 @@ def update(**_):
     lq = max(r["date"] for r in rows if r["measure"] == "emp_chg_q")
     code = "L" + "-".join(ly[m] for m in ("gva_real", "emp", "wage_nominal")) + f"-Q{lq[:4]}{(int(lq[5:7]) + 2) // 3}"
     label = f"GVA and employment to {ly['gva_real']}, productivity to {ly['prod_yoy']}, wage change to {ly['wage_nominal']}"
-    write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841, M183901, M183891; MOM via data.gov.sg"},
+    write_release(OUT, {"code": code, "label": label, "table": "SingStat M015721, M015771, M182841, M183901, M183891, M016011; MOM via data.gov.sg"},
                   warnings, len(rows), {"fingerprint": stamp})
     return {"updated": True, "code": code, "summary": f"{label}: {len(rows)} rows"}

@@ -1,0 +1,95 @@
+"""Singapore labour market and household charts (Labour tab, asked for 15 Dec 2026): unemployment, average earnings,
+household market income, personal saving and household borrowing, as published.
+
+Downloaded here (SingStat Table Builder):
+  M182342 unemployment rate, end of quarter, seasonally adjusted: total, resident, citizen (%).
+  M182941 average monthly nominal earnings per employee, overall economy, annual (S$; MOM, from CPF data).
+  M182581 change in average monthly nominal earnings per employee on a year earlier, annual (%).
+  M810871 key indicators on household market income among resident households, annual: median monthly household
+    market income (S$) and its real change (%).
+  M016082 personal disposable income at current prices, quarterly, seasonally adjusted: personal disposable income
+    and personal saving (S$ million), personal saving rate (%).
+  M700981 household sector balance sheet, end of quarter (S$ million): liabilities, mortgage loans, personal loans
+    (motor vehicle, credit/charge cards, others).
+  17920 average annual government transfers per household member among resident households by type of dwelling
+    (S$; Key Household Income Trends), added once its layout is checked.
+
+Output data/sg/hh/sg_hh.csv: date (first month of the period; YYYY-01-01 for annual), series, value.
+"""
+import csv
+import hashlib
+import json
+
+from core import singstat
+from core.common import DATA, CheckFailed, read_json, write_release
+
+NAME = "sg_hh"
+DESCRIPTION = "Singapore unemployment, earnings, household income, saving and borrowing"
+OUT = DATA / "sg" / "hh"
+
+# series key: (table, row text, lower case, exact)
+SERIES = {
+    "ur_tot": ("M182342", "total unemployment rate, (sa)"),
+    "ur_res": ("M182342", "resident unemployment rate, (sa)"),
+    "ur_cit": ("M182342", "citizen unemployment rate, (sa)"),
+    "earn": ("M182941", "overall economy"),
+    "earn_yoy": ("M182581", "overall economy"),
+    "inc_med": ("M810871", "median monthly household market income"),
+    "inc_med_real": ("M810871", "real change in median monthly household market income"),
+    "pdi": ("M016082", "personal disposable income (nominal)"),
+    "saving": ("M016082", "personal saving"),
+    "saving_rate": ("M016082", "personal saving rate"),
+    "liab": ("M700981", "liabilities"),
+    "mortgage": ("M700981", "mortgage loans"),
+    "personal": ("M700981", "personal loans"),
+}
+
+
+def _norm(t):
+    return " ".join((t or "").lower().split())
+
+
+def _date(key):
+    k = str(key).strip()
+    if len(k) == 4 and k.isdigit():
+        return f"{k}-01-01"
+    y, q = k.split()
+    return f"{int(y)}-{3 * int(q[0]) - 2:02d}-01"
+
+
+def update(**_):
+    OUT.mkdir(parents=True, exist_ok=True)
+    state = read_json(OUT / "release.json", {}) or {}
+    tables = {t: {} for t in {t for t, _ in SERIES.values()}}
+    for t in tables:
+        for r in singstat.table(t)["rows"]:
+            tables[t].setdefault(_norm(r["rowText"]), r["columns"])
+    rows, errors = [], []
+    for k, (t, txt) in SERIES.items():
+        cols = tables[t].get(txt)
+        if not cols:
+            errors.append(f"{k}: no row '{txt}' in {t}")
+            continue
+        for c in cols:
+            try:
+                v = float(str(c.get("value")).replace(",", ""))
+                rows.append({"date": _date(c.get("key")), "series": k, "value": v})
+            except (TypeError, ValueError, IndexError):
+                continue
+    if errors:
+        raise CheckFailed(errors)
+    rows.sort(key=lambda r: (r["series"], r["date"]))
+    stamp = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()[:16]
+    if stamp == state.get("fingerprint"):
+        return {"updated": False, "code": state.get("code"), "summary": f"no change ({state.get('label')})"}
+    last = {k: max(r["date"] for r in rows if r["series"] == k) for k in ("ur_tot", "inc_med", "saving_rate", "liab")}
+    with open(OUT / "sg_hh.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["date", "series", "value"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    code = "H" + "-".join(last[k][:7] for k in ("ur_tot", "saving_rate", "liab")) + "-" + last["inc_med"][:4]
+    label = (f"unemployment to {last['ur_tot'][:7]}, saving rate to {last['saving_rate'][:7]}, household balance sheet to "
+             f"{last['liab'][:7]}, household income to {last['inc_med'][:4]}")
+    write_release(OUT, {"code": code, "label": label, "table": "SingStat " + ", ".join(sorted(tables))}, [], len(rows),
+                  {"fingerprint": stamp})
+    return {"updated": True, "code": code, "summary": f"{label}: {len(rows)} rows"}
