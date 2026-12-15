@@ -438,7 +438,7 @@
     J.chart('l-ret', { off: 'l-ret-N', unit: "'000", zero: true, a: true, aria: 'Singapore retrenchments by residential status, annual', series: [
       { key: 'res', name: 'Residents', color: BLUE, bar: true, suf: 'k', rows: s('ret_res_n', 1000) },
       { key: 'nres', name: 'Non-residents', color: GREEN, bar: true, suf: 'k', rows: s('ret_nres_n', 1000) },
-      { key: 'tot', name: 'Retrenchments', color: GREY, bar: true, suf: 'k', rows: ann.filter((r) => plain || !split.has(r.date)) }] });
+      { key: 'tot', name: 'Retrenchments', color: RED, bar: true, suf: 'k', rows: ann.filter((r) => plain || !split.has(r.date)) }] });
   });
 
   J.seg('l-er', 'l-erF');
