@@ -14,6 +14,8 @@ Downloaded here (SingStat Table Builder):
   17920 average annual government transfers per household member among resident households by type of dwelling
     (S$ a year; Key Household Income Trends; rows are years, columns dwelling types): series tr_<dwelling>.
 
+Kept here: TRANSFER_TYPES, transfers per household member by type (Key Household Income Trends 2025, Chart 7).
+
 Output data/sg/hh/sg_hh.csv: date (first month of the period; YYYY-01-01 for annual), series, value.
 """
 import csv
@@ -83,6 +85,16 @@ def _transfers(errors):
     return out
 
 
+# Government transfers per household member by type, S$ a year (her request, 15 Dec 2026): SingStat publishes the
+# split only in Key Household Income Trends 2025 (Occasional Paper, Chart 7; pp-s32), for 2024 and 2025, not in Table
+# Builder. Typed in from the paper; update by hand from the next edition (February).
+TRANSFER_TYPES = {
+    "trt_reg": {2024: 1653, 2025: 1891},    # regular government contributions
+    "trt_adhoc": {2024: 1861, 2025: 964},   # ad-hoc government contributions
+    "trt_kind": {2024: 4211, 2025: 4445},   # transfers in-kind
+}
+
+
 def update(**_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
@@ -103,6 +115,7 @@ def update(**_):
             except (TypeError, ValueError, IndexError):
                 continue
     rows += _transfers(errors)
+    rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))

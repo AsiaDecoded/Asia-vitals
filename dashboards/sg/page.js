@@ -272,21 +272,14 @@
       { key: 'pm', name: 'Per member', color: RED, rows: pm.map((r) => ({ ...r, v: r.v / 1000 })) }] });
   });
 
-  // Chart 6: government transfers per household member, S$ a year (SingStat 17920), one type of dwelling at a time
-  J.state['l-trK'] = J.state['l-trK'] || 'tot';
-  { const dd = document.getElementById('l-tr-dd');
-    if (dd) {
-      dd.addEventListener('change', (e) => { const x = e.target.closest('input[data-k]'); if (!x) return; J.state['l-trK'] = x.dataset.k; dash.draw('l-tr-chart'); });
-      document.addEventListener('click', (e) => { if (dd.hasAttribute('open') && !dd.contains(e.target)) dd.removeAttribute('open'); });
-    } }
+  // Chart 6: government transfers per household member by type, S$ a year, as published (Key Household Income Trends
+  // 2025, Chart 7: 2024 and 2025 only), stacked
   J.drawing('l-tr-chart', () => {
     const h = HH(); if (!J.ready('l-tr', h)) return;
     J.state.annual['l-tr'] = true;
-    const k = J.state['l-trK'], lab = document.querySelector(`#l-tr-dd input[data-k="${k}"]`);
-    document.querySelectorAll('#l-tr-dd input[data-k]').forEach((x) => { x.checked = x.dataset.k === k; });
-    const nm = lab ? lab.parentElement.textContent.trim() : 'Transfers';
-    J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: `Government transfers per household member, ${nm}, annual`, series: [
-      { key: 'tr', name: 'Transfers', color: BLUE, bar: true, rows: h[`tr_${k}`] || [] }] });
+    const parts = [['reg', 'Regular contributions', BLUE, 'trt_reg'], ['adhoc', 'Ad-hoc contributions', RED, 'trt_adhoc'], ['kind', 'In-kind', YELLOW, 'trt_kind']];
+    J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member by type, annual',
+      series: parts.map(([key, name, color, sk], i) => ({ key, name, color, bar: true, z: i, rows: h[sk] || [] })) });
   });
 
   // Chart 7: personal saving rate, quarterly, SA, as published (M016082)
