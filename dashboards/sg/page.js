@@ -204,6 +204,16 @@
     if (tbl) {
       tbl.querySelectorAll('[data-c="miy"]').forEach((c) => { c.textContent = isFinite(my) ? String(my) : ''; });
       tbl.querySelectorAll('tbody tr[data-k]').forEach((tr) => { const c = tr.querySelector('[data-c="mi"]'); if (!c) return; const v = med(tr.dataset.k).get(my); c.textContent = v == null ? '' : d3.format(',.0f')(v); });
+      // MOM gives one median for wholesale & retail and one for accommodation & food services: shown on the line between
+      // their two rows (her request 15 Dec 2026), in the first row's cell, moved down by half a row
+      [['wt', 'wr'], ['acc', 'af']].forEach(([k, src]) => {
+        const tr = tbl.querySelector(`tbody tr[data-k="${k}"]`), c = tr && tr.querySelector('[data-c="mi"]'), v = med(src).get(my);
+        if (!c || v == null) return;
+        c.textContent = '';
+        const sp = document.createElement('span'); sp.textContent = d3.format(',.0f')(v);
+        sp.style.cssText = `display: inline-block; transform: translateY(${(tr.getBoundingClientRect().height || 29) / 2}px);`;
+        c.append(sp);
+      });
     }
   });
 
