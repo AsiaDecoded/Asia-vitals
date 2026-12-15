@@ -91,6 +91,40 @@ def total_wage(raw):
     return out
 
 
+# mrsd_16 SSIC2020 sheet row (lower case, single spaces) -> sector key; the industry rows exclude employer CPF
+WAGE16 = {
+    "total (excluding employer cpf)": "tot", "manufacturing": "mfg", "construction": "con", "services": "svc",
+    "wholesale trade": "wt", "retail trade": "rt", "transportation and storage": "ts", "accommodation": "acc",
+    "food & beverage services": "fnb", "information and communications": "ic", "financial and insurance services": "fi",
+    "real estate services": "re", "professional services": "prof", "administrative and support services": "adm",
+    "community,social and personal services": "csp", "community, social and personal services": "csp",
+}
+
+
+def industry_wage(raw):
+    """[(year, sector, value)]: total wage change excluding employer CPF, overall and by industry (SSIC 2020 sheet,
+    2001-), from mrsd_16_Total_wage_change.xlsx."""
+    book = _book(raw)
+    ws = next((w for w in book.worksheets if "2020" in w.title), None)
+    if ws is None:
+        return []
+    years, out = None, []
+    for row in ws.iter_rows(values_only=True):
+        cells = list(row)
+        if years is None:
+            if _norm(cells[0]).startswith("industry"):
+                years = {i: int(c) for i, c in enumerate(cells) if isinstance(c, (int, float)) and 1990 <= c <= 2100}
+            continue
+        k = WAGE16.get(_norm(cells[0]))
+        if not k:
+            continue
+        for i, y in years.items():
+            v = cells[i] if i < len(cells) else None
+            if isinstance(v, (int, float)):
+                out.append((y, k, float(v)))
+    return out
+
+
 def median_income(raw):
     """[(year, sector, part, value)] from mrsd_50_Res_Ind_income.xlsx, sheet "Incl CPF", block "Total"."""
     ws = _book(raw)["Incl CPF"]

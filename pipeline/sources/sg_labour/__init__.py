@@ -224,12 +224,19 @@ def update(**_):
     except Exception as e:  # noqa: BLE001
         mlinks = {}
         warnings.append(f"MOM income tables page not read ({e!r}); kept copies used")
-    total = None
+    total, raw16 = None, None
     if "mrsd_16_Total_wage_change.xlsx" in mlinks:
         try:
-            total = mom.total_wage(mom._get(mlinks["mrsd_16_Total_wage_change.xlsx"])) or None
+            raw16 = mom._get(mlinks["mrsd_16_Total_wage_change.xlsx"])
+            total = mom.total_wage(raw16) or None
         except Exception as e:  # noqa: BLE001
             warnings.append(f"MOM total wage change file not read ({e!r})")
+    # total wage change EXCLUDING employer CPF, overall and by industry (MOM's industry rows exclude CPF), 2001-, for the
+    # wage range chart (her request 15 Dec 2026): measure wage_x; the kept copy of the file is used if MOM is not read
+    if raw16 is None:
+        raw16 = Path(__file__).with_name("mrsd_16_Total_wage_change.xlsx").read_bytes()
+        warnings.append("industry wage change (excl. CPF): kept copy of mrsd_16 used")
+    rows += [{"date": f"{y}-01-01", "sector": k, "part": "", "measure": "wage_x", "value": v} for y, k, v in mom.industry_wage(raw16)]
     if not total:
         total = WAGE_TOTAL
         warnings.append("total wage change: typed copy (WAGE_TOTAL) used, MOM file not read")
