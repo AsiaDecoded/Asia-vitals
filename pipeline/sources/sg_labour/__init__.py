@@ -6,6 +6,8 @@ Downloaded here:
   SingStat Table Builder M015721: GDP in chained (2015) dollars by industry, annual, S$ million (GVA by sector).
   SingStat Table Builder M015771: changes in value added per worker in chained (2015) dollars, by industry, annual, %.
   SingStat Table Builder M182841: employment (persons) by sector, as at year-end, annual, '000 (Ministry of Manpower).
+  SingStat Table Builder M183901: changes in employment by sector, annual, persons (MOM): parts of community, social &
+    personal services only (SUBS).
   data.gov.sg d_e5848828d6a14d35a8b7eea7e15a149e: total wage (nominal) changes by industry, annual, % (MOM Survey on
     Annual Wage Changes: private establishments with at least 10 employees, full-time resident employees in
     continuous employment); a year not yet on data.gov.sg is taken from MOM's Report on Wage Practices (REPORT below).
@@ -14,7 +16,7 @@ Downloaded here:
 
 Kept in this folder: median_income.csv, MOM's median income by industry (see update()).
 
-Output data/sg/labour/sg_labour.csv: date (YYYY-01-01), sector, part, measure (gva_real, prod_yoy, emp, wage_nominal, median_income),
+Output data/sg/labour/sg_labour.csv: date (YYYY-01-01), sector, part, measure (gva_real, prod_yoy, emp, emp_chg, wage_nominal, median_income),
 value. Sectors: mfg, con, wr, ts, af, ic, fi, re, prof, adm, csp (community, social & personal services =
 other services industries in the national accounts).
 """
@@ -52,6 +54,12 @@ SECTORS = {
     "tot": ("gross value added at basic prices", "total (based on gdp in chained (2015) dollars)", None),
 }
 EMP_PARTS = ("manufacturing", "construction", "services", "others")
+# parts of community, social & personal services (her request, 15 Dec 2026): GVA and productivity as published; MOM
+# publishes employment changes for them, not levels (M183901, persons, annual, as published: measure emp_chg)
+SUBS = {
+    "csp_pad": "public administration & defence", "csp_edu": "education", "csp_hss": "health & social services",
+    "csp_aer": "arts, entertainment & recreation", "csp_oth": "other services - others",
+}
 # MOM Report on Wage Practices 2025, Chart A1: total wage change incl. employer CPF, all industries, % (data.gov.sg's
 # industry table has no total)
 WAGE_TOTAL = {2015: 4.9, 2016: 3.1, 2017: 3.8, 2018: 4.6, 2019: 3.9, 2020: 1.2, 2021: 3.9, 2022: 6.5, 2023: 5.2,
@@ -108,7 +116,7 @@ def _wages():
 def update(**_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    g, p, e = (_annual(singstat.table(t), t) for t in ("M015721", "M015771", "M182841"))
+    g, p, e, ec = (_annual(singstat.table(t), t) for t in ("M015721", "M015771", "M182841", "M183901"))
     recs = _wages()
     rows, errors = [], []
     for k, (gt, pt, et) in SECTORS.items():
@@ -118,6 +126,13 @@ def update(**_):
                 d = {y: round(sum(q[y] for q in parts), 1) for y in parts[0] if all(y in q for q in parts)}
             else:
                 d = src.get(txt)
+            if not d:
+                errors.append(f"{k}: no row '{txt}' for {meas}")
+                continue
+            rows += [{"date": f"{y}-01-01", "sector": k, "part": "", "measure": meas, "value": v} for y, v in sorted(d.items())]
+    for k, txt in SUBS.items():
+        for meas, src in (("gva_real", g), ("prod_yoy", p), ("emp_chg", ec)):
+            d = src.get(txt)
             if not d:
                 errors.append(f"{k}: no row '{txt}' for {meas}")
                 continue
