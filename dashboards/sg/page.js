@@ -29,7 +29,7 @@
   function spark(host, pts, y0, y1) {
     host.textContent = '';
     if (!pts.length) { host.textContent = '—'; return; }
-    const W = 84, H = 24, P = 3, xs = (y) => P + ((y - y0) / Math.max(1, y1 - y0)) * (W - 2 * P);
+    const W = 90, H = 24, P = 3, xs = (y) => P + ((y - y0) / Math.max(1, y1 - y0)) * (W - 2 * P);
     const vals = pts.map((p) => p.v), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (v) => H - P - ((v - lo) / ((hi - lo) || 1)) * (H - 2 * P);
     const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img' });
     svg.appendChild(mk('line', { x1: P, x2: W - P, y1: ys(0), y2: ys(0), stroke: GREY, 'stroke-width': 1 }));
@@ -37,8 +37,7 @@
     pts.forEach((p) => { const c = mk('circle', { cx: xs(p.y), cy: ys(p.v), r: 6, fill: 'transparent' }); const t = mk('title', {}); t.textContent = `${p.y}: ${fmt(p.v)}%`; c.appendChild(t); svg.appendChild(c); });
     const l = pts[pts.length - 1];
     svg.appendChild(mk('circle', { cx: xs(l.y), cy: ys(l.v), r: 2.4, fill: RED }));
-    const lab = document.createElement('span'); lab.className = 'sec-v'; lab.textContent = `${fmt(l.v)} (${l.y})`;
-    host.append(svg, lab);
+    host.append(svg);
   }
   J.drawing('m-sector-table', () => {
     const L = LAB(), C = CPIY(), tbl = document.getElementById('m-sector-table');
@@ -55,27 +54,43 @@
     const ranked = Object.keys(gva).sort((a, b) => gva[b] - gva[a]);
     const pick = { top: ranked.slice(0, nTop), bottom: ranked.slice(-nBot).reverse() };
     const y1 = Math.max(last, ...sectors.map((s) => Math.max(...get(s, '', 'emp').keys())));
-    tbl.querySelectorAll('[data-c="gvaper"]').forEach((x) => { x.textContent = `${base}–${String(elast).slice(2)}`; });
+    tbl.querySelectorAll('[data-c="eper"]').forEach((x) => { x.textContent = `${base}–${String(elast).slice(2)}`; });
     const mm = (s, part) => get(s, part || '', 'median_income'), ml = Math.max(...Object.keys(L).filter((k) => k.endsWith('|median_income')).map((k) => Math.max(...L[k].keys())));
     const mavg = (s, part) => { const m = mm(s, part), v = [ml - 2, ml - 1, ml].map((y) => m.get(y)); return v.every((x) => x != null) ? v.reduce((a, b) => a + b, 0) / 3 : null; };
     tbl.querySelectorAll('[data-c="miper"]').forEach((x) => { x.textContent = `${ml - 2}–${String(ml).slice(2)}`; });
-    tbl.querySelectorAll('[data-c="span"]').forEach((x) => { x.textContent = `${y0}–${y1}`; });
     const series = {
       e: (s) => { const m = get(s, '', 'emp'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
       g: (s) => { const m = get(s, '', 'gva_real'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && m.get(y - 1) > 0).map((y) => ({ y, v: (m.get(y) / m.get(y - 1) - 1) * 100 })); },
       p: (s) => { const m = get(s, '', 'prod_yoy'); return Array.from(m.keys()).sort().filter((y) => y >= y0).map((y) => ({ y, v: m.get(y) })); },
       w: (s, part) => { const m = get(s, part || '', 'wage_nominal'); return Array.from(m.keys()).sort().filter((y) => y >= y0 && C.has(y)).map((y) => ({ y, v: ((1 + m.get(y) / 100) / (1 + C.get(y) / 100) - 1) * 100 })); },
     };
+    // latest value per cell, shown beside its sparkline; the year goes once in the column header (a value from an
+    // earlier year than the header keeps its year in brackets)
+    const latestYr = {};
+    const shown = [];
     tbl.querySelectorAll('tr[data-k][data-g]').forEach((tr) => {
       const s = tr.dataset.k, list = pick[tr.dataset.g] || [], on = list.includes(s);
       tr.hidden = !on;
-      if (!on) return;
+      if (on) shown.push(tr);
+    });
+    const ser = (k, s) => { const [m, part] = k.split(':'); return series[m](s, part); };
+    shown.forEach((tr) => tr.querySelectorAll('[data-c]').forEach((c) => {
+      const k = c.dataset.c; if (!/^[egpw](:|$)/.test(k)) return;
+      const pts = ser(k, tr.dataset.k), l = pts[pts.length - 1], col = k[0];
+      if (l) latestYr[col] = Math.max(latestYr[col] || 0, l.y);
+    }));
+    ['e', 'w', 'p', 'g'].forEach((col) => tbl.querySelectorAll(`[data-c="yr:${col}"]`).forEach((x) => { x.textContent = latestYr[col] ? String(latestYr[col]) : ''; }));
+    shown.forEach((tr) => {
+      const s = tr.dataset.k;
       tr.querySelectorAll('[data-c]').forEach((c) => {
         const k = c.dataset.c;
-        if (k === 'gva') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
-        else if (k === 'e' || k === 'g' || k === 'p' || k === 'w') spark(c, series[k](s), y0, y1);
+        if (k === 'eavg') c.textContent = gva[s] == null ? '—' : fmt(gva[s]);
         else if (k === 'mi' || k.startsWith('mi:')) { const v = mavg(s, k === 'mi' ? '' : k.slice(3)); c.textContent = v == null ? '—' : d3.format(',.0f')(v); }
-        else if (k.startsWith('w:')) spark(c, series.w(s, k.slice(2)), y0, y1);
+        else if (/^[egpw](:|$)/.test(k)) spark(c, ser(k, s), y0, y1);
+        else if (k.startsWith('v:')) {
+          const pts = ser(k.slice(2), s), l = pts[pts.length - 1], col = k[2];
+          c.textContent = !l ? '—' : l.y === latestYr[col] ? fmt(l.v) : `${fmt(l.v)} (${l.y})`;
+        }
       });
     });
   });
