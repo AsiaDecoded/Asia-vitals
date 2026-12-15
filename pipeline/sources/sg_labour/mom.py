@@ -27,7 +27,7 @@ UA = {"User-Agent": "Mozilla/5.0 (asia-vitals data pipeline; github.com/AsiaDeco
 
 # mrsd_50 industry label (code before the name, lower case) -> (sector, part) in sg_labour
 MEDIAN_IND = {
-    "overall industry": ("tot", ""), "c": ("mfg", ""), "f": ("con", ""), "g": ("wr", ""), "h": ("ts", ""),
+    "overall industry": ("tot", ""), "c": ("mfg", ""), "f": ("con", ""), "g-u": ("svc", ""), "g": ("wr", ""), "h": ("ts", ""),
     "i": ("af", ""), "j": ("ic", ""), "k": ("fi", ""), "l": ("re", ""), "m": ("prof", ""), "n": ("adm", ""),
     "o,p": ("csp", "pubedu"), "q": ("csp", "health"), "r": ("csp", "arts"), "s-u": ("csp", "other"),
 }
