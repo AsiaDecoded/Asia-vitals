@@ -1,0 +1,210 @@
+{
+ "M182981": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Wages and Income from Employment",
+  "id": "M182981",
+  "title": "Gross Monthly Income From Employment (Including Employer CPF) Of Full-Time Employed Residents, Annual",
+  "tableType": "time series"
+ },
+ "M184101": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Wages and Income from Employment",
+  "id": "M184101",
+  "title": "Mean Gross Monthly Income From Employment (Including Employer CPF And Excluding Bonus) Of Employed Residents, Quarterly",
+  "tableType": "time series"
+ },
+ "M920131": {
+  "theme": "Economy & Prices",
+  "subject": "Labour, Employment, Wages and Productivity",
+  "topic": "Wages and Income from Employment",
+  "id": "M920131",
+  "title": "Median Gross Monthly Income From Employment (Including Employer CPF) Of Full-Time Employed Residents By Occupations And Sex, End June, Annual",
+  "tableType": "time series"
+ },
+ "17571": {
+  "theme": "Population",
+  "subject": "Geographic Distribution",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17571",
+  "title": "Employed Residents Aged 15 Years and Over by Planning Area of Residence and Gross Monthly Income from Work",
+  "tableType": "Census of Population 2020"
+ },
+ "17583": {
+  "theme": "Population",
+  "subject": "Geographic Distribution",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17583",
+  "title": "Employed Residents Aged 15 Years and Over by Planning Area of Workplace and Gross Monthly Income from Work",
+  "tableType": "Census of Population 2020"
+ },
+ "8634": {
+  "theme": "Population",
+  "subject": "Geographic Distribution",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8634",
+  "title": "Resident Working Persons Aged 15 Years and Over by Planning Area and Gross Monthly Income from Work",
+  "tableType": "Census of Population 2010"
+ },
+ "8322": {
+  "theme": "Population",
+  "subject": "Geographic Distribution",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8322",
+  "title": "Resident Working Persons Aged 15 Years and Over by Planning Area and Gross Monthly Income from Work",
+  "tableType": "General Household Survey 2015"
+ },
+ "17609": {
+  "theme": "Population",
+  "subject": "Mode of Transport",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17609",
+  "title": "Employed Residents Aged 15 Years and Over by Usual Mode of Transport to Work, Gross Monthly Income from Work and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "8649": {
+  "theme": "Population",
+  "subject": "Mode of Transport",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8649",
+  "title": "Resident Working Persons Aged 15 Years and Over by Usual Mode of Transport to Work, Gross Monthly Income from Work and Sex",
+  "tableType": "Census of Population 2010"
+ },
+ "8342": {
+  "theme": "Population",
+  "subject": "Mode of Transport",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8342",
+  "title": "Resident Working Persons Aged 15 Years and Over by Usual Mode of Transport to Work, Gross Monthly Income from Work and Sex",
+  "tableType": "General Household Survey 2015"
+ },
+ "17628": {
+  "theme": "Population",
+  "subject": "Difficulty Performing Basic Activities ",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17628",
+  "title": "Resident Employed Persons Aged 15 Years and Over by Level of Difficulty in Performing Basic Activity in Specific Domain and Gross Monthly Income from Work",
+  "tableType": "Census of Population 2020"
+ },
+ "17553": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17553",
+  "title": "Employed Residents Aged 15 Years and Over by Gross Monthly Income from Work, Ethnic Group and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "17545": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17545",
+  "title": "Employed Residents Aged 15 Years and Over by Gross Monthly Income from Work, Marital Status and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "17546": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "17546",
+  "title": "Employed Residents Aged 15 Years and Over by Gross Monthly Income from Work, Usual Hours Worked and Sex",
+  "tableType": "Census of Population 2020"
+ },
+ "8660": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8660",
+  "title": "Resident Working Persons Aged 15 Years and Over by Gross Monthly Income from Work, Ethnic Group and Sex",
+  "tableType": "Census of Population 2010"
+ },
+ "8235": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8235",
+  "title": "Resident Working Persons Aged 15 Years and Over by Gross Monthly Income from Work, Ethnic Group and Sex",
+  "tableType": "General Household Survey 2015"
+ },
+ "8667": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8667",
+  "title": "Resident Working Persons Aged 15 Years and Over by Gross Monthly Income from Work, Martial Status and Sex",
+  "tableType": "Census of Population 2010"
+ },
+ "8665": {
+  "theme": "Population",
+  "subject": "Economic Characteristics",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8665",
+  "title": "Resident Working Persons Aged 15 Years and Over by Gross Monthly Income from Work, Usual Hours Worked and Sex",
+  "tableType": "Census of Population 2010"
+ },
+ "8487": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8487",
+  "title": "Resident Population Aged 65 Years and Over in Resident Households by Main Source of Financial Support and Type of Dwelling",
+  "tableType": "Census of Population 2010"
+ },
+ "8877": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8877",
+  "title": "Resident Population Aged 65 Years and Over in Resident Households by Main Source of Financial Support and Type of Dwelling",
+  "tableType": "Census of Population 2000"
+ },
+ "8304": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8304",
+  "title": "Resident Population Aged 65 Years and Over in Resident Households by Main Source of Financial Support and Type of Dwelling",
+  "tableType": "General Household Survey 2015"
+ },
+ "8990": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8990",
+  "title": "Resident Population Aged 65 Years and Over in Resident Households by Main Source of Financial Support, Age Group and Sex",
+  "tableType": "Census of Population 2010"
+ },
+ "8301": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8301",
+  "title": "Resident Population Aged 65 Years and Over in Resident Households by Main Source of Financial Support, Age Group and Sex",
+  "tableType": "General Household Survey 2015"
+ },
+ "8996": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8996",
+  "title": "Resident Population Aged 65 Years and Over in Resident Households by Main Source of Financial Support, Age Group and Sex",
+  "tableType": "Census of Population 2000"
+ },
+ "8303": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8303",
+  "title": "Resident Population Aged 65 Years and Over in Resident Households by Main Source of Financial Support, Ethnic Group and Sex",
+  "tableType": "General Household Survey 2015"
+ },
+ "8295": {
+  "theme": "Population",
+  "subject": "Elderly Profile",
+  "topic": "Census of Population and General Household Survey",
+  "id": "8295",
+  "title": "Resident Population Aged 65 Years and Over in Resident Households by Main Source of Financial Support, Marital Status and Sex",
+  "tableType": "General Household Survey 2015"
+ }
+}

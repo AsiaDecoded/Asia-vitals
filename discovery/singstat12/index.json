@@ -1,0 +1,134 @@
+{
+ "M182981": {
+  "title": "Gross Monthly Income From Employment (Including Employer CPF) Of Full-Time Employed Residents, Annual",
+  "frequency": "Annual",
+  "start": "1996",
+  "end": "2026",
+  "updated": "27/11/2026",
+  "rows": [
+   [
+    "1",
+    "Median (50th Percentile)",
+    "Dollar"
+   ],
+   [
+    "1.1",
+    "Male",
+    "Dollar"
+   ],
+   [
+    "1.2",
+    "Female",
+    "Dollar"
+   ],
+   [
+    "2",
+    "20th Percentile",
+    "Dollar"
+   ]
+  ]
+ },
+ "M184101": {
+  "title": "Mean Gross Monthly Income From Employment (Including Employer CPF And Excluding Bonus) Of Employed Residents, Quarterly",
+  "frequency": "Quarterly",
+  "start": "2021 2Q",
+  "end": "2026 3Q",
+  "updated": "30/11/2026",
+  "rows": [
+   [
+    "1",
+    "Mean Gross Monthly Income From Employment (Including Employer CPF And Excluding Bonus) Of Employed Residents",
+    "Dollars"
+   ]
+  ]
+ },
+ "M920131": {
+  "title": "Median Gross Monthly Income From Employment (Including Employer CPF) Of Full-Time Employed Residents By Occupations And Sex, End June, Annual",
+  "frequency": "Annual",
+  "start": "2001",
+  "end": "2024",
+  "updated": "19/05/2026",
+  "rows": [
+   [
+    "1",
+    "Managers & Administrators (Including Working Proprietors) - Male",
+    "Dollars"
+   ],
+   [
+    "2",
+    "Managers & Administrators (Including Working Proprietors) - Female",
+    "Dollars"
+   ],
+   [
+    "3",
+    "Professionals - Male",
+    "Dollars"
+   ],
+   [
+    "4",
+    "Professionals - Female",
+    "Dollars"
+   ],
+   [
+    "5",
+    "Associate Professionals & Technicians - Male",
+    "Dollars"
+   ],
+   [
+    "6",
+    "Associate Professionals & Technicians - Female",
+    "Dollars"
+   ],
+   [
+    "7",
+    "Clerical Support Workers - Male",
+    "Dollars"
+   ],
+   [
+    "8",
+    "Clerical Support Workers - Female",
+    "Dollars"
+   ],
+   [
+    "9",
+    "Service & Sales Workers - Male",
+    "Dollars"
+   ],
+   [
+    "10",
+    "Service & Sales Workers - Female",
+    "Dollars"
+   ],
+   [
+    "11",
+    "Craftsmen & Related Trades Workers - Male",
+    "Dollars"
+   ],
+   [
+    "12",
+    "Craftsmen & Related Trades Workers - Female",
+    "Dollars"
+   ],
+   [
+    "13",
+    "Plant & Machine Operators & Assemblers - Male",
+    "Dollars"
+   ],
+   [
+    "14",
+    "Plant & Machine Operators & Assemblers - Female",
+    "Dollars"
+   ],
+   [
+    "15",
+    "Cleaners, Labourers & Related Workers - Male",
+    "Dollars"
+   ],
+   [
+    "16",
+    "Cleaners, Labourers & Related Workers - Female",
+    "Dollars"
+   ]
+  ]
+ }
+}
