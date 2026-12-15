@@ -11,6 +11,12 @@ Downloaded here (SingStat Table Builder):
     and personal saving (S$ million), personal saving rate (%).
   M700981 household sector balance sheet, end of quarter (S$ million): liabilities, mortgage loans, personal loans
     (motor vehicle, credit/charge cards, others).
+  M182201 resident labour force participation rate, end June, annual, %: total and ages 15-24, 25-64, 65 & over (the
+    first block of the table, both sexes).
+  M183741 / M183761 unit labour cost index of the overall economy (2015 = 100), quarterly and annual.
+  M015701 / M015691 value added per worker in chained 2015 dollars, whole economy, quarterly: change on a year earlier
+    (%) and level.
+  MOM mrsd_36_JVUEMP.xlsx (stats.mom.gov.sg job vacancy tables page): job vacancy to unemployed person ratio, SA.
   17920 average annual government transfers per household member among resident households by type of dwelling
     (S$ a year; Key Household Income Trends; rows are years, columns dwelling types): series tr_<dwelling>.
 
@@ -43,6 +49,14 @@ SERIES = {
     "pdi": ("M016082", "personal disposable income (nominal)"),
     "saving": ("M016082", "personal saving"),
     "saving_rate": ("M016082", "personal saving rate"),
+    "lfpr_tot": ("M182201", "total resident participation rate"),
+    "lfpr_1524": ("M182201", "15 - 24 years"),
+    "lfpr_2564": ("M182201", "25 - 64 years"),
+    "lfpr_65": ("M182201", "65 years & over"),
+    "ulc_q": ("M183741", "unit labour cost of overall economy"),
+    "ulc_a": ("M183761", "unit labour cost of overall economy"),
+    "prod_q": ("M015701", "total (based on gdp in chained (2015) dollars)"),
+    "prod_q_lv": ("M015691", "total (based on gdp in chained (2015) dollars)"),
     "liab": ("M700981", "liabilities"),
     "mortgage": ("M700981", "mortgage loans"),
     "personal": ("M700981", "personal loans"),
@@ -115,14 +129,17 @@ def update(**_):
             except (TypeError, ValueError, IndexError):
                 continue
     rows += _transfers(errors)
+    # job vacancy to unemployed person ratio, SA (MOM mrsd_36_JVUEMP.xlsx, as published; her approval of MOM's file host,
+    # 15 Dec 2026): quarterly (vu) and annual average (vu_a)
     try:
         from sources.sg_labour import mom
         jl = mom.links(mom.PAGE_JV)
-        print("   JV files:", sorted(jl))
-        if "mrsd_36_JVUEMP.xlsx" in jl:
-            print(mom.dump(mom._get(jl["mrsd_36_JVUEMP.xlsx"])))
+        vu = mom.vu_ratio(mom._get(jl["mrsd_36_JVUEMP.xlsx"]))
+        if not vu:
+            errors.append("mrsd_36: no job vacancy to unemployed ratio read")
+        rows += [{"date": d, "series": k, "value": v} for k, d, v in vu]
     except Exception as e:  # noqa: BLE001
-        print("   JV look failed:", repr(e))
+        errors.append(f"MOM job vacancy to unemployed ratio not read: {e!r}")
     rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
     if errors:
         raise CheckFailed(errors)

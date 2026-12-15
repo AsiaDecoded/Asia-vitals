@@ -175,7 +175,7 @@ def statshare():
     return real, ind
 
 
-def dump(raw, n=40):
+def _unused_dump(raw, n=40):
     """First rows of every sheet, for a first look at a file's layout (printed to the run log)."""
     out = []
     for ws in _book(raw).worksheets:
@@ -186,3 +186,27 @@ def dump(raw, n=40):
             if any(c is not None for c in row):
                 out.append(repr([c for c in row][:14]))
     return "\n".join(out)
+
+
+def vu_ratio(raw):
+    """[(date, value)] job vacancy to unemployed person ratio, seasonally adjusted, from mrsd_36_JVUEMP.xlsx: quarterly
+    (date = first month of the quarter) and annual averages (series vu_a, date YYYY-01-01)."""
+    ws = _book(raw).worksheets[0]
+    years, out = None, []
+    qmon = {"march": 1, "june": 4, "september": 7, "december": 10}
+    for row in ws.iter_rows(values_only=True):
+        cells = list(row)
+        ys = {i: int(c) for i, c in enumerate(cells) if isinstance(c, (int, float)) and 1990 <= c <= 2100}
+        if years is None and len(ys) > 5:
+            years = ys
+            continue
+        if not years:
+            continue
+        lab = _norm(cells[1] if len(cells) > 1 else "") or _norm(cells[0])
+        if lab not in qmon and lab != "annual average":
+            continue
+        for i, y in years.items():
+            v = cells[i] if i < len(cells) else None
+            if isinstance(v, (int, float)):
+                out.append(("vu_a" if lab == "annual average" else "vu", f"{y}-01-01" if lab == "annual average" else f"{y}-{qmon[lab]:02d}-01", float(v)))
+    return out
