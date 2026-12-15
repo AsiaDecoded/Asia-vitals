@@ -160,29 +160,32 @@
       return { tr, last, band, name: ((tr.querySelector('.a-ind') || {}).textContent || tr.dataset.k).trim() };
     });
     const all = rows.flatMap((r) => (r.band || []).concat(r.last ? [r.last.v] : [])).concat([0]);
-    const W = width || 300, H = 22, P = 8, x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([P, W - P]);
+    // positions in % of the bar column, which takes whatever width the card leaves (so every column stays visible)
+    const x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([2, 98]);
+    const div = (css) => { const d = document.createElement('div'); d.style.cssText = css; return d; };
     const showAt = (e, title, lines) => { const b = card.getBoundingClientRect(); J.showTip(card, tip, title, lines, e.clientX - b.left, e.clientY - b.top); };
     rows.forEach((r) => {
       const c = r.tr.querySelector('[data-c="rng"]'); if (!c) return;
       c.textContent = '';
-      const svg = mk('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${r.name}, typical range and latest` });
-      svg.appendChild(mk('line', { x1: x(0), x2: x(0), y1: 0, y2: H, stroke: '#495057', 'stroke-width': 1 }));
-      if (!r.last && !r.band) { c.append(svg); return; }        // no data: bar and dot left blank (her request), zero line kept
-      if (r.band) svg.appendChild(mk('rect', { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: 5, height: H - 10, fill: GREY, 'fill-opacity': 0.55 }));
-      if (r.last) svg.appendChild(mk('circle', { cx: x(r.last.v), cy: H / 2, r: 4.5, fill: BLUE, stroke: '#fff', 'stroke-width': 1.2 }));
-      svg.addEventListener('mousemove', (e) => showAt(e, `${r.name}, ${what}`, [[null, 'Typical range: ', r.band ? `${fmt(r.band[0])} to ${fmt(r.band[1])}` : '—'], [null, `${r.last ? plab(r.last.d) : 'Latest'}: `, r.last ? fmt(r.last.v) : '—']]));
-      svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
-      c.append(svg);
+      const box = div('position: relative; height: 22px;');
+      box.setAttribute('role', 'img'); box.setAttribute('aria-label', `${r.name}, typical range and latest`);
+      box.append(div(`position: absolute; left: ${x(0)}%; top: 0; bottom: 0; width: 1px; background: #495057;`));
+      if (r.band) box.append(div(`position: absolute; left: ${x(r.band[0])}%; width: max(1px, ${x(r.band[1]) - x(r.band[0])}%); top: 5px; bottom: 5px; background: ${GREY}; opacity: 0.55;`));
+      if (r.last) box.append(div(`position: absolute; left: ${x(r.last.v)}%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: ${BLUE}; box-shadow: 0 0 0 1.2px #fff;`));
+      if (r.last || r.band) {
+        box.addEventListener('mousemove', (e) => showAt(e, `${r.name}, ${what}`, [[null, 'Typical range: ', r.band ? `${fmt(r.band[0])} to ${fmt(r.band[1])}` : '—'], [null, `${r.last ? plab(r.last.d) : 'Latest'}: `, r.last ? fmt(r.last.v) : '—']]));
+        box.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+      }
+      c.append(box);
     });
     tbl.querySelectorAll('[data-c="axis"]').forEach((c) => {
       c.textContent = '';
-      const svg = mk('svg', { width: W, height: 18, viewBox: `0 0 ${W} 18` });
-      svg.appendChild(mk('line', { x1: P, x2: W - P, y1: 0.5, y2: 0.5, stroke: '#495057', 'stroke-width': 1 }));
-      x.ticks(6).forEach((t) => svg.appendChild(mk('line', { x1: x(t), x2: x(t), y1: 0.5, y2: 4, stroke: '#495057', 'stroke-width': 1 })));
-      c.append(svg);
-      const lab = document.createElement('div'); lab.style.cssText = `position: relative; width: ${W}px; height: 14px; font-size: 0.6875rem; color: #495057;`;
-      x.ticks(6).forEach((t) => { const sp = document.createElement('span'); sp.textContent = String(t); sp.style.cssText = `position: absolute; left: ${x(t)}px; transform: translateX(-50%); top: -12px;`; lab.append(sp); });
-      c.append(lab);
+      const ax = div('position: relative; height: 22px; border-top: 1px solid #495057; font-size: 0.6875rem; color: #495057;');
+      x.ticks(5).forEach((t) => {
+        ax.append(div(`position: absolute; left: ${x(t)}%; top: 0; width: 1px; height: 4px; background: #495057;`));
+        const lb = div(`position: absolute; left: ${x(t)}%; top: 5px; transform: translateX(-50%); white-space: nowrap;`); lb.textContent = String(t); ax.append(lb);
+      });
+      c.append(ax);
     });
   }
   const fk = (v) => `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toFixed(1)}k`;
