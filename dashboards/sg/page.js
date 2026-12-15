@@ -192,11 +192,11 @@
     const L = LAB(); if (!L || L === 'bad') return;
     rangeChart('l-emp', 'l-emp-table', (k) => Array.from((L[`${k}||emp_chg_q`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, v]) => ({ d, v: v / 1000 })), qlab, fk, 'change');
   });
-  // Chart 4: MOM's total wage change by industry, excluding employer CPF, % (Survey on Annual Wage Changes, MOM table
-  // mrsd_16, as published), annual
+  // Chart 4: MOM's total wage change, % (Survey on Annual Wage Changes, MOM table mrsd_16, as published), annual: first
+  // row the total including employer CPF (key totc), the rest excluding it (MOM's industry rows)
   J.drawing('l-wage-table', () => {
     const L = LAB(); if (!L || L === 'bad') return;
-    rangeChart('l-wage', 'l-wage-table', (k) => Array.from((L[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ d: `${y}-01`, v })), (d) => d.slice(0, 4), fp, 'nominal wage growth');
+    rangeChart('l-wage', 'l-wage-table', (k) => Array.from((L[k === 'totc' ? 'tot||wage_nominal' : `${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ d: `${y}-01`, v })), (d) => d.slice(0, 4), fp, 'nominal wage growth');
   });
 
 
