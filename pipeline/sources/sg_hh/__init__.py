@@ -30,6 +30,7 @@ Downloaded here (SingStat Table Builder):
     (S$ a year; Key Household Income Trends; rows are years, columns dwelling types): series tr_<dwelling>.
 
 C030001 government transfers per household member by transfer type, 2015-2025 (series trt_reg, trt_adhoc, trt_kind).
+C030026 average monthly household market income per household member by income source and deciles, 2015-2025 (hi_*).
 
 Output data/sg/hh/sg_hh.csv: date (first month of the period; YYYY-01-01 for annual), series, value.
 """
@@ -37,6 +38,7 @@ import csv
 import datetime
 import hashlib
 import json
+import re
 import urllib.parse
 
 from core import singstat
@@ -269,25 +271,34 @@ def update(**_):
             errors.append(f"C030001: {len(rows) - n0} transfer-type values read")
     except Exception as e:  # noqa: BLE001
         errors.append(f"SingStat C030001 (transfers by type) not read: {e!r}")
-    # TEMPORARY probe (16 Dec 2026): market income per member by income source and deciles
-    _d = []
+    # average monthly household market income per household member by income source, all resident households and
+    # deciles, S$ (SingStat C030026, 2015-2025, as published; her request 16 Dec 2026): hi_<src>_<group>, src tot (total
+    # market income), emp (employment), inv (investment), rent, oth; group tot or d1..d10
     try:
-        recs = (singstat._get(f"{singstat.BASE}/resourceid?keyword={urllib.parse.quote('Income Source')}&searchOption=all").get("Data") or {}).get("records") or []
-        for r in recs[:20]:
-            _d.append(f"{r.get('id')} | {str(r.get('title'))[:160]}")
-        tid = next((r.get("id") for r in recs if "income source and deciles" in str(r.get("title")).lower() and "market income per household member" in str(r.get("title")).lower()), None)
-        if tid:
-            dd = singstat._get(f"{singstat.BASE}/tabledata/{tid}?limit=5000").get("Data") or {}
-            _d.append(f"TABLE {tid}: {dd.get('title')}")
-            import json as _j
-            _d.append(_j.dumps((dd.get("row") or [{}])[0])[:1500])
-            _d.append(_j.dumps((dd.get("row") or [{}, {}])[1].get("columns", [{}])[-1])[:900])
-            for r in (dd.get("row") or [])[:0]:
-                cols = r.get("columns") or []
-                _d.append(f"row {str(r.get('rowText'))[:60]!r} | {str(r.get('seriesNo'))} | {[(x.get('key'), x.get('value')) for x in cols][:4]} ... {[(x.get('key'), x.get('value')) for x in cols][-2:]}"[:330])
+        dd = singstat._get(f"{singstat.BASE}/tabledata/C030026?limit=5000").get("Data") or {}
+        smap = {"total": "tot", "employment income": "emp", "investment income": "inv", "rental income": "rent", "other income": "oth"}
+        n0 = len(rows)
+        for r in dd.get("row") or []:
+            src = smap.get(_norm(r.get("rowText")).lower())
+            if not src:
+                continue
+            for yc in r.get("columns") or []:
+                y = str(yc.get("key", "")).strip()[:4]
+                if not y.isdigit():
+                    continue
+                for gc in yc.get("columns") or []:
+                    g = _norm(gc.get("key")).lower()
+                    m = re.match(r"(\d+)(st|nd|rd|th) decile", g)
+                    grp = "tot" if g == "total" else (f"d{m.group(1)}" if m else None)
+                    try:
+                        if grp:
+                            rows.append({"date": f"{y}-01-01", "series": f"hi_{src}_{grp}", "value": float(str(gc.get("value")).replace(",", ""))})
+                    except (TypeError, ValueError):
+                        continue
+        if len(rows) - n0 < 300:
+            errors.append(f"C030026: {len(rows) - n0} income-source values read")
     except Exception as e:  # noqa: BLE001
-        _d.append(f"probe failed {e!r}")
-    raise CheckFailed(["LAYOUT DUMP"] + _d)
+        errors.append(f"SingStat C030026 (market income by source) not read: {e!r}")
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
