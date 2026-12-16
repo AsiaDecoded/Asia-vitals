@@ -279,7 +279,10 @@ def update(**_):
         if tid:
             dd = singstat._get(f"{singstat.BASE}/tabledata/{tid}?limit=5000").get("Data") or {}
             _d.append(f"TABLE {tid}: {dd.get('title')}")
-            for r in (dd.get("row") or [])[:40]:
+            import json as _j
+            _d.append(_j.dumps((dd.get("row") or [{}])[0])[:1500])
+            _d.append(_j.dumps((dd.get("row") or [{}, {}])[1].get("columns", [{}])[-1])[:900])
+            for r in (dd.get("row") or [])[:0]:
                 cols = r.get("columns") or []
                 _d.append(f"row {str(r.get('rowText'))[:60]!r} | {str(r.get('seriesNo'))} | {[(x.get('key'), x.get('value')) for x in cols][:4]} ... {[(x.get('key'), x.get('value')) for x in cols][-2:]}"[:330])
     except Exception as e:  # noqa: BLE001
