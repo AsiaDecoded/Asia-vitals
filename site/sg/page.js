@@ -257,9 +257,9 @@
   // as published (her requests 15 Dec 2026; the earnings line was removed at her request).
   // real income growth of full-time employed residents, % y/y (calculated, her request 16 Dec 2026): growth of MOM's
   // published June income level (mrsd_43, incl. employer CPF) deflated by annual CPI all items y/y. MOM publishes real
-  // change in that table only as multi-year averages.
+  // change in that table only as multi-year averages. From 2007, when the series runs without a gap (her choice 16 Dec 2026).
   const realInc = (h, C, k) => { const m = new Map((h[k] || []).map((r) => [+r.date.slice(0, 4), r.v]));
-    return Array.from(m.keys()).sort().filter((y) => m.has(y - 1) && C.has(y)).map((y) => ({ date: `${y}-01-01`, v: ((m.get(y) / m.get(y - 1)) / (1 + C.get(y) / 100) - 1) * 100 })); };
+    return Array.from(m.keys()).sort().filter((y) => y >= 2007 && m.has(y - 1) && C.has(y)).map((y) => ({ date: `${y}-01-01`, v: ((m.get(y) / m.get(y - 1)) / (1 + C.get(y) / 100) - 1) * 100 })); };
   J.drawing('l-ejw-chart', () => {
     const L = LAB(), h = HH(), C = CPIY(); if (!J.ready('l-ejw', L, h, C)) return;
     J.state.annual['l-ejw'] = true;
