@@ -307,16 +307,6 @@ def update(**_):
             errors.append(f"C030026: {len(rows) - n0} income-source values read")
     except Exception as e:  # noqa: BLE001
         errors.append(f"SingStat C030026 (market income by source) not read: {e!r}")
-    # TEMPORARY probe (16 Dec 2026): metadata source of TS tables
-    _d = []
-    for tid in ("M182941", "M182581", "M016001", "M016011", "M016071", "M016082", "M810871"):
-        try:
-            j = singstat._get(f"{singstat.BASE}/metadata/{tid}")
-            rec = (j.get("Data") or {}).get("records") or {}
-            _d.append(f"{tid}: " + str({k: v for k, v in rec.items() if k in ("dataSource", "title", "footnote") or "source" in k.lower()})[:400])
-        except Exception as e:  # noqa: BLE001
-            _d.append(f"{tid} failed {e!r}"[:150])
-    raise CheckFailed(["LAYOUT DUMP"] + _d)
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
