@@ -296,16 +296,32 @@
   // levels (calculated)
   J.seg('l-inc', 'l-incV', 'v');
   J.drawing('l-inc-chart', () => {
-    const h = HH(); if (!J.ready('l-inc', h)) return;
+    const h = HH(), C = CPIY(), CQ = CPIQ(); if (!J.ready('l-inc', h, C, CQ)) return;
     J.state.annual['l-inc'] = true;
     const nom = h.inc_med || [];
     const lg = document.getElementById('l-inc-lg'), isG = (J.state['l-incV'] || 'L') === 'G';
     if (lg && lg.hidden !== !isG) lg.hidden = !isG;                                  // one series in the Level view: no legend (her request)
+    // real personal disposable income growth (her request 16 Dec 2026): national accounts personal disposable income
+    // (M016082, SA, the four quarters summed), y/y, deflated by annual average CPI all items (calculated); the latest
+    // year to date: its quarters against the same quarters a year earlier, deflated by the same quarters' CPI
+    const rpdi = () => {
+      const q = h.pdi || [], A = d3.rollup(q, (a) => ({ s: d3.sum(a, (r) => r.v), n: a.length, ds: a.map((r) => r.date) }), (r) => +r.date.slice(0, 4));
+      const out = [], ys = Array.from(A.keys()).sort(), last = ys[ys.length - 1];
+      ys.forEach((y) => { const a = A.get(y), b = A.get(y - 1); if (!b || b.n !== 4) return;
+        if (a.n === 4 && C.has(y)) out.push({ date: `${y}-01-01`, v: ((a.s / b.s) / (1 + C.get(y) / 100) - 1) * 100 });
+        else if (y === last && a.n < 4) {
+          const pd = a.ds.map((d) => `${y - 1}${d.slice(4)}`), pm = new Map(q.map((r) => [r.date, r.v]));
+          const c1 = d3.sum(a.ds, (d) => CQ.get(d) || NaN), c0 = d3.sum(pd, (d) => CQ.get(d) || NaN), p0 = d3.sum(pd, (d) => pm.get(d) || NaN);
+          if (isFinite(c1 / c0) && isFinite(p0)) out.push({ date: `${y}-01-01`, v: ((a.s / p0) / (c1 / c0) - 1) * 100, h: true, t: `Jan–${MONQ[a.n - 1]} ${y}` });
+        } });
+      return out;
+    };
     if (isG) {
       const ng = nom.slice(1).map((r, i) => (+r.date.slice(0, 4) - +nom[i].date.slice(0, 4) === 1 ? { date: r.date, v: (r.v / nom[i].v - 1) * 100 } : null)).filter(Boolean);
       J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
         { key: 'nom', name: 'Nominal', color: BLUE, suf: '%', rows: ng },
-        { key: 'real', name: 'Real', color: RED, suf: '%', rows: h.inc_med_real || [] }] });
+        { key: 'real', name: 'Real', color: RED, suf: '%', rows: h.inc_med_real || [] },
+        { key: 'rpdi', name: 'Real disposable income', color: YELLOW, suf: '%', rows: rpdi() }] });
       return;
     }
     J.chart('l-inc', { off: 'l-inc-L', unit: "S$ '000 a month", a: true, aria: 'Singapore median household income, annual', series: [
