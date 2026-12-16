@@ -250,6 +250,18 @@ def update(**_):
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(inc.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM income percentiles not read: {e!r}")
+    # median gross monthly income from employment incl. employer CPF of all employed residents (full-time and
+    # part-time), June, S$, as published (MOM mrsd_32, from 1996; her request 16 Dec 2026)
+    try:
+        from sources.sg_labour import mom
+        il = mom.links(mom.PAGE)
+        k32 = next(k for k in il if k.startswith("mrsd_32") and k.endswith(".xlsx"))
+        ma = mom.median_all(mom._get(il[k32]))
+        if len(ma) < 25:
+            errors.append(f"mrsd_32: {len(ma)} years of inc_all_lv")
+        rows += [{"date": f"{y}-01-01", "series": "inc_all_lv", "value": v} for y, v in sorted(ma.items())]
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"MOM median income of all employed residents not read: {e!r}")
     # resident employment rate by age, June, % (MOM mrsd_30, from 1991; her request 16 Dec 2026)
     try:
         from sources.sg_labour import mom

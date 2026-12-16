@@ -362,6 +362,22 @@ def income_pct(raw):
     return out
 
 
+def median_all(raw):
+    """{year: S$} median gross monthly income from employment incl. employer CPF of all employed residents (full-time
+    and part-time), June, from mrsd_32 (first sheet; years down, "Including Employer CPF" block: Total, Full-Time,
+    Part-Time; the total is column 2). Years marked n.a. (2000, 2005) are skipped."""
+    ws = _book(raw).worksheets[0]
+    out = {}
+    for row in ws.iter_rows(values_only=True):
+        cells = list(row) + [None, None]
+        y0 = cells[0]
+        if isinstance(y0, str) and re.fullmatch(r"\d{4}\w?", y0.strip()):
+            y0 = int(y0.strip()[:4])
+        if isinstance(y0, (int, float)) and 1990 <= y0 <= 2100 and isinstance(cells[1], (int, float)):
+            out[int(y0)] = float(cells[1])
+    return out
+
+
 def emp_rate(raw):
     """{key: {year: %}} resident employment rate by age, June, from mrsd_30 (first sheet, years across; the first block,
     before "Male", is both sexes): total (15+), 25-64, 15-24, 25-54, 55-64, 65+."""
