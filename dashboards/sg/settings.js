@@ -12,6 +12,7 @@ window.JG_SETTINGS = {
   'g-pdi': { start: '2010-01-01' },
   'g-gdpi': { start: '1980-01-01' },
   'l-iwg': { start: '2007-01-01' },
+  'l-wgi': { start: '2007-01-01' },
   'l-ejw': { start: '1991-01-01' },
   'l-pw': { start: '2001-01-01' },
   'l-er': { start: '2000-01-01' },

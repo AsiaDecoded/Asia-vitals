@@ -154,7 +154,7 @@
     });
   });
   // series menus (checkboxes; at least one stays ticked)
-  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-hsrc-view', 'l-hsrcS', ['tot'], 'tot', 'l-hsrc-chart'], ['l-iwg-view', 'l-iwgS', ['tot', 'mfg', 'con', 'fi'], 'tot', 'l-iwg-chart']].forEach(([id, key, def, first, draw]) => {
+  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-hsrc-view', 'l-hsrcS', ['tot'], 'tot', 'l-hsrc-chart'], ['l-iwg-view', 'l-iwgS', ['tot', 'mfg', 'con', 'fi'], 'tot', 'l-iwg-chart'], ['l-wgi-view', 'l-wgiS', ['tot', 'mfg', 'con', 'fi'], 'tot', 'l-wgi-chart']].forEach(([id, key, def, first, draw]) => {
     const el = document.getElementById(id); if (!el) return;
     const sel = J.state[key] || def;
     el.querySelectorAll('input').forEach((i) => { i.checked = sel.includes(i.value); });
@@ -470,6 +470,25 @@
     // colour key in the dropdown: each ticked industry's swatch takes its line colour
     document.querySelectorAll('#l-iwg-view input').forEach((i) => { const sw = i.nextElementSibling; if (!sw) return; const n = opts.indexOf(i.value), c = n < 0 ? 'transparent' : COL[n % COL.length]; if (sw.style.background !== c) sw.style.background = c; });
     J.chart('l-iwg', { off: 'l-iwg', unit: '% y/y', zero: true, a: true, aria: 'Singapore median income growth by industry, nominal and real, annual', series });
+  });
+  // Chart 9 (her request 16 Dec 2026, brought back): MOM's total wage change excluding employer CPF by industry, %, as
+  // published (mrsd_16), dashed; real: deflated by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1
+  // (calculated), solid. Industries chosen in the dropdown, each in its own colour; the legend shows or hides a measure.
+  J.drawing('l-wgi-chart', () => {
+    const Lb = LAB(), C = CPIY(); if (!J.ready('l-wgi', Lb && Lb !== 'bad' ? Lb : null, C)) return;
+    J.state.annual['l-wgi'] = true;
+    const sel = J.state['l-wgiS'] || ['tot', 'mfg', 'con', 'fi'];
+    const name = (k) => { const i = document.querySelector(`#l-wgi-view input[value="${k}"]`); return i ? i.parentElement.textContent.trim() : k; };
+    const COL = [BLUE, RED, YELLOW, GREEN, '#495057', NAVY, '#ADB5BD', '#7030A0', '#F1A9A0'];
+    const opts = Array.from(document.querySelectorAll('#l-wgi-view input')).map((i) => i.value).filter((k) => sel.includes(k));
+    const nom = (k) => Array.from((Lb[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
+    const real = (k) => nom(k).map((r) => { const c = C.get(+r.date.slice(0, 4)); return c == null ? null : { date: r.date, v: ((1 + r.v / 100) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean);
+    const series = [];
+    [['r', 'Real', null, real], ['n', 'Nominal', '5 3', nom]].forEach(([m, mn, dsh, f]) => opts.forEach((k, i) => series.push({
+      key: m, name: mn, nolegend: series.some((s) => s.key === m), tip: `${name(k)}, ${mn.toLowerCase()}`, color: COL[i % COL.length], dash: dsh, dec: 1, suf: '%', rows: f(k) })));
+    // colour key in the dropdown: each ticked industry's swatch takes its line colour
+    document.querySelectorAll('#l-wgi-view input').forEach((i) => { const sw = i.nextElementSibling; if (!sw) return; const n = opts.indexOf(i.value), c = n < 0 ? 'transparent' : COL[n % COL.length]; if (sw.style.background !== c) sw.style.background = c; });
+    J.chart('l-wgi', { off: 'l-wgi', unit: '% y/y', zero: true, a: true, aria: 'Singapore total wage change by industry, real and nominal, annual', series });
   });
 
   // Total | By type (her request 16 Dec 2026; by type: SingStat C030001, as published, from 2015)
