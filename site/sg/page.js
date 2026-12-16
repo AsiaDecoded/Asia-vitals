@@ -530,9 +530,10 @@
     const C = CPIY(), lv = new Map((h.inc_p50_lv || []).map((r) => [+r.date.slice(0, 4), r.v]));
     const rmi = (h.inc_p50_lv || []).map((r) => { const y = +r.date.slice(0, 4), c = C && C.get(y); return lv.has(y - 1) && c != null ? { date: r.date, v: ((lv.get(y) / lv.get(y - 1)) / (1 + c / 100) - 1) * 100 } : null; }).filter(Boolean);
     (h.inc_p50_real_adv || []).forEach((r) => { if (!lv.has(+r.date.slice(0, 4))) rmi.push({ date: r.date, v: r.v }); });
-    J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real median income growth, annual', series: [
+    J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity, real wage and real median income growth, annual', series: [
       { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: prod },
-      { key: 'rmi', name: 'Real median income', color: RED, suf: '%', rows: rmi }] });
+      { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') },
+      { key: 'rmi', name: 'Real median income', color: YELLOW, suf: '%', rows: rmi.filter((r) => r.date >= '2007') }] });
   });
   // Chart 2: job vacancy to unemployed person ratio, SA, end of quarter, as published (MOM mrsd_36)
   J.drawing('l-vu-chart', () => {
