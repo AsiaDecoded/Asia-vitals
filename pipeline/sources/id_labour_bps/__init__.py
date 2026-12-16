@@ -5,14 +5,14 @@ As published (WebAPI variables; national rows):
             2011-), 2560 (quarterly 2025-), read by id_cons_alt.unemployment()
   ur_area   by area (urban, rural, total), %, annual (August): var 1178, 2015-
   ur_age    by age group, %, annual (August): var 1180, 2015-
-  lfpr      participation rate by age group and total, %, Feb and Aug: var 714, 1986-2025; total also var 2518, 2025-
+  lfpr      participation rate by age group (1986-) and total (2018-), %, Feb and Aug: var 714, to 2025; total also var 2518, 2025-
   lfpr_sex  participation by sex, %, annual (August): var 2200 (row INDONESIA), 2018-
   emp       employed, thousand: var 1953 / 2560 (Jumlah, Penduduk Bekerja)
   emp_sec   employed by industry (17 sectors, KBLI), persons, Feb and Aug: var 1971 ("Total" column, 2018-2019) and
             var 2479 (2020-; wins); both must agree where they overlap
-  formal    formal employment share by area, %, annual (August): var 1169, 2015-
-  under     under-employment rate by area, %, annual (August): var 1182, 2015-
-  hours     employed by hours worked in the past week, persons, Feb and Aug: var 1006 ("Total" age row), 1986-
+  formal    formal employment share, urban and rural (2015-) and total (2018-), %, annual (August): var 1169
+  under     under-employment rate, urban and rural (2015-) and total (2018-), %, annual (August): var 1182
+  hours     employed by hours worked in the past week, persons, Feb and Aug: var 1006 ("Total" age row, from 2008)
   prod      growth of real GDP per worker, %, annual: var 1161 (row INDONESIA), 2011-
 Calculated (named so in the series' calc column):
   emp_grp_chg  change in employment over a year (same survey month a year earlier), thousand, by group: agriculture
@@ -246,8 +246,10 @@ def update(force=False, **_):
         _, recs = bps.var_data(vid)
         for r in recs:
             seen.setdefault((vid, r["year"]), set()).add((clean(r["vervar_label"])[:24], clean(r["turvar_label"])[:14], clean(r["turtahun_label"])[:10]))
-    need = {"ur": 1990, "ur_urban": 2016, "lfpr": 1990, "emp_A": 2019, "formal_total": 2016, "under_total": 2016,
-            "hours_lt35": 2000, "prod": 2012}
+    # BPS publishes no national total in the older years of these tables: participation total from 2018 (age groups
+    # from 1986), formal share and under-employment totals from 2018 (urban and rural from 2015), hours from 2008
+    need = {"ur": 1990, "ur_urban": 2016, "lfpr": 2018, "lfpr_15-19": 1990, "emp_A": 2019, "formal_total": 2018,
+            "formal_urban": 2016, "under_total": 2018, "under_urban": 2016, "hours_lt35": 2009, "prod": 2012}
     for s, y in need.items():
         ys = [r["date"] for r in rows if r["series"] == s]
         if not ys or ys[0][:4] > str(y):
