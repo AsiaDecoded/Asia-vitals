@@ -171,12 +171,12 @@
     }
     const ys = (ms, map) => (k) => Array.from((L[`${(map && map[k]) || k}||${ms}`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, x]) => ({ d: `${y}-01`, v: x }));
     const real = (k) => ys('wage_x')(k).map((r) => { const c = C && C.get(+r.d.slice(0, 4)); return c == null ? null : { d: r.d, v: ((1 + r.v / 100) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean);
-    // real median income growth (her request 16 Dec 2026): MOM's median gross monthly income incl. employer CPF of full-time
+    // real median income growth (her requests 16 Dec 2026): MOM's median gross monthly income excl. employer CPF of full-time
     // employed residents by industry (mrsd_50), y/y of the levels deflated by annual average CPI all items, as MOM derives
     // real income (calculated), from 2007; MOM has one median for wholesale & retail and one for accommodation & food
     // services (on the line between their rows), and the parts of community, social & personal services only
     const MK = { pad: 'csp|pubedu', hss: 'csp|health', aer: 'csp|arts', oth: 'csp|other' };
-    const rmed = (k) => { const m = L[MK[k] ? `${MK[k]}|median_income` : `${k}||median_income`] || new Map();
+    const rmed = (k) => { const m = L[MK[k] ? `${MK[k]}|median_income_x` : `${k}||median_income_x`] || new Map();
       return Array.from(m.entries()).sort((a, b) => a[0] - b[0]).filter(([y]) => y >= 2007 && m.has(y - 1)).map(([y, v]) => { const c = C && C.get(y); return c == null ? null : { d: `${y}-01`, v: ((v / m.get(y - 1)) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean); };
     // productivity: SingStat has wholesale & retail and accommodation & food services as one sector each, shown on the
     // line between their two rows; the parts of other services are SingStat's csp_ rows
@@ -185,9 +185,9 @@
       i: { series: rmed, what: 'real median income growth', color: GREEN, shared: { rt: 'wr', acc: 'af' } } };
     const sets = ['n', 'r', 'p', 'i'].filter((x) => sel.includes(x)).map((x) => SETS[x]);
     if (sets.length) rangeChart('l-wage', 'l-wage-table', sets, (d) => d.slice(0, 4), fp);
-    // median monthly income incl. employer CPF, latest year (MOM mrsd_50, as published); blank where MOM has no median
+    // median monthly income excl. employer CPF (her request 16 Dec 2026, like the wage change), latest year (MOM mrsd_50, as published); blank where MOM has no median
     const MIK = { pad: 'csp|pubedu', hss: 'csp|health', aer: 'csp|arts', oth: 'csp|other' };   // parts of other services: MOM's medians (pubedu = public administration and education combined)
-    const tbl = document.getElementById('l-wage-table'), med = (k) => L[MIK[k] ? `${MIK[k]}|median_income` : `${k}||median_income`] || new Map();
+    const tbl = document.getElementById('l-wage-table'), med = (k) => L[MIK[k] ? `${MIK[k]}|median_income_x` : `${k}||median_income_x`] || new Map();
     const my = Math.max(...Array.from(med('tot').keys()));
     if (tbl) {
       tbl.querySelectorAll('[data-c="miy"]').forEach((c) => { c.textContent = isFinite(my) ? String(my) : ''; });
