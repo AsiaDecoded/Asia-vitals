@@ -30,7 +30,8 @@
   };
   const views = (card, v, annual) => { J.state.annual[card] = annual; J.startOver[card] = J.setting(card, `start${v}`, J.setting(card, 'start', null)); };
 
-  // Row 1, left: unemployment rate. Monthly: seasonally adjusted and not; quarterly; annual from 1982 (as published).
+  // Row 1, left: unemployment rate. Monthly: seasonally adjusted and not, and youth (15-24, 15-30; not seasonally
+  // adjusted, from 2016); quarterly; annual from 1982 (as published).
   J.drawing('l-ur-chart', () => {
     const v = J.state['l-ur'];
     views('l-ur', v, v === 'A');
@@ -48,8 +49,10 @@
     }
     const m = M(); if (!J.ready('l-ur', m)) return;
     J.chart('l-ur', { unit: '%', zero: true, aria: 'Unemployment rate, monthly', series: [
-      { key: 'sa', name: 'Seasonally adjusted', color: NAVY, suf: '%', rows: s(m, 'sa_u_rate') },
-      { key: 'nsa', name: 'Not seasonally adjusted', color: LGREY, suf: '%', rows: s(m, 'u_rate') }] });
+      { key: 'sa', name: 'All ages, seasonally adjusted', color: NAVY, suf: '%', rows: s(m, 'sa_u_rate') },
+      { key: 'nsa', name: 'All ages', color: LGREY, suf: '%', rows: s(m, 'u_rate') },
+      { key: 'y24', name: 'Aged 15–24', color: RED, suf: '%', rows: s(m, 'u_rate_15_24') },
+      { key: 'y30', name: 'Aged 15–30', color: YELLOW, suf: '%', rows: s(m, 'u_rate_15_30') }] });
   });
 
   // Row 1, right: employment. Monthly: employed persons by status, stacked (from 2016). Annual: employed and labour force
