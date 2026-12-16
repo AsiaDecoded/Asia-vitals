@@ -2,13 +2,13 @@
  "code": "L2025-2025-2025-Q20263",
  "label": "GVA and employment to 2025, productivity to 2025, wage change to 2025",
  "table": "SingStat M015721, M015771, M182841, M183901, M183891, M183911, M016011; MOM via data.gov.sg, MOM StatShare and MOM income tables",
- "processed_at": "2026-12-15T14:14:51Z",
- "rows": 5610,
+ "processed_at": "2026-12-16T06:05:17Z",
+ "rows": 5994,
  "warnings": [
   "wage change: con 2023 given twice on data.gov.sg; second value (5.5) used for 2024",
   "wage change by industry [2025]: from MOM StatShare, not yet on data.gov.sg"
  ],
- "fingerprint": "4906e4e641123c16",
+ "fingerprint": "5ac7934bb9800924",
  "history": [
   {
    "code": "L2025-2025-2024",
@@ -20,7 +20,7 @@
   },
   {
    "code": "L2025-2025-2025-Q20263",
-   "processed_at": "2026-12-15T14:14:51Z"
+   "processed_at": "2026-12-16T06:05:17Z"
   }
  ]
 }
