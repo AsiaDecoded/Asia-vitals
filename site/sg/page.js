@@ -322,27 +322,14 @@
     const B = (J.state['l-trF'] || 'T') === 'B';
     const lg = document.getElementById('l-tr-lg'); if (lg && lg.hidden !== !B) lg.hidden = !B;
     if (B) {
+      // hover shows each type's share of the year's total, % (calculated from the published values; her request 16 Dec 2026)
+      const T = new Map((h.tr_tot || []).map((r) => [r.date, r.v]));
+      const sh = (rows, name) => (rows || []).map((r) => ({ ...r, n: T.get(r.date) ? `${name} (${Math.round(r.v / T.get(r.date) * 100)}% of total)` : name }));
       J.chart('l-tr', { off: 'l-tr-B', unit: 'S$ a year', a: true, aria: 'Government transfers per household member by type, annual', series: [
-        { key: 'reg', name: 'Regular', color: BLUE, bar: true, rows: h.trt_reg || [] },
-        { key: 'adhoc', name: 'Ad-hoc', color: RED, bar: true, rows: h.trt_adhoc || [] },
-        { key: 'kind', name: 'In-kind', color: YELLOW, bar: true, rows: h.trt_kind || [] },
+        { key: 'reg', name: 'Regular', color: BLUE, bar: true, rows: sh(h.trt_reg, 'Regular') },
+        { key: 'adhoc', name: 'Ad-hoc', color: RED, bar: true, rows: sh(h.trt_adhoc, 'Ad-hoc') },
+        { key: 'kind', name: 'In-kind', color: YELLOW, bar: true, rows: sh(h.trt_kind, 'In-kind') },
         { key: 'tot', name: 'Total', color: GREEN, top: true, rows: (h.tr_tot || []).filter((r) => r.date >= '2015') }] });
-      // data labels (her request 16 Dec 2026): each type's share of the year's total, % (calculated from the published
-      // values), inside segments of at least 7% that are tall enough; white text, dark on yellow
-      const svg = document.querySelector('#l-tr-chart svg'); if (!svg) return;
-      const fills = { [BLUE.toLowerCase()]: '#fff', [RED.toLowerCase()]: '#fff', [YELLOW.toLowerCase()]: '#495057' };
-      const segs = Array.from(svg.querySelectorAll('rect')).filter((r) => (r.getAttribute('fill') || '').toLowerCase() in fills);
-      const byX = d3.group(segs, (r) => r.getAttribute('x'));
-      byX.forEach((rs) => {
-        const tot = d3.sum(rs, (r) => +r.getAttribute('height'));
-        rs.forEach((r) => {
-          const hgt = +r.getAttribute('height'), sh = tot ? hgt / tot * 100 : 0;
-          if (sh < 7 || hgt < 13) return;
-          d3.select(svg).append('text').attr('x', +r.getAttribute('x') + +r.getAttribute('width') / 2).attr('y', +r.getAttribute('y') + hgt / 2 + 4)
-            .attr('text-anchor', 'middle').attr('pointer-events', 'none').style('fill', fills[r.getAttribute('fill').toLowerCase()])
-            .style('font-size', 'var(--cds-font-size-caption)').style('font-family', 'Arial, var(--font-anthropic-sans), sans-serif').text(`${Math.round(sh)}%`);
-        });
-      });
       return;
     }
     J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member, annual', series: [
