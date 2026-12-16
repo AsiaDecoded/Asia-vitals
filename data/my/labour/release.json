@@ -1,5 +1,5 @@
 {
- "code": "M202610-e6c51a",
+ "code": "M202610-aaa8ef",
  "label": "2026-10",
  "latest": "2026-10-01",
  "latest_quarter": "2026-07-01",
@@ -7,17 +7,21 @@
  "dosm_last_updated": "2026-12-11 13:00",
  "dosm_next_update": "2027-01-11 13:00",
  "table": "OpenDOSM lfs_*, formal_wages, wages_age, wages_real_state, productivity_*",
- "processed_at": "2026-12-16T06:49:59Z",
+ "processed_at": "2026-12-16T07:24:05Z",
  "rows": 311,
  "warnings": [
   "employment by status does not add to employed in 1 months (rounding), e.g. ['2026-09-01']"
  ],
- "fingerprint": "e6c51a6b2000c144",
- "long_rows": 5517,
+ "fingerprint": "aaa8effc233f098e",
+ "long_rows": 6299,
  "history": [
   {
    "code": "M202610-e6c51a",
    "processed_at": "2026-12-16T06:49:59Z"
+  },
+  {
+   "code": "M202610-aaa8ef",
+   "processed_at": "2026-12-16T07:24:05Z"
   }
  ]
 }
