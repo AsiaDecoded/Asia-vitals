@@ -314,10 +314,20 @@
 
   // Chart 6: average annual government transfers per household member, all resident households, S$ a year, as
   // published (SingStat 17920; her choice 15 Dec 2026: the total, from 2003)
+  // Total | By type (her request 16 Dec 2026; by type: SingStat C030001, as published, from 2015)
+  J.seg('l-tr', 'l-trF');
   J.drawing('l-tr-chart', () => {
     const h = HH(); if (!J.ready('l-tr', h)) return;
     J.state.annual['l-tr'] = true;
-    const lg = document.getElementById('l-tr-lg'); if (lg && !lg.hidden) lg.hidden = true;
+    const B = (J.state['l-trF'] || 'T') === 'B';
+    const lg = document.getElementById('l-tr-lg'); if (lg && lg.hidden !== !B) lg.hidden = !B;
+    if (B) {
+      J.chart('l-tr', { off: 'l-tr-B', unit: 'S$ a year', a: true, aria: 'Government transfers per household member by type, annual', series: [
+        { key: 'reg', name: 'Regular', color: BLUE, bar: true, rows: h.trt_reg || [] },
+        { key: 'adhoc', name: 'Ad-hoc', color: RED, bar: true, rows: h.trt_adhoc || [] },
+        { key: 'kind', name: 'In-kind', color: YELLOW, bar: true, rows: h.trt_kind || [] }] });
+      return;
+    }
     J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member, annual', series: [
       { key: 'tr', name: 'Transfers', color: BLUE, bar: true, rows: h.tr_tot || [] }] });
   });
