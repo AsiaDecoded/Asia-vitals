@@ -299,16 +299,6 @@ def update(**_):
             errors.append(f"C030026: {len(rows) - n0} income-source values read")
     except Exception as e:  # noqa: BLE001
         errors.append(f"SingStat C030026 (market income by source) not read: {e!r}")
-    # TEMPORARY probe (16 Dec 2026): average income incl. transfers, and taxes
-    _d = []
-    for tid in ("C030016", "C030018", "17922"):
-        try:
-            dd = singstat._get(f"{singstat.BASE}/tabledata/{tid}?limit=5000").get("Data") or {}
-            for r in (dd.get("row") or []):
-                _d.append(f"{tid} {str(r.get('rowText'))[:40]!r}: " + ", ".join(f"{x.get('key')}={x.get('value')}" for x in (r.get('columns') or []) if str(x.get('key'))[:4] >= "2014" or not str(x.get('key'))[:4].isdigit()))
-        except Exception as e:  # noqa: BLE001
-            _d.append(f"{tid} failed {e!r}")
-    raise CheckFailed(["LAYOUT DUMP"] + [s[:400] for s in _d])
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
