@@ -305,6 +305,31 @@
   const PCD = () => memo('sg_gdp_exp', 'pcd', (d) => { const n = new Map(), r = new Map();
     d.forEach((x) => { if (x.component !== 'Private consumption') return; const k = String(x.date).slice(0, 10), a = J.num(x.nominal_level_orig), b = J.num(x.real_level_orig); if (a != null) n.set(k, a); if (b != null) r.set(k, b); });
     return { n, r }; });
+  // GDP tab, Chart 7 (her request 16 Dec 2026): private consumption and personal disposable income, annual growth, real |
+  // nominal, all calculated from DOS data: consumption = the year's four quarters summed (M014871 current prices, M014811
+  // chained 2015 dollars, NSA); disposable income = its SA quarters summed (M016082), real deflated by the private
+  // consumption deflator of the same quarters; the latest year to date against the same quarters a year earlier
+  J.seg('g-pdi', 'g-pdiF', 'v');
+  J.drawing('g-pdi-chart', () => {
+    const h = HH(), PC = PCD(); if (!J.ready('g-pdi', h, PC)) return;
+    J.state.annual['g-pdi'] = true;
+    const R = (J.state['g-pdiF'] || 'R') === 'R', P = new Map((h.pdi || []).map((r) => [r.date, r.v]));
+    const s = (dd, m) => d3.sum(dd, (d) => (m.has(d) ? m.get(d) : NaN));
+    const byY = d3.group(Array.from(PC.n.keys()).sort(), (d) => +d.slice(0, 4)), ys = Array.from(byY.keys()).sort(), last = ys[ys.length - 1];
+    const ce = [], di = [];
+    ys.forEach((y) => {
+      const ds = byY.get(y), pd = ds.map((d) => `${y - 1}${d.slice(4)}`);
+      if (ds.length < 4 && y !== last) return;
+      const defl = (s(ds, PC.n) / s(ds, PC.r)) / (s(pd, PC.n) / s(pd, PC.r));
+      const c = R ? s(ds, PC.r) / s(pd, PC.r) : s(ds, PC.n) / s(pd, PC.n), p = (s(ds, P) / s(pd, P)) / (R ? defl : 1);
+      const row = (g) => (ds.length === 4 ? { date: `${y}-01-01`, v: (g - 1) * 100 } : { date: `${y}-01-01`, v: (g - 1) * 100, h: true, t: `Jan–${MONQ[ds.length - 1]} ${y}` });
+      if (isFinite(c)) ce.push(row(c)); if (isFinite(p)) di.push(row(p));
+    });
+    J.chart('g-pdi', { off: 'g-pdi-A', unit: R ? '% y/y, real' : '% y/y, nominal', zero: true, a: true, aria: `Singapore private consumption and disposable income growth, ${R ? 'real' : 'nominal'}, annual`, series: [
+      { key: 'pce', name: 'Private consumption', color: BLUE, suf: '%', rows: ce },
+      { key: 'pdi', name: 'Disposable income', color: RED, suf: '%', rows: di }] });
+  });
+
   J.drawing('l-inc-chart', () => {
     const h = HH(), PC = PCD(); if (!J.ready('l-inc', h, PC)) return;
     J.state.annual['l-inc'] = true;
