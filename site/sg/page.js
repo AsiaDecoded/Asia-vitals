@@ -403,8 +403,7 @@
   });
 
   // Chart 7 (her request 16 Dec 2026): MOM's gross monthly income from employment incl. employer CPF, June, S$, as
-  // published: median of all employed residents (mrsd_32), median (P50) and 20th percentile (P20) of full-time employed
-  // residents (mrsd_43). Annual change: nominal, y/y of the published levels (calculated); none across MOM's n.a. years.
+  // published: median (P50) and 20th percentile (P20) of full-time employed residents (mrsd_43). Annual change: nominal, y/y of the published levels (calculated); none across MOM's n.a. years.
   J.seg('l-pinc', 'l-pincF');
   J.drawing('l-pinc-chart', () => {
     const h = HH(); if (!J.ready('l-pinc', h)) return;
@@ -415,9 +414,8 @@
     const s = (k) => (L ? (h[k] || []) : yoy(h[k] || []));
     J.chart('l-pinc', { off: 'l-pinc', unit: L ? 'S$ a month' : '% y/y, nominal', zero: !L, a: true,
       aria: `Singapore gross monthly income from employment, median and 20th percentile, ${L ? 'level' : 'annual change'}`, series: [
-        { key: 'all', name: 'Total median', color: BLUE, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_all_lv') },
-        { key: 'p50', name: 'P50, full-time', color: RED, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_p50_lv') },
-        { key: 'p20', name: 'P20, full-time', color: YELLOW, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_p20_lv') }] });
+        { key: 'p50', name: 'P50, full-time', color: BLUE, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_p50_lv') },
+        { key: 'p20', name: 'P20, full-time', color: RED, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_p20_lv') }] });
   });
 
   // Chart 8 (her request 16 Dec 2026): MOM's total wage change excluding employer CPF by industry, %, as published
