@@ -418,24 +418,27 @@
         { key: 'p20', name: 'P20, full-time', color: RED, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_p20_lv') }] });
   });
 
-  // Chart 8 (her request 16 Dec 2026): MOM's total wage change excluding employer CPF by industry, %, as published
-  // (mrsd_16), solid; real: deflated by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1
-  // (calculated), dashed. Industries chosen in the dropdown, each in its own colour; the legend shows or hides a measure.
+  // Chart 8 (her requests 16 Dec 2026): MOM's median gross monthly income from employment incl. employer CPF of full-time
+  // employed residents by industry, June (mrsd_50). Nominal: y/y of the published levels (calculated), solid; real: deflated
+  // as MOM does by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1 (calculated), dashed. From 2007;
+  // none across MOM's n.a. years. Industries chosen in the dropdown, each in its own colour; the legend shows or hides a measure.
   J.drawing('l-iwg-chart', () => {
-    const Lb = LAB(), C = CPIY(); if (!J.ready('l-iwg', Lb, C)) return;
+    const Lb = LAB(), C = CPIY(); if (!J.ready('l-iwg', Lb && Lb !== 'bad' ? Lb : null, C)) return;
     J.state.annual['l-iwg'] = true;
     const sel = J.state['l-iwgS'] || ['tot', 'mfg', 'con', 'fi'];
     const name = (k) => { const i = document.querySelector(`#l-iwg-view input[value="${k}"]`); return i ? i.parentElement.textContent.trim() : k; };
     const COL = [BLUE, RED, YELLOW, GREEN, '#495057', NAVY, '#ADB5BD', '#7030A0', '#F1A9A0'];
     const opts = Array.from(document.querySelectorAll('#l-iwg-view input')).map((i) => i.value).filter((k) => sel.includes(k));
-    const nom = (k) => Array.from((Lb[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
+    const key = (k) => (k.includes('|') ? `${k}|median_income` : `${k}||median_income`);
+    const nom = (k) => { const m = Lb[key(k)] || new Map();
+      return Array.from(m.entries()).sort((a, b) => a[0] - b[0]).filter(([y]) => y >= 2007 && m.has(y - 1)).map(([y, v]) => ({ date: `${y}-01-01`, v: (v / m.get(y - 1) - 1) * 100 })); };
     const real = (k) => nom(k).map((r) => { const c = C.get(+r.date.slice(0, 4)); return c == null ? null : { date: r.date, v: ((1 + r.v / 100) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean);
     const series = [];
-    [['n', 'Nominal', null, nom], ['r', 'Real', '5 3', real]].forEach(([m, mn, dash, f]) => opts.forEach((k, i) => series.push({
-      key: m, name: mn, nolegend: series.some((s) => s.key === m), tip: `${name(k)}, ${mn.toLowerCase()}`, color: COL[i % COL.length], dash, dec: 1, suf: '%', rows: f(k) })));
+    [['n', 'Nominal', null, nom], ['r', 'Real', '5 3', real]].forEach(([m, mn, dsh, f]) => opts.forEach((k, i) => series.push({
+      key: m, name: mn, nolegend: series.some((s) => s.key === m), tip: `${name(k)}, ${mn.toLowerCase()}`, color: COL[i % COL.length], dash: dsh, dec: 1, suf: '%', rows: f(k) })));
     // colour key in the dropdown: each ticked industry's swatch takes its line colour
     document.querySelectorAll('#l-iwg-view input').forEach((i) => { const sw = i.nextElementSibling; if (!sw) return; const n = opts.indexOf(i.value), c = n < 0 ? 'transparent' : COL[n % COL.length]; if (sw.style.background !== c) sw.style.background = c; });
-    J.chart('l-iwg', { off: 'l-iwg', unit: '% y/y', zero: true, a: true, aria: 'Singapore total wage change by industry, nominal and real, annual', series });
+    J.chart('l-iwg', { off: 'l-iwg', unit: '% y/y', zero: true, a: true, aria: 'Singapore median income growth by industry, nominal and real, annual', series });
   });
 
   // Total | By type (her request 16 Dec 2026; by type: SingStat C030001, as published, from 2015)
