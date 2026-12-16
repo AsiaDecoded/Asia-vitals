@@ -219,22 +219,34 @@ def update(**_):
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(rr.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM retrenchment by residential status not read: {e!r}")
-    # TEMPORARY layout dump (16 Dec 2026): income percentiles and employment rate
-    _d = []
+    # gross monthly income from employment incl. employer CPF of full-time employed residents, June: real change, %,
+    # at the median (P50) and 20th percentile (P20), as published (MOM mrsd_43; her request 16 Dec 2026)
     try:
         from sources.sg_labour import mom
-        il = mom.links(mom.PAGE); el = mom.links(mom.PAGE_EMP)
-        for k, u in [(k, il[k]) for k in il if k.endswith(".xlsx") and (k.startswith("mrsd_43") or k.startswith("mrsd_FT"))] + [(k, el[k]) for k in el if k.startswith("mrsd_30")]:
-            wb = mom._book(mom._get(u))
-            _d.append(f"=== {k} sheets {[ws.title for ws in wb.worksheets]}")
-            for ws in wb.worksheets[:4]:
-                rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
-                _d.append(f"== {ws.title} ({len(rows_)} rows)")
-                for r in rows_[:26]:
-                    if any(x is not None for x in r): _d.append(repr(r[:11])[:230])
+        il = mom.links(mom.PAGE)
+        k43 = next(k for k in il if k.startswith("mrsd_43") and k.endswith(".xlsx"))
+        inc, blocks = mom.income_pct(mom._get(il[k43]))
+        for k in ("inc_p50_real", "inc_p20_real"):
+            if len(inc.get(k, {})) < 15:
+                errors.append(f"mrsd_43: {len(inc.get(k, {}))} years of {k}; blocks found: {blocks}")
+            rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(inc.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
-        _d.append(f"dump failed {e!r}")
-    raise CheckFailed(["LAYOUT DUMP"] + _d)
+        errors.append(f"MOM income percentiles not read: {e!r}")
+    # TEMPORARY layout dump (16 Dec 2026): employment rate table
+    try:
+        from sources.sg_labour import mom
+        el = mom.links(mom.PAGE_EMP)
+        k30 = next(k for k in el if k.startswith("mrsd_30") and k.endswith(".xlsx"))
+        wb = mom._book(mom._get(el[k30]))
+        _d = [f"=== {k30} sheets {[ws.title for ws in wb.worksheets]}"]
+        for ws in wb.worksheets[:3]:
+            rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
+            _d.append(f"== {ws.title} ({len(rows_)} rows)")
+            for r in rows_[:30]:
+                if any(x is not None for x in r): _d.append(repr(r[:10])[:220])
+        errors += ["LAYOUT DUMP"] + _d
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"dump failed {e!r}")
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))

@@ -336,6 +336,29 @@ def retrench_by_residence(raw):
     return out
 
 
+def income_pct(raw):
+    """({"inc_p50_real": {year: %}, "inc_p20_real": {...}, plus nominal}, [block labels]) gross monthly income from
+    employment incl. employer CPF of full-time employed residents (mrsd_43, sheet "Res_income_incpf"): blocks headed in
+    the second column ("Level (Dollars)", then change blocks), years down, median in column 2 and P20 in column 3."""
+    wb = _book(raw)
+    ws = next((w for w in wb.worksheets if "incpf" in w.title.lower() and "exc" not in w.title.lower()), wb.worksheets[0])
+    out, blocks, block = {}, [], None
+    for row in ws.iter_rows(values_only=True):
+        cells = list(row) + [None, None, None]
+        if cells[0] is None and isinstance(cells[1], str) and cells[1].strip():
+            block = _norm(cells[1]); blocks.append(block)
+            continue
+        if not block or not isinstance(cells[0], (int, float)) or not 1990 <= cells[0] <= 2100:
+            continue
+        kind = "real" if "real" in block else "nom" if ("nominal" in block or "change" in block) else None
+        if not kind:
+            continue
+        for col, p in ((1, "p50"), (2, "p20")):
+            if isinstance(cells[col], (int, float)):
+                out.setdefault(f"inc_{p}_{kind}", {})[int(cells[0])] = float(cells[col])
+    return out, blocks
+
+
 def _unused_dump(raw, n=40):
     """First rows of every sheet, for a first look at a file's layout (printed to the run log)."""
     out = []
