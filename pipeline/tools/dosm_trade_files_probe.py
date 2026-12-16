@@ -64,7 +64,10 @@ def main(out):
             if code == 200 and b:
                 (out / ("link_" + u.rsplit("/", 1)[1])).write_bytes(b)
     for p in out.glob("*.pdf"):
-        subprocess.run(["pdftotext", "-layout", str(p), str(p.with_suffix(".txt"))], capture_output=True)
+        try:
+            subprocess.run(["pdftotext", "-layout", str(p), str(p.with_suffix(".txt"))], capture_output=True)
+        except FileNotFoundError:
+            break
     (out / "report.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep, indent=1)[:6000])
 
