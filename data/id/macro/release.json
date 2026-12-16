@@ -1,12 +1,12 @@
 {
- "code": "M2026-12-4f7f37",
+ "code": "M2026-12-dc0192",
  "label": "Latest: GDP 2026-07, CPI 2026-11, balance of payments 2026-07, reserves 2026-10",
  "seki_v1": "Mon, 23 Nov 2026 11:33:14 GMT",
  "seki_vi1": "Fri, 13 Nov 2026 02:13:45 GMT",
- "processed_at": "2026-12-15T19:42:00Z",
+ "processed_at": "2026-12-16T11:53:04Z",
  "rows": 4933,
  "warnings": [],
- "fingerprint": "4f7f37ea63ad1f54",
+ "fingerprint": "dc0192e1e02fc4a0",
  "long_rows": 4933,
  "sheets": [
   "5.1: header row 9, items [1, 2, 54, 56], 268 values",
@@ -60,6 +60,10 @@
   {
    "code": "M2026-12-4f7f37",
    "processed_at": "2026-12-15T19:42:00Z"
+  },
+  {
+   "code": "M2026-12-dc0192",
+   "processed_at": "2026-12-16T11:53:04Z"
   }
  ]
 }
