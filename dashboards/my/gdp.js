@@ -428,9 +428,8 @@ dash.calc('gdp_table_4q', {
     { k: 'm', name: 'Imports', codes: ['e6'], color: PURPLE, sign: -1 },
   ];
   const EXP_G = [EXP[0], EXP[1], EXP[2], EXP[4], { ...EXP[5], sign: 1 }];
-  // contributions: net exports (exports less imports, Pri 11 Dec 2026) in place of the two
-  const EXP_C = [EXP[0], EXP[1], EXP[2], EXP[3], { k: 'nx', name: 'Net exports', codes: ['e5', '-e6'], color: BLUE }];
-  J.drawing('g-comp-chart', () => partsChart('g-comp', EXP, EXP_G, EXP_C));
+  // contributions: exports and imports as separate bars, imports below zero (Pri 16 Dec 2026, replacing net exports)
+  J.drawing('g-comp-chart', () => partsChart('g-comp', EXP, EXP_G));
 
   // Table: rows and labels in index.html (<tr data-k="DOSM code">); J.sparkTable fills the sparkline, latest value and
   // typical range; this fills the share and contribution cells (data-c="share", "contrib").
