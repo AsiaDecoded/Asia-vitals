@@ -348,8 +348,16 @@ def income_pct(raw):
         if cells[0] is None and isinstance(cells[1], str) and cells[1].strip():
             block = _norm(cells[1]); blocks.append(block)
             continue
-        if not block or not isinstance(cells[0], (int, float)) or not 1990 <= cells[0] <= 2100:
+        y0 = cells[0]
+        if isinstance(y0, str):
+            s = y0.strip().rstrip("*abcdefghp ").strip()
+            m2 = re.fullmatch(r"(\d{4})\s*[-–]\s*(\d{4})", s)
+            y0 = int(s) if re.fullmatch(r"\d{4}", s) else (int(m2.group(2)) if m2 and int(m2.group(2)) - int(m2.group(1)) == 1 else None)
+        if not block or not isinstance(y0, (int, float)) or not 1990 <= y0 <= 2100:
+            if block and cells[0] is not None and len(blocks) < 40:
+                blocks.append(f"row {str(cells[0])[:20]!r}|{str(cells[1])[:8]}")
             continue
+        cells[0] = int(y0)
         kind = "real" if "real" in block else "nom" if ("nominal" in block or "change" in block) else None
         if not kind:
             continue
@@ -357,6 +365,30 @@ def income_pct(raw):
             if isinstance(cells[col], (int, float)):
                 out.setdefault(f"inc_{p}_{kind}", {})[int(cells[0])] = float(cells[col])
     return out, blocks
+
+
+def emp_rate(raw):
+    """{key: {year: %}} resident employment rate by age, June, from mrsd_30 (first sheet, years across; the first block,
+    before "Male", is both sexes): total (15+), 25-64, 15-24, 25-54, 55-64, 65+."""
+    ws = _book(raw).worksheets[0]
+    keys = {"total": "er_tot", "25 to 64": "er_2564", "15 to 24": "er_1524", "25 to 54": "er_2554", "55 to 64": "er_5564", "65 & over": "er_65"}
+    years, out = None, {}
+    for row in ws.iter_rows(values_only=True):
+        cells = list(row)
+        ys = {i: int(c) for i, c in enumerate(cells) if isinstance(c, (int, float)) and 1990 <= c <= 2100}
+        if years is None and len(ys) > 5:
+            years = ys
+            continue
+        lab = _norm(cells[0] if cells else "")
+        if years and lab == "male":
+            break
+        k = keys.get(lab)
+        if years and k:
+            for i, y in years.items():
+                v = cells[i] if i < len(cells) else None
+                if isinstance(v, (int, float)):
+                    out.setdefault(k, {})[y] = float(v)
+    return out
 
 
 def _unused_dump(raw, n=40):

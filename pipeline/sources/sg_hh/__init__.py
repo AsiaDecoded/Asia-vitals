@@ -22,6 +22,8 @@ Downloaded here (SingStat Table Builder):
   MOM Labour Force in Singapore report, Section E table E12: resident time-related under-employment rate, June.
   MOM mrsd_39 (employment tables page): annual employment change by residential status, '000.
   MOM mrsd_71 (retrenchment tables page): retrenchments by residential status, annual, number and incidence.
+  MOM mrsd_43 (income tables page): real change in income from employment of full-time employed residents, P50, P20.
+  MOM mrsd_30 (employment tables page): resident employment rate by age, June.
   MOM mrsd_22 (stats.mom.gov.sg hours worked tables page): average weekly total paid hours worked per employee, all
     industries, quarterly (her request 15 Dec 2026): series hours.
   17920 average annual government transfers per household member among resident households by type of dwelling
@@ -232,21 +234,18 @@ def update(**_):
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(inc.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM income percentiles not read: {e!r}")
-    # TEMPORARY layout dump (16 Dec 2026): employment rate table
+    # resident employment rate by age, June, % (MOM mrsd_30, from 1991; her request 16 Dec 2026)
     try:
         from sources.sg_labour import mom
         el = mom.links(mom.PAGE_EMP)
         k30 = next(k for k in el if k.startswith("mrsd_30") and k.endswith(".xlsx"))
-        wb = mom._book(mom._get(el[k30]))
-        _d = [f"=== {k30} sheets {[ws.title for ws in wb.worksheets]}"]
-        for ws in wb.worksheets[:3]:
-            rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
-            _d.append(f"== {ws.title} ({len(rows_)} rows)")
-            for r in rows_[:30]:
-                if any(x is not None for x in r): _d.append(repr(r[:10])[:220])
-        errors += ["LAYOUT DUMP"] + _d
+        er = mom.emp_rate(mom._get(el[k30]))
+        for k in ("er_tot", "er_2564", "er_1524", "er_65"):
+            if len(er.get(k, {})) < 25:
+                errors.append(f"mrsd_30: {len(er.get(k, {}))} years of {k}")
+        rows += [{"date": f"{y}-01-01", "series": k, "value": v} for k, d in er.items() for y, v in sorted(d.items())]
     except Exception as e:  # noqa: BLE001
-        errors.append(f"dump failed {e!r}")
+        errors.append(f"MOM employment rate not read: {e!r}")
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
