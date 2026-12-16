@@ -248,22 +248,12 @@ def update(**_):
         rows += [{"date": f"{y}-01-01", "series": k, "value": v} for k, d in er.items() for y, v in sorted(d.items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM employment rate not read: {e!r}")
-    # TEMPORARY probe (16 Dec 2026): SingStat table of transfers per household member by transfer type
-    _d = []
-    for kw in ("Government Transfers Per Household Member", "Transfer Type"):
-        try:
-            j = singstat._get(f"{singstat.BASE}/resourceid?keyword={urllib.parse.quote(kw)}&searchOption=all")
-            for r in ((j.get("Data") or {}).get("records") or [])[:25]:
-                _d.append(f"{kw}: {r.get('id')} | {str(r.get('title'))[:150]}")
-        except Exception as e:  # noqa: BLE001
-            _d.append(f"search {kw} failed {e!r}")
-    for tid in range(17921, 17931):
-        try:
-            j = singstat._get(f"{singstat.BASE}/tabledata/{tid}?limit=3")
-            dd = j.get("Data") or {}
-            _d.append(f"{tid}: {str(dd.get('title'))[:150]} | rows {[str(x.get('rowText'))[:40] for x in (dd.get('row') or [])[:3]]}")
-        except Exception as e:  # noqa: BLE001
-            _d.append(f"{tid}: {e!r}"[:120])
+    # TEMPORARY dump (16 Dec 2026): C030001 layout
+    j = singstat._get(f"{singstat.BASE}/tabledata/C030001?limit=5000")
+    dd = j.get("Data") or {}
+    _d = [f"title {dd.get('title')}", f"keys {list(dd.keys())}"]
+    for r in (dd.get("row") or [])[:30]:
+        _d.append(f"row {r.get('rowText')!r} uom {r.get('uoM')!r} cols {[(x.get('key'), x.get('value')) for x in (r.get('columns') or [])][:14]}"[:330])
     raise CheckFailed(["LAYOUT DUMP"] + _d)
     if errors:
         raise CheckFailed(errors)
