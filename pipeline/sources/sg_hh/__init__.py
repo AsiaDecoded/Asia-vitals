@@ -122,6 +122,13 @@ TRANSFER_TYPES = {
 }
 
 
+# Real change in gross monthly income from employment (incl. employer CPF) of full-time employed residents, %, from MOM's
+# Labour Force in Singapore advance release (27 Nov 2026), for the year before MOM's tables (mrsd_43) carry its level:
+# median (P50) and 20th percentile (P20). Typed in from the release (her request 16 Dec 2026); the page uses these only
+# for years with no mrsd_43 level. Add the next year's from its advance release each November.
+INCOME_ADVANCE = {2026: {"inc_p50_real_adv": 2.2, "inc_p20_real_adv": 1.3}}
+
+
 def update(**_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
@@ -142,6 +149,7 @@ def update(**_):
             except (TypeError, ValueError, IndexError):
                 continue
     rows += _transfers(errors)
+    rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, d in INCOME_ADVANCE.items() for k, v in d.items()]
     # job vacancy to unemployed person ratio, SA (MOM mrsd_36_JVUEMP.xlsx, as published; her approval of MOM's file host,
     # 15 Dec 2026): quarterly (vu) and annual average (vu_a)
     try:
