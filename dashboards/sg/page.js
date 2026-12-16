@@ -436,7 +436,7 @@
   // Chart 7: productivity and real wage growth, annual (her requests 15 Dec 2026): productivity (M015771) and real wage
   // (MOM) as published; productivity year to date from the quarterly levels (calculated).
   J.drawing('l-pw-chart', () => {
-    const L = LAB(), h = HH(), C = CPIY(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h, C)) return;
+    const L = LAB(), h = HH(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h)) return;
     J.state.annual['l-pw'] = true;   // annual only (her request 15 Dec 2026)
     const ann = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
     const yoy = (rows, lag) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
@@ -453,8 +453,7 @@
     J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real wage growth, annual', series: [
       { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: prod },
       { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') },
-      { key: 'nwage', name: 'Nominal wage', color: GREEN, suf: '%', rows: ann('tot||wage_nominal').filter((r) => r.date >= '2001') },
-      { key: 'p50', name: 'Median real income', color: YELLOW, suf: '%', rows: realInc(h, C, 'inc_p50_lv') }] });
+      { key: 'nwage', name: 'Nominal wage', color: YELLOW, suf: '%', rows: ann('tot||wage_nominal').filter((r) => r.date >= '2001') }] });
   });
   // Chart 2: job vacancy to unemployed person ratio, SA, end of quarter, as published (MOM mrsd_36)
   J.drawing('l-vu-chart', () => {
