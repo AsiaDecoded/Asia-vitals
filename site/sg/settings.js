@@ -8,6 +8,7 @@ window.JG_SETTINGS = {
   'l-ur': { start: '2000-01-01' },
   'l-slack': { start: '2015-01-01' },
   'l-ret': { start: '2007-01-01' },
+  'l-hsrc': { start: '2015-01-01' },
   'l-ejw': { start: '1991-01-01' },
   'l-pw': { start: '2001-01-01' },
   'l-er': { start: '2000-01-01' },
