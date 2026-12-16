@@ -419,8 +419,8 @@
   });
 
   // Chart 8 (her requests 16 Dec 2026): MOM's median gross monthly income from employment incl. employer CPF of full-time
-  // employed residents by industry, June (mrsd_50). Nominal: y/y of the published levels (calculated), solid; real: deflated
-  // as MOM does by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1 (calculated), dashed. From 2007;
+  // employed residents by industry, June (mrsd_50). Nominal: y/y of the published levels (calculated), dashed; real: deflated
+  // as MOM does by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1 (calculated), solid. From 2002;
   // none across MOM's n.a. years. Industries chosen in the dropdown, each in its own colour; the legend shows or hides a measure.
   J.drawing('l-iwg-chart', () => {
     const Lb = LAB(), C = CPIY(); if (!J.ready('l-iwg', Lb && Lb !== 'bad' ? Lb : null, C)) return;
@@ -431,10 +431,10 @@
     const opts = Array.from(document.querySelectorAll('#l-iwg-view input')).map((i) => i.value).filter((k) => sel.includes(k));
     const key = (k) => (k.includes('|') ? `${k}|median_income` : `${k}||median_income`);
     const nom = (k) => { const m = Lb[key(k)] || new Map();
-      return Array.from(m.entries()).sort((a, b) => a[0] - b[0]).filter(([y]) => y >= 2007 && m.has(y - 1)).map(([y, v]) => ({ date: `${y}-01-01`, v: (v / m.get(y - 1) - 1) * 100 })); };
+      return Array.from(m.entries()).sort((a, b) => a[0] - b[0]).filter(([y]) => m.has(y - 1)).map(([y, v]) => ({ date: `${y}-01-01`, v: (v / m.get(y - 1) - 1) * 100 })); };
     const real = (k) => nom(k).map((r) => { const c = C.get(+r.date.slice(0, 4)); return c == null ? null : { date: r.date, v: ((1 + r.v / 100) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean);
     const series = [];
-    [['n', 'Nominal', null, nom], ['r', 'Real', '5 3', real]].forEach(([m, mn, dsh, f]) => opts.forEach((k, i) => series.push({
+    [['r', 'Real', null, real], ['n', 'Nominal', '5 3', nom]].forEach(([m, mn, dsh, f]) => opts.forEach((k, i) => series.push({
       key: m, name: mn, nolegend: series.some((s) => s.key === m), tip: `${name(k)}, ${mn.toLowerCase()}`, color: COL[i % COL.length], dash: dsh, dec: 1, suf: '%', rows: f(k) })));
     // colour key in the dropdown: each ticked industry's swatch takes its line colour
     document.querySelectorAll('#l-iwg-view input').forEach((i) => { const sw = i.nextElementSibling; if (!sw) return; const n = opts.indexOf(i.value), c = n < 0 ? 'transparent' : COL[n % COL.length]; if (sw.style.background !== c) sw.style.background = c; });

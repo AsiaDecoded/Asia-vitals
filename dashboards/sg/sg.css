@@ -87,7 +87,7 @@
 #l-emp-table:not(.no-g) th.er-rng { width: 45%; }
 .er-k { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; font-size: 0.75rem; color: #495057; }
 
-/* line-style legend (Nominal solid, Real dashed): the dot is drawn as a short line */
+/* line-style legend (Real solid, Nominal dashed): the dot is drawn as a short line */
 .sg-lg.sg-ls > button .ad-dot { background: none !important; width: 16px; height: 0; border-radius: 0; border-top: 2px solid #495057; }
-.sg-lg.sg-ls > button[data-k="r"] .ad-dot { border-top-style: dashed; }
+.sg-lg.sg-ls > button[data-k="n"] .ad-dot { border-top-style: dashed; }
 .er-ms-list .iwg-sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
