@@ -57,13 +57,36 @@ dash.calc('gdp_latest', {
   },
 });
 
+// Domestic demand (calculated, Pri 16 Dec 2026): private consumption + government consumption + gross fixed capital
+// formation (e1 + e2 + e3, as DOSM's releases define it, without inventories), added as code 'dd' to the quarterly or
+// annual rows; real y/y from its 2015-price level a year earlier (levels at 2015 prices add up exactly).
+const DD = ['e1', 'e2', 'e3'];
+const addDD = (rows) => {
+  const by = new Map();
+  rows.forEach((r) => {
+    if (!DD.includes(r.code)) return;
+    const o = by.get(r.date) || { date: r.date, code: 'dd', component: 'Domestic demand', real: 0, nom: 0, nr: 0, nn: 0 };
+    if (r.real_level !== '' && r.real_level != null) { o.real += +r.real_level; o.nr += 1; }
+    if (r.nominal_level !== '' && r.nominal_level != null) { o.nom += +r.nominal_level; o.nn += 1; }
+    by.set(r.date, o);
+  });
+  const lv = new Map(Array.from(by.values()).filter((o) => o.nr === 3).map((o) => [o.date, o.real]));
+  const dd = Array.from(by.values()).map((o) => {
+    const prev = lv.get(`${+o.date.slice(0, 4) - 1}${o.date.slice(4)}`), cur = o.nr === 3 ? o.real : null;
+    return { date: o.date, code: 'dd', component: o.component, real_level: cur == null ? '' : String(cur),
+      nominal_level: o.nn === 3 ? String(o.nom) : '', real_yoy: cur != null && prev ? String((cur / prev - 1) * 100) : '' };
+  });
+  return rows.concat(dd);
+};
+
 // The table's rows (key = DOSM code), in the State of the economy table's layout: real y/y as published, quarterly, for
 // the sparkline, latest value and typical range; change in inventories (e4) as % of nominal GDP instead (no meaningful y/y).
 dash.calc('gdp_table', {
   title: 'GDP by industry and expenditure, quarterly',
   description: 'One row per DOSM code and quarter: real y/y as published (measure yoy); for change in inventories and valuables (e4), its nominal value as % of nominal GDP (calculated, measure pct). Imports have no better direction.',
   inputs: ['my_gdp'],
-  fn: (my_gdp) => {
+  fn: (raw) => {
+    const my_gdp = addDD(raw);
     const Q = gIndex(my_gdp);
     const out = [];
     my_gdp.forEach((r) => {
@@ -82,7 +105,8 @@ dash.calc('gdp_cagr5', {
   title: 'Five-year compound growth, real',
   description: 'Per DOSM code (calculated): compound annual growth of the real level (2015 prices) over the five years to the latest year in the annual accounts, (latest / five years earlier)^(1/5) - 1, in %. Not for change in inventories and valuables (e4), which can be negative.',
   inputs: ['my_gdp_annual'],
-  fn: (my_gdp_annual) => {
+  fn: (raw) => {
+    const my_gdp_annual = addDD(raw);
     const A = gIndex(my_gdp_annual);
     const ys = Array.from(new Set(my_gdp_annual.filter((r) => r.code === 'e0' && r.real_level !== '').map((r) => r.date))).sort();
     const y1 = ys[ys.length - 1], y0 = ys.find((d) => +d.slice(0, 4) === +y1.slice(0, 4) - 5);
@@ -98,7 +122,8 @@ dash.calc('gdp_table_4q', {
   title: 'Shares and contributions, latest four quarters',
   description: 'Per DOSM code (calculated): share of nominal GDP, the mean of the latest four quarters of (nominal value / nominal GDP x 100); contribution to real GDP y/y, the mean of the latest four quarters of ((real value - real value a year earlier) / real GDP a year earlier x 100), imports with the sign reversed (they are subtracted from GDP).',
   inputs: ['my_gdp'],
-  fn: (my_gdp) => {
+  fn: (raw) => {
+    const my_gdp = addDD(raw);
     const Q = gIndex(my_gdp);
     const q4 = Array.from(new Set(my_gdp.filter((r) => r.code === 'e0' && r.real_level !== '').map((r) => r.date))).sort().slice(-4);
     const codes = Array.from(new Set(my_gdp.map((r) => r.code)));
