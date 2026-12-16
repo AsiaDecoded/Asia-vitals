@@ -259,7 +259,10 @@
   // published June income level (mrsd_43, incl. employer CPF) deflated by annual CPI all items y/y. MOM publishes real
   // change in that table only as multi-year averages. From 2007, when the series runs without a gap (her choice 16 Dec 2026).
   const realInc = (h, C, k) => { const m = new Map((h[k] || []).map((r) => [+r.date.slice(0, 4), r.v]));
-    return Array.from(m.keys()).sort().filter((y) => y >= 2007 && m.has(y - 1) && C.has(y)).map((y) => ({ date: `${y}-01-01`, v: ((m.get(y) / m.get(y - 1)) / (1 + C.get(y) / 100) - 1) * 100 })); };
+    const out = Array.from(m.keys()).sort().filter((y) => y >= 2007 && m.has(y - 1) && C.has(y)).map((y) => ({ date: `${y}-01-01`, v: ((m.get(y) / m.get(y - 1)) / (1 + C.get(y) / 100) - 1) * 100 }));
+    // a year MOM's table has no level for yet: MOM's published real change from its Labour Force advance release
+    (h[`${k.replace('_lv', '_real_adv')}`] || []).forEach((r) => { if (!m.has(+r.date.slice(0, 4))) out.push({ date: r.date, v: r.v, t: `${r.date.slice(0, 4)}, advance release` }); });
+    return out; };
   J.drawing('l-ejw-chart', () => {
     const L = LAB(), h = HH(), C = CPIY(); if (!J.ready('l-ejw', L, h, C)) return;
     J.state.annual['l-ejw'] = true;
