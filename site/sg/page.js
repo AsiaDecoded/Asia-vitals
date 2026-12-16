@@ -285,7 +285,7 @@
       { key: 'rwage', name: 'Real wage', color: RED, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) },
       // real income growth of full-time employed residents, median and 20th percentile (MOM mrsd_43, as published; her
       // request 16 Dec 2026), shown when ticked in the Series menu
-      { key: 'p50', name: 'Real income P50', color: GREEN, top: true, suf: '%', rows: realInc(h, C, 'inc_p50_lv') },
+      { key: 'p50', name: 'Median real income', color: GREEN, top: true, suf: '%', rows: realInc(h, C, 'inc_p50_lv') },
       { key: 'p20', name: 'Real income P20', color: '#495057', top: true, suf: '%', rows: realInc(h, C, 'inc_p20_lv') }].filter((s) => (J.state['l-ejwS'] || ['emp', 'nwage', 'rwage']).includes(s.key)) });
   });
 
@@ -386,7 +386,7 @@
     J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real wage growth, annual', series: [
       { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: prod },
       { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') },
-      { key: 'p50', name: 'Real income P50', color: YELLOW, suf: '%', rows: realInc(h, C, 'inc_p50_lv') }] });
+      { key: 'p50', name: 'Median real income', color: YELLOW, suf: '%', rows: realInc(h, C, 'inc_p50_lv') }] });
   });
   // Chart 2: job vacancy to unemployed person ratio, SA, end of quarter, as published (MOM mrsd_36)
   J.drawing('l-vu-chart', () => {
