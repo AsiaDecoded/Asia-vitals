@@ -509,7 +509,7 @@
   // Chart 7: productivity and real wage growth, annual (her requests 15 Dec 2026): productivity (M015771) and real wage
   // (MOM) as published; productivity year to date from the quarterly levels (calculated).
   J.drawing('l-pw-chart', () => {
-    const L = LAB(), h = HH(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h)) return;
+    const L = LAB(), h = HH(), C0 = CPIY(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h, C0)) return;
     J.state.annual['l-pw'] = true;   // annual only (her request 15 Dec 2026)
     const ann = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
     const yoy = (rows, lag) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
@@ -523,10 +523,16 @@
       return { date: `${Y}-01-01`, v: (d3.sum(a) / d3.sum(b) - 1) * 100, h: true, t: `Jan–${MONQ[n - 1]} ${Y}` };
     };
     const prod = ann('tot||prod_yoy'), py = ytd(h.prod_q_lv || [], prod); if (py) prod.push(py);
-    J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real wage growth, annual', series: [
+    // real median income (her request 16 Dec 2026): MOM's median gross monthly income from employment incl. employer CPF of
+    // full-time employed residents (mrsd_43), deflated as MOM does, by annual average CPI all items: (1 + nominal) /
+    // (1 + CPI inflation) - 1 (calculated; reproduces MOM's published multi-year real changes); the latest year from
+    // MOM's advance release, as published
+    const C = CPIY(), lv = new Map((h.inc_p50_lv || []).map((r) => [+r.date.slice(0, 4), r.v]));
+    const rmi = (h.inc_p50_lv || []).map((r) => { const y = +r.date.slice(0, 4), c = C && C.get(y); return lv.has(y - 1) && c != null ? { date: r.date, v: ((lv.get(y) / lv.get(y - 1)) / (1 + c / 100) - 1) * 100 } : null; }).filter(Boolean);
+    (h.inc_p50_real_adv || []).forEach((r) => { if (!lv.has(+r.date.slice(0, 4))) rmi.push({ date: r.date, v: r.v }); });
+    J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real median income growth, annual', series: [
       { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: prod },
-      { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') },
-      { key: 'nwage', name: 'Nominal wage', color: YELLOW, suf: '%', rows: ann('tot||wage_nominal').filter((r) => r.date >= '2001') }] });
+      { key: 'rmi', name: 'Real median income', color: RED, suf: '%', rows: rmi }] });
   });
   // Chart 2: job vacancy to unemployed person ratio, SA, end of quarter, as published (MOM mrsd_36)
   J.drawing('l-vu-chart', () => {
