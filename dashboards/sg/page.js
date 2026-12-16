@@ -145,7 +145,7 @@
     });
   });
   // series menus (checkboxes; at least one stays ticked)
-  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-ejw-view', 'l-ejwS', ['emp', 'nwage', 'rwage'], 'emp', 'l-ejw-chart'], ['l-hsrc-view', 'l-hsrcS', ['tot', 'emp', 'inv'], 'tot', 'l-hsrc-chart']].forEach(([id, key, def, first, draw]) => {
+  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-ejw-view', 'l-ejwS', ['emp', 'nwage', 'rwage'], 'emp', 'l-ejw-chart'], ['l-hsrc-view', 'l-hsrcS', ['tot'], 'tot', 'l-hsrc-chart']].forEach(([id, key, def, first, draw]) => {
     const el = document.getElementById(id); if (!el) return;
     const sel = J.state[key] || def;
     el.querySelectorAll('input').forEach((i) => { i.checked = sel.includes(i.value); });
@@ -314,20 +314,28 @@
 
   // Chart 6: average annual government transfers per household member, all resident households, S$ a year, as
   // published (SingStat 17920; her choice 15 Dec 2026: the total, from 2003)
-  // Household income per member by source (her request 16 Dec 2026; SingStat C030026, from 2015): total market income
-  // per member, S$ a month, as published; employment and investment income as % of it (calculated), right-hand scale.
-  // 5th decile (as published; SingStat gives no median by source) | Total (all resident households).
-  J.seg('l-hsrc', 'l-hsrcF');
+  // Household income per member by source (her request 16 Dec 2026, her design: legend 5th decile | Total; measures in
+  // the Series menu; SingStat C030026, from 2015): total market income per member, S$ a month, as published; employment
+  // and investment income as % of it (calculated), on the right-hand scale when shown with total income. 5th decile:
+  // as published (SingStat gives no median by source).
   J.drawing('l-hsrc-chart', () => {
     const h = HH(); if (!J.ready('l-hsrc', h)) return;
     J.state.annual['l-hsrc'] = true;
-    const g = (J.state['l-hsrcF'] || 'd5') === 'tot' ? 'tot' : 'd5', sel = J.state['l-hsrcS'] || ['tot', 'emp', 'inv'];
-    const tot = h[`hi_tot_${g}`] || [], T = new Map(tot.map((r) => [r.date, r.v]));
-    const share = (k) => (h[`hi_${k}_${g}`] || []).filter((r) => T.get(r.date)).map((r) => ({ date: r.date, v: r.v / T.get(r.date) * 100 }));
-    J.chart('l-hsrc', { off: `l-hsrc-${g}`, unit: 'S$ a month', unitR: '% of total', a: true, aria: `Singapore household market income per member by source, ${g === 'd5' ? '5th decile' : 'all resident households'}, annual`, series: [
-      { key: 'tot', name: 'Total income', color: BLUE, bar: true, dec: 0, rows: tot },
-      { key: 'emp', name: 'Employment share (RHS)', color: RED, right: true, top: true, suf: '%', rows: share('emp') },
-      { key: 'inv', name: 'Investment share (RHS)', color: YELLOW, right: true, top: true, suf: '%', rows: share('inv') }].filter((s) => sel.includes(s.key)) });
+    const sel = J.state['l-hsrcS'] || ['tot'], one = sel.length === 1, rhs = sel.includes('tot') && sel.length > 1;
+    const M = { tot: ['Total income', null], emp: ['Employment share', '5 3'], inv: ['Investment share', '2 3'] };
+    const G = [['d5', '5th decile', BLUE], ['tot', 'Total', RED]];
+    const rows = (m, g) => { const T = new Map((h[`hi_tot_${g}`] || []).map((r) => [r.date, r.v]));
+      return m === 'tot' ? (h[`hi_tot_${g}`] || []) : (h[`hi_${m}_${g}`] || []).filter((r) => T.get(r.date)).map((r) => ({ date: r.date, v: r.v / T.get(r.date) * 100 })); };
+    const series = [];
+    ['tot', 'emp', 'inv'].filter((m) => sel.includes(m)).forEach((m) => {
+      const right = rhs && m !== 'tot';
+      // one legend (5th decile | Total) for all measures: the first measure's lines carry it, ticking hides that group's
+      // lines in every measure; the measure is in the hover and the line style (solid, dashed, dotted)
+      G.forEach(([g, gn, col]) => series.push({ key: g, name: gn, nolegend: series.some((s) => s.key === g), tip: `${M[m][0]}, ${gn}`, color: col, dash: M[m][1], right, dec: m === 'tot' ? 0 : 1, suf: m === 'tot' ? '' : '%', rows: rows(m, g) }));
+    });
+    const unitM = sel.includes('tot') ? 'S$ a month' : '% of total market income';
+    J.chart('l-hsrc', { off: 'l-hsrc', unit: unitM, unitR: rhs ? '% of total (dashed, dotted)' : undefined, a: true,
+      aria: 'Singapore household market income per member by source, 5th decile and all resident households, annual', series });
   });
 
   // Total | By type (her request 16 Dec 2026; by type: SingStat C030001, as published, from 2015)
