@@ -269,6 +269,22 @@ def update(**_):
             errors.append(f"C030001: {len(rows) - n0} transfer-type values read")
     except Exception as e:  # noqa: BLE001
         errors.append(f"SingStat C030001 (transfers by type) not read: {e!r}")
+    # TEMPORARY probe (16 Dec 2026): market income per member by income source and deciles
+    _d = []
+    try:
+        recs = (singstat._get(f"{singstat.BASE}/resourceid?keyword={urllib.parse.quote('Income Source')}&searchOption=all").get("Data") or {}).get("records") or []
+        for r in recs[:20]:
+            _d.append(f"{r.get('id')} | {str(r.get('title'))[:160]}")
+        tid = next((r.get("id") for r in recs if "income source and deciles" in str(r.get("title")).lower() and "market income per household member" in str(r.get("title")).lower()), None)
+        if tid:
+            dd = singstat._get(f"{singstat.BASE}/tabledata/{tid}?limit=5000").get("Data") or {}
+            _d.append(f"TABLE {tid}: {dd.get('title')}")
+            for r in (dd.get("row") or [])[:40]:
+                cols = r.get("columns") or []
+                _d.append(f"row {str(r.get('rowText'))[:60]!r} | {str(r.get('seriesNo'))} | {[(x.get('key'), x.get('value')) for x in cols][:4]} ... {[(x.get('key'), x.get('value')) for x in cols][-2:]}"[:330])
+    except Exception as e:  # noqa: BLE001
+        _d.append(f"probe failed {e!r}")
+    raise CheckFailed(["LAYOUT DUMP"] + _d)
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
