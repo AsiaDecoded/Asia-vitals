@@ -306,18 +306,21 @@ def update(**_):
     # hosts the file on a site the pipeline does not reach, so it is kept here (median_income.csv, from the file she
     # attached on 15 Dec 2026, 2001-2025) and replaced by hand after MOM's January release. Community, social & personal
     # services has no combined median: its parts are kept (pubedu, health, arts, other).
-    med = None
-    if "mrsd_50_Res_Ind_income.xlsx" in mlinks:
-        try:
-            med = mom.median_income(mom._get(mlinks["mrsd_50_Res_Ind_income.xlsx"])) or None
-        except Exception as e:  # noqa: BLE001
-            warnings.append(f"MOM median income file not read ({e!r})")
-    if med:
-        rows += [{"date": f"{y}-01-01", "sector": sec, "part": part, "measure": "median_income", "value": v} for y, sec, part, v in med]
-    else:
-        warnings.append("median income: kept copy (median_income.csv) used, MOM file not read")
-        with open(Path(__file__).with_name("median_income.csv"), newline="") as f:
-            rows += [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
+    # Also the "Excl CPF" sheet, as measure median_income_x (her request 16 Dec 2026: the wages table compares it with
+    # MOM's wage change by industry, which MOM publishes excluding employer CPF only); kept copy median_income_x.csv.
+    for sheet, ms, kept in (("Incl CPF", "median_income", "median_income.csv"), ("Excl CPF", "median_income_x", "median_income_x.csv")):
+        med = None
+        if "mrsd_50_Res_Ind_income.xlsx" in mlinks:
+            try:
+                med = mom.median_income(mom._get(mlinks["mrsd_50_Res_Ind_income.xlsx"]), sheet) or None
+            except Exception as e:  # noqa: BLE001
+                warnings.append(f"MOM median income file ({sheet}) not read ({e!r})")
+        if med:
+            rows += [{"date": f"{y}-01-01", "sector": sec, "part": part, "measure": ms, "value": v} for y, sec, part, v in med]
+        else:
+            warnings.append(f"median income ({sheet}): kept copy ({kept}) used, MOM file not read")
+            with open(Path(__file__).with_name(kept), newline="") as f:
+                rows += [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
     unmapped = sorted({f"{_norm(r.get('ind1'))}|{_norm(r.get('ind2'))}" for r in recs if not WAGE_IND.get(_norm(r.get("ind2")))})
     if unmapped:
         warnings.append("wage change: data.gov.sg rows not used: " + "; ".join(unmapped))

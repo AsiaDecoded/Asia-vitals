@@ -131,9 +131,9 @@ def industry_wage(raw):
     return out
 
 
-def median_income(raw):
-    """[(year, sector, part, value)] from mrsd_50_Res_Ind_income.xlsx, sheet "Incl CPF", block "Total"."""
-    ws = _book(raw)["Incl CPF"]
+def median_income(raw, sheet="Incl CPF"):
+    """[(year, sector, part, value)] from mrsd_50_Res_Ind_income.xlsx, sheet "Incl CPF" (or "Excl CPF"), block "Total"."""
+    ws = _book(raw)[sheet]
     years, block, out = None, None, []
     for row in ws.iter_rows(values_only=True):
         cells = list(row)
