@@ -29,7 +29,7 @@ Downloaded here (SingStat Table Builder):
   17920 average annual government transfers per household member among resident households by type of dwelling
     (S$ a year; Key Household Income Trends; rows are years, columns dwelling types): series tr_<dwelling>.
 
-Kept here: TRANSFER_TYPES, transfers per household member by type (Key Household Income Trends 2025, Chart 7).
+C030001 government transfers per household member by transfer type, 2015-2025 (series trt_reg, trt_adhoc, trt_kind).
 
 Output data/sg/hh/sg_hh.csv: date (first month of the period; YYYY-01-01 for annual), series, value.
 """
@@ -194,7 +194,6 @@ def update(**_):
         rows += [{"date": f"{y}-06-01", "series": "ue", "value": v} for y, v in sorted(ue.items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM unemployment, long-term unemployment or under-employment not read: {e!r}")
-    rows += [{"date": f"{y}-01-01", "series": k, "value": float(v)} for k, d in TRANSFER_TYPES.items() for y, v in d.items()]
     # annual employment change by residential status, '000 (MOM mrsd_39, "Overall" block: Resident, Non-Resident incl.
     # migrant domestic workers, which add to the total), from 1991, as published (her request 16 Dec 2026). MOM publishes
     # no quarterly series of the split (only figures in the Labour Market Report text).
@@ -248,13 +247,28 @@ def update(**_):
         rows += [{"date": f"{y}-01-01", "series": k, "value": v} for k, d in er.items() for y, v in sorted(d.items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM employment rate not read: {e!r}")
-    # TEMPORARY dump (16 Dec 2026): C030001 layout
-    j = singstat._get(f"{singstat.BASE}/tabledata/C030001?limit=5000")
-    dd = j.get("Data") or {}
-    _d = [f"title {dd.get('title')}", f"keys {list(dd.keys())}"]
-    for r in (dd.get("row") or [])[:30]:
-        _d.append(f"row {r.get('rowText')!r} uom {r.get('uoM')!r} cols {[(x.get('key'), x.get('value')) for x in (r.get('columns') or [])][:14]}"[:330])
-    raise CheckFailed(["LAYOUT DUMP"] + _d)
+    # government transfers per household member by transfer type, S$ a year, resident households (SingStat C030001,
+    # 2015-2025, as published; her request 16 Dec 2026): regular, ad-hoc, in-kind
+    try:
+        dd = singstat._get(f"{singstat.BASE}/tabledata/C030001?limit=5000").get("Data") or {}
+        kmap = {"regular": "trt_reg", "ad-hoc": "trt_adhoc", "transfers in-kind": "trt_kind"}
+        n0 = len(rows)
+        for r in dd.get("row") or []:
+            y = str(r.get("rowText", "")).strip()[:4]
+            if not y.isdigit():
+                continue
+            for col in r.get("columns") or []:
+                lab = _norm(col.get("key")).lower()
+                k = next((v for kk, v in kmap.items() if lab.startswith(kk)), None)
+                try:
+                    if k:
+                        rows.append({"date": f"{y}-01-01", "series": k, "value": float(str(col.get("value")).replace(",", ""))})
+                except (TypeError, ValueError):
+                    continue
+        if len(rows) - n0 < 30:
+            errors.append(f"C030001: {len(rows) - n0} transfer-type values read")
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"SingStat C030001 (transfers by type) not read: {e!r}")
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
