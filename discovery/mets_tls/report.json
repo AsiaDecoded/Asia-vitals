@@ -1,0 +1,67 @@
+{
+ "dns": [
+  "163.53.152.105"
+ ],
+ "runner_ip": "3.42.157.145",
+ "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+ "home_default": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "api_default": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "home_tls12": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "api_tls12": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "home_tls13": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "api_tls13": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "home_seclevel1": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "api_seclevel1": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "home_legacy": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "api_legacy": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "home_noverify": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ },
+ "api_noverify": {
+  "ok": false,
+  "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "secs": 0.4
+ }
+}
