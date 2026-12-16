@@ -1,14 +1,7 @@
-== id_gdp_pc
-   2010..2025: 2025 Rp83747.73 thousand (current), Rp47744.98 thousand (2010 prices), US$5083.4; US$ from 2015
-   warning: annual GDP releases found: 2020-02, 2021-02, 2022-02, 2023-02, 2024-02, 2025-02, 2026-02
-   warning: US$ 2018: 3927.2 (2020-02-05) revised to 3927.3 (2021-02-05)
-   warning: US$ 2019: 4174.9 (2020-02-05) revised to 4174.5 (2021-02-05)
-   warning: US$ 2019: 4174.5 (2021-02-05) revised to 4192.8 (2022-02-07)
-   warning: US$ 2020: 3911.7 (2021-02-05) revised to 3934.5 (2022-02-07)
-   warning: US$ 2020: 3934.5 (2022-02-07) revised to 3935.8 (2023-02-06)
-   warning: US$ 2021: 4349.5 (2022-02-07) revised to 4351.0 (2023-02-06)
-   warning: US$ 2021: 4351.0 (2023-02-06) revised to 4351.1 (2024-02-05)
-   warning: US$ 2022: 4783.9 (2023-02-06) revised to 4784.9 (2024-02-05)
-   warning: US$ 2022: 4784.9 (2024-02-05) revised to 4785.0 (2025-02-05)
-   warning: US$ 2015: 3377.1 entered by hand from the BPS release of 2016-02-05
-   warning: 2021: release says Rp62.2 million, variable 288 Rp62259.1 thousand (revised since)
+== id_labour_bps
+   CHECKS FAILED (5); nothing written:
+   - employment by sector 2023-02-01: sectors sum to 108955.1 thousand, var 1953 total 138632.5
+   - lfpr: starts ['2018-02-01'], expected by 1990
+   - formal_total: starts ['2018-08-01'], expected by 2016
+   - under_total: starts ['2018-08-01'], expected by 2016
+   - hours_lt35: starts ['2008-02-01'], expected by 2000
