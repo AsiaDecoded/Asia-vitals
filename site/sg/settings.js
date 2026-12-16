@@ -16,7 +16,7 @@ window.JG_SETTINGS = {
   'l-lfpr': { start: '2000-01-01' },
   'l-erate': { start: '2000-01-01' },
   'l-emp': { start: '2017-01-01' },
-  'l-inc': { start: '2015-01-01', view: 'L' },
+  'l-inc': { start: '2015-01-01', view: 'G' },
   'l-tr': { start: '2003-01-01' },
   'l-hdebt': { start: '2000-01-01' },
   'l-hrs': { start: '1998-01-01' },

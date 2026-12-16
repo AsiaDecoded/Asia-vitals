@@ -299,7 +299,7 @@
     const h = HH(), C = CPIY(), CQ = CPIQ(); if (!J.ready('l-inc', h, C, CQ)) return;
     J.state.annual['l-inc'] = true;
     const nom = h.inc_med || [];
-    const lg = document.getElementById('l-inc-lg'), isG = (J.state['l-incV'] || 'L') === 'G';
+    const lg = document.getElementById('l-inc-lg'), isG = (J.state['l-incV'] || 'G') === 'G';
     if (lg && lg.hidden !== !isG) lg.hidden = !isG;                                  // one series in the Level view: no legend (her request)
     // real personal disposable income growth (her request 16 Dec 2026): national accounts personal disposable income
     // (M016082, SA, the four quarters summed), y/y, deflated by annual average CPI all items (calculated); the latest
@@ -319,13 +319,13 @@
     if (isG) {
       const ng = nom.slice(1).map((r, i) => (+r.date.slice(0, 4) - +nom[i].date.slice(0, 4) === 1 ? { date: r.date, v: (r.v / nom[i].v - 1) * 100 } : null)).filter(Boolean);
       J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
-        { key: 'nom', name: 'Nominal', color: BLUE, suf: '%', rows: ng },
-        { key: 'real', name: 'Real', color: RED, suf: '%', rows: h.inc_med_real || [] },
+        { key: 'nom', name: 'Median nominal', color: BLUE, suf: '%', rows: ng },
+        { key: 'real', name: 'Median real', color: RED, suf: '%', rows: h.inc_med_real || [] },
         { key: 'rpdi', name: 'Real disposable income', color: YELLOW, suf: '%', rows: rpdi() }] });
       return;
     }
     J.chart('l-inc', { off: 'l-inc-L', unit: "S$ '000 a month", a: true, aria: 'Singapore median household income, annual', series: [
-      { key: 'nom', name: 'Nominal', color: BLUE, rows: nom.map((r) => ({ ...r, v: r.v / 1000 })) }] });
+      { key: 'nom', name: 'Median nominal', color: BLUE, rows: nom.map((r) => ({ ...r, v: r.v / 1000 })) }] });
   });
 
   // Chart 6: average annual government transfers per household member, all resident households, S$ a year, as
