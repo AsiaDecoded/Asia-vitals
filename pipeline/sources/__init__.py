@@ -64,6 +64,7 @@ SOURCES = [
     "id_fiscal_kemenkeu",
     "id_fiscal_gdp",
     "id_poverty_bps",
+    "id_labour_bps",
     "id_sbn_djppr",
     "id_trade_bps",
     "id_macro",
