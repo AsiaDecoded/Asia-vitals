@@ -453,6 +453,7 @@
     J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real wage growth, annual', series: [
       { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: prod },
       { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') },
+      { key: 'nwage', name: 'Nominal wage', color: GREEN, suf: '%', rows: ann('tot||wage_nominal').filter((r) => r.date >= '2001') },
       { key: 'p50', name: 'Median real income', color: YELLOW, suf: '%', rows: realInc(h, C, 'inc_p50_lv') }] });
   });
   // Chart 2: job vacancy to unemployed person ratio, SA, end of quarter, as published (MOM mrsd_36)
