@@ -325,7 +325,8 @@
       J.chart('l-tr', { off: 'l-tr-B', unit: 'S$ a year', a: true, aria: 'Government transfers per household member by type, annual', series: [
         { key: 'reg', name: 'Regular', color: BLUE, bar: true, rows: h.trt_reg || [] },
         { key: 'adhoc', name: 'Ad-hoc', color: RED, bar: true, rows: h.trt_adhoc || [] },
-        { key: 'kind', name: 'In-kind', color: YELLOW, bar: true, rows: h.trt_kind || [] }] });
+        { key: 'kind', name: 'In-kind', color: YELLOW, bar: true, rows: h.trt_kind || [] },
+        { key: 'tot', name: 'Total', color: GREEN, top: true, rows: (h.tr_tot || []).filter((r) => r.date >= '2015') }] });
       return;
     }
     J.chart('l-tr', { off: 'l-tr-A', unit: 'S$ a year', a: true, aria: 'Government transfers per household member, annual', series: [
