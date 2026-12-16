@@ -439,6 +439,8 @@
   // employed residents by industry, June (mrsd_50). Nominal: y/y of the published levels (calculated), dashed; real: deflated
   // as MOM does by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1 (calculated), solid. From 2007;
   // none across MOM's n.a. years. Industries chosen in the dropdown, each in its own colour; the legend shows or hides a measure.
+  // opens on real only (her request 16 Dec 2026): nominal is unticked until the reader ticks it
+  J.state.extOff['l-iwg'] = J.state.extOff['l-iwg'] || { n: true };
   J.drawing('l-iwg-chart', () => {
     const Lb = LAB(), C = CPIY(); if (!J.ready('l-iwg', Lb && Lb !== 'bad' ? Lb : null, C)) return;
     J.state.annual['l-iwg'] = true;
