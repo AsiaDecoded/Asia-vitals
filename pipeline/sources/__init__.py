@@ -32,6 +32,7 @@ SOURCES = [
     "my_ppi_dosm",
     "my_gdp_dosm",
     "my_labour_dosm",
+    "my_hhdebt_bis",
     "ph_cpi_psa",
     "ph_ppi_psa",
     "ph_gdp_psa",

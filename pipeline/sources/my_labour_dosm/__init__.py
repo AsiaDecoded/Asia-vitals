@@ -18,7 +18,12 @@ Annual: lfs_year.csv (1982-, no 1991 or 1994); wages_age.csv (2010-): median and
   (2015-): overall, level and y/y.
 DOSM notes a break in January 2025, when the LFS moved to the 2020 Census population base. Nothing calculated.
 
-Output data/my/labour/: my_labour_m.csv, my_labour_q.csv, my_labour_a.csv, long.csv, release.json, release_row.json.
+Added 16 Dec 2026: labour/lfs_year_sex.csv (participation, employment-to-population ratio and unemployment rate by sex,
+annual from 1982) into my_labour_a; labour/formal_wages_percentile.csv (formal-sector monthly wage percentiles P10-P90, RM,
+2022-) into my_labour_m (fw_p10..fw_p90); hies/hh_income.csv (mean and median monthly gross household income, RM,
+nominal, survey years 1970-; citizens only from 1989; Peninsular Malaysia only in 1970 and 1974) -> my_hh_income.csv.
+
+Output data/my/labour/: my_labour_m.csv, my_labour_q.csv, my_labour_a.csv, my_hh_income.csv, long.csv, release.json, release_row.json.
 """
 import csv
 import gzip
@@ -39,17 +44,21 @@ FILES = {
     "q": "labour/lfs_qtr.csv", "q_tru": "labour/lfs_qtr_tru_sex.csv", "q_sru": "labour/lfs_qtr_sru_sex.csv",
     "q_prod": "labour/productivity_qtr.csv",
     "a": "labour/lfs_year.csv", "a_wage": "labour/wages_age.csv", "a_rwage": "labour/wages_real_state.csv",
-    "a_prod": "labour/productivity_annual.csv",
+    "a_prod": "labour/productivity_annual.csv", "a_sex": "labour/lfs_year_sex.csv",
+    "m_pct": "labour/formal_wages_percentile.csv", "hh": "hies/hh_income.csv",
 }
 LFS = ["lf", "lf_employed", "lf_unemployed", "lf_outside", "p_rate", "ep_ratio", "u_rate"]
 MCOLS = (["date"] + LFS + ["sa_lf", "sa_employed", "sa_unemployed", "sa_p_rate", "sa_u_rate",
          "emp_employer", "emp_employee", "emp_own_account", "emp_unpaid_family",
          "unemp_active", "unemp_active_3mo", "unemp_active_6mo", "unemp_active_12mo", "unemp_active_long", "unemp_inactive",
-         "unemp_15_24", "u_rate_15_24", "unemp_15_30", "u_rate_15_30", "fw_employees", "fw_wage_median"])
+         "unemp_15_24", "u_rate_15_24", "unemp_15_30", "u_rate_15_30", "fw_employees", "fw_wage_median"]
+         + [f"fw_p{k}" for k in range(10, 100, 10)])
 QCOLS = (["date"] + LFS + ["tru_rate", "tru_persons", "sru_rate", "sru_persons",
          "prod_emp", "prod_hour", "prod_emp_yoy", "prod_hour_yoy"])
 ACOLS = (["date"] + LFS + ["wage_median", "wage_mean", "wage_median_real", "wage_mean_real",
-         "prod_emp", "prod_hour", "prod_emp_yoy", "prod_hour_yoy"])
+         "prod_emp", "prod_hour", "prod_emp_yoy", "prod_hour_yoy"]
+         + [f"{c}_{x}" for x in ("male", "female") for c in ("p_rate", "ep_ratio", "u_rate")])
+HCOLS = ["date", "income_mean", "income_median"]
 
 
 def mprev(d, n):
@@ -91,6 +100,13 @@ def update(force=False, **_):
     for r in t["m_wage"]:
         if r.get("sex") == "both" and r.get("ethnicity") == "overall" and r.get("age") == "overall":
             put(M, r["date"], fw_employees=n(r.get("employees")), fw_wage_median=n(r.get("wages_median")))
+    for r in t["m_pct"]:
+        put(M, r["date"], **{f"fw_p{k}": n(r.get(f"p{k}")) for k in range(10, 100, 10)})
+    for r in t["a_sex"]:
+        if r.get("sex") in ("male", "female"):
+            put(A, r["date"], **{f"{c}_{r['sex']}": n(r.get(c)) for c in ("p_rate", "ep_ratio", "u_rate")})
+    H = {r["date"]: {"date": r["date"], "income_mean": n(r.get("income_mean")), "income_median": n(r.get("income_median"))}
+         for r in t["hh"]}
     for r in t["q"]:
         put(Q, r["date"], **{c: n(r.get(c)) for c in LFS})
     for fk, k in (("q_tru", "tru"), ("q_sru", "sru")):
@@ -149,6 +165,13 @@ def update(force=False, **_):
         errors.append("formal-sector median wage missing")
     if not any(r.get("wage_median_real") is not None for r in A.values()):
         errors.append("real wages missing")
+    if not any(r.get("p_rate_female") is not None for r in A.values()):
+        errors.append("participation by sex missing")
+    if not any(r.get("fw_p50") is not None for r in M.values()):
+        errors.append("formal-sector wage percentiles missing")
+    hd = sorted(d for d, r in H.items() if r["income_mean"] is not None)
+    if not hd or hd[0] != "1970-01-01":
+        errors.append(f"household income starts {hd[:1]}")
     if errors:
         raise CheckFailed(errors[:25])
 
@@ -161,19 +184,20 @@ def update(force=False, **_):
     write(OUT / "my_labour_m.csv", MCOLS, M)
     write(OUT / "my_labour_q.csv", QCOLS, Q)
     write(OUT / "my_labour_a.csv", ACOLS, A)
+    write(OUT / "my_hh_income.csv", HCOLS, H)
 
     code = f"M{last[:7].replace('-', '')}-{fingerprint[:6]}"
     label = f"{last[:7]}"
     units = {"lf": "'000", "lf_employed": "'000", "lf_unemployed": "'000", "lf_outside": "'000"}
 
     def long_rows():
-        for tab, cols, freq in ((M, MCOLS, "M"), (Q, QCOLS, "Q"), (A, ACOLS, "A")):
+        for tab, cols, freq in ((M, MCOLS, "M"), (Q, QCOLS, "Q"), (A, ACOLS, "A"), (H, HCOLS, "A")):
             for d in sorted(tab):
                 for c in cols[1:]:
                     v = tab[d].get(c)
                     if v is None:
                         continue
-                    unit = "%" if ("rate" in c or "ratio" in c or c.endswith("yoy")) else "RM" if ("wage" in c or c.startswith("prod")) else units.get(c, "'000")
+                    unit = "%" if ("rate" in c or "ratio" in c or c.endswith("yoy")) else "RM" if ("wage" in c or "income" in c or c.startswith(("prod", "fw_p"))) else units.get(c, "'000")
                     yield {"country": "MY", "indicator": "labour", "series": c, "label": c.replace("_", " "), "measure": c,
                            "area": "national", "freq": freq, "date": d, "value": v, "unit": unit, "source": SOURCE, "release": code}
     nlong = write_long(long_rows(), OUT / "long.csv")
