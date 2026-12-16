@@ -1,0 +1,73 @@
+{
+ "files": {
+  "https://storage.dosm.gov.my/trade/trade_2026-10_headline_en.pdf": {
+   "bytes": 887756,
+   "type": "application/pdf"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2026-10_headline_en.xlsx": {
+   "bytes": 79269,
+   "type": "binary/octet-stream"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2026-10_headline_bm.pdf": {
+   "bytes": 864364,
+   "type": "application/pdf"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2026-10_headline_bm.xlsx": {
+   "bytes": 76964,
+   "type": "binary/octet-stream"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2026-09_headline_en.pdf": {
+   "bytes": 863103,
+   "type": "application/pdf"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2026-09_headline_en.xlsx": {
+   "bytes": 75490,
+   "type": "binary/octet-stream"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2026-09_headline_bm.pdf": {
+   "bytes": 840238,
+   "type": "application/pdf"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2026-09_headline_bm.xlsx": {
+   "bytes": 77090,
+   "type": "binary/octet-stream"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2025-12_headline_en.pdf": {
+   "bytes": 840997,
+   "type": "application/pdf"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2025-12_headline_en.xlsx": {
+   "bytes": 99106,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2025-12_headline_bm.pdf": {
+   "bytes": 959756,
+   "type": "application/pdf"
+  },
+  "https://storage.dosm.gov.my/trade/trade_2025-12_headline_bm.xlsx": {
+   "bytes": 87173,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  }
+ },
+ "pages": {
+  "www_oct2026.html": {
+   "status": 200,
+   "bytes": 107127
+  },
+  "v2_oct2026.html": {
+   "status": "URLError(TimeoutError('timed out'))",
+   "bytes": 0
+  },
+  "www_sep2026.html": {
+   "status": 200,
+   "bytes": 107593
+  },
+  "mets_home.html": {
+   "status": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+   "bytes": 0
+  }
+ },
+ "links": [
+  "/assets/documents/Metadata_Guideline.pdf"
+ ]
+}
