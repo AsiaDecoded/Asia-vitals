@@ -216,13 +216,17 @@
 
 
 
-  // jump-to-section menus (her request 16 Dec 2026): scroll to the chosen section below the sticky header, then show the
-  // prompt again
-  document.querySelectorAll('select.ad-jump').forEach((sel) => sel.addEventListener('change', () => {
-    const el = sel.value && document.getElementById(sel.value); sel.value = '';
-    if (!el) return;
-    const bar = document.querySelector('.sg-sticky'), off = bar ? bar.getBoundingClientRect().height + 8 : 8;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+  // section menus on the tab labels (her request 16 Dec 2026): open the tab, then scroll to the section below the sticky
+  // header; the menu closes when focus leaves it
+  document.querySelectorAll('.sg-ddm [data-goto]').forEach((m) => m.addEventListener('click', () => {
+    if (J.show) J.show(m.dataset.goto);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    // charts above the section draw after the tab opens and change its position, so the scroll is re-aligned until the
+    // layout settles (about 2 seconds)
+    const el = document.getElementById(m.dataset.sec); if (!el) return;
+    const align = () => { const bar = document.querySelector('.sg-sticky'), off = bar ? bar.getBoundingClientRect().height + 8 : 8;
+      const d = el.getBoundingClientRect().top - off; if (Math.abs(d) > 2) window.scrollTo(0, window.scrollY + d); };
+    [0, 150, 400, 800, 1300, 2000].forEach((t) => setTimeout(align, t));
   }));
   // Services rows collapse under their header row (her request 15 Dec 2026)
   ['l-emp-table', 'l-wage-table'].forEach((id) => {

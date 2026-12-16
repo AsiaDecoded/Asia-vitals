@@ -12,8 +12,8 @@
   <nav class="jg-tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="momentum" aria-selected="true">State of the economy</button>
     <button role="tab" data-tab="gdp" aria-selected="false">GDP</button>
-    <button role="tab" data-tab="labour" aria-selected="false">Labour &amp; Income</button>
-    <button role="tab" data-tab="inflation" aria-selected="false">Inflation &amp; monetary policy</button>
+    <span class="sg-tabdd"><button role="tab" data-tab="labour" aria-selected="false">Labour &amp; Income<span class="sg-car" aria-hidden="true"> ▾</span></button><span class="sg-ddm" role="menu" aria-label="Sections of Labour &amp; Income"><button type="button" role="menuitem" data-goto="labour" data-sec="l-sec-lab">Labour market</button><button type="button" role="menuitem" data-goto="labour" data-sec="l-sec-hh">Household incomes</button></span></span>
+    <span class="sg-tabdd"><button role="tab" data-tab="inflation" aria-selected="false">Inflation &amp; monetary policy<span class="sg-car" aria-hidden="true"> ▾</span></button><span class="sg-ddm" role="menu" aria-label="Sections of Inflation &amp; monetary policy"><button type="button" role="menuitem" data-goto="inflation" data-sec="c-sec-inf">Inflation</button><button type="button" role="menuitem" data-goto="inflation" data-sec="c-sec-mp">Monetary policy</button></span></span>
     <button role="tab" data-tab="external" aria-selected="false">External</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
@@ -291,7 +291,6 @@
   </section>
 
   <section class="jg-page" id="labour" role="tabpanel" hidden="">
-    <div class="ad-jumprow"><select class="ad-sel ad-jump" aria-label="Go to section"><option value="">Go to section</option><option value="l-sec-lab">Labour market</option><option value="l-sec-hh">Household incomes</option></select></div>
     <section class="ad-sec" id="l-sec-lab" aria-labelledby="l-sec-lab-h">
 <h2 class="ad-sechead" id="l-sec-lab-h">Labour market</h2>
     <div class="jg-grid">
@@ -499,7 +498,6 @@
   </section>
 
   <section class="jg-page" id="inflation" role="tabpanel" hidden="">
-    <div class="ad-jumprow"><select class="ad-sel ad-jump" aria-label="Go to section"><option value="">Go to section</option><option value="c-sec-inf">Inflation</option><option value="c-sec-mp">Monetary policy</option></select></div>
     <div class="jg-pagehead">
 <div class="jg-note" style="margin:0"><span class="dash-skeleton" style="color: var(--color-fg)" data-draw="c-month" data-source="cpi_latest ppi_latest">—</span></div>
 <p class="jg-take" id="cpi-takeaway">In <span data-source="cpi_latest" data-draw="c-tk-m" data-field="date">—</span>, CPI inflation was <b data-source="cpi_latest" data-field="all_yoy" data-row="0" data-draw="c-tile">—</b>% y/y. MAS core inflation was <b data-source="cpi_latest" data-field="core_yoy" data-row="0" data-draw="c-tile">—</b>%.<span id="cpi-tk-fc"> MAS forecasts CPI inflation at <span data-draw="c-fc" data-k="headline">—</span> and MAS core inflation at <span data-draw="c-fc" data-k="core">—</span> in <span data-draw="c-fc" data-k="year">—</span> (<span data-draw="c-fc-link">—</span>).</span><span id="cpi-tk-ppi"> SMPPI inflation was <b data-source="ppi_latest" data-field="ppi_yoy" data-row="0" data-draw="c-tile">—</b>% y/y in <span data-source="ppi_latest" data-draw="c-tk-m" data-field="date">—</span>.</span></p>
