@@ -115,11 +115,20 @@
     const hasE = sel.includes('e'), hasR = sel.includes('r'), v = hasE && hasR ? 'b' : hasR ? 'r' : hasE ? 'e' : 'n';
     card.querySelectorAll('[data-v]').forEach((el) => { const h = !el.dataset.v.includes(v); if (el.hidden !== h) el.hidden = h; });
     if (tb) [['no-g', !hasE && !hasR], ['no-s', !sel.includes('s')], ['no-a', !sel.includes('a')]].forEach(([c, on]) => { if (tb.classList.contains(c) !== on) tb.classList.toggle(c, on); });
-    const qs = (m) => (k) => Array.from((L[`${k}||${m}`] || new Map()).entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, x]) => ({ d, v: x / 1000 }));
+    // annual (her request 16 Dec 2026): each year's sum of MOM's published quarterly changes (calculated), '000. Dot: the
+    // latest year to date; bar: the typical range of the same quarters (Jan to the latest quarter) in the 10 years before,
+    // so a part-year is compared with the same part of earlier years (full years once the year is complete)
+    const lastQ = (m) => Array.from((L[`tot||${m}`] || new Map()).keys()).sort().pop() || '';
+    const ann = (m) => { const lq = lastQ(m), Y = +lq.slice(0, 4), n = (+lq.slice(5, 7) + 2) / 3;
+      return (k) => { const q = L[`${k}||${m}`] || new Map(), out = [];
+        for (let y = Y - 11; y <= Y; y += 1) { const vs = [1, 4, 7, 10].slice(0, n).map((mo) => q.get(`${y}-${String(mo).padStart(2, '0')}`)); if (vs.every((x) => x != null)) out.push({ d: `${y}-01`, v: d3.sum(vs) / 1000 }); }
+        return out; }; };
+    const lqE = lastQ(hasE ? 'emp_chg_q' : 'ret_q'), YY = +lqE.slice(0, 4), NQ = (+lqE.slice(5, 7) + 2) / 3;
+    const alab = (d) => (+d.slice(0, 4) === YY && NQ < 4 ? `Jan–${MONQ[NQ - 1]} ${YY}` : d.slice(0, 4));
     const sets = [];
-    if (hasE) sets.push({ series: qs('emp_chg_q'), what: 'employment change', color: BLUE });
-    if (hasR) sets.push({ series: qs('ret_q'), what: 'retrenchments', color: RED });
-    if (sets.length) rangeChart('l-emp', 'l-emp-table', sets, qlab, fk);
+    if (hasE) sets.push({ series: ann('emp_chg_q'), what: 'employment change', color: BLUE });
+    if (hasR) sets.push({ series: ann('ret_q'), what: 'retrenchments', color: RED });
+    if (sets.length) rangeChart('l-emp', 'l-emp-table', sets, alab, fk);
     // share of employment at the latest year-end, % (calculated from MOM's levels, M182841); wholesale & retail is one
     // sector in MOM's levels, shown on the line between its two rows
     const lv = (k) => L[`${k}||emp`] || new Map(), sy = Math.max(...Array.from(lv('tot').keys())), tot = lv('tot').get(sy);
