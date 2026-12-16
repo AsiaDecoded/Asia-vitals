@@ -219,21 +219,19 @@ def update(**_):
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(rr.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM retrenchment by residential status not read: {e!r}")
-    # TEMPORARY layout dump (16 Dec 2026): Labour Force report Section C, income percentiles
+    # TEMPORARY layout dump (16 Dec 2026): income percentiles and employment rate
     _d = []
     try:
         from sources.sg_labour import mom
-        for y in (2025,):
-            ll = mom.links(mom.PAGE_LFR.format(year=y))
-            kc = next(k for k in ll if "SectionC" in k)
-            wb = mom._book(mom._get(ll[kc]))
-            for ws in wb.worksheets:
+        il = mom.links(mom.PAGE); el = mom.links(mom.PAGE_EMP)
+        for k, u in [(k, il[k]) for k in il if k.endswith(".xlsx") and (k.startswith("mrsd_43") or k.startswith("mrsd_FT"))] + [(k, el[k]) for k in el if k.startswith("mrsd_30")]:
+            wb = mom._book(mom._get(u))
+            _d.append(f"=== {k} sheets {[ws.title for ws in wb.worksheets]}")
+            for ws in wb.worksheets[:4]:
                 rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
-                t0 = " ".join(str(x) for r in rows_[:5] for x in r if x)
-                _d.append(f"== {ws.title}: {t0[:170]}")
-                if any(w in t0.lower() for w in ("percentile", "real", "change")):
-                    for r in rows_[:28]:
-                        if any(x is not None for x in r): _d.append(repr(r[:12])[:250])
+                _d.append(f"== {ws.title} ({len(rows_)} rows)")
+                for r in rows_[:26]:
+                    if any(x is not None for x in r): _d.append(repr(r[:11])[:230])
     except Exception as e:  # noqa: BLE001
         _d.append(f"dump failed {e!r}")
     raise CheckFailed(["LAYOUT DUMP"] + _d)
