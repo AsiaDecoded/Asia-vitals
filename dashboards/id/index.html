@@ -10,6 +10,7 @@
   <nav class="jg-tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="momentum" aria-selected="true">State of the economy</button>
     <button role="tab" data-tab="gdp" aria-selected="false">GDP</button>
+    <button role="tab" data-tab="labour" aria-selected="false">Labour &amp; Income</button>
     <button role="tab" data-tab="alt" aria-selected="false">Bottom-up indicators</button>
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation and monetary policy</button>
     <button role="tab" data-tab="fiscal" aria-selected="false">Fiscal</button>
@@ -232,6 +233,72 @@
 </section>
 
     <p class="jg-foot">Source: BPS-Statistics Indonesia, Quarterly Gross Domestic Product, 2010 series, from the BPS WebAPI (<span data-source="gdp_release" data-field="label" data-row="0" data-draw="rel">—</span>).</p>
+  </section>
+
+  <section class="jg-page" id="labour" role="tabpanel" hidden="">
+    <section class="ad-sec" id="l-sec-lab" aria-labelledby="l-sec-lab-h">
+<h2 class="ad-sechead" id="l-sec-lab-h">Labour market</h2>
+    </section>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="l-ur" data-start="1990-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia unemployment rate</h2><div class="ad-tr"><div class="jg-seg" id="l-ur-seg" role="group" aria-label="View"><button data-v="T" aria-pressed="true">Total</button><button data-v="G" aria-pressed="false">By area and age</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-ur-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-ur-chart" data-source="id_labour" data-draw="l-ur-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="l-lf" data-start="2015-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia labour force participation</h2><div class="ad-tr"><div class="jg-seg" id="l-lf-seg" role="group" aria-label="View"><button data-v="S" aria-pressed="true">By sex</button><button data-v="A" aria-pressed="false">By age</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-lf-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-lf-chart" data-source="id_labour" data-draw="l-lf-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="l-emp" data-start="2019-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia employment change by sector</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-emp-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-emp-chart" data-source="id_labour" data-draw="l-emp-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="l-formal" data-start="2015-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia formal employment share</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-formal-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-formal-chart" data-source="id_labour" data-draw="l-formal-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="l-under" data-start="2015-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia under-employment rate</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-under-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-under-chart" data-source="id_labour" data-draw="l-under-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="l-hours" data-start="2000-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia hours worked</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-hours-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-hours-chart" data-source="id_labour" data-draw="l-hours-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="l-erate" data-start="2015-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia employment rate by age</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-erate-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-erate-chart" data-source="id_labour" data-draw="l-erate-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="l-prod" data-start="2017-01-01">
+<div class="jg-cardhead ad-titlerow"><h2>Indonesia productivity and real wage growth</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-prod-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-prod-chart" data-source="id_labour id_cons_monthly" data-draw="l-prod-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: BPS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+    <section class="jg-card ad-notes" id="l-notes">
+<h2>Chart notes</h2>
+<p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/9YAbP6pPhdg83bzaSEXFHu" target="_blank" rel="noopener">Indonesia dashboard: chart notes</a>, section Labour &amp; Income.</p>
+</section>
   </section>
 
   <section class="jg-page" id="alt" role="tabpanel" hidden="">
@@ -1054,5 +1121,6 @@
 <script src="alt.js"></script>
 <script src="momentum.js"></script>
 <script src="socio.js"></script>
+<script src="labour.js"></script>
 <script src="export.js"></script>
 

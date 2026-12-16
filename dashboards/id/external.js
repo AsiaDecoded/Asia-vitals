@@ -251,7 +251,7 @@
     ser.filter((s) => !s.bar).slice().reverse().sort((p, q) => (p.top ? 1 : 0) - (q.top ? 1 : 0)).forEach((s) => {
       const y = yOf(s), runs = [[]];
       // a year-to-date point of a series marked apart is not joined to the line
-      s.rows.forEach((r, i) => { if (i && (mi(r.date) - mi(s.rows[i - 1].date) > step || (s.apart && (r.h || s.rows[i - 1].h)))) runs.push([]); runs[runs.length - 1].push(r); });
+      s.rows.forEach((r, i) => { if (i && (mi(r.date) - mi(s.rows[i - 1].date) > (s.gap || step) || (s.apart && (r.h || s.rows[i - 1].h)))) runs.push([]); runs[runs.length - 1].push(r); });
       const line = d3.line().x((r) => px(r.date)).y((r) => y(r.v));
       const path = (p, dash) => svg.append('path').attr('d', line(p)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.w || 2).attr('stroke-opacity', s.op || null).attr('stroke-linejoin', 'round').attr('stroke-dasharray', dash || null);
       runs.forEach((p) => {

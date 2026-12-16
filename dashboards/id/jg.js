@@ -178,5 +178,5 @@ window.JG = {
   J.show = show;
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   const linked = location.hash.slice(1);
-  if (['gdp', 'alt', 'momentum', 'inflation', 'fiscal', 'external', 'trade', 'financial', 'socio', 'methodology'].includes(linked)) show(linked);
+  if (['gdp', 'labour', 'alt', 'momentum', 'inflation', 'fiscal', 'external', 'trade', 'financial', 'socio', 'methodology'].includes(linked)) show(linked);
 })();
