@@ -145,7 +145,7 @@
     });
   });
   // series menus (checkboxes; at least one stays ticked)
-  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-ejw-view', 'l-ejwS', ['emp', 'nwage', 'rwage'], 'emp', 'l-ejw-chart'], ['l-hsrc-view', 'l-hsrcS', ['tot'], 'tot', 'l-hsrc-chart']].forEach(([id, key, def, first, draw]) => {
+  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-hsrc-view', 'l-hsrcS', ['tot'], 'tot', 'l-hsrc-chart']].forEach(([id, key, def, first, draw]) => {
     const el = document.getElementById(id); if (!el) return;
     const sel = J.state[key] || def;
     el.querySelectorAll('input').forEach((i) => { i.checked = sel.includes(i.value); });
@@ -264,7 +264,7 @@
     (h[`${k.replace('_lv', '_real_adv')}`] || []).forEach((r) => { if (!m.has(+r.date.slice(0, 4))) out.push({ date: r.date, v: r.v, t: `${r.date.slice(0, 4)}, advance release` }); });
     return out; };
   J.drawing('l-ejw-chart', () => {
-    const L = LAB(), h = HH(), C = CPIY(); if (!J.ready('l-ejw', L, h, C)) return;
+    const L = LAB(), h = HH(); if (!J.ready('l-ejw', L, h)) return;
     J.state.annual['l-ejw'] = true;
     const lv = new Map(L['tot||emp'] || []), q = L['tot||emp_chg_q'] || new Map(), ch = L['tot||emp_chg'] || new Map();
     // before MOM's year-end levels start (2001), levels are carried back with MOM's published total changes (M183901,
@@ -282,14 +282,16 @@
         emp.push({ date: `${Y}-01-01`, v: (now / then - 1) * 100, h: true, t: `${MONQ[n - 1]} ${Y}` });
       }
     }
-    J.chart('l-ejw', { off: 'l-ejw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore employment and earnings growth, annual', series: [
+    // average monthly earnings, % y/y, as published (SingStat M182581, from CPF records); compensation per worker, % y/y
+    // (calculated, her request 16 Dec 2026): SingStat compensation of employees, all industries (M016011), over average
+    // employment (mean of MOM's year-end levels at the start and end of the year)
+    const coe = L['tot||coe'] || new Map(), pw = new Map();
+    coe.forEach((v, y) => { if (lv.has(y) && lv.has(y - 1)) pw.set(y, v / ((lv.get(y) + lv.get(y - 1)) / 2)); });
+    const cpw = Array.from(pw.keys()).sort().filter((y) => pw.has(y - 1)).map((y) => ({ date: `${y}-01-01`, v: (pw.get(y) / pw.get(y - 1) - 1) * 100 }));
+    J.chart('l-ejw', { off: 'l-ejw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore employment, average earnings and compensation per worker growth, annual', series: [
       { key: 'emp', name: 'Employment', color: YELLOW, bar: true, suf: '%', rows: emp },
-      { key: 'nwage', name: 'Nominal wage', color: BLUE, top: true, suf: '%', rows: Array.from((L['tot||wage_nominal'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) },
-      { key: 'rwage', name: 'Real wage', color: RED, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) },
-      // real income growth of full-time employed residents, median and 20th percentile (MOM mrsd_43, as published; her
-      // request 16 Dec 2026), shown when ticked in the Series menu
-      { key: 'p50', name: 'Median real income', color: GREEN, top: true, suf: '%', rows: realInc(h, C, 'inc_p50_lv') },
-      { key: 'p20', name: 'Real income P20', color: '#495057', top: true, suf: '%', rows: realInc(h, C, 'inc_p20_lv') }].filter((s) => (J.state['l-ejwS'] || ['emp', 'nwage', 'rwage']).includes(s.key)) });
+      { key: 'earn', name: 'Average earnings', color: BLUE, top: true, suf: '%', rows: h.earn_yoy || [] },
+      { key: 'cpw', name: 'Compensation per worker', color: RED, top: true, suf: '%', rows: cpw }] });
   });
 
 
