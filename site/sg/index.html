@@ -324,6 +324,7 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
   </section>
 
   <section class="jg-page" id="labour" role="tabpanel" hidden="">
+    <div class="ad-jumprow"><select class="ad-sel ad-jump" aria-label="Go to section"><option value="">Go to section</option><option value="l-sec-lab">Labour market</option><option value="l-sec-hh">Household incomes</option></select></div>
     <section class="ad-sec" id="l-sec-lab" aria-labelledby="l-sec-lab-h">
 <h2 class="ad-sechead" id="l-sec-lab-h">Labour market</h2>
     <div class="jg-grid">
@@ -531,10 +532,13 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
   </section>
 
   <section class="jg-page" id="inflation" role="tabpanel" hidden="">
+    <div class="ad-jumprow"><select class="ad-sel ad-jump" aria-label="Go to section"><option value="">Go to section</option><option value="c-sec-inf">Inflation</option><option value="c-sec-mp">Monetary policy</option></select></div>
     <div class="jg-pagehead">
 <div class="jg-note" style="margin:0"><span class="dash-skeleton" style="color: var(--color-fg)" data-draw="c-month" data-source="cpi_latest ppi_latest">—</span></div>
 <p class="jg-take" id="cpi-takeaway">In <span data-source="cpi_latest" data-draw="c-tk-m" data-field="date">—</span>, CPI inflation was <b data-source="cpi_latest" data-field="all_yoy" data-row="0" data-draw="c-tile">—</b>% y/y. MAS core inflation was <b data-source="cpi_latest" data-field="core_yoy" data-row="0" data-draw="c-tile">—</b>%.<span id="cpi-tk-fc"> MAS forecasts CPI inflation at <span data-draw="c-fc" data-k="headline">—</span> and MAS core inflation at <span data-draw="c-fc" data-k="core">—</span> in <span data-draw="c-fc" data-k="year">—</span> (<span data-draw="c-fc-link">—</span>).</span><span id="cpi-tk-ppi"> SMPPI inflation was <b data-source="ppi_latest" data-field="ppi_yoy" data-row="0" data-draw="c-tile">—</b>% y/y in <span data-source="ppi_latest" data-draw="c-tk-m" data-field="date">—</span>.</span></p>
     </div>
+    <section class="ad-sec" id="c-sec-inf" aria-labelledby="c-sec-inf-h">
+<h2 class="ad-sechead" id="c-sec-inf-h">Inflation</h2>
     <section class="jg-tiles" id="cpi-headline" aria-label="Headline inflation">
 <div class="jg-card jg-tile"><div class="lbl">CPI, y/y</div>
 <div class="val"><span data-source="cpi_latest" data-field="all_yoy" data-row="0" class="dash-skeleton" data-draw="c-tile">—</span>%</div>
@@ -679,6 +683,9 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 <div class="ad-foot"><span>Source: SingStat</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
     </div>
+    </section>
+    <section class="ad-sec" id="c-sec-mp" aria-labelledby="c-sec-mp-h">
+<h2 class="ad-sechead" id="c-sec-mp-h">Monetary policy</h2>
     <div class="jg-grid">
 <section class="jg-card ad-hasx" id="c-neer">
 <div class="jg-cardhead ad-titlerow"><h2>Singapore dollar NEER and MAS policy band (estimated)</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
@@ -687,6 +694,7 @@ html, body { margin: 0; background: #f6f7f8; color: var(--color-fg); }
 <div class="ad-foot"><span>Source: MAS, BIS</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
 </section>
     </div>
+    </section>
     <section class="jg-card ad-notes" id="chart-notes">
 <h2>Chart notes</h2>
 <p class="jg-foot">Sources, definitions and calculations for the charts and tables on this tab are in <a href="https://claude.ai/artifact/L6AbzLA1tFf6kT74fnfDig" target="_blank" rel="noopener">Singapore dashboard: chart notes</a>, section Inflation &amp; monetary policy.</p>

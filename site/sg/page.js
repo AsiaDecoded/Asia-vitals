@@ -216,6 +216,14 @@
 
 
 
+  // jump-to-section menus (her request 16 Dec 2026): scroll to the chosen section below the sticky header, then show the
+  // prompt again
+  document.querySelectorAll('select.ad-jump').forEach((sel) => sel.addEventListener('change', () => {
+    const el = sel.value && document.getElementById(sel.value); sel.value = '';
+    if (!el) return;
+    const bar = document.querySelector('.sg-sticky'), off = bar ? bar.getBoundingClientRect().height + 8 : 8;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+  }));
   // Services rows collapse under their header row (her request 15 Dec 2026)
   ['l-emp-table', 'l-wage-table'].forEach((id) => {
     const tbl = document.getElementById(id); if (!tbl) return;
