@@ -22,7 +22,7 @@ Downloaded here (SingStat Table Builder):
   MOM Labour Force in Singapore report, Section E table E12: resident time-related under-employment rate, June.
   MOM mrsd_39 (employment tables page): annual employment change by residential status, '000.
   MOM mrsd_71 (retrenchment tables page): retrenchments by residential status, annual, number and incidence.
-  MOM mrsd_43 (income tables page): real change in income from employment of full-time employed residents, P50, P20.
+  MOM mrsd_43 (income tables page): income from employment incl. employer CPF of full-time employed residents, P50, P20.
   MOM mrsd_30 (employment tables page): resident employment rate by age, June.
   MOM mrsd_22 (stats.mom.gov.sg hours worked tables page): average weekly total paid hours worked per employee, all
     industries, quarterly (her request 15 Dec 2026): series hours.
@@ -221,16 +221,17 @@ def update(**_):
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(rr.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM retrenchment by residential status not read: {e!r}")
-    # gross monthly income from employment incl. employer CPF of full-time employed residents, June: real change, %,
-    # at the median (P50) and 20th percentile (P20), as published (MOM mrsd_43; her request 16 Dec 2026)
+    # gross monthly income from employment incl. employer CPF of full-time employed residents, June, S$, at the median
+    # (P50) and 20th percentile (P20), as published (MOM mrsd_43, from 1996; her request 16 Dec 2026). MOM's table gives
+    # real change only as multi-year averages, so annual real growth is calculated on the page.
     try:
         from sources.sg_labour import mom
         il = mom.links(mom.PAGE)
         k43 = next(k for k in il if k.startswith("mrsd_43") and k.endswith(".xlsx"))
-        inc, blocks = mom.income_pct(mom._get(il[k43]))
-        for k in ("inc_p50_real", "inc_p20_real"):
-            if len(inc.get(k, {})) < 15:
-                errors.append(f"mrsd_43: {len(inc.get(k, {}))} years of {k}; blocks found: {blocks}")
+        inc = mom.income_pct(mom._get(il[k43]))
+        for k in ("inc_p50_lv", "inc_p20_lv"):
+            if len(inc.get(k, {})) < 25:
+                errors.append(f"mrsd_43: {len(inc.get(k, {}))} years of {k}")
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(inc.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM income percentiles not read: {e!r}")

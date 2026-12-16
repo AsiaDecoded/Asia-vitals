@@ -337,34 +337,29 @@ def retrench_by_residence(raw):
 
 
 def income_pct(raw):
-    """({"inc_p50_real": {year: %}, "inc_p20_real": {...}, plus nominal}, [block labels]) gross monthly income from
-    employment incl. employer CPF of full-time employed residents (mrsd_43, sheet "Res_income_incpf"): blocks headed in
-    the second column ("Level (Dollars)", then change blocks), years down, median in column 2 and P20 in column 3."""
+    """{"inc_p50_lv": {year: S$}, "inc_p20_lv": {...}} gross monthly income from employment incl. employer CPF of
+    full-time employed residents, June, at the median and 20th percentile (mrsd_43, sheet "Res_income_incpf", block
+    "Level (Dollars)"; years down, median in column 2, P20 in column 3). A year marked "a" (e.g. 2007a, a new basis)
+    replaces the year's first row. The table's change blocks are multi-year averages only (e.g. 2015-2025)."""
     wb = _book(raw)
     ws = next((w for w in wb.worksheets if "incpf" in w.title.lower() and "exc" not in w.title.lower()), wb.worksheets[0])
-    out, blocks, block = {}, [], None
+    out, block = {}, None
     for row in ws.iter_rows(values_only=True):
         cells = list(row) + [None, None, None]
         if cells[0] is None and isinstance(cells[1], str) and cells[1].strip():
-            block = _norm(cells[1]); blocks.append(block)
+            block = _norm(cells[1])
+            continue
+        if not block or not block.startswith("level"):
             continue
         y0 = cells[0]
-        if isinstance(y0, str):
-            s = y0.strip().rstrip("*abcdefghp ").strip()
-            m2 = re.fullmatch(r"(\d{4})\s*[-–]\s*(\d{4})", s)
-            y0 = int(s) if re.fullmatch(r"\d{4}", s) else (int(m2.group(2)) if m2 and int(m2.group(2)) - int(m2.group(1)) == 1 else None)
-        if not block or not isinstance(y0, (int, float)) or not 1990 <= y0 <= 2100:
-            if block and cells[0] is not None and len(blocks) < 40:
-                blocks.append(f"row {str(cells[0])[:20]!r}|{str(cells[1])[:8]}")
-            continue
-        cells[0] = int(y0)
-        kind = "real" if "real" in block else "nom" if ("nominal" in block or "change" in block) else None
-        if not kind:
+        if isinstance(y0, str) and re.fullmatch(r"\d{4}a", y0.strip()):
+            y0 = int(y0.strip()[:4])
+        if not isinstance(y0, (int, float)) or not 1990 <= y0 <= 2100:
             continue
         for col, p in ((1, "p50"), (2, "p20")):
             if isinstance(cells[col], (int, float)):
-                out.setdefault(f"inc_{p}_{kind}", {})[int(cells[0])] = float(cells[col])
-    return out, blocks
+                out.setdefault(f"inc_{p}_lv", {})[int(y0)] = float(cells[col])
+    return out
 
 
 def emp_rate(raw):
