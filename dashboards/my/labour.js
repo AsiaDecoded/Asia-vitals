@@ -4,7 +4,8 @@
 //                median wage. my_labour_q: quarterly LFS, underemployment, productivity (level and y/y as published).
 //   my_labour_a: annual LFS from 1982, median and mean monthly wages and real wages (2010 prices) from 2010, productivity.
 // Calculated here (to be approved by Pri): employment and wage growth (% y/y, from the published levels) and real median
-// wage growth (from DOSM's real median wage, 2010 prices). Everything else is as DOSM publishes it.
+// wage growth (from DOSM's real median wage, 2010 prices). Everything else is as DOSM (and, for household debt, the BIS)
+// publishes it. my_hh_income: HIES household income, survey years. my_hhdebt: BIS total credit to households.
 // Chart settings (opening window, opening view) are in settings.js; titles and labels in index.html.
 
 (() => {
@@ -14,7 +15,7 @@
   const n = (v) => (v === '' || v == null ? null : Number(v));
   const back = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
 
-  ['l-ur', 'l-emp', 'l-ejw', 'l-pw', 'l-slack'].forEach((c) => J.seg(c, c));
+  ['l-ur', 'l-emp', 'l-ejw', 'l-pw', 'l-slack', 'l-sex', 'l-hhinc', 'l-hdebt'].forEach((c) => J.seg(c, c));
 
   // data, rebuilt only when a dataset changes: rows sorted by date, numbers read
   const read = (d) => d.map((r) => { const o = { date: r.date }; Object.keys(r).forEach((k) => { if (k !== 'date') o[k] = n(r[k]); }); return o; })
@@ -22,6 +23,8 @@
   const M = () => J.memo('my_labour_m', read);
   const Q = () => J.memo('my_labour_q', read);
   const A = () => J.memo('my_labour_a', read);
+  const H = () => J.memo('my_hh_income', read);
+  const D = () => J.memo('my_hhdebt', read);
   const s = (rows, f, k = 1) => rows.filter((r) => r[f] != null).map((r) => ({ date: r.date, v: r[f] * k }));
   // % change on a year earlier, from the levels (calculated)
   const yoy = (rows, f) => {
@@ -141,5 +144,38 @@
       { key: 'y24', name: 'Aged 15–24', color: RED, suf: '%', rows: s(m, 'u_rate_15_24') },
       { key: 'y30', name: 'Aged 15–30', color: YELLOW, suf: '%', rows: s(m, 'u_rate_15_30') },
       { key: 'all', name: 'All ages', color: NAVY, suf: '%', rows: s(m, 'u_rate').filter((r) => r.date >= '2016-01-01') }] });
+  });
+
+  // Row 4, left: participation, employment-to-population ratio and unemployment rate by sex, annual from 1982 (as
+  // published; no survey in 1991 or 1994).
+  J.drawing('l-sex-chart', () => {
+    const a = A(); if (!J.ready('l-sex', a)) return;
+    J.state.annual['l-sex'] = true;
+    const v = J.state['l-sex'] || 'p_rate';
+    const unit = { p_rate: '% of working-age population', ep_ratio: '% of working-age population', u_rate: '% of labour force' }[v];
+    const what = { p_rate: 'Labour force participation rate', ep_ratio: 'Employment-to-population ratio', u_rate: 'Unemployment rate' }[v];
+    J.chart('l-sex', { off: 'l-sex', unit, a: true, zero: v === 'u_rate', aria: `${what} by sex, annual`, series: [
+      { key: 'all', name: 'All', color: NAVY, suf: '%', rows: s(a, v) },
+      { key: 'm', name: 'Men', color: BLUE, suf: '%', rows: s(a, `${v}_male`) },
+      { key: 'f', name: 'Women', color: RED, suf: '%', rows: s(a, `${v}_female`) }] });
+  });
+
+  // Row 4, right: mean and median monthly gross household income, RM, nominal, survey years from 1970 (as published).
+  // Bars, since the survey years are irregular.
+  J.drawing('l-hhinc-chart', () => {
+    const h = H(); if (!J.ready('l-hhinc', h)) return;
+    J.state.annual['l-hhinc'] = true;
+    const v = J.state['l-hhinc'] || 'income_median';
+    J.chart('l-hhinc', { off: 'l-hhinc', unit: 'RM a month', a: true, zero: true, aria: `Household income, ${v === 'income_mean' ? 'mean' : 'median'}, survey years`, series: [
+      { key: v, name: v === 'income_mean' ? 'Mean' : 'Median', color: NAVY, bar: true, dec: 0, rows: s(h, v) }] });
+  });
+
+  // Row 5: household debt (credit to households and NPISHs from all sectors), BIS, quarterly: % of GDP or RM bn.
+  J.drawing('l-hdebt-chart', () => {
+    const d = D(); if (!J.ready('l-hdebt', d)) return;
+    J.state.annual['l-hdebt'] = false;
+    const g = (J.state['l-hdebt'] || 'gdp') === 'gdp';
+    J.chart('l-hdebt', { off: 'l-hdebt', unit: g ? '% of GDP' : 'RM bn', q: true, zero: !g, aria: `Household debt, ${g ? '% of GDP' : 'RM bn'}, quarterly`, series: [
+      { key: 'd', name: 'Household debt', color: NAVY, suf: g ? '%' : '', dec: g ? 1 : 0, rows: s(d, g ? 'debt_gdp' : 'debt_rm_bn') }] });
   });
 })();

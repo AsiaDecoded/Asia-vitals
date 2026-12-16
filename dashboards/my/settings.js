@@ -19,6 +19,9 @@ window.JG_SETTINGS = {
   'l-pw': { view: 'Q', startQ: '2016-01-01', startA: '2011-01-01' },
   'l-slack': { view: 'D', startD: '2016-01-01', startU: '2017-01-01' },
   'l-youth': { start: '2016-01-01' },
+  'l-sex': { view: 'p_rate', start: '1982-01-01' },
+  'l-hhinc': { view: 'income_median', start: '1970-01-01' },
+  'l-hdebt': { view: 'gdp', start: '2006-01-01' },
   // Inflation tab
   'ppi-cpi': { start: '2011-01-01' },
   'cpi-measures': { start: '2019-01-01' },
