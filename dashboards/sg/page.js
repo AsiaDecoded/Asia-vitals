@@ -145,7 +145,7 @@
     });
   });
   // series menus (checkboxes; at least one stays ticked)
-  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-hsrc-view', 'l-hsrcS', ['tot'], 'tot', 'l-hsrc-chart']].forEach(([id, key, def, first, draw]) => {
+  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-hsrc-view', 'l-hsrcS', ['tot'], 'tot', 'l-hsrc-chart'], ['l-iwg-view', 'l-iwgS', ['tot', 'mfg', 'con', 'fi'], 'tot', 'l-iwg-chart']].forEach(([id, key, def, first, draw]) => {
     const el = document.getElementById(id); if (!el) return;
     const sel = J.state[key] || def;
     el.querySelectorAll('input').forEach((i) => { i.checked = sel.includes(i.value); });
@@ -400,6 +400,44 @@
     const unitM = sel.includes('tot') ? 'S$ a month' : '% of total market income';
     J.chart('l-hsrc', { off: 'l-hsrc', unit: unitM, unitR: rhs ? '% of total (dashed, dotted)' : undefined, a: true,
       aria: 'Singapore household market income per member by source, 5th decile and all resident households, annual', series });
+  });
+
+  // Chart 7 (her request 16 Dec 2026): MOM's gross monthly income from employment incl. employer CPF, June, S$, as
+  // published: median of all employed residents (mrsd_32), median (P50) and 20th percentile (P20) of full-time employed
+  // residents (mrsd_43). Annual change: nominal, y/y of the published levels (calculated); none across MOM's n.a. years.
+  J.seg('l-pinc', 'l-pincF');
+  J.drawing('l-pinc-chart', () => {
+    const h = HH(); if (!J.ready('l-pinc', h)) return;
+    J.state.annual['l-pinc'] = true;
+    const L = (J.state['l-pincF'] || 'L') === 'L';
+    const yoy = (rows) => { const m = new Map(rows.map((r) => [+r.date.slice(0, 4), r.v]));
+      return rows.filter((r) => m.has(+r.date.slice(0, 4) - 1)).map((r) => ({ date: r.date, v: (r.v / m.get(+r.date.slice(0, 4) - 1) - 1) * 100 })); };
+    const s = (k) => (L ? (h[k] || []) : yoy(h[k] || []));
+    J.chart('l-pinc', { off: 'l-pinc', unit: L ? 'S$ a month' : '% y/y, nominal', zero: !L, a: true,
+      aria: `Singapore gross monthly income from employment, median and 20th percentile, ${L ? 'level' : 'annual change'}`, series: [
+        { key: 'all', name: 'Total median', color: BLUE, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_all_lv') },
+        { key: 'p50', name: 'P50, full-time', color: RED, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_p50_lv') },
+        { key: 'p20', name: 'P20, full-time', color: YELLOW, dec: L ? 0 : 1, suf: L ? '' : '%', rows: s('inc_p20_lv') }] });
+  });
+
+  // Chart 8 (her request 16 Dec 2026): MOM's total wage change excluding employer CPF by industry, %, as published
+  // (mrsd_16), solid; real: deflated by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1
+  // (calculated), dashed. Industries chosen in the dropdown, each in its own colour; the legend shows or hides a measure.
+  J.drawing('l-iwg-chart', () => {
+    const Lb = LAB(), C = CPIY(); if (!J.ready('l-iwg', Lb, C)) return;
+    J.state.annual['l-iwg'] = true;
+    const sel = J.state['l-iwgS'] || ['tot', 'mfg', 'con', 'fi'];
+    const name = (k) => { const i = document.querySelector(`#l-iwg-view input[value="${k}"]`); return i ? i.parentElement.textContent.trim() : k; };
+    const COL = [BLUE, RED, YELLOW, GREEN, '#495057', NAVY, '#ADB5BD', '#7030A0', '#F1A9A0'];
+    const opts = Array.from(document.querySelectorAll('#l-iwg-view input')).map((i) => i.value).filter((k) => sel.includes(k));
+    const nom = (k) => Array.from((Lb[`${k}||wage_x`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
+    const real = (k) => nom(k).map((r) => { const c = C.get(+r.date.slice(0, 4)); return c == null ? null : { date: r.date, v: ((1 + r.v / 100) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean);
+    const series = [];
+    [['n', 'Nominal', null, nom], ['r', 'Real', '5 3', real]].forEach(([m, mn, dash, f]) => opts.forEach((k, i) => series.push({
+      key: m, name: mn, nolegend: series.some((s) => s.key === m), tip: `${name(k)}, ${mn.toLowerCase()}`, color: COL[i % COL.length], dash, dec: 1, suf: '%', rows: f(k) })));
+    // colour key in the dropdown: each ticked industry's swatch takes its line colour
+    document.querySelectorAll('#l-iwg-view input').forEach((i) => { const sw = i.nextElementSibling; if (!sw) return; const n = opts.indexOf(i.value), c = n < 0 ? 'transparent' : COL[n % COL.length]; if (sw.style.background !== c) sw.style.background = c; });
+    J.chart('l-iwg', { off: 'l-iwg', unit: '% y/y', zero: true, a: true, aria: 'Singapore total wage change by industry, nominal and real, annual', series });
   });
 
   // Total | By type (her request 16 Dec 2026; by type: SingStat C030001, as published, from 2015)
