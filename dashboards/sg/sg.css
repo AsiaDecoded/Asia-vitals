@@ -75,6 +75,7 @@
 .er-table tr[hidden] { display: none; }
 #l-emp-table td.er-v { font-size: 0.6875rem; width: 1%; white-space: nowrap; }
 .er-card .er-dot.er-yel { background: #FFC000; }
+.er-card .er-dot.er-grn { background: #92D050; }
 .er-ms { position: relative; }
 .er-ms > summary { list-style: none; display: inline-block; padding-right: 18px; position: relative; }
 .er-ms > summary::-webkit-details-marker { display: none; }

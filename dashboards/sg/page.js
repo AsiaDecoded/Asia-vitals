@@ -74,7 +74,7 @@
     const x = d3.scaleLinear().domain(d3.extent(all)).nice(6).range([2, 98]);
     const div = (css) => { const d = document.createElement('div'); d.style.cssText = css; return d; };
     const showAt = (e, title, lines) => { const b = card.getBoundingClientRect(); J.showTip(card, tip, title, lines, e.clientX - b.left, e.clientY - b.top); };
-    const n = sets.length, H = n > 2 ? 39 : n > 1 ? 30 : 22, lh = H / n, inset = n > 1 ? 3 : 5, ds = n > 1 ? 8 : 9;
+    const n = sets.length, H = n > 3 ? 50 : n > 2 ? 39 : n > 1 ? 30 : 22, lh = H / n, inset = n > 1 ? 3 : 5, ds = n > 1 ? 8 : 9;
     rows.forEach((r) => {
       const c = r.tr.querySelector('[data-c="rng"]'); if (!c) return;
       c.textContent = '';
@@ -171,11 +171,19 @@
     }
     const ys = (ms, map) => (k) => Array.from((L[`${(map && map[k]) || k}||${ms}`] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, x]) => ({ d: `${y}-01`, v: x }));
     const real = (k) => ys('wage_x')(k).map((r) => { const c = C && C.get(+r.d.slice(0, 4)); return c == null ? null : { d: r.d, v: ((1 + r.v / 100) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean);
+    // real median income growth (her request 16 Dec 2026): MOM's median gross monthly income incl. employer CPF of full-time
+    // employed residents by industry (mrsd_50), y/y of the levels deflated by annual average CPI all items, as MOM derives
+    // real income (calculated), from 2007; MOM has one median for wholesale & retail and one for accommodation & food
+    // services (on the line between their rows), and the parts of community, social & personal services only
+    const MK = { pad: 'csp|pubedu', hss: 'csp|health', aer: 'csp|arts', oth: 'csp|other' };
+    const rmed = (k) => { const m = L[MK[k] ? `${MK[k]}|median_income` : `${k}||median_income`] || new Map();
+      return Array.from(m.entries()).sort((a, b) => a[0] - b[0]).filter(([y]) => y >= 2007 && m.has(y - 1)).map(([y, v]) => { const c = C && C.get(y); return c == null ? null : { d: `${y}-01`, v: ((v / m.get(y - 1)) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean); };
     // productivity: SingStat has wholesale & retail and accommodation & food services as one sector each, shown on the
     // line between their two rows; the parts of other services are SingStat's csp_ rows
     const SETS = { n: { series: ys('wage_x'), what: 'nominal wage growth', color: BLUE }, r: { series: real, what: 'real wage growth', color: RED },
-      p: { series: ys('prod_yoy', { pad: 'csp_pad', hss: 'csp_hss', aer: 'csp_aer', oth: 'csp_oth' }), what: 'productivity growth', color: YELLOW, shared: { rt: 'wr', acc: 'af' } } };
-    const sets = ['n', 'r', 'p'].filter((x) => sel.includes(x)).map((x) => SETS[x]);
+      p: { series: ys('prod_yoy', { pad: 'csp_pad', hss: 'csp_hss', aer: 'csp_aer', oth: 'csp_oth' }), what: 'productivity growth', color: YELLOW, shared: { rt: 'wr', acc: 'af' } },
+      i: { series: rmed, what: 'real median income growth', color: GREEN, shared: { rt: 'wr', acc: 'af' } } };
+    const sets = ['n', 'r', 'p', 'i'].filter((x) => sel.includes(x)).map((x) => SETS[x]);
     if (sets.length) rangeChart('l-wage', 'l-wage-table', sets, (d) => d.slice(0, 4), fp);
     // median monthly income incl. employer CPF, latest year (MOM mrsd_50, as published); blank where MOM has no median
     const MIK = { pad: 'csp|pubedu', hss: 'csp|health', aer: 'csp|arts', oth: 'csp|other' };   // parts of other services: MOM's medians (pubedu = public administration and education combined)
@@ -420,7 +428,7 @@
 
   // Chart 8 (her requests 16 Dec 2026): MOM's median gross monthly income from employment incl. employer CPF of full-time
   // employed residents by industry, June (mrsd_50). Nominal: y/y of the published levels (calculated), dashed; real: deflated
-  // as MOM does by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1 (calculated), solid. From 2002;
+  // as MOM does by annual average CPI all items, (1 + nominal) / (1 + CPI inflation) - 1 (calculated), solid. From 2007;
   // none across MOM's n.a. years. Industries chosen in the dropdown, each in its own colour; the legend shows or hides a measure.
   J.drawing('l-iwg-chart', () => {
     const Lb = LAB(), C = CPIY(); if (!J.ready('l-iwg', Lb && Lb !== 'bad' ? Lb : null, C)) return;
@@ -431,7 +439,7 @@
     const opts = Array.from(document.querySelectorAll('#l-iwg-view input')).map((i) => i.value).filter((k) => sel.includes(k));
     const key = (k) => (k.includes('|') ? `${k}|median_income` : `${k}||median_income`);
     const nom = (k) => { const m = Lb[key(k)] || new Map();
-      return Array.from(m.entries()).sort((a, b) => a[0] - b[0]).filter(([y]) => m.has(y - 1)).map(([y, v]) => ({ date: `${y}-01-01`, v: (v / m.get(y - 1) - 1) * 100 })); };
+      return Array.from(m.entries()).sort((a, b) => a[0] - b[0]).filter(([y]) => y >= 2007 && m.has(y - 1)).map(([y, v]) => ({ date: `${y}-01-01`, v: (v / m.get(y - 1) - 1) * 100 })); };
     const real = (k) => nom(k).map((r) => { const c = C.get(+r.date.slice(0, 4)); return c == null ? null : { date: r.date, v: ((1 + r.v / 100) / (1 + c / 100) - 1) * 100 }; }).filter(Boolean);
     const series = [];
     [['r', 'Real', null, real], ['n', 'Nominal', '5 3', nom]].forEach(([m, mn, dsh, f]) => opts.forEach((k, i) => series.push({
