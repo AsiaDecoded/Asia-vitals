@@ -196,7 +196,7 @@
   }
 
   // ---- PNG pop-up (house style): Shape, For, Copy, Download, close ----
-  const SHAPES = [['shown', 'As shown', 0], ['wide', 'Wide 16:9', 16 / 9], ['43', '4:3', 4 / 3], ['sq', 'Square', 1], ['tall', 'Tall 4:5', 4 / 5]];
+  const SHAPES = [['shown', 'As shown', 0], ['wide', 'Wide 16:9', 16 / 9], ['banner', 'Banner 2:1', 2], ['43', '4:3', 4 / 3], ['sq', 'Square', 1], ['tall', 'Tall 4:5', 4 / 5]];
   const FOR = [['substack', 'Substack', 728, 2], ['slides', 'Slides', 960, 2], ['pdf', 'PDF / Word', 640, 3], ['screen', 'As on screen', 0, 2]];
   const pageRedraw = () => {
     const pg = Array.from(document.querySelectorAll('.jg-page')).find((n) => !n.hidden);

@@ -379,7 +379,8 @@ dash.calc('gdp_table_4q', {
       return out;
     };
     const aria = `${id === 'g-ind' ? 'GDP by industry' : 'GDP by expenditure'}, ${view === 'S' ? 'shares of nominal GDP' : view === 'C' ? 'contributions to real growth' : 'real growth'}, ${An ? 'annual' : 'quarterly'}`;
-    const gdp = { key: 'gdp', name: 'GDP y/y', color: RED, top: true, suf: '%', rows: rows(['e0']) };
+    // GDP red, dashed on the expenditure chart (colours matched to Singapore's, Pri 17 Dec 2026)
+    const gdp = { key: 'gdp', name: 'GDP y/y', color: RED, dash: id === 'g-comp' ? '5 3' : undefined, top: true, suf: '%', rows: rows(['e0']) };
     // a total of some of the bars, drawn as a dashed line over them (shares and contributions)
     const tot = (suf) => (totals || []).map((t) => ({ key: t.k, name: t.name, color: t.color, dash: t.dash, top: true, nodots: true, suf, rows: rows(t.codes) }));
     if (view === 'S') {
@@ -419,13 +420,14 @@ dash.calc('gdp_table_4q', {
   J.drawing('g-ind-chart', () => partsChart('g-ind', IND_SC, IND_G));
   // expenditure: private consumption (incl. NPISH), government consumption, GFCF, change in inventories, exports,
   // imports (subtracted; drawn below zero in shares and contributions)
+  // colours as on Singapore's GDP by expenditure chart (Pri 17 Dec 2026)
   const EXP = [
-    { k: 'hh', name: 'Private cons.', tip: 'Private consumption', codes: ['e1'], color: YELLOW },
-    { k: 'gov', name: 'Govt cons.', tip: 'Government consumption', codes: ['e2'], color: GREEN },
-    { k: 'gfcf', name: 'Investment', tip: 'Fixed investment', codes: ['e3'], color: NAVY },
-    { k: 'inv', name: 'Inventories', tip: 'Change in inventories', codes: ['e4'], color: LRED },
-    { k: 'x', name: 'Exports', codes: ['e5'], color: BLUE },
-    { k: 'm', name: 'Imports', codes: ['e6'], color: PURPLE, sign: -1 },
+    { k: 'hh', name: 'Private cons.', tip: 'Private consumption', codes: ['e1'], color: BLUE },
+    { k: 'gov', name: 'Govt cons.', tip: 'Government consumption', codes: ['e2'], color: GREY },
+    { k: 'gfcf', name: 'Investment', tip: 'Fixed investment', codes: ['e3'], color: YELLOW },
+    { k: 'inv', name: 'Inventories', tip: 'Change in inventories', codes: ['e4'], color: LGREY },
+    { k: 'x', name: 'Exports', codes: ['e5'], color: GREEN },
+    { k: 'm', name: 'Imports', codes: ['e6'], color: NAVY, sign: -1 },
   ];
   const EXP_G = [EXP[0], EXP[1], EXP[2], EXP[4], { ...EXP[5], sign: 1 }];
   // contributions: exports and imports as separate bars, imports below zero (Pri 16 Dec 2026, replacing net exports)
