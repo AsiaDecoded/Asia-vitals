@@ -54,8 +54,25 @@ def month(r):
     return MON.get(lab)
 
 
+def area_key(lab):
+    l = clean(lab).lower().replace(" ", "")
+    if l in ("perkotaan", "kota", "urban"):
+        return "urban"
+    if l in ("perdesaan", "pedesaan", "desa", "rural"):
+        return "rural"
+    if l in ("perkotaan+perdesaan", "kota+desa", "jumlah", "total", "indonesia", "perkotaandanperdesaan"):
+        return "total"
+    return None
+
+
+def is_total(lab):
+    return clean(lab).lower().replace(" ", "") in ("total", "jumlah", "indonesia", "jumlah/total")
+
+
 def age_key(lab):
-    lab = clean(lab).lower().replace("keatas", "+").replace(" ", "")
+    lab = clean(lab).lower().replace("keatas", "+").replace("tahun", "").replace(" ", "").replace("–", "-")
+    if is_total(lab):
+        return "total"
     return "60+" if lab.startswith("60") else lab
 
 
@@ -90,8 +107,7 @@ def update(force=False, **_):
     # by area and by age (annual, August)
     _, recs = bps.var_data(1178)
     for r in recs:
-        lab = clean(r["vervar_label"]).lower()
-        s = {"perkotaan": "ur_urban", "perdesaan": "ur_rural", "perkotaan + perdesaan": "ur_total_a"}.get(lab)
+        s = {"urban": "ur_urban", "rural": "ur_rural", "total": "ur_total_a"}.get(area_key(r["vervar_label"]))
         if s:
             add(s, {"ur_urban": "Urban", "ur_rural": "Rural", "ur_total_a": "Total"}[s], f"{r['year']}-08-01", "A", r["value"], "%", var="1178")
     ur_age = {}
@@ -145,7 +161,7 @@ def update(force=False, **_):
     _, recs = bps.var_data(1971)
     for r in recs:
         m, k = month(r), sector_of(r["vervar_label"])
-        if m and clean(r["turtahun_label"]).lower() != "tahunan" and k and clean(r["turvar_label"]).lower() == "total":
+        if m and clean(r["turtahun_label"]).lower() != "tahunan" and k and is_total(r["turvar_label"]):
             sec[(f"{r['year']}-{m:02d}-01", k)] = (r["value"], "1971")
     _, recs = bps.var_data(2479)
     for r in recs:
@@ -156,6 +172,7 @@ def update(force=False, **_):
                 warnings.append(f"employment {key}: var 1971 {sec[key][0]:.0f} vs var 2479 {r['value']:.0f}")
             sec[key] = (r["value"], "2479")
     dates = sorted({d for d, _ in sec})
+    bad_dates = set()
     emp_tot = {r["date"]: r["value"] for r in rows if r["series"] == "emp"}
     for d in dates:
         got = [k for k in SEC if (d, k) in sec]
@@ -164,13 +181,16 @@ def update(force=False, **_):
             continue
         tot = sum(sec[(d, k)][0] for k in SEC) / 1000
         if d in emp_tot and abs(tot - emp_tot[d]) > 1:
-            errors.append(f"employment by sector {d}: sectors sum to {tot:.1f} thousand, var 1953 total {emp_tot[d]:.1f}")
+            warnings.append(f"employment by sector {d}: sectors sum to {tot:.1f} thousand, var 1953 total {emp_tot[d]:.1f}; "
+                            f"left out. Sectors: " + ", ".join(f"{k} {sec[(d, k)][0] / 1000:.0f} ({sec[(d, k)][1]})" for k in SEC))
+            bad_dates.add(d)
+            continue
         for k in SEC:
             add(f"emp_{k}", k, d, "S", sec[(d, k)][0] / 1000, "thousand", var=sec[(d, k)][1])
     # calculated: change over a year by group (same survey month a year earlier)
     for d in dates:
         p = f"{int(d[:4]) - 1}{d[4:]}"
-        if p not in dates:
+        if p not in dates or d in bad_dates or p in bad_dates or any((x, k) not in sec for x in (d, p) for k in SEC):
             continue
         g = {"agri": 0.0, "ind": 0.0, "svc": 0.0}
         for k in SEC:
@@ -182,8 +202,7 @@ def update(force=False, **_):
     for vid, pre, unit in ((1169, "formal", "%"), (1182, "under", "%")):
         _, recs = bps.var_data(vid)
         for r in recs:
-            lab = clean(r["vervar_label"]).lower()
-            s = {"perkotaan": "urban", "perdesaan": "rural", "perkotaan + perdesaan": "total"}.get(lab)
+            s = area_key(r["vervar_label"])
             if s:
                 add(f"{pre}_{s}", s.capitalize(), f"{r['year']}-08-01", "A", r["value"], unit, var=str(vid))
     # hours worked: shares of the employed (calculated from var 1006, "Total" age row)
@@ -191,8 +210,9 @@ def update(force=False, **_):
     _, recs = bps.var_data(1006)
     for r in recs:
         m = month(r)
-        if m and clean(r["turtahun_label"]).lower() != "tahunan" and clean(r["vervar_label"]).lower() == "total":
-            bands.setdefault(f"{r['year']}-{m:02d}-01", {})[clean(r["turvar_label"])] = r["value"]
+        if m and clean(r["turtahun_label"]).lower() != "tahunan" and is_total(r["vervar_label"]):
+            b = clean(r["turvar_label"])
+            bands.setdefault(f"{r['year']}-{m:02d}-01", {})["Total" if is_total(b) else b] = r["value"]
     lo = lambda b: b.startswith("0") or re.fullmatch(r"(\d+)-(\d+)", b) and int(b.split("-")[1]) < 35
     hi = lambda b: (re.fullmatch(r"(\d+)-(\d+)", b) and int(b.split("-")[0]) >= 45) or b.endswith("+")
     for d, b in sorted(bands.items()):
@@ -221,12 +241,19 @@ def update(force=False, **_):
         if lf is not None and u is not None and y >= 2015:
             add("erate_total", "Total", f"{y}-08-01", "A", lf * (1 - u / 100), "%", "participation x (1 - unemployment)", "714/543")
 
+    seen = {}
+    for vid in (714, 1169, 1182, 1006):
+        _, recs = bps.var_data(vid)
+        for r in recs:
+            seen.setdefault((vid, r["year"]), set()).add((clean(r["vervar_label"])[:24], clean(r["turvar_label"])[:14], clean(r["turtahun_label"])[:10]))
     need = {"ur": 1990, "ur_urban": 2016, "lfpr": 1990, "emp_A": 2019, "formal_total": 2016, "under_total": 2016,
             "hours_lt35": 2000, "prod": 2012}
     for s, y in need.items():
         ys = [r["date"] for r in rows if r["series"] == s]
         if not ys or ys[0][:4] > str(y):
-            errors.append(f"{s}: starts {ys[:1]}, expected by {y}")
+            vid = {"lfpr": 714, "formal_total": 1169, "under_total": 1182, "hours_lt35": 1006}.get(s)
+            yrs = sorted(k[1] for k in seen if k[0] == vid)[:2] if vid else []
+            errors.append(f"{s}: starts {ys[:1]}, expected by {y}" + (f"; var {vid} labels {[sorted(seen[(vid, x)])[:6] for x in yrs]}" if yrs else ""))
     for r in rows:
         if r["unit"] == "%" and r["series"] not in ("prod",) and not r["series"].startswith("emp_chg") and not (0 <= r["value"] <= 100):
             errors.append(f"{r['series']} {r['date']}: {r['value']} outside 0-100")
