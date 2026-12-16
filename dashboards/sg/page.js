@@ -295,25 +295,32 @@
   // level: SingStat publishes none; her choice 15 Dec 2026). Growth: real as published; nominal, y/y of the published
   // levels (calculated)
   J.seg('l-inc', 'l-incV', 'v');
+  // private consumption, quarterly, not seasonally adjusted: current prices (n) and chained 2015 dollars (r), S$ million
+  // (SingStat M014871, M014811 via sg_gdp_exp), keyed by the quarter's first month
+  const PCD = () => memo('sg_gdp_exp', 'pcd', (d) => { const n = new Map(), r = new Map();
+    d.forEach((x) => { if (x.component !== 'Private consumption') return; const k = String(x.date).slice(0, 10), a = J.num(x.nominal_level_orig), b = J.num(x.real_level_orig); if (a != null) n.set(k, a); if (b != null) r.set(k, b); });
+    return { n, r }; });
   J.drawing('l-inc-chart', () => {
-    const h = HH(), C = CPIY(), CQ = CPIQ(); if (!J.ready('l-inc', h, C, CQ)) return;
+    const h = HH(), PC = PCD(); if (!J.ready('l-inc', h, PC)) return;
     J.state.annual['l-inc'] = true;
     const nom = h.inc_med || [];
     const lg = document.getElementById('l-inc-lg'), isG = (J.state['l-incV'] || 'G') === 'G';
     if (lg && lg.hidden !== !isG) lg.hidden = !isG;                                  // one series in the Level view: no legend (her request)
     // real personal disposable income growth (her request 16 Dec 2026): national accounts personal disposable income
-    // (M016082, SA, the four quarters summed), y/y, deflated by annual average CPI all items (calculated); the latest
-    // year to date: its quarters against the same quarters a year earlier, deflated by the same quarters' CPI
+    // (M016082, SA, the four quarters summed), y/y, deflated by the private consumption deflator (her choice 16 Dec 2026:
+    // SingStat's quarterly current-price and chained 2015-dollar private consumption, M014871 and M014811, the same
+    // quarters summed, implicit deflator), calculated; the latest year: its quarters so far against the same quarters
+    // a year earlier
     const rpdi = () => {
-      const q = h.pdi || [], A = d3.rollup(q, (a) => ({ s: d3.sum(a, (r) => r.v), n: a.length, ds: a.map((r) => r.date) }), (r) => +r.date.slice(0, 4));
-      const out = [], ys = Array.from(A.keys()).sort(), last = ys[ys.length - 1];
-      ys.forEach((y) => { const a = A.get(y), b = A.get(y - 1); if (!b || b.n !== 4) return;
-        if (a.n === 4 && C.has(y)) out.push({ date: `${y}-01-01`, v: ((a.s / b.s) / (1 + C.get(y) / 100) - 1) * 100 });
-        else if (y === last && a.n < 4) {
-          const pd = a.ds.map((d) => `${y - 1}${d.slice(4)}`), pm = new Map(q.map((r) => [r.date, r.v]));
-          const c1 = d3.sum(a.ds, (d) => CQ.get(d) || NaN), c0 = d3.sum(pd, (d) => CQ.get(d) || NaN), p0 = d3.sum(pd, (d) => pm.get(d) || NaN);
-          if (isFinite(c1 / c0) && isFinite(p0)) out.push({ date: `${y}-01-01`, v: ((a.s / p0) / (c1 / c0) - 1) * 100, h: true, t: `Jan–${MONQ[a.n - 1]} ${y}` });
-        } });
+      const q = h.pdi || [], pm = new Map(q.map((r) => [r.date, r.v])), byY = d3.group(q, (r) => +r.date.slice(0, 4));
+      const out = [], ys = Array.from(byY.keys()).sort(), last = ys[ys.length - 1];
+      ys.forEach((y) => {
+        const ds = byY.get(y).map((r) => r.date), pd = ds.map((d) => `${y - 1}${d.slice(4)}`);
+        if (ds.length < 4 && y !== last) return;
+        const s = (dd, m) => d3.sum(dd, (d) => (m.has(d) ? m.get(d) : NaN));
+        const g = (s(ds, pm) / s(pd, pm)) / ((s(ds, PC.n) / s(ds, PC.r)) / (s(pd, PC.n) / s(pd, PC.r)));
+        if (isFinite(g)) out.push(ds.length === 4 ? { date: `${y}-01-01`, v: (g - 1) * 100 } : { date: `${y}-01-01`, v: (g - 1) * 100, h: true, t: `Jan–${MONQ[ds.length - 1]} ${y}` });
+      });
       return out;
     };
     if (isG) {
