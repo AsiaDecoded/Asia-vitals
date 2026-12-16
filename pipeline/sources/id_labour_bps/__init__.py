@@ -5,7 +5,7 @@ As published (WebAPI variables; national rows):
             2011-), 2560 (quarterly 2025-), read by id_cons_alt.unemployment()
   ur_area   by area (urban, rural, total), %, annual (August): var 1178, 2015-
   ur_age    by age group, %, annual (August): var 1180, 2015-
-  lfpr      participation rate by age group (1986-) and total (2018-), %, Feb and Aug: var 714, to 2025; total also var 2518, 2025-
+  lfpr      participation rate by age group and total, 2018- (the table lists years from 1986 but returns data from 2018), %, Feb and Aug: var 714, to 2025; total also var 2518, 2025-
   lfpr_sex  participation by sex, %, annual (August): var 2200 (row INDONESIA), 2018-
   emp       employed, thousand: var 1953 / 2560 (Jumlah, Penduduk Bekerja)
   emp_sec   employed by industry (17 sectors, KBLI), persons, Feb and Aug: var 1971 ("Total" column, 2018-2019) and
@@ -141,7 +141,10 @@ def update(force=False, **_):
             if old and abs(old["value"] - r["value"]) > 0.015:
                 errors.append(f"participation {d}: var 714 {old['value']} vs var 2518 {r['value']}")
             if d not in have:
-                add("lfpr", "Participation rate", d, "S", r["value"], "%", var="2518")
+                if 55 <= r["value"] <= 80:
+                    add("lfpr", "Participation rate", d, "S", r["value"], "%", var="2518")
+                else:      # Feb 2026: the table's Total row gives 95.32, the share of the labour force employed
+                    warnings.append(f"participation {d}: var 2518 Total {r['value']} outside 55-80, left out")
     _, recs = bps.var_data(2200)
     for r in recs:
         if clean(r["vervar_label"]).upper() == "INDONESIA":
@@ -169,7 +172,9 @@ def update(force=False, **_):
         if m and k:
             key = (f"{r['year']}-{m:02d}-01", k)
             if key in sec and abs(sec[key][0] - r["value"]) > 2:
-                warnings.append(f"employment {key}: var 1971 {sec[key][0]:.0f} vs var 2479 {r['value']:.0f}")
+                # Feb 2023: var 2479 drops a digit for trade (G) and education (P); var 1971 sums to the total
+                warnings.append(f"employment {key}: var 1971 {sec[key][0]:.0f} vs var 2479 {r['value']:.0f}; var 1971 kept")
+                continue
             sec[key] = (r["value"], "2479")
     dates = sorted({d for d, _ in sec})
     bad_dates = set()
@@ -248,8 +253,7 @@ def update(force=False, **_):
             seen.setdefault((vid, r["year"]), set()).add((clean(r["vervar_label"])[:24], clean(r["turvar_label"])[:14], clean(r["turtahun_label"])[:10]))
     # BPS publishes no national total in the older years of these tables: participation total from 2018 (age groups
     # from 1986), formal share and under-employment totals from 2018 (urban and rural from 2015), hours from 2008
-    yrs714 = sorted({k[1] for k in seen if k[0] == 714})
-    warnings.append(f"var 714 years with data: {yrs714[:3]}..{yrs714[-2:]} ({len(yrs714)}); years listed: {sorted(bps.var_years(714))[:3]}..")
+    # var 714 lists years from 1986 but returns data only from 2018 (run of 16 Dec 2026)
     need = {"ur": 1990, "ur_urban": 2016, "lfpr": 2018, "lfpr_15-19": 2018, "emp_A": 2019, "formal_total": 2018,
             "formal_urban": 2016, "under_total": 2018, "under_urban": 2016, "hours_lt35": 2009, "prod": 2012}
     for s, y in need.items():
