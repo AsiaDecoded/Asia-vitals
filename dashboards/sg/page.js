@@ -311,14 +311,14 @@
     // SingStat's quarterly current-price and chained 2015-dollar private consumption, M014871 and M014811, the same
     // quarters summed, implicit deflator), calculated; the latest year: its quarters so far against the same quarters
     // a year earlier
-    const rpdi = () => {
+    const rpdi = (nominal) => {
       const q = h.pdi || [], pm = new Map(q.map((r) => [r.date, r.v])), byY = d3.group(q, (r) => +r.date.slice(0, 4));
       const out = [], ys = Array.from(byY.keys()).sort(), last = ys[ys.length - 1];
       ys.forEach((y) => {
         const ds = byY.get(y).map((r) => r.date), pd = ds.map((d) => `${y - 1}${d.slice(4)}`);
         if (ds.length < 4 && y !== last) return;
         const s = (dd, m) => d3.sum(dd, (d) => (m.has(d) ? m.get(d) : NaN));
-        const g = (s(ds, pm) / s(pd, pm)) / ((s(ds, PC.n) / s(ds, PC.r)) / (s(pd, PC.n) / s(pd, PC.r)));
+        const g = (s(ds, pm) / s(pd, pm)) / (nominal ? 1 : (s(ds, PC.n) / s(ds, PC.r)) / (s(pd, PC.n) / s(pd, PC.r)));
         if (isFinite(g)) out.push(ds.length === 4 ? { date: `${y}-01-01`, v: (g - 1) * 100 } : { date: `${y}-01-01`, v: (g - 1) * 100, h: true, t: `Jan–${MONQ[ds.length - 1]} ${y}` });
       });
       return out;
@@ -328,7 +328,8 @@
       J.chart('l-inc', { off: 'l-inc-G', unit: '% y/y', zero: true, a: true, aria: 'Singapore median household income growth, annual', series: [
         { key: 'nom', name: 'Median nominal', color: BLUE, suf: '%', rows: ng },
         { key: 'real', name: 'Median real', color: RED, suf: '%', rows: h.inc_med_real || [] },
-        { key: 'rpdi', name: 'Real disposable income', color: YELLOW, suf: '%', rows: rpdi() }] });
+        { key: 'npdi', name: 'Nominal disposable income', color: YELLOW, suf: '%', rows: rpdi(true) },
+        { key: 'rpdi', name: 'Real disposable income', color: GREEN, suf: '%', rows: rpdi(false) }] });
       return;
     }
     J.chart('l-inc', { off: 'l-inc-L', unit: "S$ '000 a month", a: true, aria: 'Singapore median household income, annual', series: [
