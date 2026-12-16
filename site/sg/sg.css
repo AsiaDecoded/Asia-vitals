@@ -99,3 +99,8 @@
 .sg-tabdd:hover .sg-ddm, .sg-tabdd:focus-within .sg-ddm { display: flex; }
 .jg-tabs .sg-ddm button { border: 0; margin: 0; padding: 6px 12px; text-align: left; white-space: nowrap; color: var(--color-fg); font-weight: 400; font-size: var(--cds-font-size-caption); }
 .jg-tabs .sg-ddm button:hover, .jg-tabs .sg-ddm button:focus-visible { background: rgba(12,132,255,0.08); }
+/* GDP table: Domestic demand row, collapsible over consumption and capital formation (her request 16 Dec 2026) */
+#g-gtab-table tr.sub5 td:first-child { padding-left: 5.5rem; color: var(--color-fg-muted); }
+#g-gtab-table tr.g-lab2 td { padding-left: 3.3rem; }
+#g-gtab-table .g-dd-btn { all: unset; cursor: pointer; }
+#g-gtab-table .g-dd-btn[aria-expanded="false"] .g-grp-arr::before { content: '▸'; }

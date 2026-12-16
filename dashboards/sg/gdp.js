@@ -33,6 +33,13 @@ dash.calc('gdp_table', {
       const a = R.get(`${r.series_no}|${r.date}`), b = R.get(`${r.series_no}|${SG_BACK(r.date, 1)}`);
       if (a != null && b > 0 && a > 0) out.push({ indicator: k, measure: 'yoy', better: /imports/i.test(r.component) ? 'none' : 'up', dec: 1, freq: 'Q', date: r.date, value: (a / b - 1) * 100 });
     });
+    // domestic demand (her request 16 Dec 2026): total consumption plus gross capital formation, real levels (chained 2015
+    // dollars, not seasonally adjusted) summed, y/y (calculated; chained levels do not add exactly, so it is close, not exact)
+    const DD = (d) => { const c = R.get(`1.1|${d}`), k = R.get(`1.2|${d}`); return c != null && k != null ? c + k : null; };
+    Array.from(new Set(sg_gdp_exp.map((r) => r.date))).forEach((d) => {
+      const a = DD(d), b = DD(SG_BACK(d, 1));
+      if (a > 0 && b > 0) out.push({ indicator: 'edd', measure: 'yoy', better: 'up', dec: 1, freq: 'Q', date: d, value: (a / b - 1) * 100 });
+    });
     return out;
   },
 });
@@ -61,6 +68,10 @@ dash.calc('gdp_table_4q', {
         const contrib = C && sn !== '1' ? mean(q4.map((d) => (C.has(`${sn}|${d}`) ? C.get(`${sn}|${d}`) : null))) : null;
         out.push({ code: `${pre}${sn}`, share_4q: share, contrib_4q: contrib });
       });
+      if (!ind) { // domestic demand: total consumption plus gross capital formation, nominal, as a share of nominal GDP
+        const share = mean(q4.map((d) => { const c = N.get(`1.1|${d}`), k = N.get(`1.2|${d}`), g = N.get(`1|${d}`); return c == null || k == null || !g ? null : ((c + k) / g) * 100; }));
+        out.push({ code: 'edd', share_4q: share, contrib_4q: null });
+      }
     });
     return out;
   },
@@ -86,6 +97,11 @@ dash.calc('gdp_cagr5', {
         const a = R.get(`${sn}|${last}`), b = R.get(`${sn}|${SG_BACK(last, 5)}`);
         out.push({ code: `${pre}${sn}`, cagr: a > 0 && b > 0 && !SG_BAL.test(comp) ? (Math.pow(a / b, 0.2) - 1) * 100 : null });
       });
+      if (pre === 'e') { // domestic demand: summed real levels of total consumption and gross capital formation
+        const s = (d) => { const c = R.get(`1.1|${d}`), k = R.get(`1.2|${d}`); return c != null && k != null ? c + k : null; };
+        const a = s(last), b = s(SG_BACK(last, 5));
+        out.push({ code: 'edd', cagr: a > 0 && b > 0 ? (Math.pow(a / b, 0.2) - 1) * 100 : null });
+      }
     });
     return out;
   },
@@ -278,9 +294,19 @@ dash.calc('expenditure_latest', {
     b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', String(open));
-      for (let r = g.nextElementSibling; r && !r.classList.contains('g-grp') && !r.classList.contains('gdp'); r = r.nextElementSibling) r.hidden = !open;
+      const ddOpen = (document.querySelector('#g-gtab-table .g-dd-btn') || { getAttribute: () => 'true' }).getAttribute('aria-expanded') === 'true';
+      for (let r = g.nextElementSibling; r && !r.classList.contains('g-grp') && !r.classList.contains('gdp'); r = r.nextElementSibling) {
+        const h = !open || (r.classList.contains('dd-c') && !ddOpen); if (r.hidden !== h) r.hidden = h;
+      }
     });
   });
+  // Domestic demand row (her request 16 Dec 2026): its button folds the rows marked dd-c (consumption and capital
+  // formation, with their detail); only aria-expanded and hidden change
+  document.querySelectorAll('#g-gtab-table .g-dd-btn').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.querySelectorAll('#g-gtab-table tr.dd-c').forEach((r) => { if (r.hidden !== !open) r.hidden = !open; });
+  }));
   J.drawing('g-table-q', (el) => { const c = one('components_latest'); el.textContent = c ? qName(c[0].date) : '—'; });
 
   // Charts 1 and 2: annual GDP level and per capita from 1960 (sg_gdp_annual: SingStat M015721, M015031, M015101, M015891,
