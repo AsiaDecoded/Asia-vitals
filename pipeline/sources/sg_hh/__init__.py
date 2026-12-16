@@ -37,6 +37,7 @@ import csv
 import datetime
 import hashlib
 import json
+import urllib.parse
 
 from core import singstat
 from core.common import DATA, CheckFailed, read_json, write_release
@@ -247,6 +248,23 @@ def update(**_):
         rows += [{"date": f"{y}-01-01", "series": k, "value": v} for k, d in er.items() for y, v in sorted(d.items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM employment rate not read: {e!r}")
+    # TEMPORARY probe (16 Dec 2026): SingStat table of transfers per household member by transfer type
+    _d = []
+    for kw in ("Government Transfers Per Household Member", "Transfer Type"):
+        try:
+            j = singstat._get(f"{singstat.BASE}/resourceid?keyword={urllib.parse.quote(kw)}&searchOption=all")
+            for r in ((j.get("Data") or {}).get("records") or [])[:25]:
+                _d.append(f"{kw}: {r.get('id')} | {str(r.get('title'))[:150]}")
+        except Exception as e:  # noqa: BLE001
+            _d.append(f"search {kw} failed {e!r}")
+    for tid in range(17921, 17931):
+        try:
+            j = singstat._get(f"{singstat.BASE}/tabledata/{tid}?limit=3")
+            dd = j.get("Data") or {}
+            _d.append(f"{tid}: {str(dd.get('title'))[:150]} | rows {[str(x.get('rowText'))[:40] for x in (dd.get('row') or [])[:3]]}")
+        except Exception as e:  # noqa: BLE001
+            _d.append(f"{tid}: {e!r}"[:120])
+    raise CheckFailed(["LAYOUT DUMP"] + _d)
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
