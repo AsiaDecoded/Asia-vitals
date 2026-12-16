@@ -219,6 +219,24 @@ def update(**_):
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(rr.get(k, {}).items())]
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM retrenchment by residential status not read: {e!r}")
+    # TEMPORARY layout dump (16 Dec 2026): Labour Force report Section C, income percentiles
+    _d = []
+    try:
+        from sources.sg_labour import mom
+        for y in (2025,):
+            ll = mom.links(mom.PAGE_LFR.format(year=y))
+            kc = next(k for k in ll if "SectionC" in k)
+            wb = mom._book(mom._get(ll[kc]))
+            for ws in wb.worksheets:
+                rows_ = [list(r) for r in ws.iter_rows(values_only=True)]
+                t0 = " ".join(str(x) for r in rows_[:5] for x in r if x)
+                _d.append(f"== {ws.title}: {t0[:170]}")
+                if any(w in t0.lower() for w in ("percentile", "real", "change")):
+                    for r in rows_[:28]:
+                        if any(x is not None for x in r): _d.append(repr(r[:12])[:250])
+    except Exception as e:  # noqa: BLE001
+        _d.append(f"dump failed {e!r}")
+    raise CheckFailed(["LAYOUT DUMP"] + _d)
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
