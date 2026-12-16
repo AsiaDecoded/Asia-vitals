@@ -12,6 +12,13 @@ window.JG_SETTINGS = {
   'g-gni': { start: '1971-01-01', view: 'gdp' },
   'g-ind': { start: '2016-01-01', view: 'A', show: 'G' },
   'g-comp': { start: '2016-01-01', view: 'A', show: 'G' },
+  // Labour and income tab (startM / startQ / startA: first date shown in that view)
+  'l-ur': { view: 'M', startM: '2016-01-01', startQ: '2010-01-01', startA: '1982-01-01' },
+  'l-emp': { view: 'M', startM: '2016-01-01', startA: '1982-01-01' },
+  'l-ejw': { view: 'M', startM: '2016-01-01', startA: '1983-01-01' },
+  'l-pw': { view: 'Q', startQ: '2016-01-01', startA: '2011-01-01' },
+  'l-slack': { view: 'D', startD: '2016-01-01', startU: '2017-01-01' },
+  'l-youth': { start: '2016-01-01' },
   // Inflation tab
   'ppi-cpi': { start: '2011-01-01' },
   'cpi-measures': { start: '2019-01-01' },

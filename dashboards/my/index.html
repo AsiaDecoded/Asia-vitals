@@ -30,6 +30,7 @@
   <nav class="jg-tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="momentum" aria-selected="true">State of the economy</button>
     <button role="tab" data-tab="gdp" aria-selected="false">GDP</button>
+    <button role="tab" data-tab="labour" aria-selected="false">Labour and income</button>
     <button role="tab" data-tab="inflation" aria-selected="false">Inflation</button>
     <button role="tab" data-tab="financial" aria-selected="false">Financial</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
@@ -222,6 +223,58 @@
     </section>
   </section>
 
+  <section class="jg-page" id="labour" role="tabpanel" hidden="">
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="l-ur">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia unemployment rate</h2><div class="ad-tr"><div class="jg-seg" id="l-ur-seg" role="group" aria-label="View"><button data-f="M" aria-pressed="true">Monthly</button><button data-f="Q" aria-pressed="false">Quarterly</button><button data-f="A" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-ur-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-ur-chart" data-source="my_labour_m my_labour_q my_labour_a" data-draw="l-ur-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="l-emp">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia employment</h2><div class="ad-tr"><div class="jg-seg" id="l-emp-seg" role="group" aria-label="View"><button data-f="M" aria-pressed="true">By status</button><button data-f="A" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-emp-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-emp-chart" data-source="my_labour_m my_labour_a" data-draw="l-emp-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="l-ejw">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia employment and wage growth</h2><div class="ad-tr"><div class="jg-seg" id="l-ejw-seg" role="group" aria-label="View"><button data-f="M" aria-pressed="true">Monthly</button><button data-f="A" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-ejw-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-ejw-chart" data-source="my_labour_m my_labour_a" data-draw="l-ejw-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="l-pw">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia productivity and real wages</h2><div class="ad-tr"><div class="jg-seg" id="l-pw-seg" role="group" aria-label="View"><button data-f="Q" aria-pressed="true">Quarterly</button><button data-f="A" aria-pressed="false">Annual</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-pw-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-pw-chart" data-source="my_labour_q my_labour_a" data-draw="l-pw-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+
+    <div class="jg-grid">
+<section class="jg-card ad-hasx" id="l-slack">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia labour market slack</h2><div class="ad-tr"><div class="jg-seg" id="l-slack-seg" role="group" aria-label="View"><button data-f="D" aria-pressed="true">Duration</button><button data-f="U" aria-pressed="false">Underemployment</button></div><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-slack-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-slack-chart" data-source="my_labour_m my_labour_q" data-draw="l-slack-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+<section class="jg-card ad-hasx" id="l-youth">
+<div class="jg-cardhead ad-titlerow"><h2>Malaysia youth unemployment</h2><div class="ad-tr"><button class="ad-pill ad-png" type="button" aria-label="Save this chart as a PNG">PNG</button></div></div>
+<div class="ad-top"><span class="ad-units"></span><div class="jg-legend" id="l-youth-legend" data-draw="sink"></div><span class="ad-units r"></span></div>
+<div class="jg-chart" id="l-youth-chart" data-source="my_labour_m" data-draw="l-youth-chart"></div><div class="ad-slider"><div class="ad-slider-track"><div class="ad-slider-sel" style="left: 0%; right: 0%;"></div></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Start date"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="End date"></div><div class="ad-slider-lbl" data-draw="sink"></div>
+<div class="ad-foot"><span>Source: DOSM</span><span class="ad-right"><span class="ad-brand">Asia Decoded</span><button type="button" class="ad-x" aria-label="Expand"><span class="ad-xo">⤢</span><span class="ad-xc">⤡</span></button></span></div>
+</section>
+    </div>
+
+    <section class="jg-card ad-notes" id="l-notes">
+<h2>Chart notes</h2>
+<p class="jg-foot">Sources, definitions and calculations for the charts on this tab are in <a href="https://claude.ai/artifact/G9PcVhNiRz4S4V2665kZhV" target="_blank" rel="noopener">Malaysia dashboard: chart notes</a>, section Labour and income.</p>
+    </section>
+  </section>
+
   <section class="jg-page" id="inflation" role="tabpanel" hidden="">
     <div class="jg-pagehead">
       <p class="jg-take" id="cpi-takeaway">In <b data-source="cpi_latest" data-field="month_s" data-row="0" data-draw="c-text">—</b>, consumer prices were <b data-source="cpi_latest" data-field="cpi_yoy" data-row="0" data-draw="c-tile">—</b>% higher than a year earlier, against <b data-source="cpi_latest" data-field="cpi_yoy_prev" data-row="0" data-draw="c-tile">—</b>% in <span data-source="cpi_latest" data-field="prev_s" data-row="0" data-draw="c-text">—</span>. Core inflation was <b data-source="cpi_latest" data-field="core_yoy" data-row="0" data-draw="c-tile">—</b>% and food and beverages <b data-source="cpi_latest" data-field="food_yoy" data-row="0" data-draw="c-tile">—</b>%.</p>
@@ -384,5 +437,6 @@
 <script src="sparktable.js"></script>
 <script src="page.js"></script>
 <script src="gdp.js"></script>
+<script src="labour.js"></script>
 <script src="cpi.js"></script>
 <script src="export.js"></script>
