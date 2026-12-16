@@ -1,0 +1,284 @@
+labour-ish subjects [(23, 'Kemiskinan dan Ketimpangan'), (5, 'Konsumsi dan Pengeluaran'), (6, 'Tenaga Kerja'), (169, 'Produk Domestik Bruto (Pengeluaran)'), (171, 'Produk Domestik Regional Bruto (Pengeluaran)'), (19, 'Upah Buruh')]
+variables 281 of 1767
+6 1996 - 2013 | Pengeluaran Per kapita Disesuaikan
+13 2008 - 2019 | NTP (Nilai Tukar Petani) Menurut Subsektor
+14 2008 - 2019 | NTPP (Nilai Tukar Petani Tanaman Pangan) Menurut Subsektor
+15 2008 - 2019 | NTPH (Nilai Tukar Petani Hortikultura) Menurut Subsektor
+16 2008 - 2019 | NTPR (Nilai Tukar Petani Tanaman Perkebunan) Menurut Subsektor
+17 2008 - 2019 | NTPT (Nilai Tukar Petani Peternakan) Menurut Subsektor
+44 1998 - 2013 | Persentase Rata-Rata Pengeluaran per Kapita Sebulan Menurut Kelompok Barang
+45 2000 - 2008 | Upah dan Gaji Menurut Klasifikasi Tenaga Kerja
+52 2000 - 2008 | Rata-Rata Upah dan Gaji per Ekuivalen Tenaga Kerja (ETK) Menurut Klasifikasi Tenaga Kerja
+54 1999 - 2014 | Rata-rata Konsumsi Protein per Kapita Menurut Kelompok Makanan
+55 1999 - 2014 | Rata-rata Konsumsi Kalori per Kapita Sehari Menurut Kelompok Makanan
+56 1999 - 2014 | Indikator Konsumsi Terpilih
+59 1996 - 2014 | Ketersediaan Kalori per Kapita Menurut Kelompok Bahan Makanan
+60 1996 - 2013 | Ketersediaan Protein per Kapita Menurut Kelompok Bahan Makanan
+95 1996 - 2014 | Rata-Rata Upah Buruh per Bulan di bawah Mandor/Supervisor, (1996=100)
+96 2007 - 2014 | Rata-Rata Upah Buruh per Bulan di bawah Mandor/Supervisor, (2007=100)
+97 2012 - 2014 | Rata-Rata Upah Buruh per Bulan di bawah Mandor/Supervisor, (2012=100)
+98 2002 - 2026 | Gini Ratio Menurut Provinsi dan Daerah
+108 2010 - 2026 | [Seri 2010] 4. Laju Pertumbuhan PDB menurut Pengeluaran
+109 2010 - 2026 | [Seri 2010] 5. Laju Implisit PDB Atas Dasar Harga Konstan 2010 menurut Pengeluaran 
+110 2010 - 2026 | [Seri 2010] 3. Distribusi PDB Triwulanan Atas Dasar Harga Berlaku menurut Pengeluaran
+182 1996 - 2026 | Garis Kemiskinan (Rupiah/Kapita/Bulan) Menurut Daerah
+183 1996 - 2026 | Jumlah Penduduk Miskin Menurut Wilayah
+184 1996 - 2026 | Persentase Penduduk Miskin (P0) Menurut Daerah
+185 2007 - 2026 | Jumlah Penduduk Miskin (Ribu Jiwa) Menurut Provinsi dan Daerah
+192 2007 - 2026 | Persentase Penduduk Miskin (P0) Menurut Provinsi dan Daerah
+195 2013 - 2026 | Garis Kemiskinan (Rupiah/Kapita/Bulan) Menurut Provinsi dan Daerah 
+198 1999 - 2026 | Indeks Kedalaman Kemiskinan (P1) Menurut Daerah
+199 1999 - 2026 | Indeks Keparahan Kemiskinan (P2) Menurut Daerah
+207 2013 - 2026 | Karakteristik Rumah Tangga Menurut Status Kemisikinan
+220 1997 - 2020 | Upah Minimum Regional/Propinsi
+225 2010 - 2024 | Balas Jasa Pekerja Tetap dan Upah Pekerja Harian Perusahaan Konstruksi
+242 2013 - 2022 | Median Balas Jasa dan Upah Pekerja per Tahun Usaha Konstruksi Perorangan
+245 2008 - 2022 | Banyaknya Tenaga Kerja Ahli Konstruksi menurut Provinsi dan Kualifikasi
+266 2008 - 2016 | NTPP (Nilai Tukar Petani Tanaman Pangan) Menurut Provinsi 
+277 2008 - 2014 | NTPH (Nilai Tukar Petani Subsektor Tanaman Hortikultura) Menurut Provinsi 
+278 2008 - 2014 | NTPR (Nilai Tukar Petani Subsektor Tanaman Perkebunan Rakyat) Menurut Provinsi
+279 2008 - 2014 | NTPT (Nilai Tukar Petani Subsektor Peternakan) menurut Provinsi
+280 2008 - 2015 | NTNP (Nilai Tukar Petani Subsektor Perikanan/Budidaya) Menurut Provinsi
+416 2010 - 2026 | [Metode Baru] Pengeluaran per Kapita Disesuaikan
+441 2013 - 2025 | Jumlah Tenaga Kerja Industri Skala Mikro dan Kecil Menurut Provinsi
+446 2013 - 2025 | Pengeluaran untuk Tenaga Kerja Industri Skala Mikro dan Kecil Menurut Provinsi
+448 2010 - 2025 | Jumlah Tenaga Kerja Industri Skala Mikro dan Kecil Menurut 2-digit KBLI
+461 2010 - 2025 | Pengeluaran per Kapita yang Disesuaikan menurut Jenis Kelamin
+503 2007 - 2026 | Indeks Kedalaman Kemiskinan (P1) Menurut Provinsi dan Daerah
+504 2007 - 2026 | Indeks Keparahan Kemiskinan (P2) Menurut Provinsi dan Daerah
+505 2015 - 2026 | Garis Kemiskinan Makanan (Rupiah/Kapita/Bulan) Menurut Provinsi dan Daerah
+506 2015 - 2026 | Garis Kemiskinan Non-Makanan (Rupiah/Kapita/Bulan) Menurut Provinsi dan Daerah
+517 2010 - 2025 | Pengeluaran untuk Tenaga Kerja Industri Skala Mikro dan Kecil Menurut 2-digit KBLI
+520 2009 - 2012 | Tingkat Pengangguran Terbuka Penduduk Berumur 15 Tahun Ke Atas
+529 1986 - 2026 | Penduduk Berumur 15 tahun ke atas menurut jenis kegiatan
+533 2010 - 2026 | [SERI 2010] 2. PDRB Atas Dasar Harga Konstan Menurut Pengeluaran (2010=100)
+534 2010 - 2026 | [SERI 2010] 1. PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran
+540 2011 - 2026 | [SERI 2010] 4. Laju Pertumbuhan (Y on Y) PDRB Atas Dasar Harga Konstan Menurut Pengeluaran (2010=100)
+541 2010 - 2026 | [SERI 2010] 5. Indeks Implisit PDRB Menurut Pengeluaran (2010=100)
+542 2010 - 2026 | [SERI 2010] 3. Distribusi PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran
+543 1986 - 2026 | Tingkat Pengangguran Terbuka Menurut Provinsi
+544 2005 - 2015 | Kebutuhan Hidup Minimum/Layak (Khm/Khl) Selama Sebulan (Rupiah) Menurut Provinsi
+550 2010 - 2026 | Indeks Triwulanan Balas Jasa Pekerja Tetap dan Upah Pekerja Harian Konstruksi Menurut Provinsi (2016=100)
+564 2016 - 2016 | Rata-Rata Pendapatan Bersih Sebulan Pekerja Berusaha Sendiri menurut Kelompok Umur
+566 2016 - 2016 | Rata-rata Pendapatan Bersih Sebulan Pekerja Berusaha Sendiri menurut Lapangan Pekerjaan Utama
+569 2016 - 2026 | Rata-rata Pendapatan Bersih Sebulan Pekerja Berusaha Sendiri menurut Pendidikan yang Ditamatkan
+570 2016 - 2016 | Rata-rata Pendapatan Bersih Sebulan Pekerja Bebas menurut Kelompok Umur
+571 2016 - 2016 | Rata-rata Pendapatan Bersih Sebulan Pekerja Bebas menurut Lapangan Usaha Utama
+572 2016 - 2016 | Rata-rata Pendapatan Bersih Sebulan Pekerja Bebas menurut Pendidikan Tertinggi yang ditamatkan
+575 2016 - 2026 | Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan  dan Jenis Pekerjaan Utama
+582 2016 - 2016 | Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Kelompok Umur dan Jenis Pekerjaan
+583 2016 - 2026 | Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Provinsi dan Jenis Pekerjaan Utama
+585 2016 - 2016 | Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Kelompok Umur dan Lapangan Pekerjaan Utama di 9 Sektor
+586 2016 - 2026 | Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Pendidikan Tertinggi yang Ditamatkan dan Jumlah Jam Kerja Seminggu yang Lalu (jam) dari Pekerjaan Utama
+590 1994 - 2013 | Rata-Rata Upah Buruh Industri Kecil
+619 2004 - 2026 | Jumlah Penduduk Miskin (Ribu Jiwa) Menurut Kabupaten/Kota 
+621 2004 - 2026 | Persentase Penduduk Miskin (P0) Menurut Kabupaten/Kota
+622 2004 - 2026 | Indeks Kedalaman Kemiskinan (P1) Menurut Kabupaten/Kota
+623 2004 - 2026 | Indeks Keparahan Kemiskinan (P2) Menurut Kabupaten/Kota
+624 2004 - 2026 | Garis Kemiskinan Menurut Kabupaten/Kota
+641 2013 - 2013 | Jumlah Tenaga Kerja Perusahaan Perkebunan
+669 1996 - 2016 | Ketersediaan Lemak per Kapita Menurut Kelompok Bahan Makanan
+674 1986 - 2025 | Pengangguran Terbuka Menurut Pendidikan Tertinggi yang Ditamatkan
+676 2000 - 2008 | Rata-Rata Upah dan Gaji per Kapita Menurut Golongan Rumah Tangga
+683 2000 - 2008 | Nilai Upah dan Gaji Menurut Golongan Rumah Tangga
+698 1986 - 2025 | Angkatan Kerja (AK) Menurut Golongan Umur
+704 1986 - 2025 | Bukan Angkatan Kerja (BAK) Menurut Golongan Umur
+714 1986 - 2025 | Persentase Angkatan Kerja Terhadap Penduduk Usia Kerja (TPAK) Menurut Golongan Umur
+715 1986 - 2025 | Jumlah Penduduk Usia 15 tahun ke Atas Menurut Golongan Umur
+720 2008 - 2018 | Produktivitas Tenaga Kerja Menurut Sub Sektor
+721 2001 - 2010 | Produktivitas Tenaga Kerja
+730 2008 - 2023 | Jumlah Tenaga Kerja Industri Besar Dan Sedang Menurut Sub Sektor [KBLI 2020]
+731 2000 - 2011 | Jumlah Tenaga Kerja Industri Besar Dan Sedang Menurut Sub Sektor [KBLI 2000]
+735 2008 - 2019 | Pengeluaran untuk Tenaga Kerja Industri Besar Dan Sedang Menurut Sub Sektor [KBLI 2009]
+736 2000 - 2011 | Pengeluaran untuk Tenaga Kerja Industri Besar Dan Sedang Menurut Sub Sektor [KBLI 2000]
+775 2008 - 2016 | Nilai Tukar Petani Subsektor Perikanan (NTN)
+1006 1986 - 2025 | Penduduk Berumur 15 Tahun Ke Atas yang Bekerja Selama Seminggu yang Lalu Menurut Golongan Umur dan Jumlah Jam Kerja Seluruhnya
+1126 1986 - 2025 | Penduduk Berumur 15 Tahun Ke Atas yang Bekerja Selama Seminggu yang Lalu Menurut Status Pekerjaan Utama dan Pendidikan Tertinggi yang Ditamatkan
+1161 2011 - 2025 | Laju Pertumbuhan PDB Per Tenaga Kerja/Tingkat Pertumbuhan PDB Riil Per Orang Bekerja Per Tahun
+1162 2015 - 2024 | Proporsi Lapangan Kerja Informal Sektor Non-Pertanian Menurut Provinsi
+1163 2015 - 2025 | Proporsi Lapangan Kerja Informal Sektor Non-Pertanian Menurut Daerah Tempat Tinggal
+1165 2015 - 2025 | Proporsi Lapangan Kerja Informal Sektor Non-Pertanian Menurut Kelompok Umur
+1166 2015 - 2025 | Proporsi Lapangan Kerja Informal Sektor Non-Pertanian Menurut Tingkat Pendidikan
+1168 2015 - 2025 | Persentase Tenaga Kerja Formal Menurut Provinsi
+1169 2015 - 2025 | Persentase Tenaga Kerja Formal Menurut Daerah Tempat Tinggal
+1170 2015 - 2025 | Persentase Tenaga Kerja Formal Menurut Jenis Kelamin
+1171 2015 - 2025 | Persentase Tenaga Kerja Informal Sektor Pertanian
+1172 2015 - 2025 | Upah Rata - Rata Per Jam Pekerja Menurut Provinsi
+1173 2015 - 2024 | Upah Rata - Rata Per Jam Pekerja Menurut Daerah Tempat Tinggal
+1174 2015 - 2024 | Upah Rata - Rata Per Jam Pekerja Menurut Jenis Kelamin
+1175 2015 - 2024 | Upah Rata - Rata Per Jam Pekerja Menurut Tingkat Pendidikan
+1176 2015 - 2021 | Upah Rata - Rata Per Jam Pekerja Menurut Kelompok Umur
+1177 2015 - 2025 | Tingkat Pengangguran Terbuka Berdasarkan Jenis Kelamin
+1178 2015 - 2025 | Tingkat Pengangguran Terbuka Berdasarkan Daerah Tempat Tinggal
+1179 2015 - 2025 | Tingkat Pengangguran Terbuka Berdasarkan Tingkat Pendidikan
+1180 2015 - 2025 | Tingkat Pengangguran Terbuka Berdasarkan Kelompok Umur
+1181 2015 - 2025 | Tingkat Setengah Pengangguran Menurut Provinsi
+1182 2015 - 2025 | Tingkat Setengah Pengangguran Menurut Daerah Tempat Tinggal
+1183 2015 - 2025 | Tingkat Setengah Pengangguran Menurut Jenis Kelamin
+1184 2015 - 2025 | Tingkat Setengah Pengangguran Menurut Tingkat Pendidikan
+1185 2015 - 2025 | Tingkat Setengah Pengangguran Menurut Kelompok Umur
+1186 2015 - 2025 | Persentase Usia Muda (15-24 Tahun) Yang Sedang Tidak Sekolah, Bekerja Atau Mengikuti Pelatihan
+1217 2015 - 2025 | Proporsi Tenaga Kerja pada Sektor Industri Manufaktur
+1244 2014 - 2014 | Persentase Rumah Tangga dengan Angkutan Utama yang Biasa Digunakan Menuju ke Tempat Bekerja dan Sekolah
+1344 2015 - 2023 | Nilai Tambah Pertanian Dibagi Jumlah Tenaga Kerja Di Sektor Pertanian
+1473 2017 - 2025 | Prevalensi Ketidakcukupan Konsumsi Pangan
+1474 2017 - 2025 | Prevalensi Penduduk Dengan Kerawanan Pangan Sedang Atau Berat, Berdasarkan Pada Skala Pengalaman Kerawanan Pangan
+1521 2015 - 2025 | Rata-Rata Upah/Gaji
+1538 2015 - 2026 | Persentase Penduduk Yang Hidup di Bawah Garis Kemiskinan Nasional, Menurut Jenis Kelamin
+1539 2015 - 2026 | Persentase Penduduk Yang Hidup di Bawah Garis Kemiskinan Nasional, Menurut Kelompok Umur
+1617 1960 - 1973 | [Seri 1960] 1. PDB Atas Dasar Harga Berlaku Menurut Pengeluaran
+1620 1973 - 1983 | [Seri 1973] 1. PDB Atas Dasar Harga Berlaku Menurut Pengeluaran
+1621 1983 - 1993 | [Seri 1983] 1. PDB Atas Dasar Harga Berlaku Menurut Pengeluaran
+1623 1993 - 2000 | [Seri 1993] 1. PDB Atas Dasar Harga Berlaku Menurut Pengeluaran
+1624 2000 - 2014 | [Seri 2000] 1. PDB Triwulanan Atas Dasar Harga Berlaku Menurut Pengeluaran
+1625 1960 - 1973 | [Seri 1960] 2. PDB Atas Dasar Harga Konstan Menurut Pengeluaran
+1628 1973 - 1983 | [Seri 1973] 2. PDB Atas Dasar Harga Konstan Menurut Pengeluaran
+1630 1983 - 1993 | [Seri 1983] 2. PDB Atas Dasar Harga Konstan Menurut Pengeluaran
+1632 1993 - 2000 | [Seri 1993] 2. PDB Atas Dasar Harga Konstan Menurut Pengeluaran
+1634 2000 - 2014 | [Seri 2000] 2. PDB Triwulanan Atas Dasar Harga Konstan Menurut Pengeluaran
+1635 1960 - 1973 | [Seri 1960] 3. Distribusi PDB Atas Dasar Harga Berlaku Menurut Pengeluaran
+1637 1973 - 1983 | [Seri 1973] 3. Distribusi PDB Atas Dasar Harga Berlaku Menurut Pengeluaran
+1639 1983 - 1993 | [Seri 1983] 3. Distribusi PDB Atas Dasar Harga Berlaku Menurut Pengeluaran
+1641 1993 - 2000 | [Seri 1993] 3. Distribusi PDB Atas Dasar Harga Berlaku Menurut Pengeluaran
+1643 2000 - 2014 | [Seri 2000] 3. Distribusi PDB Triwulanan Atas Dasar Harga Berlaku Menurut Pengeluaran
+1645 1960 - 1973 | [Seri 1960] 4. Laju Pertumbuhan Y on Y PDB Atas Dasar Harga Konstan Menurut Pengeluaran
+1647 1973 - 1983 | [Seri 1973] 4. Laju Pertumbuhan Y on Y PDB Atas Dasar Harga Konstan Menurut Pengeluaran
+1649 1983 - 1993 | [Seri 1983] 4. Laju Pertumbuhan Y on Y PDB Atas Dasar Harga Konstan Menurut Pengeluaran
+1651 1993 - 2000 | [Seri 1993] 4. Laju Pertumbuhan Y on Y PDB Atas Dasar Harga Konstan Menurut Pengeluaran
+1654 2000 - 2014 | [Seri 2000] 4. Laju Pertumbuhan Q to Q PDB Triwulanan Atas Dasar Harga Konstan Menurut Pengeluaran
+1655 2000 - 2014 | [Seri 2000] 5. Laju Pertumbuhan Y on Y PDB Triwulanan Atas Dasar Harga Konstan Menurut Pengeluaran
+1657 2000 - 2014 | [Seri 2000] 6. Laju Pertumbuhan C to C PDB Triwulanan Atas Dasar Harga Konstan Menurut Pengeluaran
+1659 1960 - 1973 | [Seri 1960] 5. Laju Implisit PDB Menurut Pengeluaran
+1660 1973 - 1983 | [Seri 1973] 5. Laju Implisit PDB Menurut Pengeluaran
+1662 1983 - 1993 | [Seri 1983] 5. Laju Implisit PDB Menurut Pengeluaran
+1665 1993 - 2000 | [Seri 1993] 5. Laju Implisit PDB Menurut Pengeluaran
+1666 2000 - 2014 | [Seri 2000] 7. Laju Implisit Q to Q PDB Triwulanan Menurut Pengeluaran
+1667 2000 - 2014 | [Seri 2000] 8. Laju Implisit Y on Y PDB Triwulanan Menurut Pengeluaran
+1700 2014 - 2023 | Persentase Penduduk Usia 10 Tahun ke Atas  yang Pernah Mengakses Internet dalam 3 Bulan Terakhir menurut Provinsi dan Status Pekerjaan
+1714 2019 - 2026 | Indeks Harga yang Diterima Petani (IT), Indeks Harga yang Dibayar Petani (IB), dan Nilai Tukar Petani Subsektor Perikanan (Ntnp) serta Perubahannya (2018=100)
+1715 2019 - 2026 | Indeks Harga yang Diterima Petani (IT), Indeks Harga yang Dibayar Petani (IB), dan Nilai Tukar Petani Subsektor Tanaman Hortikultura (NTPH) serta Perubahannya (2018=100)
+1717 2019 - 2026 | Indeks Harga yang Diterima Petani (IT), Indeks Harga yang Dibayar Petani (IB), dan Nilai Tukar Petani (NTP) serta Perubahannya (2018=100)
+1718 2019 - 2026 | Indeks Harga yang Diterima Petani (IT), Indeks Harga yang Dibayar Petani (IB), dan Nilai Tukar Petani Subsektor Tanaman Pangan (NTPP) serta Perubahannya (2018=100)
+1719 2019 - 2026 | Indeks Harga yang Diterima Petani (IT), Indeks Harga yang Dibayar Petani (IB), dan Nilai Tukar Petani Subsektor Tanaman Perkebunan Rakyat (NTPR) serta Perubahannya (2018=100)
+1720 2019 - 2026 | Indeks Harga yang Diterima Petani (IT), Indeks Harga yang Dibayar Petani (IB), dan Nilai Tukar Petani Subsektor Peternakan (NTPT) serta Perubahannya (2018=100)
+1741 2019 - 2026 | NTP (Nilai Tukar Petani) menurut Provinsi (2018=100)
+1814 2018 - 2018 | Proporsi Komuter (Pekerja Ulang Alik) Terhadap Jumlah Penduduk menurut Wilayah
+1953 2011 - 2026 | Jumlah dan Persentase Penduduk Bekerja dan Pengangguran
+1955 2010 - 2026 | [Seri 2010] 1. PDB Triwulanan Atas Dasar Harga Berlaku menurut Pengeluaran
+1956 2010 - 2026 | [Seri 2010] 2. PDB Triwulanan Atas Dasar Harga Konstan menurut Pengeluaran
+1971 2018 - 2025 | Penduduk Berumur 15 Tahun Ke Atas yang Bekerja Selama Seminggu yang Lalu Menurut Lapangan Usaha(17 Sektor) dan Pendidikan Tertinggi yang Ditamatkan
+1996 2018 - 2021 | Tingkat partisipasi remaja dan dewasa dalam pendidikan dan pelatihan formal dan non formal dalam 12 bulan terakhir, menurut Daerah Tempat Tinggal
+1998 2018 - 2021 | Tingkat partisipasi remaja dan dewasa dalam pendidikan dan pelatihan formal dan non formal dalam 12 bulan terakhir, menurut jenis kelamin
+2000 2018 - 2021 | Tingkat partisipasi remaja dan dewasa dalam pendidikan dan pelatihan formal dan non formal dalam 12 bulan terakhir, menurut Kuintil Pengeluaran
+2087 2018 - 2021 | Rata-rata Konsumsi Perkapita Seminggu di Daerah Perkotaan Menurut Komoditi Makanan  dan Golongan Pengeluaran per Kapita Seminggu
+2089 2018 - 2021 | Rata-rata Konsumsi Perkapita Seminggu di Daerah Pedesaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu
+2090 2018 - 2021 | Rata-rata Konsumsi Perkapita Seminggu di Daerah Perkotaan dan Pedesaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu
+2091 2018 - 2021 | Rata-rata Pengeluaran Perkapita Seminggu di Daerah Perkotaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu
+2092 2018 - 2021 | Rata-rata Pengeluaran Perkapita Seminggu di Daerah Pedesaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu
+2093 2018 - 2021 | Rata-rata Pengeluaran Perkapita Seminggu di Daerah Perkotaan dan Pedesaan Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu
+2094 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Padi-Padian Per Kabupaten/kota
+2095 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Umbi-Umbian Per Kabupaten/kota
+2096 2018 - 2024 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Ikan Per Kabupaten/kota
+2097 2018 - 2024 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Daging Per Kabupaten/kota
+2099 2018 - 2024 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Telur dan Susu Per Kabupaten/kota
+2100 2018 - 2024 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Sayur-Sayuran Per Kabupaten/kota
+2101 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Kacang-Kacangan Per Kabupaten/kota
+2102 2018 - 2024 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Buah-Buahan Per Kabupaten/kota
+2103 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Minyak dan Kelapa Per Kabupaten/kota
+2104 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bahan Minuman Per Kabupaten/kota
+2105 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bumbu-Bumbuan Per Kabupaten/kota
+2106 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bahan Makanan Lainnya Per Kabupaten/kota
+2107 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Makanan dan Minuman Jadi Per Kabupaten/kota
+2108 2018 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Rokok dan Tembakau Per Kabupaten/kota
+2109 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Padi-Padian Per Kabupaten/kota
+2110 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Umbi-Umbian Per Kabupaten/kota
+2111 2018 - 2024 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Ikan Per Kabupaten/kota
+2113 2018 - 2024 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Daging Per Kabupaten/kota
+2115 2018 - 2024 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Telur dan Susu Per Kabupaten/kota
+2116 2018 - 2024 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Sayur-Sayuran Per Kabupaten/kota
+2117 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Kacang-Kacangan Per Kabupaten/kota
+2118 2018 - 2024 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Buah-Buahan Per Kabupaten/kota
+2119 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Minyak dan Kelapa Per Kabupaten/kota
+2120 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Bahan Minuman Per Kabupaten/kota
+2121 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Bahan Makanan Lainnya Per Kabupaten/kota
+2122 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Bumbu-Bumbuan Per Kabupaten/kota
+2123 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Makanan Minuman Jadi Per Kabupaten/kota
+2124 2018 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Rokok dan Tembakau Per Kabupaten/kota
+2125 2019 - 2026 | NTP (Nilai Tukar Petani) Tanpa Perikanan Menurut Provinsi (2018=100)
+2128 2010 - 2026 | [Seri 2010] 6. Sumber Pertumbuhan Q to Q PDB Triwulanan Menurut Pengeluaran
+2129 2011 - 2026 | [Seri 2010] 7. Sumber Pertumbuhan Y on Y PDB Triwulanan Menurut Pengeluaran
+2130 2011 - 2026 | [Seri 2010] 8. Sumber Pertumbuhan C to C PDB Triwulanan Menurut Pengeluaran
+2153 2018 - 2025 | Proporsi Lapangan Kerja Informal Menurut Provinsi
+2154 2018 - 2023 | Proporsi Lapangan Kerja Informal Menurut Daerah Tempat Tinggal
+2155 2018 - 2023 | Proporsi Lapangan Kerja Informal Menurut Jenis Kelamin
+2156 2018 - 2023 | Proporsi Lapangan Kerja Informal Menurut Kelompok Umur
+2157 2018 - 2023 | Proporsi Lapangan Kerja Informal Menurut Tingkat Pendidikan
+2193 2010 - 2025 | [SERI 2010] PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran Kabupaten/Kota
+2194 2010 - 2025 | [SERI 2010] PDRB Atas Dasar Harga Konstan (2010=100) Menurut Pengeluaran Kabupaten/Kota
+2200 2018 - 2025 | Tingkat Partisipasi Angkatan Kerja Menurut Jenis Kelamin
+2269 2017 - 2025 | Prevalensi Ketidakcukupan Konsumsi Pangan (Persen) Per Kabupaten/kota
+2333 2021 - 2026 | Penduduk Berumur 15 Tahun Keatas yang Bekerja Selama Seminggu Terakhir Menurut Provinsi dan Lapangan Usaha
+2335 2017 - 2026 | Penduduk Berumur 15 Tahun Keatas yang Bekerja Selama Seminggu Terakhir Menurut Provinsi dan Status Pekerjaan Utama
+2337 2025 - 2025 | Penduduk Berumur 15 Tahun Keatas yang Bekerja Selama Seminggu Terakhir Menurut Jumlah Jam Kerja pada Pekerjaan Utama dan Lapangan Usaha
+2339 2025 - 2026 | Penduduk Berumur 15 Tahun Keatas yang Bekerja Selama Seminggu Terakhir Menurut Jenis Pekerjaan Utama dan Pendidikan Tertinggi yang Ditamatkan
+2394 2025 - 2026 | Angkatan Kerja (AK) menurut Provinsi
+2395 2025 - 2026 | Bukan Angkatan Kerja (BAK) menurut Provinsi
+2396 2021 - 2026 | Persentase Angkatan Kerja Terhadap Penduduk Usia Kerja (TPAK) menurut Provinsi
+2397 2021 - 2026 | Jumlah Penduduk Usia 15 tahun ke Atas Menurut Provinsi
+2401 2021 - 2025 | Pengangguran Menurut Golongan Umur
+2410 2022 - 2026 | Indeks Harga yang Diterima Petani (IT), Indeks Harga yang Dibayar Petani (IB), dan Nilai Tukar Petani (NTP) Tanpa Perikanan serta Perubahannya (2018=100)
+2464 2018 - 2026 | Rata-Rata Pendapatan Bersih Sebulan Pekerja Berusaha Sendiri Menurut Provinsi dan Kelompok Umur
+2465 2020 - 2026 | Rata-Rata Pendapatan Bersih Sebulan Pekerja  Berusaha Sendiri Menurut Provinsi dan Lapangan Usaha
+2466 2024 - 2025 | Rata-Rata Pendapatan Bersih Sebulan Pekerja Berusaha Sendiri Menurut Provinsi dan Pendidikan yang Ditamatkan
+2467 2024 - 2026 | Rata-Rata Pendapatan Bersih Sebulan Pekerja Bebas Menurut Provinsi dan Kelompok Umur
+2468 2024 - 2026 | Rata-Rata Pendapatan Bersih Sebulan Pekerja Bebas Menurut Provinsi dan Lapangan Usaha
+2469 2024 - 2026 | Rata-Rata Pendapatan Bersih Sebulan Pekerja Bebas Menurut Provinsi dan Pendidikan Tertinggi yang Ditamatkan
+2470 2024 - 2026 | Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama
+2471 2024 - 2025 | Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Lapangan Usaha di 17 Sektor
+2474 2024 - 2025 | Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Lapangan Usaha di 17 Sektor
+2475 2024 - 2025 | Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Provinsi dan Lapangan Usaha di 17 Sektor
+2479 2020 - 2025 | Penduduk 15 Tahun Ke Atas yang Bekerja menurut Lapangan Usaha
+2516 2025 - 2026 | Angkatan Kerja (AK) Menurut Kelompok Umur
+2517 2025 - 2026 | Bukan Angkatan Kerja (BAK) Menurut Kelompok Umur
+2518 2025 - 2026 | Persentase Angkatan Kerja Terhadap Penduduk Usia Kerja (TPAK) Menurut Kelompok Umur
+2519 2025 - 2026 | Jumlah Penduduk Usia 15 tahun ke Atas Menurut Kelompok Umur
+2536 2022 - 2025 | PDRB Triwulanan Atas Dasar Harga Berlaku Menurut Pengeluaran di Kabupaten Kota Seluruh Indonesia
+2537 2022 - 2025 | PDRB Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Pengeluaran di Kabupaten Kota Seluruh Indonesia
+2550 2025 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Ikan Per Kabupaten/Kota-Komoditas 2025
+2551 2025 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Ikan Per Kabupaten/Kota-Komoditas 2025
+2552 2025 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Daging Per Kabupaten/Kota-Komoditas 2025
+2553 2025 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Daging Per Kabupaten/Kota-Komoditas 2025
+2554 2025 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Telur dan Susu Per Kabupaten/Kota-Komoditas 2025
+2555 2025 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Telur dan Susu Per Kabupaten/Kota-Komoditas 2025
+2556 2025 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Sayur-Sayuran Per Kabupaten/Kota-Komoditas 2025
+2557 2025 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Sayur-Sayuran Per Kabupaten/Kota-Komoditas 2025
+2558 2025 - 2025 | Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Buah-Buahan Per Kabupaten/Kota-Komoditas 2025
+2559 2025 - 2025 | Rata-rata Pengeluaran Perkapita Seminggu  Menurut Kelompok Buah-Buahan Per Kabupaten/Kota-Komoditas 2025
+2560 2025 - 2026 | Jumlah dan Persentase Penduduk Bekerja dan Pengangguran (Triwulanan)
+
+2561 2025 - 2026 | Penduduk Berumur 15 tahun ke Atas menurut Jenis Kegiatan (Triwulanan)
+2562 2025 - 2026 | Tingkat Pengangguran Terbuka menurut Provinsi (Triwulanan)
+2563 2025 - 2025 | Rata-Rata Upah/Gaji (Triwulanan)
+2651 2020 - 2025 | 8.3.1* Proporsi Lapangan Kerja Informal Menurut Status Disabilitas
+2652 2020 - 2025 | 8.5.2* Tingkat Pengangguran Terbuka Menurut Status Disabilitas
+2653 2020 - 2025 | 8.5.2.(a) Tingkat Setengah Pengangguran Menurut Status Disabilitas
+2654 2020 - 2025 | 8.6.1* Persentase Usia Muda (15-24 Tahun) Yang Sedang Tidak Sekolah, Bekerja Atau Mengikuti Pelatihan Menurut Daerah Tempat Tinggal
+2655 2020 - 2025 | 8.6.1* Persentase Usia Muda (15-24 Tahun) Yang Sedang Tidak Sekolah, Bekerja Atau Mengikuti Pelatihan Menurut Jenis Kelamin
+2656 2023 - 2025 | 8.6.1* Persentase Usia Muda (15-24 Tahun) Yang Sedang Tidak Sekolah, Bekerja Atau Mengikuti Pelatihan Menurut Status Disabilitas
+2657 2020 - 2025 | 8.6.1* Persentase Usia Muda (15-24 Tahun) Yang Sedang Tidak Sekolah, Bekerja Atau Mengikuti Pelatihan Menurut Tingkat Pendidikan
+2685 2022 - 2024 | 4.3.1* Tingkat Partisipasi Remaja dan Dewasa dalam Pendidikan dan Pelatihan Formal dan Non Formal dalam 12 Bulan Terakhir Menurut Provinsi
+2755 2018 - 2025 | 9.2.2* Proporsi Tenaga Kerja Pada Sektor Industri Manufaktur Menurut Provinsi
+2758 2020 - 2025 | 8.5.1* Upah Rata - Rata Per Jam Pekerja Menurut Jenis Pekerjaan
+2773 2026 - 2026 | ⁠[SERI 2010] PDRB Atas Dasar Harga Konstan (2010=100) Triwulanan Menurut Pengeluaran Kabupaten/Kota 5 Komponen
+2774 2026 - 2026 | ⁠[SERI 2010] PDRB Atas Dasar Harga Berlaku Triwulanan Menurut Pengeluaran Kabupaten/Kota 5 Komponen
+2817 2026 - 2026 | [KBLI 2025] Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Lapangan Usaha di 17 Sektor
+2818 2026 - 2026 | [KBLI 2025] Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Lapangan Usaha di 17 Sektor
+2819 2026 - 2026 | [KBLI 2025] Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Provinsi dan Lapangan Usaha di 17 Sektor
+2824 2017 - 2025 | Tingkat Pengangguran Terbuka menurut Jenis Kelamin dan Kabupaten/Kota 
+2825 2017 - 2025 | Penduduk Berumur 15 Tahun Keatas yang Bekerja Selama Seminggu Terakhir Menurut Kabupaten/Kota dan Lapangan Usaha
+2841 2026 - 2026 | Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut 5 Komponen Pengeluaran Atas Dasar Harga Berlaku Kabupaten/Kota
+2842 2026 - 2026 | Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 5 Komponen Pengeluaran Kabupaten/Kota
+2843 2026 - 2026 | Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 5 Komponen Pengeluaran Kabupaten/Kota
+2844 2026 - 2026 | Sumber Pertumbuhan y-on-y PDRB Triwulanan Menurut Pengeluaran Kabupaten/Kota 
+2845 2026 - 2026 | Sumber Pertumbuhan c-to-c PDRB Triwulanan Menurut Pengeluaran Kabupaten/Kota
+2846 2026 - 2026 | [KBLI 2025] Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Lapangan Usaha di 17 Sektor
