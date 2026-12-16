@@ -299,22 +299,6 @@ def update(**_):
             errors.append(f"C030026: {len(rows) - n0} income-source values read")
     except Exception as e:  # noqa: BLE001
         errors.append(f"SingStat C030026 (market income by source) not read: {e!r}")
-    # TEMPORARY probe (16 Dec 2026): market income including regular government contributions
-    _d = []
-    try:
-        recs = (singstat._get(f"{singstat.BASE}/resourceid?keyword={urllib.parse.quote('Including Regular Government Contributions')}&searchOption=all").get("Data") or {}).get("records") or []
-        for r in recs[:25]:
-            _d.append(f"{r.get('id')} | {str(r.get('title'))[:170]}")
-        for tid in [r.get("id") for r in recs if "median" in str(r.get("title")).lower() or "key indicators" in str(r.get("title")).lower()][:3] + ["C030027"]:
-            dd = singstat._get(f"{singstat.BASE}/tabledata/{tid}?limit=5000").get("Data") or {}
-            _d.append(f"TABLE {tid}: {str(dd.get('title'))[:150]}")
-            for r in (dd.get("row") or [])[:8]:
-                cols = r.get("columns") or []
-                flat = [(x.get("key"), x.get("value") if x.get("value") is not None else [(y.get("key"), y.get("value")) for y in (x.get("columns") or [])][:1]) for x in cols]
-                _d.append(f"  row {str(r.get('rowText'))[:70]!r}: {flat[:12]}"[:420])
-    except Exception as e:  # noqa: BLE001
-        _d.append(f"probe failed {e!r}")
-    raise CheckFailed(["LAYOUT DUMP"] + _d)
     if errors:
         raise CheckFailed(errors)
     rows.sort(key=lambda r: (r["series"], r["date"]))
