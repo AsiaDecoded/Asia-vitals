@@ -330,6 +330,17 @@
       { key: 'pdi', name: 'Disposable income', color: RED, suf: '%', rows: di }] });
   });
 
+  // GDP tab, Chart 8 (her request 16 Dec 2026): shares of the income components of GDP at current prices, %, annual, as
+  // published (DOS M016071), stacked to 100
+  J.drawing('g-gdpi-chart', () => {
+    const h = HH(); if (!J.ready('g-gdpi', h)) return;
+    J.state.annual['g-gdpi'] = true;
+    J.chart('g-gdpi', { off: 'g-gdpi-A', unit: '% of GDP', a: true, cap: 100, aria: 'Singapore GDP by income: shares of compensation of employees, gross operating surplus and taxes less subsidies, annual', series: [
+      { key: 'coe', name: 'Compensation of employees', color: BLUE, bar: true, z: 0, suf: '%', rows: h.gdpi_coe || [] },
+      { key: 'gos', name: 'Gross operating surplus', color: RED, bar: true, z: 1, suf: '%', rows: h.gdpi_gos || [] },
+      { key: 'tax', name: 'Net taxes', color: YELLOW, bar: true, z: 2, suf: '%', rows: h.gdpi_tax || [] }] });
+  });
+
   J.drawing('l-inc-chart', () => {
     const h = HH(), PC = PCD(); if (!J.ready('l-inc', h, PC)) return;
     J.state.annual['l-inc'] = true;
