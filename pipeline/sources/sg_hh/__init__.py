@@ -24,6 +24,7 @@ Downloaded here (SingStat Table Builder):
   MOM mrsd_71 (retrenchment tables page): retrenchments by residential status, annual, number and incidence.
   MOM mrsd_43 (income tables page): income from employment incl. employer CPF of full-time employed residents, P50, P20.
   MOM mrsd_30 (employment tables page): resident employment rate by age, June.
+  M016071 share of income components of GDP at current prices, annual (%): compensation of employees, gross operating surplus, taxes less subsidies.
   MOM mrsd_22 (stats.mom.gov.sg hours worked tables page): average weekly total paid hours worked per employee, all
     industries, quarterly (her request 15 Dec 2026): series hours.
   17920 average annual government transfers per household member among resident households by type of dwelling
@@ -50,6 +51,10 @@ OUT = DATA / "sg" / "hh"
 
 # series key: (table, row text, lower case, exact)
 SERIES = {
+    # shares of income components of GDP at current prices, %, annual, as published (DOS M016071; her request 16 Dec 2026)
+    "gdpi_coe": ("M016071", "compensation of employees"),
+    "gdpi_gos": ("M016071", "gross operating surplus"),
+    "gdpi_tax": ("M016071", "taxes less subsidies on production & on imports"),
     "ur_tot": ("M182342", "total unemployment rate, (sa)"),
     "ur_res": ("M182342", "resident unemployment rate, (sa)"),
     "ur_cit": ("M182342", "citizen unemployment rate, (sa)"),
