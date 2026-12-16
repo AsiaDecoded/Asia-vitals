@@ -13,6 +13,7 @@ window.JG_SETTINGS = {
   'l-er': { start: '2000-01-01' },
   'l-vu': { start: '2000-01-01' },
   'l-lfpr': { start: '2000-01-01' },
+  'l-erate': { start: '2000-01-01' },
   'l-emp': { start: '2017-01-01' },
   'l-inc': { start: '2015-01-01', view: 'L' },
   'l-tr': { start: '2003-01-01' },

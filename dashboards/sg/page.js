@@ -145,7 +145,7 @@
     });
   });
   // series menus (checkboxes; at least one stays ticked)
-  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table']].forEach(([id, key, def, first, draw]) => {
+  [['l-emp-view', 'l-empS', ['e', 'r', 's', 'a'], 'e', 'l-emp-table'], ['l-wage-view', 'l-wageS', ['n'], 'n', 'l-wage-table'], ['l-ejw-view', 'l-ejwS', ['emp', 'nwage', 'rwage'], 'emp', 'l-ejw-chart']].forEach(([id, key, def, first, draw]) => {
     const el = document.getElementById(id); if (!el) return;
     const sel = J.state[key] || def;
     el.querySelectorAll('input').forEach((i) => { i.checked = sel.includes(i.value); });
@@ -255,8 +255,13 @@
   // the latest quarter on a year earlier, with the quarter-end levels built from the year-end level and MOM's quarterly
   // changes (M183891, calculated). Lines: MOM's total wage change incl. employer CPF, nominal (1998-) and real (2009-),
   // as published (her requests 15 Dec 2026; the earnings line was removed at her request).
+  // real income growth of full-time employed residents, % y/y (calculated, her request 16 Dec 2026): growth of MOM's
+  // published June income level (mrsd_43, incl. employer CPF) deflated by annual CPI all items y/y. MOM publishes real
+  // change in that table only as multi-year averages.
+  const realInc = (h, C, k) => { const m = new Map((h[k] || []).map((r) => [+r.date.slice(0, 4), r.v]));
+    return Array.from(m.keys()).sort().filter((y) => m.has(y - 1) && C.has(y)).map((y) => ({ date: `${y}-01-01`, v: ((m.get(y) / m.get(y - 1)) / (1 + C.get(y) / 100) - 1) * 100 })); };
   J.drawing('l-ejw-chart', () => {
-    const L = LAB(), h = HH(); if (!J.ready('l-ejw', L, h)) return;
+    const L = LAB(), h = HH(), C = CPIY(); if (!J.ready('l-ejw', L, h, C)) return;
     J.state.annual['l-ejw'] = true;
     const lv = new Map(L['tot||emp'] || []), q = L['tot||emp_chg_q'] || new Map(), ch = L['tot||emp_chg'] || new Map();
     // before MOM's year-end levels start (2001), levels are carried back with MOM's published total changes (M183901,
@@ -277,7 +282,11 @@
     J.chart('l-ejw', { off: 'l-ejw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore employment and earnings growth, annual', series: [
       { key: 'emp', name: 'Employment', color: YELLOW, bar: true, suf: '%', rows: emp },
       { key: 'nwage', name: 'Nominal wage', color: BLUE, top: true, suf: '%', rows: Array.from((L['tot||wage_nominal'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) },
-      { key: 'rwage', name: 'Real wage', color: RED, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) }] });
+      { key: 'rwage', name: 'Real wage', color: RED, top: true, suf: '%', rows: Array.from((L['tot||wage_real'] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v })) },
+      // real income growth of full-time employed residents, median and 20th percentile (MOM mrsd_43, as published; her
+      // request 16 Dec 2026), shown when ticked in the Series menu
+      { key: 'p50', name: 'Real income P50', color: GREEN, top: true, suf: '%', rows: realInc(h, C, 'inc_p50_lv') },
+      { key: 'p20', name: 'Real income P20', color: '#495057', top: true, suf: '%', rows: realInc(h, C, 'inc_p20_lv') }].filter((s) => (J.state['l-ejwS'] || ['emp', 'nwage', 'rwage']).includes(s.key)) });
   });
 
 
@@ -360,7 +369,7 @@
   // Chart 7: productivity and real wage growth, annual (her requests 15 Dec 2026): productivity (M015771) and real wage
   // (MOM) as published; productivity year to date from the quarterly levels (calculated).
   J.drawing('l-pw-chart', () => {
-    const L = LAB(), h = HH(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h)) return;
+    const L = LAB(), h = HH(), C = CPIY(); if (!J.ready('l-pw', L && L !== 'bad' ? L : null, h, C)) return;
     J.state.annual['l-pw'] = true;   // annual only (her request 15 Dec 2026)
     const ann = (k) => Array.from((L[k] || new Map()).entries()).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ date: `${y}-01-01`, v }));
     const yoy = (rows, lag) => { const m = new Map(rows.map((r) => [r.date, r.v])); return rows.map((r) => { const p = `${+r.date.slice(0, 4) - 1}${r.date.slice(4)}`; return m.get(p) ? { date: r.date, v: (r.v / m.get(p) - 1) * 100 } : null; }).filter(Boolean); };
@@ -376,7 +385,8 @@
     const prod = ann('tot||prod_yoy'), py = ytd(h.prod_q_lv || [], prod); if (py) prod.push(py);
     J.chart('l-pw', { off: 'l-pw-A', unit: '% y/y', zero: true, a: true, aria: 'Singapore productivity and real wage growth, annual', series: [
       { key: 'prod', name: 'Productivity', color: BLUE, suf: '%', rows: prod },
-      { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') }] });
+      { key: 'rwage', name: 'Real wage', color: RED, suf: '%', rows: ann('tot||wage_real') },
+      { key: 'p50', name: 'Real income P50', color: YELLOW, suf: '%', rows: realInc(h, C, 'inc_p50_lv') }] });
   });
   // Chart 2: job vacancy to unemployed person ratio, SA, end of quarter, as published (MOM mrsd_36)
   J.drawing('l-vu-chart', () => {
@@ -392,6 +402,16 @@
     { const lg = document.getElementById('l-hrs-lg'); if (lg && !lg.hidden) lg.hidden = true; }
     J.chart('l-hrs', { off: 'l-hrs-Q', unit: 'hours a week', q: true, aria: 'Singapore average weekly paid hours worked per employee, quarterly', series: [
       { key: 'hrs', name: 'Paid hours', color: BLUE, rows: h.hours || [] }] });
+  });
+  // Chart 9: resident employment rate by age, June, as published (MOM mrsd_30; her request 16 Dec 2026)
+  J.drawing('l-erate-chart', () => {
+    const h = HH(); if (!J.ready('l-erate', h)) return;
+    J.state.annual['l-erate'] = true;
+    J.chart('l-erate', { off: 'l-erate-A', unit: '%', a: true, aria: 'Singapore resident employment rate by age, annual', series: [
+      { key: 'tot', name: 'Overall', color: BLUE, suf: '%', rows: h.er_tot || [] },
+      { key: 'y', name: '15–24', color: RED, suf: '%', rows: h.er_1524 || [] },
+      { key: 'p', name: '25–64', color: YELLOW, suf: '%', rows: h.er_2564 || [] },
+      { key: 'o', name: '65 & over', color: GREEN, suf: '%', rows: h.er_65 || [] }] });
   });
   // Chart 7: resident labour force participation rate by age, end June, as published (M182201)
   J.drawing('l-lfpr-chart', () => {
