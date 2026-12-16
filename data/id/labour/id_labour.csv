@@ -1,0 +1,970 @@
+series,label,date,freq,value,unit,calc,var
+emp,Employed,2011-02-01,S,112045.88,thousand,,1953
+emp,Employed,2011-08-01,S,107416.31,thousand,,1953
+emp,Employed,2012-02-01,S,114061.98,thousand,,1953
+emp,Employed,2012-08-01,S,112504.87,thousand,,1953
+emp,Employed,2013-02-01,S,115929.61,thousand,,1953
+emp,Employed,2013-08-01,S,112761.07,thousand,,1953
+emp,Employed,2014-02-01,S,118169.92,thousand,,1953
+emp,Employed,2014-08-01,S,114628.03,thousand,,1953
+emp,Employed,2015-02-01,S,120846.82,thousand,,1953
+emp,Employed,2015-08-01,S,114819.2,thousand,,1953
+emp,Employed,2016-02-01,S,120647.7,thousand,,1953
+emp,Employed,2016-08-01,S,118411.97,thousand,,1953
+emp,Employed,2017-02-01,S,124538.85,thousand,,1953
+emp,Employed,2017-08-01,S,121022.42,thousand,,1953
+emp,Employed,2018-02-01,S,129479.54,thousand,,1953
+emp,Employed,2018-08-01,S,126282.19,thousand,,1953
+emp,Employed,2019-02-01,S,131692.59,thousand,,1953
+emp,Employed,2019-08-01,S,128755.27,thousand,,1953
+emp,Employed,2020-02-01,S,133292.87,thousand,,1953
+emp,Employed,2020-08-01,S,128454.18,thousand,,1953
+emp,Employed,2021-02-01,S,131064.31,thousand,,1953
+emp,Employed,2021-08-01,S,131050.52,thousand,,1953
+emp,Employed,2022-02-01,S,135611.9,thousand,,1953
+emp,Employed,2022-08-01,S,135296.71,thousand,,1953
+emp,Employed,2023-02-01,S,138632.51,thousand,,1953
+emp,Employed,2023-08-01,S,139852.4,thousand,,1953
+emp,Employed,2024-02-01,S,142179.0,thousand,,1953
+emp,Employed,2024-08-01,S,144642.0,thousand,,1953
+emp,Employed,2025-02-01,S,145771.18,thousand,,2560
+emp,Employed,2025-08-01,S,146542.26,thousand,,2560
+emp,Employed,2025-11-01,S,147913.03,thousand,,2560
+emp,Employed,2026-02-01,S,147667.63,thousand,,2560
+emp,Employed,2026-05-01,S,148189.36,thousand,,2560
+emp,Employed,2026-08-01,S,147985.66,thousand,,2560
+emp_A,A,2018-02-01,S,39770.287,thousand,,1971
+emp_A,A,2018-08-01,S,36577.98,thousand,,1971
+emp_A,A,2019-02-01,S,39135.917,thousand,,1971
+emp_A,A,2019-08-01,S,35450.291,thousand,,1971
+emp_A,A,2020-02-01,S,38956.801,thousand,,2479
+emp_A,A,2020-08-01,S,38224.371,thousand,,2479
+emp_A,A,2021-02-01,S,38777.6,thousand,,2479
+emp_A,A,2021-08-01,S,37130.676,thousand,,2479
+emp_A,A,2022-02-01,S,40635.997,thousand,,2479
+emp_A,A,2022-08-01,S,38703.996,thousand,,2479
+emp_A,A,2023-08-01,S,39451.238,thousand,,2479
+emp_A,A,2024-02-01,S,40720.959,thousand,,2479
+emp_A,A,2024-08-01,S,40757.151,thousand,,2479
+emp_A,A,2025-02-01,S,41609.136,thousand,,2479
+emp_A,A,2025-08-01,S,41247.117,thousand,,2479
+emp_B,B,2018-02-01,S,1394.242,thousand,,1971
+emp_B,B,2018-08-01,S,1466.215,thousand,,1971
+emp_B,B,2019-02-01,S,1379.054,thousand,,1971
+emp_B,B,2019-08-01,S,1428.556,thousand,,1971
+emp_B,B,2020-02-01,S,1342.568,thousand,,2479
+emp_B,B,2020-08-01,S,1352.236,thousand,,2479
+emp_B,B,2021-02-01,S,1348.217,thousand,,2479
+emp_B,B,2021-08-01,S,1443.422,thousand,,2479
+emp_B,B,2022-02-01,S,1587.978,thousand,,2479
+emp_B,B,2022-08-01,S,1530.157,thousand,,2479
+emp_B,B,2023-08-01,S,1662.488,thousand,,2479
+emp_B,B,2024-02-01,S,1702.556,thousand,,2479
+emp_B,B,2024-08-01,S,1733.523,thousand,,2479
+emp_B,B,2025-02-01,S,1644.392,thousand,,2479
+emp_B,B,2025-08-01,S,1728.814,thousand,,2479
+emp_C,C,2018-02-01,S,18182.039,thousand,,1971
+emp_C,C,2018-08-01,S,18535.303,thousand,,1971
+emp_C,C,2019-02-01,S,18467.747,thousand,,1971
+emp_C,C,2019-08-01,S,19197.915,thousand,,1971
+emp_C,C,2020-02-01,S,18709.441,thousand,,2479
+emp_C,C,2020-08-01,S,17482.849,thousand,,2479
+emp_C,C,2021-02-01,S,17823.568,thousand,,2479
+emp_C,C,2021-08-01,S,18694.463,thousand,,2479
+emp_C,C,2022-02-01,S,18671.926,thousand,,2479
+emp_C,C,2022-08-01,S,19172.397,thousand,,2479
+emp_C,C,2023-08-01,S,19343.332,thousand,,2479
+emp_C,C,2024-02-01,S,18880.391,thousand,,2479
+emp_C,C,2024-08-01,S,20010.758,thousand,,2479
+emp_C,C,2025-02-01,S,19602.2,thousand,,2479
+emp_C,C,2025-08-01,S,20308.685,thousand,,2479
+emp_D,D,2018-02-01,S,349.885,thousand,,1971
+emp_D,D,2018-08-01,S,344.124,thousand,,1971
+emp_D,D,2019-02-01,S,317.938,thousand,,1971
+emp_D,D,2019-08-01,S,363.635,thousand,,1971
+emp_D,D,2020-02-01,S,343.83,thousand,,2479
+emp_D,D,2020-08-01,S,303.551,thousand,,2479
+emp_D,D,2021-02-01,S,274.622,thousand,,2479
+emp_D,D,2021-08-01,S,284.518,thousand,,2479
+emp_D,D,2022-02-01,S,309.484,thousand,,2479
+emp_D,D,2022-08-01,S,311.124,thousand,,2479
+emp_D,D,2023-08-01,S,322.629,thousand,,2479
+emp_D,D,2024-02-01,S,360.997,thousand,,2479
+emp_D,D,2024-08-01,S,355.28,thousand,,2479
+emp_D,D,2025-02-01,S,358.781,thousand,,2479
+emp_D,D,2025-08-01,S,363.987,thousand,,2479
+emp_E,E,2018-02-01,S,445.929,thousand,,1971
+emp_E,E,2018-08-01,S,479.422,thousand,,1971
+emp_E,E,2019-02-01,S,418.51,thousand,,1971
+emp_E,E,2019-08-01,S,502.283,thousand,,1971
+emp_E,E,2020-02-01,S,463.359,thousand,,2479
+emp_E,E,2020-08-01,S,490.984,thousand,,2479
+emp_E,E,2021-02-01,S,498.535,thousand,,2479
+emp_E,E,2021-08-01,S,562.726,thousand,,2479
+emp_E,E,2022-02-01,S,534.247,thousand,,2479
+emp_E,E,2022-08-01,S,511.15,thousand,,2479
+emp_E,E,2023-08-01,S,493.076,thousand,,2479
+emp_E,E,2024-02-01,S,575.441,thousand,,2479
+emp_E,E,2024-08-01,S,556.713,thousand,,2479
+emp_E,E,2025-02-01,S,626.518,thousand,,2479
+emp_E,E,2025-08-01,S,596.565,thousand,,2479
+emp_F,F,2018-02-01,S,7196.235,thousand,,1971
+emp_F,F,2018-08-01,S,8457.293,thousand,,1971
+emp_F,F,2019-02-01,S,7763.292,thousand,,1971
+emp_F,F,2019-08-01,S,8675.449,thousand,,1971
+emp_F,F,2020-02-01,S,8116.426,thousand,,2479
+emp_F,F,2020-08-01,S,8066.497,thousand,,2479
+emp_F,F,2021-02-01,S,7929.651,thousand,,2479
+emp_F,F,2021-08-01,S,8293.769,thousand,,2479
+emp_F,F,2022-02-01,S,8188.425,thousand,,2479
+emp_F,F,2022-08-01,S,8481.349,thousand,,2479
+emp_F,F,2023-08-01,S,9251.821,thousand,,2479
+emp_F,F,2024-02-01,S,8645.266,thousand,,2479
+emp_F,F,2024-08-01,S,9470.763,thousand,,2479
+emp_F,F,2025-02-01,S,8700.181,thousand,,2479
+emp_F,F,2025-08-01,S,9543.258,thousand,,2479
+emp_G,G,2018-02-01,S,23906.748,thousand,,1971
+emp_G,G,2018-08-01,S,23460.412,thousand,,1971
+emp_G,G,2019-02-01,S,24825.952,thousand,,1971
+emp_G,G,2019-08-01,S,24163.931,thousand,,1971
+emp_G,G,2020-02-01,S,24773.768,thousand,,2479
+emp_G,G,2020-08-01,S,24702.695,thousand,,2479
+emp_G,G,2021-02-01,S,25161.613,thousand,,2479
+emp_G,G,2021-08-01,S,25736.11,thousand,,2479
+emp_G,G,2022-02-01,S,25800.553,thousand,,2479
+emp_G,G,2022-08-01,S,26193.89,thousand,,2479
+emp_G,G,2023-08-01,S,26552.658,thousand,,2479
+emp_G,G,2024-02-01,S,27085.695,thousand,,2479
+emp_G,G,2024-08-01,S,27328.692,thousand,,2479
+emp_G,G,2025-02-01,S,28073.467,thousand,,2479
+emp_G,G,2025-08-01,S,27452.952,thousand,,2479
+emp_H,H,2018-02-01,S,5181.08,thousand,,1971
+emp_H,H,2018-08-01,S,5491.679,thousand,,1971
+emp_H,H,2019-02-01,S,5290.506,thousand,,1971
+emp_H,H,2019-08-01,S,5656.314,thousand,,1971
+emp_H,H,2020-02-01,S,5509.153,thousand,,2479
+emp_H,H,2020-08-01,S,5591.941,thousand,,2479
+emp_H,H,2021-02-01,S,5307.649,thousand,,2479
+emp_H,H,2021-08-01,S,5443.654,thousand,,2479
+emp_H,H,2022-02-01,S,5710.51,thousand,,2479
+emp_H,H,2022-08-01,S,5805.308,thousand,,2479
+emp_H,H,2023-08-01,S,6147.477,thousand,,2479
+emp_H,H,2024-02-01,S,5900.351,thousand,,2479
+emp_H,H,2024-08-01,S,6199.637,thousand,,2479
+emp_H,H,2025-02-01,S,6167.623,thousand,,2479
+emp_H,H,2025-08-01,S,6270.92,thousand,,2479
+emp_I,I,2018-02-01,S,8195.757,thousand,,1971
+emp_I,I,2018-08-01,S,7766.077,thousand,,1971
+emp_I,I,2019-02-01,S,8894.194,thousand,,1971
+emp_I,I,2019-08-01,S,8562.226,thousand,,1971
+emp_I,I,2020-02-01,S,9059.188,thousand,,2479
+emp_I,I,2020-08-01,S,8543.794,thousand,,2479
+emp_I,I,2021-02-01,S,9167.542,thousand,,2479
+emp_I,I,2021-08-01,S,9180.34,thousand,,2479
+emp_I,I,2022-02-01,S,9635.433,thousand,,2479
+emp_I,I,2022-08-01,S,9607.709,thousand,,2479
+emp_I,I,2023-08-01,S,10785.255,thousand,,2479
+emp_I,I,2024-02-01,S,11108.827,thousand,,2479
+emp_I,I,2024-08-01,S,11270.801,thousand,,2479
+emp_I,I,2025-02-01,S,11479.96,thousand,,2479
+emp_I,I,2025-08-01,S,11692.579,thousand,,2479
+emp_J,J,2018-02-01,S,1008.953,thousand,,1971
+emp_J,J,2018-08-01,S,904.536,thousand,,1971
+emp_J,J,2019-02-01,S,951.756,thousand,,1971
+emp_J,J,2019-08-01,S,921.191,thousand,,1971
+emp_J,J,2020-02-01,S,962.935,thousand,,2479
+emp_J,J,2020-08-01,S,933.273,thousand,,2479
+emp_J,J,2021-02-01,S,1083.471,thousand,,2479
+emp_J,J,2021-08-01,S,998.199,thousand,,2479
+emp_J,J,2022-02-01,S,1097.558,thousand,,2479
+emp_J,J,2022-08-01,S,1009.091,thousand,,2479
+emp_J,J,2023-08-01,S,989.872,thousand,,2479
+emp_J,J,2024-02-01,S,1230.78,thousand,,2479
+emp_J,J,2024-08-01,S,1026.529,thousand,,2479
+emp_J,J,2025-02-01,S,1248.445,thousand,,2479
+emp_J,J,2025-08-01,S,1064.357,thousand,,2479
+emp_K,K,2018-02-01,S,1713.872,thousand,,1971
+emp_K,K,2018-08-01,S,1819.837,thousand,,1971
+emp_K,K,2019-02-01,S,1810.255,thousand,,1971
+emp_K,K,2019-08-01,S,1775.289,thousand,,1971
+emp_K,K,2020-02-01,S,1819.735,thousand,,2479
+emp_K,K,2020-08-01,S,1557.927,thousand,,2479
+emp_K,K,2021-02-01,S,1513.576,thousand,,2479
+emp_K,K,2021-08-01,S,1597.805,thousand,,2479
+emp_K,K,2022-02-01,S,1512.007,thousand,,2479
+emp_K,K,2022-08-01,S,1626.46,thousand,,2479
+emp_K,K,2023-08-01,S,1637.167,thousand,,2479
+emp_K,K,2024-02-01,S,1638.487,thousand,,2479
+emp_K,K,2024-08-01,S,1711.261,thousand,,2479
+emp_K,K,2025-02-01,S,1659.648,thousand,,2479
+emp_K,K,2025-08-01,S,1650.077,thousand,,2479
+emp_L,L,2018-02-01,S,270.013,thousand,,1971
+emp_L,L,2018-08-01,S,393.758,thousand,,1971
+emp_L,L,2019-02-01,S,340.585,thousand,,1971
+emp_L,L,2019-08-01,S,403.906,thousand,,1971
+emp_L,L,2020-02-01,S,426.483,thousand,,2479
+emp_L,L,2020-08-01,S,393.665,thousand,,2479
+emp_L,L,2021-02-01,S,471.378,thousand,,2479
+emp_L,L,2021-08-01,S,355.955,thousand,,2479
+emp_L,L,2022-02-01,S,450.519,thousand,,2479
+emp_L,L,2022-08-01,S,450.007,thousand,,2479
+emp_L,L,2023-08-01,S,481.752,thousand,,2479
+emp_L,L,2024-02-01,S,479.902,thousand,,2479
+emp_L,L,2024-08-01,S,559.307,thousand,,2479
+emp_L,L,2025-02-01,S,498.473,thousand,,2479
+emp_L,L,2025-08-01,S,509.154,thousand,,2479
+emp_MN,MN,2018-02-01,S,1603.695,thousand,,1971
+emp_MN,MN,2018-08-01,S,1684.852,thousand,,1971
+emp_MN,MN,2019-02-01,S,1706.268,thousand,,1971
+emp_MN,MN,2019-08-01,S,1943.089,thousand,,1971
+emp_MN,MN,2020-02-01,S,1824.699,thousand,,2479
+emp_MN,MN,2020-08-01,S,1796.755,thousand,,2479
+emp_MN,MN,2021-02-01,S,1891.659,thousand,,2479
+emp_MN,MN,2021-08-01,S,2017.071,thousand,,2479
+emp_MN,MN,2022-02-01,S,1940.203,thousand,,2479
+emp_MN,MN,2022-08-01,S,2237.712,thousand,,2479
+emp_MN,MN,2023-08-01,S,2331.434,thousand,,2479
+emp_MN,MN,2024-02-01,S,2214.743,thousand,,2479
+emp_MN,MN,2024-08-01,S,2445.403,thousand,,2479
+emp_MN,MN,2025-02-01,S,2532.979,thousand,,2479
+emp_MN,MN,2025-08-01,S,2581.616,thousand,,2479
+emp_O,O,2018-02-01,S,5452.858,thousand,,1971
+emp_O,O,2018-08-01,S,4766.102,thousand,,1971
+emp_O,O,2019-02-01,S,5239.129,thousand,,1971
+emp_O,O,2019-08-01,S,4947.873,thousand,,1971
+emp_O,O,2020-02-01,S,5435.306,thousand,,2479
+emp_O,O,2020-08-01,S,4569.946,thousand,,2479
+emp_O,O,2021-02-01,S,4657.639,thousand,,2479
+emp_O,O,2021-08-01,S,4848.98,thousand,,2479
+emp_O,O,2022-02-01,S,4633.405,thousand,,2479
+emp_O,O,2022-08-01,S,4875.999,thousand,,2479
+emp_O,O,2023-08-01,S,4880.331,thousand,,2479
+emp_O,O,2024-02-01,S,5465.768,thousand,,2479
+emp_O,O,2024-08-01,S,5093.43,thousand,,2479
+emp_O,O,2025-02-01,S,5323.636,thousand,,2479
+emp_O,O,2025-08-01,S,5130.47,thousand,,2479
+emp_P,P,2018-02-01,S,6415.102,thousand,,1971
+emp_P,P,2018-08-01,S,6167.853,thousand,,1971
+emp_P,P,2019-02-01,S,6715.049,thousand,,1971
+emp_P,P,2019-08-01,S,6416.322,thousand,,1971
+emp_P,P,2020-02-01,S,7110.557,thousand,,2479
+emp_P,P,2020-08-01,S,6028.61,thousand,,2479
+emp_P,P,2021-02-01,S,6493.179,thousand,,2479
+emp_P,P,2021-08-01,S,6491.628,thousand,,2479
+emp_P,P,2022-02-01,S,6626.638,thousand,,2479
+emp_P,P,2022-08-01,S,6512.249,thousand,,2479
+emp_P,P,2023-08-01,S,6921.209,thousand,,2479
+emp_P,P,2024-02-01,S,7259.205,thousand,,2479
+emp_P,P,2024-08-01,S,7158.071,thousand,,2479
+emp_P,P,2025-02-01,S,7348.363,thousand,,2479
+emp_P,P,2025-08-01,S,7413.725,thousand,,2479
+emp_Q,Q,2018-02-01,S,2047.495,thousand,,1971
+emp_Q,Q,2018-08-01,S,1879.729,thousand,,1971
+emp_Q,Q,2019-02-01,S,2016.514,thousand,,1971
+emp_Q,Q,2019-08-01,S,1982.709,thousand,,1971
+emp_Q,Q,2020-02-01,S,2219.08,thousand,,2479
+emp_Q,Q,2020-08-01,S,2005.522,thousand,,2479
+emp_Q,Q,2021-02-01,S,2307.668,thousand,,2479
+emp_Q,Q,2021-08-01,S,2197.328,thousand,,2479
+emp_Q,Q,2022-02-01,S,2384.745,thousand,,2479
+emp_Q,Q,2022-08-01,S,2234.153,thousand,,2479
+emp_Q,Q,2023-08-01,S,2210.722,thousand,,2479
+emp_Q,Q,2024-02-01,S,2497.559,thousand,,2479
+emp_Q,Q,2024-08-01,S,2374.984,thousand,,2479
+emp_Q,Q,2025-02-01,S,2507.242,thousand,,2479
+emp_Q,Q,2025-08-01,S,2458.567,thousand,,2479
+emp_RSTU,RSTU,2018-02-01,S,6345.351,thousand,,1971
+emp_RSTU,RSTU,2018-08-01,S,6087.014,thousand,,1971
+emp_RSTU,RSTU,2019-02-01,S,6419.926,thousand,,1971
+emp_RSTU,RSTU,2019-08-01,S,6364.292,thousand,,1971
+emp_RSTU,RSTU,2020-02-01,S,6219.537,thousand,,2479
+emp_RSTU,RSTU,2020-08-01,S,6409.568,thousand,,2479
+emp_RSTU,RSTU,2021-02-01,S,6356.738,thousand,,2479
+emp_RSTU,RSTU,2021-08-01,S,5773.879,thousand,,2479
+emp_RSTU,RSTU,2022-02-01,S,5892.267,thousand,,2479
+emp_RSTU,RSTU,2022-08-01,S,6033.962,thousand,,2479
+emp_RSTU,RSTU,2023-08-01,S,6389.916,thousand,,2479
+emp_RSTU,RSTU,2024-02-01,S,6412.119,thousand,,2479
+emp_RSTU,RSTU,2024-08-01,S,6589.701,thousand,,2479
+emp_RSTU,RSTU,2025-02-01,S,6390.136,thousand,,2479
+emp_RSTU,RSTU,2025-08-01,S,6529.421,thousand,,2479
+emp_chg,Total,2019-02-01,S,2213.051,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2019-08-01,S,2473.085,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2020-02-01,S,1600.274,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2020-08-01,S,-301.087,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2021-02-01,S,-2228.561,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2021-08-01,S,2596.339,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2022-02-01,S,4547.59,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2022-08-01,S,4246.19,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2023-08-01,S,4555.664,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2024-08-01,S,4789.627,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2025-02-01,S,3592.134,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2025-08-01,S,1900.26,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2019-02-01,S,-634.37,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2019-08-01,S,-1127.689,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2020-02-01,S,-179.116,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2020-08-01,S,2774.08,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2021-02-01,S,-179.201,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2021-08-01,S,-1093.695,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2022-02-01,S,1858.397,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2022-08-01,S,1573.32,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2023-08-01,S,747.242,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2024-08-01,S,1305.913,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2025-02-01,S,888.177,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2025-08-01,S,489.966,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2019-02-01,S,778.211,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2019-08-01,S,885.481,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2020-02-01,S,629.083,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2020-08-01,S,-2471.721,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2021-02-01,S,-1101.031,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2021-08-01,S,1582.781,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2022-02-01,S,1417.467,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2022-08-01,S,727.279,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2023-08-01,S,1067.169,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2024-08-01,S,1053.691,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2025-02-01,S,767.421,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2025-08-01,S,414.272,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2019-02-01,S,2069.21,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2019-08-01,S,2715.293,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2020-02-01,S,1150.307,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2020-08-01,S,-603.446,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2021-02-01,S,-948.329,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2021-08-01,S,2107.253,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2022-02-01,S,1271.726,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2022-08-01,S,1945.591,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2023-08-01,S,2741.253,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2024-08-01,S,2430.023,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2025-02-01,S,1936.536,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2025-08-01,S,996.022,thousand,"change over a year, summed sectors",1971/2479
+erate_15-19,Age 15–19,2018-08-01,A,20.3208,%,participation x (1 - unemployment),714/1180
+erate_15-19,Age 15–19,2019-08-01,A,20.7012,%,participation x (1 - unemployment),714/1180
+erate_15-19,Age 15–19,2020-08-01,A,22.8342,%,participation x (1 - unemployment),714/1180
+erate_15-19,Age 15–19,2021-08-01,A,21.1454,%,participation x (1 - unemployment),714/1180
+erate_15-19,Age 15–19,2022-08-01,A,20.4462,%,participation x (1 - unemployment),714/1180
+erate_15-19,Age 15–19,2023-08-01,A,21.2595,%,participation x (1 - unemployment),714/1180
+erate_15-19,Age 15–19,2024-08-01,A,22.5447,%,participation x (1 - unemployment),714/1180
+erate_15-19,Age 15–19,2025-08-01,A,22.3617,%,participation x (1 - unemployment),714/1180
+erate_20-24,Age 20–24,2018-08-01,A,55.8089,%,participation x (1 - unemployment),714/1180
+erate_20-24,Age 20–24,2019-08-01,A,58.065,%,participation x (1 - unemployment),714/1180
+erate_20-24,Age 20–24,2020-08-01,A,54.5293,%,participation x (1 - unemployment),714/1180
+erate_20-24,Age 20–24,2021-08-01,A,54.9317,%,participation x (1 - unemployment),714/1180
+erate_20-24,Age 20–24,2022-08-01,A,56.4347,%,participation x (1 - unemployment),714/1180
+erate_20-24,Age 20–24,2023-08-01,A,58.9866,%,participation x (1 - unemployment),714/1180
+erate_20-24,Age 20–24,2024-08-01,A,61.9542,%,participation x (1 - unemployment),714/1180
+erate_20-24,Age 20–24,2025-08-01,A,62.9956,%,participation x (1 - unemployment),714/1180
+erate_25-29,Age 25–29,2018-08-01,A,70.0516,%,participation x (1 - unemployment),714/1180
+erate_25-29,Age 25–29,2019-08-01,A,70.3221,%,participation x (1 - unemployment),714/1180
+erate_25-29,Age 25–29,2020-08-01,A,67.2214,%,participation x (1 - unemployment),714/1180
+erate_25-29,Age 25–29,2021-08-01,A,68.4906,%,participation x (1 - unemployment),714/1180
+erate_25-29,Age 25–29,2022-08-01,A,69.9497,%,participation x (1 - unemployment),714/1180
+erate_25-29,Age 25–29,2023-08-01,A,71.0739,%,participation x (1 - unemployment),714/1180
+erate_25-29,Age 25–29,2024-08-01,A,72.7651,%,participation x (1 - unemployment),714/1180
+erate_25-29,Age 25–29,2025-08-01,A,73.7307,%,participation x (1 - unemployment),714/1180
+erate_30-34,Age 30–34,2018-08-01,A,73.7332,%,participation x (1 - unemployment),714/1180
+erate_30-34,Age 30–34,2019-08-01,A,73.8844,%,participation x (1 - unemployment),714/1180
+erate_30-34,Age 30–34,2020-08-01,A,71.7808,%,participation x (1 - unemployment),714/1180
+erate_30-34,Age 30–34,2021-08-01,A,72.9797,%,participation x (1 - unemployment),714/1180
+erate_30-34,Age 30–34,2022-08-01,A,74.074,%,participation x (1 - unemployment),714/1180
+erate_30-34,Age 30–34,2023-08-01,A,74.9127,%,participation x (1 - unemployment),714/1180
+erate_30-34,Age 30–34,2024-08-01,A,75.8835,%,participation x (1 - unemployment),714/1180
+erate_30-34,Age 30–34,2025-08-01,A,76.1525,%,participation x (1 - unemployment),714/1180
+erate_35-39,Age 35–39,2018-08-01,A,76.641,%,participation x (1 - unemployment),714/1180
+erate_35-39,Age 35–39,2019-08-01,A,76.6849,%,participation x (1 - unemployment),714/1180
+erate_35-39,Age 35–39,2020-08-01,A,74.7739,%,participation x (1 - unemployment),714/1180
+erate_35-39,Age 35–39,2021-08-01,A,76.1889,%,participation x (1 - unemployment),714/1180
+erate_35-39,Age 35–39,2022-08-01,A,77.0233,%,participation x (1 - unemployment),714/1180
+erate_35-39,Age 35–39,2023-08-01,A,77.471,%,participation x (1 - unemployment),714/1180
+erate_35-39,Age 35–39,2024-08-01,A,78.6692,%,participation x (1 - unemployment),714/1180
+erate_35-39,Age 35–39,2025-08-01,A,78.95,%,participation x (1 - unemployment),714/1180
+erate_40-44,Age 40–44,2018-08-01,A,79.1492,%,participation x (1 - unemployment),714/1180
+erate_40-44,Age 40–44,2019-08-01,A,78.8319,%,participation x (1 - unemployment),714/1180
+erate_40-44,Age 40–44,2020-08-01,A,77.3156,%,participation x (1 - unemployment),714/1180
+erate_40-44,Age 40–44,2021-08-01,A,78.9348,%,participation x (1 - unemployment),714/1180
+erate_40-44,Age 40–44,2022-08-01,A,79.4122,%,participation x (1 - unemployment),714/1180
+erate_40-44,Age 40–44,2023-08-01,A,79.7516,%,participation x (1 - unemployment),714/1180
+erate_40-44,Age 40–44,2024-08-01,A,80.6971,%,participation x (1 - unemployment),714/1180
+erate_40-44,Age 40–44,2025-08-01,A,80.4552,%,participation x (1 - unemployment),714/1180
+erate_45-49,Age 45–49,2018-08-01,A,79.7989,%,participation x (1 - unemployment),714/1180
+erate_45-49,Age 45–49,2019-08-01,A,79.475,%,participation x (1 - unemployment),714/1180
+erate_45-49,Age 45–49,2020-08-01,A,77.9011,%,participation x (1 - unemployment),714/1180
+erate_45-49,Age 45–49,2021-08-01,A,79.2553,%,participation x (1 - unemployment),714/1180
+erate_45-49,Age 45–49,2022-08-01,A,80.021,%,participation x (1 - unemployment),714/1180
+erate_45-49,Age 45–49,2023-08-01,A,80.4062,%,participation x (1 - unemployment),714/1180
+erate_45-49,Age 45–49,2024-08-01,A,81.7183,%,participation x (1 - unemployment),714/1180
+erate_45-49,Age 45–49,2025-08-01,A,81.3928,%,participation x (1 - unemployment),714/1180
+erate_50-54,Age 50–54,2018-08-01,A,77.4384,%,participation x (1 - unemployment),714/1180
+erate_50-54,Age 50–54,2019-08-01,A,77.6965,%,participation x (1 - unemployment),714/1180
+erate_50-54,Age 50–54,2020-08-01,A,76.7457,%,participation x (1 - unemployment),714/1180
+erate_50-54,Age 50–54,2021-08-01,A,77.8452,%,participation x (1 - unemployment),714/1180
+erate_50-54,Age 50–54,2022-08-01,A,79.2186,%,participation x (1 - unemployment),714/1180
+erate_50-54,Age 50–54,2023-08-01,A,79.118,%,participation x (1 - unemployment),714/1180
+erate_50-54,Age 50–54,2024-08-01,A,80.1131,%,participation x (1 - unemployment),714/1180
+erate_50-54,Age 50–54,2025-08-01,A,80.4651,%,participation x (1 - unemployment),714/1180
+erate_55-59,Age 55–59,2018-08-01,A,71.9789,%,participation x (1 - unemployment),714/1180
+erate_55-59,Age 55–59,2019-08-01,A,72.4359,%,participation x (1 - unemployment),714/1180
+erate_55-59,Age 55–59,2020-08-01,A,72.0311,%,participation x (1 - unemployment),714/1180
+erate_55-59,Age 55–59,2021-08-01,A,72.2113,%,participation x (1 - unemployment),714/1180
+erate_55-59,Age 55–59,2022-08-01,A,73.6228,%,participation x (1 - unemployment),714/1180
+erate_55-59,Age 55–59,2023-08-01,A,75.869,%,participation x (1 - unemployment),714/1180
+erate_55-59,Age 55–59,2024-08-01,A,76.2284,%,participation x (1 - unemployment),714/1180
+erate_55-59,Age 55–59,2025-08-01,A,75.835,%,participation x (1 - unemployment),714/1180
+erate_60+,Age 60+,2018-08-01,A,49.7447,%,participation x (1 - unemployment),714/1180
+erate_60+,Age 60+,2019-08-01,A,49.223,%,participation x (1 - unemployment),714/1180
+erate_60+,Age 60+,2020-08-01,A,51.0374,%,participation x (1 - unemployment),714/1180
+erate_60+,Age 60+,2021-08-01,A,49.4521,%,participation x (1 - unemployment),714/1180
+erate_60+,Age 60+,2022-08-01,A,52.5484,%,participation x (1 - unemployment),714/1180
+erate_60+,Age 60+,2023-08-01,A,53.9307,%,participation x (1 - unemployment),714/1180
+erate_60+,Age 60+,2024-08-01,A,55.3232,%,participation x (1 - unemployment),714/1180
+erate_60+,Age 60+,2025-08-01,A,54.2069,%,participation x (1 - unemployment),714/1180
+erate_total,Total,2018-08-01,A,63.7426,%,participation x (1 - unemployment),714/543
+erate_total,Total,2019-08-01,A,63.9982,%,participation x (1 - unemployment),714/543
+erate_total,Total,2020-08-01,A,62.9787,%,participation x (1 - unemployment),714/543
+erate_total,Total,2021-08-01,A,63.3998,%,participation x (1 - unemployment),714/543
+erate_total,Total,2022-08-01,A,64.6083,%,participation x (1 - unemployment),714/543
+erate_total,Total,2023-08-01,A,65.7837,%,participation x (1 - unemployment),714/543
+erate_total,Total,2024-08-01,A,67.1621,%,participation x (1 - unemployment),714/543
+erate_total,Total,2025-08-01,A,67.1664,%,participation x (1 - unemployment),714/543
+formal_rural,Rural,2015-08-01,A,25.62,%,,1169
+formal_rural,Rural,2016-08-01,A,27.38,%,,1169
+formal_rural,Rural,2017-08-01,A,26.95,%,,1169
+formal_rural,Rural,2018-08-01,A,27.49,%,,1169
+formal_rural,Rural,2019-08-01,A,29.99,%,,1169
+formal_rural,Rural,2020-08-01,A,26.59,%,,1169
+formal_rural,Rural,2021-08-01,A,27.59,%,,1169
+formal_rural,Rural,2022-08-01,A,26.21,%,,1169
+formal_rural,Rural,2023-08-01,A,27.37,%,,1169
+formal_rural,Rural,2024-08-01,A,28.72,%,,1169
+formal_rural,Rural,2025-08-01,A,29.75,%,,1169
+formal_total,Total,2018-08-01,A,43.02,%,,1169
+formal_total,Total,2019-08-01,A,44.12,%,,1169
+formal_total,Total,2020-08-01,A,39.53,%,,1169
+formal_total,Total,2021-08-01,A,40.55,%,,1169
+formal_total,Total,2022-08-01,A,40.69,%,,1169
+formal_total,Total,2023-08-01,A,40.89,%,,1169
+formal_total,Total,2024-08-01,A,42.05,%,,1169
+formal_total,Total,2025-08-01,A,42.2,%,,1169
+formal_urban,Urban,2015-08-01,A,57.81,%,,1169
+formal_urban,Urban,2016-08-01,A,56.31,%,,1169
+formal_urban,Urban,2017-08-01,A,57.28,%,,1169
+formal_urban,Urban,2018-08-01,A,56.62,%,,1169
+formal_urban,Urban,2019-08-01,A,55.92,%,,1169
+formal_urban,Urban,2020-08-01,A,50.51,%,,1169
+formal_urban,Urban,2021-08-01,A,51.21,%,,1169
+formal_urban,Urban,2022-08-01,A,52.38,%,,1169
+formal_urban,Urban,2023-08-01,A,51.34,%,,1169
+formal_urban,Urban,2024-08-01,A,51.76,%,,1169
+formal_urban,Urban,2025-08-01,A,50.55,%,,1169
+hours_ge45,45 hours or more,2008-02-01,S,42.0793,%,share of employed,1006
+hours_ge45,45 hours or more,2008-08-01,S,42.7858,%,share of employed,1006
+hours_ge45,45 hours or more,2009-02-01,S,42.4626,%,share of employed,1006
+hours_ge45,45 hours or more,2009-08-01,S,42.5519,%,share of employed,1006
+hours_ge45,45 hours or more,2010-02-01,S,42.2981,%,share of employed,1006
+hours_ge45,45 hours or more,2010-08-01,S,44.965,%,share of employed,1006
+hours_ge45,45 hours or more,2011-02-01,S,42.8247,%,share of employed,1006
+hours_ge45,45 hours or more,2011-08-01,S,42.1567,%,share of employed,1006
+hours_ge45,45 hours or more,2012-02-01,S,41.5135,%,share of employed,1006
+hours_ge45,45 hours or more,2012-08-01,S,41.6824,%,share of employed,1006
+hours_ge45,45 hours or more,2013-02-01,S,42.0545,%,share of employed,1006
+hours_ge45,45 hours or more,2013-08-01,S,35.9243,%,share of employed,1006
+hours_ge45,45 hours or more,2014-02-01,S,42.0117,%,share of employed,1006
+hours_ge45,45 hours or more,2014-08-01,S,42.1854,%,share of employed,1006
+hours_ge45,45 hours or more,2015-02-01,S,43.5033,%,share of employed,1006
+hours_ge45,45 hours or more,2015-08-01,S,42.9772,%,share of employed,1006
+hours_ge45,45 hours or more,2016-02-01,S,43.5809,%,share of employed,1006
+hours_ge45,45 hours or more,2016-08-01,S,46.0011,%,share of employed,1006
+hours_ge45,45 hours or more,2017-02-01,S,44.2984,%,share of employed,1006
+hours_ge45,45 hours or more,2017-08-01,S,45.2764,%,share of employed,1006
+hours_ge45,45 hours or more,2018-02-01,S,42.1431,%,share of employed,1006
+hours_ge45,45 hours or more,2018-08-01,S,44.7415,%,share of employed,1006
+hours_ge45,45 hours or more,2019-02-01,S,42.4192,%,share of employed,1006
+hours_ge45,45 hours or more,2019-08-01,S,43.5475,%,share of employed,1006
+hours_ge45,45 hours or more,2020-02-01,S,42.4235,%,share of employed,1006
+hours_ge45,45 hours or more,2020-08-01,S,36.7862,%,share of employed,1006
+hours_ge45,45 hours or more,2021-02-01,S,37.0649,%,share of employed,1006
+hours_ge45,45 hours or more,2021-08-01,S,36.7238,%,share of employed,1006
+hours_ge45,45 hours or more,2022-02-01,S,37.3355,%,share of employed,1006
+hours_ge45,45 hours or more,2022-08-01,S,40.7914,%,share of employed,1006
+hours_ge45,45 hours or more,2023-02-01,S,38.8257,%,share of employed,1006
+hours_ge45,45 hours or more,2023-08-01,S,41.2282,%,share of employed,1006
+hours_ge45,45 hours or more,2024-02-01,S,38.7226,%,share of employed,1006
+hours_ge45,45 hours or more,2024-08-01,S,40.7791,%,share of employed,1006
+hours_ge45,45 hours or more,2025-02-01,S,39.2824,%,share of employed,1006
+hours_ge45,45 hours or more,2025-08-01,S,38.0321,%,share of employed,1006
+hours_lt35,Under 35 hours,2008-02-01,S,32.5583,%,share of employed,1006
+hours_lt35,Under 35 hours,2008-08-01,S,32.5095,%,share of employed,1006
+hours_lt35,Under 35 hours,2009-02-01,S,32.3384,%,share of employed,1006
+hours_lt35,Under 35 hours,2009-08-01,S,32.3902,%,share of employed,1006
+hours_lt35,Under 35 hours,2010-02-01,S,32.4378,%,share of employed,1006
+hours_lt35,Under 35 hours,2010-08-01,S,33.0446,%,share of employed,1006
+hours_lt35,Under 35 hours,2011-02-01,S,32.7012,%,share of employed,1006
+hours_lt35,Under 35 hours,2011-08-01,S,33.7403,%,share of employed,1006
+hours_lt35,Under 35 hours,2012-02-01,S,33.476,%,share of employed,1006
+hours_lt35,Under 35 hours,2012-08-01,S,33.7781,%,share of employed,1006
+hours_lt35,Under 35 hours,2013-02-01,S,33.4278,%,share of employed,1006
+hours_lt35,Under 35 hours,2013-08-01,S,39.7648,%,share of employed,1006
+hours_lt35,Under 35 hours,2014-02-01,S,33.4744,%,share of employed,1006
+hours_lt35,Under 35 hours,2014-08-01,S,33.6139,%,share of employed,1006
+hours_lt35,Under 35 hours,2015-02-01,S,31.6271,%,share of employed,1006
+hours_lt35,Under 35 hours,2015-08-01,S,31.6057,%,share of employed,1006
+hours_lt35,Under 35 hours,2016-02-01,S,32.2689,%,share of employed,1006
+hours_lt35,Under 35 hours,2016-08-01,S,29.0954,%,share of employed,1006
+hours_lt35,Under 35 hours,2017-02-01,S,32.3035,%,share of employed,1006
+hours_lt35,Under 35 hours,2017-08-01,S,29.7891,%,share of employed,1006
+hours_lt35,Under 35 hours,2018-02-01,S,33.7932,%,share of employed,1006
+hours_lt35,Under 35 hours,2018-08-01,S,30.747,%,share of employed,1006
+hours_lt35,Under 35 hours,2019-02-01,S,32.4116,%,share of employed,1006
+hours_lt35,Under 35 hours,2019-08-01,S,31.252,%,share of employed,1006
+hours_lt35,Under 35 hours,2020-02-01,S,32.1516,%,share of employed,1006
+hours_lt35,Under 35 hours,2020-08-01,S,39.1885,%,share of employed,1006
+hours_lt35,Under 35 hours,2021-02-01,S,38.6399,%,share of employed,1006
+hours_lt35,Under 35 hours,2021-08-01,S,38.6229,%,share of employed,1006
+hours_lt35,Under 35 hours,2022-02-01,S,37.1761,%,share of employed,1006
+hours_lt35,Under 35 hours,2022-08-01,S,33.4393,%,share of employed,1006
+hours_lt35,Under 35 hours,2023-02-01,S,35.337,%,share of employed,1006
+hours_lt35,Under 35 hours,2023-08-01,S,32.9117,%,share of employed,1006
+hours_lt35,Under 35 hours,2024-02-01,S,36.018,%,share of employed,1006
+hours_lt35,Under 35 hours,2024-08-01,S,33.7281,%,share of employed,1006
+hours_lt35,Under 35 hours,2025-02-01,S,35.2127,%,share of employed,1006
+hours_lt35,Under 35 hours,2025-08-01,S,34.1043,%,share of employed,1006
+lfpr,Participation rate,2018-02-01,S,69.28,%,,714
+lfpr,Participation rate,2018-08-01,S,67.31,%,,714
+lfpr,Participation rate,2019-02-01,S,69.37,%,,714
+lfpr,Participation rate,2019-08-01,S,67.53,%,,714
+lfpr,Participation rate,2020-02-01,S,69.21,%,,714
+lfpr,Participation rate,2020-08-01,S,67.77,%,,714
+lfpr,Participation rate,2021-02-01,S,68.08,%,,714
+lfpr,Participation rate,2021-08-01,S,67.8,%,,714
+lfpr,Participation rate,2022-02-01,S,69.06,%,,714
+lfpr,Participation rate,2022-08-01,S,68.63,%,,714
+lfpr,Participation rate,2023-02-01,S,69.3,%,,714
+lfpr,Participation rate,2023-08-01,S,69.48,%,,714
+lfpr,Participation rate,2024-02-01,S,69.8,%,,714
+lfpr,Participation rate,2024-08-01,S,70.63,%,,714
+lfpr,Participation rate,2025-02-01,S,70.6,%,,714
+lfpr,Participation rate,2025-08-01,S,70.59,%,,714
+lfpr,Participation rate,2026-02-01,S,95.32,%,,2518
+lfpr_15-19,Age 15–19,2018-02-01,S,28.38,%,,714
+lfpr_15-19,Age 15–19,2018-08-01,S,27.81,%,,714
+lfpr_15-19,Age 15–19,2019-02-01,S,27.28,%,,714
+lfpr_15-19,Age 15–19,2019-08-01,S,28.02,%,,714
+lfpr_15-19,Age 15–19,2020-02-01,S,27.12,%,,714
+lfpr_15-19,Age 15–19,2020-08-01,S,30.18,%,,714
+lfpr_15-19,Age 15–19,2021-02-01,S,29.0,%,,714
+lfpr_15-19,Age 15–19,2021-08-01,S,27.79,%,,714
+lfpr_15-19,Age 15–19,2022-02-01,S,26.99,%,,714
+lfpr_15-19,Age 15–19,2022-08-01,S,28.83,%,,714
+lfpr_15-19,Age 15–19,2023-02-01,S,26.15,%,,714
+lfpr_15-19,Age 15–19,2023-08-01,S,28.64,%,,714
+lfpr_15-19,Age 15–19,2024-02-01,S,26.34,%,,714
+lfpr_15-19,Age 15–19,2024-08-01,S,29.03,%,,714
+lfpr_15-19,Age 15–19,2025-02-01,S,26.0,%,,714
+lfpr_15-19,Age 15–19,2025-08-01,S,29.17,%,,714
+lfpr_20-24,Age 20–24,2018-02-01,S,71.7,%,,714
+lfpr_20-24,Age 20–24,2018-08-01,S,67.07,%,,714
+lfpr_20-24,Age 20–24,2019-02-01,S,70.51,%,,714
+lfpr_20-24,Age 20–24,2019-08-01,S,68.83,%,,714
+lfpr_20-24,Age 20–24,2020-02-01,S,70.35,%,,714
+lfpr_20-24,Age 20–24,2020-08-01,S,67.08,%,,714
+lfpr_20-24,Age 20–24,2021-02-01,S,67.3,%,,714
+lfpr_20-24,Age 20–24,2021-08-01,S,66.77,%,,714
+lfpr_20-24,Age 20–24,2022-02-01,S,67.98,%,,714
+lfpr_20-24,Age 20–24,2022-08-01,S,68.01,%,,714
+lfpr_20-24,Age 20–24,2023-02-01,S,69.55,%,,714
+lfpr_20-24,Age 20–24,2023-08-01,S,70.94,%,,714
+lfpr_20-24,Age 20–24,2024-02-01,S,72.75,%,,714
+lfpr_20-24,Age 20–24,2024-08-01,S,73.18,%,,714
+lfpr_20-24,Age 20–24,2025-02-01,S,73.11,%,,714
+lfpr_20-24,Age 20–24,2025-08-01,S,73.55,%,,714
+lfpr_25-29,Age 25–29,2018-02-01,S,76.3,%,,714
+lfpr_25-29,Age 25–29,2018-08-01,S,75.3,%,,714
+lfpr_25-29,Age 25–29,2019-02-01,S,76.94,%,,714
+lfpr_25-29,Age 25–29,2019-08-01,S,75.77,%,,714
+lfpr_25-29,Age 25–29,2020-02-01,S,77.41,%,,714
+lfpr_25-29,Age 25–29,2020-08-01,S,74.5,%,,714
+lfpr_25-29,Age 25–29,2021-02-01,S,76.26,%,,714
+lfpr_25-29,Age 25–29,2021-08-01,S,75.48,%,,714
+lfpr_25-29,Age 25–29,2022-02-01,S,76.56,%,,714
+lfpr_25-29,Age 25–29,2022-08-01,S,75.32,%,,714
+lfpr_25-29,Age 25–29,2023-02-01,S,76.46,%,,714
+lfpr_25-29,Age 25–29,2023-08-01,S,76.82,%,,714
+lfpr_25-29,Age 25–29,2024-02-01,S,78.09,%,,714
+lfpr_25-29,Age 25–29,2024-08-01,S,78.36,%,,714
+lfpr_25-29,Age 25–29,2025-02-01,S,78.62,%,,714
+lfpr_25-29,Age 25–29,2025-08-01,S,79.0,%,,714
+lfpr_30-34,Age 30–34,2018-02-01,S,78.37,%,,714
+lfpr_30-34,Age 30–34,2018-08-01,S,76.36,%,,714
+lfpr_30-34,Age 30–34,2019-02-01,S,78.65,%,,714
+lfpr_30-34,Age 30–34,2019-08-01,S,76.58,%,,714
+lfpr_30-34,Age 30–34,2020-02-01,S,78.09,%,,714
+lfpr_30-34,Age 30–34,2020-08-01,S,76.16,%,,714
+lfpr_30-34,Age 30–34,2021-02-01,S,76.6,%,,714
+lfpr_30-34,Age 30–34,2021-08-01,S,77.17,%,,714
+lfpr_30-34,Age 30–34,2022-02-01,S,76.68,%,,714
+lfpr_30-34,Age 30–34,2022-08-01,S,76.92,%,,714
+lfpr_30-34,Age 30–34,2023-02-01,S,77.63,%,,714
+lfpr_30-34,Age 30–34,2023-08-01,S,77.67,%,,714
+lfpr_30-34,Age 30–34,2024-02-01,S,77.59,%,,714
+lfpr_30-34,Age 30–34,2024-08-01,S,78.53,%,,714
+lfpr_30-34,Age 30–34,2025-02-01,S,78.55,%,,714
+lfpr_30-34,Age 30–34,2025-08-01,S,78.89,%,,714
+lfpr_35-39,Age 35–39,2018-02-01,S,81.16,%,,714
+lfpr_35-39,Age 35–39,2018-08-01,S,78.59,%,,714
+lfpr_35-39,Age 35–39,2019-02-01,S,81.3,%,,714
+lfpr_35-39,Age 35–39,2019-08-01,S,78.45,%,,714
+lfpr_35-39,Age 35–39,2020-02-01,S,80.66,%,,714
+lfpr_35-39,Age 35–39,2020-08-01,S,78.15,%,,714
+lfpr_35-39,Age 35–39,2021-02-01,S,79.2,%,,714
+lfpr_35-39,Age 35–39,2021-08-01,S,79.38,%,,714
+lfpr_35-39,Age 35–39,2022-02-01,S,79.23,%,,714
+lfpr_35-39,Age 35–39,2022-08-01,S,79.12,%,,714
+lfpr_35-39,Age 35–39,2023-02-01,S,80.26,%,,714
+lfpr_35-39,Age 35–39,2023-08-01,S,79.49,%,,714
+lfpr_35-39,Age 35–39,2024-02-01,S,80.68,%,,714
+lfpr_35-39,Age 35–39,2024-08-01,S,80.48,%,,714
+lfpr_35-39,Age 35–39,2025-02-01,S,80.88,%,,714
+lfpr_35-39,Age 35–39,2025-08-01,S,80.85,%,,714
+lfpr_40-44,Age 40–44,2018-02-01,S,83.29,%,,714
+lfpr_40-44,Age 40–44,2018-08-01,S,80.6,%,,714
+lfpr_40-44,Age 40–44,2019-02-01,S,82.5,%,,714
+lfpr_40-44,Age 40–44,2019-08-01,S,80.49,%,,714
+lfpr_40-44,Age 40–44,2020-02-01,S,82.09,%,,714
+lfpr_40-44,Age 40–44,2020-08-01,S,80.47,%,,714
+lfpr_40-44,Age 40–44,2021-02-01,S,81.77,%,,714
+lfpr_40-44,Age 40–44,2021-08-01,S,81.73,%,,714
+lfpr_40-44,Age 40–44,2022-02-01,S,81.69,%,,714
+lfpr_40-44,Age 40–44,2022-08-01,S,81.39,%,,714
+lfpr_40-44,Age 40–44,2023-02-01,S,81.73,%,,714
+lfpr_40-44,Age 40–44,2023-08-01,S,81.23,%,,714
+lfpr_40-44,Age 40–44,2024-02-01,S,81.6,%,,714
+lfpr_40-44,Age 40–44,2024-08-01,S,82.26,%,,714
+lfpr_40-44,Age 40–44,2025-02-01,S,82.91,%,,714
+lfpr_40-44,Age 40–44,2025-08-01,S,81.98,%,,714
+lfpr_45-49,Age 45–49,2018-02-01,S,82.72,%,,714
+lfpr_45-49,Age 45–49,2018-08-01,S,81.08,%,,714
+lfpr_45-49,Age 45–49,2019-02-01,S,83.15,%,,714
+lfpr_45-49,Age 45–49,2019-08-01,S,80.94,%,,714
+lfpr_45-49,Age 45–49,2020-02-01,S,82.67,%,,714
+lfpr_45-49,Age 45–49,2020-08-01,S,80.76,%,,714
+lfpr_45-49,Age 45–49,2021-02-01,S,81.49,%,,714
+lfpr_45-49,Age 45–49,2021-08-01,S,81.96,%,,714
+lfpr_45-49,Age 45–49,2022-02-01,S,81.97,%,,714
+lfpr_45-49,Age 45–49,2022-08-01,S,81.93,%,,714
+lfpr_45-49,Age 45–49,2023-02-01,S,82.32,%,,714
+lfpr_45-49,Age 45–49,2023-08-01,S,81.88,%,,714
+lfpr_45-49,Age 45–49,2024-02-01,S,82.32,%,,714
+lfpr_45-49,Age 45–49,2024-08-01,S,83.14,%,,714
+lfpr_45-49,Age 45–49,2025-02-01,S,84.16,%,,714
+lfpr_45-49,Age 45–49,2025-08-01,S,83.02,%,,714
+lfpr_50-54,Age 50–54,2018-02-01,S,80.68,%,,714
+lfpr_50-54,Age 50–54,2018-08-01,S,78.53,%,,714
+lfpr_50-54,Age 50–54,2019-02-01,S,81.02,%,,714
+lfpr_50-54,Age 50–54,2019-08-01,S,79.0,%,,714
+lfpr_50-54,Age 50–54,2020-02-01,S,81.47,%,,714
+lfpr_50-54,Age 50–54,2020-08-01,S,79.62,%,,714
+lfpr_50-54,Age 50–54,2021-02-01,S,80.12,%,,714
+lfpr_50-54,Age 50–54,2021-08-01,S,79.58,%,,714
+lfpr_50-54,Age 50–54,2022-02-01,S,80.96,%,,714
+lfpr_50-54,Age 50–54,2022-08-01,S,81.15,%,,714
+lfpr_50-54,Age 50–54,2023-02-01,S,80.89,%,,714
+lfpr_50-54,Age 50–54,2023-08-01,S,80.56,%,,714
+lfpr_50-54,Age 50–54,2024-02-01,S,80.68,%,,714
+lfpr_50-54,Age 50–54,2024-08-01,S,81.54,%,,714
+lfpr_50-54,Age 50–54,2025-02-01,S,81.95,%,,714
+lfpr_50-54,Age 50–54,2025-08-01,S,81.89,%,,714
+lfpr_55-59,Age 55–59,2018-02-01,S,74.22,%,,714
+lfpr_55-59,Age 55–59,2018-08-01,S,72.89,%,,714
+lfpr_55-59,Age 55–59,2019-02-01,S,75.8,%,,714
+lfpr_55-59,Age 55–59,2019-08-01,S,73.39,%,,714
+lfpr_55-59,Age 55–59,2020-02-01,S,76.51,%,,714
+lfpr_55-59,Age 55–59,2020-08-01,S,74.42,%,,714
+lfpr_55-59,Age 55–59,2021-02-01,S,74.24,%,,714
+lfpr_55-59,Age 55–59,2021-08-01,S,73.67,%,,714
+lfpr_55-59,Age 55–59,2022-02-01,S,76.52,%,,714
+lfpr_55-59,Age 55–59,2022-08-01,S,75.41,%,,714
+lfpr_55-59,Age 55–59,2023-02-01,S,75.82,%,,714
+lfpr_55-59,Age 55–59,2023-08-01,S,77.04,%,,714
+lfpr_55-59,Age 55–59,2024-02-01,S,75.82,%,,714
+lfpr_55-59,Age 55–59,2024-08-01,S,77.46,%,,714
+lfpr_55-59,Age 55–59,2025-02-01,S,78.31,%,,714
+lfpr_55-59,Age 55–59,2025-08-01,S,77.17,%,,714
+lfpr_60+,Age 60+,2018-02-01,S,51.31,%,,714
+lfpr_60+,Age 60+,2018-08-01,S,50.05,%,,714
+lfpr_60+,Age 60+,2019-02-01,S,52.45,%,,714
+lfpr_60+,Age 60+,2019-08-01,S,49.56,%,,714
+lfpr_60+,Age 60+,2020-02-01,S,52.21,%,,714
+lfpr_60+,Age 60+,2020-08-01,S,51.92,%,,714
+lfpr_60+,Age 60+,2021-02-01,S,51.08,%,,714
+lfpr_60+,Age 60+,2021-08-01,S,50.84,%,,714
+lfpr_60+,Age 60+,2022-02-01,S,55.73,%,,714
+lfpr_60+,Age 60+,2022-08-01,S,54.09,%,,714
+lfpr_60+,Age 60+,2023-02-01,S,55.68,%,,714
+lfpr_60+,Age 60+,2023-08-01,S,54.63,%,,714
+lfpr_60+,Age 60+,2024-02-01,S,55.56,%,,714
+lfpr_60+,Age 60+,2024-08-01,S,56.16,%,,714
+lfpr_60+,Age 60+,2025-02-01,S,56.15,%,,714
+lfpr_60+,Age 60+,2025-08-01,S,55.15,%,,714
+lfpr_men,Men,2018-08-01,A,82.8,%,,2200
+lfpr_men,Men,2019-08-01,A,83.25,%,,2200
+lfpr_men,Men,2020-08-01,A,82.41,%,,2200
+lfpr_men,Men,2021-08-01,A,82.27,%,,2200
+lfpr_men,Men,2022-08-01,A,83.87,%,,2200
+lfpr_men,Men,2023-08-01,A,84.26,%,,2200
+lfpr_men,Men,2024-08-01,A,84.66,%,,2200
+lfpr_men,Men,2025-08-01,A,84.4,%,,2200
+lfpr_women,Women,2018-08-01,A,51.8,%,,2200
+lfpr_women,Women,2019-08-01,A,51.81,%,,2200
+lfpr_women,Women,2020-08-01,A,53.13,%,,2200
+lfpr_women,Women,2021-08-01,A,53.34,%,,2200
+lfpr_women,Women,2022-08-01,A,53.41,%,,2200
+lfpr_women,Women,2023-08-01,A,54.52,%,,2200
+lfpr_women,Women,2024-08-01,A,56.42,%,,2200
+lfpr_women,Women,2025-08-01,A,56.63,%,,2200
+prod,Productivity,2011-01-01,A,6.95,%,,1161
+prod,Productivity,2012-01-01,A,1.23,%,,1161
+prod,Productivity,2013-01-01,A,5.32,%,,1161
+prod,Productivity,2014-01-01,A,3.3,%,,1161
+prod,Productivity,2015-01-01,A,4.7,%,,1161
+prod,Productivity,2016-01-01,A,1.85,%,,1161
+prod,Productivity,2017-01-01,A,2.8,%,,1161
+prod,Productivity,2018-01-01,A,0.79,%,,1161
+prod,Productivity,2019-01-01,A,3.0,%,,1161
+prod,Productivity,2020-01-01,A,-1.84,%,,1161
+prod,Productivity,2021-01-01,A,1.65,%,,1161
+prod,Productivity,2022-01-01,A,2.0,%,,1161
+prod,Productivity,2023-01-01,A,1.63,%,,1161
+prod,Productivity,2024-01-01,A,1.55,%,,1161
+prod,Productivity,2025-01-01,A,3.75,%,,1161
+under_rural,Rural,2015-08-01,A,11.7,%,,1182
+under_rural,Rural,2016-08-01,A,10.28,%,,1182
+under_rural,Rural,2017-08-01,A,10.52,%,,1182
+under_rural,Rural,2018-08-01,A,9.27,%,,1182
+under_rural,Rural,2019-08-01,A,8.86,%,,1182
+under_rural,Rural,2020-08-01,A,12.35,%,,1182
+under_rural,Rural,2021-08-01,A,10.29,%,,1182
+under_rural,Rural,2022-08-01,A,8.25,%,,1182
+under_rural,Rural,2023-08-01,A,8.44,%,,1182
+under_rural,Rural,2024-08-01,A,10.6,%,,1182
+under_rural,Rural,2025-08-01,A,10.22,%,,1182
+under_total,Total,2018-08-01,A,6.61,%,,1182
+under_total,Total,2019-08-01,A,6.42,%,,1182
+under_total,Total,2020-08-01,A,10.19,%,,1182
+under_total,Total,2021-08-01,A,8.71,%,,1182
+under_total,Total,2022-08-01,A,6.32,%,,1182
+under_total,Total,2023-08-01,A,6.68,%,,1182
+under_total,Total,2024-08-01,A,7.99,%,,1182
+under_total,Total,2025-08-01,A,7.91,%,,1182
+under_urban,Urban,2015-08-01,A,5.47,%,,1182
+under_urban,Urban,2016-08-01,A,5.08,%,,1182
+under_urban,Urban,2017-08-01,A,4.91,%,,1182
+under_urban,Urban,2018-08-01,A,4.29,%,,1182
+under_urban,Urban,2019-08-01,A,4.37,%,,1182
+under_urban,Urban,2020-08-01,A,8.36,%,,1182
+under_urban,Urban,2021-08-01,A,7.41,%,,1182
+under_urban,Urban,2022-08-01,A,4.75,%,,1182
+under_urban,Urban,2023-08-01,A,5.32,%,,1182
+under_urban,Urban,2024-08-01,A,6.09,%,,1182
+under_urban,Urban,2025-08-01,A,6.37,%,,1182
+ur,Unemployment rate,1986-08-01,S,2.7,%,,543/1953/2560
+ur,Unemployment rate,1987-08-01,S,2.62,%,,543/1953/2560
+ur,Unemployment rate,1988-08-01,S,2.85,%,,543/1953/2560
+ur,Unemployment rate,1989-08-01,S,2.81,%,,543/1953/2560
+ur,Unemployment rate,1990-08-01,S,2.55,%,,543/1953/2560
+ur,Unemployment rate,1991-08-01,S,2.62,%,,543/1953/2560
+ur,Unemployment rate,1992-08-01,S,2.74,%,,543/1953/2560
+ur,Unemployment rate,1993-08-01,S,2.79,%,,543/1953/2560
+ur,Unemployment rate,1994-08-01,S,4.36,%,,543/1953/2560
+ur,Unemployment rate,1996-08-01,S,4.87,%,,543/1953/2560
+ur,Unemployment rate,1997-08-01,S,4.69,%,,543/1953/2560
+ur,Unemployment rate,1998-08-01,S,5.46,%,,543/1953/2560
+ur,Unemployment rate,1999-08-01,S,6.36,%,,543/1953/2560
+ur,Unemployment rate,2000-08-01,S,6.08,%,,543/1953/2560
+ur,Unemployment rate,2001-08-01,S,8.1,%,,543/1953/2560
+ur,Unemployment rate,2002-08-01,S,9.06,%,,543/1953/2560
+ur,Unemployment rate,2003-08-01,S,9.67,%,,543/1953/2560
+ur,Unemployment rate,2004-08-01,S,9.86,%,,543/1953/2560
+ur,Unemployment rate,2005-02-01,S,10.26,%,,543/1953/2560
+ur,Unemployment rate,2005-08-01,S,11.24,%,,543/1953/2560
+ur,Unemployment rate,2006-02-01,S,10.45,%,,543/1953/2560
+ur,Unemployment rate,2006-08-01,S,10.28,%,,543/1953/2560
+ur,Unemployment rate,2007-02-01,S,9.75,%,,543/1953/2560
+ur,Unemployment rate,2007-08-01,S,9.11,%,,543/1953/2560
+ur,Unemployment rate,2008-02-01,S,8.46,%,,543/1953/2560
+ur,Unemployment rate,2008-08-01,S,8.39,%,,543/1953/2560
+ur,Unemployment rate,2009-02-01,S,8.14,%,,543/1953/2560
+ur,Unemployment rate,2009-08-01,S,7.87,%,,543/1953/2560
+ur,Unemployment rate,2010-02-01,S,7.41,%,,543/1953/2560
+ur,Unemployment rate,2010-08-01,S,7.14,%,,543/1953/2560
+ur,Unemployment rate,2011-02-01,S,6.96,%,,543/1953/2560
+ur,Unemployment rate,2011-08-01,S,7.48,%,,543/1953/2560
+ur,Unemployment rate,2012-02-01,S,6.37,%,,543/1953/2560
+ur,Unemployment rate,2012-08-01,S,6.13,%,,543/1953/2560
+ur,Unemployment rate,2013-02-01,S,5.88,%,,543/1953/2560
+ur,Unemployment rate,2013-08-01,S,6.17,%,,543/1953/2560
+ur,Unemployment rate,2014-02-01,S,5.7,%,,543/1953/2560
+ur,Unemployment rate,2014-08-01,S,5.94,%,,543/1953/2560
+ur,Unemployment rate,2015-02-01,S,5.81,%,,543/1953/2560
+ur,Unemployment rate,2015-08-01,S,6.18,%,,543/1953/2560
+ur,Unemployment rate,2016-02-01,S,5.5,%,,543/1953/2560
+ur,Unemployment rate,2016-08-01,S,5.61,%,,543/1953/2560
+ur,Unemployment rate,2017-02-01,S,5.33,%,,543/1953/2560
+ur,Unemployment rate,2017-08-01,S,5.5,%,,543/1953/2560
+ur,Unemployment rate,2018-02-01,S,5.1,%,,543/1953/2560
+ur,Unemployment rate,2018-08-01,S,5.3,%,,543/1953/2560
+ur,Unemployment rate,2019-02-01,S,4.98,%,,543/1953/2560
+ur,Unemployment rate,2019-08-01,S,5.23,%,,543/1953/2560
+ur,Unemployment rate,2020-02-01,S,4.94,%,,543/1953/2560
+ur,Unemployment rate,2020-08-01,S,7.07,%,,543/1953/2560
+ur,Unemployment rate,2021-02-01,S,6.26,%,,543/1953/2560
+ur,Unemployment rate,2021-08-01,S,6.49,%,,543/1953/2560
+ur,Unemployment rate,2022-02-01,S,5.83,%,,543/1953/2560
+ur,Unemployment rate,2022-08-01,S,5.86,%,,543/1953/2560
+ur,Unemployment rate,2023-02-01,S,5.45,%,,543/1953/2560
+ur,Unemployment rate,2023-08-01,S,5.32,%,,543/1953/2560
+ur,Unemployment rate,2024-02-01,S,4.82,%,,543/1953/2560
+ur,Unemployment rate,2024-08-01,S,4.91,%,,543/1953/2560
+ur,Unemployment rate,2025-02-01,S,4.76,%,,543/1953/2560
+ur,Unemployment rate,2025-08-01,S,4.85,%,,543/1953/2560
+ur,Unemployment rate,2025-11-01,S,4.74,%,,543/1953/2560
+ur,Unemployment rate,2026-02-01,S,4.68,%,,543/1953/2560
+ur,Unemployment rate,2026-05-01,S,4.65,%,,543/1953/2560
+ur,Unemployment rate,2026-08-01,S,4.75,%,,543/1953/2560
+ur_15-19,Age 15–19,2015-08-01,A,17.71,%,,1180
+ur_15-19,Age 15–19,2016-08-01,A,28.09,%,,1180
+ur_15-19,Age 15–19,2017-08-01,A,27.54,%,,1180
+ur_15-19,Age 15–19,2018-08-01,A,26.93,%,,1180
+ur_15-19,Age 15–19,2019-08-01,A,26.12,%,,1180
+ur_15-19,Age 15–19,2020-08-01,A,24.34,%,,1180
+ur_15-19,Age 15–19,2021-08-01,A,23.91,%,,1180
+ur_15-19,Age 15–19,2022-08-01,A,29.08,%,,1180
+ur_15-19,Age 15–19,2023-08-01,A,25.77,%,,1180
+ur_15-19,Age 15–19,2024-08-01,A,22.34,%,,1180
+ur_15-19,Age 15–19,2025-08-01,A,23.34,%,,1180
+ur_20-24,Age 20–24,2015-08-01,A,12.86,%,,1180
+ur_20-24,Age 20–24,2016-08-01,A,15.8,%,,1180
+ur_20-24,Age 20–24,2017-08-01,A,16.62,%,,1180
+ur_20-24,Age 20–24,2018-08-01,A,16.79,%,,1180
+ur_20-24,Age 20–24,2019-08-01,A,15.64,%,,1180
+ur_20-24,Age 20–24,2020-08-01,A,18.71,%,,1180
+ur_20-24,Age 20–24,2021-08-01,A,17.73,%,,1180
+ur_20-24,Age 20–24,2022-08-01,A,17.02,%,,1180
+ur_20-24,Age 20–24,2023-08-01,A,16.85,%,,1180
+ur_20-24,Age 20–24,2024-08-01,A,15.34,%,,1180
+ur_20-24,Age 20–24,2025-08-01,A,14.35,%,,1180
+ur_25-29,Age 25–29,2015-08-01,A,10.65,%,,1180
+ur_25-29,Age 25–29,2016-08-01,A,7.08,%,,1180
+ur_25-29,Age 25–29,2017-08-01,A,6.76,%,,1180
+ur_25-29,Age 25–29,2018-08-01,A,6.97,%,,1180
+ur_25-29,Age 25–29,2019-08-01,A,7.19,%,,1180
+ur_25-29,Age 25–29,2020-08-01,A,9.77,%,,1180
+ur_25-29,Age 25–29,2021-08-01,A,9.26,%,,1180
+ur_25-29,Age 25–29,2022-08-01,A,7.13,%,,1180
+ur_25-29,Age 25–29,2023-08-01,A,7.48,%,,1180
+ur_25-29,Age 25–29,2024-08-01,A,7.14,%,,1180
+ur_25-29,Age 25–29,2025-08-01,A,6.67,%,,1180
+ur_30-34,Age 30–34,2015-08-01,A,8.86,%,,1180
+ur_30-34,Age 30–34,2016-08-01,A,3.63,%,,1180
+ur_30-34,Age 30–34,2017-08-01,A,3.4,%,,1180
+ur_30-34,Age 30–34,2018-08-01,A,3.44,%,,1180
+ur_30-34,Age 30–34,2019-08-01,A,3.52,%,,1180
+ur_30-34,Age 30–34,2020-08-01,A,5.75,%,,1180
+ur_30-34,Age 30–34,2021-08-01,A,5.43,%,,1180
+ur_30-34,Age 30–34,2022-08-01,A,3.7,%,,1180
+ur_30-34,Age 30–34,2023-08-01,A,3.55,%,,1180
+ur_30-34,Age 30–34,2024-08-01,A,3.37,%,,1180
+ur_30-34,Age 30–34,2025-08-01,A,3.47,%,,1180
+ur_35-39,Age 35–39,2015-08-01,A,7.86,%,,1180
+ur_35-39,Age 35–39,2016-08-01,A,2.21,%,,1180
+ur_35-39,Age 35–39,2017-08-01,A,2.45,%,,1180
+ur_35-39,Age 35–39,2018-08-01,A,2.48,%,,1180
+ur_35-39,Age 35–39,2019-08-01,A,2.25,%,,1180
+ur_35-39,Age 35–39,2020-08-01,A,4.32,%,,1180
+ur_35-39,Age 35–39,2021-08-01,A,4.02,%,,1180
+ur_35-39,Age 35–39,2022-08-01,A,2.65,%,,1180
+ur_35-39,Age 35–39,2023-08-01,A,2.54,%,,1180
+ur_35-39,Age 35–39,2024-08-01,A,2.25,%,,1180
+ur_35-39,Age 35–39,2025-08-01,A,2.35,%,,1180
+ur_40-44,Age 40–44,2015-08-01,A,7.59,%,,1180
+ur_40-44,Age 40–44,2016-08-01,A,2.05,%,,1180
+ur_40-44,Age 40–44,2017-08-01,A,1.86,%,,1180
+ur_40-44,Age 40–44,2018-08-01,A,1.8,%,,1180
+ur_40-44,Age 40–44,2019-08-01,A,2.06,%,,1180
+ur_40-44,Age 40–44,2020-08-01,A,3.92,%,,1180
+ur_40-44,Age 40–44,2021-08-01,A,3.42,%,,1180
+ur_40-44,Age 40–44,2022-08-01,A,2.43,%,,1180
+ur_40-44,Age 40–44,2023-08-01,A,1.82,%,,1180
+ur_40-44,Age 40–44,2024-08-01,A,1.9,%,,1180
+ur_40-44,Age 40–44,2025-08-01,A,1.86,%,,1180
+ur_45-49,Age 45–49,2015-08-01,A,6.97,%,,1180
+ur_45-49,Age 45–49,2016-08-01,A,1.35,%,,1180
+ur_45-49,Age 45–49,2017-08-01,A,1.51,%,,1180
+ur_45-49,Age 45–49,2018-08-01,A,1.58,%,,1180
+ur_45-49,Age 45–49,2019-08-01,A,1.81,%,,1180
+ur_45-49,Age 45–49,2020-08-01,A,3.54,%,,1180
+ur_45-49,Age 45–49,2021-08-01,A,3.3,%,,1180
+ur_45-49,Age 45–49,2022-08-01,A,2.33,%,,1180
+ur_45-49,Age 45–49,2023-08-01,A,1.8,%,,1180
+ur_45-49,Age 45–49,2024-08-01,A,1.71,%,,1180
+ur_45-49,Age 45–49,2025-08-01,A,1.96,%,,1180
+ur_50-54,Age 50–54,2015-08-01,A,5.93,%,,1180
+ur_50-54,Age 50–54,2016-08-01,A,1.66,%,,1180
+ur_50-54,Age 50–54,2017-08-01,A,1.54,%,,1180
+ur_50-54,Age 50–54,2018-08-01,A,1.39,%,,1180
+ur_50-54,Age 50–54,2019-08-01,A,1.65,%,,1180
+ur_50-54,Age 50–54,2020-08-01,A,3.61,%,,1180
+ur_50-54,Age 50–54,2021-08-01,A,2.18,%,,1180
+ur_50-54,Age 50–54,2022-08-01,A,2.38,%,,1180
+ur_50-54,Age 50–54,2023-08-01,A,1.79,%,,1180
+ur_50-54,Age 50–54,2024-08-01,A,1.75,%,,1180
+ur_50-54,Age 50–54,2025-08-01,A,1.74,%,,1180
+ur_55-59,Age 55–59,2015-08-01,A,6.05,%,,1180
+ur_55-59,Age 55–59,2016-08-01,A,1.55,%,,1180
+ur_55-59,Age 55–59,2017-08-01,A,1.73,%,,1180
+ur_55-59,Age 55–59,2018-08-01,A,1.25,%,,1180
+ur_55-59,Age 55–59,2019-08-01,A,1.3,%,,1180
+ur_55-59,Age 55–59,2020-08-01,A,3.21,%,,1180
+ur_55-59,Age 55–59,2021-08-01,A,1.98,%,,1180
+ur_55-59,Age 55–59,2022-08-01,A,2.37,%,,1180
+ur_55-59,Age 55–59,2023-08-01,A,1.52,%,,1180
+ur_55-59,Age 55–59,2024-08-01,A,1.59,%,,1180
+ur_55-59,Age 55–59,2025-08-01,A,1.73,%,,1180
+ur_60+,Age 60+,2015-08-01,A,4.74,%,,1180
+ur_60+,Age 60+,2016-08-01,A,1.51,%,,1180
+ur_60+,Age 60+,2017-08-01,A,1.52,%,,1180
+ur_60+,Age 60+,2018-08-01,A,0.61,%,,1180
+ur_60+,Age 60+,2019-08-01,A,0.68,%,,1180
+ur_60+,Age 60+,2020-08-01,A,1.7,%,,1180
+ur_60+,Age 60+,2021-08-01,A,2.73,%,,1180
+ur_60+,Age 60+,2022-08-01,A,2.85,%,,1180
+ur_60+,Age 60+,2023-08-01,A,1.28,%,,1180
+ur_60+,Age 60+,2024-08-01,A,1.49,%,,1180
+ur_60+,Age 60+,2025-08-01,A,1.71,%,,1180
+ur_rural,Rural,2015-08-01,A,4.93,%,,1178
+ur_rural,Rural,2016-08-01,A,4.51,%,,1178
+ur_rural,Rural,2017-08-01,A,4.01,%,,1178
+ur_rural,Rural,2018-08-01,A,3.97,%,,1178
+ur_rural,Rural,2019-08-01,A,3.92,%,,1178
+ur_rural,Rural,2020-08-01,A,4.71,%,,1178
+ur_rural,Rural,2021-08-01,A,4.17,%,,1178
+ur_rural,Rural,2022-08-01,A,3.43,%,,1178
+ur_rural,Rural,2023-08-01,A,3.88,%,,1178
+ur_rural,Rural,2024-08-01,A,3.67,%,,1178
+ur_rural,Rural,2025-08-01,A,3.47,%,,1178
+ur_total_a,Total,2018-08-01,A,5.3,%,,1178
+ur_total_a,Total,2019-08-01,A,5.23,%,,1178
+ur_total_a,Total,2020-08-01,A,7.07,%,,1178
+ur_total_a,Total,2021-08-01,A,6.49,%,,1178
+ur_total_a,Total,2022-08-01,A,5.86,%,,1178
+ur_total_a,Total,2023-08-01,A,5.32,%,,1178
+ur_total_a,Total,2024-08-01,A,4.91,%,,1178
+ur_total_a,Total,2025-08-01,A,4.85,%,,1178
+ur_urban,Urban,2015-08-01,A,7.31,%,,1178
+ur_urban,Urban,2016-08-01,A,6.6,%,,1178
+ur_urban,Urban,2017-08-01,A,6.79,%,,1178
+ur_urban,Urban,2018-08-01,A,6.44,%,,1178
+ur_urban,Urban,2019-08-01,A,6.29,%,,1178
+ur_urban,Urban,2020-08-01,A,8.98,%,,1178
+ur_urban,Urban,2021-08-01,A,8.32,%,,1178
+ur_urban,Urban,2022-08-01,A,7.74,%,,1178
+ur_urban,Urban,2023-08-01,A,6.4,%,,1178
+ur_urban,Urban,2024-08-01,A,5.79,%,,1178
+ur_urban,Urban,2025-08-01,A,5.75,%,,1178
