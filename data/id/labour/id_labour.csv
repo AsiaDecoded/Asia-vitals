@@ -43,6 +43,7 @@ emp_A,A,2021-02-01,S,38777.6,thousand,,2479
 emp_A,A,2021-08-01,S,37130.676,thousand,,2479
 emp_A,A,2022-02-01,S,40635.997,thousand,,2479
 emp_A,A,2022-08-01,S,38703.996,thousand,,2479
+emp_A,A,2023-02-01,S,40694.572,thousand,,2479
 emp_A,A,2023-08-01,S,39451.238,thousand,,2479
 emp_A,A,2024-02-01,S,40720.959,thousand,,2479
 emp_A,A,2024-08-01,S,40757.151,thousand,,2479
@@ -58,6 +59,7 @@ emp_B,B,2021-02-01,S,1348.217,thousand,,2479
 emp_B,B,2021-08-01,S,1443.422,thousand,,2479
 emp_B,B,2022-02-01,S,1587.978,thousand,,2479
 emp_B,B,2022-08-01,S,1530.157,thousand,,2479
+emp_B,B,2023-02-01,S,1696.911,thousand,,2479
 emp_B,B,2023-08-01,S,1662.488,thousand,,2479
 emp_B,B,2024-02-01,S,1702.556,thousand,,2479
 emp_B,B,2024-08-01,S,1733.523,thousand,,2479
@@ -73,6 +75,7 @@ emp_C,C,2021-02-01,S,17823.568,thousand,,2479
 emp_C,C,2021-08-01,S,18694.463,thousand,,2479
 emp_C,C,2022-02-01,S,18671.926,thousand,,2479
 emp_C,C,2022-08-01,S,19172.397,thousand,,2479
+emp_C,C,2023-02-01,S,18829.997,thousand,,2479
 emp_C,C,2023-08-01,S,19343.332,thousand,,2479
 emp_C,C,2024-02-01,S,18880.391,thousand,,2479
 emp_C,C,2024-08-01,S,20010.758,thousand,,2479
@@ -88,6 +91,7 @@ emp_D,D,2021-02-01,S,274.622,thousand,,2479
 emp_D,D,2021-08-01,S,284.518,thousand,,2479
 emp_D,D,2022-02-01,S,309.484,thousand,,2479
 emp_D,D,2022-08-01,S,311.124,thousand,,2479
+emp_D,D,2023-02-01,S,357.148,thousand,,2479
 emp_D,D,2023-08-01,S,322.629,thousand,,2479
 emp_D,D,2024-02-01,S,360.997,thousand,,2479
 emp_D,D,2024-08-01,S,355.28,thousand,,2479
@@ -103,6 +107,7 @@ emp_E,E,2021-02-01,S,498.535,thousand,,2479
 emp_E,E,2021-08-01,S,562.726,thousand,,2479
 emp_E,E,2022-02-01,S,534.247,thousand,,2479
 emp_E,E,2022-08-01,S,511.15,thousand,,2479
+emp_E,E,2023-02-01,S,568.604,thousand,,2479
 emp_E,E,2023-08-01,S,493.076,thousand,,2479
 emp_E,E,2024-02-01,S,575.441,thousand,,2479
 emp_E,E,2024-08-01,S,556.713,thousand,,2479
@@ -118,6 +123,7 @@ emp_F,F,2021-02-01,S,7929.651,thousand,,2479
 emp_F,F,2021-08-01,S,8293.769,thousand,,2479
 emp_F,F,2022-02-01,S,8188.425,thousand,,2479
 emp_F,F,2022-08-01,S,8481.349,thousand,,2479
+emp_F,F,2023-02-01,S,8605.748,thousand,,2479
 emp_F,F,2023-08-01,S,9251.821,thousand,,2479
 emp_F,F,2024-02-01,S,8645.266,thousand,,2479
 emp_F,F,2024-08-01,S,9470.763,thousand,,2479
@@ -133,6 +139,7 @@ emp_G,G,2021-02-01,S,25161.613,thousand,,2479
 emp_G,G,2021-08-01,S,25736.11,thousand,,2479
 emp_G,G,2022-02-01,S,25800.553,thousand,,2479
 emp_G,G,2022-08-01,S,26193.89,thousand,,2479
+emp_G,G,2023-02-01,S,26238.814,thousand,,1971
 emp_G,G,2023-08-01,S,26552.658,thousand,,2479
 emp_G,G,2024-02-01,S,27085.695,thousand,,2479
 emp_G,G,2024-08-01,S,27328.692,thousand,,2479
@@ -148,6 +155,7 @@ emp_H,H,2021-02-01,S,5307.649,thousand,,2479
 emp_H,H,2021-08-01,S,5443.654,thousand,,2479
 emp_H,H,2022-02-01,S,5710.51,thousand,,2479
 emp_H,H,2022-08-01,S,5805.308,thousand,,2479
+emp_H,H,2023-02-01,S,5835.171,thousand,,2479
 emp_H,H,2023-08-01,S,6147.477,thousand,,2479
 emp_H,H,2024-02-01,S,5900.351,thousand,,2479
 emp_H,H,2024-08-01,S,6199.637,thousand,,2479
@@ -163,6 +171,7 @@ emp_I,I,2021-02-01,S,9167.542,thousand,,2479
 emp_I,I,2021-08-01,S,9180.34,thousand,,2479
 emp_I,I,2022-02-01,S,9635.433,thousand,,2479
 emp_I,I,2022-08-01,S,9607.709,thousand,,2479
+emp_I,I,2023-02-01,S,10146.818,thousand,,2479
 emp_I,I,2023-08-01,S,10785.255,thousand,,2479
 emp_I,I,2024-02-01,S,11108.827,thousand,,2479
 emp_I,I,2024-08-01,S,11270.801,thousand,,2479
@@ -178,6 +187,7 @@ emp_J,J,2021-02-01,S,1083.471,thousand,,2479
 emp_J,J,2021-08-01,S,998.199,thousand,,2479
 emp_J,J,2022-02-01,S,1097.558,thousand,,2479
 emp_J,J,2022-08-01,S,1009.091,thousand,,2479
+emp_J,J,2023-02-01,S,1192.482,thousand,,2479
 emp_J,J,2023-08-01,S,989.872,thousand,,2479
 emp_J,J,2024-02-01,S,1230.78,thousand,,2479
 emp_J,J,2024-08-01,S,1026.529,thousand,,2479
@@ -193,6 +203,7 @@ emp_K,K,2021-02-01,S,1513.576,thousand,,2479
 emp_K,K,2021-08-01,S,1597.805,thousand,,2479
 emp_K,K,2022-02-01,S,1512.007,thousand,,2479
 emp_K,K,2022-08-01,S,1626.46,thousand,,2479
+emp_K,K,2023-02-01,S,1600.153,thousand,,2479
 emp_K,K,2023-08-01,S,1637.167,thousand,,2479
 emp_K,K,2024-02-01,S,1638.487,thousand,,2479
 emp_K,K,2024-08-01,S,1711.261,thousand,,2479
@@ -208,6 +219,7 @@ emp_L,L,2021-02-01,S,471.378,thousand,,2479
 emp_L,L,2021-08-01,S,355.955,thousand,,2479
 emp_L,L,2022-02-01,S,450.519,thousand,,2479
 emp_L,L,2022-08-01,S,450.007,thousand,,2479
+emp_L,L,2023-02-01,S,477.275,thousand,,2479
 emp_L,L,2023-08-01,S,481.752,thousand,,2479
 emp_L,L,2024-02-01,S,479.902,thousand,,2479
 emp_L,L,2024-08-01,S,559.307,thousand,,2479
@@ -223,6 +235,7 @@ emp_MN,MN,2021-02-01,S,1891.659,thousand,,2479
 emp_MN,MN,2021-08-01,S,2017.071,thousand,,2479
 emp_MN,MN,2022-02-01,S,1940.203,thousand,,2479
 emp_MN,MN,2022-08-01,S,2237.712,thousand,,2479
+emp_MN,MN,2023-02-01,S,2057.271,thousand,,2479
 emp_MN,MN,2023-08-01,S,2331.434,thousand,,2479
 emp_MN,MN,2024-02-01,S,2214.743,thousand,,2479
 emp_MN,MN,2024-08-01,S,2445.403,thousand,,2479
@@ -238,6 +251,7 @@ emp_O,O,2021-02-01,S,4657.639,thousand,,2479
 emp_O,O,2021-08-01,S,4848.98,thousand,,2479
 emp_O,O,2022-02-01,S,4633.405,thousand,,2479
 emp_O,O,2022-08-01,S,4875.999,thousand,,2479
+emp_O,O,2023-02-01,S,4715.229,thousand,,2479
 emp_O,O,2023-08-01,S,4880.331,thousand,,2479
 emp_O,O,2024-02-01,S,5465.768,thousand,,2479
 emp_O,O,2024-08-01,S,5093.43,thousand,,2479
@@ -253,6 +267,7 @@ emp_P,P,2021-02-01,S,6493.179,thousand,,2479
 emp_P,P,2021-08-01,S,6491.628,thousand,,2479
 emp_P,P,2022-02-01,S,6626.638,thousand,,2479
 emp_P,P,2022-08-01,S,6512.249,thousand,,2479
+emp_P,P,2023-02-01,S,6736.078,thousand,,1971
 emp_P,P,2023-08-01,S,6921.209,thousand,,2479
 emp_P,P,2024-02-01,S,7259.205,thousand,,2479
 emp_P,P,2024-08-01,S,7158.071,thousand,,2479
@@ -268,6 +283,7 @@ emp_Q,Q,2021-02-01,S,2307.668,thousand,,2479
 emp_Q,Q,2021-08-01,S,2197.328,thousand,,2479
 emp_Q,Q,2022-02-01,S,2384.745,thousand,,2479
 emp_Q,Q,2022-08-01,S,2234.153,thousand,,2479
+emp_Q,Q,2023-02-01,S,2476.565,thousand,,2479
 emp_Q,Q,2023-08-01,S,2210.722,thousand,,2479
 emp_Q,Q,2024-02-01,S,2497.559,thousand,,2479
 emp_Q,Q,2024-08-01,S,2374.984,thousand,,2479
@@ -283,6 +299,7 @@ emp_RSTU,RSTU,2021-02-01,S,6356.738,thousand,,2479
 emp_RSTU,RSTU,2021-08-01,S,5773.879,thousand,,2479
 emp_RSTU,RSTU,2022-02-01,S,5892.267,thousand,,2479
 emp_RSTU,RSTU,2022-08-01,S,6033.962,thousand,,2479
+emp_RSTU,RSTU,2023-02-01,S,6403.675,thousand,,2479
 emp_RSTU,RSTU,2023-08-01,S,6389.916,thousand,,2479
 emp_RSTU,RSTU,2024-02-01,S,6412.119,thousand,,2479
 emp_RSTU,RSTU,2024-08-01,S,6589.701,thousand,,2479
@@ -296,7 +313,9 @@ emp_chg,Total,2021-02-01,S,-2228.561,thousand,"change over a year, summed sector
 emp_chg,Total,2021-08-01,S,2596.339,thousand,"change over a year, summed sectors",1971/2479
 emp_chg,Total,2022-02-01,S,4547.59,thousand,"change over a year, summed sectors",1971/2479
 emp_chg,Total,2022-08-01,S,4246.19,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2023-02-01,S,3020.616,thousand,"change over a year, summed sectors",1971/2479
 emp_chg,Total,2023-08-01,S,4555.664,thousand,"change over a year, summed sectors",1971/2479
+emp_chg,Total,2024-02-01,S,3546.535,thousand,"change over a year, summed sectors",1971/2479
 emp_chg,Total,2024-08-01,S,4789.627,thousand,"change over a year, summed sectors",1971/2479
 emp_chg,Total,2025-02-01,S,3592.134,thousand,"change over a year, summed sectors",1971/2479
 emp_chg,Total,2025-08-01,S,1900.26,thousand,"change over a year, summed sectors",1971/2479
@@ -308,7 +327,9 @@ emp_chg_agri,Agriculture,2021-02-01,S,-179.201,thousand,"change over a year, sum
 emp_chg_agri,Agriculture,2021-08-01,S,-1093.695,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_agri,Agriculture,2022-02-01,S,1858.397,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_agri,Agriculture,2022-08-01,S,1573.32,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2023-02-01,S,58.575,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_agri,Agriculture,2023-08-01,S,747.242,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_agri,Agriculture,2024-02-01,S,26.387,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_agri,Agriculture,2024-08-01,S,1305.913,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_agri,Agriculture,2025-02-01,S,888.177,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_agri,Agriculture,2025-08-01,S,489.966,thousand,"change over a year, summed sectors",1971/2479
@@ -320,7 +341,9 @@ emp_chg_ind,Industry,2021-02-01,S,-1101.031,thousand,"change over a year, summed
 emp_chg_ind,Industry,2021-08-01,S,1582.781,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_ind,Industry,2022-02-01,S,1417.467,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_ind,Industry,2022-08-01,S,727.279,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2023-02-01,S,766.348,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_ind,Industry,2023-08-01,S,1067.169,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_ind,Industry,2024-02-01,S,106.243,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_ind,Industry,2024-08-01,S,1053.691,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_ind,Industry,2025-02-01,S,767.421,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_ind,Industry,2025-08-01,S,414.272,thousand,"change over a year, summed sectors",1971/2479
@@ -332,7 +355,9 @@ emp_chg_svc,Services,2021-02-01,S,-948.329,thousand,"change over a year, summed 
 emp_chg_svc,Services,2021-08-01,S,2107.253,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_svc,Services,2022-02-01,S,1271.726,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_svc,Services,2022-08-01,S,1945.591,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2023-02-01,S,2195.693,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_svc,Services,2023-08-01,S,2741.253,thousand,"change over a year, summed sectors",1971/2479
+emp_chg_svc,Services,2024-02-01,S,3413.905,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_svc,Services,2024-08-01,S,2430.023,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_svc,Services,2025-02-01,S,1936.536,thousand,"change over a year, summed sectors",1971/2479
 emp_chg_svc,Services,2025-08-01,S,996.022,thousand,"change over a year, summed sectors",1971/2479
@@ -542,7 +567,6 @@ lfpr,Participation rate,2024-02-01,S,69.8,%,,714
 lfpr,Participation rate,2024-08-01,S,70.63,%,,714
 lfpr,Participation rate,2025-02-01,S,70.6,%,,714
 lfpr,Participation rate,2025-08-01,S,70.59,%,,714
-lfpr,Participation rate,2026-02-01,S,95.32,%,,2518
 lfpr_15-19,Age 15–19,2018-02-01,S,28.38,%,,714
 lfpr_15-19,Age 15–19,2018-08-01,S,27.81,%,,714
 lfpr_15-19,Age 15–19,2019-02-01,S,27.28,%,,714
