@@ -1,6 +1,3 @@
 == id_labour_bps
-   CHECKS FAILED (4); nothing written:
-   - lfpr: starts ['2018-02-01'], expected by 1990; var 714 labels [[('15-19', '', 'Agustus'), ('15-19', '', 'Februari'), ('20-24', '', 'Agustus'), ('20-24', '', 'Februari'), ('25-29', '', 'Agustus'), ('25-29', '', 'Februari')], [('15-19', '', 'Agustus'), ('15-19', '', 'Februari'), ('20-24', '', 'Agustus'), ('20-24', '', 'Februari'), ('25-29', '', 'Agustus'), ('25-29', '', 'Februari')]]
-   - formal_total: starts ['2018-08-01'], expected by 2016; var 1169 labels [[('Perdesaan', 'Tidak ada', 'Tahun'), ('Perkotaan', 'Tidak ada', 'Tahun')], [('Perdesaan', 'Tidak ada', 'Tahun'), ('Perkotaan', 'Tidak ada', 'Tahun')]]
-   - under_total: starts ['2018-08-01'], expected by 2016; var 1182 labels [[('Perdesaan', 'Tidak ada', 'Tahun'), ('Perkotaan', 'Tidak ada', 'Tahun')], [('Perdesaan', 'Tidak ada', 'Tahun'), ('Perkotaan', 'Tidak ada', 'Tahun')]]
-   - hours_lt35: starts ['2008-02-01'], expected by 2000; var 1006 labels [[('15-19', '0*)', 'Agustus'), ('15-19', '0*)', 'Februari'), ('15-19', '1-4', 'Agustus'), ('15-19', '1-4', 'Februari'), ('15-19', '10-14', 'Agustus'), ('15-19', '10-14', 'Februari')], [('15-19', '0*)', 'Agustus'), ('15-19', '0*)', 'Februari'), ('15-19', '1-4', 'Agustus'), ('15-19', '1-4', 'Februari'), ('15-19', '10-14', 'Agustus'), ('15-19', '10-14', 'Februari')]]
+   CHECKS FAILED (1); nothing written:
+   - lfpr_15-19: starts ['2018-02-01'], expected by 1990
