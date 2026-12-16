@@ -422,7 +422,7 @@ dash.calc('gdp_table_4q', {
   // imports (subtracted; drawn below zero in shares and contributions)
   // colours as on Singapore's GDP by expenditure chart (Pri 17 Dec 2026)
   const EXP = [
-    { k: 'hh', name: 'Private cons.', tip: 'Private consumption', codes: ['e1'], color: BLUE },
+    { k: 'hh', name: 'Pvt consumption', tip: 'Private consumption', codes: ['e1'], color: BLUE },
     { k: 'gov', name: 'Govt cons.', tip: 'Government consumption', codes: ['e2'], color: GREY },
     { k: 'gfcf', name: 'Investment', tip: 'Fixed investment', codes: ['e3'], color: YELLOW },
     { k: 'inv', name: 'Inventories', tip: 'Change in inventories', codes: ['e4'], color: LGREY },
