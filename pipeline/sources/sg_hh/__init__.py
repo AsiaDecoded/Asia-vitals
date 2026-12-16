@@ -132,6 +132,9 @@ TRANSFER_TYPES = {
 # median (P50) and 20th percentile (P20). Typed in from the release (her request 16 Dec 2026); the page uses these only
 # for years with no mrsd_43 level. Add the next year's from its advance release each November.
 INCOME_ADVANCE = {2026: {"inc_p50_real_adv": 2.2, "inc_p20_real_adv": 1.3}}
+# Levels from the same release (report PDF, section 5.1), S$, incl. employer CPF (her request 16 Dec 2026): written as
+# inc_p50_lv / inc_p20_lv only while mrsd_43 has no level for that year, so the table replaces them once it carries it.
+INCOME_ADVANCE_LV = {2026: {"inc_p50_lv": 6021.0, "inc_p20_lv": 3270.0}}
 
 
 def update(**_):
@@ -248,6 +251,9 @@ def update(**_):
             if len(inc.get(k, {})) < 25:
                 errors.append(f"mrsd_43: {len(inc.get(k, {}))} years of {k}")
             rows += [{"date": f"{y}-01-01", "series": k, "value": v} for y, v in sorted(inc.get(k, {}).items())]
+            for y, d in INCOME_ADVANCE_LV.items():
+                if k in d and y not in inc.get(k, {}):
+                    rows.append({"date": f"{y}-01-01", "series": k, "value": d[k]})
     except Exception as e:  # noqa: BLE001
         errors.append(f"MOM income percentiles not read: {e!r}")
     # median gross monthly income from employment incl. employer CPF of all employed residents (full-time and
