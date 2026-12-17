@@ -606,9 +606,10 @@ domestic_exports,2026-04-01,31273.348,24516.2281,,,published (US$ calculated at 
 domestic_exports,2026-05-01,28447.7,22300.5562,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 domestic_exports,2026-06-01,28109.153,21825.5279,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 domestic_exports,2026-07-01,27540.091,21323.1855,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-domestic_exports,2026-08-01,28273.287,22152.8435,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-domestic_exports,2026-09-01,34343.665,26986.044,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-domestic_exports,2026-10-01,41546.756,32459.2365,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+domestic_exports,2026-08-01,28273.28,22152.838,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+domestic_exports,2026-09-01,34329.329,26974.7793,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+domestic_exports,2026-10-01,41544.539,32457.5044,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+domestic_exports,2026-11-01,32273.707,25099.8515,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 exports,1964-01-01,242.4,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 exports,1964-02-01,202.8,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 exports,1964-03-01,219.1,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
@@ -1360,9 +1361,10 @@ exports,2026-04-01,89745.392,70354.4277,,,published (US$ calculated at BIS rates
 exports,2026-05-01,79158.72,62053.6451,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 exports,2026-06-01,85418.55,66323.7683,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 exports,2026-07-01,90254.742,69880.6191,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-exports,2026-08-01,84659.276,66332.708,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-exports,2026-09-01,94419.416,74191.4561,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-exports,2026-10-01,109178.64,85298.0025,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+exports,2026-08-01,84634.1,66312.982,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+exports,2026-09-01,94417.383,74189.8586,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+exports,2026-10-01,109173.511,85293.9954,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+exports,2026-11-01,96708.9,75212.2782,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 exports_real,1978-01-01,3175.5689,,,,published (US$ calculated at BIS rates),M451481
 exports_real,1978-02-01,2656.9339,,,,published (US$ calculated at BIS rates),M451481
 exports_real,1978-03-01,3597.0419,,,,published (US$ calculated at BIS rates),M451481
@@ -1946,9 +1948,10 @@ exports_real,2026-04-01,89592.2023,70234.3372,,,published (US$ calculated at BIS
 exports_real,2026-05-01,79181.3603,62071.3932,,,published (US$ calculated at BIS rates),M451481
 exports_real,2026-06-01,86532.2191,67188.4836,,,published (US$ calculated at BIS rates),M451481
 exports_real,2026-07-01,91191.0884,70605.5945,,,published (US$ calculated at BIS rates),M451481
-exports_real,2026-08-01,84242.8581,66006.4339,,,published (US$ calculated at BIS rates),M451481
-exports_real,2026-09-01,92422.4869,72622.3395,,,published (US$ calculated at BIS rates),M451481
-exports_real,2026-10-01,106579.1166,83267.0727,,,published (US$ calculated at BIS rates),M451481
+exports_real,2026-08-01,84216.3821,65985.6893,,,published (US$ calculated at BIS rates),M451481
+exports_real,2026-09-01,92465.2955,72655.9769,,,published (US$ calculated at BIS rates),M451481
+exports_real,2026-10-01,106055.1894,82857.7441,,,published (US$ calculated at BIS rates),M451481
+exports_real,2026-11-01,94467.3526,73468.9858,,,published (US$ calculated at BIS rates),M451481
 import_cover,1981-12-01,,,3.2928,months,calculated,"M701211, M451001"
 import_cover,1982-01-01,,,3.3361,months,calculated,"M701211, M451001"
 import_cover,1982-02-01,,,3.2299,months,calculated,"M701211, M451001"
@@ -2482,12 +2485,13 @@ import_cover,2026-01-01,,,9.7472,months,calculated,"M701211, M451001"
 import_cover,2026-02-01,,,9.5743,months,calculated,"M701211, M451001"
 import_cover,2026-03-01,,,9.3679,months,calculated,"M701211, M451001"
 import_cover,2026-04-01,,,9.2447,months,calculated,"M701211, M451001"
-import_cover,2026-05-01,,,9.0105,months,calculated,"M701211, M451001"
-import_cover,2026-06-01,,,8.6492,months,calculated,"M701211, M451001"
-import_cover,2026-07-01,,,8.4615,months,calculated,"M701211, M451001"
-import_cover,2026-08-01,,,8.3392,months,calculated,"M701211, M451001"
-import_cover,2026-09-01,,,8.0568,months,calculated,"M701211, M451001"
-import_cover,2026-10-01,,,7.7523,months,calculated,"M701211, M451001"
+import_cover,2026-05-01,,,9.0109,months,calculated,"M701211, M451001"
+import_cover,2026-06-01,,,8.6497,months,calculated,"M701211, M451001"
+import_cover,2026-07-01,,,8.4629,months,calculated,"M701211, M451001"
+import_cover,2026-08-01,,,8.3405,months,calculated,"M701211, M451001"
+import_cover,2026-09-01,,,8.0579,months,calculated,"M701211, M451001"
+import_cover,2026-10-01,,,7.7539,months,calculated,"M701211, M451001"
+import_cover,2026-11-01,,,7.3539,months,calculated,"M701211, M451001"
 imports,1964-01-01,322.1,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 imports,1964-02-01,264.1,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 imports,1964-03-01,280.7,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
@@ -3236,12 +3240,13 @@ imports,2026-01-01,63105.259,49292.5848,,,published (US$ calculated at BIS rates
 imports,2026-02-01,53992.283,42618.4618,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 imports,2026-03-01,72111.164,56353.8171,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 imports,2026-04-01,75681.03,59328.9019,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-imports,2026-05-01,74821.878,58653.9331,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-imports,2026-06-01,72503.483,56295.7836,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-imports,2026-07-01,77386.407,59917.1845,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-imports,2026-08-01,72192.315,56564.5252,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-imports,2026-09-01,84355.6,66283.6635,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-imports,2026-10-01,90002.118,70315.96,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+imports,2026-05-01,74795.563,58633.3044,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+imports,2026-06-01,72488.689,56284.2967,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+imports,2026-07-01,77302.762,59852.4216,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+imports,2026-08-01,72192.263,56564.4845,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+imports,2026-09-01,84360.392,66287.4288,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+imports,2026-10-01,89944.176,70270.6917,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+imports,2026-11-01,86392.096,67188.7113,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 imports_real,1978-01-01,5299.4488,,,,published (US$ calculated at BIS rates),M451481
 imports_real,1978-02-01,3852.2386,,,,published (US$ calculated at BIS rates),M451481
 imports_real,1978-03-01,4423.7777,,,,published (US$ calculated at BIS rates),M451481
@@ -3822,12 +3827,13 @@ imports_real,2026-01-01,68985.7951,53885.971,,,published (US$ calculated at BIS 
 imports_real,2026-02-01,58327.9213,46040.7701,,,published (US$ calculated at BIS rates),M451481
 imports_real,2026-03-01,71378.014,55780.8711,,,published (US$ calculated at BIS rates),M451481
 imports_real,2026-04-01,74150.6903,58129.2172,,,published (US$ calculated at BIS rates),M451481
-imports_real,2026-05-01,74461.8837,58371.7284,,,published (US$ calculated at BIS rates),M451481
-imports_real,2026-06-01,72538.9401,56323.3145,,,published (US$ calculated at BIS rates),M451481
-imports_real,2026-07-01,77053.9931,59659.8098,,,published (US$ calculated at BIS rates),M451481
-imports_real,2026-08-01,71256.271,55831.1108,,,published (US$ calculated at BIS rates),M451481
-imports_real,2026-09-01,81832.6854,64301.2459,,,published (US$ calculated at BIS rates),M451481
-imports_real,2026-10-01,86739.3646,67766.8685,,,published (US$ calculated at BIS rates),M451481
+imports_real,2026-05-01,74433.5029,58349.4803,,,published (US$ calculated at BIS rates),M451481
+imports_real,2026-06-01,72523.117,56311.0285,,,published (US$ calculated at BIS rates),M451481
+imports_real,2026-07-01,76965.4959,59591.29,,,published (US$ calculated at BIS rates),M451481
+imports_real,2026-08-01,71256.2257,55831.0753,,,published (US$ calculated at BIS rates),M451481
+imports_real,2026-09-01,81832.9411,64301.4468,,,published (US$ calculated at BIS rates),M451481
+imports_real,2026-10-01,86142.1934,67300.3165,,,published (US$ calculated at BIS rates),M451481
+imports_real,2026-11-01,84123.7425,65424.5713,,,published (US$ calculated at BIS rates),M451481
 nodx,1976-01-01,379.371,,,,published (US$ calculated at BIS rates),M451001
 nodx,1976-02-01,358.37,,,,published (US$ calculated at BIS rates),M451001
 nodx,1976-03-01,346.84,,,,published (US$ calculated at BIS rates),M451001
@@ -4435,9 +4441,10 @@ nodx,2026-04-01,19421.353,15225.0511,,,published (US$ calculated at BIS rates),M
 nodx,2026-05-01,18859.209,14784.0018,,,published (US$ calculated at BIS rates),M451001
 nodx,2026-06-01,18515.65,14376.5924,,,published (US$ calculated at BIS rates),M451001
 nodx,2026-07-01,19378.219,15003.7761,,,published (US$ calculated at BIS rates),M451001
-nodx,2026-08-01,19393.113,15195.0,,,published (US$ calculated at BIS rates),M451001
-nodx,2026-09-01,25020.532,19660.254,,,published (US$ calculated at BIS rates),M451001
-nodx,2026-10-01,30640.204,23938.274,,,published (US$ calculated at BIS rates),M451001
+nodx,2026-08-01,19393.106,15194.9946,,,published (US$ calculated at BIS rates),M451001
+nodx,2026-09-01,25006.203,19648.9948,,,published (US$ calculated at BIS rates),M451001
+nodx,2026-10-01,30636.331,23935.2481,,,published (US$ calculated at BIS rates),M451001
+nodx,2026-11-01,21425.672,16663.1365,,,published (US$ calculated at BIS rates),M451001
 nodx_elec,1997-01-01,5129.647,3648.237,,,published (US$ calculated at BIS rates),M450981 via trade_sg
 nodx_elec,1997-02-01,3841.84,2706.7652,,,published (US$ calculated at BIS rates),M450981 via trade_sg
 nodx_elec,1997-03-01,5418.232,3768.3935,,,published (US$ calculated at BIS rates),M450981 via trade_sg
@@ -4794,8 +4801,9 @@ nodx_elec,2026-05-01,7125.0682,5585.4422,,,published (US$ calculated at BIS rate
 nodx_elec,2026-06-01,6877.1997,5339.8448,,,published (US$ calculated at BIS rates),M450981 via trade_sg
 nodx_elec,2026-07-01,7670.64,5939.0682,,,published (US$ calculated at BIS rates),M450981 via trade_sg
 nodx_elec,2026-08-01,8768.0027,6869.9544,,,published (US$ calculated at BIS rates),M450981 via trade_sg
-nodx_elec,2026-09-01,8198.9209,6442.4237,,,published (US$ calculated at BIS rates),M450981 via trade_sg
-nodx_elec,2026-10-01,7811.1813,6102.6421,,,published (US$ calculated at BIS rates),M450981 via trade_sg
+nodx_elec,2026-09-01,8185.1372,6431.5929,,,published (US$ calculated at BIS rates),M450981 via trade_sg
+nodx_elec,2026-10-01,7803.7786,6096.8586,,,published (US$ calculated at BIS rates),M450981 via trade_sg
+nodx_elec,2026-11-01,10066.8393,7829.1648,,,published (US$ calculated at BIS rates),M450981 via trade_sg
 nodx_elec_ctb,1998-01-01,,,-1.8993,ppt,calculated,"M450981, M451001"
 nodx_elec_ctb,1998-02-01,,,16.7208,ppt,calculated,"M450981, M451001"
 nodx_elec_ctb,1998-03-01,,,5.8185,ppt,calculated,"M450981, M451001"
@@ -5140,8 +5148,9 @@ nodx_elec_ctb,2026-05-01,,,25.4286,ppt,calculated,"M450981, M451001"
 nodx_elec_ctb,2026-06-01,,,22.9874,ppt,calculated,"M450981, M451001"
 nodx_elec_ctb,2026-07-01,,,25.9572,ppt,calculated,"M450981, M451001"
 nodx_elec_ctb,2026-08-01,,,37.5087,ppt,calculated,"M450981, M451001"
-nodx_elec_ctb,2026-09-01,,,28.5885,ppt,calculated,"M450981, M451001"
-nodx_elec_ctb,2026-10-01,,,19.4705,ppt,calculated,"M450981, M451001"
+nodx_elec_ctb,2026-09-01,,,28.4958,ppt,calculated,"M450981, M451001"
+nodx_elec_ctb,2026-10-01,,,19.4271,ppt,calculated,"M450981, M451001"
+nodx_elec_ctb,2026-11-01,,,36.0982,ppt,calculated,"M450981, M451001"
 nodx_nonelec,1997-01-01,2226.833,1583.7375,,,published (US$ calculated at BIS rates),M450981
 nodx_nonelec,1997-02-01,1675.81,1180.6905,,,published (US$ calculated at BIS rates),M450981
 nodx_nonelec,1997-03-01,2250.108,1564.9556,,,published (US$ calculated at BIS rates),M450981
@@ -5497,9 +5506,10 @@ nodx_nonelec,2026-04-01,13093.216,10264.2119,,,published (US$ calculated at BIS 
 nodx_nonelec,2026-05-01,11734.141,9198.5598,,,published (US$ calculated at BIS rates),M450981
 nodx_nonelec,2026-06-01,11638.45,9036.7474,,,published (US$ calculated at BIS rates),M450981
 nodx_nonelec,2026-07-01,11707.579,9064.7079,,,published (US$ calculated at BIS rates),M450981
-nodx_nonelec,2026-08-01,10625.11,8325.0454,,,published (US$ calculated at BIS rates),M450981
-nodx_nonelec,2026-09-01,16821.611,13217.8303,,,published (US$ calculated at BIS rates),M450981
-nodx_nonelec,2026-10-01,22829.023,17835.6321,,,published (US$ calculated at BIS rates),M450981
+nodx_nonelec,2026-08-01,10625.103,8325.04,,,published (US$ calculated at BIS rates),M450981
+nodx_nonelec,2026-09-01,16821.066,13217.402,,,published (US$ calculated at BIS rates),M450981
+nodx_nonelec,2026-10-01,22832.552,17838.3892,,,published (US$ calculated at BIS rates),M450981
+nodx_nonelec,2026-11-01,11358.833,8833.9719,,,published (US$ calculated at BIS rates),M450981
 nodx_nonelec_ctb,1998-01-01,,,0.8265,ppt,calculated,"M450981, M451001"
 nodx_nonelec_ctb,1998-02-01,,,11.4035,ppt,calculated,"M450981, M451001"
 nodx_nonelec_ctb,1998-03-01,,,3.763,ppt,calculated,"M450981, M451001"
@@ -5843,9 +5853,10 @@ nodx_nonelec_ctb,2026-04-01,,,8.1905,ppt,calculated,"M450981, M451001"
 nodx_nonelec_ctb,2026-05-01,,,12.9438,ppt,calculated,"M450981, M451001"
 nodx_nonelec_ctb,2026-06-01,,,-2.2255,ppt,calculated,"M450981, M451001"
 nodx_nonelec_ctb,2026-07-01,,,-1.8274,ppt,calculated,"M450981, M451001"
-nodx_nonelec_ctb,2026-08-01,,,8.5265,ppt,calculated,"M450981, M451001"
-nodx_nonelec_ctb,2026-09-01,,,39.7292,ppt,calculated,"M450981, M451001"
-nodx_nonelec_ctb,2026-10-01,,,60.3118,ppt,calculated,"M450981, M451001"
+nodx_nonelec_ctb,2026-08-01,,,8.5264,ppt,calculated,"M450981, M451001"
+nodx_nonelec_ctb,2026-09-01,,,39.7255,ppt,calculated,"M450981, M451001"
+nodx_nonelec_ctb,2026-10-01,,,60.3325,ppt,calculated,"M450981, M451001"
+nodx_nonelec_ctb,2026-11-01,,,-7.7677,ppt,calculated,"M450981, M451001"
 nodx_yoy,1977-01-01,,,26.5853,% y/y,calculated,M451001
 nodx_yoy,1977-02-01,,,5.4979,% y/y,calculated,M451001
 nodx_yoy,1977-03-01,,,39.4701,% y/y,calculated,M451001
@@ -6441,9 +6452,10 @@ nodx_yoy,2026-04-01,,,24.3964,% y/y,calculated,M451001
 nodx_yoy,2026-05-01,,,38.3725,% y/y,calculated,M451001
 nodx_yoy,2026-06-01,,,20.7618,% y/y,calculated,M451001
 nodx_yoy,2026-07-01,,,24.1298,% y/y,calculated,M451001
-nodx_yoy,2026-08-01,,,46.0352,% y/y,calculated,M451001
-nodx_yoy,2026-09-01,,,68.3177,% y/y,calculated,M451001
-nodx_yoy,2026-10-01,,,79.7823,% y/y,calculated,M451001
+nodx_yoy,2026-08-01,,,46.0351,% y/y,calculated,M451001
+nodx_yoy,2026-09-01,,,68.2213,% y/y,calculated,M451001
+nodx_yoy,2026-10-01,,,79.7596,% y/y,calculated,M451001
+nodx_yoy,2026-11-01,,,28.3305,% y/y,calculated,M451001
 norx,1976-01-01,446.873,,,,published (US$ calculated at BIS rates),M451001
 norx,1976-02-01,443.206,,,,published (US$ calculated at BIS rates),M451001
 norx,1976-03-01,539.621,,,,published (US$ calculated at BIS rates),M451001
@@ -7051,9 +7063,10 @@ norx,2026-04-01,56600.667,44371.1643,,,published (US$ calculated at BIS rates),M
 norx,2026-05-01,48156.984,37750.9439,,,published (US$ calculated at BIS rates),M451001
 norx,2026-06-01,54639.247,42424.9856,,,published (US$ calculated at BIS rates),M451001
 norx,2026-07-01,60250.321,46649.4019,,,published (US$ calculated at BIS rates),M451001
-norx,2026-08-01,53950.705,42271.7572,,,published (US$ calculated at BIS rates),M451001
-norx,2026-09-01,57342.802,45057.9569,,,published (US$ calculated at BIS rates),M451001
-norx,2026-10-01,65015.116,50794.3635,,,published (US$ calculated at BIS rates),M451001
+norx,2026-08-01,53925.536,42252.0367,,,published (US$ calculated at BIS rates),M451001
+norx,2026-09-01,57355.098,45067.6187,,,published (US$ calculated at BIS rates),M451001
+norx,2026-10-01,65012.004,50791.9322,,,published (US$ calculated at BIS rates),M451001
+norx,2026-11-01,62027.073,48239.5878,,,published (US$ calculated at BIS rates),M451001
 oil_dx,1976-01-01,403.855,,,,published (US$ calculated at BIS rates),M451001
 oil_dx,1976-02-01,341.718,,,,published (US$ calculated at BIS rates),M451001
 oil_dx,1976-03-01,368.388,,,,published (US$ calculated at BIS rates),M451001
@@ -7662,8 +7675,9 @@ oil_dx,2026-05-01,9588.491,7516.5543,,,published (US$ calculated at BIS rates),M
 oil_dx,2026-06-01,9593.503,7448.9355,,,published (US$ calculated at BIS rates),M451001
 oil_dx,2026-07-01,8161.872,6319.4094,,,published (US$ calculated at BIS rates),M451001
 oil_dx,2026-08-01,8880.174,6957.8435,,,published (US$ calculated at BIS rates),M451001
-oil_dx,2026-09-01,9323.133,7325.79,,,published (US$ calculated at BIS rates),M451001
-oil_dx,2026-10-01,10906.552,8520.9625,,,published (US$ calculated at BIS rates),M451001
+oil_dx,2026-09-01,9323.126,7325.7845,,,published (US$ calculated at BIS rates),M451001
+oil_dx,2026-10-01,10908.209,8522.2571,,,published (US$ calculated at BIS rates),M451001
+oil_dx,2026-11-01,10848.035,8436.715,,,published (US$ calculated at BIS rates),M451001
 oil_rx,1976-01-01,12.447,,,,published (US$ calculated at BIS rates),M451001
 oil_rx,1976-02-01,13.437,,,,published (US$ calculated at BIS rates),M451001
 oil_rx,1976-03-01,6.744,,,,published (US$ calculated at BIS rates),M451001
@@ -8272,8 +8286,9 @@ oil_rx,2026-05-01,2554.036,2002.1451,,,published (US$ calculated at BIS rates),M
 oil_rx,2026-06-01,2670.151,2073.2555,,,published (US$ calculated at BIS rates),M451001
 oil_rx,2026-07-01,2464.331,1908.0324,,,published (US$ calculated at BIS rates),M451001
 oil_rx,2026-08-01,2435.284,1908.1073,,,published (US$ calculated at BIS rates),M451001
-oil_rx,2026-09-01,2732.95,2147.456,,,published (US$ calculated at BIS rates),M451001
-oil_rx,2026-10-01,2616.769,2044.4033,,,published (US$ calculated at BIS rates),M451001
+oil_rx,2026-09-01,2732.956,2147.4607,,,published (US$ calculated at BIS rates),M451001
+oil_rx,2026-10-01,2616.968,2044.5587,,,published (US$ calculated at BIS rates),M451001
+oil_rx,2026-11-01,2408.12,1872.8389,,,published (US$ calculated at BIS rates),M451001
 re_exports,1976-01-01,459.32,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 re_exports,1976-02-01,456.643,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 re_exports,1976-03-01,546.365,,,,published (US$ calculated at BIS rates),M451001 via trade_sg
@@ -8881,9 +8896,10 @@ re_exports,2026-04-01,58472.044,45838.1996,,,published (US$ calculated at BIS ra
 re_exports,2026-05-01,50711.02,39753.089,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 re_exports,2026-06-01,57309.398,44498.2411,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 re_exports,2026-07-01,62714.651,48557.4336,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-re_exports,2026-08-01,56385.989,44179.8645,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-re_exports,2026-09-01,60075.751,47205.4121,,,published (US$ calculated at BIS rates),M451001 via trade_sg
-re_exports,2026-10-01,67631.884,52838.766,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+re_exports,2026-08-01,56360.82,44160.144,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+re_exports,2026-09-01,60088.054,47215.0794,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+re_exports,2026-10-01,67628.972,52836.4909,,,published (US$ calculated at BIS rates),M451001 via trade_sg
+re_exports,2026-11-01,64435.193,50112.4267,,,published (US$ calculated at BIS rates),M451001 via trade_sg
 reserves,1972-01-01,,1459.6,,US$ million,published,M701211
 reserves,1972-02-01,,1471.4,,US$ million,published,M701211
 reserves,1972-03-01,,1523.3,,US$ million,published,M701211
@@ -9874,6 +9890,7 @@ rx_elec,2026-04-01,38080.0629,29852.2406,,,published (US$ calculated at BIS rate
 rx_elec,2026-05-01,29910.3007,23447.1096,,,published (US$ calculated at BIS rates),M451131 via trade_sg
 rx_elec,2026-06-01,35896.3068,27871.9123,,,published (US$ calculated at BIS rates),M451131 via trade_sg
 rx_elec,2026-07-01,38789.4568,30033.1173,,,published (US$ calculated at BIS rates),M451131 via trade_sg
-rx_elec,2026-08-01,33520.4248,26264.1102,,,published (US$ calculated at BIS rates),M451131 via trade_sg
-rx_elec,2026-09-01,37931.0355,29804.8736,,,published (US$ calculated at BIS rates),M451131 via trade_sg
-rx_elec,2026-10-01,44312.3311,34619.8975,,,published (US$ calculated at BIS rates),M451131 via trade_sg
+rx_elec,2026-08-01,33495.534,26244.6076,,,published (US$ calculated at BIS rates),M451131 via trade_sg
+rx_elec,2026-09-01,37944.6104,29815.5402,,,published (US$ calculated at BIS rates),M451131 via trade_sg
+rx_elec,2026-10-01,44311.5811,34619.3116,,,published (US$ calculated at BIS rates),M451131 via trade_sg
+rx_elec,2026-11-01,42099.7006,32741.7062,,,published (US$ calculated at BIS rates),M451131 via trade_sg

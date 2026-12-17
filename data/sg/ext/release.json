@@ -1,15 +1,19 @@
 {
- "code": "X2026-10q2026-07-f219d8",
- "label": "Latest: merchandise trade 2026-10, balance of payments 2026-07",
- "processed_at": "2026-12-12T01:46:36Z",
- "rows": 20671,
+ "code": "X2026-11q2026-07-df435c",
+ "label": "Latest: merchandise trade 2026-11, balance of payments 2026-07",
+ "processed_at": "2026-12-17T05:09:07Z",
+ "rows": 20708,
  "warnings": [],
- "fingerprint": "f219d8ae4496a59f",
- "long_rows": 9878,
+ "fingerprint": "df435c40517080d9",
+ "long_rows": 9895,
  "history": [
   {
    "code": "X2026-10q2026-07-f219d8",
    "processed_at": "2026-12-12T01:46:36Z"
+  },
+  {
+   "code": "X2026-11q2026-07-df435c",
+   "processed_at": "2026-12-17T05:09:07Z"
   }
  ]
 }
