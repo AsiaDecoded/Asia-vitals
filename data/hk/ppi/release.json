@@ -1,14 +1,14 @@
 {
- "code": "P2026Q3-T2026-09",
- "label": "PPI Q3 2026; trade prices September 2026",
+ "code": "P2026Q3-T2026-10",
+ "label": "PPI Q3 2026; trade prices October 2026",
  "latest_quarter": "2026-07-01",
- "latest_month": "2026-09-01",
+ "latest_month": "2026-10-01",
  "table": "C&SD web tables 520-62001, 520-63001, 410-51001, 410-51002, 410-51003",
- "processed_at": "2026-12-14T14:21:06Z",
- "rows": 3698,
+ "processed_at": "2026-12-18T04:41:00Z",
+ "rows": 3701,
  "warnings": [],
- "fingerprint": "7d882ceaab42f81a",
- "long_rows": 7274,
+ "fingerprint": "d1a943b36510d1c5",
+ "long_rows": 7280,
  "history": [
   {
    "code": "P2026Q2-T2026-08",
@@ -21,6 +21,10 @@
   {
    "code": "P2026Q3-T2026-09",
    "processed_at": "2026-12-14T14:21:06Z"
+  },
+  {
+   "code": "P2026Q3-T2026-10",
+   "processed_at": "2026-12-18T04:41:00Z"
   }
  ]
 }

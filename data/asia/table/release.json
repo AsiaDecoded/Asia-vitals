@@ -1,23 +1,23 @@
 {
- "code": "Aadc9264b75",
+ "code": "Ab5cb80a930",
  "label": "Asia table",
  "economies": "JP KR TW HK CN IN ID TH MY SG PH VN",
  "latest_cpi_month": "2026-11-01",
- "processed_at": "2026-12-14T14:47:02Z",
- "rows": 6854,
+ "processed_at": "2026-12-18T05:21:34Z",
+ "rows": 6862,
  "warnings": [],
  "missing": [],
  "inputs": {
-  "data/jp/cpi/jp_cpi.csv": "N2026-10_T2026-10",
-  "data/jp/cpi_food/jp_cpi_food.csv": "F2026-10",
-  "data/jp/cpi_core3/jp_cpi_core3.csv": "K2026-10",
+  "data/jp/cpi/jp_cpi.csv": "N2026-11_T2026-11",
+  "data/jp/cpi_food/jp_cpi_food.csv": "F2026-11",
+  "data/jp/cpi_core3/jp_cpi_core3.csv": "K2026-11",
   "data/jp/ppi/jp_ppi.csv": "M2026-11",
   "data/kr/cpi/kr_cpi.csv": "C2026-11",
   "data/kr/ppi/kr_ppi.csv": "P2026-10",
   "data/tw/cpi/tw_cpi.csv": "C2026-11",
   "data/tw/ppi/tw_ppi.csv": "P2026-11",
   "data/hk/cpi/hk_cpi.csv": "C2026-10",
-  "data/hk/ppi/hk_ppi.csv": "P2026Q3-T2026-09",
+  "data/hk/ppi/hk_ppi.csv": "P2026Q3-T2026-10",
   "data/cn/cpi/cn_cpi.csv": "C2026-11",
   "data/cn/ppi/cn_ppi.csv": "P2026-11",
   "data/in/cpi/in_cpi.csv": "M2026-11",
@@ -29,7 +29,7 @@
   "data/id/ppi/id_ppi.csv": "P2026-11",
   "data/th/cpi/th_cpi.csv": "C2026-11p",
   "data/th/ppi/th_ppi.csv": "P2026-11",
-  "data/my/cpi/my_cpi.csv": "M2026-10",
+  "data/my/cpi/my_cpi.csv": "M2026-11",
   "data/my/ppi/my_ppi.csv": "P2026-10",
   "data/sg/cpi/sg_cpi.csv": "C2026-10",
   "data/sg/ppi/sg_ppi.csv": "P2026-10",
@@ -38,7 +38,7 @@
   "data/vn/cpi/vn_cpi.csv": "C2026-11"
  },
  "latest_cpi": {
-  "JP": "2026-10-01",
+  "JP": "2026-11-01",
   "KR": "2026-11-01",
   "TW": "2026-11-01",
   "HK": "2026-10-01",
@@ -46,7 +46,7 @@
   "IN": "2026-11-01",
   "ID": "2026-11-01",
   "TH": "2026-11-01",
-  "MY": "2026-10-01",
+  "MY": "2026-11-01",
   "SG": "2026-10-01",
   "PH": "2026-11-01",
   "VN": "2026-11-01"
@@ -167,6 +167,10 @@
   {
    "code": "Aadc9264b75",
    "processed_at": "2026-12-14T14:47:02Z"
+  },
+  {
+   "code": "Ab5cb80a930",
+   "processed_at": "2026-12-18T05:21:34Z"
   }
  ]
 }

@@ -1,16 +1,16 @@
 {
- "code": "X2026-12-08",
- "label": "BIS daily to 2026-12-08",
- "latest_date": "2026-12-08",
+ "code": "X2026-12-15",
+ "label": "BIS daily to 2026-12-15",
+ "latest_date": "2026-12-15",
  "currency": "JPY",
  "unit": "Japanese yen per US dollar",
  "first_date": "1969-12-01",
  "table": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.JP.JPY.A?format=csv",
- "processed_at": "2026-12-11T04:46:23Z",
- "rows": 14487,
+ "processed_at": "2026-12-18T04:47:29Z",
+ "rows": 14492,
  "warnings": [],
- "fingerprint": "1ecebafb9fdca678",
- "long_rows": 14487,
+ "fingerprint": "e14ddba66418658b",
+ "long_rows": 14492,
  "history": [
   {
    "code": "X2026-10-27",
@@ -39,6 +39,10 @@
   {
    "code": "X2026-12-08",
    "processed_at": "2026-12-11T04:46:23Z"
+  },
+  {
+   "code": "X2026-12-15",
+   "processed_at": "2026-12-18T04:47:29Z"
   }
  ]
 }

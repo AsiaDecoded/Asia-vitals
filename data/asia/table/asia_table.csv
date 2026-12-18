@@ -141,6 +141,7 @@ JP,Japan,cpi,All items,2026-07-01,1.9,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,cpi,All items,2026-08-01,1.9,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,cpi,All items,2026-09-01,2.1,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,cpi,All items,2026-10-01,2.3,published,data/jp/cpi/jp_cpi.csv
+JP,Japan,cpi,All items,2026-11-01,2.5,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,food,Food and non-alcoholic beverages (COICOP 01),2015-01-01,4.51,published,data/jp/cpi_food/jp_cpi_food.csv
 JP,Japan,food,Food and non-alcoholic beverages (COICOP 01),2015-02-01,4.39,published,data/jp/cpi_food/jp_cpi_food.csv
 JP,Japan,food,Food and non-alcoholic beverages (COICOP 01),2015-03-01,4.53,published,data/jp/cpi_food/jp_cpi_food.csv
@@ -283,6 +284,7 @@ JP,Japan,food,Food and non-alcoholic beverages (COICOP 01),2026-07-01,4.0,publis
 JP,Japan,food,Food and non-alcoholic beverages (COICOP 01),2026-08-01,3.4,published,data/jp/cpi_food/jp_cpi_food.csv
 JP,Japan,food,Food and non-alcoholic beverages (COICOP 01),2026-09-01,2.8,published,data/jp/cpi_food/jp_cpi_food.csv
 JP,Japan,food,Food and non-alcoholic beverages (COICOP 01),2026-10-01,2.9,published,data/jp/cpi_food/jp_cpi_food.csv
+JP,Japan,food,Food and non-alcoholic beverages (COICOP 01),2026-11-01,1.8,published,data/jp/cpi_food/jp_cpi_food.csv
 JP,Japan,energy,Energy,2015-01-01,-0.5,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,energy,Energy,2015-02-01,-2.1,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,energy,Energy,2015-03-01,-1.0,published,data/jp/cpi/jp_cpi.csv
@@ -425,6 +427,7 @@ JP,Japan,energy,Energy,2026-07-01,0.6,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,energy,Energy,2026-08-01,-0.7,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,energy,Energy,2026-09-01,-0.6,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,energy,Energy,2026-10-01,2.2,published,data/jp/cpi/jp_cpi.csv
+JP,Japan,energy,Energy,2026-11-01,7.7,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,core,"Core 2: less food (excl. alcohol) and energy, plus eating out",2015-01-01,2.2,calculated,data/jp/cpi_core3/jp_cpi_core3.csv
 JP,Japan,core,"Core 2: less food (excl. alcohol) and energy, plus eating out",2015-02-01,2.16,calculated,data/jp/cpi_core3/jp_cpi_core3.csv
 JP,Japan,core,"Core 2: less food (excl. alcohol) and energy, plus eating out",2015-03-01,2.13,calculated,data/jp/cpi_core3/jp_cpi_core3.csv
@@ -567,6 +570,7 @@ JP,Japan,core,"Core 2: less food (excl. alcohol) and energy, plus eating out",20
 JP,Japan,core,"Core 2: less food (excl. alcohol) and energy, plus eating out",2026-08-01,1.71,calculated,data/jp/cpi_core3/jp_cpi_core3.csv
 JP,Japan,core,"Core 2: less food (excl. alcohol) and energy, plus eating out",2026-09-01,2.16,calculated,data/jp/cpi_core3/jp_cpi_core3.csv
 JP,Japan,core,"Core 2: less food (excl. alcohol) and energy, plus eating out",2026-10-01,2.13,calculated,data/jp/cpi_core3/jp_cpi_core3.csv
+JP,Japan,core,"Core 2: less food (excl. alcohol) and energy, plus eating out",2026-11-01,2.17,calculated,data/jp/cpi_core3/jp_cpi_core3.csv
 JP,Japan,official_core,All items less fresh food,2015-01-01,2.2,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,official_core,All items less fresh food,2015-02-01,2.0,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,official_core,All items less fresh food,2015-03-01,2.2,published,data/jp/cpi/jp_cpi.csv
@@ -709,6 +713,7 @@ JP,Japan,official_core,All items less fresh food,2026-07-01,1.8,published,data/j
 JP,Japan,official_core,All items less fresh food,2026-08-01,1.7,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,official_core,All items less fresh food,2026-09-01,2.1,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,official_core,All items less fresh food,2026-10-01,2.2,published,data/jp/cpi/jp_cpi.csv
+JP,Japan,official_core,All items less fresh food,2026-11-01,2.6,published,data/jp/cpi/jp_cpi.csv
 JP,Japan,ppi,PPI (CGPI),2015-01-01,0.3,published,data/jp/ppi/jp_ppi.csv
 JP,Japan,ppi,PPI (CGPI),2015-02-01,0.4,published,data/jp/ppi/jp_ppi.csv
 JP,Japan,ppi,PPI (CGPI),2015-03-01,0.7,published,data/jp/ppi/jp_ppi.csv
@@ -4817,6 +4822,7 @@ MY,Malaysia,cpi,"CPI, all items",2026-07-01,1.8,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,cpi,"CPI, all items",2026-08-01,1.9,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,cpi,"CPI, all items",2026-09-01,1.8,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,cpi,"CPI, all items",2026-10-01,1.9,published,data/my/cpi/my_cpi.csv
+MY,Malaysia,cpi,"CPI, all items",2026-11-01,1.9,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,food,Food & beverages (division 01),2015-01-01,2.8,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,food,Food & beverages (division 01),2015-02-01,2.7,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,food,Food & beverages (division 01),2015-03-01,2.3,published,data/my/cpi/my_cpi.csv
@@ -4959,6 +4965,7 @@ MY,Malaysia,food,Food & beverages (division 01),2026-07-01,1.8,published,data/my
 MY,Malaysia,food,Food & beverages (division 01),2026-08-01,1.9,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,food,Food & beverages (division 01),2026-09-01,1.8,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,food,Food & beverages (division 01),2026-10-01,1.7,published,data/my/cpi/my_cpi.csv
+MY,Malaysia,food,Food & beverages (division 01),2026-11-01,1.8,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,official_core,Core,2019-01-01,0.2,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,official_core,Core,2019-02-01,0.3,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,official_core,Core,2019-03-01,0.5,published,data/my/cpi/my_cpi.csv
@@ -5053,6 +5060,7 @@ MY,Malaysia,official_core,Core,2026-07-01,1.8,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,official_core,Core,2026-08-01,1.7,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,official_core,Core,2026-09-01,1.7,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,official_core,Core,2026-10-01,1.5,published,data/my/cpi/my_cpi.csv
+MY,Malaysia,official_core,Core,2026-11-01,1.6,published,data/my/cpi/my_cpi.csv
 MY,Malaysia,ppi,"PPI, local production",2015-01-01,-6.97,published,data/my/ppi/my_ppi.csv
 MY,Malaysia,ppi,"PPI, local production",2015-02-01,-7.76,published,data/my/ppi/my_ppi.csv
 MY,Malaysia,ppi,"PPI, local production",2015-03-01,-8.87,published,data/my/ppi/my_ppi.csv

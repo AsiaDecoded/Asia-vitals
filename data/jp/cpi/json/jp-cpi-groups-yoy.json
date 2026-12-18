@@ -4,8 +4,8 @@
  "units": "% y/y",
  "freq": "monthly",
  "area": "national",
- "source": "Statistics Bureau of Japan, Consumer Price Index (2025 base), National Oct 2026, Tokyo Oct 2026.",
- "release": "N2026-10_T2026-10",
+ "source": "Statistics Bureau of Japan, Consumer Price Index (2025 base), National Nov 2026, Tokyo Nov 2026.",
+ "release": "N2026-11_T2026-11",
  "columns": [
   "food",
   "housing",
@@ -8884,47 +8884,60 @@
    "education": -3.8,
    "culture_recreation": 4.1,
    "miscellaneous": 1.4
+  },
+  {
+   "date": "2026-11-01",
+   "food": 1.9,
+   "housing": 1.1,
+   "fuel_light_water": 8.9,
+   "furniture": 6.3,
+   "clothing": 1.0,
+   "medical": 2.8,
+   "transport_comm": 2.8,
+   "education": -3.8,
+   "culture_recreation": 4.0,
+   "miscellaneous": 1.4
   }
  ],
  "latest": {
   "food": {
-   "date": "2026-10-01",
-   "value": 2.7
+   "date": "2026-11-01",
+   "value": 1.9
   },
   "housing": {
-   "date": "2026-10-01",
+   "date": "2026-11-01",
    "value": 1.1
   },
   "fuel_light_water": {
-   "date": "2026-10-01",
-   "value": 3.4
+   "date": "2026-11-01",
+   "value": 8.9
   },
   "furniture": {
-   "date": "2026-10-01",
-   "value": 6.0
+   "date": "2026-11-01",
+   "value": 6.3
   },
   "clothing": {
-   "date": "2026-10-01",
-   "value": 1.4
+   "date": "2026-11-01",
+   "value": 1.0
   },
   "medical": {
-   "date": "2026-10-01",
-   "value": 2.9
+   "date": "2026-11-01",
+   "value": 2.8
   },
   "transport_comm": {
-   "date": "2026-10-01",
-   "value": 2.4
+   "date": "2026-11-01",
+   "value": 2.8
   },
   "education": {
-   "date": "2026-10-01",
+   "date": "2026-11-01",
    "value": -3.8
   },
   "culture_recreation": {
-   "date": "2026-10-01",
-   "value": 4.1
+   "date": "2026-11-01",
+   "value": 4.0
   },
   "miscellaneous": {
-   "date": "2026-10-01",
+   "date": "2026-11-01",
    "value": 1.4
   }
  }

@@ -1,7 +1,7 @@
 {
- "code": "K2026-10",
- "label": "Oct 2026",
- "latest_month": "2026-10-01",
+ "code": "K2026-11",
+ "label": "Nov 2026",
+ "latest_month": "2026-11-01",
  "weights": {
   "2010": {
    "coicop01": 1904.0,
@@ -20,13 +20,13 @@
    "energy": 749
   }
  },
- "processed_at": "2026-11-23T08:19:14Z",
- "rows": 190,
+ "processed_at": "2026-12-18T04:40:46Z",
+ "rows": 191,
  "warnings": [
   "y/y vs combined index, same base: max gap 0.17pp"
  ],
- "fingerprint": "bd5b855d3fa27981",
- "long_rows": 190,
+ "fingerprint": "dddc39aea2d1f96a",
+ "long_rows": 191,
  "history": [
   {
    "code": "K2026-09",
@@ -35,6 +35,10 @@
   {
    "code": "K2026-10",
    "processed_at": "2026-11-23T08:19:14Z"
+  },
+  {
+   "code": "K2026-11",
+   "processed_at": "2026-12-18T04:40:46Z"
   }
  ]
 }

@@ -1,9 +1,9 @@
 {
- "code": "F2026-12-08-d43abe",
- "label": "BIS daily to 2026-12-08",
- "latest_date": "2026-12-08",
+ "code": "F2026-12-15-0b7072",
+ "label": "BIS daily to 2026-12-15",
+ "latest_date": "2026-12-15",
  "economies": "JP KR TW HK CN IN ID TH MY SG PH",
- "processed_at": "2026-12-11T05:32:14Z",
+ "processed_at": "2026-12-18T05:21:35Z",
  "rows": 11,
  "warnings": [],
  "history": [
@@ -34,6 +34,10 @@
   {
    "code": "F2026-12-08-d43abe",
    "processed_at": "2026-12-11T05:32:14Z"
+  },
+  {
+   "code": "F2026-12-15-0b7072",
+   "processed_at": "2026-12-18T05:21:35Z"
   }
  ]
 }

@@ -1,14 +1,14 @@
 {
- "code": "N2026-10_T2026-10",
- "label": "National Oct 2026, Tokyo Oct 2026",
- "national_month": "2026-10-01",
- "tokyo_month": "2026-10-01",
+ "code": "N2026-11_T2026-11",
+ "label": "National Nov 2026, Tokyo Nov 2026",
+ "national_month": "2026-11-01",
+ "tokyo_month": "2026-11-01",
  "table": "e-Stat 0004052037 (2025 base)",
- "processed_at": "2026-11-23T08:17:56Z",
- "rows": 47032,
+ "processed_at": "2026-12-18T04:39:25Z",
+ "rows": 47108,
  "warnings": [],
- "fingerprint": "389ac3a4d0f384a6",
- "long_rows": 138208,
+ "fingerprint": "df5c926ac98732d0",
+ "long_rows": 138426,
  "history": [
   {
    "code": "N2026-09_T2026-09",
@@ -17,6 +17,10 @@
   {
    "code": "N2026-10_T2026-10",
    "processed_at": "2026-11-23T08:17:56Z"
+  },
+  {
+   "code": "N2026-11_T2026-11",
+   "processed_at": "2026-12-18T04:39:25Z"
   }
  ]
 }

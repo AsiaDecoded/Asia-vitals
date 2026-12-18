@@ -4,8 +4,8 @@
  "units": "% m/m",
  "freq": "monthly",
  "area": "national",
- "source": "Statistics Bureau of Japan, Consumer Price Index (2025 base), National Oct 2026, Tokyo Oct 2026.",
- "release": "N2026-10_T2026-10",
+ "source": "Statistics Bureau of Japan, Consumer Price Index (2025 base), National Nov 2026, Tokyo Nov 2026.",
+ "release": "N2026-11_T2026-11",
  "columns": [
   "all_sa",
   "core_sa",
@@ -1629,28 +1629,36 @@
    "core_core_sa": 0.2,
    "goods_sa": 0.7,
    "services_sa": 0.2
+  },
+  {
+   "date": "2026-11-01",
+   "all_sa": 0.4,
+   "core_sa": 0.7,
+   "core_core_sa": 0.2,
+   "goods_sa": 0.8,
+   "services_sa": 0.1
   }
  ],
  "latest": {
   "all_sa": {
-   "date": "2026-10-01",
-   "value": 0.5
+   "date": "2026-11-01",
+   "value": 0.4
   },
   "core_sa": {
-   "date": "2026-10-01",
-   "value": 0.3
+   "date": "2026-11-01",
+   "value": 0.7
   },
   "core_core_sa": {
-   "date": "2026-10-01",
+   "date": "2026-11-01",
    "value": 0.2
   },
   "goods_sa": {
-   "date": "2026-10-01",
-   "value": 0.7
+   "date": "2026-11-01",
+   "value": 0.8
   },
   "services_sa": {
-   "date": "2026-10-01",
-   "value": 0.2
+   "date": "2026-11-01",
+   "value": 0.1
   }
  }
 }

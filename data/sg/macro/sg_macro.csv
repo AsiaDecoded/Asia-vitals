@@ -3468,9 +3468,10 @@ x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-04-01,31.7402,,Enterprise 
 x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-05-01,36.0277,,Enterprise Singapore via SingStat,calculated
 x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-06-01,48.8692,,Enterprise Singapore via SingStat,calculated
 x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-07-01,40.547,,Enterprise Singapore via SingStat,calculated
-x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-08-01,49.1457,,Enterprise Singapore via SingStat,calculated
-x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-09-01,51.507,,Enterprise Singapore via SingStat,calculated
-x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-10-01,55.8238,,Enterprise Singapore via SingStat,calculated
+x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-08-01,49.1014,,Enterprise Singapore via SingStat,calculated
+x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-09-01,51.5037,,Enterprise Singapore via SingStat,calculated
+x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-10-01,55.8164,,Enterprise Singapore via SingStat,calculated
+x_nom,"Merchandise exports, S$",% y/y,yoy,up,1,M,2026-11-01,50.8302,,Enterprise Singapore via SingStat,calculated
 m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,1982-01-01,-6.0855,,Enterprise Singapore via SingStat,calculated
 m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,1982-02-01,30.4376,,Enterprise Singapore via SingStat,calculated
 m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,1982-03-01,10.625,,Enterprise Singapore via SingStat,calculated
@@ -4003,12 +4004,13 @@ m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-01-01,16.1162,,Enterpris
 m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-02-01,16.246,,Enterprise Singapore via SingStat,calculated
 m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-03-01,35.0143,,Enterprise Singapore via SingStat,calculated
 m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-04-01,34.1438,,Enterprise Singapore via SingStat,calculated
-m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-05-01,43.1684,,Enterprise Singapore via SingStat,calculated
-m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-06-01,49.5592,,Enterprise Singapore via SingStat,calculated
-m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-07-01,35.7235,,Enterprise Singapore via SingStat,calculated
-m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-08-01,39.2586,,Enterprise Singapore via SingStat,calculated
-m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-09-01,49.946,,Enterprise Singapore via SingStat,calculated
-m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-10-01,44.8783,,Enterprise Singapore via SingStat,calculated
+m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-05-01,43.118,,Enterprise Singapore via SingStat,calculated
+m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-06-01,49.5287,,Enterprise Singapore via SingStat,calculated
+m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-07-01,35.5768,,Enterprise Singapore via SingStat,calculated
+m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-08-01,39.2585,,Enterprise Singapore via SingStat,calculated
+m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-09-01,49.9546,,Enterprise Singapore via SingStat,calculated
+m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-10-01,44.7851,,Enterprise Singapore via SingStat,calculated
+m_nom,"Merchandise imports, S$",% y/y,yoy,none,1,M,2026-11-01,55.4235,,Enterprise Singapore via SingStat,calculated
 tb,Goods balance,% of GDP,pct,up,1,Q,1986-01-01,-10.6899,,SingStat,calculated
 tb,Goods balance,% of GDP,pct,up,1,Q,1986-04-01,-0.0763,,SingStat,calculated
 tb,Goods balance,% of GDP,pct,up,1,Q,1986-07-01,-4.305,,SingStat,calculated
@@ -5415,7 +5417,7 @@ sti,Straits Times Index,Index,level,up,0,M,2026-08-01,5755.36,as of 2026-08-31,C
 sti,Straits Times Index,Index,level,up,0,M,2026-09-01,5675.88,as of 2026-09-30,CNBC (SGX),published
 sti,Straits Times Index,Index,level,up,0,M,2026-10-01,5376.74,as of 2026-10-30,CNBC (SGX),published
 sti,Straits Times Index,Index,level,up,0,M,2026-11-01,4988.56,as of 2026-11-30,CNBC (SGX),published
-sti,Straits Times Index,Index,level,up,0,M,2026-12-01,4909.14,as of 2026-12-10,CNBC (SGX),published
+sti,Straits Times Index,Index,level,up,0,M,2026-12-01,4687.85,as of 2026-12-17,CNBC (SGX),published
 y10,10-year government bond yield,%,pct,none,2,M,1998-06-01,5.3,,MAS via SingStat,published
 y10,10-year government bond yield,%,pct,none,2,M,1998-07-01,5.43,,MAS via SingStat,published
 y10,10-year government bond yield,%,pct,none,2,M,1998-08-01,5.69,,MAS via SingStat,published
@@ -6201,7 +6203,7 @@ ust10,10-year US Treasury yield,%,pct,none,2,M,2026-08-01,4.75,as of 2026-08-31,
 ust10,10-year US Treasury yield,%,pct,none,2,M,2026-09-01,5.29,as of 2026-09-30,US Treasury,published
 ust10,10-year US Treasury yield,%,pct,none,2,M,2026-10-01,4.94,as of 2026-10-30,US Treasury,published
 ust10,10-year US Treasury yield,%,pct,none,2,M,2026-11-01,4.93,as of 2026-11-30,US Treasury,published
-ust10,10-year US Treasury yield,%,pct,none,2,M,2026-12-01,4.88,as of 2026-12-11,US Treasury,published
+ust10,10-year US Treasury yield,%,pct,none,2,M,2026-12-01,4.99,as of 2026-12-17,US Treasury,published
 usdsgd,S$ per US$,S$,level,none,4,M,1981-01-01,2.088,as of 1981-01-30,BIS,published
 usdsgd,S$ per US$,S$,level,none,4,M,1981-02-01,2.103,as of 1981-02-27,BIS,published
 usdsgd,S$ per US$,S$,level,none,4,M,1981-03-01,2.091,as of 1981-03-31,BIS,published
@@ -6753,4 +6755,4 @@ usdsgd,S$ per US$,S$,level,none,4,M,2026-08-01,1.2727,as of 2026-08-31,BIS,publi
 usdsgd,S$ per US$,S$,level,none,4,M,2026-09-01,1.2772,as of 2026-09-30,BIS,published
 usdsgd,S$ per US$,S$,level,none,4,M,2026-10-01,1.2784,as of 2026-10-30,BIS,published
 usdsgd,S$ per US$,S$,level,none,4,M,2026-11-01,1.2916,as of 2026-11-30,BIS,published
-usdsgd,S$ per US$,S$,level,none,4,M,2026-12-01,1.2934,as of 2026-12-08,BIS,published
+usdsgd,S$ per US$,S$,level,none,4,M,2026-12-01,1.3009,as of 2026-12-15,BIS,published
