@@ -121,9 +121,46 @@ dash.calc('cpi_ctab', {
   // Lines, % y/y. series = [{ key, name, color, rows(datasets...) }].
   function lineChart(cardId, ids, series) {
     const ds = ready(document.getElementById(cardId + '-chart'), ids); if (!ds) return;
-    J.chart(cardId, { unit: '% y/y', zero: true, aria: title(cardId),
-      series: series.map((s) => ({ key: s.key, name: s.name, color: s.color, suf: '%', rows: s.rows(...ds) })) });
+    const A = !!J.state.cpiA[cardId];
+    J.state.annual[cardId] = A;
+    J.chart(cardId, { unit: A ? '% y/y, annual average' : '% y/y', zero: true, a: A, aria: title(cardId),
+      series: series.map((s) => ({ key: s.key, name: s.name, color: s.color, suf: '%', rows: A ? annualAvg(s.rows(...ds)) : s.rows(...ds) })) });
   }
+
+  // Monthly | Annual toggle (charts 1 and 2, 18 Dec 2026). Annual = the average of the year's twelve monthly y/y rates
+  // (calculated); the latest year, if incomplete, is the average of its months so far (labelled YTD, its months in the hover).
+  // A year with fewer than twelve months at the start of a series is left out.
+  J.state.annual = J.state.annual || {};
+  J.state.cpiA = J.state.cpiA || {};
+  function annualAvg(ms) {
+    if (!ms.length) return [];
+    const by = new Map();
+    ms.forEach((r) => { const y = r.date.slice(0, 4); (by.get(y) || by.set(y, []).get(y)).push(r); });
+    const last = ms[ms.length - 1].date.slice(0, 4);
+    const out = [];
+    Array.from(by.keys()).sort().forEach((y) => {
+      const v = by.get(y), n = v.length;
+      if (n === 12) out.push({ date: `${y}-01-01`, v: d3.mean(v, (r) => r.v) });
+      else if (y === last && out.length) {
+        const m0 = +v[0].date.slice(5, 7), m1 = +v[n - 1].date.slice(5, 7);
+        if (m0 === 1 && m1 === n) out.push({ date: `${y}-01-01`, v: d3.mean(v, (r) => r.v), h: true, t: n === 1 ? `Jan ${y}` : `Jan–${MONTHS[n - 1]} ${y}` });
+      }
+    });
+    return out;
+  }
+  ['ppi-cpi', 'cpi-measures'].forEach((id) => {
+    const el = document.getElementById(`${id}-seg`); if (!el) return;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const A = b.dataset.f === 'A';
+      if (A === !!J.state.cpiA[id]) return;
+      J.state.cpiA[id] = A;
+      delete J.range[id];
+      if (A) J.startOver[id] = '2010-01-01'; else delete J.startOver[id];
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dash.draw(`${id}-chart`);
+    });
+  });
 
   // y/y as a line on the left axis, m/m as bars on the right axis; the two axes share the zero line.
   function barLine(cardId, ids, line, bar) {
