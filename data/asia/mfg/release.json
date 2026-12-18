@@ -1,11 +1,13 @@
 {
- "code": "F9673465a",
- "label": "Manufacturing sources: JP to 2026-10-01; KR to 2026-10-01; TW to 2026-10-01; MY to 2026-10-01; SG to 2026-10-01; HK to 2026-07-01; CN GVA to 2026-Q3",
+ "code": "Fd9567415",
+ "label": "Manufacturing sources: JP to 2026-10-01; TW to 2026-10-01; MY to 2026-10-01; SG to 2026-10-01; HK to 2026-07-01; CN GVA to 2026-Q3",
  "economies": "HK JP KR MY SG TW",
- "processed_at": "2026-12-14T14:36:31Z",
+ "processed_at": "2026-12-18T05:44:38Z",
  "rows": 10395,
- "warnings": [],
- "fingerprint": "9673465ae0533d7a",
+ "warnings": [
+  "not updated: KR: RuntimeError: ECOS request failed: https://ecos.bok.or.kr/api/StatisticSearch/<key>/json/kr/1/10/901Y032/M/201501/203012/I11AC/1: URLError(TimeoutError('timed out'))"
+ ],
+ "fingerprint": "d9567415d79392de",
  "long_rows": 10395,
  "history": [
   {
@@ -91,6 +93,10 @@
   {
    "code": "F9673465a",
    "processed_at": "2026-12-14T14:36:31Z"
+  },
+  {
+   "code": "Fd9567415",
+   "processed_at": "2026-12-18T05:44:38Z"
   }
  ]
 }
