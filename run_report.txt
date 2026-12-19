@@ -1,0 +1,96 @@
+run at 2026-12-19T05:16:09Z UTC; sources: jp_cpi_estat jp_cpi_contrib_estat jp_cpi_food_estat jp_cpi_core3_estat in_cpi_mospi in_cpi_imf in_cpi_core in_ppi_oea kr_ppi_ecos hk_ppi_censtatd my_cpi_dosm id_cpi_seki id_cons_alt id_jci_seki id_flow_sski id_bop_seki id_fiscal_seki id_fiscal_kemenkeu id_fiscal_gdp id_sbn_djppr id_trade_bps id_macro id_ext_seki my_macro mfg_asia trade_jp trade_th trade_sg sg_ext_singstat trade_my oil_crude
+== jp_cpi_estat
+   unchanged: no change (national 2026-11-01, Tokyo 2026-11-01)
+== jp_cpi_contrib_estat
+   unchanged: no change (latest 2026-11)
+== jp_cpi_food_estat
+   unchanged: no change (report 2026-11)
+== jp_cpi_core3_estat
+   unchanged: no change (latest 2026-11-01)
+== in_cpi_mospi
+   unchanged: not due (have 2026-11-01; next release on the 12th)
+== in_cpi_imf
+   unchanged: no change (latest 2026-09-01)
+== in_cpi_core
+   unchanged: no change (latest 2026-11-01)
+== in_ppi_oea
+   unchanged: not due (have 2026-11-01; next release on the 14th)
+== kr_ppi_ecos
+   ERROR in kr_ppi_ecos; nothing written:
+Traceback (most recent call last):
+  File "/home/runner/work/Asia-vitals/Asia-vitals/pipeline/run.py", line 81, in main
+    res = mod.update(code=args.code, from_dir=args.from_dir, from_file=args.from_file)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Asia-vitals/Asia-vitals/pipeline/sources/kr_ppi_ecos/__init__.py", line 41, in update
+    ecos.put(store, TABLE, ecos.series(TABLE, code, _shift(have, -3), _shift(have, 3)))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Asia-vitals/Asia-vitals/pipeline/core/ecos.py", line 66, in series
+    return _paged("StatisticSearch", [table, "M", start, end, item])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Asia-vitals/Asia-vitals/pipeline/core/ecos.py", line 45, in _paged
+    r = _get([service, KEY, "json", "kr", start, start + PAGE - 1] + list(args))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Asia-vitals/Asia-vitals/pipeline/core/ecos.py", line 38, in _get
+    raise RuntimeError(f"ECOS request failed: {url.replace(KEY, '<key>')}: {err!r}")
+RuntimeError: ECOS request failed: https://ecos.bok.or.kr/api/StatisticSearch/<key>/json/kr/1/10/404Y014/M/202607/202701/*AA: URLError(TimeoutError('timed out'))
+== hk_ppi_censtatd
+   unchanged: no change (PPI 2026-07-01, trade 2026-10-01)
+== my_cpi_dosm
+   unchanged: no change (latest 2026-11-01)
+== id_cpi_seki
+   unchanged: no change (latest Nov 2026)
+== id_cons_alt
+   unchanged: no change
+== id_jci_seki
+   unchanged: no change (latest JCI to Oct 2026 (SEKI III.3))
+== id_flow_sski
+   unchanged: no change (latest foreign equity flows to Oct 2026 (SSKI Table 14))
+== id_bop_seki
+   unchanged: no change (latest Q3 2026 (very provisional), SEKI V.7)
+== id_fiscal_seki
+   unchanged: no change (latest budget and actual to 2025; SBN to Nov 2026)
+== id_fiscal_kemenkeu
+   CHECKS FAILED (1); nothing written for id_fiscal_kemenkeu:
+   - 2026-11: revenue 92.6 - expenditure 88.1 vs balance 67.4
+== id_fiscal_gdp
+   unchanged: no change (latest to 2025; 2026 deficit to 2026-09)
+== id_sbn_djppr
+   unchanged: no change (10-year yield to 2026-12-11; SBN ownership to 2026-12-16)
+== id_trade_bps
+   unchanged: no change (latest Oct 2026)
+== id_macro
+   unchanged: no change (Latest: GDP 2026-07, CPI 2026-11, balance of payments 2026-07, reserves 2026-10)
+== id_ext_seki
+   unchanged: no change (Trade by partner to 2026-10; balance of payments to 2026-Q3; reserves to 2026-11)
+== my_macro
+   unchanged: no change (Latest: GDP 2026-07, CPI 2026-11, trade 2026-11, balance of payments 2026-07, reserves 2026-11-30)
+== mfg_asia
+   UPDATED: JP to 2026-10-01; TW to 2026-10-01; MY to 2026-10-01; SG to 2026-10-01; HK to 2026-07-01; CN GVA to 2026-Q3
+   WARNING: not updated: KR: RuntimeError: ECOS request failed: https://ecos.bok.or.kr/api/StatisticSearch/<key>/json/kr/1/10/901Y032/M/201501/203012/I11AC/1: URLError(TimeoutError('timed out'))
+== trade_jp
+   unchanged: no change (latest 2026-10)
+== trade_th
+   UPDATED: 2026-10: 37592 rows, 45 calls
+== trade_sg
+   UPDATED: 2026-11: 51308 rows, 6 detail months
+== sg_ext_singstat
+   unchanged: no change (Latest: merchandise trade 2026-11, balance of payments 2026-07)
+== trade_my
+   UPDATED: 2026-11: 2630 rows
+   WARNING: METS Exports HS2_digit ['85'] 2012-2016: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS2_digit ['85'] 2017-2021: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS2_digit ['85'] 2022-2026: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS4_digit ['8419', '8470'] 2012-2016: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS4_digit ['8419', '8470'] 2017-2021: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+== oil_crude
+   UPDATED: CN to 2026-10; IN to 2026-09; JP to 2026-10; KR to 2026-10; TH to 2026-10; VN to 2026-11
+   WARNING: ID: no monthly crude oil row in BPS var 2173; labels: ['Jumlah', 'Migas', 'Non Migas', 'Tidak ada']
+== combined long file: 1579384 rows
+== Asia table: unchanged: Asia table unchanged
+== Asia FX: unchanged: Asia FX unchanged
+== Asia manufacturing: unchanged: Asia manufacturing unchanged (HK IN JP KR MY PH SG TH TW VN)
+== Asia trade: UPDATED: 239017 rows; 453 of 627 CEIC series filled
+result: updated=['mfg_asia', 'trade_th', 'trade_sg', 'trade_my', 'oil_crude'] failed=['kr_ppi_ecos', 'id_fiscal_kemenkeu']
+checks:
+   ACTION: shared page file out of step: my/export.js: differs from the shared file
+   ACTION: id_fiscal_kemenkeu has failed in 9 runs in a row since 2026-12-14: its latest data is not being updated
