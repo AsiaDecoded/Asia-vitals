@@ -11,7 +11,7 @@
  },
  "source": "oil_crude",
  "table": "national sources (see the source's docstring)",
- "processed_at": "2026-12-20T05:49:26Z",
+ "processed_at": "2026-12-20T06:26:14Z",
  "rows": 1391,
  "warnings": [
   "ID: BPS WebAPI list/model/th/domain/0000/var/2173/page/1: <urlopen error timed out>"
@@ -23,7 +23,7 @@
   },
   {
    "code": "O2026-11",
-   "processed_at": "2026-12-20T05:49:26Z"
+   "processed_at": "2026-12-20T06:26:14Z"
   }
  ]
 }
