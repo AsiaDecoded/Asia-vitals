@@ -1,20 +1,20 @@
 {
- "code": "C2026-10",
- "label": "October 2026",
- "latest_month": "2026-10-01",
- "release_date": "2026-11-20",
- "report_code": "B10600012026MM10",
- "e501_code": "D56000012026MM10",
+ "code": "C2026-11",
+ "label": "November 2026",
+ "latest_month": "2026-11-01",
+ "release_date": "2026-12-21",
+ "report_code": "B10600012026MM11",
+ "e501_code": "D56000012026MM11",
  "table": "C&SD web tables 510-60001/60001A/60002/60002A/60003/60004, Table E501, Monthly Report on the CPI (web), Annex 1",
- "processed_at": "2026-11-23T08:28:51Z",
- "rows": 220066,
+ "processed_at": "2026-12-22T04:45:13Z",
+ "rows": 220515,
  "warnings": [],
- "long_rows": 142764,
- "contribution_months": 41,
+ "long_rows": 143136,
+ "contribution_months": 42,
  "contribution_max_gap_pp": 0.2,
  "worst_rate_vs_index_pp": 0.145,
  "groups_latest": 77,
- "energy_check_egw_max_diff": 0.094,
+ "energy_check_egw_max_diff": 0.099,
  "energy_weight_vintages": [
   "2019/20",
   "2023",
@@ -23,10 +23,6 @@
  ],
  "core_check_all_items_max_diff": 0.09,
  "upcoming_releases": [
-  {
-   "ref_month": "2026-11",
-   "date": "2026-12-21"
-  },
   {
    "ref_month": "2026-12",
    "date": "2027-01-22"
@@ -46,6 +42,10 @@
   {
    "ref_month": "2027-04",
    "date": "2027-05-20"
+  },
+  {
+   "ref_month": "2027-05",
+   "date": "2027-06-22"
   }
  ],
  "history": [
@@ -56,6 +56,10 @@
   {
    "code": "C2026-10",
    "processed_at": "2026-11-23T08:28:51Z"
+  },
+  {
+   "code": "C2026-11",
+   "processed_at": "2026-12-22T04:45:13Z"
   }
  ]
 }

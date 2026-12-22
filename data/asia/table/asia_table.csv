@@ -2307,6 +2307,7 @@ HK,Hong Kong,cpi,Composite CPI,2026-07-01,1.7,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,cpi,Composite CPI,2026-08-01,1.7,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,cpi,Composite CPI,2026-09-01,1.9,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,cpi,Composite CPI,2026-10-01,2.2,published,data/hk/cpi/hk_cpi.csv
+HK,Hong Kong,cpi,Composite CPI,2026-11-01,2.2,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,food,Food and non-alcoholic beverages (COICOP 01),2015-01-01,2.7,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,food,Food and non-alcoholic beverages (COICOP 01),2015-02-01,3.1,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,food,Food and non-alcoholic beverages (COICOP 01),2015-03-01,3.9,published,data/hk/cpi/hk_cpi.csv
@@ -2449,6 +2450,7 @@ HK,Hong Kong,food,Food and non-alcoholic beverages (COICOP 01),2026-07-01,-0.2,p
 HK,Hong Kong,food,Food and non-alcoholic beverages (COICOP 01),2026-08-01,-0.2,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,food,Food and non-alcoholic beverages (COICOP 01),2026-09-01,-0.3,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,food,Food and non-alcoholic beverages (COICOP 01),2026-10-01,-0.8,published,data/hk/cpi/hk_cpi.csv
+HK,Hong Kong,food,Food and non-alcoholic beverages (COICOP 01),2026-11-01,-0.8,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,energy,"Energy: electricity, towngas, LPG and other fuel, motor fuel groups at published weights, chained each April",2020-10-01,-22.8,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,energy,"Energy: electricity, towngas, LPG and other fuel, motor fuel groups at published weights, chained each April",2020-11-01,-23.4,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,energy,"Energy: electricity, towngas, LPG and other fuel, motor fuel groups at published weights, chained each April",2020-12-01,-32.4,calculated,data/hk/cpi/hk_cpi.csv
@@ -2522,6 +2524,7 @@ HK,Hong Kong,energy,"Energy: electricity, towngas, LPG and other fuel, motor fue
 HK,Hong Kong,energy,"Energy: electricity, towngas, LPG and other fuel, motor fuel groups at published weights, chained each April",2026-08-01,13.2,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,energy,"Energy: electricity, towngas, LPG and other fuel, motor fuel groups at published weights, chained each April",2026-09-01,15.0,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,energy,"Energy: electricity, towngas, LPG and other fuel, motor fuel groups at published weights, chained each April",2026-10-01,15.4,calculated,data/hk/cpi/hk_cpi.csv
+HK,Hong Kong,energy,"Energy: electricity, towngas, LPG and other fuel, motor fuel groups at published weights, chained each April",2026-11-01,16.7,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,core,CPI less food and non-alcoholic beverages and energy,2020-10-01,0.1,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,core,CPI less food and non-alcoholic beverages and energy,2020-11-01,0.2,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,core,CPI less food and non-alcoholic beverages and energy,2020-12-01,-0.1,calculated,data/hk/cpi/hk_cpi.csv
@@ -2595,6 +2598,7 @@ HK,Hong Kong,core,CPI less food and non-alcoholic beverages and energy,2026-07-0
 HK,Hong Kong,core,CPI less food and non-alcoholic beverages and energy,2026-08-01,1.5,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,core,CPI less food and non-alcoholic beverages and energy,2026-09-01,1.6,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,core,CPI less food and non-alcoholic beverages and energy,2026-10-01,2.1,calculated,data/hk/cpi/hk_cpi.csv
+HK,Hong Kong,core,CPI less food and non-alcoholic beverages and energy,2026-11-01,2.1,calculated,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,official_core,Underlying Composite CPI,2015-01-01,2.3,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,official_core,Underlying Composite CPI,2015-02-01,2.8,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,official_core,Underlying Composite CPI,2015-03-01,2.8,published,data/hk/cpi/hk_cpi.csv
@@ -2737,6 +2741,7 @@ HK,Hong Kong,official_core,Underlying Composite CPI,2026-07-01,1.9,published,dat
 HK,Hong Kong,official_core,Underlying Composite CPI,2026-08-01,1.9,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,official_core,Underlying Composite CPI,2026-09-01,2.1,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,official_core,Underlying Composite CPI,2026-10-01,2.0,published,data/hk/cpi/hk_cpi.csv
+HK,Hong Kong,official_core,Underlying Composite CPI,2026-11-01,2.1,published,data/hk/cpi/hk_cpi.csv
 HK,Hong Kong,ppi,"PPI, manufacturing (quarterly; dated at the quarter's first month)",2015-01-01,-0.6,published,data/hk/ppi/hk_ppi.csv
 HK,Hong Kong,ppi,"PPI, manufacturing (quarterly; dated at the quarter's first month)",2015-04-01,-2.8,published,data/hk/ppi/hk_ppi.csv
 HK,Hong Kong,ppi,"PPI, manufacturing (quarterly; dated at the quarter's first month)",2015-07-01,-4.4,published,data/hk/ppi/hk_ppi.csv
