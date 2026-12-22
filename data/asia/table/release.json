@@ -1,10 +1,10 @@
 {
- "code": "A1640a6ba16",
+ "code": "Aa311787760",
  "label": "Asia table",
  "economies": "JP KR TW HK CN IN ID TH MY SG PH VN",
  "latest_cpi_month": "2026-11-01",
- "processed_at": "2026-12-22T05:02:33Z",
- "rows": 6867,
+ "processed_at": "2026-12-22T07:09:31Z",
+ "rows": 6868,
  "warnings": [],
  "missing": [],
  "inputs": {
@@ -13,7 +13,7 @@
   "data/jp/cpi_core3/jp_cpi_core3.csv": "K2026-11",
   "data/jp/ppi/jp_ppi.csv": "M2026-11",
   "data/kr/cpi/kr_cpi.csv": "C2026-11",
-  "data/kr/ppi/kr_ppi.csv": "P2026-10",
+  "data/kr/ppi/kr_ppi.csv": "P2026-11",
   "data/tw/cpi/tw_cpi.csv": "C2026-11",
   "data/tw/ppi/tw_ppi.csv": "P2026-11",
   "data/hk/cpi/hk_cpi.csv": "C2026-11",
@@ -175,6 +175,10 @@
   {
    "code": "A1640a6ba16",
    "processed_at": "2026-12-22T05:02:33Z"
+  },
+  {
+   "code": "Aa311787760",
+   "processed_at": "2026-12-22T07:09:31Z"
   }
  ]
 }

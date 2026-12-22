@@ -1,13 +1,13 @@
 {
- "code": "P2026-10",
- "label": "Oct 2026",
- "latest_month": "2026-10-01",
+ "code": "P2026-11",
+ "label": "Nov 2026",
+ "latest_month": "2026-11-01",
  "table": "ECOS 404Y014, 405Y006 (Bank of Korea PPI and DSPI, 2020 = 100)",
- "processed_at": "2026-11-23T08:27:09Z",
- "rows": 4654,
+ "processed_at": "2026-12-22T06:47:33Z",
+ "rows": 4661,
  "warnings": [],
- "fingerprint": "a9899cac96668a08",
- "long_rows": 9224,
+ "fingerprint": "eb950bb56676c315",
+ "long_rows": 9238,
  "history": [
   {
    "code": "P2026-09",
@@ -16,6 +16,10 @@
   {
    "code": "P2026-10",
    "processed_at": "2026-11-23T08:27:09Z"
+  },
+  {
+   "code": "P2026-11",
+   "processed_at": "2026-12-22T06:47:33Z"
   }
  ]
 }
