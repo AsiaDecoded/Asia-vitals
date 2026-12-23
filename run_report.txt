@@ -1,0 +1,49 @@
+run at 2026-12-23T04:39:04Z UTC; sources: in_cpi_imf sg_cpi_singstat kr_ppi_ecos hk_cpi_censtatd my_cpi_dosm th_xmpi_tpso id_fiscal_kemenkeu id_fiscal_gdp my_macro mfg_asia trade_jp trade_th sg_macro sg_hh trade_my oil_crude
+== in_cpi_imf
+   unchanged: no change (latest 2026-09-01)
+== sg_cpi_singstat
+   unchanged: no change (latest 2026-10-01)
+== kr_ppi_ecos
+   unchanged: no change (latest Nov 2026)
+== hk_cpi_censtatd
+   unchanged: no new report (latest B10600012026MM11)
+== my_cpi_dosm
+   unchanged: no change (latest 2026-11-01)
+== th_xmpi_tpso
+   unchanged: no change (latest Oct 2026)
+== id_fiscal_kemenkeu
+   CHECKS FAILED (1); nothing written for id_fiscal_kemenkeu:
+   - 2026-11: revenue 92.6 - expenditure 88.1 vs balance 67.4
+== id_fiscal_gdp
+   unchanged: no change (latest to 2025; 2026 deficit to 2026-09)
+== my_macro
+   UPDATED: gdp_nom 2026-07 11.80; gdp 2026-07 5.50; hh 2026-07 4.30; gov 2026-07 1.20; gfcf 2026-07 8.10; xgs 2026-07 25.20; mgs 2026-07 26.70; xg 2026-07 25.80; mg 2026-07 25.80; gva_agri 2026-07 1.40; gva_mining 2026-07 -6.10; gva_mfg 2026-07 7.70; gva_cons 2026-07 5.90; gva_serv 2026-07 5.80; unemp 2026-10 3.00; cpi 2026-11 1.90; core 2026-11 1.60; policy 2026-12 2.75; gg_bal 2025-12 -3.53; gg_debt 2025-12 70.50; x_nom 2026-11 75.40; m_nom 2026-11 51.30; tb 2026-07 14.68; ca 2026-07 0.98; reserves 2026-12 132.00; ext_debt 2026-07 74.40; klci 2026-12 1,511.64; y10 2026-12 3.87; ust10 2026-12 5.02; usdmyr 2026-12 4.18
+== mfg_asia
+   unchanged: no change; JP to 2026-10-01; KR to 2026-10-01; TW to 2026-10-01; MY to 2026-10-01; SG to 2026-10-01; HK to 2026-07-01; CN GVA to 2026-Q3
+== trade_jp
+   unchanged: no change (latest 2026-10)
+== trade_th
+   UPDATED: 2026-10: 37592 rows, 45 calls
+== sg_macro
+   UPDATED: gdp_nom 2026-07 18.30; gdp 2026-07 6.10; gva 2026-07 6.50; mfg 2026-07 8.50; cons 2026-07 9.50; serv 2026-07 6.10; cpi 2026-10 1.90; core 2026-10 1.50; ulc 2026-07 -1.15; unemp 2026-07 2.00; layoffs 2026-07 4,890.00; gg_bal 2025-12 4.17; gg_debt 2025-12 165.74; x_nom 2026-11 50.83; m_nom 2026-11 55.42; tb 2026-07 34.47; ca 2026-07 17.66; reserves 2026-11 424.26; ext_debt 2026-04 416.90; sti 2026-12 4,687.85; y10 2026-11 2.17; ust10 2026-12 5.02; usdsgd 2026-12 1.30
+== sg_hh
+   UPDATED: unemployment to 2026-07, saving rate to 2026-07, household balance sheet to 2026-07, household income to 2025: 4034 rows
+== trade_my
+   UPDATED: 2026-11: 2630 rows
+   WARNING: METS Exports HS2_digit ['85'] 2012-2016: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS2_digit ['85'] 2017-2021: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS2_digit ['85'] 2022-2026: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS4_digit ['8419', '8470'] 2012-2016: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+   WARNING: METS Exports HS4_digit ['8419', '8470'] 2017-2021: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))
+== oil_crude
+   UPDATED: CN to 2026-10; IN to 2026-09; JP to 2026-10; KR to 2026-10; TH to 2026-10; VN to 2026-11
+   WARNING: ID: no monthly crude oil row in BPS var 2173; labels: ['Jumlah', 'Migas', 'Non Migas', 'Tidak ada']
+== combined long file: 1579772 rows
+== Asia table: unchanged: Asia table unchanged
+== Asia FX: unchanged: Asia FX unchanged
+== Asia manufacturing: unchanged: Asia manufacturing unchanged (HK IN JP KR MY PH SG TH TW VN)
+== Asia trade: unchanged: Asia trade unchanged
+result: updated=['my_macro', 'trade_th', 'sg_macro', 'sg_hh', 'trade_my', 'oil_crude'] failed=['id_fiscal_kemenkeu']
+checks:
+   ACTION: shared page file out of step: my/export.js: differs from the shared file
+   ACTION: id_fiscal_kemenkeu has failed in 16 runs in a row since 2026-12-14: its latest data is not being updated
