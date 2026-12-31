@@ -10,7 +10,7 @@ dash.calc('fiscal_years', {
     const ITEMS = {
       revenue: { rev: 'Pendapatan Negara dan Hibah', tax: 'Penerimaan Perpajakan', pph: 'Pajak Penghasilan (PPh)', ppn: 'Pajak Pertambahan Nilai (PPN)', pbb: 'Pajak Bumi dan Bangunan (PBB)', bphtb: 'Bea Perolehan Hak Atas Tanah dan Bangunan (BPHTB)1', cukai: 'Cukai', othtax: 'Pajak Lainnya', trade: 'Pajak Perdagangan Internasional', pnbp: 'Penerimaan Negara Bukan Pajak', grant: 'Hibah' },
       expenditure: { exp: 'Belanja Negara', central: 'Belanja Pemerintah Pusat', pers: 'Belanja Pegawai', goods: 'Belanja Barang', capex: 'Belanja Modal', interest: 'Pembayaran Bunga Utang', subsidy: 'Subsidi', grantx: 'Belanja Hibah', social: 'Bantuan Sosial', othx: 'Belanja Lainnya', transfer: 'Transfer Ke Daerah dan Dana Desa', suspen: 'Suspen' },
-      financing: { balance: 'Surplus / Defisit', financing: 'Pembiayaan Bersih', sbn_net: 'Surat Berharga Negara (Neto)' },
+      financing: { balance: 'Surplus / Defisit', financing: 'Pembiayaan Bersih', sbn_net: 'Surat Berharga Negara (Neto)', pmn: 'Penyertaan Modal Negara/Dana Investasi Pemerintah', dppn: 'Dana Pengembangan Pendidikan Nasional' },
     };
     const out = {};
     id_fiscal.forEach((r) => {
@@ -293,6 +293,26 @@ dash.calc('sbn_latest', {
       { key: 'actual', name: 'Actual', color: RED, dec: 2, suf: '%', rows: pt('actual') }] });
   }
 
+  // Overall financing (31 Dec 2026, after the IMF's chart): fiscal balance plus investment financing, % of GDP, annual actuals (calculated).
+  // Investment financing = SEKI IV.3 state capital injections and government investment funds (Penyertaan Modal Negara/Dana
+  // Investasi Pemerintah) + National Education Development Fund (Dana Pengembangan Pendidikan Nasional), as published
+  // (negative = outflow), divided by the same nominal GDP as the balance (id_fiscal_gdp). Overall financing = the two summed.
+  function financingChart() {
+    const id = 'f-fin';
+    const ds = ready(id, ['fiscal_years', 'id_fiscal_gdp']); if (!ds) return;
+    annual(id);
+    const gdp = new Map(ds[1].filter((r) => r.basis === 'actual' && n(r.gdp) != null).map((r) => [Number(r.year), r]));
+    const rows = ds[0].filter((r) => r.basis === 'actual' && r.pmn != null && r.dppn != null && gdp.has(r.year))
+      .map((r) => { const g = gdp.get(r.year), bal = n(g.balance_pct), inv = ((r.pmn + r.dppn) / n(g.gdp)) * 100;
+        return { year: r.year, bal, inv, all: bal == null ? null : bal + inv }; })
+      .filter((r) => r.bal != null).sort((a, b) => a.year - b.year);
+    const pt = (k) => rows.map((r) => ({ date: yd(r.year), v: r[k] }));
+    J.chart(id, { unit: '% of GDP', a: true, zero: true, aria: title(id), series: [
+      { key: 'all', name: 'Overall financing', color: RED, top: true, dec: 2, suf: '%', rows: pt('all') },
+      { key: 'inv', name: 'Investment financing', color: LGREY, bar: true, z: 1, dec: 2, suf: '%', rows: pt('inv') },
+      { key: 'bal', name: 'Fiscal balance', color: BLUE, bar: true, z: 0, dec: 2, suf: '%', rows: pt('bal') }] });
+  }
+
   function mixChart() {
     const id = 'f-mix', rev = J.state.fMix === 'revenue', total = rev ? 'rev' : 'exp';
     const ds = ready(id, ['fiscal_years']); if (!ds) return;
@@ -315,6 +335,7 @@ dash.calc('sbn_latest', {
   J.drawing('f-debt-chart', debtChart);
   J.drawing('f-imf-chart', imfChart);
   J.drawing('f-prim-chart', primaryChart);
+  J.drawing('f-fin-chart', financingChart);
   J.drawing('f-budget-chart', budgetChart);
   J.drawing('f-mix-chart', mixChart);
   J.drawing('f-bb-chart', balBudgetChart);
