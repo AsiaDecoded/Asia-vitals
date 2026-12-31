@@ -1,5 +1,13 @@
-== id_labour_bps
-   993 values; unemployment 2026-08 4.75%; participation 70.59%; formal share 42.2%; under-employment 7.91%; productivity 3.75%; sectors 2018-02..2025-08
-   warning: participation 2026-02-01: var 2518 Total 95.32 outside 55-80, left out
-   warning: employment ('2023-02-01', 'G'): var 1971 26238814 vs var 2479 2623881; var 1971 kept
-   warning: employment ('2023-02-01', 'P'): var 1971 6736078 vs var 2479 673607; var 1971 kept
+== id_jci_yahoo
+   1990-04-06..2026-12-30; 8943 days; latest 5,151.49
+== id_jci_seki
+Traceback (most recent call last):
+  File "/home/runner/work/Asia-vitals/Asia-vitals/pipeline/tools/id_run.py", line 21, in main
+    res = importlib.import_module(f"sources.{name}").update(force=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Asia-vitals/Asia-vitals/pipeline/sources/id_jci_seki/__init__.py", line 73, in update
+    b, lm = seki.download("3_3")
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Asia-vitals/Asia-vitals/pipeline/core/seki.py", line 35, in download
+    raise RuntimeError(f"SEKI TABEL{n}.xls: {err}")
+RuntimeError: SEKI TABEL3_3.xls: TABEL3_3.xls is not an Excel file (b'<!-- saved from url=(0014)about:internet -->\r\n\r\n<!DOCTYPE HT')
