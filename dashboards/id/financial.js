@@ -97,8 +97,12 @@
   // x = months since the start (calendar days / 30.44), from 12 months before to 36 after. Higher = weaker rupiah.
   const TK = [-12, -6, 0, 6, 12, 18, 24, 30, 36];
   const tlab = (m) => (m === 0 ? 't' : m < 0 ? `t${m}m` : `t+${m}m`);
-  const EPIS = [['1997-07-02', 'AFC (2 Jul 1997 = 100)', '#BD1B21'], ['2025-08-25', 'August 2025 protests (25 Aug 2025 = 100)', '#0C84FF']];
-  function episodeChart(id = 'x-epi', ds = 'id_fx_daily', field = 'usd_idr', EP = EPIS, vfmt = (v) => `Rp${fmt(v)}`) {
+  const EPIS = [['1997-07-02', 'AFC', '#BD1B21'], ['2025-08-25', 'August 2025 protests', '#0C84FF']];
+  // house style (asia-decoded-chart-style): tick-box legend that hides an episode and rescales the axis; unit above the
+  // y-axis; margins 28/18/26/40; axis lines; labels every 6 months with major (5 px) and minor (2.5 px, monthly) ticks;
+  // dashed crosshair; tooltip "Name, date: value" for the episode nearest the pointer
+  J.state.epiOff = J.state.epiOff || {};
+  function episodeChart(id = 'x-epi', ds = 'id_fx_daily', field = 'usd_idr', EP = EPIS, vfmt = (v) => `Rp${fmt(v)}`, unit = 'Index, start = 100') {
     const box = document.getElementById(`${id}-chart`);
     const D = dash.data(ds);
     if (bad(D)) { J.fail(box); return; }
@@ -110,42 +114,58 @@
       end.setUTCFullYear(end.getUTCFullYear() + 3); beg.setUTCFullYear(beg.getUTCFullYear() - 1);
       const pts = all.filter((r) => dt(r.date) >= beg && dt(r.date) <= end)
         .map((r) => ({ date: r.date, v: r.v, idx: (r.v / b.v) * 100, m: (dt(r.date) - t0) / 864e5 / 30.44 }));
-      return { d0, base: b, name, col, pts };
+      return { key: d0, d0, base: b, name, col, pts };
     }).filter(Boolean);
-    const H = J.H(box, 300), W = box.clientWidth;
-    box.replaceChildren();
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const hi = d3.max(ser, (s) => d3.max(s.pts, (p) => p.idx)), lo = d3.min(ser, (s) => d3.min(s.pts, (p) => p.idx));
-    const y = d3.scaleLinear([Math.min(90, lo), hi], [H - 24, 10]).nice();
-    const ticks = y.ticks(6), ml = J.textWidth(svg, ticks.map(fmt)) + 10;
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y)
-      .attr('stroke', (v) => (v === 100 ? 'var(--ad-axis)' : 'var(--ad-grid)'));
-    J.axisStyle(svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickFormat(fmt)));
-    const x = d3.scaleLinear([-12, 36], [ml, W - 8]);
-    J.axisStyle(svg.append('g').attr('transform', `translate(0,${H - 20})`)
-      .call(d3.axisBottom(x).tickValues(TK).tickSize(0).tickFormat(tlab)));
-    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--ad-axis)').attr('stroke-dasharray', '3 3');
-    ser.forEach((s) => svg.append('path').attr('d', d3.line().x((p) => x(p.m)).y((p) => y(p.idx))(s.pts))
-      .attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', 1.8));
+    const off = J.state.epiOff[id] || (J.state.epiOff[id] = {});
     const lg = document.getElementById(`${id}-legend`);
     if (lg) {
       lg.replaceChildren();
-      ser.forEach((s) => { const sp = document.createElement('span'), mk = document.createElement('span'); mk.className = 'ln'; mk.style.background = s.col; sp.append(mk, document.createTextNode(s.name)); lg.appendChild(sp); });
+      ser.forEach((s) => {
+        const on = !off[s.key];
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chk'; b.setAttribute('aria-pressed', String(on));
+        b.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="#495057"/>${on ? '<path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#495057" stroke-width="1.4"/>' : ''}</svg><span class="ad-dot" style="background:${s.col}"></span>`;
+        b.append(document.createTextNode(s.name));
+        b.addEventListener('click', () => { off[s.key] = on; dash.draw(`${id}-chart`); });
+        lg.appendChild(b);
+      });
     }
+    const shown = ser.filter((s) => !off[s.key]);
+    const H = J.H(box, 340), W = box.clientWidth, INK = '#495057', m = { t: 28, r: 18, b: 26, l: 40 };
+    box.replaceChildren();
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text(unit);
+    if (!shown.length) return;
+    const hi = d3.max(shown, (s) => d3.max(s.pts, (p) => p.idx)), lo = d3.min(shown, (s) => d3.min(s.pts, (p) => p.idx));
+    const y = d3.scaleLinear([Math.min(100, lo), Math.max(100, hi)], [H - m.b, m.t]).nice(6);
+    const ticks = y.ticks(6);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y)
+      .attr('stroke', (v) => (v === 100 ? INK : 'var(--ad-grid)'));
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickPadding(8).tickFormat(fmt));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', INK);
+    const x = d3.scaleLinear([-12, 36], [m.l, W - m.r]);
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
+    d3.range(-12, 37).forEach((k) => {
+      const major = TK.includes(k), p = x(k);
+      xa.append('line').attr('x1', p).attr('x2', p).attr('y2', major ? 5 : 2.5).attr('stroke', INK);
+      if (major) xa.append('text').attr('x', p).attr('y', 17).attr('text-anchor', 'middle').text(tlab(k));
+    });
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', INK).attr('stroke-dasharray', '3 3');
+    shown.forEach((s) => svg.append('path').attr('d', d3.line().x((p) => x(p.m)).y((p) => y(p.idx))(s.pts))
+      .attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', 2));
     const card = document.getElementById(id), tip = J.tip(card);
-    const rule = svg.append('line').attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--color-fg)').attr('opacity', 0.25).attr('display', 'none');
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', INK).attr('stroke-dasharray', '3 3').attr('display', 'none');
     const bis = d3.bisector((p) => p.m).center;
     const dd = (s) => `${Number(s.slice(8, 10))} ${MON[Number(s.slice(5, 7)) - 1]} ${s.slice(0, 4)}`;
-    svg.append('rect').attr('x', ml).attr('width', W - 8 - ml).attr('height', H).attr('fill', 'transparent')
+    svg.append('rect').attr('x', m.l).attr('width', W - m.r - m.l).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
-        const [mx] = d3.pointer(ev), m = x.invert(mx);
-        rule.attr('display', null).attr('x1', x(m)).attr('x2', x(m));
-        const lines = ser.map((s) => {
-          const p = s.pts[bis(s.pts, m)];
-          return p && Math.abs(p.m - m) < 0.5 ? [s.col, `${s.name.split(' (')[0]}, ${dd(p.date)}`, `${p.idx.toFixed(1)} (${vfmt(p.v)})`] : [s.col, s.name.split(' (')[0], '—'];
-        });
+        const [mx, my] = d3.pointer(ev), mm = x.invert(mx);
+        const hits = shown.map((s) => ({ s, p: s.pts[bis(s.pts, mm)] })).filter((h) => h.p && Math.abs(h.p.m - mm) < 0.5);
+        if (!hits.length) { rule.attr('display', 'none'); tip.style.display = 'none'; return; }
+        const h = hits.reduce((a, c) => (Math.abs(y(c.p.idx) - my) < Math.abs(y(a.p.idx) - my) ? c : a));
+        rule.attr('display', null).attr('x1', x(h.p.m)).attr('x2', x(h.p.m));
         const cr = card.getBoundingClientRect();
-        J.showTip(card, tip, m < 0 ? `t − ${(-m).toFixed(1)} months` : `t + ${m.toFixed(1)} months`, lines, ev.clientX - cr.left, ev.clientY - cr.top);
+        J.showTip(card, tip, '', [[h.s.col, `${h.s.name}, ${dd(h.p.date)}: `, `${h.p.idx.toFixed(1)} (${vfmt(h.p.v)})`]], ev.clientX - cr.left, ev.clientY - cr.top);
       })
       .on('mouseleave', () => { rule.attr('display', 'none'); tip.style.display = 'none'; });
   }
@@ -201,7 +221,7 @@
 
   // JCI in the two episodes, daily close (Yahoo Finance) indexed to 100 on the first trading day of each episode
   // (calculated), as chart 3. Higher = stronger market.
-  const JEPIS = [['1997-07-02', 'AFC (2 Jul 1997 = 100)', '#BD1B21'], ['2025-08-25', 'August 2025 protests (25 Aug 2025 = 100)', '#0C84FF']];
+  const JEPIS = [['1997-07-02', 'AFC', '#BD1B21'], ['2025-08-25', 'August 2025 protests', '#0C84FF']];
   const jciEpiChart = () => episodeChart('x-jepi', 'id_jci_daily', 'close', JEPIS, (v) => d3.format(',.0f')(v));
 
 
@@ -485,7 +505,7 @@
   J.drawing('x-eqf-chart', eqfChart);
   J.drawing('x-daily-chart', dailyChart);
   J.drawing('x-monthly-chart', monthlyChart);
-  J.drawing('x-epi-chart', () => episodeChart());
+  J.drawing('x-epi-chart', () => episodeChart('x-epi', 'id_fx_daily', 'usd_idr', EPIS, (v) => `Rp${fmt(v)}`, 'Index, start = 100 (higher = weaker rupiah)'));
   J.drawing('x-jcid-chart', jciDailyChart);
   J.drawing('x-jci-chart', jciChart);
   J.drawing('x-jepi-chart', jciEpiChart);
