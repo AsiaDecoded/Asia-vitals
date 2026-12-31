@@ -8,8 +8,12 @@ import sys
 import zipfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from pipeline.sources.id_debt_suspi import INDEX, PAGE, ROMAN, get, zip_of  # noqa: E402
+import importlib.util  # noqa: E402
+PIPE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PIPE))
+spec = importlib.util.spec_from_file_location("suspi_src", PIPE / "sources" / "id_debt_suspi" / "__init__.py")
+src = importlib.util.module_from_spec(spec); spec.loader.exec_module(src)
+INDEX, PAGE, ROMAN, get, zip_of = src.INDEX, src.PAGE, src.ROMAN, src.get, src.zip_of
 
 out = Path(sys.argv[1]); (out / "csv").mkdir(parents=True, exist_ok=True)
 import openpyxl  # noqa: E402
