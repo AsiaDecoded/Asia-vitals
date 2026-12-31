@@ -32,8 +32,7 @@
 
   // house-style frame (asia-decoded-chart-style): unit inside the chart above the y-axis; margins 28/18/26/40; axis
   // lines; y labels 8 px from the axis; year labels every 1, 2, 5 or 10 years (smallest with 40 px each) counted from
-  // the first year shown, with major (5 px) and minor (2.5 px) ticks; a window that does not start in January labels
-  // its first position with its month ("Mar 98") and drops a year label that would collide with it
+  // the first year shown, with major (5 px) and minor (2.5 px) ticks
   function adFrame(box, lo, hi, H, d0, d1, unit) {
     const W = box.clientWidth, INK = '#495057', m = { t: 28, r: 18, b: 26, l: 40 };
     box.replaceChildren();
@@ -49,17 +48,14 @@
     const x = d3.scaleUtc([dt(d0), dt(d1)], [m.l, W - m.r]);
     const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
     xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
-    const jan = d0.slice(5, 10) === '01-01' || d0.slice(5, 7) === '01' && Number(d0.slice(8, 10)) <= 7;
-    const y0 = Number(d0.slice(0, 4)) + (jan ? 0 : 1), y1 = Number(d1.slice(0, 4));
+    // the first position always carries the year of the first point, even when the window starts mid-year; a regular
+    // year label that would collide with it is dropped
+    const y0 = Number(d0.slice(0, 4)), y1 = Number(d1.slice(0, 4));
     const pxYear = x(dt(`${y0 + 1}-01-01`)) - x(dt(`${y0}-01-01`));
     const every = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
-    const yrs = d3.range(y0, y1 + 1).map((yy) => ({ yy, p: jan && yy === y0 ? m.l : x(dt(`${yy}-01-01`)), major: (yy - y0) % every === 0 }))
+    const yrs = d3.range(y0, y1 + 1).map((yy) => ({ yy, p: yy === y0 ? m.l : x(dt(`${yy}-01-01`)), major: (yy - y0) % every === 0 }))
       .filter((k) => k.p >= m.l - 0.5 && k.p <= W - m.r + 0.5);
-    if (!jan) {
-      yrs.forEach((k) => { if (k.p - m.l < 40) k.major = false; });
-      xa.append('line').attr('x1', m.l).attr('x2', m.l).attr('y2', 5).attr('stroke', INK);
-      xa.append('text').attr('x', m.l).attr('y', 17).attr('text-anchor', 'middle').text(`${MON[Number(d0.slice(5, 7)) - 1]} ${d0.slice(2, 4)}`);
-    }
+    yrs.forEach((k) => { if (k.yy !== y0 && k.p - m.l < 40) k.major = false; });
     yrs.forEach((k) => {
       xa.append('line').attr('x1', k.p).attr('x2', k.p).attr('y2', k.major ? 5 : 2.5).attr('stroke', INK);
       if (k.major) xa.append('text').attr('x', k.p).attr('y', 17).attr('text-anchor', 'middle').text(k.yy);
