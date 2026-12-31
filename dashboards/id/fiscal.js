@@ -287,7 +287,8 @@ dash.calc('sbn_latest', {
     const pt = (k) => rows.filter(([, o]) => n(o.r[k]) != null).map(([y, o]) => ({ date: yd(y), v: n(o.r[k]), t: o.q !== 4 ? `End-${MON[o.q * 3 - 1]} ${y}` : null }));
     J.chart(id, { unit: '% of GDP', a: true, zero: true, aria: title(id), series: [
       { key: 'gg', name: 'General govt', color: YELLOW, bar: true, z: 0, dec: 1, suf: '%', rows: pt('gg_pct') },
-      { key: 'soe', name: 'SOEs', color: BLUE, bar: true, z: 1, dec: 1, suf: '%', rows: pt('soe_pct') }] });
+      { key: 'nfpc', name: 'Non-financial SOEs', color: BLUE, bar: true, z: 1, dec: 1, suf: '%', rows: pt('nfpc_pct') },
+      { key: 'fpc', name: 'Financial SOEs incl. BI', color: NAVY, bar: true, z: 2, dec: 1, suf: '%', rows: pt('fpc_pct') }] });
   }
 
   function balBudgetChart() {
