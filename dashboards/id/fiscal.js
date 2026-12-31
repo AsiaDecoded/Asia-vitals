@@ -306,8 +306,17 @@ dash.calc('sbn_latest', {
       .map((r) => { const g = gdp.get(r.year), bal = n(g.balance_pct), inv = ((r.pmn + r.dppn) / n(g.gdp)) * 100;
         return { year: r.year, bal, inv, all: bal == null ? null : bal + inv }; })
       .filter((r) => r.bal != null).sort((a, b) => a.year - b.year);
-    const pt = (k) => rows.map((r) => ({ date: yd(r.year), v: r[k] }));
-    J.chart(id, { unit: '% of GDP', a: true, zero: true, aria: title(id), series: [
+    // 2026F (government projection, labelled F): deficit outlook Rp 734.3 trn = 2.85% of GDP (Ministry of Finance, mid-year
+    // report, 7 Jul 2026); investment financing at the APBN 2026 ceiling of Rp 203.1 trn (no revised figure published),
+    // divided by the GDP implied by the deficit outlook (734.3 / 2.85% = Rp 25,765 trn; calculated). The Ministry's
+    // investment financing covers more items than the two SEKI lines used for 2008-2025.
+    const F = { year: 2026, defRp: 734.3, defPct: 2.85, invRp: 203.1 };
+    if (!rows.some((r) => r.year >= F.year)) {
+      const inv = -(F.invRp / (F.defRp / (F.defPct / 100))) * 100;
+      rows.push({ year: F.year, bal: -F.defPct, inv, all: -F.defPct + inv, f: true });
+    }
+    const pt = (k) => rows.map((r) => ({ date: yd(r.year), v: r[k], f: !!r.f, t: r.f ? `${r.year}F` : null }));
+    J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id), series: [
       { key: 'all', name: 'Overall financing', color: RED, top: true, dec: 2, suf: '%', rows: pt('all') },
       { key: 'inv', name: 'Investment financing', color: LGREY, bar: true, z: 1, dec: 2, suf: '%', rows: pt('inv') },
       { key: 'bal', name: 'Fiscal balance', color: BLUE, bar: true, z: 0, dec: 2, suf: '%', rows: pt('bal') }] });
