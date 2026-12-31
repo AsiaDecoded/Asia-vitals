@@ -308,12 +308,12 @@ dash.calc('sbn_latest', {
       .filter((r) => r.bal != null).sort((a, b) => a.year - b.year);
     // Projections (labelled F; assumptions set by Asia Decoded, 31 Dec 2026):
     // 2026F: fiscal balance -2.85% of GDP (Ministry of Finance deficit outlook, Rp 734.3 trn, mid-year report of 7 Jul 2026);
-    //   investment financing -0.35% of GDP (assumption: Rp 73.9 trn realised to end-November = 0.29% of the GDP implied by
+    //   investment financing -0.4% of GDP (assumption: Rp 73.9 trn realised to end-November = 0.29% of the GDP implied by
     //   the deficit outlook, plus December).
     // 2027F: fiscal balance -2.9% of GDP (assumption; budget law UU 26/2026: -2.40%); investment financing at the budget's
     //   Rp 203.9 trn divided by the GDP implied by the budget's deficit ratio (671.16 / 2.40% = Rp 27,965 trn; calculated).
     // The Ministry's investment financing covers more items than the two SEKI lines used for 2008-2025.
-    const F = [{ year: 2026, bal: -2.85, inv: -0.35 }, { year: 2027, bal: -2.9, inv: -(203.9 / (671.16 / 0.024)) * 100 }];
+    const F = [{ year: 2026, bal: -2.85, inv: -0.4 }, { year: 2027, bal: -2.9, inv: -(203.9 / (671.16 / 0.024)) * 100 }];
     F.forEach((p) => { if (!rows.some((r) => r.year >= p.year)) rows.push({ year: p.year, bal: p.bal, inv: p.inv, all: p.bal + p.inv, f: true }); });
     const pt = (k) => rows.map((r) => ({ date: yd(r.year), v: r[k], f: !!r.f, t: r.f ? `${r.year}F` : null }));
     J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id), refs: [{ v: -3, label: 'Fiscal deficit limit' }], series: [
