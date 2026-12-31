@@ -268,9 +268,9 @@ dash.calc('sbn_latest', {
       last.forEach(({ q, r }, y) => { const v = n(pct ? r.total_pct : r.total); if (v != null) tp.set(y, { date: yd(y), v: pct ? v : v / 1000, t: q !== 4 ? `End-${MON[q * 3 - 1]} ${y}` : null }); });
     }
     J.chart(id, { unit: { pct: '% of GDP', usd: 'US$ bn', rp: 'Rp trn' }[mode], a: true, zero: true, aria: title(id), series: [
-      { key: 'gg', name: 'General government', color: RED, dec: pct ? 2 : 1, suf: pct ? '%' : '', rows: [...gg.values()].filter((r) => r.v != null).sort(byDate) }]
+      { key: 'gg', name: 'General government', color: NAVY, dec: pct ? 2 : 1, suf: pct ? '%' : '', rows: [...gg.values()].filter((r) => r.v != null).sort(byDate) }]
       .concat(cg.size ? [{ key: 'cg', name: 'Central government', color: BLUE, dec: 2, suf: '%', rows: [...cg.values()].sort(byDate) }] : [])
-      .concat(tp.size ? [{ key: 'tp', name: 'Total public sector', color: NAVY, dec: pct ? 1 : 1, suf: pct ? '%' : '', rows: [...tp.values()].sort(byDate) }] : []) });
+      .concat(tp.size ? [{ key: 'tp', name: 'Total public sector', color: RED, dec: pct ? 1 : 1, suf: pct ? '%' : '', rows: [...tp.values()].sort(byDate) }] : []) });
   }
 
   // Total public sector debt (31 Dec 2026, after the CEIC chart): SUSPI (Bank Indonesia and Ministry of Finance) tables 1-3,
