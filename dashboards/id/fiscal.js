@@ -264,6 +264,23 @@ dash.calc('sbn_latest', {
       .concat(cg.size ? [{ key: 'cg', name: 'Central government', color: BLUE, dec: 2, suf: '%', rows: [...cg.values()].sort(byDate) }] : []) });
   }
 
+  // Total public sector debt (31 Dec 2026, after the CEIC chart): SUSPI (Bank Indonesia and Ministry of Finance) tables 1-3,
+  // gross debt of general government and of public corporations (SOEs = non-financial table 2 + financial table 3,
+  // the latter including state banks' deposits), Rp, at year-ends plus the latest quarter; % of GDP calculated on
+  // four-quarter BPS nominal GDP (data/id/debt/id_public_sector_debt.csv, read from the SUSPI workbooks).
+  function psdChart() {
+    const id = 'f-psd';
+    const ds = ready(id, ['id_public_sector_debt']); if (!ds || !ds[0].length) return;
+    annual(id);
+    const by = new Map();
+    ds[0].forEach((r) => { const y = Number(r.quarter.slice(0, 4)), q = Number(r.quarter.slice(-1)); if (!by.has(y) || q > by.get(y).q) by.set(y, { q, r }); });
+    const rows = [...by.entries()].sort((a, b) => a[0] - b[0]);
+    const pt = (k) => rows.filter(([, o]) => n(o.r[k]) != null).map(([y, o]) => ({ date: yd(y), v: n(o.r[k]), t: o.q !== 4 ? `End-${MON[o.q * 3 - 1]} ${y}` : null }));
+    J.chart(id, { unit: '% of GDP', a: true, zero: true, aria: title(id), series: [
+      { key: 'gg', name: 'General govt', color: YELLOW, bar: true, z: 0, dec: 1, suf: '%', rows: pt('gg_pct') },
+      { key: 'soe', name: 'SOEs', color: BLUE, bar: true, z: 1, dec: 1, suf: '%', rows: pt('soe_pct') }] });
+  }
+
   function balBudgetChart() {
     // budget law (id_budget_law) against actual (SEKI), % of GDP (calculated: both divided by actual nominal GDP,
     // id_fiscal_gdp); toggle: fiscal balance, revenue and grants, expenditure. For years with no actual GDP yet the
@@ -342,6 +359,7 @@ dash.calc('sbn_latest', {
 
   J.drawing('f-balance-chart', balanceChart);
   J.drawing('f-debt-chart', debtChart);
+  J.drawing('f-psd-chart', psdChart);
   J.drawing('f-imf-chart', imfChart);
   J.drawing('f-prim-chart', primaryChart);
   J.drawing('f-fin-chart', financingChart);
