@@ -30,9 +30,51 @@
     return { svg, x, y, W, ml };
   }
 
+  // house-style frame (asia-decoded-chart-style): unit inside the chart above the y-axis; margins 28/18/26/40; axis
+  // lines; y labels 8 px from the axis; year labels every 1, 2, 5 or 10 years (smallest with 40 px each) counted from
+  // the first year shown, with major (5 px) and minor (2.5 px) ticks; a window that does not start in January labels
+  // its first position with its month ("Mar 98") and drops a year label that would collide with it
+  function adFrame(box, lo, hi, H, d0, d1, unit) {
+    const W = box.clientWidth, INK = '#495057', m = { t: 28, r: 18, b: 26, l: 40 };
+    box.replaceChildren();
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    svg.append('text').attr('x', 0).attr('y', m.t - 14).text(unit);
+    const y = d3.scaleLinear([lo, hi], [H - m.b, m.t]).nice(6);
+    const ticks = y.ticks(6);
+    m.l = Math.max(40, J.textWidth(svg, ticks.map(fmt)) + 12);      // room for five-digit labels
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y)
+      .attr('stroke', 'var(--ad-grid)');
+    const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(0).tickPadding(8).tickFormat(fmt));
+    ya.attr('font-size', null).attr('font-family', null); ya.select('.domain').attr('stroke', INK);
+    const x = d3.scaleUtc([dt(d0), dt(d1)], [m.l, W - m.r]);
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`);
+    xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', INK);
+    const jan = d0.slice(5, 10) === '01-01' || d0.slice(5, 7) === '01' && Number(d0.slice(8, 10)) <= 7;
+    const y0 = Number(d0.slice(0, 4)) + (jan ? 0 : 1), y1 = Number(d1.slice(0, 4));
+    const pxYear = x(dt(`${y0 + 1}-01-01`)) - x(dt(`${y0}-01-01`));
+    const every = [1, 2, 5, 10].find((k) => k * pxYear >= 40) || 10;
+    const yrs = d3.range(y0, y1 + 1).map((yy) => ({ yy, p: jan && yy === y0 ? m.l : x(dt(`${yy}-01-01`)), major: (yy - y0) % every === 0 }))
+      .filter((k) => k.p >= m.l - 0.5 && k.p <= W - m.r + 0.5);
+    if (!jan) {
+      yrs.forEach((k) => { if (k.p - m.l < 40) k.major = false; });
+      xa.append('line').attr('x1', m.l).attr('x2', m.l).attr('y2', 5).attr('stroke', INK);
+      xa.append('text').attr('x', m.l).attr('y', 17).attr('text-anchor', 'middle').text(`${MON[Number(d0.slice(5, 7)) - 1]} ${d0.slice(2, 4)}`);
+    }
+    yrs.forEach((k) => {
+      xa.append('line').attr('x1', k.p).attr('x2', k.p).attr('y2', k.major ? 5 : 2.5).attr('stroke', INK);
+      if (k.major) xa.append('text').attr('x', k.p).attr('y', 17).attr('text-anchor', 'middle').text(k.yy);
+    });
+    return { svg, x, y, W, ml: m.l, mr: m.r, mt: m.t, mb: m.b, ad: true };
+  }
+
   function afc(f, H) {
-    const a = Math.max(f.ml, f.x(dt(AFC[0]))), b = Math.min(f.W - 8, f.x(dt(AFC[1])));
+    const a = Math.max(f.ml, f.x(dt(AFC[0]))), b = Math.min(f.W - (f.ad ? f.mr : 8), f.x(dt(AFC[1])));
     if (b <= a) return;
+    if (f.ad) {      // as J.chart's shaded bands: yellow, label at the top in the chart text style
+      f.svg.insert('rect', 'g').attr('x', a).attr('width', b - a).attr('y', f.mt).attr('height', H - f.mb - f.mt).attr('fill', '#FFC000').attr('opacity', 0.18);
+      f.svg.append('text').attr('x', (a + b) / 2).attr('y', f.mt + 12).attr('text-anchor', 'middle').text('AFC');
+      return;
+    }
     f.svg.insert('rect', ':first-child').attr('x', a).attr('width', b - a).attr('y', 10).attr('height', H - 34)
       .attr('fill', '#FFC000').attr('opacity', 0.18);
     f.svg.append('text').attr('x', (a + b) / 2).attr('y', 22).attr('text-anchor', 'middle').attr('font-size', 11)
@@ -41,9 +83,11 @@
 
   function hover(f, rows, H, cardId, title, lines) {
     const card = document.getElementById(cardId), tip = J.tip(card);
-    const rule = f.svg.append('line').attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--color-fg)').attr('opacity', 0.25).attr('display', 'none');
+    const rule = f.ad
+      ? f.svg.append('line').attr('y1', f.mt).attr('y2', H - f.mb).attr('stroke', '#495057').attr('stroke-dasharray', '3 3').attr('display', 'none')
+      : f.svg.append('line').attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--color-fg)').attr('opacity', 0.25).attr('display', 'none');
     const bis = d3.bisector((r) => r.t).center;
-    f.svg.append('rect').attr('x', f.ml).attr('width', f.W - f.ml).attr('height', H).attr('fill', 'transparent')
+    f.svg.append('rect').attr('x', f.ml).attr('width', f.W - f.ml - (f.ad ? f.mr : 0)).attr('height', H).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
         const [mx] = d3.pointer(ev);
         const r = rows[bis(rows, f.x.invert(mx))]; if (!r) return;
@@ -67,13 +111,13 @@
     let rows = D.data.map((r) => ({ date: r.date, v: Number(r.usd_idr) })).filter((r) => r.v > 0);
     rows = slice(rows, 'x-daily');
     rows.forEach((r) => { r.t = dt(r.date); });
-    const H = J.H(box, 300);
-    const f = frame(box, 0, d3.max(rows, (r) => r.v), H, rows[0].date, rows[rows.length - 1].date);
+    const H = J.H(box, 340);
+    const f = adFrame(box, 0, d3.max(rows, (r) => r.v), H, rows[0].date, rows[rows.length - 1].date, 'Rupiah per US$');
     afc(f, H);
     f.svg.append('path').attr('d', d3.line().x((r) => f.x(r.t)).y((r) => f.y(r.v))(rows))
-      .attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 1.4);
-    hover(f, rows, H, 'x-daily', (r) => `${Number(r.date.slice(8, 10))} ${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}`,
-      (r) => [['#BD1B21', 'Rupiah per US$', d3.format(',.1f')(r.v)]]);
+      .attr('fill', 'none').attr('stroke', '#BD1B21').attr('stroke-width', 2);
+    hover(f, rows, H, 'x-daily', () => '',
+      (r) => [['#BD1B21', `Rupiah per US$, ${Number(r.date.slice(8, 10))} ${MON[Number(r.date.slice(5, 7)) - 1]} ${r.date.slice(0, 4)}: `, d3.format(',.1f')(r.v)]]);
   }
 
   function monthlyChart() {
