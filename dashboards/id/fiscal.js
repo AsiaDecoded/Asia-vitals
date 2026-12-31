@@ -306,21 +306,19 @@ dash.calc('sbn_latest', {
       .map((r) => { const g = gdp.get(r.year), bal = n(g.balance_pct), inv = ((r.pmn + r.dppn) / n(g.gdp)) * 100;
         return { year: r.year, bal, inv, all: bal == null ? null : bal + inv }; })
       .filter((r) => r.bal != null).sort((a, b) => a.year - b.year);
-    // 2026F (government projection, labelled F): deficit outlook Rp 734.3 trn = 2.85% of GDP (Ministry of Finance, mid-year
-    // report, 7 Jul 2026); investment financing at the APBN 2026 ceiling of Rp 203.1 trn (no revised figure published),
-    // divided by the GDP implied by the deficit outlook (734.3 / 2.85% = Rp 25,765 trn; calculated). The Ministry's
-    // investment financing covers more items than the two SEKI lines used for 2008-2025.
-    // 2027F (budget law, UU 26/2026): deficit Rp 671.16 trn = 2.40% of GDP; investment financing Rp 203.9 trn; same method.
-    const F = [{ year: 2026, defRp: 734.3, defPct: 2.85, invRp: 203.1 }, { year: 2027, defRp: 671.16, defPct: 2.40, invRp: 203.9 }];
-    F.forEach((p) => {
-      if (rows.some((r) => r.year >= p.year)) return;
-      const inv = -(p.invRp / (p.defRp / (p.defPct / 100))) * 100;
-      rows.push({ year: p.year, bal: -p.defPct, inv, all: -p.defPct + inv, f: true });
-    });
+    // Projections (labelled F; assumptions set by Asia Decoded, 31 Dec 2026):
+    // 2026F: fiscal balance -2.85% of GDP (Ministry of Finance deficit outlook, Rp 734.3 trn, mid-year report of 7 Jul 2026);
+    //   investment financing -0.35% of GDP (assumption: Rp 73.9 trn realised to end-November = 0.29% of the GDP implied by
+    //   the deficit outlook, plus December).
+    // 2027F: fiscal balance -2.9% of GDP (assumption; budget law UU 26/2026: -2.40%); investment financing at the budget's
+    //   Rp 203.9 trn divided by the GDP implied by the budget's deficit ratio (671.16 / 2.40% = Rp 27,965 trn; calculated).
+    // The Ministry's investment financing covers more items than the two SEKI lines used for 2008-2025.
+    const F = [{ year: 2026, bal: -2.85, inv: -0.35 }, { year: 2027, bal: -2.9, inv: -(203.9 / (671.16 / 0.024)) * 100 }];
+    F.forEach((p) => { if (!rows.some((r) => r.year >= p.year)) rows.push({ year: p.year, bal: p.bal, inv: p.inv, all: p.bal + p.inv, f: true }); });
     const pt = (k) => rows.map((r) => ({ date: yd(r.year), v: r[k], f: !!r.f, t: r.f ? `${r.year}F` : null }));
-    J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id), series: [
+    J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id), refs: [{ v: -3, label: 'Fiscal deficit limit' }], series: [
       { key: 'all', name: 'Overall financing', color: RED, top: true, dec: 2, suf: '%', rows: pt('all') },
-      { key: 'inv', name: 'Investment financing', color: LGREY, bar: true, z: 1, dec: 2, suf: '%', rows: pt('inv') },
+      { key: 'inv', name: 'Investment financing', color: YELLOW, bar: true, z: 1, dec: 2, suf: '%', rows: pt('inv') },
       { key: 'bal', name: 'Fiscal balance', color: BLUE, bar: true, z: 0, dec: 2, suf: '%', rows: pt('bal') }] });
   }
 
