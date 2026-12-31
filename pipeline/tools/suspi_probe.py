@@ -18,12 +18,28 @@ INDEX, PAGE, ROMAN, get, zip_of = src.INDEX, src.PAGE, src.ROMAN, src.get, src.z
 out = Path(sys.argv[1]); (out / "csv").mkdir(parents=True, exist_ok=True)
 import openpyxl  # noqa: E402
 
-idx = get(INDEX).decode("utf-8", "replace")
-rel = sorted({(int(y), ROMAN[q]) for q, y in re.findall(r"SUSPI_TW(IV|III|II|I)_(\d{4})\.aspx", idx)})
-ly, lq = rel[-1]
-page = PAGE.format(q={v: k for k, v in ROMAN.items()}[lq], y=ly)
-z = zip_of(page)
-lines = [f"latest release {ly} Q{lq}: {page}", f"zip {z}"]
+lines = []
+try:
+    idx = get(INDEX).decode("utf-8", "replace")
+    (out / "index.html").write_text(idx, encoding="utf-8")
+    rel = sorted({(int(y), ROMAN[q]) for q, y in re.findall(r"SUSPI_TW(IV|III|II|I)_(\d{4})", idx, re.I)})
+except Exception as e:  # noqa: BLE001
+    rel = []; lines.append(f"index failed: {e!r}")
+# newest first: the index's latest, then known recent release pages
+cands = ([PAGE.format(q={v: k for k, v in ROMAN.items()}[rel[-1][1]], y=rel[-1][0])] if rel else []) + [
+    PAGE.format(q=q, y=y) for y, q in ((2026, "III"), (2026, "II"), (2026, "I"), (2025, "IV"))]
+page = z = None
+for c in cands:
+    try:
+        z = zip_of(c)
+    except Exception as e:  # noqa: BLE001
+        lines.append(f"{c}: {e!r}"); continue
+    if z:
+        page = c; break
+    lines.append(f"{c}: no zip link")
+lines += [f"release page {page}", f"zip {z}"]
+if not z:
+    (out / "suspi_layout.txt").write_text("\n".join(lines), encoding="utf-8"); print("\n".join(lines)); sys.exit(0)
 zb = get(z)
 (out / "suspi_latest.zip").write_bytes(zb)
 with zipfile.ZipFile(io.BytesIO(zb)) as zf:
