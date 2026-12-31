@@ -307,6 +307,7 @@
 #g-comp-table th.g-latest { text-align: center; border-bottom: 1px solid var(--color-border-line); }
 /* Overall financing chart (31 Dec 2026, at Pri's request): larger text than the house size for everything except the title */
 #f-fin { --cds-font-size-caption: 15px; }
-#f-fin .ad-top .jg-legend, #f-fin .ad-units { font-size: 15px; }
-#f-fin .ad-foot > span:first-child, #f-fin .ad-foot .ad-brand { font-size: 13px; }
+#f-fin .ad-top .jg-legend { font-size: 17px; }
+#f-fin .ad-units { font-size: 15px; }
+#f-fin .ad-foot > span:first-child, #f-fin .ad-foot .ad-brand { font-size: 15px; }
 #f-fin .ad-slider-lbl { font-size: 14px; }
