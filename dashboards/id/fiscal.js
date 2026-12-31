@@ -356,10 +356,13 @@ dash.calc('sbn_latest', {
     const id = 'f-mix', rev = J.state.fMix === 'revenue', total = rev ? 'rev' : 'exp';
     const ds = ready(id, ['fiscal_years']); if (!ds) return;
     annual(id);
-    // expenditure by type from 2005: before that SEKI splits spending into routine and development spending
-    const rows = ds[0].filter((r) => r.basis === 'actual' && r[total] != null && (rev || r.year >= 2005));
-    J.chart(id, { unit: 'Rp trn', a: true, zero: true, aria: title(id), series: (rev ? REV : EXP).map(([k, name, color], i) => ({ key: k, name, color, bar: true, z: i, dec: 1,
-      rows: rows.filter((r) => r[k] != null).map((r) => ({ date: yd(r.year), v: r[k] / 1000 })) })).reverse() });
+    // shares of total revenue or total expenditure, % (calculated: item / total x 100; 31 Dec 2026, was Rp trn).
+    // Expenditure by type from 2008: before 2005 SEKI splits spending into routine and development spending, and
+    // 2005-2007 have no grants or other spending lines, so the items do not add up to the total.
+    const rows = ds[0].filter((r) => r.basis === 'actual' && r[total] != null && (rev || r.year >= 2008));
+    J.chart(id, { unit: rev ? '% of total revenue' : '% of total expenditure', a: true, zero: true, cap: 100, aria: title(id),
+      series: (rev ? REV : EXP).map(([k, name, color], i) => ({ key: k, name, color, bar: true, z: i, dec: 1, suf: '%',
+        rows: rows.filter((r) => r[k] != null).map((r) => ({ date: yd(r.year), v: (r[k] / r[total]) * 100 })) })).reverse() });
   }
 
   // Government securities outstanding, monthly, stacked.
