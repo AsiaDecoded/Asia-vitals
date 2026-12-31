@@ -316,7 +316,7 @@ dash.calc('sbn_latest', {
     const F = [{ year: 2026, bal: -2.85, inv: -0.4 }, { year: 2027, bal: -2.9, inv: -(203.9 / (671.16 / 0.024)) * 100 }];
     F.forEach((p) => { if (!rows.some((r) => r.year >= p.year)) rows.push({ year: p.year, bal: p.bal, inv: p.inv, all: p.bal + p.inv, f: true }); });
     const pt = (k) => rows.map((r) => ({ date: yd(r.year), v: r[k], f: !!r.f, t: r.f ? `${r.year}F` : null }));
-    J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id), refs: [{ v: -3, label: 'Fiscal deficit limit' }], series: [
+    J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id), refs: [{ v: -3, label: 'Fiscal deficit\nlimit' }], series: [
       { key: 'bal', name: 'Fiscal balance', color: BLUE, bar: true, z: 0, dec: 2, suf: '%', rows: pt('bal') },
       { key: 'inv', name: 'Below-the-line spending', color: YELLOW, bar: true, z: 1, dec: 2, suf: '%', rows: pt('inv') },
       { key: 'all', name: 'Overall balance', color: RED, top: true, dec: 2, suf: '%', rows: pt('all') }] });

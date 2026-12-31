@@ -244,7 +244,9 @@
     }));
     (o.refs || []).forEach((r) => {
       svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(r.v)).attr('y2', yl(r.v)).attr('stroke', INK).attr('stroke-dasharray', '5 4');
-      svg.append('text').attr('x', m.l + 6).attr('y', yl(r.v) + 13).text(r.label);
+      // a label with a line break (\n) is set on two or more lines below the dashed line
+      const t = svg.append('text').attr('x', m.l + 6).attr('y', yl(r.v) + 13);
+      String(r.label).split('\n').forEach((part, i) => t.append('tspan').attr('x', m.l + 6).attr('dy', i ? '1.15em' : 0).text(part));
     });
     if (yl.domain()[0] < 0 && yl.domain()[1] > 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yl(0)).attr('y2', yl(0)).attr('stroke', INK);
     // the first series in the legend is drawn last (on top); a total goes above them all
