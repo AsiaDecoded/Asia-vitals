@@ -310,11 +310,13 @@ dash.calc('sbn_latest', {
     // report, 7 Jul 2026); investment financing at the APBN 2026 ceiling of Rp 203.1 trn (no revised figure published),
     // divided by the GDP implied by the deficit outlook (734.3 / 2.85% = Rp 25,765 trn; calculated). The Ministry's
     // investment financing covers more items than the two SEKI lines used for 2008-2025.
-    const F = { year: 2026, defRp: 734.3, defPct: 2.85, invRp: 203.1 };
-    if (!rows.some((r) => r.year >= F.year)) {
-      const inv = -(F.invRp / (F.defRp / (F.defPct / 100))) * 100;
-      rows.push({ year: F.year, bal: -F.defPct, inv, all: -F.defPct + inv, f: true });
-    }
+    // 2027F (budget law, UU 26/2026): deficit Rp 671.16 trn = 2.40% of GDP; investment financing Rp 203.9 trn; same method.
+    const F = [{ year: 2026, defRp: 734.3, defPct: 2.85, invRp: 203.1 }, { year: 2027, defRp: 671.16, defPct: 2.40, invRp: 203.9 }];
+    F.forEach((p) => {
+      if (rows.some((r) => r.year >= p.year)) return;
+      const inv = -(p.invRp / (p.defRp / (p.defPct / 100))) * 100;
+      rows.push({ year: p.year, bal: -p.defPct, inv, all: -p.defPct + inv, f: true });
+    });
     const pt = (k) => rows.map((r) => ({ date: yd(r.year), v: r[k], f: !!r.f, t: r.f ? `${r.year}F` : null }));
     J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id), series: [
       { key: 'all', name: 'Overall financing', color: RED, top: true, dec: 2, suf: '%', rows: pt('all') },
