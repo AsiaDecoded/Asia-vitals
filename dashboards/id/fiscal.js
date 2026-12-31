@@ -318,8 +318,8 @@ dash.calc('sbn_latest', {
     const pt = (k) => rows.map((r) => ({ date: yd(r.year), v: r[k], f: !!r.f, t: r.f ? `${r.year}F` : null }));
     J.chart(id, { unit: '% of GDP', a: true, zero: true, fmark: true, aria: title(id), refs: [{ v: -3, label: 'Fiscal deficit limit' }], series: [
       { key: 'bal', name: 'Fiscal balance', color: BLUE, bar: true, z: 0, dec: 2, suf: '%', rows: pt('bal') },
-      { key: 'inv', name: 'Investment financing', color: YELLOW, bar: true, z: 1, dec: 2, suf: '%', rows: pt('inv') },
-      { key: 'all', name: 'Overall financing', color: RED, top: true, dec: 2, suf: '%', rows: pt('all') }] });
+      { key: 'inv', name: 'Below-the-line spending', color: YELLOW, bar: true, z: 1, dec: 2, suf: '%', rows: pt('inv') },
+      { key: 'all', name: 'Overall balance', color: RED, top: true, dec: 2, suf: '%', rows: pt('all') }] });
   }
 
   function mixChart() {
