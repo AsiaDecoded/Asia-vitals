@@ -259,18 +259,21 @@ dash.calc('sbn_latest', {
       if (r.series === 'cg_pct' && n(r.value) != null) { const y = Number(r.period.slice(0, 4)); cg.set(y, { date: yd(y), v: n(r.value), n: r.source === 'SUSPI' ? 'Central government (SUSPI)' : 'Central government (IMF GDD)' }); }
     });
     const pct = mode === 'pct';
-    // total public sector debt (general government + SOEs, id_public_sector_debt; see psdChart), year-ends plus the
-    // latest quarter, % of GDP or Rp (no US$ series); coverage widens in 2014 (see the notes)
+    // general government plus non-financial SOE debt (SUSPI tables 1 + 2, id_public_sector_debt; see psdChart; calculated),
+    // year-ends plus the latest quarter, % of GDP or Rp (no US$ series), from 2010
     const tp = new Map(), P = dash.data('id_public_sector_debt');
     if (mode !== 'usd' && P.status === 'ok') {
       const last = new Map();
       P.data.forEach((r) => { const y = Number(r.quarter.slice(0, 4)), q = Number(r.quarter.slice(-1)); if (!last.has(y) || q > last.get(y).q) last.set(y, { q, r }); });
-      last.forEach(({ q, r }, y) => { const v = n(pct ? r.total_pct : r.total); if (v != null) tp.set(y, { date: yd(y), v: pct ? v : v / 1000, t: q !== 4 ? `End-${MON[q * 3 - 1]} ${y}` : null }); });
+      last.forEach(({ q, r }, y) => {
+        const a = n(pct ? r.gg_pct : r.gg), b = n(pct ? r.nfpc_pct : r.nfpc);
+        if (a != null && b != null) tp.set(y, { date: yd(y), v: pct ? a + b : (a + b) / 1000, t: q !== 4 ? `End-${MON[q * 3 - 1]} ${y}` : null });
+      });
     }
     J.chart(id, { unit: { pct: '% of GDP', usd: 'US$ bn', rp: 'Rp trn' }[mode], a: true, zero: true, aria: title(id), series: [
       { key: 'gg', name: 'General government', color: NAVY, dec: pct ? 2 : 1, suf: pct ? '%' : '', rows: [...gg.values()].filter((r) => r.v != null).sort(byDate) }]
       .concat(cg.size ? [{ key: 'cg', name: 'Central government', color: BLUE, dec: 2, suf: '%', rows: [...cg.values()].sort(byDate) }] : [])
-      .concat(tp.size ? [{ key: 'tp', name: 'Total public sector', color: RED, dec: pct ? 1 : 1, suf: pct ? '%' : '', rows: [...tp.values()].sort(byDate) }] : []) });
+      .concat(tp.size ? [{ key: 'tp', name: 'Incl. non-financial SOE debt', color: RED, dec: pct ? 1 : 1, suf: pct ? '%' : '', rows: [...tp.values()].sort(byDate) }] : []) });
   }
 
   // Total public sector debt (31 Dec 2026, after the CEIC chart): SUSPI (Bank Indonesia and Ministry of Finance) tables 1-3,
