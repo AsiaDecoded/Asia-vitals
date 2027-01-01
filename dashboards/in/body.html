@@ -20,7 +20,7 @@
     <!-- Headline tiles: to come. -->
 
     <div class="jg-grid">
-      <section class="jg-card" id="gdp-usd" data-periods="none">
+      <section class="jg-card" id="gdp-usd" data-periods="none" data-axis="fy">
         <div class="jg-cardhead">
           <div><h2>India GDP</h2></div>
           <div class="jg-seg" id="gdp-usd-seg" role="group" aria-label="Price basis">
@@ -31,7 +31,7 @@
         <div class="jg-chart" id="gdp-usd-chart" data-source="in_gdp_intl asia_gni_atlas"></div>
         <div class="ad-foot"><span>Source: WDI</span><span class="ad-brand">Asia Decoded</span></div>
       </section>
-      <section class="jg-card" id="gdp-pc" data-periods="none">
+      <section class="jg-card" id="gdp-pc" data-periods="none" data-axis="fy">
         <div class="jg-cardhead">
           <div><h2>India GDP per capita</h2></div>
           <div class="jg-seg" id="gdp-pc-seg" role="group" aria-label="Price basis">
@@ -68,7 +68,7 @@
     </div>
 
     <div class="jg-grid">
-      <section class="jg-card" id="gdp-src" data-periods="none">
+      <section class="jg-card" id="gdp-src" data-periods="none" data-axis="fy">
         <div class="jg-cardhead">
           <div><h2>India GDP growth</h2></div>
           <div style="display:flex;gap:var(--cds-gap-sm);flex-wrap:wrap">
@@ -82,9 +82,9 @@
         </div>
         <div class="ad-top"><span class="ad-units">% y/y</span><div class="jg-legend" id="gdp-src-legend"></div><span class="ad-units r"></span></div>
         <div class="jg-chart" id="gdp-src-chart" data-source="in_gdp in_gdp_intl"></div>
-        <div class="ad-foot"><span>Source: MoSPI, WDI</span><span class="ad-brand">Asia Decoded</span></div>
+        <div class="ad-foot"><span>Source: MoSPI, WDI. MoSPI FY52–FY23 calculated from its back-series levels (2022-23 base)</span><span class="ad-brand">Asia Decoded</span></div>
       </section>
-      <section class="jg-card" id="gdp-annual" data-periods="none">
+      <section class="jg-card" id="gdp-annual" data-periods="none" data-axis="fy">
         <div class="jg-cardhead">
           <div><h2>India real growth by sector</h2></div>
           <div id="gdp-annual-pick"></div>

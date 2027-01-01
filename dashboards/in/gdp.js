@@ -289,7 +289,7 @@ dash.calc('ppi_movers', {
     dash.data('in_gdp_intl').data.forEach((r) => { if (S.some((s) => s.key === r.series)) put(r.date, r.series, N(r.value) / C.div); });
     S.filter((s) => s.ds).forEach((s) => dash.data(s.ds).data.filter((r) => r.economy === 'IN')
       .forEach((r) => put(`${r.year}-04-01`, s.key, N(r[s.field]) == null ? null : N(r[s.field]) / C.div)));
-    const rows = Array.from(by.values()).sort((a, b) => (a.date < b.date ? -1 : 1));
+    const rows = J.slice(Array.from(by.values()).sort((a, b) => (a.date < b.date ? -1 : 1)), id);
     if (!rows.length) { box.replaceChildren(); return; }
     const H = 280;
     const yr = (r) => Number(r.date.slice(0, 4));
@@ -387,10 +387,13 @@ dash.calc('ppi_movers', {
     const box = document.getElementById(id + '-chart');
     legend(id + '-legend', S.length > 1 ? S : []);
     if (!status(box, opt.ds || ['in_gdp'])) return;
-    const all = merge(S.map((s) => ({ key: s.key, rows: s.rows() })));
-    if (!all.length) { box.replaceChildren(); return; }
-    const lastAnnual = Math.max(...all.map((r) => Number(r.date.slice(0, 4))));
-    const yt = S.map((s) => (s.ytd ? ytd(s.ytd, lastAnnual, s.price) : null));
+    const full = merge(S.map((s) => ({ key: s.key, rows: s.rows() })));
+    if (!full.length) { box.replaceChildren(); return; }
+    const all = J.slice(full, id);   // the card's range slider (1 Jan 2027: it was not applied here)
+    // FYTD point only when the slider reaches the latest year
+    const lastAnnual = Math.max(...full.map((r) => Number(r.date.slice(0, 4))));
+    const atEnd = all[all.length - 1].date === full[full.length - 1].date;
+    const yt = S.map((s) => (s.ytd && atEnd ? ytd(s.ytd, lastAnnual, s.price) : null));
     const yd = yt.find(Boolean);
     const rows = yd ? all.concat([{ date: yd.date, ytd: true }]) : all;
     yt.forEach((t, i) => { if (t) rows[rows.length - 1][S[i].key + '_ytd'] = t.v; });

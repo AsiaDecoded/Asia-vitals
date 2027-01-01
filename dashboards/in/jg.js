@@ -25,7 +25,9 @@ window.JG = {
     const card = document.getElementById(id), lbl = card && card.querySelector('.ad-slider-lbl');
     if (lbl && out.length) {
       const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const f = (d) => (card.dataset.periods === 'a' ? d.slice(0, 4) : MON[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4));
+      // data-axis="fy": annual fiscal-year charts, labelled FY plus the two-digit end year (FY26 = 2025-26)
+      const fy = (d) => `FY${String((Number(d.slice(0, 4)) + 1) % 100).padStart(2, '0')}`;
+      const f = (d) => (card.dataset.axis === 'fy' ? fy(d) : card.dataset.periods === 'a' ? d.slice(0, 4) : MON[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4));
       lbl.textContent = `${f(out[0].date)} to ${f(out[out.length - 1].date)}`;
     }
     return out;
