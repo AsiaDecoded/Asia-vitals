@@ -401,7 +401,7 @@ dash.calc('ppi_movers', {
       const k = rows.findIndex((r) => r.date >= BASE_SWITCH);
       const sx = x(J.date(rows[k].date));   // on FY24, the first year on the 2022-23 base (user, 3 Nov 2026)
       svg.append('line').attr('x1', sx).attr('x2', sx).attr('y1', 18).attr('y2', H - 24).attr('stroke', 'var(--ad-axis)').attr('stroke-dasharray', '3 3');
-      svg.append('text').attr('x', sx).attr('y', 12).attr('font-size', 11).attr('fill', 'var(--ad-ink)').attr('text-anchor', 'middle').text('2022-23 base');
+      svg.append('text').attr('x', sx).attr('y', 12).attr('font-size', 11).attr('fill', 'var(--ad-ink)').attr('text-anchor', 'middle').text(opt.baseLabel || '2022-23 base');
     }
     // opt.breakBase (Chart 6, user 3 Nov 2026): no line joining FY23 (2011-12 base) to FY24 (2022-23 base), so the two
     // bases don't read as one continuous series.
@@ -423,11 +423,18 @@ dash.calc('ppi_movers', {
   }
   const baseOf = (r) => { const g = gdp().find((x) => x.freq === 'A' && x.date === r.date && x.code === 'gdp'); return g ? `, ${g.base_year} base` : ''; };
 
-  // Chart 5: real GDP growth, annual: MoSPI (2011-12 base to 2022-23, 2022-23 base from 2023-24, latest estimate of
-  // each year) or the World Bank's WDI (from 1961; its year 2025 is fiscal 2025-26).
+  // Chart 5: GDP growth, annual: MoSPI on the 2022-23 base, or the World Bank's WDI (from 1961; its year 2025 is fiscal
+  // 2025-26).
+  // MoSPI (user, 1 Jan 2027): one solid line on the 2022-23 base: FY52-FY23 calculated from MoSPI's back-series levels
+  // (released 31 Dec 2026; code gdp_back, calculated in in_gdp_mospi), then MoSPI's published growth from FY24. The
+  // 2011-12 base stays dashed for every year it was published (to FY26; MoSPI has withdrawn it, rows as last published).
+  function mospiLine(p) {
+    const pub = series('A', 'gdp', p).filter((r) => r.base === '2022-23');
+    const first = pub.length ? pub[0].date : '9999';
+    return series('A', 'gdp_back', p).filter((r) => r.date < first).map((r) => ({ ...r, calc: true })).concat(pub);
+  }
+  const calcNote = (r) => (r.date < BASE_SWITCH ? ', calculated from back-series levels' : '');
   function sources() {
-    // MoSPI (user, 3 Nov 2026): 2022-23 base solid from FY24; 2011-12 base dashed for every year it was published
-    // (to FY26), so the overlapping years FY24-FY26 show both.
     // Real / Nominal toggle (user, 3 Nov 2026): nominal on MoSPI only; WDI publishes no nominal growth rate, so the
     // World Bank view is real only (Nominal disabled there).
     const p = srcPick === 'mospi' ? srcPrice : 'constant', c = p === 'constant' ? 'var(--ad-c2)' : 'var(--ad-c1)';
@@ -436,11 +443,13 @@ dash.calc('ppi_movers', {
       b.setAttribute('aria-pressed', String(b.dataset.p === p));
     });
     const S = srcPick === 'mospi'
-      ? [{ key: 'gdp', name: '2022-23 base', color: c, ytd: 'gdp', price: p, rows: () => series('A', 'gdp', p).filter((r) => r.base === '2022-23') },
+      ? [{ key: 'gdp', name: '2022-23 base', color: c, ytd: 'gdp', price: p, rows: () => mospiLine(p) },
         { key: 'old', name: '2011-12 base', color: c, dash: true, rows: () => series('A', 'gdp_2011base', p) }]
       : [{ key: 'wb', name: 'World Bank', color: 'var(--ad-c2)',
         rows: () => dash.data('in_gdp_intl').data.filter((r) => r.series === 'NY.GDP.MKTP.KD.ZG').map((r) => ({ date: r.date, v: N(r.value) })) }];
-    annualChart('gdp-src', S, { ds: ['in_gdp', 'in_gdp_intl'], base: srcPick === 'mospi' });
+    annualChart('gdp-src', S, srcPick === 'mospi'
+      ? { ds: ['in_gdp', 'in_gdp_intl'], base: true, baseLabel: 'Published', headExtra: calcNote }
+      : { ds: ['in_gdp', 'in_gdp_intl'] });
   }
   // Chart 6: real growth by sector, annual, MoSPI.
   function sectorsA() {
