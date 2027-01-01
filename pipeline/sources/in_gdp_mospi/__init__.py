@@ -72,6 +72,8 @@ def fetch():
     for by, freq, ind, measure in QUERIES:
         rows, total = mospi.paged(PATH, {"base_year": by, "series": "Current", "frequency_code": freq,
                                          "indicator_code": str(ind)})
+        if by == "2011-12" and not rows:
+            continue   # withdrawn from the API with the back series (31 Dec 2026): archive() keeps the stored rows
         if not rows or (total is not None and len(rows) != int(total)):
             raise CheckFailed([f"NAS {by} {freq} indicator {ind}: {len(rows)} rows of {total}"])
         for r in rows:
@@ -341,13 +343,34 @@ def back_series(rows, warnings):
     return out, raw
 
 
+def archive(rows, warnings):
+    """The 2011-12-base series, as MoSPI last published it. MoSPI took it off the NAS API when it released the back series
+    on the 2022-23 base (31 Dec 2026); the rows stored in in_gdp_vintages.csv are kept (frozen) so the page can still show
+    the 2011-12 base dashed (user, 1 Jan 2027)."""
+    if any(r["base_year"] == "2011-12" for r in rows):
+        return rows
+    path = OUT / "in_gdp_vintages.csv"
+    if not path.exists():
+        raise CheckFailed(["2011-12 base: not on the API and no stored rows"])
+    with open(path, encoding="utf-8") as fh:
+        old = [r for r in csv.DictReader(fh) if r["base_year"] == "2011-12"]
+    if not old:
+        raise CheckFailed(["2011-12 base: not on the API and none in in_gdp_vintages.csv"])
+    for r in old:
+        r["value"], r["rev_rank"] = float(r["value"]), int(r["rev_rank"])
+        r.pop("calculated", None)
+    warnings.append(f"2011-12 base no longer on MoSPI's API: {len(old)} stored rows kept (as last published)")
+    return rows + old
+
+
 def update(force=False, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
-    rows = tidy(fetch())
+    arch = []
+    rows = archive(tidy(fetch()), arch)
     clashes = []
     sh = shown(rows, clashes)
-    warnings = clashes + check(rows, sh)
+    warnings = arch + clashes + check(rows, sh)
     for r in rows + sh:
         r.setdefault("calculated", "")
     sh = sh + services(rows, sh, warnings)
