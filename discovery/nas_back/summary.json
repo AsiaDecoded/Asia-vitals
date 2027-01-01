@@ -1,0 +1,288 @@
+[
+ {
+  "base_year": "2022-23",
+  "series": "Back",
+  "frequency_code": "Annually",
+  "indicator_code": "22",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2022-23",
+  "series": "Back",
+  "frequency_code": "Annually",
+  "indicator_code": "5",
+  "total": 73,
+  "rows": 73,
+  "first": [
+   "1950-51",
+   "1951-52"
+  ],
+  "last": [
+   "2021-22",
+   "2022-23"
+  ],
+  "keys": [
+   "base_year",
+   "constant_price",
+   "current_price",
+   "frequency",
+   "indicator",
+   "quarter",
+   "revision",
+   "series",
+   "unit",
+   "year"
+  ]
+ },
+ {
+  "base_year": "2022-23",
+  "series": "Back",
+  "frequency_code": "Annually",
+  "indicator_code": "21",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2022-23",
+  "series": "Back",
+  "frequency_code": "Annually",
+  "indicator_code": "1",
+  "total": 2028,
+  "rows": 2028,
+  "first": [
+   "1950-51",
+   "1951-52"
+  ],
+  "last": [
+   "2021-22",
+   "2022-23"
+  ],
+  "keys": [
+   "base_year",
+   "constant_price",
+   "current_price",
+   "frequency",
+   "indicator",
+   "industry",
+   "institutional_sector",
+   "quarter",
+   "revision",
+   "series",
+   "subindustry",
+   "unit",
+   "year"
+  ]
+ },
+ {
+  "base_year": "2022-23",
+  "series": "Current",
+  "frequency_code": "Annually",
+  "indicator_code": "22",
+  "total": 3,
+  "rows": 3,
+  "first": [
+   "2023-24",
+   "2024-25"
+  ],
+  "last": [
+   "2024-25",
+   "2025-26"
+  ],
+  "keys": [
+   "base_year",
+   "constant_price",
+   "current_price",
+   "frequency",
+   "indicator",
+   "quarter",
+   "revision",
+   "series",
+   "unit",
+   "year"
+  ]
+ },
+ {
+  "base_year": "2022-23",
+  "series": "Current",
+  "frequency_code": "Annually",
+  "indicator_code": "5",
+  "total": 4,
+  "rows": 4,
+  "first": [
+   "2022-23",
+   "2023-24"
+  ],
+  "last": [
+   "2024-25",
+   "2025-26"
+  ],
+  "keys": [
+   "base_year",
+   "constant_price",
+   "current_price",
+   "frequency",
+   "indicator",
+   "quarter",
+   "revision",
+   "series",
+   "unit",
+   "year"
+  ]
+ },
+ {
+  "base_year": "2022-23",
+  "series": "Current",
+  "frequency_code": "Annually",
+  "indicator_code": "21",
+  "total": 75,
+  "rows": 75,
+  "first": [
+   "2023-24",
+   "2024-25"
+  ],
+  "last": [
+   "2024-25",
+   "2025-26"
+  ],
+  "keys": [
+   "base_year",
+   "constant_price",
+   "current_price",
+   "frequency",
+   "indicator",
+   "industry",
+   "quarter",
+   "revision",
+   "series",
+   "subindustry",
+   "unit",
+   "year"
+  ]
+ },
+ {
+  "base_year": "2022-23",
+  "series": "Current",
+  "frequency_code": "Annually",
+  "indicator_code": "1",
+  "total": 129,
+  "rows": 129,
+  "first": [
+   "2022-23",
+   "2023-24"
+  ],
+  "last": [
+   "2024-25",
+   "2025-26"
+  ],
+  "keys": [
+   "base_year",
+   "constant_price",
+   "current_price",
+   "frequency",
+   "indicator",
+   "industry",
+   "institutional_sector",
+   "quarter",
+   "revision",
+   "series",
+   "subindustry",
+   "unit",
+   "year"
+  ]
+ },
+ {
+  "base_year": "2011-12",
+  "series": "Back",
+  "frequency_code": "Annually",
+  "indicator_code": "22",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2011-12",
+  "series": "Back",
+  "frequency_code": "Annually",
+  "indicator_code": "5",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2011-12",
+  "series": "Back",
+  "frequency_code": "Annually",
+  "indicator_code": "21",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2011-12",
+  "series": "Back",
+  "frequency_code": "Annually",
+  "indicator_code": "1",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2011-12",
+  "series": "Current",
+  "frequency_code": "Annually",
+  "indicator_code": "22",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2011-12",
+  "series": "Current",
+  "frequency_code": "Annually",
+  "indicator_code": "5",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2011-12",
+  "series": "Current",
+  "frequency_code": "Annually",
+  "indicator_code": "21",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ },
+ {
+  "base_year": "2011-12",
+  "series": "Current",
+  "frequency_code": "Annually",
+  "indicator_code": "1",
+  "total": null,
+  "rows": 0,
+  "first": [],
+  "last": [],
+  "keys": []
+ }
+]
