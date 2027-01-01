@@ -3,9 +3,10 @@
  "label": "2026-27 Q2 (2022-23 base): real GDP 7.9%, nominal 12.5% y/y",
  "latest_quarter": "2026-27 Q2",
  "latest_date": "2026-07-01",
- "processed_at": "2026-12-01T16:11:22Z",
- "rows": 2322,
+ "processed_at": "2027-01-01T14:57:48Z",
+ "rows": 2612,
  "warnings": [
+  "2011-12 base no longer on MoSPI's API: 4502 stored rows kept (as last published)",
   "2012-13 agri constant yoy: Additional Revision has 2 values [1.4, 1.5]; left out",
   "2012-13 agri.crops constant yoy: Additional Revision has 2 values [0.1, 0.2]; left out",
   "2012-13 agri.forestry_and_logging constant yoy: Additional Revision has 2 values [0.2, 0.3]; left out",
@@ -61,8 +62,8 @@
   "2013-14 transport_comm.water_transport constant yoy: Additional Revision has 2 values [4.1, 4.2]; left out",
   "2013-14 utilities constant yoy: Additional Revision has 3 values [4.0, 4.1, 4.7]; left out"
  ],
- "fingerprint": "78455e25a7fe548d",
- "long_rows": 2322,
+ "fingerprint": "fb902cf49ce4ade1",
+ "long_rows": 2612,
  "vintage_rows": 5522,
  "history": [
   {
@@ -71,7 +72,7 @@
   },
   {
    "code": "Q2026-27Q2",
-   "processed_at": "2026-12-01T16:11:22Z"
+   "processed_at": "2027-01-01T14:57:48Z"
   }
  ]
 }

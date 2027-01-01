@@ -1,4 +1,246 @@
 date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,price,value,unit,revision,rev_rank,calculated
+1950-04-01,A,1950-51,1950-51,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,799980.0,Rs crore,Back series,-1,
+1950-04-01,A,1950-51,1950-51,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,9997.0,Rs crore,Back series,-1,
+1951-04-01,A,1951-52,1951-52,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,825149.0,Rs crore,Back series,-1,
+1951-04-01,A,1951-52,1951-52,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,10630.0,Rs crore,Back series,-1,
+1951-04-01,A,1951-52,1951-52,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.15,%,Back series,-1,y
+1951-04-01,A,1951-52,1951-52,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,6.33,%,Back series,-1,y
+1952-04-01,A,1952-53,1952-53,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,846249.0,Rs crore,Back series,-1,
+1952-04-01,A,1952-53,1952-53,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,10430.0,Rs crore,Back series,-1,
+1952-04-01,A,1952-53,1952-53,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,2.56,%,Back series,-1,y
+1952-04-01,A,1952-53,1952-53,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,-1.88,%,Back series,-1,y
+1953-04-01,A,1953-54,1953-54,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,898471.0,Rs crore,Back series,-1,
+1953-04-01,A,1953-54,1953-54,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,11353.0,Rs crore,Back series,-1,
+1953-04-01,A,1953-54,1953-54,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.17,%,Back series,-1,y
+1953-04-01,A,1953-54,1953-54,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,8.85,%,Back series,-1,y
+1954-04-01,A,1954-55,1954-55,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,943344.0,Rs crore,Back series,-1,
+1954-04-01,A,1954-55,1954-55,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,10743.0,Rs crore,Back series,-1,
+1954-04-01,A,1954-55,1954-55,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,4.99,%,Back series,-1,y
+1954-04-01,A,1954-55,1954-55,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,-5.37,%,Back series,-1,y
+1955-04-01,A,1955-56,1955-56,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,975922.0,Rs crore,Back series,-1,
+1955-04-01,A,1955-56,1955-56,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,10938.0,Rs crore,Back series,-1,
+1955-04-01,A,1955-56,1955-56,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.45,%,Back series,-1,y
+1955-04-01,A,1955-56,1955-56,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,1.82,%,Back series,-1,y
+1956-04-01,A,1956-57,1956-57,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1030008.0,Rs crore,Back series,-1,
+1956-04-01,A,1956-57,1956-57,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,13030.0,Rs crore,Back series,-1,
+1956-04-01,A,1956-57,1956-57,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.54,%,Back series,-1,y
+1956-04-01,A,1956-57,1956-57,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,19.13,%,Back series,-1,y
+1957-04-01,A,1957-58,1957-58,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1028398.0,Rs crore,Back series,-1,
+1957-04-01,A,1957-58,1957-58,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,13426.0,Rs crore,Back series,-1,
+1957-04-01,A,1957-58,1957-58,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,-0.16,%,Back series,-1,y
+1957-04-01,A,1957-58,1957-58,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,3.04,%,Back series,-1,y
+1958-04-01,A,1958-59,1958-59,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1103753.0,Rs crore,Back series,-1,
+1958-04-01,A,1958-59,1958-59,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,14962.0,Rs crore,Back series,-1,
+1958-04-01,A,1958-59,1958-59,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.33,%,Back series,-1,y
+1958-04-01,A,1958-59,1958-59,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,11.44,%,Back series,-1,y
+1959-04-01,A,1959-60,1959-60,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1134250.0,Rs crore,Back series,-1,
+1959-04-01,A,1959-60,1959-60,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,15768.0,Rs crore,Back series,-1,
+1959-04-01,A,1959-60,1959-60,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,2.76,%,Back series,-1,y
+1959-04-01,A,1959-60,1959-60,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,5.39,%,Back series,-1,y
+1960-04-01,A,1960-61,1960-61,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1190933.0,Rs crore,Back series,-1,
+1960-04-01,A,1960-61,1960-61,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,17268.0,Rs crore,Back series,-1,
+1960-04-01,A,1960-61,1960-61,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.0,%,Back series,-1,y
+1960-04-01,A,1960-61,1960-61,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,9.51,%,Back series,-1,y
+1961-04-01,A,1961-62,1961-62,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1237639.0,Rs crore,Back series,-1,
+1961-04-01,A,1961-62,1961-62,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,18301.0,Rs crore,Back series,-1,
+1961-04-01,A,1961-62,1961-62,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.92,%,Back series,-1,y
+1961-04-01,A,1961-62,1961-62,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,5.98,%,Back series,-1,y
+1962-04-01,A,1962-63,1962-63,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1277134.0,Rs crore,Back series,-1,
+1962-04-01,A,1962-63,1962-63,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,19676.0,Rs crore,Back series,-1,
+1962-04-01,A,1962-63,1962-63,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.19,%,Back series,-1,y
+1962-04-01,A,1962-63,1962-63,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,7.51,%,Back series,-1,y
+1963-04-01,A,1963-64,1963-64,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1357443.0,Rs crore,Back series,-1,
+1963-04-01,A,1963-64,1963-64,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,22607.0,Rs crore,Back series,-1,
+1963-04-01,A,1963-64,1963-64,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.29,%,Back series,-1,y
+1963-04-01,A,1963-64,1963-64,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.9,%,Back series,-1,y
+1964-04-01,A,1964-65,1964-65,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1458058.0,Rs crore,Back series,-1,
+1964-04-01,A,1964-65,1964-65,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,26366.0,Rs crore,Back series,-1,
+1964-04-01,A,1964-65,1964-65,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.41,%,Back series,-1,y
+1964-04-01,A,1964-65,1964-65,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,16.63,%,Back series,-1,y
+1965-04-01,A,1965-66,1965-66,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1424268.0,Rs crore,Back series,-1,
+1965-04-01,A,1965-66,1965-66,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,27818.0,Rs crore,Back series,-1,
+1965-04-01,A,1965-66,1965-66,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,-2.32,%,Back series,-1,y
+1965-04-01,A,1965-66,1965-66,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,5.51,%,Back series,-1,y
+1966-04-01,A,1966-67,1966-67,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1418772.0,Rs crore,Back series,-1,
+1966-04-01,A,1966-67,1966-67,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,31478.0,Rs crore,Back series,-1,
+1966-04-01,A,1966-67,1966-67,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,-0.39,%,Back series,-1,y
+1966-04-01,A,1966-67,1966-67,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,13.16,%,Back series,-1,y
+1967-04-01,A,1967-68,1967-68,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1528422.0,Rs crore,Back series,-1,
+1967-04-01,A,1967-68,1967-68,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,36855.0,Rs crore,Back series,-1,
+1967-04-01,A,1967-68,1967-68,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.73,%,Back series,-1,y
+1967-04-01,A,1967-68,1967-68,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,17.08,%,Back series,-1,y
+1968-04-01,A,1968-69,1968-69,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1583934.0,Rs crore,Back series,-1,
+1968-04-01,A,1968-69,1968-69,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,39037.0,Rs crore,Back series,-1,
+1968-04-01,A,1968-69,1968-69,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.63,%,Back series,-1,y
+1968-04-01,A,1968-69,1968-69,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,5.92,%,Back series,-1,y
+1969-04-01,A,1969-70,1969-70,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1687633.0,Rs crore,Back series,-1,
+1969-04-01,A,1969-70,1969-70,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,42985.0,Rs crore,Back series,-1,
+1969-04-01,A,1969-70,1969-70,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.55,%,Back series,-1,y
+1969-04-01,A,1969-70,1969-70,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,10.11,%,Back series,-1,y
+1970-04-01,A,1970-71,1970-71,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1775421.0,Rs crore,Back series,-1,
+1970-04-01,A,1970-71,1970-71,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,45924.0,Rs crore,Back series,-1,
+1970-04-01,A,1970-71,1970-71,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.2,%,Back series,-1,y
+1970-04-01,A,1970-71,1970-71,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,6.84,%,Back series,-1,y
+1971-04-01,A,1971-72,1971-72,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1808073.0,Rs crore,Back series,-1,
+1971-04-01,A,1971-72,1971-72,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,49189.0,Rs crore,Back series,-1,
+1971-04-01,A,1971-72,1971-72,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,1.84,%,Back series,-1,y
+1971-04-01,A,1971-72,1971-72,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,7.11,%,Back series,-1,y
+1972-04-01,A,1972-73,1972-73,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1796765.0,Rs crore,Back series,-1,
+1972-04-01,A,1972-73,1972-73,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,54228.0,Rs crore,Back series,-1,
+1972-04-01,A,1972-73,1972-73,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,-0.63,%,Back series,-1,y
+1972-04-01,A,1972-73,1972-73,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,10.24,%,Back series,-1,y
+1973-04-01,A,1973-74,1973-74,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1849022.0,Rs crore,Back series,-1,
+1973-04-01,A,1973-74,1973-74,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,65965.0,Rs crore,Back series,-1,
+1973-04-01,A,1973-74,1973-74,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,2.91,%,Back series,-1,y
+1973-04-01,A,1973-74,1973-74,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,21.64,%,Back series,-1,y
+1974-04-01,A,1974-75,1974-75,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,1871081.0,Rs crore,Back series,-1,
+1974-04-01,A,1974-75,1974-75,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,77891.0,Rs crore,Back series,-1,
+1974-04-01,A,1974-75,1974-75,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,1.19,%,Back series,-1,y
+1974-04-01,A,1974-75,1974-75,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,18.08,%,Back series,-1,y
+1975-04-01,A,1975-76,1975-76,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2043135.0,Rs crore,Back series,-1,
+1975-04-01,A,1975-76,1975-76,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,83691.0,Rs crore,Back series,-1,
+1975-04-01,A,1975-76,1975-76,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,9.2,%,Back series,-1,y
+1975-04-01,A,1975-76,1975-76,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,7.45,%,Back series,-1,y
+1976-04-01,A,1976-77,1976-77,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2079753.0,Rs crore,Back series,-1,
+1976-04-01,A,1976-77,1976-77,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,90189.0,Rs crore,Back series,-1,
+1976-04-01,A,1976-77,1976-77,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,1.79,%,Back series,-1,y
+1976-04-01,A,1976-77,1976-77,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,7.76,%,Back series,-1,y
+1977-04-01,A,1977-78,1977-78,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2229244.0,Rs crore,Back series,-1,
+1977-04-01,A,1977-78,1977-78,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,102124.0,Rs crore,Back series,-1,
+1977-04-01,A,1977-78,1977-78,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.19,%,Back series,-1,y
+1977-04-01,A,1977-78,1977-78,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,13.23,%,Back series,-1,y
+1978-04-01,A,1978-79,1978-79,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2358049.0,Rs crore,Back series,-1,
+1978-04-01,A,1978-79,1978-79,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,110685.0,Rs crore,Back series,-1,
+1978-04-01,A,1978-79,1978-79,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.78,%,Back series,-1,y
+1978-04-01,A,1978-79,1978-79,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,8.38,%,Back series,-1,y
+1979-04-01,A,1979-80,1979-80,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2234261.0,Rs crore,Back series,-1,
+1979-04-01,A,1979-80,1979-80,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,121434.0,Rs crore,Back series,-1,
+1979-04-01,A,1979-80,1979-80,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,-5.25,%,Back series,-1,y
+1979-04-01,A,1979-80,1979-80,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,9.71,%,Back series,-1,y
+1980-04-01,A,1980-81,1980-81,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2381739.0,Rs crore,Back series,-1,
+1980-04-01,A,1980-81,1980-81,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,144481.0,Rs crore,Back series,-1,
+1980-04-01,A,1980-81,1980-81,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.6,%,Back series,-1,y
+1980-04-01,A,1980-81,1980-81,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,18.98,%,Back series,-1,y
+1981-04-01,A,1981-82,1981-82,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2527626.0,Rs crore,Back series,-1,
+1981-04-01,A,1981-82,1981-82,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,169790.0,Rs crore,Back series,-1,
+1981-04-01,A,1981-82,1981-82,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.13,%,Back series,-1,y
+1981-04-01,A,1981-82,1981-82,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,17.52,%,Back series,-1,y
+1982-04-01,A,1982-83,1982-83,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2619816.0,Rs crore,Back series,-1,
+1982-04-01,A,1982-83,1982-83,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,189934.0,Rs crore,Back series,-1,
+1982-04-01,A,1982-83,1982-83,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.65,%,Back series,-1,y
+1982-04-01,A,1982-83,1982-83,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,11.86,%,Back series,-1,y
+1983-04-01,A,1983-84,1983-84,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2806198.0,Rs crore,Back series,-1,
+1983-04-01,A,1983-84,1983-84,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,221128.0,Rs crore,Back series,-1,
+1983-04-01,A,1983-84,1983-84,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.11,%,Back series,-1,y
+1983-04-01,A,1983-84,1983-84,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,16.42,%,Back series,-1,y
+1984-04-01,A,1984-85,1984-85,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,2912189.0,Rs crore,Back series,-1,
+1984-04-01,A,1984-85,1984-85,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,247720.0,Rs crore,Back series,-1,
+1984-04-01,A,1984-85,1984-85,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.78,%,Back series,-1,y
+1984-04-01,A,1984-85,1984-85,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,12.03,%,Back series,-1,y
+1985-04-01,A,1985-86,1985-86,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,3075123.0,Rs crore,Back series,-1,
+1985-04-01,A,1985-86,1985-86,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,279715.0,Rs crore,Back series,-1,
+1985-04-01,A,1985-86,1985-86,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.59,%,Back series,-1,y
+1985-04-01,A,1985-86,1985-86,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,12.92,%,Back series,-1,y
+1986-04-01,A,1986-87,1986-87,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,3226374.0,Rs crore,Back series,-1,
+1986-04-01,A,1986-87,1986-87,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,313063.0,Rs crore,Back series,-1,
+1986-04-01,A,1986-87,1986-87,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,4.92,%,Back series,-1,y
+1986-04-01,A,1986-87,1986-87,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,11.92,%,Back series,-1,y
+1987-04-01,A,1987-88,1987-88,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,3358562.0,Rs crore,Back series,-1,
+1987-04-01,A,1987-88,1987-88,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,355914.0,Rs crore,Back series,-1,
+1987-04-01,A,1987-88,1987-88,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,4.1,%,Back series,-1,y
+1987-04-01,A,1987-88,1987-88,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,13.69,%,Back series,-1,y
+1988-04-01,A,1988-89,1988-89,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,3676483.0,Rs crore,Back series,-1,
+1988-04-01,A,1988-89,1988-89,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,422103.0,Rs crore,Back series,-1,
+1988-04-01,A,1988-89,1988-89,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,9.47,%,Back series,-1,y
+1988-04-01,A,1988-89,1988-89,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,18.6,%,Back series,-1,y
+1989-04-01,A,1989-90,1989-90,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,3893042.0,Rs crore,Back series,-1,
+1989-04-01,A,1989-90,1989-90,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,484829.0,Rs crore,Back series,-1,
+1989-04-01,A,1989-90,1989-90,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.89,%,Back series,-1,y
+1989-04-01,A,1989-90,1989-90,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.86,%,Back series,-1,y
+1990-04-01,A,1990-91,1990-91,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,4111427.0,Rs crore,Back series,-1,
+1990-04-01,A,1990-91,1990-91,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,566362.0,Rs crore,Back series,-1,
+1990-04-01,A,1990-91,1990-91,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.61,%,Back series,-1,y
+1990-04-01,A,1990-91,1990-91,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,16.82,%,Back series,-1,y
+1991-04-01,A,1991-92,1991-92,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,4150180.0,Rs crore,Back series,-1,
+1991-04-01,A,1991-92,1991-92,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,650866.0,Rs crore,Back series,-1,
+1991-04-01,A,1991-92,1991-92,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,0.94,%,Back series,-1,y
+1991-04-01,A,1991-92,1991-92,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.92,%,Back series,-1,y
+1992-04-01,A,1992-93,1992-93,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,4379221.0,Rs crore,Back series,-1,
+1992-04-01,A,1992-93,1992-93,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,748226.0,Rs crore,Back series,-1,
+1992-04-01,A,1992-93,1992-93,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.52,%,Back series,-1,y
+1992-04-01,A,1992-93,1992-93,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.96,%,Back series,-1,y
+1993-04-01,A,1993-94,1993-94,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,4574766.0,Rs crore,Back series,-1,
+1993-04-01,A,1993-94,1993-94,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,860362.0,Rs crore,Back series,-1,
+1993-04-01,A,1993-94,1993-94,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,4.47,%,Back series,-1,y
+1993-04-01,A,1993-94,1993-94,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.99,%,Back series,-1,y
+1994-04-01,A,1994-95,1994-95,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,4883146.0,Rs crore,Back series,-1,
+1994-04-01,A,1994-95,1994-95,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,1009592.0,Rs crore,Back series,-1,
+1994-04-01,A,1994-95,1994-95,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.74,%,Back series,-1,y
+1994-04-01,A,1994-95,1994-95,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,17.35,%,Back series,-1,y
+1995-04-01,A,1995-96,1995-96,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,5257345.0,Rs crore,Back series,-1,
+1995-04-01,A,1995-96,1995-96,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,1184691.0,Rs crore,Back series,-1,
+1995-04-01,A,1995-96,1995-96,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.66,%,Back series,-1,y
+1995-04-01,A,1995-96,1995-96,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,17.34,%,Back series,-1,y
+1996-04-01,A,1996-97,1996-97,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,5647359.0,Rs crore,Back series,-1,
+1996-04-01,A,1996-97,1996-97,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,1369982.0,Rs crore,Back series,-1,
+1996-04-01,A,1996-97,1996-97,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.42,%,Back series,-1,y
+1996-04-01,A,1996-97,1996-97,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,15.64,%,Back series,-1,y
+1997-04-01,A,1997-98,1997-98,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,5871660.0,Rs crore,Back series,-1,
+1997-04-01,A,1997-98,1997-98,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,1517313.0,Rs crore,Back series,-1,
+1997-04-01,A,1997-98,1997-98,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.97,%,Back series,-1,y
+1997-04-01,A,1997-98,1997-98,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,10.75,%,Back series,-1,y
+1998-04-01,A,1998-99,1998-99,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,6225680.0,Rs crore,Back series,-1,
+1998-04-01,A,1998-99,1998-99,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,1739470.0,Rs crore,Back series,-1,
+1998-04-01,A,1998-99,1998-99,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.03,%,Back series,-1,y
+1998-04-01,A,1998-99,1998-99,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.64,%,Back series,-1,y
+1999-04-01,A,1999-2000,1999-2000,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,6792773.0,Rs crore,Back series,-1,
+1999-04-01,A,1999-2000,1999-2000,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,1952640.0,Rs crore,Back series,-1,
+1999-04-01,A,1999-2000,1999-2000,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,9.11,%,Back series,-1,y
+1999-04-01,A,1999-2000,1999-2000,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,12.25,%,Back series,-1,y
+2000-04-01,A,2000-01,2000-01,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,7047223.0,Rs crore,Back series,-1,
+2000-04-01,A,2000-01,2000-01,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,2101475.0,Rs crore,Back series,-1,
+2000-04-01,A,2000-01,2000-01,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.75,%,Back series,-1,y
+2000-04-01,A,2000-01,2000-01,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,7.62,%,Back series,-1,y
+2001-04-01,A,2001-02,2001-02,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,7374875.0,Rs crore,Back series,-1,
+2001-04-01,A,2001-02,2001-02,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,2272767.0,Rs crore,Back series,-1,
+2001-04-01,A,2001-02,2001-02,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,4.65,%,Back series,-1,y
+2001-04-01,A,2001-02,2001-02,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,8.15,%,Back series,-1,y
+2002-04-01,A,2002-03,2002-03,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,7653710.0,Rs crore,Back series,-1,
+2002-04-01,A,2002-03,2002-03,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,2446713.0,Rs crore,Back series,-1,
+2002-04-01,A,2002-03,2002-03,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.78,%,Back series,-1,y
+2002-04-01,A,2002-03,2002-03,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,7.65,%,Back series,-1,y
+2003-04-01,A,2003-04,2003-04,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,8252776.0,Rs crore,Back series,-1,
+2003-04-01,A,2003-04,2003-04,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,2741112.0,Rs crore,Back series,-1,
+2003-04-01,A,2003-04,2003-04,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.83,%,Back series,-1,y
+2003-04-01,A,2003-04,2003-04,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,12.03,%,Back series,-1,y
+2004-04-01,A,2004-05,2004-05,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,8929214.0,Rs crore,Back series,-1,
+2004-04-01,A,2004-05,2004-05,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,3129805.0,Rs crore,Back series,-1,
+2004-04-01,A,2004-05,2004-05,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,8.2,%,Back series,-1,y
+2004-04-01,A,2004-05,2004-05,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.18,%,Back series,-1,y
+2005-04-01,A,2005-06,2005-06,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,9626796.0,Rs crore,Back series,-1,
+2005-04-01,A,2005-06,2005-06,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,3566241.0,Rs crore,Back series,-1,
+2005-04-01,A,2005-06,2005-06,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.81,%,Back series,-1,y
+2005-04-01,A,2005-06,2005-06,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,13.94,%,Back series,-1,y
+2006-04-01,A,2006-07,2006-07,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,10402976.0,Rs crore,Back series,-1,
+2006-04-01,A,2006-07,2006-07,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,4176762.0,Rs crore,Back series,-1,
+2006-04-01,A,2006-07,2006-07,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,8.06,%,Back series,-1,y
+2006-04-01,A,2006-07,2006-07,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,17.12,%,Back series,-1,y
+2007-04-01,A,2007-08,2007-08,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,11208925.0,Rs crore,Back series,-1,
+2007-04-01,A,2007-08,2007-08,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,4809524.0,Rs crore,Back series,-1,
+2007-04-01,A,2007-08,2007-08,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,7.75,%,Back series,-1,y
+2007-04-01,A,2007-08,2007-08,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,15.15,%,Back series,-1,y
+2008-04-01,A,2008-09,2008-09,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,11512231.0,Rs crore,Back series,-1,
+2008-04-01,A,2008-09,2008-09,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,5403282.0,Rs crore,Back series,-1,
+2008-04-01,A,2008-09,2008-09,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,2.71,%,Back series,-1,y
+2008-04-01,A,2008-09,2008-09,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,12.35,%,Back series,-1,y
+2009-04-01,A,2009-10,2009-10,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,12453826.0,Rs crore,Back series,-1,
+2009-04-01,A,2009-10,2009-10,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,6238172.0,Rs crore,Back series,-1,
+2009-04-01,A,2009-10,2009-10,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,8.18,%,Back series,-1,y
+2009-04-01,A,2009-10,2009-10,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,15.45,%,Back series,-1,y
+2010-04-01,A,2010-11,2010-11,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,13530254.0,Rs crore,Back series,-1,
+2010-04-01,A,2010-11,2010-11,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,7487925.0,Rs crore,Back series,-1,
+2010-04-01,A,2010-11,2010-11,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,8.64,%,Back series,-1,y
+2010-04-01,A,2010-11,2010-11,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,20.03,%,Back series,-1,y
 2011-04-01,A,2011-12,2011-12,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1501947.0,Rs crore,Additional Revision,7,
 2011-04-01,A,2011-12,2011-12,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,1501947.0,Rs crore,Additional Revision,7,
 2011-04-01,A,2011-12,2011-12,,2011-12,agri.crops,"Agriculture, Livestock, Forestry and Fishing",Crops,,level,constant,982151.0,Rs crore,Additional Revision,7,
@@ -63,6 +305,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2011-04-01,A,2011-12,2011-12,,2011-12,transport_comm.water_transport,"Transport, Storage, Communication & Services Related to Broadcasting",Water Transport,,level,current,6909.0,Rs crore,Additional Revision,7,
 2011-04-01,A,2011-12,2011-12,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,constant,186668.0,Rs crore,Additional Revision,7,
 2011-04-01,A,2011-12,2011-12,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,186668.0,Rs crore,Additional Revision,7,
+2011-04-01,A,2011-12,2011-12,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,14240172.0,Rs crore,Back series,-1,
+2011-04-01,A,2011-12,2011-12,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,8568550.0,Rs crore,Back series,-1,
+2011-04-01,A,2011-12,2011-12,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.25,%,Back series,-1,y
+2011-04-01,A,2011-12,2011-12,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.43,%,Back series,-1,y
 2012-04-01,A,2012-13,2012-13,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1524288.0,Rs crore,Additional Revision,7,
 2012-04-01,A,2012-13,2012-13,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,1675106.0,Rs crore,Additional Revision,7,
 2012-04-01,A,2012-13,2012-13,,2011-12,agri.crops,"Agriculture, Livestock, Forestry and Fishing",Crops,,level,constant,983808.0,Rs crore,Additional Revision,7,
@@ -138,6 +384,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2012-04-01,A,2012-13,2012-13,,2011-12,transport_comm.water_transport,"Transport, Storage, Communication & Services Related to Broadcasting",Water Transport,,level,current,7189.0,Rs crore,Additional Revision,7,
 2012-04-01,A,2012-13,2012-13,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,constant,191635.0,Rs crore,Additional Revision,7,
 2012-04-01,A,2012-13,2012-13,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,215349.0,Rs crore,Additional Revision,7,
+2012-04-01,A,2012-13,2012-13,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,15101065.0,Rs crore,Back series,-1,
+2012-04-01,A,2012-13,2012-13,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,9775252.0,Rs crore,Back series,-1,
+2012-04-01,A,2012-13,2012-13,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.05,%,Back series,-1,y
+2012-04-01,A,2012-13,2012-13,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.08,%,Back series,-1,y
 2013-04-01,A,2013-14,2013-14,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1609198.0,Rs crore,Additional Revision,7,
 2013-04-01,A,2013-14,2013-14,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,1926371.0,Rs crore,Additional Revision,7,
 2013-04-01,A,2013-14,2013-14,,2011-12,agri.crops,"Agriculture, Livestock, Forestry and Fishing",Crops,,level,constant,1037059.0,Rs crore,Additional Revision,7,
@@ -207,6 +457,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2013-04-01,A,2013-14,2013-14,,2011-12,transport_comm.water_transport,"Transport, Storage, Communication & Services Related to Broadcasting",Water Transport,,level,current,6475.0,Rs crore,Additional Revision,7,
 2013-04-01,A,2013-14,2013-14,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,constant,199601.0,Rs crore,Additional Revision,7,
 2013-04-01,A,2013-14,2013-14,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,260154.0,Rs crore,Additional Revision,7,
+2013-04-01,A,2013-14,2013-14,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,16138889.0,Rs crore,Back series,-1,
+2013-04-01,A,2013-14,2013-14,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,10930929.0,Rs crore,Back series,-1,
+2013-04-01,A,2013-14,2013-14,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.87,%,Back series,-1,y
+2013-04-01,A,2013-14,2013-14,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,11.82,%,Back series,-1,y
 2014-04-01,A,2014-15,2014-15,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1605715.0,Rs crore,Third Revised Estimates,5,
 2014-04-01,A,2014-15,2014-15,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,2093611.0,Rs crore,Third Revised Estimates,5,
 2014-04-01,A,2014-15,2014-15,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,-0.2,%,Third Revised Estimates,5,
@@ -325,6 +579,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2014-04-01,A,2014-15,2014-15,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,282257.0,Rs crore,Third Revised Estimates,5,
 2014-04-01,A,2014-15,2014-15,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,7.2,%,Third Revised Estimates,5,
 2014-04-01,A,2014-15,2014-15,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,14.1,%,Provisional Estimates,2,
+2014-04-01,A,2014-15,2014-15,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,17157381.0,Rs crore,Back series,-1,
+2014-04-01,A,2014-15,2014-15,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,12120834.0,Rs crore,Back series,-1,
+2014-04-01,A,2014-15,2014-15,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.31,%,Back series,-1,y
+2014-04-01,A,2014-15,2014-15,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,10.89,%,Back series,-1,y
 2015-04-01,A,2015-16,2015-16,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1616145.0,Rs crore,Third Revised Estimates,5,
 2015-04-01,A,2015-16,2015-16,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,2227532.0,Rs crore,Third Revised Estimates,5,
 2015-04-01,A,2015-16,2015-16,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,0.6,%,Third Revised Estimates,5,
@@ -445,6 +703,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2015-04-01,A,2015-16,2015-16,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,334964.0,Rs crore,Third Revised Estimates,5,
 2015-04-01,A,2015-16,2015-16,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,4.7,%,Third Revised Estimates,5,
 2015-04-01,A,2015-16,2015-16,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,10.8,%,Provisional Estimates,2,
+2015-04-01,A,2015-16,2015-16,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,18111400.0,Rs crore,Back series,-1,
+2015-04-01,A,2015-16,2015-16,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,13431670.0,Rs crore,Back series,-1,
+2015-04-01,A,2015-16,2015-16,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.56,%,Back series,-1,y
+2015-04-01,A,2015-16,2015-16,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,10.81,%,Back series,-1,y
 2016-04-01,A,2016-17,2016-17,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1726004.0,Rs crore,Third Revised Estimates,5,
 2016-04-01,A,2016-17,2016-17,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,2518662.0,Rs crore,Third Revised Estimates,5,
 2016-04-01,A,2016-17,2016-17,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,6.8,%,Third Revised Estimates,5,
@@ -565,6 +827,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2016-04-01,A,2016-17,2016-17,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,355709.0,Rs crore,Third Revised Estimates,5,
 2016-04-01,A,2016-17,2016-17,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,10.0,%,Third Revised Estimates,5,
 2016-04-01,A,2016-17,2016-17,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,6.5,%,Provisional Estimates,2,
+2016-04-01,A,2016-17,2016-17,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,19354283.0,Rs crore,Back series,-1,
+2016-04-01,A,2016-17,2016-17,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,14954112.0,Rs crore,Back series,-1,
+2016-04-01,A,2016-17,2016-17,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,6.86,%,Back series,-1,y
+2016-04-01,A,2016-17,2016-17,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,11.33,%,Back series,-1,y
 2017-04-01,A,2017-18,2017-18,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1840022.0,Rs crore,Third Revised Estimates,5,
 2017-04-01,A,2017-18,2017-18,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,2829825.0,Rs crore,Third Revised Estimates,5,
 2017-04-01,A,2017-18,2017-18,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,6.6,%,Third Revised Estimates,5,
@@ -685,6 +951,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2017-04-01,A,2017-18,2017-18,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,425717.0,Rs crore,Third Revised Estimates,5,
 2017-04-01,A,2017-18,2017-18,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,10.6,%,Third Revised Estimates,5,
 2017-04-01,A,2017-18,2017-18,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,6.7,%,Provisional Estimates,2,
+2017-04-01,A,2017-18,2017-18,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,20420705.0,Rs crore,Back series,-1,
+2017-04-01,A,2017-18,2017-18,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,16497454.0,Rs crore,Back series,-1,
+2017-04-01,A,2017-18,2017-18,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,5.51,%,Back series,-1,y
+2017-04-01,A,2017-18,2017-18,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,10.32,%,Back series,-1,y
 2018-04-01,A,2018-19,2018-19,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1878598.0,Rs crore,Third Revised Estimates,5,
 2018-04-01,A,2018-19,2018-19,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,3029925.0,Rs crore,Third Revised Estimates,5,
 2018-04-01,A,2018-19,2018-19,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,2.0,%,Third Revised Estimates,5,
@@ -805,6 +1075,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2018-04-01,A,2018-19,2018-19,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,449458.0,Rs crore,Third Revised Estimates,5,
 2018-04-01,A,2018-19,2018-19,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,7.8,%,Third Revised Estimates,5,
 2018-04-01,A,2018-19,2018-19,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,13.4,%,Provisional Estimates,2,
+2018-04-01,A,2018-19,2018-19,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,21285404.0,Rs crore,Back series,-1,
+2018-04-01,A,2018-19,2018-19,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,17816699.0,Rs crore,Back series,-1,
+2018-04-01,A,2018-19,2018-19,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,4.23,%,Back series,-1,y
+2018-04-01,A,2018-19,2018-19,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,8.0,%,Back series,-1,y
 2019-04-01,A,2019-20,2019-20,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,1994325.0,Rs crore,Third Revised Estimates,5,
 2019-04-01,A,2019-20,2019-20,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,3368471.0,Rs crore,Third Revised Estimates,5,
 2019-04-01,A,2019-20,2019-20,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,6.1,%,Third Revised Estimates,5,
@@ -925,6 +1199,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2019-04-01,A,2019-20,2019-20,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,502999.0,Rs crore,Third Revised Estimates,5,
 2019-04-01,A,2019-20,2019-20,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,2.2,%,Third Revised Estimates,5,
 2019-04-01,A,2019-20,2019-20,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,6.6,%,Provisional Estimates,2,
+2019-04-01,A,2019-20,2019-20,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,22071268.0,Rs crore,Back series,-1,
+2019-04-01,A,2019-20,2019-20,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,18979443.0,Rs crore,Back series,-1,
+2019-04-01,A,2019-20,2019-20,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,3.69,%,Back series,-1,y
+2019-04-01,A,2019-20,2019-20,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,6.53,%,Back series,-1,y
 2020-04-01,A,2020-21,2020-21,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,2074212.0,Rs crore,Third Revised Estimates,5,
 2020-04-01,A,2020-21,2020-21,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,3706469.0,Rs crore,Third Revised Estimates,5,
 2020-04-01,A,2020-21,2020-21,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,4.0,%,Third Revised Estimates,5,
@@ -1045,6 +1323,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2020-04-01,A,2020-21,2020-21,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,500779.0,Rs crore,Third Revised Estimates,5,
 2020-04-01,A,2020-21,2020-21,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,-4.1,%,Third Revised Estimates,5,
 2020-04-01,A,2020-21,2020-21,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,0.1,%,Provisional Estimates,2,
+2020-04-01,A,2020-21,2020-21,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,21158675.0,Rs crore,Back series,-1,
+2020-04-01,A,2020-21,2020-21,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,19064366.0,Rs crore,Back series,-1,
+2020-04-01,A,2020-21,2020-21,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,-4.13,%,Back series,-1,y
+2020-04-01,A,2020-21,2020-21,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,0.45,%,Back series,-1,y
 2021-04-01,A,2021-22,2021-22,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,2170106.0,Rs crore,Second Revised Estimates,4,
 2021-04-01,A,2021-22,2021-22,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,4099472.0,Rs crore,Second Revised Estimates,4,
 2021-04-01,A,2021-22,2021-22,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,4.6,%,Second Revised Estimates,4,
@@ -1165,6 +1447,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2021-04-01,A,2021-22,2021-22,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,577792.0,Rs crore,Second Revised Estimates,4,
 2021-04-01,A,2021-22,2021-22,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,10.3,%,Second Revised Estimates,4,
 2021-04-01,A,2021-22,2021-22,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,15.6,%,Provisional Estimates,2,
+2021-04-01,A,2021-22,2021-22,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,23668919.0,Rs crore,Back series,-1,
+2021-04-01,A,2021-22,2021-22,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,22778205.0,Rs crore,Back series,-1,
+2021-04-01,A,2021-22,2021-22,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,11.86,%,Back series,-1,y
+2021-04-01,A,2021-22,2021-22,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,19.48,%,Back series,-1,y
 2022-04-01,A,2022-23,2022-23,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,constant,2305977.0,Rs crore,Final Estimates,6,
 2022-04-01,A,2022-23,2022-23,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,level,current,4449332.0,Rs crore,Final Estimates,6,
 2022-04-01,A,2022-23,2022-23,,2011-12,agri,"Agriculture, Livestock, Forestry and Fishing",,,yoy,constant,6.2,%,Final Estimates,6,
@@ -1309,6 +1595,10 @@ date,freq,period,fy,fq,base_year,code,industry,subindustry,approach,measure,pric
 2022-04-01,A,2022-23,2022-23,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,level,current,609067.0,Rs crore,Final Estimates,6,
 2022-04-01,A,2022-23,2022-23,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,constant,10.8,%,Final Estimates,6,
 2022-04-01,A,2022-23,2022-23,,2011-12,utilities,"Electricity, Gas, Water Supply & Other Utility Services",,,yoy,current,5.4,%,Final Estimates,6,
+2022-04-01,A,2022-23,2022-23,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,constant,26177001.0,Rs crore,Back series,-1,
+2022-04-01,A,2022-23,2022-23,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,level,current,26177001.0,Rs crore,Back series,-1,
+2022-04-01,A,2022-23,2022-23,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,constant,10.6,%,Back series,-1,y
+2022-04-01,A,2022-23,2022-23,,2022-23,gdp_back,"Gross Domestic Product (back series, 2022-23 base)",,,yoy,current,14.92,%,Back series,-1,y
 2022-04-01,A,2022-23,2022-23,,2022-23,manufacturing,Manufacturing,,,share,current,14.62,% of GVA,Final Estimates,6,y
 2022-04-01,A,2022-23,2022-23,,2022-23,manufacturing,Manufacturing,,,share_gdp,current,13.3,% of GDP,Final Estimates,6,y
 2023-04-01,A,2023-24,2023-24,,2011-12,gdp_2011base,"Gross Domestic Product (2011-12 base, all years)",,,yoy,constant,9.1,%,First Revised Estimates,3,
