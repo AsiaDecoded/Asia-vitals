@@ -5,8 +5,10 @@ at constant and current prices); levels (indicators 1 GVA and 5 GDP) are kept be
 
 Coverage (decided 2 Nov 2026):
 - Quarterly: the 2022-23 base only (from Q1 2022-23; growth rates from Q1 2023-24). The 2011-12-base quarterly series is
-  not used (it disagrees with the new base by up to 3pp where they overlap). MoSPI's own back series on the 2022-23 base
-  is due by December 2026; add it when it comes.
+  not used (it disagrees with the new base by up to 3pp where they overlap). MoSPI's back series on the 2022-23 base
+  (released 31 Dec 2026) is annual only.
+- Back series (2022-23 base, released 31 Dec 2026): GDP levels, real and nominal, 1950-51 to 2022-23 (code gdp_back).
+  MoSPI publishes no growth rates for it; y/y is calculated from its levels (calculated = y; user, 1 Jan 2027).
 - Annual: MoSPI's published growth rates, 2011-12 base for 2012-13 to 2022-23 (latest vintage per year), 2022-23 base
   from 2023-24. The 2011-12-base vintages for later years are kept in in_gdp_vintages.csv, not shown.
 - Industries: the 8 published GVA industries and total GVA (quarterly); annual also has MoSPI's sub-rows.
@@ -301,6 +303,44 @@ def check(rows, sh):
     return warnings
 
 
+def back_series(rows, warnings):
+    """MoSPI's back series on the 2022-23 base (released 31 Dec 2026): GDP levels, real and nominal, annual, 1950-51 to
+    2022-23, Rs crore, as published (code gdp_back, measure level). MoSPI publishes no growth rates for it, so y/y is
+    calculated from the levels (measure yoy, calculated = y; user, 1 Jan 2027), 1951-52 to 2022-23."""
+    raw, total = mospi.paged(PATH, {"base_year": "2022-23", "series": "Back", "frequency_code": "Annually",
+                                    "indicator_code": "5"}, max_pages=120)
+    if not raw:
+        warnings.append("NAS back series (2022-23 base): nothing returned")
+        return [], []
+    lv = {}
+    for r in raw:
+        fy = r["year"]
+        for price, key in (("constant", "constant_price"), ("current", "current_price")):
+            v = r.get(key)
+            if v not in (None, "", "-"):
+                lv[(price, fy)] = float(v)
+    years = sorted({fy for _, fy in lv})
+    starts = [int(y[:4]) for y in years]
+    if starts != list(range(starts[0], starts[-1] + 1)) or years[0] != "1950-51" or years[-1] != "2022-23":
+        raise CheckFailed([f"NAS back series: years {years[0]}..{years[-1]}, {len(years)} of {starts[-1] - starts[0] + 1}"])
+    # check: the back series' 2022-23 level equals the current series' 2022-23 level (same base year)
+    for price in ("constant", "current"):
+        cur = [r["value"] for r in rows if r["freq"] == "A" and r["code"] == "gdp" and r["measure"] == "level"
+               and r["price"] == price and r["base_year"] == "2022-23" and r["fy"] == "2022-23"]
+        if cur and abs(max(cur) / lv[(price, "2022-23")] - 1) > 0.005:
+            warnings.append(f"back series 2022-23 {price} level {lv[(price, '2022-23')]:.0f} vs current series {max(cur):.0f}")
+    base = {"freq": "A", "fq": "", "base_year": "2022-23", "code": "gdp_back", "industry": "Gross Domestic Product (back series, 2022-23 base)",
+            "subindustry": "", "approach": "", "revision": "Back series", "rev_rank": -1}
+    out = []
+    for (price, fy), v in sorted(lv.items()):
+        d = {**base, "date": f"{fy[:4]}-04-01", "period": fy, "fy": fy, "price": price}
+        out.append({**d, "measure": "level", "value": v, "unit": "Rs crore", "calculated": ""})
+        prev = next((p for (pp, p) in lv if pp == price and int(p[:4]) == int(fy[:4]) - 1), None)
+        if prev:
+            out.append({**d, "measure": "yoy", "value": round((v / lv[(price, prev)] - 1) * 100, 2), "unit": "%", "calculated": "y"})
+    return out, raw
+
+
 def update(force=False, **_):
     OUT.mkdir(parents=True, exist_ok=True)
     state = read_json(OUT / "release.json", {}) or {}
@@ -313,7 +353,9 @@ def update(force=False, **_):
     sh = sh + services(rows, sh, warnings)
     sh = sh + mfg_share(rows)
     sh = sh + gdp_2011base(rows)
-    fp = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()[:16]
+    back, back_raw = back_series(rows, warnings)
+    sh = sh + back
+    fp = hashlib.sha256(json.dumps([rows, back_raw], sort_keys=True).encode()).hexdigest()[:16]
     if state.get("fingerprint") == fp and not force:
         return {"updated": False, "code": state.get("code"), "summary": f"no change ({state.get('label')})"}
     for name, data in (("in_gdp.csv", sh), ("in_gdp_vintages.csv", rows)):
