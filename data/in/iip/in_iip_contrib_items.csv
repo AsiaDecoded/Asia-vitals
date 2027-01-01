@@ -900,32 +900,62 @@ date,code,name,weight,yoy,contribution,calculated
 2026-09-01,E1,Water supply,1.059,4.3,0.06,y
 2026-09-01,E2,Sewerage and waste,0.961,7.7,0.0784,y
 2026-10-01,B1,Fuel minerals (mining),5.647,4.6,0.2328,y
-2026-10-01,B2,Metallic minerals (mining),1.995,22.6,0.4541,y
-2026-10-01,B3,Non-metallic minerals (mining),3.411,-21.9,-0.7488,y
-2026-10-01,10,Food products,5.679,13.2,0.6615,y
-2026-10-01,11,Beverages,1.113,19.3,0.1795,y
-2026-10-01,12,Tobacco products,0.774,16.7,0.1221,y
-2026-10-01,13,Textiles,3.275,23.5,0.7865,y
-2026-10-01,14,Wearing apparel,1.97,2.5,0.0388,y
-2026-10-01,15,Leather,0.607,15.3,0.0756,y
-2026-10-01,16,Wood and wood products,0.239,5.2,0.0114,y
-2026-10-01,17,Paper,1.375,10.5,0.1355,y
+2026-10-01,B2,Metallic minerals (mining),1.995,22.7,0.4558,y
+2026-10-01,B3,Non-metallic minerals (mining),3.411,-20.2,-0.6908,y
+2026-10-01,10,Food products,5.679,16.4,0.8244,y
+2026-10-01,11,Beverages,1.113,24.7,0.2294,y
+2026-10-01,12,Tobacco products,0.774,19.4,0.1415,y
+2026-10-01,13,Textiles,3.275,26.2,0.8774,y
+2026-10-01,14,Wearing apparel,1.97,3.2,0.0494,y
+2026-10-01,15,Leather,0.607,15.5,0.0767,y
+2026-10-01,16,Wood and wood products,0.239,6.7,0.0146,y
+2026-10-01,17,Paper,1.375,16.3,0.2119,y
 2026-10-01,18,Printing and recorded media,0.506,4.8,0.0199,y
-2026-10-01,19,Coke and refined petroleum,7.721,2.7,0.2076,y
-2026-10-01,20,Chemicals,7.813,4.7,0.343,y
-2026-10-01,21,Pharmaceuticals,5.833,9.5,0.5279,y
-2026-10-01,22,Rubber and plastics,3.384,12.4,0.3699,y
-2026-10-01,23,Non-metallic minerals,3.519,12.6,0.432,y
-2026-10-01,24,Basic metals,9.198,4.4,0.4698,y
-2026-10-01,25,Fabricated metal products,2.481,23.1,0.5913,y
-2026-10-01,26,"Computer, electronic and optical",2.085,26.3,0.6259,y
-2026-10-01,27,Electrical equipment,3.175,30.8,1.0953,y
-2026-10-01,28,Machinery and equipment n.e.c.,5.02,23.5,1.1605,y
-2026-10-01,29,Motor vehicles,6.417,25.2,1.771,y
-2026-10-01,30,Other transport equipment,2.089,36.1,0.979,y
-2026-10-01,31,Furniture,0.283,23.5,0.07,y
-2026-10-01,32,Other manufacturing,1.509,22.9,0.3462,y
+2026-10-01,19,Coke and refined petroleum,7.721,3.4,0.2629,y
+2026-10-01,20,Chemicals,7.813,5.2,0.385,y
+2026-10-01,21,Pharmaceuticals,5.833,8.9,0.4965,y
+2026-10-01,22,Rubber and plastics,3.384,14.3,0.4275,y
+2026-10-01,23,Non-metallic minerals,3.519,12.8,0.4383,y
+2026-10-01,24,Basic metals,9.198,4.7,0.5028,y
+2026-10-01,25,Fabricated metal products,2.481,20.9,0.5358,y
+2026-10-01,26,"Computer, electronic and optical",2.085,24.3,0.5792,y
+2026-10-01,27,Electrical equipment,3.175,31.9,1.138,y
+2026-10-01,28,Machinery and equipment n.e.c.,5.02,25.4,1.2505,y
+2026-10-01,29,Motor vehicles,6.417,27.5,1.9377,y
+2026-10-01,30,Other transport equipment,2.089,36.9,0.9996,y
+2026-10-01,31,Furniture,0.283,25.7,0.0763,y
+2026-10-01,32,Other manufacturing,1.509,25.8,0.3908,y
 2026-10-01,D1,Electricity,10.171,23.3,2.2147,y
-2026-10-01,D3,Gas supply,0.694,-7.3,-0.056,y
+2026-10-01,D3,Gas supply,0.694,-6.9,-0.0529,y
 2026-10-01,E1,Water supply,1.059,4.1,0.0588,y
 2026-10-01,E2,Sewerage and waste,0.961,4.7,0.0525,y
+2026-11-01,B1,Fuel minerals (mining),5.647,-1.5,-0.0788,y
+2026-11-01,B2,Metallic minerals (mining),1.995,3.1,0.0696,y
+2026-11-01,B3,Non-metallic minerals (mining),3.411,-16.1,-0.4643,y
+2026-11-01,10,Food products,5.679,1.1,0.0644,y
+2026-11-01,11,Beverages,1.113,20.4,0.1651,y
+2026-11-01,12,Tobacco products,0.774,-3.7,-0.0304,y
+2026-11-01,13,Textiles,3.275,7.3,0.2543,y
+2026-11-01,14,Wearing apparel,1.97,-4.7,-0.0756,y
+2026-11-01,15,Leather,0.607,-3.2,-0.0169,y
+2026-11-01,16,Wood and wood products,0.239,-4.7,-0.0108,y
+2026-11-01,17,Paper,1.375,2.9,0.0384,y
+2026-11-01,18,Printing and recorded media,0.506,-11.1,-0.0503,y
+2026-11-01,19,Coke and refined petroleum,7.721,5.7,0.411,y
+2026-11-01,20,Chemicals,7.813,-5.4,-0.4022,y
+2026-11-01,21,Pharmaceuticals,5.833,-3.3,-0.1934,y
+2026-11-01,22,Rubber and plastics,3.384,-1.1,-0.0325,y
+2026-11-01,23,Non-metallic minerals,3.519,1.1,0.0368,y
+2026-11-01,24,Basic metals,9.198,0.9,0.0883,y
+2026-11-01,25,Fabricated metal products,2.481,3.8,0.1039,y
+2026-11-01,26,"Computer, electronic and optical",2.085,-1.4,-0.0327,y
+2026-11-01,27,Electrical equipment,3.175,15.3,0.5541,y
+2026-11-01,28,Machinery and equipment n.e.c.,5.02,9.3,0.4775,y
+2026-11-01,29,Motor vehicles,6.417,8.8,0.6327,y
+2026-11-01,30,Other transport equipment,2.089,9.9,0.2716,y
+2026-11-01,31,Furniture,0.283,2.3,0.0067,y
+2026-11-01,32,Other manufacturing,1.509,-4.9,-0.0698,y
+2026-11-01,D1,Electricity,10.171,10.5,0.9141,y
+2026-11-01,D3,Gas supply,0.694,0.8,0.0055,y
+2026-11-01,E1,Water supply,1.059,4.0,0.0564,y
+2026-11-01,E2,Sewerage and waste,0.961,6.5,0.0688,y

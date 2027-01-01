@@ -5585,7 +5585,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,General,General,,125.6,7.4
 2026-08-01,2022-23,General,General,,123.1,7.8
 2026-09-01,2022-23,General,General,,123.8,6.3
-2026-10-01,2022-23,General,General,,126.3,13.2
+2026-10-01,2022-23,General,General,,127.4,14.2
+2026-11-01,2022-23,General,General,,117.8,2.8
 2023-04-01,2022-23,Sectoral,Electricity & Gas Supply,,103.8,3.8
 2023-05-01,2022-23,Sectoral,Electricity & Gas Supply,,109.1,9.1
 2023-06-01,2022-23,Sectoral,Electricity & Gas Supply,,110.4,10.4
@@ -5629,6 +5630,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,Electricity & Gas Supply,,133.9,12.3
 2026-09-01,2022-23,Sectoral,Electricity & Gas Supply,,128.7,11.3
 2026-10-01,2022-23,Sectoral,Electricity & Gas Supply,,127.8,21.0
+2026-11-01,2022-23,Sectoral,Electricity & Gas Supply,,108.4,9.8
 2023-04-01,2022-23,Sectoral,Electricity & Gas Supply,Electricity,103.8,3.8
 2023-05-01,2022-23,Sectoral,Electricity & Gas Supply,Electricity,108.8,8.8
 2023-06-01,2022-23,Sectoral,Electricity & Gas Supply,Electricity,110.8,10.8
@@ -5672,6 +5674,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,Electricity & Gas Supply,Electricity,135.2,13.3
 2026-09-01,2022-23,Sectoral,Electricity & Gas Supply,Electricity,129.7,12.6
 2026-10-01,2022-23,Sectoral,Electricity & Gas Supply,Electricity,128.7,23.3
+2026-11-01,2022-23,Sectoral,Electricity & Gas Supply,Electricity,108.2,10.5
 2023-04-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,103.8,3.8
 2023-05-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,113.9,13.9
 2023-06-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,104.5,4.5
@@ -5714,7 +5717,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,115.2,-0.8
 2026-08-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,114.2,-2.4
 2026-09-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,114.6,-5.4
-2026-10-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,114.2,-7.3
+2026-10-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,114.7,-6.9
+2026-11-01,2022-23,Sectoral,Electricity & Gas Supply,Gas Supply,111.5,0.8
 2023-04-01,2022-23,Sectoral,Electricity & Gas Supply,Non-Renewable Electricity,110.3,10.3
 2023-05-01,2022-23,Sectoral,Electricity & Gas Supply,Non-Renewable Electricity,110.2,10.2
 2023-06-01,2022-23,Sectoral,Electricity & Gas Supply,Non-Renewable Electricity,107.8,7.8
@@ -5758,6 +5762,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,Electricity & Gas Supply,Non-Renewable Electricity,116.9,12.3
 2026-09-01,2022-23,Sectoral,Electricity & Gas Supply,Non-Renewable Electricity,118.4,16.5
 2026-10-01,2022-23,Sectoral,Electricity & Gas Supply,Non-Renewable Electricity,125.6,27.9
+2026-11-01,2022-23,Sectoral,Electricity & Gas Supply,Non-Renewable Electricity,109.8,12.6
 2023-04-01,2022-23,Sectoral,Electricity & Gas Supply,Renewable Electricity,82.0,-18.0
 2023-05-01,2022-23,Sectoral,Electricity & Gas Supply,Renewable Electricity,104.1,4.1
 2023-06-01,2022-23,Sectoral,Electricity & Gas Supply,Renewable Electricity,121.0,21.0
@@ -5801,6 +5806,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,Electricity & Gas Supply,Renewable Electricity,196.7,15.4
 2026-09-01,2022-23,Sectoral,Electricity & Gas Supply,Renewable Electricity,167.7,4.3
 2026-10-01,2022-23,Sectoral,Electricity & Gas Supply,Renewable Electricity,139.2,11.2
+2026-11-01,2022-23,Sectoral,Electricity & Gas Supply,Renewable Electricity,103.0,3.9
 2023-04-01,2022-23,Sectoral,Manufacturing,,100.1,0.1
 2023-05-01,2022-23,Sectoral,Manufacturing,,105.2,5.2
 2023-06-01,2022-23,Sectoral,Manufacturing,,104.2,4.2
@@ -5843,7 +5849,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,,128.4,8.2
 2026-08-01,2022-23,Sectoral,Manufacturing,,126.2,8.6
 2026-09-01,2022-23,Sectoral,Manufacturing,,127.4,7.1
-2026-10-01,2022-23,Sectoral,Manufacturing,,128.6,14.3
+2026-10-01,2022-23,Sectoral,Manufacturing,,129.9,15.5
+2026-11-01,2022-23,Sectoral,Manufacturing,,120.6,2.8
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,105.0,5.0
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,107.7,7.7
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,106.1,6.1
@@ -5886,7 +5893,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,134.6,2.0
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,137.7,4.6
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,133.3,3.0
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,135.0,4.4
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,135.4,4.7
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Basic Metals,130.5,0.9
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,122.8,22.8
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,137.2,37.2
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,142.0,42.0
@@ -5929,7 +5937,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,126.3,20.7
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,124.2,21.9
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,115.2,24.7
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,111.3,19.3
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,116.3,24.7
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Beverages,100.4,20.4
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,101.5,1.5
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,109.7,9.7
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,103.0,3.0
@@ -5972,7 +5981,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,109.5,-2.9
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,109.2,-0.8
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,108.7,-0.1
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,109.8,4.7
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,110.4,5.2
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Chemicals and Chemical Products,102.4,-5.4
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,100.9,0.9
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,107.7,7.7
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,104.5,4.5
@@ -6015,7 +6025,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,113.1,1.3
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,109.8,0.9
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,108.7,6.5
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,114.1,2.7
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,114.9,3.4
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Coke and Refined Petroleum Products,113.5,5.7
 2023-04-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",107.6,7.6
 2023-05-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",104.5,4.5
 2023-06-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",106.3,6.3
@@ -6058,7 +6069,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",156.8,11.5
 2026-08-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",166.8,20.3
 2026-09-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",175.8,7.7
-2026-10-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",161.1,26.3
+2026-10-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",158.6,24.3
+2026-11-01,2022-23,Sectoral,Manufacturing,"Manufacture of Computer, Electronic and Optical Products",131.1,-1.4
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,99.4,-0.6
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,99.5,-0.5
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,101.7,1.7
@@ -6101,7 +6113,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,170.9,30.5
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,170.3,31.0
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,173.1,34.2
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,163.7,30.8
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,165.2,31.9
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Electrical Equipment,150.6,15.3
 2023-04-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",98.7,-1.3
 2023-05-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",101.6,1.6
 2023-06-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",101.4,1.4
@@ -6144,7 +6157,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",137.9,9.0
 2026-08-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",135.2,15.3
 2026-09-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",146.3,13.6
-2026-10-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",141.8,23.1
+2026-10-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",139.3,20.9
+2026-11-01,2022-23,Sectoral,Manufacturing,"Manufacture of Fabricated Metal Products, Except Machinery and Equipment",129.7,3.8
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,98.9,-1.1
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,97.6,-2.4
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,92.6,-7.4
@@ -6187,7 +6201,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,105.5,2.1
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,103.8,2.1
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,105.1,7.8
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,111.5,13.2
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,114.7,16.4
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Food Products,117.0,1.1
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,79.4,-20.6
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,90.8,-9.2
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,95.0,-5.0
@@ -6230,7 +6245,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,131.8,14.3
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,124.9,10.6
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,139.8,13.3
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,144.9,23.5
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,147.4,25.7
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Furniture,117.9,2.3
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,87.3,-12.7
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,103.1,3.1
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,95.5,-4.5
@@ -6273,7 +6289,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,113.3,0.9
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,108.8,7.2
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,102.2,4.0
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,104.6,15.3
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,104.8,15.5
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Leather and Related Products,96.3,-3.2
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,90.1,-9.9
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,98.2,-1.8
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,108.0,8.0
@@ -6316,7 +6333,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,131.4,14.6
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,126.9,10.0
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,144.0,3.1
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,135.4,23.5
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,137.4,25.4
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Machinery and Equipment n.e.c.,127.7,9.3
 2023-04-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",98.2,-1.8
 2023-05-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",105.3,5.3
 2023-06-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",104.2,4.2
@@ -6359,7 +6377,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",149.4,24.7
 2026-08-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",143.9,24.7
 2026-09-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",147.9,19.7
-2026-10-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",153.2,25.2
+2026-10-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",156.1,27.5
+2026-11-01,2022-23,Sectoral,Manufacturing,"Manufacture of Motor Vehicles, Trailers and Semi-trailers",140.0,8.8
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,104.3,4.3
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,107.9,7.9
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,107.3,7.3
@@ -6402,7 +6421,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,132.5,17.3
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,117.2,10.4
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,116.2,8.1
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,122.7,12.6
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,122.9,12.8
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Non-metallic Mineral Products,113.1,1.1
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,98.8,-1.2
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,108.5,8.5
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,113.8,13.8
@@ -6445,7 +6465,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,184.8,28.9
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,181.1,25.2
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,190.7,18.8
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,197.0,36.1
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,198.1,36.9
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Other Transport Equipment,165.5,9.9
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,98.7,-1.3
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,95.4,-4.6
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,100.1,0.1
@@ -6488,7 +6509,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,118.5,8.3
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,112.2,0.1
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,109.8,2.5
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,116.2,10.5
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,122.4,16.3
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Paper and Paper Products,112.4,2.9
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,94.6,-5.4
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,97.2,-2.8
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,94.1,-5.9
@@ -6531,7 +6553,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,129.1,20.0
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,127.2,21.3
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,110.8,3.7
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,110.5,12.4
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,112.4,14.3
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Rubber and Plastics Products,102.7,-1.1
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,105.5,5.5
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,106.0,6.0
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,102.8,2.8
@@ -6574,7 +6597,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,136.3,4.5
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,137.7,13.8
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,141.6,14.5
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,141.0,23.5
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,144.1,26.2
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Textiles,130.9,7.3
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,87.5,-12.5
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,99.9,-0.1
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,112.6,12.6
@@ -6617,7 +6641,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,108.1,-11.8
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,118.0,-8.0
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,119.3,2.8
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,122.9,16.7
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,125.7,19.4
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Tobacco Products,116.2,-3.7
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,92.2,-7.8
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,94.8,-5.2
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,95.2,-4.8
@@ -6660,7 +6685,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,95.9,-0.6
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,88.6,-7.8
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,88.5,-5.9
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,89.4,2.5
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,90.0,3.2
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of Wearing Apparel,88.6,-4.7
 2023-04-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",90.2,-9.8
 2023-05-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",104.0,4.0
 2023-06-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",87.9,-12.1
@@ -6703,7 +6729,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",113.2,7.8
 2026-08-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",112.0,8.4
 2026-09-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",104.5,-10.4
-2026-10-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",106.9,5.2
+2026-10-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",108.4,6.7
+2026-11-01,2022-23,Sectoral,Manufacturing,"Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials",104.8,-4.7
 2023-04-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,101.9,1.9
 2023-05-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,116.8,16.8
 2023-06-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,113.0,13.0
@@ -6746,7 +6773,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,120.0,-4.8
 2026-08-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,115.0,-6.1
 2026-09-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,115.2,-7.0
-2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,116.5,9.5
+2026-10-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,115.9,8.9
+2026-11-01,2022-23,Sectoral,Manufacturing,Manufacture of basic pharmaceutical products and pharmaceutical preparations,111.4,-3.3
 2023-04-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,97.6,-2.4
 2023-05-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,93.9,-6.1
 2023-06-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,101.1,1.1
@@ -6789,7 +6817,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,117.2,4.1
 2026-08-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,121.1,3.4
 2026-09-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,126.9,-6.0
-2026-10-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,137.4,22.9
+2026-10-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,140.7,25.8
+2026-11-01,2022-23,Sectoral,Manufacturing,Other Manufacturing,101.9,-4.9
 2023-04-01,2022-23,Sectoral,Manufacturing,Printing and Reproduction of Recorded Media,100.2,0.2
 2023-05-01,2022-23,Sectoral,Manufacturing,Printing and Reproduction of Recorded Media,97.3,-2.7
 2023-06-01,2022-23,Sectoral,Manufacturing,Printing and Reproduction of Recorded Media,88.8,-11.2
@@ -6833,6 +6862,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,Manufacturing,Printing and Reproduction of Recorded Media,93.8,4.6
 2026-09-01,2022-23,Sectoral,Manufacturing,Printing and Reproduction of Recorded Media,93.9,-5.6
 2026-10-01,2022-23,Sectoral,Manufacturing,Printing and Reproduction of Recorded Media,97.0,4.8
+2026-11-01,2022-23,Sectoral,Manufacturing,Printing and Reproduction of Recorded Media,91.5,-11.1
 2023-04-01,2022-23,Sectoral,Mining & Quarrying,,97.4,-2.6
 2023-05-01,2022-23,Sectoral,Mining & Quarrying,,100.7,0.7
 2023-06-01,2022-23,Sectoral,Mining & Quarrying,,99.9,-0.1
@@ -6875,7 +6905,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Mining & Quarrying,,94.4,-0.9
 2026-08-01,2022-23,Sectoral,Mining & Quarrying,,86.6,-4.6
 2026-09-01,2022-23,Sectoral,Mining & Quarrying,,90.4,-6.2
-2026-10-01,2022-23,Sectoral,Mining & Quarrying,,105.3,-0.6
+2026-10-01,2022-23,Sectoral,Mining & Quarrying,,105.9,0.0
+2026-11-01,2022-23,Sectoral,Mining & Quarrying,,101.9,-4.7
 2023-04-01,2022-23,Sectoral,Mining & Quarrying,Fuel Minerals,97.0,-3.0
 2023-05-01,2022-23,Sectoral,Mining & Quarrying,Fuel Minerals,101.8,1.8
 2023-06-01,2022-23,Sectoral,Mining & Quarrying,Fuel Minerals,99.4,-0.6
@@ -6919,6 +6950,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,Mining & Quarrying,Fuel Minerals,93.9,-5.1
 2026-09-01,2022-23,Sectoral,Mining & Quarrying,Fuel Minerals,95.6,2.1
 2026-10-01,2022-23,Sectoral,Mining & Quarrying,Fuel Minerals,104.5,4.6
+2026-11-01,2022-23,Sectoral,Mining & Quarrying,Fuel Minerals,103.3,-1.5
 2023-04-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,110.8,10.8
 2023-05-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,116.4,16.4
 2023-06-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,107.7,7.7
@@ -6961,7 +6993,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,102.3,24.3
 2026-08-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,95.2,5.4
 2026-09-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,104.0,14.0
-2026-10-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,137.9,22.6
+2026-10-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,138.0,22.7
+2026-11-01,2022-23,Sectoral,Mining & Quarrying,Metallic Minerals incl. Rare Earth Minerals,133.6,3.1
 2023-04-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,90.2,-9.8
 2023-05-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,89.7,-10.3
 2023-06-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,96.2,-3.8
@@ -7004,7 +7037,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,89.6,-12.5
 2026-08-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,69.4,-10.6
 2026-09-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,73.7,-29.2
-2026-10-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,87.6,-21.9
+2026-10-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,89.5,-20.2
+2026-11-01,2022-23,Sectoral,Mining & Quarrying,Non-Metallic Minerals incl. Minor Minerals,81.2,-16.1
 2023-04-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",,109.6,9.6
 2023-05-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",,111.0,11.0
 2023-06-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",,113.1,13.1
@@ -7048,6 +7082,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",,147.6,6.3
 2026-09-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",,146.4,5.8
 2026-10-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",,147.4,4.4
+2026-11-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",,147.6,5.1
 2023-04-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Sewerage & Waste Management,105.9,5.9
 2023-05-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Sewerage & Waste Management,106.1,6.1
 2023-06-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Sewerage & Waste Management,107.9,7.9
@@ -7091,6 +7126,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Sewerage & Waste Management,135.6,8.8
 2026-09-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Sewerage & Waste Management,133.0,7.7
 2026-10-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Sewerage & Waste Management,134.7,4.7
+2026-11-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Sewerage & Waste Management,135.0,6.5
 2023-04-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Water Supply,112.9,12.9
 2023-05-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Water Supply,115.4,15.4
 2023-06-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Water Supply,117.9,17.9
@@ -7134,6 +7170,7 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-08-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Water Supply,158.4,4.5
 2026-09-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Water Supply,158.6,4.3
 2026-10-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Water Supply,158.9,4.1
+2026-11-01,2022-23,Sectoral,"Water Supply, Sewerage & Waste Management",Water Supply,159.1,4.0
 2023-04-01,2022-23,Use-based category,Capital Goods,,95.3,-4.7
 2023-05-01,2022-23,Use-based category,Capital Goods,,101.6,1.6
 2023-06-01,2022-23,Use-based category,Capital Goods,,108.8,8.8
@@ -7176,7 +7213,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Use-based category,Capital Goods,,145.3,19.0
 2026-08-01,2022-23,Use-based category,Capital Goods,,139.5,15.9
 2026-09-01,2022-23,Use-based category,Capital Goods,,154.5,11.2
-2026-10-01,2022-23,Use-based category,Capital Goods,,143.1,22.5
+2026-10-01,2022-23,Use-based category,Capital Goods,,142.2,21.7
+2026-11-01,2022-23,Use-based category,Capital Goods,,131.3,3.4
 2023-04-01,2022-23,Use-based category,Consumer Durables,,96.0,-4.0
 2023-05-01,2022-23,Use-based category,Consumer Durables,,98.8,-1.2
 2023-06-01,2022-23,Use-based category,Consumer Durables,,98.8,-1.2
@@ -7219,7 +7257,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Use-based category,Consumer Durables,,131.7,12.0
 2026-08-01,2022-23,Use-based category,Consumer Durables,,128.7,10.5
 2026-09-01,2022-23,Use-based category,Consumer Durables,,133.8,6.5
-2026-10-01,2022-23,Use-based category,Consumer Durables,,139.2,21.4
+2026-10-01,2022-23,Use-based category,Consumer Durables,,139.9,22.0
+2026-11-01,2022-23,Use-based category,Consumer Durables,,117.6,-0.9
 2023-04-01,2022-23,Use-based category,Consumer Non-durables,,100.6,0.6
 2023-05-01,2022-23,Use-based category,Consumer Non-durables,,108.4,8.4
 2023-06-01,2022-23,Use-based category,Consumer Non-durables,,106.9,6.9
@@ -7262,7 +7301,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Use-based category,Consumer Non-durables,,114.0,-0.8
 2026-08-01,2022-23,Use-based category,Consumer Non-durables,,110.8,-1.1
 2026-09-01,2022-23,Use-based category,Consumer Non-durables,,111.4,1.0
-2026-10-01,2022-23,Use-based category,Consumer Non-durables,,113.4,11.4
+2026-10-01,2022-23,Use-based category,Consumer Non-durables,,115.4,13.4
+2026-11-01,2022-23,Use-based category,Consumer Non-durables,,110.4,-0.7
 2023-04-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,105.7,5.7
 2023-05-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,107.9,7.9
 2023-06-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,107.4,7.4
@@ -7305,7 +7345,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,137.6,8.0
 2026-08-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,134.4,8.0
 2026-09-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,133.4,7.5
-2026-10-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,134.8,10.2
+2026-10-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,135.4,10.7
+2026-11-01,2022-23,Use-based category,Infrastructure/ Construction Goods,,127.0,1.8
 2023-04-01,2022-23,Use-based category,Intermediate Goods,,100.6,0.6
 2023-05-01,2022-23,Use-based category,Intermediate Goods,,105.5,5.5
 2023-06-01,2022-23,Use-based category,Intermediate Goods,,101.7,1.7
@@ -7348,7 +7389,8 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Use-based category,Intermediate Goods,,131.4,10.4
 2026-08-01,2022-23,Use-based category,Intermediate Goods,,132.4,14.2
 2026-09-01,2022-23,Use-based category,Intermediate Goods,,128.8,9.7
-2026-10-01,2022-23,Use-based category,Intermediate Goods,,130.3,15.4
+2026-10-01,2022-23,Use-based category,Intermediate Goods,,132.5,17.4
+2026-11-01,2022-23,Use-based category,Intermediate Goods,,123.9,6.2
 2023-04-01,2022-23,Use-based category,Primary Goods,,101.3,1.3
 2023-05-01,2022-23,Use-based category,Primary Goods,,105.8,5.8
 2023-06-01,2022-23,Use-based category,Primary Goods,,105.4,5.4
@@ -7391,4 +7433,5 @@ date,base_year,type,category,sub_category,index,growth_rate
 2026-07-01,2022-23,Use-based category,Primary Goods,,116.0,4.2
 2026-08-01,2022-23,Use-based category,Primary Goods,,112.5,4.2
 2026-09-01,2022-23,Use-based category,Primary Goods,,111.8,4.2
-2026-10-01,2022-23,Use-based category,Primary Goods,,118.2,8.0
+2026-10-01,2022-23,Use-based category,Primary Goods,,118.6,8.4
+2026-11-01,2022-23,Use-based category,Primary Goods,,110.4,3.8

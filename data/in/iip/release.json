@@ -1,13 +1,13 @@
 {
- "code": "M2026-10",
- "label": "2026-10: IIP 13.2%, manufacturing 14.3% y/y (2022-23 base)",
- "latest_month": "2026-10-01",
- "processed_at": "2026-12-01T16:14:13Z",
- "rows": 7393,
+ "code": "M2026-11",
+ "label": "2026-11: IIP 2.8%, manufacturing 2.8% y/y (2022-23 base)",
+ "latest_month": "2026-11-01",
+ "processed_at": "2027-01-01T14:55:51Z",
+ "rows": 7436,
  "warnings": [],
- "fingerprint": "26bce62c5165faa9",
- "linked_rows": 494,
- "long_rows": 462,
+ "fingerprint": "b597fda8be31b877",
+ "linked_rows": 496,
+ "long_rows": 464,
  "history": [
   {
    "code": "M2026-09",
@@ -16,6 +16,10 @@
   {
    "code": "M2026-10",
    "processed_at": "2026-12-01T16:14:13Z"
+  },
+  {
+   "code": "M2026-11",
+   "processed_at": "2027-01-01T14:55:51Z"
   }
  ]
 }
